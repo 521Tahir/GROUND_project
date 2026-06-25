@@ -1,0 +1,186 @@
+project: GROUND
+run_mode: table2
+output_dir: outputs/table2_faithful
+cache_dir: data/cache
+ontology_path: data/ontology/ground_ontology_clean.json
+geometry_checkpoint: outputs/table2_faithful/geometry/geometry.pt
+model:
+  backbone_name: Qwen/Qwen2.5-VL-7B-Instruct
+  backbone_type: qwen2_5_vl
+  torch_dtype: bfloat16
+  attn_implementation: sdpa
+  freeze_backbone: true
+  gradient_checkpointing: true
+  use_cache: false
+  trust_remote_code: true
+  lora:
+    enabled: true
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: auto
+ground:
+  enabled: true
+  d_e: 64
+  d_h: 64
+  top_k: 8
+  beta_crd: 4.0
+  lambda_agca: 0.5
+  eta_omp: 0.05
+  tau_box: 0.5
+  cone_K: 0.1
+  loss_weights:
+    task: 1.0
+    subsumption: 0.01
+    disjointness: 0.01
+    role: 0.005
+    ground: 0.02
+    consistency: 0.05
+    cone: 0.005
+  enable_agca: true
+  image_token_id: 151655
+  enable_agca_patcher: false
+  omp_num_layers: 4
+  omp_gate_init: 0.05
+  agca_gate_init: 0.1
+  logit_scale_init: 0.02
+  omp_max_frac: 0.05
+data:
+  max_train_samples_per_dataset: 1500
+  max_eval_samples_per_dataset: 600
+  max_test_samples_per_dataset: 600
+  streaming: false
+  num_workers: 4
+  datasets:
+  - name: aokvqa
+    hf_id: HuggingFaceM4/A-OKVQA
+    split_train: train
+    split_eval: validation
+    trust_remote_code: false
+    image_fields:
+    - image
+    question_fields:
+    - question
+    answer_fields:
+    - correct_choice_idx
+    - direct_answers
+    - answer
+    choices_fields:
+    - choices
+    task_type: multiple_choice
+  - name: okvqa
+    hf_id: Multimodal-Fatima/OK-VQA_train
+    split_train: train
+    split_eval: train
+    trust_remote_code: false
+    image_fields:
+    - image
+    question_fields:
+    - question
+    answer_fields:
+    - answers
+    - answer
+    choices_fields: []
+    task_type: vqa
+  - name: scienceqa_img
+    hf_id: lmms-lab/ScienceQA-IMG
+    split_train: train
+    split_eval: validation
+    split_test: test
+    trust_remote_code: false
+    image_fields:
+    - image
+    question_fields:
+    - question
+    answer_fields:
+    - answer
+    choices_fields:
+    - choices
+    task_type: multiple_choice
+  - name: gqa
+    hf_id: vikhyatk/gqa
+    split_train: train_balanced
+    split_eval: val_balanced
+    trust_remote_code: false
+    image_fields:
+    - image
+    question_fields:
+    - question
+    answer_fields:
+    - answer
+    - fullAnswer
+    choices_fields: []
+    task_type: vqa
+  - name: mmmu
+    hf_id: lmms-lab/MMMU
+    split_train: validation
+    split_eval: validation
+    trust_remote_code: false
+    image_fields:
+    - image
+    - image_1
+    - images
+    question_fields:
+    - question
+    - Question
+    answer_fields:
+    - answer
+    - answer_text
+    - correct_answer
+    choices_fields:
+    - options
+    - choices
+    task_type: multiple_choice
+  - name: pope
+    hf_id: lmms-lab/POPE
+    split_train: test
+    split_eval: test
+    trust_remote_code: false
+    image_fields:
+    - image
+    question_fields:
+    - question
+    answer_fields:
+    - answer
+    - label
+    choices_fields: []
+    task_type: yes_no
+  - name: muslr
+    hf_id: Aiden0526/MuSLR
+    split_train: train
+    split_eval: train
+    trust_remote_code: false
+    image_fields:
+    - image
+    - images
+    question_fields:
+    - question
+    - query
+    - text
+    answer_fields:
+    - answer
+    - label
+    choices_fields:
+    - choices
+    - options
+    task_type: symbolic
+training:
+  seeds:
+  - 13
+  - 42
+  - 100
+  train_batch_size_per_device: 1
+  eval_batch_size_per_device: 16
+  gradient_accumulation_steps: 16
+  epochs: 1
+  max_steps: null
+  learning_rate: 2.0e-05
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 0.5
+  mixed_precision: bf16
+  log_every: 20
+  save_every_steps: 500
+  max_new_tokens_eval: 16
+  deterministic: false
+  max_seq_length: 1280

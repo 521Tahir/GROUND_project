@@ -1,0 +1,106 @@
+{
+  "methods": {
+    "ground": {
+      "seeds": [
+        {
+          "datasets": {
+            "scienceqa_img": {
+              "accuracy": 0.875,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "scienceqa_img": {
+              "accuracy": 0.875,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "scienceqa_img": {
+              "accuracy": 0.875,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.875,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.875,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "scienceqa_img": {
+          "accuracy_mean": 0.875,
+          "accuracy_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0
+        }
+      }
+    },
+    "llava_1_5": {
+      "seeds": [
+        {
+          "datasets": {
+            "scienceqa_img": {
+              "accuracy": 0.2109375,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.2109375,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "scienceqa_img": {
+              "accuracy": 0.1875,
+              "n": 16.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.1875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "scienceqa_img": {
+              "accuracy": 0.2109375,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.2109375,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.203125,
+      "overall_accuracy_std": 0.013531646934131853,
+      "datasets_mean": {
+        "scienceqa_img": {
+          "accuracy_mean": 0.203125,
+          "accuracy_std": 0.013531646934131853,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "n_mean": 90.66666666666667,
+          "n_std": 64.66323014923809
+        }
+      }
+    }
+  }
+}

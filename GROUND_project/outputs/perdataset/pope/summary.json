@@ -1,0 +1,310 @@
+{
+  "methods": {
+    "crd_only": {
+      "seeds": [
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.8671875,
+              "n": 128.0,
+              "pope_accuracy": 0.8671875,
+              "pope_f1": 0.8521739130434782,
+              "pope_precision": 0.9607843137254902,
+              "pope_recall": 0.765625,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.8671875,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.8671875,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "pope": {
+          "accuracy_mean": 0.8671875,
+          "accuracy_std": 0.0,
+          "pope_accuracy_mean": 0.8671875,
+          "pope_accuracy_std": 0.0,
+          "pope_f1_mean": 0.8521739130434782,
+          "pope_f1_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0,
+          "pope_precision_mean": 0.9607843137254902,
+          "pope_precision_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "pope_recall_mean": 0.765625,
+          "pope_recall_std": 0.0
+        }
+      }
+    },
+    "ground": {
+      "seeds": [
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.8671875,
+              "n": 128.0,
+              "pope_accuracy": 0.8671875,
+              "pope_f1": 0.8521739130434782,
+              "pope_precision": 0.9607843137254902,
+              "pope_recall": 0.765625,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.8671875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.8671875,
+              "n": 128.0,
+              "pope_accuracy": 0.8671875,
+              "pope_f1": 0.8521739130434782,
+              "pope_precision": 0.9607843137254902,
+              "pope_recall": 0.765625,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.8671875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.8671875,
+              "n": 128.0,
+              "pope_accuracy": 0.8671875,
+              "pope_f1": 0.8521739130434782,
+              "pope_precision": 0.9607843137254902,
+              "pope_recall": 0.765625,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.8671875,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.8671875,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "pope": {
+          "accuracy_mean": 0.8671875,
+          "accuracy_std": 0.0,
+          "pope_accuracy_mean": 0.8671875,
+          "pope_accuracy_std": 0.0,
+          "pope_f1_mean": 0.8521739130434782,
+          "pope_f1_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0,
+          "pope_precision_mean": 0.9607843137254902,
+          "pope_precision_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "pope_recall_mean": 0.765625,
+          "pope_recall_std": 0.0
+        }
+      }
+    },
+    "kg_onto_rag": {
+      "seeds": [
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.84375,
+              "n": 128.0,
+              "pope_accuracy": 0.84375,
+              "pope_f1": 0.8275862068965517,
+              "pope_precision": 0.9230769230769231,
+              "pope_recall": 0.75,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.84375,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.84375,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "pope": {
+          "accuracy_mean": 0.84375,
+          "accuracy_std": 0.0,
+          "pope_accuracy_mean": 0.84375,
+          "pope_accuracy_std": 0.0,
+          "pope_f1_mean": 0.8275862068965517,
+          "pope_f1_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0,
+          "pope_precision_mean": 0.9230769230769231,
+          "pope_precision_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "pope_recall_mean": 0.75,
+          "pope_recall_std": 0.0
+        }
+      }
+    },
+    "llava_1_5": {
+      "seeds": [
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.828125,
+              "n": 128.0,
+              "pope_accuracy": 0.828125,
+              "pope_f1": 0.819672131147541,
+              "pope_precision": 0.8620689655172413,
+              "pope_recall": 0.78125,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.828125,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.828125,
+              "n": 128.0,
+              "pope_accuracy": 0.828125,
+              "pope_f1": 0.819672131147541,
+              "pope_precision": 0.8620689655172413,
+              "pope_recall": 0.78125,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.828125,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.828125,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "pope": {
+          "accuracy_mean": 0.828125,
+          "accuracy_std": 0.0,
+          "pope_accuracy_mean": 0.828125,
+          "pope_accuracy_std": 0.0,
+          "pope_f1_mean": 0.819672131147541,
+          "pope_f1_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0,
+          "pope_precision_mean": 0.8620689655172413,
+          "pope_precision_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "pope_recall_mean": 0.78125,
+          "pope_recall_std": 0.0
+        }
+      }
+    },
+    "llava_next": {
+      "seeds": [
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.703125,
+              "n": 128.0,
+              "pope_accuracy": 0.703125,
+              "pope_f1": 0.7682926829268293,
+              "pope_precision": 0.63,
+              "pope_recall": 0.984375,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.703125,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.703125,
+              "n": 128.0,
+              "pope_accuracy": 0.703125,
+              "pope_f1": 0.7682926829268293,
+              "pope_precision": 0.63,
+              "pope_recall": 0.984375,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.703125,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.703125,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "pope": {
+          "accuracy_mean": 0.703125,
+          "accuracy_std": 0.0,
+          "pope_accuracy_mean": 0.703125,
+          "pope_accuracy_std": 0.0,
+          "pope_f1_mean": 0.7682926829268293,
+          "pope_f1_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0,
+          "pope_precision_mean": 0.63,
+          "pope_precision_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "pope_recall_mean": 0.984375,
+          "pope_recall_std": 0.0
+        }
+      }
+    },
+    "qwen2_5_vl": {
+      "seeds": [
+        {
+          "datasets": {
+            "pope": {
+              "accuracy": 0.8671875,
+              "n": 128.0,
+              "pope_accuracy": 0.8671875,
+              "pope_f1": 0.8521739130434782,
+              "pope_precision": 0.9607843137254902,
+              "pope_recall": 0.765625,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.8671875,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.8671875,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "pope": {
+          "accuracy_mean": 0.8671875,
+          "accuracy_std": 0.0,
+          "pope_accuracy_mean": 0.8671875,
+          "pope_accuracy_std": 0.0,
+          "pope_f1_mean": 0.8521739130434782,
+          "pope_f1_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0,
+          "pope_precision_mean": 0.9607843137254902,
+          "pope_precision_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "pope_recall_mean": 0.765625,
+          "pope_recall_std": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "methods": {
+    "ground": {
+      "seeds": [
+        {
+          "datasets": {
+            "mmmu": {
+              "accuracy": 0.3671875,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.3671875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "mmmu": {
+              "accuracy": 0.3671875,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.3671875,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "mmmu": {
+              "accuracy": 0.3671875,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.3671875,
+          "ocr": 1.0
+        }
+      ],
+      "overall_accuracy_mean": 0.3671875,
+      "overall_accuracy_std": 0.0,
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "datasets_mean": {
+        "mmmu": {
+          "accuracy_mean": 0.3671875,
+          "accuracy_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0
+        }
+      }
+    },
+    "llava_1_5": {
+      "seeds": [
+        {
+          "datasets": {
+            "mmmu": {
+              "accuracy": 0.2265625,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.2265625,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "mmmu": {
+              "accuracy": 0.2265625,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.2265625,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "mmmu": {
+              "accuracy": 0.2265625,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.2265625,
+          "ocr": 1.0
+        }
+      ],
+      "overall_accuracy_mean": 0.2265625,
+      "overall_accuracy_std": 0.0,
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "datasets_mean": {
+        "mmmu": {
+          "accuracy_mean": 0.2265625,
+          "accuracy_std": 0.0,
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "methods": {
+    "ground": {
+      "seeds": [
+        {
+          "datasets": {
+            "gqa": {
+              "accuracy": 0.0078125,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.0078125,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "gqa": {
+              "accuracy": 0.0078125,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.0078125,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "gqa": {
+              "accuracy": 0.0078125,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.0078125,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.0078125,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "gqa": {
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "accuracy_mean": 0.0078125,
+          "accuracy_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0
+        }
+      }
+    },
+    "llava_1_5": {
+      "seeds": [
+        {
+          "datasets": {
+            "gqa": {
+              "accuracy": 0.0234375,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.0234375,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "gqa": {
+              "accuracy": 0.0234375,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.0234375,
+          "ocr": 1.0
+        },
+        {
+          "datasets": {
+            "gqa": {
+              "accuracy": 0.0234375,
+              "n": 128.0,
+              "ocr": 1.0
+            }
+          },
+          "overall_accuracy": 0.0234375,
+          "ocr": 1.0
+        }
+      ],
+      "ocr_mean": 1.0,
+      "ocr_std": 0.0,
+      "overall_accuracy_mean": 0.0234375,
+      "overall_accuracy_std": 0.0,
+      "datasets_mean": {
+        "gqa": {
+          "ocr_mean": 1.0,
+          "ocr_std": 0.0,
+          "accuracy_mean": 0.0234375,
+          "accuracy_std": 0.0,
+          "n_mean": 128.0,
+          "n_std": 0.0
+        }
+      }
+    }
+  }
+}
