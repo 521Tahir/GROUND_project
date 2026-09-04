@@ -88,3 +88,13 @@ validation. E02 blocks everything downstream.
   offline (removes 9/15 known-bad, keeps 12/13 known-good, costs 36% of
   axioms) and held in reserve if Tahir's audit lands < 0.9.
 - E01b seeds 1-4 launched on CPU (pids 68340-3), terminal watcher armed.
+
+### 2026-09-04 — E02 nearly signed off (15/16)
+- LLaVA-1.5 SQA-IMG deviation resolved: full test set (n=2017) → 66.1 vs
+  published 66.8 (Δ−0.7 PASS); the −3.6 was n=1000 subsample noise. No
+  harness change needed.
+- llava_next references corrected to the mistral-7b variant the wrapper
+  actually loads; all four of its cells reproduce within 2.6 pts.
+- Open: qwen MMMU −5.9 — direct-vs-CoT diagnostic running (direct=58.0 on
+  first-200 slice; CoT pending). Suspected cause: report number is
+  CoT-prompted; our uniform protocol is direct-answer.
