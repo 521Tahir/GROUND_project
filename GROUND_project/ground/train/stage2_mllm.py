@@ -197,6 +197,7 @@ def main():
                 continue
             except Exception as e:
                 opt.zero_grad(set_to_none=True)
+                gm.clear_context()   # same poisoning risk as the OOM path
                 print(f"  [WARN step {bi}] {type(e).__name__}: {e}",
                       flush=True)
                 continue
