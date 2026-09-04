@@ -1,0 +1,146 @@
+"""AMBER (Wang et al., 2023) — attribute/relation/existence hallucination.
+
+Generation is ours; SCORING IS THE OFFICIAL inference.py, called verbatim via
+subprocess (spaCy en_core_web_lg similarity 0.8, NLTK noun extraction) — no
+re-implementation, so no protocol drift (R3).
+
+  python -m ground.eval.amber --model qwen2_5_vl_7b --task g --n 200 \
+      --seed 0 --exp E03
+
+task g  = generative  ("Describe this image.")   → CHAIR/Cover/Hal/Cog
+task d  = discriminative (yes/no)                → Accuracy/Precision/Recall/F1
+Discriminative raw outputs are normalized to the exact 'Yes'/'No' strings the
+official scorer string-matches on (parse_yes_no; unparseable → '' = wrong).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import answers as A
+
+DATA = Path(os.environ.get("GROUND_DATA",
+                           "/ceph_data/tahirahmad/GROUND_v2/data"))
+RESULTS = Path(os.environ.get("GROUND_RESULTS",
+                              "/ceph_data/tahirahmad/GROUND_v2/results"))
+REPO = DATA / "amber" / "repo"
+IMAGES = DATA / "amber" / "images"
+
+QUERY_FILE = {"g": "query_generative.json", "d": "query_discriminative.json"}
+MAX_NEW = {"g": 512, "d": 16}
+
+
+def load_amber(task: str, n: int | None, seed: int):
+    qs = json.loads((REPO / "data" / "query" / QUERY_FILE[task]).read_text())
+    if n and n < len(qs):
+        rng = random.Random(seed)
+        qs = sorted(rng.sample(qs, n), key=lambda q: q["id"])
+    out = []
+    for q in qs:
+        img = IMAGES / q["image"]
+        if not img.exists():
+            raise FileNotFoundError(f"AMBER image missing: {img}")
+        out.append({"id": q["id"], "image": str(img), "prompt": q["query"]})
+    return out
+
+
+def official_score(inference_json: Path, task: str) -> dict:
+    """Run the AMBER-repo scorer unchanged; parse its printed metrics."""
+    cmd = [sys.executable, "inference.py",
+           "--inference_data", str(inference_json.resolve()),
+           "--evaluation_type", task]
+    r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True,
+                       timeout=7200)
+    if r.returncode != 0:
+        raise RuntimeError(f"official scorer failed:\n{r.stdout}\n{r.stderr}")
+    metrics = {}
+    section = ""
+    for line in r.stdout.splitlines():
+        line = line.strip()
+        if line.endswith(":") and "\t" not in line:
+            section = line[:-1].lower().replace(" ", "_")
+            continue
+        m = re.match(r"([A-Za-z1]+):\s+([\d.]+)", line)
+        if m:
+            key = m.group(1).lower()
+            metrics[f"{section}_{key}" if section else key] = float(m.group(2))
+    if not metrics:
+        raise RuntimeError(f"no metrics parsed from scorer output:\n{r.stdout}")
+    return metrics
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--task", choices=["g", "d"], required=True)
+    ap.add_argument("--n", type=int, default=None)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--exp", default="E03")
+    ap.add_argument("--device", default="cuda:0")
+    args = ap.parse_args()
+
+    from ..models.wrapper import VLM
+    t0 = time.time()
+    records = load_amber(args.task, args.n, args.seed)
+    model = VLM(args.model, device=args.device)
+
+    bench = f"amber_{args.task}"
+    run_id = f"{args.exp}_{args.model}_{bench}_n{len(records)}_s{args.seed}"
+    out_dir = RESULTS / args.exp / run_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    inference = []
+    with open(out_dir / "predictions.jsonl", "w") as f:
+        for i, r in enumerate(records):
+            try:
+                p = model.generate(r["image"], r["prompt"],
+                                   max_new_tokens=MAX_NEW[args.task])
+            except Exception:
+                p = ""
+            if args.task == "d":
+                yn = A.parse_yes_no(p)
+                resp = "Yes" if yn is True else "No" if yn is False else ""
+            else:
+                resp = p
+            inference.append({"id": r["id"], "response": resp})
+            f.write(json.dumps({"id": r["id"], "prompt": r["prompt"],
+                                "prediction": p, "response": resp},
+                               ensure_ascii=False) + "\n")
+            if (i + 1) % 100 == 0:
+                print(f"  {i+1}/{len(records)} ({time.time()-t0:.0f}s)",
+                      flush=True)
+
+    inf_path = out_dir / "amber_inference.json"
+    inf_path.write_text(json.dumps(inference))
+    print("[amber] scoring with official inference.py ...", flush=True)
+    metrics = official_score(inf_path, args.task)
+    metrics["n"] = len(records)
+
+    manifest = {
+        "run_id": run_id, "exp": args.exp, "model": args.model,
+        "benchmark": bench, "n": len(records), "seed": args.seed,
+        "max_new_tokens": MAX_NEW[args.task],
+        "scorer": "official AMBER inference.py (spaCy en_core_web_lg, sim 0.8)",
+        "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
+        "wall_s": time.time() - t0,
+        "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
+    }
+    blob = json.dumps({"manifest": manifest, "metrics": metrics}, indent=1)
+    (out_dir / "metrics.json").write_text(blob)
+    (out_dir / "metrics.sha").write_text(
+        hashlib.sha256(blob.encode()).hexdigest()[:16])
+    print(json.dumps(metrics, indent=1))
+    print(f"→ {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

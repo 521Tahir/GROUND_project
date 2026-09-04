@@ -26,3 +26,16 @@ correct. Record it honestly; a reviewer who finds this file will trust the paper
   prompt (suspected cause of its collapse).
 All changes apply to every method identically; no GROUND-v2 number existed
 when they were made.
+
+## 2026-09-04 — AMBER + MMHal adapters added (pre-E03; no GROUND v2 score exists)
+- `ground/eval/amber.py`: generation ours; scoring is the OFFICIAL AMBER
+  `inference.py` called verbatim via subprocess (spaCy en_core_web_lg,
+  similarity 0.8, NLTK noun extraction) — zero re-implementation drift.
+  Discriminative raw outputs normalized to the exact 'Yes'/'No' strings the
+  official scorer string-matches (parse_yes_no; unparseable → '' = scored
+  wrong, never scored right).
+- `ground/eval/mmhal.py`: official eval_gpt4.py judging template verbatim
+  (7-level scale, "rating: s" parse, ambiguous→0, hallucination = score<3,
+  per-type means over the fixed 96-question order). JUDGE DEVIATION → see
+  DECISIONS ADR-003.
+Both additive; applied to every method identically.

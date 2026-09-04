@@ -57,3 +57,15 @@ it exceeds ~10 h alone.
 3. v1 outputs/ (37 GB) archived to `GROUND/_archive_pre_v2/outputs` with a symlink at
    `$GROUND_ROOT/outputs` so v1 Table-2 artifacts stay reproducible.
 4. Root-level superseded instructions/scripts archived to `GROUND/_archive_pre_v2/`.
+
+## ADR-003: MMHal judged by a local open model, not gpt-4-0314   (2026-09-04)
+**Decision.** MMHal-Bench responses are judged by Qwen/Qwen2.5-7B-Instruct
+(greedy, max_new_tokens=384) using the official eval_gpt4.py template
+byte-for-byte. Judge model + HF revision recorded in every run manifest.
+**Why.** No OpenAI API access on this cluster; the official judge is
+gpt-4-0314 which is additionally deprecated upstream.
+**Consequence.** Our MMHal scores are NOT comparable to published numbers and
+will be footnoted as such; they are valid only for comparing methods evaluated
+under the same judge — which is the only use E03 makes of them. Judge shares
+a model family with one backbone (Qwen2.5-VL); risk noted: any family
+self-preference applies equally to every method judged, including baselines.
