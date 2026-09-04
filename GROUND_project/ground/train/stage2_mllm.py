@@ -223,11 +223,13 @@ def main():
                     [p for p in params if p.requires_grad], 1.0)
                 opt.step(); opt.zero_grad(set_to_none=True); sched.step()
                 gstep += 1
-                # trim allocator reserve: variable-length seqs under
-                # create_graph fragment toward the 48 GB ceiling (s0 hit it
-                # at ~40% OOM-skip rate); a periodic trim keeps headroom
-                if gstep % 10 == 0:
-                    torch.cuda.empty_cache()
+                # trim allocator reserve EVERY optimizer step: variable-length
+                # seqs under create_graph fragment the reserve toward the
+                # 48 GB ceiling over thousands of samples (probe reserved
+                # 28 GB vs trainer 43-48 GB at the same point; every seed
+                # eventually cascaded). ~0.4s/step; purely allocator hygiene,
+                # no effect on the objective.
+                torch.cuda.empty_cache()
                 if gstep % 20 == 0:
                     gate = float(gm.omp.gate_running_mean) \
                         if gm.omp is not None else -1.0
