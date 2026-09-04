@@ -240,6 +240,16 @@ class GroundQwen(nn.Module):
             gradient_checkpointing_kwargs={"use_reentrant": False})
 
     # -- forward / generate --------------------------------------------
+    def clear_context(self):
+        """Drop every tensor the hooks stashed. After a mid-forward OOM,
+        _ctx['last_x'] still references the create_graph autograd graph of
+        the crashed forward — pinning its saved activations so empty_cache()
+        can never release them; one oversized sample then poisons every
+        subsequent step (observed: OOM at sample 155, then 100% OOM)."""
+        counters = {k: v for k, v in self._ctx.items()
+                    if isinstance(v, (int, str))}
+        self._ctx = {"vis_mask": None, "prefix_concepts": [], **counters}
+
     def set_batch_context(self, input_ids: torch.Tensor):
         self._ctx["vis_mask"] = input_ids == QWEN_IMAGE_TOKEN_ID
 

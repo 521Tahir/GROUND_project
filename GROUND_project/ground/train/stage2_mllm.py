@@ -119,6 +119,12 @@ def main():
         opt.zero_grad(set_to_none=True)
         for bi, s in enumerate(data):
             try:
+                # oversized text (MuSLR chains) spikes activations under
+                # create_graph past 48 GB — skip rather than risk an OOM
+                n_txt = len(gm.tok.encode(s["prompt"] + s["answer"],
+                                          add_special_tokens=False))
+                if n_txt > 1500:
+                    continue
                 msgs = [{"role": "user", "content": [
                     {"type": "image", "image": s["image"],
                      # training-time resolution cap (~≤320 visual tokens):
@@ -162,9 +168,11 @@ def main():
                             db[:, 0], db[:, 1]).mean()
                     loss = loss + LOSS_W["geo"] * lgeo.to(loss.dtype)
                 (loss / args.grad_accum).backward()
+                gm.clear_context()   # don't carry graph refs across samples
             except torch.OutOfMemoryError:
                 opt.zero_grad(set_to_none=True)
                 out = enc = labels = loss = None
+                gm.clear_context()   # drop graph refs or the OOM is permanent
                 import gc
                 gc.collect()
                 torch.cuda.empty_cache()
