@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
+import os
+
 import torch
 import torch.nn as nn
 
@@ -300,13 +302,24 @@ class GroundEval:
         manifold = manifold.to(device)
         tbox = TBox.load(train_cfg["tbox"])
 
-        cfg = GroundConfig(use_omp=not train_cfg.get("no_omp", False),
-                           use_agca=not train_cfg.get("no_agca", False),
-                           use_crd=not train_cfg.get("no_crd", False),
-                           use_lora=not train_cfg.get("no_lora", False),
-                           ontology_mode=train_cfg.get("ontology_mode",
-                                                       "real"),
-                           shuffle_seed=train_cfg.get("seed", 0))
+        # GROUND_EVAL_DISABLE="crd,omp,agca,lora": diagnostic switch to
+        # isolate inference-time modules on an already-trained checkpoint.
+        # Runs using it are diagnostics, never table rows (exp=DIAG).
+        disable = {t.strip() for t in
+                   os.environ.get("GROUND_EVAL_DISABLE", "").split(",")
+                   if t.strip()}
+        if disable:
+            print(f"[GroundEval] modules disabled for diagnosis: "
+                  f"{sorted(disable)}", flush=True)
+        cfg = GroundConfig(
+            use_omp=not train_cfg.get("no_omp", False) and "omp" not in disable,
+            use_agca=not train_cfg.get("no_agca", False)
+                     and "agca" not in disable,
+            use_crd=not train_cfg.get("no_crd", False) and "crd" not in disable,
+            use_lora=not train_cfg.get("no_lora", False)
+                     and "lora" not in disable,
+            ontology_mode=train_cfg.get("ontology_mode", "real"),
+            shuffle_seed=train_cfg.get("seed", 0))
         base = VLM("qwen2_5_vl_7b", device=device)
         self.processor = base.processor
         self.tok = base.tok
