@@ -1,0 +1,192 @@
+"""Stage-2 MLLM adaptation — METHODOLOGY v2.0.2 §8 (used by E03-E07 runs).
+
+L = L_task + β_g·L_ground + γ·L_cons + ε·(L⊑ + L⊥ + Lrole + Lcone)
+Geometry frozen the first E_f epoch. bf16. One GPU per run.
+
+  CUDA_VISIBLE_DEVICES=8 python -m ground.train.stage2_mllm \
+      --geometry $GROUND_CKPT/geometry_s0 --tbox .../tbox_train_pruned.json \
+      --out $GROUND_CKPT/ground_qwen_s0 --seed 0 --epochs 1 \
+      [--no-omp|--no-agca|--no-crd|--no-lora|--ontology-mode shuffled|random]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+
+from ..data.train_mix import load_train_mixture
+from ..geometry.manifold import ProductManifoldOntology
+from ..models.ground_vlm import GroundConfig, GroundQwen
+from ..models.wrapper import VLM
+from ..ontology.store import TBox
+
+LOSS_W = dict(ground=0.3, cons=0.2, geo=0.05)      # β_g, γ, ε
+
+
+def build(args, device):
+    tb = TBox.load(args.tbox)
+    blob = torch.load(Path(args.geometry) / "geometry.pt", map_location="cpu")
+    m = ProductManifoldOntology(
+        blob["n_concepts"], blob["n_roles"], d_e=blob["d"], d_h=blob["d"],
+        n_subtrees=32,
+        subtree_of=torch.tensor(blob["subtree_of"], dtype=torch.long))
+    m.load_state_dict(blob["state_dict"])
+    m = m.to(device)
+
+    base = VLM("qwen2_5_vl_7b", device=device)
+    cfg = GroundConfig(use_omp=not args.no_omp, use_agca=not args.no_agca,
+                       use_crd=not args.no_crd, use_lora=not args.no_lora,
+                       ontology_mode=args.ontology_mode,
+                       shuffle_seed=args.seed)
+    gm = GroundQwen(base.model, base.tok, tb, m, cfg)
+    gm.attach_lora()
+    if cfg.use_agca:
+        err = gm.signatures.fit(m, iters=400, pairs_per_iter=8192)
+        print(f"[signatures] rank-{cfg.sig_rank} fit rmse={err:.4f}", flush=True)
+    return gm, base.processor, tb
+
+
+def concept_targets(answer: str, tb: TBox, matcher):
+    words = answer.lower().split()
+    return [cid for _, _, cid in matcher.find(words)]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--geometry", required=True)
+    ap.add_argument("--tbox", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--epochs", type=int, default=1)
+    ap.add_argument("--per-ds", type=int, default=3000)
+    ap.add_argument("--grad-accum", type=int, default=16)
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--freeze-geo-epochs", type=int, default=1)
+    ap.add_argument("--no-omp", action="store_true")
+    ap.add_argument("--no-agca", action="store_true")
+    ap.add_argument("--no-crd", action="store_true")
+    ap.add_argument("--no-lora", action="store_true")
+    ap.add_argument("--ontology-mode", default="real",
+                    choices=["real", "shuffled", "random"])
+    ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--smoke", action="store_true")
+    args = ap.parse_args()
+    if args.smoke:
+        args.per_ds, args.epochs = 8, 1
+
+    torch.manual_seed(args.seed)
+    random.seed(args.seed)
+    device = args.device
+    gm, processor, tb = build(args, device)
+    from ..eval.extractor import PhraseMatcher
+    matcher = PhraseMatcher(tb.concepts)
+    ax = {k: v.to(device) for k, v in tb.tensors().items()}
+
+    data = load_train_mixture(args.per_ds, seed=args.seed)
+    print(f"[data] {len(data)} samples", flush=True)
+
+    params = gm.trainable_parameters()
+    geo_params = list(gm.manifold.parameters())
+    for p in geo_params:
+        p.requires_grad_(False)          # frozen for the first E_f epochs
+    opt = torch.optim.AdamW([p for p in params if p.requires_grad],
+                            lr=args.lr, weight_decay=0.01)
+    total_steps = args.epochs * math.ceil(len(data) / args.grad_accum)
+    warm = max(10, int(0.03 * total_steps))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, s / warm) * 0.5 *
+        (1 + math.cos(math.pi * min(1.0, s / max(total_steps, 1)))))
+
+    from qwen_vl_utils import process_vision_info
+    t0, gstep = time.time(), 0
+    for ep in range(args.epochs):
+        if ep >= args.freeze_geo_epochs:
+            for p in geo_params:
+                p.requires_grad_(True)
+        random.shuffle(data)
+        opt.zero_grad(set_to_none=True)
+        for bi, s in enumerate(data):
+            try:
+                msgs = [{"role": "user", "content": [
+                    {"type": "image", "image": s["image"]},
+                    {"type": "text", "text": s["prompt"]}]},
+                    {"role": "assistant", "content": s["answer"]}]
+                text = processor.apply_chat_template(msgs, tokenize=False)
+                imgs, _ = process_vision_info(msgs)
+                enc = processor(text=[text], images=imgs, padding=True,
+                                return_tensors="pt").to(device)
+                labels = enc["input_ids"].clone()
+                # mask everything before the assistant answer
+                ans_ids = gm.tok.encode(s["answer"],
+                                        add_special_tokens=False)
+                labels[:, : labels.shape[1] - len(ans_ids) - 2] = -100
+                out = gm(**enc, labels=labels)
+                loss = out.loss
+                # L_ground: pull the corrected point into gold-concept boxes
+                cids = concept_targets(s["answer"], tb, matcher)
+                if cids and gm.omp is not None and "last_x" in gm._ctx:
+                    from ..geometry import boxes as B
+                    x = gm._ctx["last_x"].float()
+                    cid = torch.tensor(cids[:1], device=device)
+                    lg = B.box_energy(x, gm.manifold.cen[cid].float(),
+                                      gm.manifold.off[cid].float(),
+                                      tau=gm.manifold.tau_box).mean()
+                    loss = loss + LOSS_W["ground"] * lg.to(loss.dtype)
+                # ε geometry maintenance (after unfreeze)
+                if ep >= args.freeze_geo_epochs and len(ax["sub"]):
+                    j = torch.randint(0, len(ax["sub"]), (256,), device=device)
+                    sb = ax["sub"][j]
+                    lgeo = gm.manifold.subsumption(sb[:, 0], sb[:, 1]).mean()
+                    if len(ax["disj"]):
+                        jd = torch.randint(0, len(ax["disj"]), (256,),
+                                           device=device)
+                        db = ax["disj"][jd]
+                        lgeo = lgeo + gm.manifold.disjointness(
+                            db[:, 0], db[:, 1]).mean()
+                    loss = loss + LOSS_W["geo"] * lgeo.to(loss.dtype)
+                (loss / args.grad_accum).backward()
+            except torch.OutOfMemoryError:
+                opt.zero_grad(set_to_none=True)
+                torch.cuda.empty_cache()
+                print(f"  [OOM step {bi}] skipped", flush=True)
+                continue
+            except Exception as e:
+                opt.zero_grad(set_to_none=True)
+                print(f"  [WARN step {bi}] {type(e).__name__}: {e}",
+                      flush=True)
+                continue
+            if (bi + 1) % args.grad_accum == 0:
+                torch.nn.utils.clip_grad_norm_(
+                    [p for p in params if p.requires_grad], 1.0)
+                opt.step(); opt.zero_grad(set_to_none=True); sched.step()
+                gstep += 1
+                if gstep % 20 == 0:
+                    gate = gm._ctx.get("last_gate", -1)
+                    print(f"ep{ep} step{gstep:5d} loss={float(loss):.4f} "
+                          f"gate={gate:.3f} {time.time()-t0:.0f}s", flush=True)
+
+    out_dir = Path(args.out); out_dir.mkdir(parents=True, exist_ok=True)
+    save = {"manifold": gm.manifold.state_dict(),
+            "cfg": vars(args)}
+    if gm.omp is not None:
+        save["omp"] = gm.omp.state_dict()
+        save["gate_running_mean"] = float(gm.omp.gate_running_mean)
+    if gm.agca is not None:
+        save["agca"] = gm.agca.state_dict()
+        save["vis_router"] = gm.vis_router.state_dict()
+        save["signatures"] = gm.signatures.state_dict()
+    torch.save(save, out_dir / "ground_modules.pt")
+    if not args.no_lora:
+        gm.backbone.save_pretrained(str(out_dir / "lora"))
+    print("TRAINING COMPLETE", flush=True)
+    print(json.dumps({"gate_running_mean": save.get("gate_running_mean")}))
+
+
+if __name__ == "__main__":
+    main()

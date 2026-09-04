@@ -20,3 +20,38 @@ Format:
 **Ran:** nothing yet.
 **Next:** `/goal` Phase 1 — migrate to METHODOLOGY v2.0.0, get tests green, then E02 harness
 validation. E02 blocks everything downstream.
+
+## Session 2026-09-04 (v2 migration kickoff)
+
+**Done**
+- Scaffold installed at project root; env.sh adapted to the real ceph path
+  (/ceph_data/tahirahmad — no space on this box; stale HF_HOME export pinned).
+- Repo restructured: superseded root files/scripts/caches archived to
+  GROUND/_archive_pre_v2 (37 GB outputs moved off /home, symlinked back).
+- E00 core implemented: geometry (log-volume ℓ⊥ + separation hinge,
+  per-subtree curvature cones, product manifold), modules (OMP w/ Riemannian
+  step + gate telemetry, sparse/rank-r AGCA — bias-term fix, bucketed
+  entropy-gated CRD, certificate+CCR), ontology store/build with stratified
+  holdout, stage-1 + stage-2 trainers, GROUND-v2 Qwen assembly, frozen eval
+  harness (official protocols) + extractor (assertion-level OCR).
+- 45 tests green: R6 gradients (v1 underflow reproduced+documented),
+  certificate vs symbolic reasoner (1k-point sweep), rank-r fit, CRD
+  cost-flatness, leakage, parsers, extractor.
+- E01: 30k-concept T-Box (WordNet+ConceptNet weight≥2; VG rebuild in flight).
+- E01b s0: stage-1 GATE PASSED, fidelity 0.987.
+- METHODOLOGY 2.0.1 (rank-r biases) → 2.0.2 (separation hinge, CN filter,
+  two-phase stage-1, pruning protocol). HARNESS_CHANGELOG seeded.
+- Downloads landed: ConceptNet 5.7, VG objects/relationships/attributes
+  (UW mirror; visualgenome.org is dead), COCO val2014 in flight (CHAIR).
+
+**Broken / blocked**
+- ALL GPUs 5–9 occupied by other users (41–46 GB each) since ~08:30.
+  GPU watcher armed; E02 harness validation queued for first free GPU.
+  Stage-1 refits run on CPU meanwhile.
+
+**Next**
+- E01 final (VG θ_dj disjointness) + audit sample export → refit geometry.
+- E02: reproduce Appendix-A numbers for qwen/llava-1.5/llava-next/internvl
+  (internvl needs the pinned tf<4.50 env — recreate durable venv under
+  $GROUND_CEPH/envs).
+- Then Phase 2 register execution via gpu_queue.
