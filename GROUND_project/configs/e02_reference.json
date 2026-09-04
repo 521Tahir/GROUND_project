@@ -1,0 +1,27 @@
+{
+  "_comment": "E02 reference values. kind=official → |ours-ref| <= tol gate (tol includes n=1000 subsample noise ~1.5pt on top of the ~2pt reproduction bar). kind=band → no official number published for this cell; gate is [lo, hi] plausibility only, recorded as such in the register. All values are percentages of the primary metric (POPE = F1 avg over rand/pop/adv; GQA = EM; SQA-IMG = acc; MMMU val = acc).",
+  "llava_1_5_7b": {
+    "pope":      {"kind": "official", "ref": 85.9, "tol": 3.5, "src": "LLaVA-1.5 paper (Liu et al. 2023), avg F1"},
+    "gqa":       {"kind": "official", "ref": 62.0, "tol": 3.5, "src": "LLaVA-1.5 paper"},
+    "scienceqa": {"kind": "official", "ref": 66.8, "tol": 3.5, "src": "LLaVA-1.5 paper, SQA-IMG"},
+    "mmmu":      {"kind": "official", "ref": 35.3, "tol": 3.5, "src": "MMMU leaderboard, LLaVA-1.5-7B val"}
+  },
+  "llava_next_7b": {
+    "pope":      {"kind": "official", "ref": 86.5, "tol": 3.5, "src": "LLaVA-NeXT blog (Jan 2024), vicuna-7b"},
+    "gqa":       {"kind": "official", "ref": 64.2, "tol": 3.5, "src": "LLaVA-NeXT blog"},
+    "scienceqa": {"kind": "official", "ref": 70.1, "tol": 3.5, "src": "LLaVA-NeXT blog, SQA-IMG"},
+    "mmmu":      {"kind": "official", "ref": 35.8, "tol": 3.5, "src": "LLaVA-NeXT blog, MMMU val"}
+  },
+  "qwen2_5_vl_7b": {
+    "pope":      {"kind": "band", "lo": 82, "hi": 92, "src": "no POPE number in Qwen2.5-VL report; band from Qwen2-VL-era third-party evals"},
+    "gqa":       {"kind": "band", "lo": 57, "hi": 68, "src": "no GQA number in Qwen2.5-VL report"},
+    "scienceqa": {"kind": "band", "lo": 80, "hi": 95, "src": "no SQA-IMG number in Qwen2.5-VL report; strong-model band"},
+    "mmmu":      {"kind": "official", "ref": 58.6, "tol": 3.5, "src": "Qwen2.5-VL technical report, MMMU val"}
+  },
+  "internvl2_5_8b": {
+    "pope":      {"kind": "official", "ref": 90.6, "tol": 3.5, "src": "InternVL2.5 report, POPE avg"},
+    "gqa":       {"kind": "band", "lo": 57, "hi": 68, "src": "no GQA number in InternVL2.5 report"},
+    "scienceqa": {"kind": "band", "lo": 90, "hi": 99, "src": "no SQA-IMG number in InternVL2.5 report; InternVL2-8B-era third-party ~97"},
+    "mmmu":      {"kind": "official", "ref": 56.0, "tol": 3.5, "src": "InternVL2.5 report, MMMU val"}
+  }
+}
