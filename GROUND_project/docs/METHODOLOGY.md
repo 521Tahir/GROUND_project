@@ -339,7 +339,7 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ### 2.0.4 (2026-09-04)
 - **Added** stage-2 training-time image resolution cap for the Qwen backbone:
-  min 256·28², max 1280·28² pixels (≈ ≤320 visual tokens). Native-resolution
+  min 256·28², max 1024·28² pixels (≈ ≤256 visual tokens), plus an allocator-reserve trim (empty_cache) every 10 optimizer steps — variable-length sequences under create_graph fragment the 48 GB card to its ceiling (observed 40-100% OOM-skip once reserve peaked). Native-resolution
   images OOM under OMP's create_graph autograd on 48 GB (observed: an OOM
   cascade skipping up to 100% of steps). Evaluation keeps native resolution —
   the E02-validated setting. Stage-2 now aborts after 500 skipped-OOM steps
