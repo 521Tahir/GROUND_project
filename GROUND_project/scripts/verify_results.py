@@ -22,7 +22,7 @@ import argparse, hashlib, json, re, sys
 from pathlib import Path
 import os
 
-RESULTS = Path(os.environ.get("GROUND_RESULTS", "/ceph_data/tahir_ahmad/results"))
+RESULTS = Path(os.environ.get("GROUND_RESULTS", "/ceph_data/tahirahmad/GROUND_v2/results"))
 ROOT = Path(os.environ.get("GROUND_ROOT", "."))
 SEAL = RESULTS / "_seal.json"
 

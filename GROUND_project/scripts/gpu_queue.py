@@ -20,9 +20,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 GPUS = [int(g) for g in os.environ.get("GROUND_GPUS", "5,6,7,8,9").split(",")]
-QUEUE = Path(os.environ.get("GROUND_QUEUE", "/ceph_data/tahir_ahmad/queue"))
-LOGS = Path(os.environ.get("GROUND_LOGS", "/ceph_data/tahir_ahmad/logs"))
-RESULTS = Path(os.environ.get("GROUND_RESULTS", "/ceph_data/tahir_ahmad/results"))
+QUEUE = Path(os.environ.get("GROUND_QUEUE", "/ceph_data/tahirahmad/GROUND_v2/queue"))
+LOGS = Path(os.environ.get("GROUND_LOGS", "/ceph_data/tahirahmad/GROUND_v2/logs"))
+RESULTS = Path(os.environ.get("GROUND_RESULTS", "/ceph_data/tahirahmad/GROUND_v2/results"))
 ROOT = Path(os.environ.get("GROUND_ROOT", "."))
 for d in ("pending", "running", "done", "failed"):
     (QUEUE / d).mkdir(parents=True, exist_ok=True)
