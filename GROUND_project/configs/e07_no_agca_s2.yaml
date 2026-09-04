@@ -1,0 +1,4 @@
+exp: E07T
+method: ground_no_agca
+seed: 2
+cmd: python -m ground.train.stage2_mllm --geometry $GROUND_CKPT/geometry_s2 --tbox $GROUND_CKPT/geometry_s2/tbox_train_pruned.json --out $GROUND_CKPT/e07_no_agca_s2 --seed 2 --epochs 1 --no-agca

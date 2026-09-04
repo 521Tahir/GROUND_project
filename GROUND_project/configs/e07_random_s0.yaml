@@ -1,0 +1,4 @@
+exp: E07T
+method: ground_random_ontology
+seed: 0
+cmd: python -m ground.train.stage2_mllm --geometry $GROUND_CKPT/geometry_s0 --tbox $GROUND_CKPT/geometry_s0/tbox_train_pruned.json --out $GROUND_CKPT/e07_random_s0 --seed 0 --epochs 1 --ontology-mode random
