@@ -98,3 +98,12 @@ validation. E02 blocks everything downstream.
 - Open: qwen MMMU −5.9 — direct-vs-CoT diagnostic running (direct=58.0 on
   first-200 slice; CoT pending). Suspected cause: report number is
   CoT-prompted; our uniform protocol is direct-answer.
+
+### 2026-09-04 20:45 — CRD no-op fix + eval rerun in flight
+- CRD prefix feed was never wired (no-crd ≡ full): fixed (2.0.7), 35 post-fix
+  GROUND evals queued (EV2). Pre-fix ground results quarantined
+  (_superseded_crd_noop). Stale in-flight EV1 ground jobs crash benignly at
+  final write (their dirs were quarantined mid-run) — entries cleared as they
+  appear; EV2 covers every cell.
+- Baseline 5-seed cells nearly complete; qwen numbers highly stable across
+  seeds (MMMU identical 52.66 ×4 — same subsample, deterministic).
