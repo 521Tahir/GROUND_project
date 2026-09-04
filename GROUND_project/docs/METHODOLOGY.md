@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.5
+**Version:** 2.0.6
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -354,3 +354,14 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   mixture, uniform across seeds): rare long samples spiked peak allocation
   ~+4 GB each and drove allocator fragmentation to the 48 GB ceiling over
   ~400 steps (the seed-0 OOM cascade after per-image caps were in place).
+
+### 2.0.6 (2026-09-04)
+- **Fixed** stage-2 never called `model.train()`: the HF backbone stays in
+  eval mode after from_pretrained, so gradient checkpointing (gated on
+  self.training) never engaged — full-activation transients (~24 GB/sample)
+  OOM'd deterministically on longer samples — and the configured LoRA
+  dropout 0.05 was silently inactive. GROUND modules were already
+  training=True (fresh nn.Modules), masking the symptom in telemetry. This
+  was the root cause behind the OOM cascades of 2.0.4/2.0.5; those
+  mitigations (resolution cap, T-cap, allocator trims, context clearing)
+  remain as defense in depth.

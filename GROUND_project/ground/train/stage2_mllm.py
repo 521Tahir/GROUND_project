@@ -94,6 +94,13 @@ def main():
     matcher = PhraseMatcher(tb.concepts)
     ax = {k: v.to(device) for k, v in tb.tensors().items()}
 
+    # from_pretrained loads the backbone in EVAL mode; without train() the
+    # backbone's gradient checkpointing never engages (HF gates it on
+    # self.training) → full-activation transients of ~24 GB per sample OOM'd
+    # deterministically on longer samples, and LoRA dropout was silently
+    # off. GROUND modules were already training=True, which is why gate
+    # telemetry looked alive while the backbone was not in train mode.
+    gm.train()
     data = load_train_mixture(args.per_ds, seed=args.seed)
     print(f"[data] {len(data)} samples", flush=True)
 
