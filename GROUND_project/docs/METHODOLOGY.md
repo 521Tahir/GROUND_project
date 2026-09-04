@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.1
+**Version:** 2.0.2
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -304,3 +304,18 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   unchanged O(r) cost. Discovered by tests/test_modules.py rank-r fit test.
 - **Clarified** the exact κ target symmetrizes the cone-angle term
   (average of both directions), since the factorization is symmetric.
+
+### 2.0.2 — stage-1 trainability fixes (patch)
+- **Added** separation hinge to Eq. (4) training surrogate:
+  `+ softplus_τ(min_i overlap_i)`. The log-volume term bounds intersection
+  VOLUME but cannot produce an EMPTY intersection (in high d every random box
+  pair overlaps on every axis at negligible volume), and exact emptiness is
+  Proposition 1's precondition. Discovered when stage-1 disj fidelity was 0.000
+  at disj loss ≈ 0.
+- **Added** two-phase stage-1 schedule (boxes 60% → +cone/role 40%),
+  depth-aware offset init (parents larger), lr_E 1e-3 → 1e-2.
+- **Added** convergence-time noise pruning, cap 5%/family, counts reported in
+  Table I; pruned T-Box re-saved and used everywhere downstream.
+- **Added** ConceptNet edge-weight filter ≥ 2.0 (multiply-attested only) in
+  ontology induction — single-assertion role edges were unsatisfiable noise
+  (role fidelity 0.75 → 0.96 after filtering).

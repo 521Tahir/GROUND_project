@@ -102,14 +102,21 @@ def load_conceptnet_edges(src_dir: Path, vocab: Set[str]
             return None
         return uri.split("/")[3].replace("_", " ")
 
+    min_weight = 2.0   # ConceptNet weight 1.0 = single assertion; ≥2 is
+    #                    multiply-attested — the curated/corroborated subset.
     with gzip.open(g, "rt", encoding="utf-8") as f:
         for line in f:
             parts = line.split("\t")
-            if len(parts) < 4:
+            if len(parts) < 5:
                 continue
             rel, a_uri, b_uri = parts[1], parts[2], parts[3]
             a, b = term(a_uri), term(b_uri)
             if not a or not b or a not in vocab or b not in vocab:
+                continue
+            try:
+                if json.loads(parts[4]).get("weight", 1.0) < min_weight:
+                    continue
+            except Exception:
                 continue
             if rel in rel_map:
                 out[rel_map[rel]].append((a, b))

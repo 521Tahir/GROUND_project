@@ -39,22 +39,31 @@ def subsumption_loss(cen_c, off_c, cen_d, off_d) -> torch.Tensor:
 
 
 def disjointness_loss(cen_c, off_c, cen_d, off_d,
-                      tau: float = 0.1, v_min: float = 1e-6) -> torch.Tensor:
-    """Eq. (4) — log-volume disjointness (corrected from v1).
+                      tau: float = 0.1, v_min: float = 1e-6,
+                      sep_weight: float = 1.0) -> torch.Tensor:
+    """Eq. (4) — log-volume disjointness (corrected from v1) plus a
+    separation hinge (METHODOLOGY 2.0.2).
 
     ℓ_⊥ = softplus( Σ_i log softplus_τ(min(U_C,U_D) − max(L_C,L_D)) − log V_min )
+          + sep_weight · softplus_τ( min_i overlap_i )
 
-    Summing logs is stable at d_E = 128 in bf16 where the v1 product of
-    strictly-positive sub-unit terms underflows to zero gradient.
-    Note: computed in fp32 internally (log of small softplus values exceeds
-    bf16 range); gradients flow back to the input dtype.
+    The log-volume term alone drives the intersection VOLUME below V_min but
+    cannot produce an EMPTY intersection: in high dimension every pair of
+    small random boxes overlaps on every axis with negligible volume, which
+    satisfies the volume term while failing exact disjointness — and exact
+    emptiness is the precondition of Proposition 1. The hinge pushes the
+    minimum-overlap dimension to strict separation (overlap < 0 on ≥1 axis).
+
+    Computed in fp32 internally; gradients flow back to the input dtype.
     """
     l_c, u_c = corners(cen_c, off_c)
     l_d, u_d = corners(cen_d, off_d)
-    overlap = torch.minimum(u_c, u_d) - torch.maximum(l_c, l_d)   # [..., d]
-    log_terms = torch.log(softplus_t(overlap.float(), tau).clamp_min(1e-30))
+    overlap = (torch.minimum(u_c, u_d) - torch.maximum(l_c, l_d)).float()
+    log_terms = torch.log(softplus_t(overlap, tau).clamp_min(1e-30))
     log_vol = log_terms.sum(-1)
-    return F.softplus(log_vol - torch.log(torch.tensor(v_min))).to(cen_c.dtype)
+    vol_term = F.softplus(log_vol - torch.log(torch.tensor(v_min)))
+    sep_term = softplus_t(overlap.min(-1).values, tau)
+    return (vol_term + sep_weight * sep_term).to(cen_c.dtype)
 
 
 def disjointness_loss_v1_product(cen_c, off_c, cen_d, off_d,
