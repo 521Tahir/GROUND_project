@@ -64,3 +64,13 @@ validation. E02 blocks everything downstream.
   manuscript requires a manual number for Table I.
 - GPU contention: all of 5–9 occupied by other users' 40–46 GB jobs since
   ~08:30. Watcher armed; E02+ fire on first free GPU.
+
+### 2026-09-04 09:10 — E02 LAUNCHED
+- GPUs 5/6/7 freed (watcher fired); smoke run green (qwen mmmu n=18, acc 0.50,
+  parse_fail 0). 16 E02 configs queued; daemon running; InternVL configs
+  repointed to tf449 env python. ETA ~2 h for all 16.
+- AMBER + MMHal adapters written, tested (4 tests), committed (e72996b).
+  MMHal judge deviation → ADR-003. AMBER images downloading (gdown).
+- e01_final refit: role fidelity trajectory much slower than the E01b s0 run
+  (0.40 at step 18.8k vs 0.96 final) — expecting HARD GATE FAIL at 20k;
+  terminal watcher armed, will diagnose against previous run's hyperparams.
