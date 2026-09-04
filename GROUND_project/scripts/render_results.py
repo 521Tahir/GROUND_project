@@ -41,22 +41,28 @@ def main():
         lines.append(f"## {exp}")
         for bench in sorted(runs[exp]):
             lines.append(f"\n### {bench}")
-            lines.append("| model | accuracy (mean±std) | seeds | n/run | extras |")
+            lines.append("| model | primary (mean±std) | seeds | n/run | extras |")
             lines.append("|---|---|---|---|---|")
             for model in sorted(runs[exp][bench]):
                 rs = runs[exp][bench][model]
-                accs = [r["metrics"]["accuracy"] for r in rs]
+                # primary metric: accuracy where present, else chair_s
+                pkey = "accuracy" if "accuracy" in rs[0]["metrics"] else \
+                    "chair_s" if "chair_s" in rs[0]["metrics"] else \
+                    sorted(rs[0]["metrics"])[0]
+                accs = [r["metrics"][pkey] for r in rs
+                        if pkey in r["metrics"]]
                 mu, sd, k = stats(accs)
                 extras = []
                 for key in ("f1_adversarial", "f1_popular", "f1_random",
-                            "parse_fail_rate"):
+                            "parse_fail_rate", "chair_i", "ocr_in",
+                            "ovc_in", "ocr_held"):
                     vals = [r["metrics"][key] for r in rs
                             if key in r["metrics"]]
                     if vals:
                         m2, s2, _ = stats(vals)
                         extras.append(f"{key}={m2*100:.1f}±{s2*100:.1f}")
                 lines.append(
-                    f"| {model} | {mu*100:.2f}±{sd*100:.2f} | {k} "
+                    f"| {model} | {pkey}={mu*100:.2f}±{sd*100:.2f} | {k} "
                     f"| {rs[0]['n']} | {'; '.join(extras) or '—'} |")
         lines.append("")
     (ROOT / "RESULTS.md").write_text("\n".join(lines))
