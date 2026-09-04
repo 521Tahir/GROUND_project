@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.0
+**Version:** 2.0.1
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -296,3 +296,11 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 - **Changed** precision: fp16 → bf16 (root cause of the underflow).
 
 <!-- Append new versions above this line. Never rewrite history. -->
+
+### 2.0.1 — rank-r signature biases (patch)
+- **Changed** Eq. (15) factorization: κ(a,b) ≈ tanh(⟨φ(a),φ(b)⟩ + b(a) + b(b) + b0).
+  A pure symmetric inner product has E[⟨φa,φb⟩] = ‖mean φ‖² ≥ 0 and cannot
+  represent κ's negative global mean; per-concept additive biases fix this at
+  unchanged O(r) cost. Discovered by tests/test_modules.py rank-r fit test.
+- **Clarified** the exact κ target symmetrizes the cone-angle term
+  (average of both directions), since the factorization is symmetric.

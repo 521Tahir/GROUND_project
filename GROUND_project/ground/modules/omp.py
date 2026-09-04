@@ -1,0 +1,145 @@
+"""Ontological Manifold Projection — METHODOLOGY v2.0.0 §4, Eq. (8)–(12).
+
+One Riemannian proximal-descent step on the active-axiom energy, gated back
+into the decoder residual stream. The active set A_t contains only axioms
+incident to the routed concepts — O(k·ā), independent of |ontology|.
+
+Gate telemetry (load-bearing per §4): running mean of g_t is tracked and must
+be logged every run. g→0 means the ontology contributes nothing; g→1 means
+OMP may be overriding perception.
+"""
+from __future__ import annotations
+
+from typing import Dict, Optional, Tuple
+
+import torch
+import torch.nn as nn
+
+from ..geometry import boxes, hyperbolic as hyp
+from ..geometry.manifold import ProductManifoldOntology
+from .router import ConceptRouter
+
+
+class AxiomIndex:
+    """Per-concept adjacency over the training T-Box, for O(k·ā) gathering.
+
+    Built once from id tensors {'sub':[n,2],'disj':[n,2],'role':[n,3]}.
+    """
+
+    def __init__(self, axioms: Dict[str, torch.Tensor], n_concepts: int,
+                 max_per_concept: int = 32):
+        self.max_per = max_per_concept
+        # For each concept: lists of (kind, other, role) — kind 0=sub-child,
+        # 1=sub-parent, 2=disj, 3=role-head
+        adj = [[] for _ in range(n_concepts)]
+        for h, t in axioms.get("sub", torch.empty(0, 2, dtype=torch.long)).tolist():
+            adj[h].append((0, t, 0))
+            adj[t].append((1, h, 0))
+        for h, t in axioms.get("disj", torch.empty(0, 2, dtype=torch.long)).tolist():
+            adj[h].append((2, t, 0))
+            adj[t].append((2, h, 0))
+        for h, r, t in axioms.get("role", torch.empty(0, 3, dtype=torch.long)).tolist():
+            adj[h].append((3, t, r))
+        kind = torch.zeros(n_concepts, max_per_concept, dtype=torch.long)
+        other = torch.zeros(n_concepts, max_per_concept, dtype=torch.long)
+        role = torch.zeros(n_concepts, max_per_concept, dtype=torch.long)
+        mask = torch.zeros(n_concepts, max_per_concept, dtype=torch.bool)
+        for c, lst in enumerate(adj):
+            for j, (k_, o, r_) in enumerate(lst[:max_per_concept]):
+                kind[c, j], other[c, j], role[c, j], mask[c, j] = k_, o, r_, True
+        self.kind, self.other, self.role, self.mask = kind, other, role, mask
+        self.mean_degree = float(mask.float().sum(-1).mean())
+
+    def to(self, device):
+        for name in ("kind", "other", "role", "mask"):
+            setattr(self, name, getattr(self, name).to(device))
+        return self
+
+
+class OMP(nn.Module):
+    """Eq. (9)–(12). Operates on decoder hidden states [B, T, H]."""
+
+    def __init__(self, hidden_size: int, manifold: ProductManifoldOntology,
+                 axiom_index: AxiomIndex, top_k: int = 8, eta_init: float = 0.05):
+        super().__init__()
+        self.manifold = manifold
+        self.index = axiom_index
+        self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k)
+        d_e, d_h = manifold.d_e, manifold.d_h
+        self.w_e = nn.Linear(hidden_size, d_e)
+        self.w_h = nn.Linear(hidden_size, d_h)
+        self.w_b = nn.Linear(d_e + d_h, hidden_size)
+        self.w_g = nn.Linear(hidden_size, hidden_size)
+        self.log_eta = nn.Parameter(torch.log(torch.tensor(eta_init)))
+        nn.init.normal_(self.w_b.weight, std=0.02)
+        nn.init.zeros_(self.w_b.bias)
+        # gate telemetry
+        self.register_buffer("gate_running_mean", torch.tensor(0.0))
+        self.register_buffer("gate_updates", torch.tensor(0.0))
+
+    # ------------------------------------------------------------------
+    def _energy(self, x: torch.Tensor, z: torch.Tensor, ids: torch.Tensor,
+                w: torch.Tensor) -> torch.Tensor:
+        """Eq. (10): routed membership + active-axiom penalties at ξ=(x,z).
+
+        x: [B,T,dE] fp32; z: [B,T,dH]; ids/w: [B,T,k].
+        """
+        m = self.manifold
+        cen, off = m.cen[ids].float(), m.off[ids].float()          # [B,T,k,dE]
+        e_mem = (w * boxes.box_energy(x.unsqueeze(-2), cen, off,
+                                      tau=m.tau_box)).sum(-1)
+        # active axioms of the routed concepts (top-1..k gathered)
+        kind = self.index.kind[ids]        # [B,T,k,P]
+        other = self.index.other[ids]
+        mask = self.index.mask[ids]
+        oc, oo = m.cen[other].float(), m.off[other].float()        # [B,T,k,P,dE]
+        x_ = x.unsqueeze(-2).unsqueeze(-2)                          # [B,T,1,1,dE]
+        # subsumption (as child): point should also be in the parent box
+        e_sub = boxes.box_energy(x_, oc, oo, tau=m.tau_box)
+        # disjointness: point should NOT be in the other box → hinge on energy
+        e_dis = torch.relu(0.5 - boxes.box_energy(x_, oc, oo, tau=m.tau_box))
+        e_ax = torch.where(kind == 1, torch.zeros_like(e_sub),
+                           torch.where(kind == 2, e_dis, e_sub))
+        e_ax = (e_ax * mask.float() * w.unsqueeze(-1)).sum((-1, -2))
+        # hyperbolic: pull toward routed concepts' cones (top-1 only, cheap)
+        c1 = ids[..., 0]
+        cc = m.curvature(c1)
+        u_c = hyp.project_ball(m.u[c1].float(), cc.float())
+        e_cone = hyp.cone_loss(z, u_c, cc.float(), K=m.cone_k)
+        return e_mem + e_ax + 0.1 * e_cone
+
+    def forward(self, h: torch.Tensor
+                ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
+        """h: [B,T,H] → (h_out, aux). aux carries router ids/weights, the
+        corrected manifold point (for CRD/certificate), and gate stats."""
+        ids, w = self.router(h)
+        x = self.w_e(h).float()
+        c1 = self.manifold.curvature(ids[..., 0]).float()
+        z = hyp.expmap0(self.w_h(h).float(), c1)
+
+        # Eq. (11): one Riemannian proximal-descent step
+        with torch.enable_grad():
+            x_g = x.detach().requires_grad_(True)
+            z_g = z.detach().requires_grad_(True)
+            energy = self._energy(x_g, z_g, ids, w.float()).sum()
+            gx, gz = torch.autograd.grad(energy, (x_g, z_g), create_graph=self.training)
+        eta = self.log_eta.exp().float()
+        x_t = x - eta * gx
+        # Riemannian rescale on the ball: conformal factor λ = 2/(1−c||z||²)
+        lam = 2.0 / (1.0 - c1 * (z * z).sum(-1, keepdim=True)).clamp_min(1e-4)
+        z_t = hyp.project_ball(z - eta * gz / lam.pow(2), c1)
+
+        # Eq. (12): gated write-back
+        feats = torch.cat([x_t, hyp.logmap0(z_t, c1)], dim=-1).to(h.dtype)
+        gate = torch.sigmoid(self.w_g(h))
+        h_out = h + gate * self.w_b(feats)
+
+        if self.training:
+            with torch.no_grad():
+                gm = gate.mean()
+                n = self.gate_updates + 1
+                self.gate_running_mean.mul_((n - 1) / n).add_(gm / n)
+                self.gate_updates.fill_(n)
+        aux = {"ids": ids, "weights": w, "x_corr": x_t, "z_corr": z_t,
+               "gate_mean": gate.detach().mean(), "energy": energy.detach()}
+        return h_out, aux
