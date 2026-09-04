@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.6
+**Version:** 2.0.7
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -365,3 +365,13 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   was the root cause behind the OOM cascades of 2.0.4/2.0.5; those
   mitigations (resolution cap, T-cap, allocator trims, context clearing)
   remain as defense in depth.
+
+### 2.0.7 (2026-09-04)
+- **Fixed** CRD was a verified no-op at decode: the prefix-concept feed
+  (Eq. 16's C_{<t}, routed by OMP) was never pushed into the logits
+  processor, so it always saw an empty prefix and returned scores unchanged
+  (module-isolation diagnostic: no-crd ≡ full to 4 decimals; GROUND's OCR_in
+  27.0 vs baseline 32.6). The OMP hook now feeds the top-1 routed concept
+  per decode step (deduped, capped at 64). Every GROUND evaluation produced
+  before this fix is superseded and re-run; regression test
+  test_push_prefix_concept_updates_crd.

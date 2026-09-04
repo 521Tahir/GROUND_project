@@ -148,3 +148,32 @@ class TestOMP:
         ids, w = r(torch.randn(3, 4, 32))
         assert ids.shape == (3, 4, 8) and w.shape == (3, 4, 8)
         assert torch.allclose(w.sum(-1), torch.ones(3, 4), atol=1e-5)
+
+
+class TestCRDWiring:
+    def test_push_prefix_concept_updates_crd(self):
+        """R6 regression: CRD's prefix was never fed at decode — it saw []
+        and returned scores unchanged for every generation (2.0.7)."""
+        class FakeCRD:
+            def __init__(self):
+                self.got = None
+            def set_prefix_concepts(self, ids):
+                self.got = list(ids)
+
+        class Host:
+            _push_prefix_concept = __import__(
+                "ground.models.ground_vlm", fromlist=["GroundQwen"]
+            ).GroundQwen._push_prefix_concept
+
+        h = Host()
+        h._ctx = {}
+        h.crd = FakeCRD()
+        h._push_prefix_concept(7)
+        assert h.crd.got == [7]
+        h._push_prefix_concept(7)          # dedupe: no growth
+        assert h.crd.got == [7]
+        h._push_prefix_concept(9)
+        assert h.crd.got == [7, 9]
+        for c in range(100, 100 + 70):     # cap honored
+            h._push_prefix_concept(c)
+        assert len(h.crd.got) <= 64

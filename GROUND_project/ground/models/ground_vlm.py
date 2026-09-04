@@ -144,6 +144,8 @@ class GroundQwen(nn.Module):
             h_out, aux = self.omp(hs)
             # prefix concepts for CRD: top-1 routed concept of the last pos
             self._ctx["last_top1"] = aux["ids"][..., -1, 0]
+            if self.crd is not None and not self.training:
+                self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
             self._ctx["last_gate"] = float(aux["gate_mean"])
             self._ctx["last_x"] = aux["x_corr"][..., -1, :]
             if not torch.isfinite(h_out).all():
@@ -242,6 +244,17 @@ class GroundQwen(nn.Module):
             gradient_checkpointing_kwargs={"use_reentrant": False})
 
     # -- forward / generate --------------------------------------------
+    def _push_prefix_concept(self, cid: int, cap: int = 64):
+        """Feed CRD the routed prefix concept C_{<t} (Eq. 16). Was never
+        called before 2.0.7 — CRD saw an empty prefix and was a verified
+        no-op at decode (diag: no-crd ≡ full to 4 decimals)."""
+        pc = self._ctx.setdefault("prefix_concepts", [])
+        if cid not in pc:
+            pc.append(cid)
+            if len(pc) > cap:
+                del pc[0]
+            self.crd.set_prefix_concepts(pc)
+
     def clear_context(self):
         """Drop every tensor the hooks stashed. After a mid-forward OOM,
         _ctx['last_x'] still references the create_graph autograd graph of
