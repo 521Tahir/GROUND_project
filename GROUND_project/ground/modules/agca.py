@@ -71,10 +71,19 @@ class ConceptSignatures(nn.Module):
         self.register_buffer("bias0", torch.zeros(()))
         self.rank = rank
 
-    def fit(self, m: ProductManifoldOntology, iters: int = 300,
-            pairs_per_iter: int = 8192, lr: float = 0.05,
-            seed: int = 0) -> float:
-        """ALS-free SGD fit on random pairs; returns final RMS error vs κ."""
+    def fit(self, m: ProductManifoldOntology, iters: int = 600,
+            pairs_per_iter: int = 8192, lr: float = 0.01,
+            seed: int = 0, edges: torch.Tensor | None = None) -> float:
+        """SGD fit in atanh (pre-tanh) space; returns held-out κ-space RMSE.
+
+        Fitting tanh(raw) to κ by MSE is unstable on a near-constant κ
+        distribution: the per-concept biases and bias0 co-adapt and run away
+        into tanh saturation (observed: rmse 0.37→0.65, bias0→−5.2).
+        Regressing raw on atanh(κ) is convex in the biases and matches
+        Eq. (15) exactly at inference. When `edges` (axiom pairs [E,2]) is
+        given, each batch is 50% random / 50% axiom-adjacent so the fit
+        spends capacity where κ carries signal (METHODOLOGY 2.0.3).
+        """
         n = m.n_concepts
         assert n * self.rank < 2 * 10 ** 8, "signature table too large"
         g = torch.Generator().manual_seed(seed)
@@ -84,21 +93,33 @@ class ConceptSignatures(nn.Module):
         bias = torch.zeros(n, device=dev, requires_grad=True)
         bias0 = torch.zeros((), device=dev, requires_grad=True)
         opt = torch.optim.Adam([phi, bias, bias0], lr=lr)
-        err = float("inf")
         for _ in range(iters):
-            a = torch.randint(0, n, (pairs_per_iter,), device=dev)
-            b = torch.randint(0, n, (pairs_per_iter,), device=dev)
+            half = pairs_per_iter // 2 if edges is not None else pairs_per_iter
+            a = torch.randint(0, n, (half,), device=dev)
+            b = torch.randint(0, n, (half,), device=dev)
+            if edges is not None:
+                j = torch.randint(0, len(edges), (pairs_per_iter - half,),
+                                  device=dev)
+                a = torch.cat([a, edges[j, 0]])
+                b = torch.cat([b, edges[j, 1]])
             with torch.no_grad():
                 target = exact_kappa_pairs(m, a, b)
-            pred = torch.tanh((phi[a] * phi[b]).sum(-1)
-                              + bias[a] + bias[b] + bias0)
-            loss = torch.nn.functional.mse_loss(pred, target)
+                t_raw = torch.atanh(target.clamp(-0.999, 0.999))
+            raw = (phi[a] * phi[b]).sum(-1) + bias[a] + bias[b] + bias0
+            loss = torch.nn.functional.mse_loss(raw, t_raw)
             opt.zero_grad(); loss.backward(); opt.step()
-            err = float(loss.sqrt().detach())
         self.phi.copy_(phi.detach())
         self.bias.copy_(bias.detach())
         self.bias0.copy_(bias0.detach())
-        return err
+        with torch.no_grad():   # held-out κ-space error on fresh pairs
+            a = torch.randint(0, n, (65536,), device=dev,
+                              generator=torch.Generator(dev).manual_seed(1))
+            b = torch.randint(0, n, (65536,), device=dev,
+                              generator=torch.Generator(dev).manual_seed(2))
+            t = exact_kappa_pairs(m, a, b)
+            p = torch.tanh((self.phi[a] * self.phi[b]).sum(-1)
+                           + self.bias[a] + self.bias[b] + self.bias0)
+            return float((p - t).pow(2).mean().sqrt())
 
 
 class AGCA(nn.Module):

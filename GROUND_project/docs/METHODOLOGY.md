@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.2
+**Version:** 2.0.3
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -319,3 +319,20 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 - **Added** ConceptNet edge-weight filter ≥ 2.0 (multiply-attested only) in
   ontology induction — single-assertion role edges were unsatisfiable noise
   (role fidelity 0.75 → 0.96 after filtering).
+
+### 2.0.3 (2026-09-04)
+- **Changed** signature fit (Eq. 15 implementation; the inference-time form
+  is unchanged): regression now runs in atanh (pre-tanh) space — fitting
+  tanh(raw) to κ by MSE is unstable when κ is nearly constant (the biases
+  co-adapt and run into tanh saturation; observed rmse 0.37→0.65 divergence
+  on the trained s0 manifold). Batches are 50% random / 50% axiom-adjacent
+  pairs so capacity concentrates where κ carries signal. Held-out κ-space
+  RMSE reported per run; stage-2 refuses to train above 0.15.
+- **Fixed** dtype contract at the backbone boundary: decoder streams are
+  bf16, all GROUND-module math (router, OMP, AGCA) is fp32 internally, and
+  only the residual write-back is cast to the stream dtype. Previously the
+  mismatch raised inside the (then-silent) hook wrapper on every call,
+  disabling OMP entirely — the exact silent-degradation class R6 targets.
+  Hooks now count successes/failures, surface the first traceback, and
+  stage-2 hard-fails if a wired module never fires (tests:
+  test_forward_accepts_bf16_stream).

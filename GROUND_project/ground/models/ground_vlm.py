@@ -145,10 +145,23 @@ class GroundQwen(nn.Module):
             self._ctx["last_gate"] = float(aux["gate_mean"])
             self._ctx["last_x"] = aux["x_corr"][..., -1, :]
             if not torch.isfinite(h_out).all():
+                self._ctx["omp_nonfinite"] = self._ctx.get(
+                    "omp_nonfinite", 0) + 1
                 return output
+            self._ctx["omp_ok"] = self._ctx.get("omp_ok", 0) + 1
             return ((h_out,) + tuple(output[1:])
                     if isinstance(output, tuple) else h_out)
-        except Exception:
+        except Exception as e:
+            # torch checkpointing uses exceptions as control flow — those
+            # must propagate or recomputation breaks
+            if type(e).__name__ == "_StopRecomputationError":
+                raise
+            # never crash generation, but NEVER fail silently either (R6):
+            # count and keep the first traceback for the trainer to surface
+            self._ctx["omp_err_count"] = self._ctx.get("omp_err_count", 0) + 1
+            if "omp_err" not in self._ctx:
+                import traceback
+                self._ctx["omp_err"] = traceback.format_exc()
             return output
 
     def _agca_pre_hook(self, module, args, kwargs):
@@ -183,8 +196,16 @@ class GroundQwen(nn.Module):
             if am is not None:
                 new_mask = am + new_mask.to(am.dtype)
             kwargs["attention_mask"] = new_mask
+            self._ctx["agca_ok"] = self._ctx.get("agca_ok", 0) + 1
             return (args, kwargs)
-        except Exception:
+        except Exception as e:
+            if type(e).__name__ == "_StopRecomputationError":
+                raise
+            self._ctx["agca_err_count"] = self._ctx.get(
+                "agca_err_count", 0) + 1
+            if "agca_err" not in self._ctx:
+                import traceback
+                self._ctx["agca_err"] = traceback.format_exc()
             return None
 
     # -- crd -----------------------------------------------------------

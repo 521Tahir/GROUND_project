@@ -22,7 +22,8 @@ class ConceptRouter(nn.Module):
     def forward(self, h: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """h: [..., H] → (ids [..., k], weights [..., k]) with weights
         renormalized over the retained entries (softmax_{top-k})."""
-        logits = self.proj(h) / self.tau
+        # decoder streams arrive bf16; routing math stays fp32
+        logits = self.proj(h.float()) / self.tau
         k = min(self.top_k, logits.shape[-1])
         vals, ids = torch.topk(logits, k=k, dim=-1)
         return ids, torch.softmax(vals, dim=-1)

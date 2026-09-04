@@ -112,10 +112,11 @@ class OMP(nn.Module):
                 ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
         """h: [B,T,H] → (h_out, aux). aux carries router ids/weights, the
         corrected manifold point (for CRD/certificate), and gate stats."""
-        ids, w = self.router(h)
-        x = self.w_e(h).float()
+        h32 = h.float()          # decoder streams arrive bf16; OMP is fp32
+        ids, w = self.router(h32)
+        x = self.w_e(h32)
         c1 = self.manifold.curvature(ids[..., 0]).float()
-        z = hyp.expmap0(self.w_h(h).float(), c1)
+        z = hyp.expmap0(self.w_h(h32), c1)
 
         # Eq. (11): one Riemannian proximal-descent step
         with torch.enable_grad():
@@ -130,9 +131,9 @@ class OMP(nn.Module):
         z_t = hyp.project_ball(z - eta * gz / lam.pow(2), c1)
 
         # Eq. (12): gated write-back
-        feats = torch.cat([x_t, hyp.logmap0(z_t, c1)], dim=-1).to(h.dtype)
-        gate = torch.sigmoid(self.w_g(h))
-        h_out = h + gate * self.w_b(feats)
+        feats = torch.cat([x_t, hyp.logmap0(z_t, c1)], dim=-1)
+        gate = torch.sigmoid(self.w_g(h32))
+        h_out = h + (gate * self.w_b(feats)).to(h.dtype)
 
         if self.training:
             with torch.no_grad():

@@ -124,6 +124,25 @@ class TestOMP:
         assert h.grad is not None and torch.isfinite(h.grad).all()
         assert omp.w_e.weight.grad is not None
 
+    def test_forward_accepts_bf16_stream(self):
+        """R6 regression: decoder streams are bf16; a dtype mismatch in OMP
+        was silently swallowed by the hook wrapper, disabling the module for
+        an entire training run (gate_running_mean stayed 0.0). OMP must
+        accept a bf16 stream, modify it, and update gate telemetry."""
+        m = small_manifold()
+        tb_ax = {"sub": torch.tensor([[i, i + 100] for i in range(50)]),
+                 "disj": torch.tensor([[i, i + 50] for i in range(40)]),
+                 "role": torch.empty(0, 3, dtype=torch.long)}
+        idx = AxiomIndex(tb_ax, m.n_concepts)
+        omp = OMP(hidden_size=64, manifold=m, axiom_index=idx, top_k=4)
+        omp.train()
+        h = torch.randn(2, 6, 64).to(torch.bfloat16)
+        h_out, aux = omp(h)
+        assert h_out.dtype == torch.bfloat16
+        assert not torch.equal(h_out, h), "OMP wrote nothing back"
+        assert float(omp.gate_updates) == 1.0
+        assert 0.0 < float(omp.gate_running_mean) < 1.0
+
     def test_router_topk(self):
         r = ConceptRouter(32, 500, top_k=8)
         ids, w = r(torch.randn(3, 4, 32))

@@ -47,8 +47,14 @@ def build(args, device):
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
     gm.attach_lora()
     if cfg.use_agca:
-        err = gm.signatures.fit(m, iters=400, pairs_per_iter=8192)
-        print(f"[signatures] rank-{cfg.sig_rank} fit rmse={err:.4f}", flush=True)
+        edges = torch.tensor(tb.sub + tb.disj, device=device)
+        err = gm.signatures.fit(m, iters=600, pairs_per_iter=8192,
+                                edges=edges)
+        print(f"[signatures] rank-{cfg.sig_rank} fit heldout_rmse={err:.4f}",
+              flush=True)
+        if err > 0.15:
+            raise SystemExit(f"signature fit rmse {err:.3f} > 0.15 — AGCA "
+                             "would run on a broken approximation (R6)")
     return gm, base.processor, tb
 
 
@@ -161,6 +167,23 @@ def main():
                 print(f"  [WARN step {bi}] {type(e).__name__}: {e}",
                       flush=True)
                 continue
+            if not getattr(main, "_hooks_checked", False):
+                main._hooks_checked = True
+                # R6: a hook that fails every call silently disables the
+                # module. Surface it immediately and hard-fail.
+                for mod in ("omp", "agca"):
+                    err = gm._ctx.get(f"{mod}_err")
+                    if err:
+                        print(f"[{mod} FIRST ERROR]\n{err}", flush=True)
+                    ok = gm._ctx.get(f"{mod}_ok", 0)
+                    enabled = getattr(gm, mod) is not None
+                    if enabled and not ok:
+                        raise SystemExit(
+                            f"{mod} produced no successful forward on the "
+                            f"first batch — refusing to train a silently "
+                            f"degraded model (R6)")
+                print(f"[hooks] omp_ok={gm._ctx.get('omp_ok', 0)} "
+                      f"agca_ok={gm._ctx.get('agca_ok', 0)}", flush=True)
             if (bi + 1) % args.grad_accum == 0:
                 torch.nn.utils.clip_grad_norm_(
                     [p for p in params if p.requires_grad], 1.0)
