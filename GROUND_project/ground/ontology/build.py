@@ -212,6 +212,20 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
         return None
 
     sortal = {c: sortal_of(syn_of[c]) for c in concepts}
+    person_root = wn.synset("person.n.01")
+
+    def wn_related(sa, sb) -> bool:
+        """Full-WordNet ancestor/descendant relation between two synsets
+        (the in-vocab skip-level closure misses these → 'loaf|baked goods')."""
+        anc_a = {s for p in sa.hypernym_paths() for s in p}
+        anc_b = {s for p in sb.hypernym_paths() for s in p}
+        return sb in anc_a or sa in anc_b
+
+    def is_person_role(syn) -> bool:
+        """Person subtypes are non-rigid roles (flier|passenger co-instantiate);
+        exclude them from sibling disjointness derivation."""
+        return person_root in {s for p in syn.hypernym_paths() for s in p}
+
     disj: Set[Tuple[int, int]] = set()
     # root-level axioms between disjoint sortal pairs
     roots_in_vocab = {r: c2i[lemma_name(root_syn[r])]
@@ -233,6 +247,9 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
         for i in range(len(kids)):
             for j in range(i + 1, len(kids)):
                 a, b = concepts[kids[i]], concepts[kids[j]]
+                sa, sb = syn_of[a], syn_of[b]
+                if wn_related(sa, sb) or is_person_role(sa) or is_person_role(sb):
+                    continue
                 if vg_cooc is not None and vg_counts is not None:
                     ca, cb = vg_counts.get(a, 0), vg_counts.get(b, 0)
                     if min(ca, cb) < 5:
