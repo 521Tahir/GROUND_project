@@ -1,0 +1,168 @@
+"""Benchmark adapters — FROZEN under R3 after E02 sign-off.
+
+Uniform record schema:
+  {id, image, question, prompt, kind, options?, gold_idx?, gold?, golds?,
+   split_tag?}
+kind ∈ {yesno, mc, open_exact, open_vqa, open_relaxed}
+
+Subset selection is seed-shuffled and deterministic; the full available
+evaluation split is used when n is None.
+"""
+from __future__ import annotations
+
+import ast
+import random
+from typing import Dict, Iterator, List, Optional
+
+LETTERS = "ABCDEFGHIJ"
+
+
+def _mc_prompt(question: str, options: List[str], context: str = "") -> str:
+    opts = "\n".join(f"{LETTERS[i]}. {o}" for i, o in enumerate(options))
+    head = (context.strip() + "\n") if context else ""
+    return (f"{head}{question}\n{opts}\n"
+            f"Answer with the option's letter from the given choices directly.")
+
+
+def _subset(n_total: int, n: Optional[int], seed: int) -> List[int]:
+    idx = list(range(n_total))
+    random.Random(seed).shuffle(idx)
+    return sorted(idx[: n or n_total])
+
+
+def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
+                   ) -> List[Dict]:
+    import datasets as hf
+    out: List[Dict] = []
+
+    if name == "pope":
+        ds = hf.load_dataset("lmms-lab/POPE", split="test")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            out.append(dict(
+                id=f"pope/{i}", image=r["image"],
+                question=r["question"],
+                prompt=r["question"].strip() +
+                       " Answer the question using a single word or phrase.",
+                kind="yesno", gold=r["answer"].strip().lower() == "yes",
+                split_tag=r.get("category", "unknown")))   # rand/pop/adv
+
+    elif name == "gqa":
+        ds = hf.load_dataset("vikhyatk/gqa", split="val_balanced")
+        idxs = _subset(len(ds), n, seed)
+        for i in idxs:
+            r = ds[i]
+            qa = r.get("qa", [])
+            if not qa:
+                continue
+            q = qa[0]
+            out.append(dict(
+                id=f"gqa/{i}", image=r["image"], question=q["question"],
+                prompt=q["question"].strip() +
+                       "\nAnswer the question using a single word or phrase.",
+                kind="open_exact", gold=q["answer"]))
+
+    elif name == "scienceqa":
+        ds = hf.load_dataset("lmms-lab/ScienceQA-IMG", split="test")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            options = list(r["choices"])
+            gold_idx = int(r["answer"])
+            hint = r.get("hint") or ""
+            out.append(dict(
+                id=f"scienceqa/{i}", image=r["image"], question=r["question"],
+                prompt=_mc_prompt(r["question"], options, hint),
+                kind="mc", options=options, gold_idx=gold_idx))
+
+    elif name == "mmmu":
+        ds = hf.load_dataset("lmms-lab/MMMU", split="validation")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            try:
+                options = r["options"]
+                if isinstance(options, str):
+                    options = ast.literal_eval(options)
+            except Exception:
+                continue
+            if not isinstance(options, list) or not options \
+                    or len(options) > len(LETTERS):
+                continue
+            ans = str(r["answer"]).strip().upper()
+            if len(ans) != 1 or ans not in LETTERS[: len(options)]:
+                continue
+            img = None
+            for k in ("image_1", "image"):
+                if r.get(k) is not None:
+                    img = r[k]
+                    break
+            if img is None:
+                continue
+            q = r["question"].replace("<image 1>", "").strip()
+            out.append(dict(
+                id=f"mmmu/{i}", image=img, question=q,
+                prompt=_mc_prompt(q, [str(o) for o in options]),
+                kind="mc", options=[str(o) for o in options],
+                gold_idx=ord(ans) - ord("A")))
+
+    elif name == "aokvqa":
+        ds = hf.load_dataset("HuggingFaceM4/A-OKVQA", split="validation")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            options = list(r["choices"])
+            out.append(dict(
+                id=f"aokvqa/{i}", image=r["image"], question=r["question"],
+                prompt=_mc_prompt(r["question"], options),
+                kind="mc", options=options,
+                gold_idx=int(r["correct_choice_idx"])))
+
+    elif name == "okvqa":
+        ds = hf.load_dataset("Multimodal-Fatima/OK-VQA_train", split="train")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            golds = r.get("answers") or []
+            if isinstance(golds, str):
+                golds = [golds]
+            if not golds and r.get("answer"):
+                golds = [r["answer"]] * 3
+            out.append(dict(
+                id=f"okvqa/{i}", image=r["image"], question=r["question"],
+                prompt=r["question"].strip() +
+                       "\nAnswer the question using a single word or phrase.",
+                kind="open_vqa", golds=[str(g) for g in golds]))
+
+    elif name == "muslr":
+        ds = hf.load_dataset("Aiden0526/MuSLR", split="train")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            ctx = str(r.get("full_context") or "").strip()
+            q = str(r["question"]).strip()
+            choices = r.get("choices") or []
+            if isinstance(choices, str):
+                try:
+                    choices = ast.literal_eval(choices)
+                except Exception:
+                    choices = []
+            ans = str(r["answer"]).strip()
+            if choices:
+                gi = None
+                if len(ans) == 1 and ans.upper() in LETTERS[: len(choices)]:
+                    gi = ord(ans.upper()) - ord("A")
+                elif ans in choices:
+                    gi = choices.index(ans)
+                if gi is None:
+                    continue
+                out.append(dict(
+                    id=f"muslr/{i}", image=r["image"], question=q,
+                    prompt=_mc_prompt(q, [str(c) for c in choices], ctx),
+                    kind="mc", options=[str(c) for c in choices], gold_idx=gi,
+                    split_tag=f"depth{r.get('depth', -1)}"))
+            else:
+                out.append(dict(
+                    id=f"muslr/{i}", image=r["image"], question=q,
+                    prompt=(ctx + "\n" if ctx else "") + q +
+                           "\nAnswer with exactly one word: True or False.",
+                    kind="open_relaxed", gold=ans,
+                    split_tag=f"depth{r.get('depth', -1)}"))
+    else:
+        raise ValueError(f"unknown benchmark {name}")
+    return out

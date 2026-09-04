@@ -14,7 +14,10 @@ export GROUND_QUEUE="$GROUND_CEPH/queue"
 
 # DECISION: keep the already-populated HF cache in ~/.cache/huggingface.
 # All benchmark datasets + backbone checkpoints are cached there (MuSLR alone
-# took hours through IP rate limits). Do NOT re-point HF_HOME.
+# took hours through IP rate limits). Pin it EXPLICITLY — a stale scaffold
+# export of HF_HOME=/ceph_data/tahir_ahmad/... may linger in session envs.
+export HF_HOME="$HOME/.cache/huggingface"
+unset HF_DATASETS_CACHE
 export TORCH_HOME="$GROUND_DATA/torch"
 export TRITON_CACHE_DIR="$GROUND_DATA/triton"
 export WANDB_MODE=offline
