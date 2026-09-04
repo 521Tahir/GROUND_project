@@ -120,7 +120,12 @@ def main():
         for bi, s in enumerate(data):
             try:
                 msgs = [{"role": "user", "content": [
-                    {"type": "image", "image": s["image"]},
+                    {"type": "image", "image": s["image"],
+                     # training-time resolution cap (~≤320 visual tokens):
+                     # native-res images OOM under OMP's create_graph on a
+                     # 48GB card. Eval keeps native resolution (E02 setting).
+                     "min_pixels": 256 * 28 * 28,
+                     "max_pixels": 1280 * 28 * 28},
                     {"type": "text", "text": s["prompt"]}]},
                     {"role": "assistant", "content": s["answer"]}]
                 text = processor.apply_chat_template(msgs, tokenize=False)
@@ -159,8 +164,17 @@ def main():
                 (loss / args.grad_accum).backward()
             except torch.OutOfMemoryError:
                 opt.zero_grad(set_to_none=True)
+                out = enc = labels = loss = None
+                import gc
+                gc.collect()
                 torch.cuda.empty_cache()
-                print(f"  [OOM step {bi}] skipped", flush=True)
+                n_oom = getattr(main, "_n_oom", 0) + 1
+                main._n_oom = n_oom
+                print(f"  [OOM step {bi}] skipped (total {n_oom})", flush=True)
+                if n_oom > 500:
+                    raise SystemExit(
+                        "OOM cascade: >500 skipped steps — training would "
+                        "silently see almost no data; aborting (R6)")
                 continue
             except Exception as e:
                 opt.zero_grad(set_to_none=True)

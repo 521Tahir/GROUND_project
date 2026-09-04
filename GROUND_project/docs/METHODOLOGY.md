@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.3
+**Version:** 2.0.4
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -336,3 +336,11 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   Hooks now count successes/failures, surface the first traceback, and
   stage-2 hard-fails if a wired module never fires (tests:
   test_forward_accepts_bf16_stream).
+
+### 2.0.4 (2026-09-04)
+- **Added** stage-2 training-time image resolution cap for the Qwen backbone:
+  min 256·28², max 1280·28² pixels (≈ ≤320 visual tokens). Native-resolution
+  images OOM under OMP's create_graph autograd on 48 GB (observed: an OOM
+  cascade skipping up to 100% of steps). Evaluation keeps native resolution —
+  the E02-validated setting. Stage-2 now aborts after 500 skipped-OOM steps
+  instead of silently training on almost no data (R6).
