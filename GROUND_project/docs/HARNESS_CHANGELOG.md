@@ -39,3 +39,14 @@ when they were made.
   per-type means over the fixed 96-question order). JUDGE DEVIATION → see
   DECISIONS ADR-003.
 Both additive; applied to every method identically.
+
+## 2026-09-04 — GQA split corrected: val_balanced → testdev_balanced (during E02)
+- Observed: GQA inflated for every model vs published refs (LLaVA-1.5 72.7 vs
+  62.0 official; InternVL2.5 75.1 over sanity band). POPE/MMMU cells passed
+  simultaneously, isolating the fault to the GQA loader, not parsing.
+- Cause: loader used vikhyatk/gqa val_balanced; every published number is on
+  testdev_balanced, and val runs ~10 pts hot for models trained on GQA train.
+- Fix: lmms-lab/GQA testdev_balanced (12,578 q / 398 img) for ALL methods.
+  Superseded val_balanced artifacts preserved unedited under
+  $GROUND_RESULTS/E02/_superseded_gqa_val_balanced/ (R2); all GQA runs
+  resubmitted. Discovered and fixed before any GROUND v2 score existed.

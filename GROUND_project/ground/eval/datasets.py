@@ -48,19 +48,22 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 split_tag=r.get("category", "unknown")))   # rand/pop/adv
 
     elif name == "gqa":
-        ds = hf.load_dataset("vikhyatk/gqa", split="val_balanced")
-        idxs = _subset(len(ds), n, seed)
-        for i in idxs:
-            r = ds[i]
-            qa = r.get("qa", [])
-            if not qa:
-                continue
-            q = qa[0]
+        # official reporting split: testdev_balanced (val_balanced runs ~10
+        # points hot for models trained on GQA train — see HARNESS_CHANGELOG
+        # 2026-09-04, found during E02 before any GROUND v2 score existed)
+        ins = hf.load_dataset("lmms-lab/GQA", "testdev_balanced_instructions",
+                              split="testdev")
+        ims = hf.load_dataset("lmms-lab/GQA", "testdev_balanced_images",
+                              split="testdev")
+        img_of = {r["id"]: r["image"] for r in ims}
+        for i in _subset(len(ins), n, seed):
+            r = ins[i]
             out.append(dict(
-                id=f"gqa/{i}", image=r["image"], question=q["question"],
-                prompt=q["question"].strip() +
+                id=f"gqa/{r['id']}", image=img_of[r["imageId"]],
+                question=r["question"],
+                prompt=r["question"].strip() +
                        "\nAnswer the question using a single word or phrase.",
-                kind="open_exact", gold=q["answer"]))
+                kind="open_exact", gold=r["answer"]))
 
     elif name == "scienceqa":
         ds = hf.load_dataset("lmms-lab/ScienceQA-IMG", split="test")
