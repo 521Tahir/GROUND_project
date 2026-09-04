@@ -212,7 +212,8 @@ def main():
                 opt.step(); opt.zero_grad(set_to_none=True); sched.step()
                 gstep += 1
                 if gstep % 20 == 0:
-                    gate = gm._ctx.get("last_gate", -1)
+                    gate = float(gm.omp.gate_running_mean) \
+                        if gm.omp is not None else -1.0
                     print(f"ep{ep} step{gstep:5d} loss={float(loss):.4f} "
                           f"gate={gate:.3f} {time.time()-t0:.0f}s", flush=True)
 
