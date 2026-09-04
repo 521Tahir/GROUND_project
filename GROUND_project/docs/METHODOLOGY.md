@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.4
+**Version:** 2.0.5
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -344,3 +344,13 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   cascade skipping up to 100% of steps). Evaluation keeps native resolution —
   the E02-validated setting. Stage-2 now aborts after 500 skipped-OOM steps
   instead of silently training on almost no data (R6).
+
+### 2.0.5 (2026-09-04)
+- **Fixed** L_ground scale: Eq. box-energy sums d_E=128 dimensions, so the
+  raw term sat at O(500) against L_task ≈ O(1) and β_g=0.3 let grounding
+  dominate concept-bearing samples ~100×. L_ground now uses the per-dimension
+  mean (÷ d_E); β_g=0.3 unchanged and now meaningful.
+- **Added** stage-2 skip of samples with encoded length T > 900 (~2-3% of the
+  mixture, uniform across seeds): rare long samples spiked peak allocation
+  ~+4 GB each and drove allocator fragmentation to the 48 GB ceiling over
+  ~400 steps (the seed-0 OOM cascade after per-image caps were in place).

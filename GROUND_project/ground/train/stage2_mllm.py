@@ -138,6 +138,12 @@ def main():
                 imgs, _ = process_vision_info(msgs)
                 enc = processor(text=[text], images=imgs, padding=True,
                                 return_tensors="pt").to(device)
+                if enc["input_ids"].shape[1] > 900:
+                    # rare long samples (T≈1000+) spike peak alloc ~+4 GB
+                    # and drive allocator fragmentation to the 48 GB
+                    # ceiling over ~400 steps (the s0 cascade); ~2-3% of
+                    # data, skipped uniformly for every seed
+                    continue
                 labels = enc["input_ids"].clone()
                 # mask everything before the assistant answer
                 ans_ids = gm.tok.encode(s["answer"],
@@ -151,9 +157,14 @@ def main():
                     from ..geometry import boxes as B
                     x = gm._ctx["last_x"].float()
                     cid = torch.tensor(cids[:1], device=device)
+                    # per-dim mean: raw box energy sums 128 dims and lands
+                    # ~O(500) vs L_task ~O(1), so β_g=0.3 made L_ground
+                    # dominate ~100x on concept-bearing samples (probe:
+                    # lg 278-562). METHODOLOGY 2.0.5.
                     lg = B.box_energy(x, gm.manifold.cen[cid].float(),
                                       gm.manifold.off[cid].float(),
-                                      tau=gm.manifold.tau_box).mean()
+                                      tau=gm.manifold.tau_box).mean() \
+                        / gm.manifold.d_e
                     loss = loss + LOSS_W["ground"] * lg.to(loss.dtype)
                 # ε geometry maintenance (after unfreeze)
                 if ep >= args.freeze_geo_epochs and len(ax["sub"]):
