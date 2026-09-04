@@ -17,7 +17,7 @@ is not done.
 |---|---|---|---|---|---|---|---|---|
 | E00 | Migrate v1 code to METHODOLOGY v2.0.0 | — | — | P0 | RUNNING | — | | geometry+modules+ontology+stage1 done; models/eval/train-stage2 pending |
 | E00b | Test suite green (incl. R6 gradient tests, leakage, certificate soundness) | — | — | P0 | DONE | E00 | pytest 27 green | R6 catches v1 underflow; certificate agrees with symbolic reasoner on 1k-point sweep |
-| E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | RUNNING | E00 | e01_build | 30k concepts, 31.6k sub/21.0k disj/8.4k role (CN weight≥2); VG rebuild + manual audit pending |
+| E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | DONE | E00 | e01_vg_rebuild | 30k concepts (VG-freq ranked), 31.7k sub / 5.5k disj (VG θ_dj-filtered) / 10.4k role; WN+VG+CN; audit sample exported — MANUAL AUDIT PENDING (Tahir) |
 | E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×3 | P0 | RUNNING | E01 | geometry_s0 | s0 GATE PASSED fid=0.987 (sub .974/disj 1.0/role .96); seeds 1-4 pending |
 | **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | TODO | E00b | | |
 

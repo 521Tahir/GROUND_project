@@ -55,3 +55,12 @@ validation. E02 blocks everything downstream.
   (internvl needs the pinned tf<4.50 env — recreate durable venv under
   $GROUND_CEPH/envs).
 - Then Phase 2 register execution via gpu_queue.
+
+## BLOCKED
+- E01 disjointness audit: 500-pair sample at
+  $GROUND_DATA/ontology/disjointness_audit_sample.json needs HUMAN review
+  (precision ≥ 0.9 gate before headline runs). Tahir: mark each pair
+  correct/incorrect. I will run a model-based pre-screen meanwhile, but the
+  manuscript requires a manual number for Table I.
+- GPU contention: all of 5–9 occupied by other users' 40–46 GB jobs since
+  ~08:30. Watcher armed; E02+ fire on first free GPU.

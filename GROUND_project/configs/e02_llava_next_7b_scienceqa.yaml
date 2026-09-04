@@ -1,0 +1,7 @@
+exp: E02
+model: llava_next_7b
+benchmark: scienceqa
+n: 1000
+seed: 0
+max_new_tokens: 32
+cmd: python -m ground.eval.harness --model llava_next_7b --benchmark scienceqa --n 1000 --seed 0 --exp E02
