@@ -30,3 +30,12 @@ outputs/**/logs/
 *.bak
 *.bak2
 *.bak3
+
+# v2 migration additions
+outputs/
+logs/
+data/datasets/
+data/raw/
+paper_figures/assets/
+*.tar.gz
+1.pdf

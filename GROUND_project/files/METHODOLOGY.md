@@ -1,0 +1,298 @@
+# GROUND — Methodology Specification
+
+**Version:** 2.0.0
+**Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
+**Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
+equation, a module's behaviour, a default hyperparameter — must update this file in the same
+commit, bump the version, and add a Changelog entry. Semantic versioning:
+
+- **major** — a module is added, removed, or fundamentally redefined
+- **minor** — an equation or loss changes form
+- **patch** — a default value, threshold, or clarification changes
+
+---
+
+## 1. Notation
+
+| Symbol | Meaning |
+|---|---|
+| `O = (T, A)` | ontology: T-Box (terminology) and A-Box (assertions) |
+| `C, D` | atomic concepts; `r` a role |
+| `B(C) = (cen, off)` | Euclidean box: centre and non-negative half-extent |
+| `L_C, U_C` | box corners, `cen ∓ off` |
+| `u_C ∈ D^{d_H}_{c}` | hyperbolic embedding, Poincaré ball of curvature `−c` |
+| `h_t` | decoder hidden state at step `t` |
+| `r_t` | top-`k` concept routing distribution over the ontology |
+| `p_j` | top-`m` concept posterior of visual token `j` |
+| `ξ_t = (x_t, z_t)` | projection of `h_t` into the product manifold |
+| `φ(C) ∈ R^r` | rank-`r` concept signature |
+| `m` | certificate margin |
+
+---
+
+## 2. Ontology construction
+
+Sources: **WordNet** (taxonomic spine), **Visual Genome** (visually realizable concepts,
+role signatures), **ConceptNet** (relational breadth, disjointness candidates).
+
+Axiom forms: `C ⊑ D`, `C ⊓ D ⊑ ⊥`, `C ⊑ ∃r.D`, `∃r.⊤ ⊑ C` (domain), `⊤ ⊑ ∀r.D` (range).
+
+**Disjointness derivation.** No source states disjointness explicitly. Candidates are
+sibling concepts under a shared parent whose Visual Genome co-occurrence *within a single
+object instance* falls below threshold `θ_dj`. This is the least reliable axiom class in the
+system and directly bounds what the constraints can achieve. A 500-pair manual audit
+measures its precision; report the number in Table I. If precision is below ~0.9, raise
+`θ_dj` and re-audit before training — a wrong disjointness axiom actively harms the model.
+
+**Normalization and validation.** Convert to EL++ normal form; run an OWL-EL reasoner; drop
+axioms participating in a detected inconsistency; report the count.
+
+**Holdout (rule: created before any training touches the ontology).** Stratified 20% of
+axioms — including *entire* disjointness families and role signatures, not a random scatter —
+is withheld from every stage: geometry fitting, routing, gating, decoding, and the training
+T-Box. It is used only to compute `OCR-held`. A random per-axiom holdout would leak through
+transitive closure and is not acceptable.
+
+---
+
+## 3. Product-manifold representation
+
+```
+M = R^{d_E} × D^{d_H}_{c}
+```
+
+Euclidean factor: Boolean structure (conjunction, disjointness, roles) as region operations.
+Hyperbolic factor: taxonomic subsumption at low distortion.
+
+### 3.1 Box membership — Eq. (2)
+
+```
+E_box(x, C) = Σ_i softplus_τ( |x_i − cen_i(C)| − off_i(C) )
+```
+
+### 3.2 Subsumption — Eq. (3)
+
+```
+ℓ_⊑(C, D) = Σ_i [ ReLU(L_{D,i} − L_{C,i}) + ReLU(U_{C,i} − U_{D,i}) ]
+```
+
+### 3.3 Disjointness — Eq. (4)  ⚠️ **corrected from v1**
+
+```
+ℓ_⊥(C, D) = softplus( Σ_i log softplus_τ( min(U_{C,i},U_{D,i}) − max(L_{C,i},L_{D,i}) ) − log V_min )
+```
+
+The v1 form multiplied per-dimension softplus overlaps. Because softplus is strictly
+positive, that product never reaches zero even for genuinely disjoint boxes, and a product of
+`d_E ≈ 64` sub-unit terms underflows in reduced precision — driving the gradient to zero
+exactly where separation should be enforced. The disjointness constraint was therefore
+inactive after the first epoch. Summing logarithms is numerically stable in high dimension.
+
+**Required test (R6):** assert non-zero gradient on a synthetic overlapping pair, at bf16 and
+the deployed `d_E`.
+
+### 3.4 Roles — Eq. (5)
+
+```
+ℓ_role(C, r, D) = ℓ_⊑( B(C) ⊕ b_r , B(D) )
+B(C) ⊕ b_r := ( cen(C) + b_r , off(C) )
+```
+
+`⊕` translates the centre by a learned role bump and preserves extent (dual-box EL++, Box²EL).
+Domain and range restrictions are the two directional specializations.
+
+### 3.5 Mixed-curvature cones — Eq. (6)–(7)
+
+```
+d_c(u,v)   = (2/√c) · artanh( √c · ||(−u) ⊕_c v|| )
+exp^c_0(w) = tanh(√c ||w||) · w / (√c ||w||)
+ψ(C)       = arcsin( K (1 − ||u_C||²) / ||u_C|| )
+ℓ_cone(C,D) = max( 0, Ξ(u_D, u_C) − ψ(D) )
+```
+
+**Per-subtree curvature (new in v2).** The taxonomy is partitioned into `S` subtrees at a
+fixed depth; each carries a learnable `c_s = softplus(γ_s)` optimized jointly with the
+embeddings. Rationale: δ-hyperbolicity varies sharply across WordNet — densely branching
+artifact hierarchies admit far more negative optimal curvature than shallow colour or
+material regions, so a single global curvature is suboptimal for a heterogeneous taxonomy.
+Cross-subtree distances are computed after mapping both endpoints to a shared reference
+curvature via `log`/`exp` maps.
+
+Use **RiemannianAdam** (`geoopt`) for hyperbolic parameters. Plain Adam on Poincaré
+coordinates is incorrect and will drift points toward the boundary.
+
+---
+
+## 4. Ontological Manifold Projection (OMP)
+
+```
+r_t   = softmax_{top-k}( W_r h_t / τ_r )                              (8)
+ξ_t   = ( W_E h_t , exp^c_0(W_H h_t) )                                (9)
+E_O   = Σ_C r_t[C] E_box(x_t,C) + Σ_{α ∈ A_t} w_α ℓ_α(ξ_t)            (10)
+ξ̃_t   = R_{ξ_t}( −η ∇^R_ξ E_O(ξ_t) )                                  (11)
+h^out = h_t + g_t ⊙ W_b [ x̃_t ; log^c_0(z̃_t) ],  g_t = σ(W_g h_t)     (12)
+```
+
+`A_t` contains only axioms incident to the routed concepts — size `O(k·ā)`, independent of
+total concept count. `∇^R` is the Riemannian gradient (Euclidean gradient rescaled by the
+inverse metric on the hyperbolic factor).
+
+**Terminology.** Eq. (11) is a *proximal-descent step*, one descent iteration — not a proximal
+operator, which would be the exact minimizer of the Moreau envelope. v1 conflated these. The
+certificate in §7 is conditioned on the post-correction point, not on exact axiom satisfaction.
+
+**The gate is load-bearing.** It lets the model attenuate the correction when visual evidence
+is strong and routing is uncertain, preventing a mis-routed concept from overwriting correct
+perceptual content. **Monitor `mean(g_t)` during training**: if it saturates near 0, the
+ontology is contributing nothing and any measured gain comes from elsewhere; if near 1, OMP
+may be overriding perception. Log it every run.
+
+---
+
+## 5. Sparse Axiom-Gated Cross-modal Attention (AGCA)
+
+```
+B_tj  = λ Σ_{a,b} r_t[C_a] p_j[C_b] κ(C_a,C_b)                        (13)
+α_tj  = softmax_j( s_tj + B_tj )
+κ(C_a,C_b) = tanh( ρ·ov − σ·dj − ζ·ang )                              (14)
+κ(C_a,C_b) ≈ tanh( ⟨ φ(C_a), φ(C_b) ⟩ ),  φ(C) ∈ R^r                  (15)
+```
+
+⚠️ **corrected from v1.** Written literally, (13) needs a dense `K ∈ R^{N×N}`. At `N` of
+10⁴–10⁵ that is 10⁸–10¹⁰ entries — not implementable, and the largest scalability objection to
+ontology-gated attention. Two fixes, both active:
+
+1. **Sparsity.** `r_t` keeps `k` entries and `p_j` keeps `m`, so the double sum touches `km ≪ N²`
+   pairs. Required entries of `K` are *gathered*, never materialized.
+2. **Rank-`r` signatures.** `φ` is precomputed once offline from the compiled geometry, giving
+   `B_tj = λ ⟨ Φᵀr_t , Φᵀp_j ⟩` at `O(r)` per query–key pair.
+
+Total cost `O(T_t T_v r + (T_t k + T_v m) r)` — linear in `r`, independent of `N`.
+Both exact-sparse and rank-`r` paths stay in the codebase; E12 reports the approximation error.
+
+---
+
+## 6. Bucketed Consistency-Regularized Decoding (CRD)
+
+```
+V(w)   = Σ_{α ∈ Ax(C_w, C_{<t})} ( 1 − truth_α )                      (16)
+π′(w)  = π(w) exp(−β_t V(w)) / Σ_{w′} π(w′) exp(−β_t V(w′))           (17)
+β_t    = β₀ · min( 1, H(π_t) / H₀ )                                   (18)
+```
+
+Fuzzy semantics: `μ_C = exp(−E_box)`; conjunction and implication via product t-norm and its
+residuum; disjointness as `1 − μ_C·μ_D`.
+
+⚠️ **corrected from v1.** Two changes make (17) deployable:
+
+- **Concept bucketing.** The map `w ↦ C_w` is static and many-to-one, so `V` is computed once
+  per bucket per step and broadcast. Per-step cost `O(B·ā)` with `B ≈ 10³` active buckets —
+  independent of `|V|`. Tokens outside the concept lexicon get `V = 0`. v1 evaluated every
+  token in a 32k–150k vocabulary at every step with no bound.
+- **Entropy-gated `β`.** A fixed `β` penalizes confident and uncertain steps alike, distorting
+  already-correct high-confidence predictions and inflating ECE. (18) asserts the constraint
+  when the decoder is uncertain and relaxes it when confident. This is the mechanism expected
+  to produce the calibration gain; ablated in Table X.
+
+CRD requires **no additional forward pass** — it reuses cached concept regions and the routed
+prefix concepts from OMP.
+
+---
+
+## 7. Soundness certificate and CCR
+
+**Proposition 1 (one-sided soundness).** Let `T` be an EL T-Box whose subsumption and
+disjointness axioms are exactly satisfied by the compiled boxes (`ℓ_⊑ = 0` for every `C ⊑ D`;
+`B(C) ∩ B(D) = ∅` for every declared disjoint pair). If a projected point `x̃_t` satisfies
+`L_C + m·1 ≤ x̃_t ≤ U_C − m·1` for some concept `C` and margin `m > 0`, then the assertion
+`a : C` is consistent with `T`; `a : D` is entailed for every `D` with `C ⊑ D` in the
+transitive closure; and `a : D′` is refuted for every `D′` disjoint from `C`.
+
+Sufficient, not necessary — an assertion may be consistent without meeting the margin.
+Hence `CCR ≤ OCR`, and the gap measures how much apparent consistency is *verified* rather
+than merely observed.
+
+```
+CCR = #{generations whose every concept assertion satisfies the margin} / #{all generations}
+```
+
+**Geometric fidelity** — the fraction of compiled axioms exactly satisfied by the trained
+geometry — is the precondition. **The certificate is vacuous without it.** Report it in every
+table caption that reports CCR. Stage 2 does not begin until fidelity ≥ 0.95 (hard gate).
+
+---
+
+## 8. Training
+
+**Stage 1 — geometry only:**
+```
+L_geo = α₁ L_⊑ + α₂ L_⊥ + α₃ L_role + δ L_cone + ν L_neg
+```
+`L_neg` (negative sampling over non-axiom pairs) prevents the degenerate solution in which all
+boxes expand to cover the space. **Without it the geometry collapses** and every downstream
+constraint becomes trivially satisfiable.
+
+**Stage 2 — MLLM adaptation:**
+```
+L = L_task + β_g L_ground + γ L_cons + ε ( L_⊑ + L_⊥ + L_role + L_cone )
+```
+Geometry frozen for the first `E_f` epochs. Joint training from step 0 lets the manifold drift
+to accommodate an unstable router — an instability observed in development.
+
+Defaults live in `CLAUDE.md §3` and `configs/default.yaml`; those three must agree.
+
+---
+
+## 9. Metrics
+
+| Metric | Definition | Note |
+|---|---|---|
+| `OCR-in` | consistency vs. training T-Box | **circular — never report alone** |
+| `OCR-held` | consistency vs. 20% axiom holdout | **primary consistency metric** |
+| `CCR` | Eq. (19), certified fraction | report the margin `m` used |
+| Geometric fidelity | axioms exactly satisfied by geometry | precondition for CCR |
+| `OVC` | mean violations per generation | |
+| POPE | F1 on rand/pop/**adv** | adv is primary; rand/pop near saturation |
+| CHAIR_s / CHAIR_i | caption hallucination | POPE's yes/no format cannot detect this |
+| AMBER | attribute + relation hallucination | |
+| MMHal | judge score | record judge model and version |
+| ECE / MCE / Brier | calibration | |
+| Concept-F1 | vs. Visual Genome annotations | |
+
+**Violation-extraction integrity.** If baseline `OCR` lands near 99, the extractor is
+under-detecting — most likely by only checking concepts it can confidently parse. That both
+destroys discriminative headroom and contradicts the project's motivating premise. Treat a
+near-ceiling baseline `OCR` as an extractor bug, not a finding.
+
+---
+
+## 10. Statistical protocol
+
+- 5 seeds (`0–4`) for headline tables; 3 for sweeps, stated in the caption.
+- Seed-level mean ± std (run-to-run stability) reported **separately** from example-level
+  paired bootstrap CIs, 10,000 resamples (evidential strength). Never present one as the other.
+- Holm–Bonferroni across all 13 tested hypotheses; report raw and adjusted `p`, plus Cohen's `d`.
+- `Δ` must equal the difference of reported means to 2 dp — enforced by `verify_results.py`.
+- Deterministic baselines run once are reported as `± 0.0` and the comparison explicitly
+  labelled unpaired in seed.
+
+---
+
+## Changelog
+
+### 2.0.0 — initial v2 spec (supersedes the v1 manuscript)
+- **Fixed** disjointness loss: product form → log-volume form (§3.3). The v1 form silently
+  disabled the constraint.
+- **Fixed** AGCA: dense `N×N` → sparse gather + rank-`r` signatures (§5). The v1 form was
+  not implementable at the stated vocabulary size.
+- **Fixed** CRD: full-vocabulary energy → concept bucketing (§6). v1 had no complexity bound.
+- **Added** per-subtree learnable curvature (§3.5).
+- **Added** entropy-gated `β_t` (§6).
+- **Added** Proposition 1, CCR, geometric fidelity gate (§7).
+- **Added** `OCR-held` and the stratified axiom holdout (§2, §9).
+- **Defined** the `⊕` role-bump operator, undefined in v1 (§3.4).
+- **Corrected** terminology: "proximal correction" → "proximal-descent step" (§4).
+- **Raised** defaults: `d_E = d_H` 64 → 128; LoRA rank 16 → 64.
+- **Changed** precision: fp16 → bf16 (root cause of the underflow).
+
+<!-- Append new versions above this line. Never rewrite history. -->

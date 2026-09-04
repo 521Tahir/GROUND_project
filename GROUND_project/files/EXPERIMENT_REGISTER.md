@@ -1,0 +1,87 @@
+# GROUND — Experiment Register
+
+The task state machine for `/goal`. **This file is the source of truth for what is done.**
+Update it in the same commit as the work it describes.
+
+States: `TODO` · `RUNNING` · `DONE` · `BLOCKED` · `FAILED`
+Priority: `P0` required for submission · `P1` strongly strengthens acceptance · `P2` optional
+
+When marking `DONE`, fill **Run IDs** and **Finding** (one line). A `DONE` row with no run IDs
+is not done.
+
+---
+
+## Phase 1 — Foundations (blocking)
+
+| ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
+|---|---|---|---|---|---|---|---|---|
+| E00 | Migrate v1 code to METHODOLOGY v2.0.0 | — | — | P0 | TODO | — | | |
+| E00b | Test suite green (incl. R6 gradient tests, leakage, certificate soundness) | — | — | P0 | TODO | E00 | | |
+| E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | TODO | E00 | | |
+| E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×3 | P0 | TODO | E01 | | |
+| **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | TODO | E00b | | |
+
+> **E02 blocks everything.** The v1 draft reported MMMU 15.6 / 19.5 for LLaVA-1.5 / LLaVA-NeXT,
+> below chance on a 4-option benchmark. That is an answer-parsing or option-shuffling bug.
+> Fix it before spending a single GPU-hour on Phase 2 — every downstream number inherits it.
+
+## Phase 2 — Main results
+
+| ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
+|---|---|---|---|---|---|---|---|---|
+| E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal | Table III | 12×5 | P0 | TODO | E02,E01b | | |
+| E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | TODO | E02,E01b | | |
+| E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | TODO | E02,E01b | | |
+| E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | TODO | E03 | | |
+
+## Phase 3 — Ablations and controls
+
+| ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
+|---|---|---|---|---|---|---|---|---|
+| **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | TODO | E03 | | |
+| E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | TODO | E01b | | |
+| E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | TODO | E03 | | |
+| E10 | Hyperparameter sweeps: λ, β₀, β-schedule, k, m, r, dims | Table X, Fig. 5 | ~30×3 | P0 | TODO | E03 | | |
+
+> **E07 is the paper's load-bearing experiment.** The shuffled- and random-ontology rows hold
+> parameters and architecture fixed while destroying semantic content. The gap between full
+> GROUND and the shuffled control — not the gap to the raw backbone — is the correct measure
+> of the central claim. If that gap is small, the method does not yet work; stop optimizing
+> and return to the geometry.
+
+## Phase 4 — Efficiency and scaling
+
+| ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
+|---|---|---|---|---|---|---|---|---|
+| E11 | Cost profile: prefill, decode ms/tok, tokens/s, peak mem, TFLOPs, vs VCD/OPERA/post-hoc | Table XI | 9×3 | P0 | TODO | E03 | | |
+| E12 | Ontology-scale sweep 1k–100k; dense vs sparse-gather vs rank-r; κ approx. error | Table XII, Fig. 6 | 5×3 | P0 | TODO | E01b | | |
+
+## Phase 5 — Analysis
+
+| ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
+|---|---|---|---|---|---|---|---|---|
+| E13 | Bootstrap + Holm–Bonferroni + Cohen's d; Δ arithmetic check | Table XIII | analysis | P0 | TODO | E03–E05 | | |
+| E14 | MuSLR accuracy by reasoning depth | Table XIV | from E04 | P1 | TODO | E04 | | |
+| E15 | Router quality: learned / oracle / random; headroom | Table XV | 3×5 | P1 | TODO | E03 | | |
+| E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | TODO | E03 | | |
+| E17 | Reliability diagrams; AGCA attention-mass and entropy analysis | Figs. 7, 9 | from logs | P1 | TODO | E05 | | |
+| E18 | Qualitative panel with axiom attribution, incl. ≥1 failure case | Fig. 10 | manual | P1 | TODO | E03 | | |
+| E19 | Cross-domain transfer: VQA-RAD, SLAKE, UMLS subset | Table XVII | 3×5 | P2 | TODO | E06 | | |
+
+---
+
+## Budget
+
+~400 P0 runs across 5 GPUs. Economies that weaken nothing:
+
+- Sweeps (E10, E12) at 3 seeds; headline tables at 5.
+- **All inference-time sweeps share one trained checkpoint** — `λ`, `β₀`, `r`, `m`, certificate
+  margin require no retraining. This is the single largest saving available.
+- Stage-1 geometry trained once per ontology config, reused across backbones.
+- Run E11 cost profiling on an otherwise idle GPU — contended measurements are meaningless.
+
+## Deficit list (populated by `/goal` Phase 4)
+
+| Metric | GROUND | Best baseline | Gap | Round | Hypothesis | Outcome |
+|---|---|---|---|---|---|---|
+| _(empty until E03–E05 complete)_ | | | | | | |

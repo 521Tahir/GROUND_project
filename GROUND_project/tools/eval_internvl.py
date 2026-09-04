@@ -68,6 +68,8 @@ def main():
     ap.add_argument("--model", default="OpenGVLab/InternVL2_5-8B")
     ap.add_argument("--method", default="internvl2_5")
     ap.add_argument("--split", default="test")
+    ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--out-root", default="outputs/table2_full/results")
     args = ap.parse_args()
 
     sys.path.insert(0, "src")
@@ -83,12 +85,23 @@ def main():
     ont = OntologyStore.load(cfg["ontology_path"])
     model = AutoModel.from_pretrained(args.model, torch_dtype=torch.bfloat16, trust_remote_code=True,
                                       low_cpu_mem_usage=True).eval().cuda()
+    # Compat: transformers>=4.50 moved generate() to GenerationMixin; the old
+    # InternVL remote code's InternLM2ForCausalLM no longer inherits it.
+    from transformers.generation.utils import GenerationMixin
+    _lm = model.language_model
+    if not hasattr(_lm, "generate"):
+        _LM = type(_lm)
+        _lm.__class__ = type("Patched" + _LM.__name__, (_LM, GenerationMixin), {})
+        print("[compat] injected GenerationMixin into", _LM.__name__, flush=True)
+    if getattr(_lm, "generation_config", None) is None:
+        from transformers import GenerationConfig
+        _lm.generation_config = GenerationConfig.from_model_config(_lm.config)
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True, use_fast=False)
     ds = build_datasets(cfg, split_kind=args.split)
     mnt = int(cfg["training"].get("max_new_tokens_eval", 32))
-    out_dir = Path(f"outputs/table2_full/results/{args.method}")
+    out_dir = Path(args.out_root) / args.method
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / "seed_13_test.jsonl"
+    out = out_dir / f"seed_{args.seed}_test.jsonl"
     if out.exists():
         out.unlink()
     print(f"[internvl] N={len(ds)} model={args.model}", flush=True)
@@ -101,13 +114,13 @@ def main():
             resp = model.chat(tok, pv, "<image>\n" + s.prompt, gen)
         except Exception as e:
             resp = ""
-        append_jsonl({"method": args.method, "seed": 13, "dataset": s.dataset,
+        append_jsonl({"method": args.method, "seed": args.seed, "dataset": s.dataset,
                       "task_type": s.task_type, "sample_id": s.sample_id, "prompt": s.prompt,
                       "answer": s.answer, "prediction": str(resp).strip(), "confidence": None}, out)
         if i % 200 == 0:
             print(f"  {i}/{len(ds)} ({(time.time()-t0)/60:.1f} min)", flush=True)
     metrics = aggregate_predictions(read_jsonl(out), store=ont)
-    write_json(metrics, out_dir / "seed_13_test_metrics.json")
+    write_json(metrics, out_dir / f"seed_{args.seed}_test_metrics.json")
     print(f"[internvl] done. overall_acc={metrics.get('overall_accuracy',0)*100:.1f}", flush=True)
     for d, m in metrics.get("datasets", {}).items():
         print(f"  {d:16s} acc={m.get('accuracy',0)*100:.1f} f1={m.get('f1',0)*100:.1f}", flush=True)

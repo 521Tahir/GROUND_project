@@ -243,12 +243,23 @@ class HFDatasetWrapper(Dataset[VQASample]):
             ds = ds.select(idx)
         else:
             total = len(ds)
-            start = min(int(offset), total)
-            if max_samples is not None:
-                end = min(start + int(max_samples), total)
+            import os as _os
+            import numpy as _np
+            subset_seed = _os.environ.get("GROUND_EVAL_SUBSET_SEED")
+            if subset_seed is not None and max_samples is not None:
+                # Seed-resampled evaluation subset (multi-seed protocol for
+                # deterministic zero-shot baselines): draw max_samples rows
+                # uniformly from the split instead of the fixed window.
+                rng = _np.random.default_rng(int(subset_seed))
+                idx = sorted(rng.permutation(total)[: int(max_samples)].tolist())
+                ds = ds.select(idx)
             else:
-                end = total
-            ds = ds.select(range(start, end))
+                start = min(int(offset), total)
+                if max_samples is not None:
+                    end = min(start + int(max_samples), total)
+                else:
+                    end = total
+                ds = ds.select(range(start, end))
         self.ds = ds
 
     def __len__(self) -> int:
