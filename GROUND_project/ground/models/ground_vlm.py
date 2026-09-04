@@ -267,3 +267,71 @@ class GroundQwen(nn.Module):
                 params += list(mod.parameters())
         params += [p for p in self.backbone.parameters() if p.requires_grad]
         return params
+
+
+class GroundEval:
+    """Harness-compatible wrapper for a TRAINED GROUND checkpoint dir
+    (ground_modules.pt + lora/). Exposes the same generate(image, prompt,
+    max_new_tokens) interface as models.wrapper.VLM."""
+
+    def __init__(self, ckpt_dir: str, device: str = "cuda:0"):
+        from .wrapper import VLM
+        ckpt = Path(ckpt_dir)
+        blob = torch.load(ckpt / "ground_modules.pt", map_location="cpu")
+        train_cfg = blob["cfg"]
+
+        geo = torch.load(Path(train_cfg["geometry"]) / "geometry.pt",
+                         map_location="cpu")
+        manifold = ProductManifoldOntology(
+            geo["n_concepts"], geo["n_roles"], d_e=geo["d"], d_h=geo["d"],
+            n_subtrees=32,
+            subtree_of=torch.tensor(geo["subtree_of"], dtype=torch.long))
+        manifold.load_state_dict(blob["manifold"])   # trained state
+        manifold = manifold.to(device)
+        tbox = TBox.load(train_cfg["tbox"])
+
+        cfg = GroundConfig(use_omp=not train_cfg.get("no_omp", False),
+                           use_agca=not train_cfg.get("no_agca", False),
+                           use_crd=not train_cfg.get("no_crd", False),
+                           use_lora=not train_cfg.get("no_lora", False),
+                           ontology_mode=train_cfg.get("ontology_mode",
+                                                       "real"),
+                           shuffle_seed=train_cfg.get("seed", 0))
+        base = VLM("qwen2_5_vl_7b", device=device)
+        self.processor = base.processor
+        self.tok = base.tok
+        # ontology_mode was applied at TRAINING time and is baked into the
+        # saved manifold state — do not re-apply at load
+        load_mode, cfg.ontology_mode = cfg.ontology_mode, "real"
+        self.gm = GroundQwen(base.model, base.tok, tbox, manifold, cfg)
+        cfg.ontology_mode = load_mode
+        if cfg.use_omp and "omp" in blob:
+            self.gm.omp.load_state_dict(blob["omp"])
+        if cfg.use_agca and "agca" in blob:
+            self.gm.agca.load_state_dict(blob["agca"])
+            self.gm.vis_router.load_state_dict(blob["vis_router"])
+            self.gm.signatures.load_state_dict(blob["signatures"])
+        if cfg.use_lora:
+            from peft import PeftModel
+            self.gm.backbone = PeftModel.from_pretrained(
+                self.gm.backbone, str(ckpt / "lora"))
+            self.gm.backbone.eval()
+        if cfg.use_crd:
+            self.gm.build_crd(cache_path=ckpt / "crd_buckets.json")
+        self.gm.eval()
+        self.device = device
+
+    def generate(self, image, prompt: str, max_new_tokens: int = 32,
+                 logits_processor=None) -> str:
+        msgs = [{"role": "user", "content": [
+            {"type": "image", "image": image},
+            {"type": "text", "text": prompt}]}]
+        text = self.processor.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True)
+        from qwen_vl_utils import process_vision_info
+        imgs, _ = process_vision_info(msgs)
+        inputs = self.processor(text=[text], images=imgs, padding=True,
+                                return_tensors="pt").to(self.device)
+        out = self.gm.generate(max_new_tokens=max_new_tokens, **inputs)
+        new = out[0, inputs["input_ids"].shape[1]:]
+        return self.tok.decode(new, skip_special_tokens=True).strip()

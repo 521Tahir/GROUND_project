@@ -92,16 +92,26 @@ def main():
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--limit-check", type=int, default=0,
                     help="quick smoke: evaluate only this many examples")
+    ap.add_argument("--method-name", default=None,
+                    help="name used in run_id/manifest (defaults to --model; "
+                         "required for ground:<ckpt> models)")
     args = ap.parse_args()
 
-    from ..models.wrapper import VLM
     t0 = time.time()
     records = load_benchmark(args.benchmark, args.n, args.seed)
     if args.limit_check:
         records = records[: args.limit_check]
-    model = VLM(args.model, device=args.device)
+    if args.model.startswith("ground:"):
+        # trained GROUND checkpoint (LoRA + modules); scoring identical
+        from ..models.ground_vlm import GroundEval
+        model = GroundEval(args.model.split(":", 1)[1], device=args.device)
+        method = args.method_name or "ground"
+    else:
+        from ..models.wrapper import VLM
+        model = VLM(args.model, device=args.device)
+        method = args.method_name or args.model
 
-    run_id = (f"{args.exp}_{args.model}_{args.benchmark}"
+    run_id = (f"{args.exp}_{method}_{args.benchmark}"
               f"_n{len(records)}_s{args.seed}")
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -125,7 +135,8 @@ def main():
 
     metrics, per = score_records(records, preds)
     manifest = {
-        "run_id": run_id, "exp": args.exp, "model": args.model,
+        "run_id": run_id, "exp": args.exp, "model": method,
+        "model_source": args.model,
         "benchmark": args.benchmark, "n": len(records), "seed": args.seed,
         "max_new_tokens": args.max_new_tokens,
         "git": git_state(Path(__file__).resolve().parents[2]),
