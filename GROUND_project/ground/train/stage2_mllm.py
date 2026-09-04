@@ -208,9 +208,15 @@ def main():
                     print(f"ep{ep} step{gstep:5d} loss={float(loss):.4f} "
                           f"gate={gate:.3f} {time.time()-t0:.0f}s", flush=True)
 
+    # R6 terminal guard: a run that skipped its way to the end must not save
+    # a checkpoint and exit 0 (the s0 OOM cascade did exactly that)
+    min_steps = 2 if args.smoke else int(0.5 * total_steps)
+    if gstep < min_steps:
+        raise SystemExit(f"only {gstep}/{total_steps} optimizer steps ran "
+                         f"(min {min_steps}) — refusing to save checkpoint")
     out_dir = Path(args.out); out_dir.mkdir(parents=True, exist_ok=True)
     save = {"manifold": gm.manifold.state_dict(),
-            "cfg": vars(args)}
+            "cfg": vars(args), "optimizer_steps": gstep}
     if gm.omp is not None:
         save["omp"] = gm.omp.state_dict()
         save["gate_running_mean"] = float(gm.omp.gate_running_mean)

@@ -60,7 +60,21 @@ def training_done():
 
 def checkpoint_ok(seed: int) -> bool:
     d = CKPT / f"ground_qwen_s{seed}"
-    return (d / "ground_modules.pt").exists() and (d / "lora").exists()
+    if not ((d / "ground_modules.pt").exists() and (d / "lora").exists()):
+        return False
+    try:
+        import torch
+        blob = torch.load(d / "ground_modules.pt", map_location="cpu")
+        steps = blob.get("optimizer_steps", 0)
+        gate = blob.get("gate_running_mean", 0.0)
+        ok = steps > 100 and 0.01 < gate < 0.99
+        if not ok:
+            print(f"s{seed}: checkpoint REJECTED "
+                  f"(optimizer_steps={steps}, gate={gate})", flush=True)
+        return ok
+    except Exception as e:
+        print(f"s{seed}: checkpoint unreadable: {e}", flush=True)
+        return False
 
 
 def submit_eval_wave():
