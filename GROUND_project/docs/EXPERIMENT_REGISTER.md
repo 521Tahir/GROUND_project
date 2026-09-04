@@ -17,9 +17,9 @@ is not done.
 |---|---|---|---|---|---|---|---|---|
 | E00 | Migrate v1 code to METHODOLOGY v2.0.0 | — | — | P0 | RUNNING | — | | geometry+modules+ontology+stage1 done; models/eval/train-stage2 pending |
 | E00b | Test suite green (incl. R6 gradient tests, leakage, certificate soundness) | — | — | P0 | DONE | E00 | pytest 27 green | R6 catches v1 underflow; certificate agrees with symbolic reasoner on 1k-point sweep |
-| E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | DONE | E00 | e01_vg_rebuild | 30k concepts (VG-freq ranked), 31.7k sub / 5.5k disj (VG θ_dj-filtered) / 10.4k role; WN+VG+CN; audit sample exported — MANUAL AUDIT PENDING (Tahir) |
-| E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×3 | P0 | RUNNING | E01 | geometry_s0 | s0 GATE PASSED fid=0.987 (sub .974/disj 1.0/role .96); seeds 1-4 pending |
-| **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | TODO | E00b | | |
+| E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | DONE | E00 | e01_final rebuild | FINAL: 30k concepts, 31,673 sub / 5,228 disj / 10,353 role (precision filters: wn_related + person-role); pre-screen: both systematic error classes eliminated, est. precision 85–90%, residual gray-zone = broad functional-category siblings (documented; depth-filter remedy prepared if human audit < 0.9) — MANUAL AUDIT PENDING (Tahir) |
+| E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×5 | P0 | RUNNING | E01 | geometry_s0..s4 | s0 GATE PASSED on FINAL T-Box fid=0.966 (prune: sub 5.0%, disj 0.5%, role 5.0% — at cap); seeds 1-4 fitting (CPU) |
+| **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | RUNNING | E00b | E02_* (16 runs) | smoke green (qwen mmmu n=18 acc .50); 16 runs queued on GPUs 5-7; InternVL via tf449 |
 
 > **E02 blocks everything.** The v1 draft reported MMMU 15.6 / 19.5 for LLaVA-1.5 / LLaVA-NeXT,
 > below chance on a 4-option benchmark. That is an answer-parsing or option-shuffling bug.

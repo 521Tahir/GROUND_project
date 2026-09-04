@@ -74,3 +74,17 @@ validation. E02 blocks everything downstream.
 - e01_final refit: role fidelity trajectory much slower than the E01b s0 run
   (0.40 at step 18.8k vs 0.96 final) — expecting HARD GATE FAIL at 20k;
   terminal watcher armed, will diagnose against previous run's hyperparams.
+
+### 2026-09-04 09:25 — E01 FINAL + E01b seeds
+- e01_final GATE PASSED: fid 0.966 post-prune (sub 1267/25352=5.0%, disj
+  22/4183=0.5%, role 414/8284=5.0%; sub+role at cap). tbox_train_pruned +
+  geometry_s0 are the frozen stage-2 inputs.
+- Audit pre-screen on NEW 500-pair sample: subsumption-leak and person-role
+  classes eliminated (heuristic flags remaining are checker over-matching on
+  obscure senses / legitimate antonym pairs). Residual gray-zone class:
+  broad functional-category siblings (covering|weight, structure|sheet),
+  est. precision 85–90%. Filter iteration STOPPED deliberately — remaining
+  pairs are human-judgment calls; depth≥7-on-assigned-synset remedy tested
+  offline (removes 9/15 known-bad, keeps 12/13 known-good, costs 36% of
+  axioms) and held in reserve if Tahir's audit lands < 0.9.
+- E01b seeds 1-4 launched on CPU (pids 68340-3), terminal watcher armed.
