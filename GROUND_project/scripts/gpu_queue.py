@@ -16,6 +16,11 @@ verified, so nothing should ever be launched with a bare `python train.py &`.
     python scripts/gpu_queue.py retry --failed
 """
 import argparse, hashlib, json, os, shlex, signal, subprocess, sys, time
+try:
+    import setproctitle as _spt
+    _spt.setproctitle("Tahir_Code")
+except Exception:
+    pass
 from datetime import datetime, timezone
 from pathlib import Path
 
