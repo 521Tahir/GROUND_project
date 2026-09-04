@@ -180,6 +180,10 @@ def main():
                     loss = loss + LOSS_W["geo"] * lgeo.to(loss.dtype)
                 (loss / args.grad_accum).backward()
                 gm.clear_context()   # don't carry graph refs across samples
+                if bi < 400 and bi % 20 == 0:
+                    print(f"  [mem sample {bi}] alloc="
+                          f"{torch.cuda.memory_allocated()/2**30:.2f}G",
+                          flush=True)
             except torch.OutOfMemoryError as oom_e:
                 if getattr(main, "_n_oom", 0) < 3:
                     print(f"  [OOM detail] {str(oom_e)[:220]}", flush=True)
