@@ -1,0 +1,127 @@
+{
+  "$comment": "GROUND project permissions. Broad autonomy inside the project and Ceph scratch; a short deny list covers the few irreversible actions. Verify key names against your Claude Code version (`claude config`) — the settings schema changes between releases.",
+
+  "permissions": {
+    "defaultMode": "acceptEdits",
+
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "TodoWrite",
+      "Task",
+      "WebSearch",
+      "WebFetch",
+
+      "Bash(source:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pytest:*)",
+      "Bash(torchrun:*)",
+      "Bash(accelerate:*)",
+      "Bash(pip:*)",
+      "Bash(conda:*)",
+      "Bash(uv:*)",
+
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(git stash:*)",
+      "Bash(git restore:*)",
+
+      "Bash(nvidia-smi:*)",
+      "Bash(tmux:*)",
+      "Bash(htop:*)",
+      "Bash(nproc:*)",
+      "Bash(free:*)",
+      "Bash(df:*)",
+      "Bash(du:*)",
+
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(find:*)",
+      "Bash(wc:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(jq:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(diff:*)",
+      "Bash(sha256sum:*)",
+      "Bash(md5sum:*)",
+
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(ln:*)",
+      "Bash(touch:*)",
+      "Bash(chmod:*)",
+      "Bash(tar:*)",
+      "Bash(gzip:*)",
+      "Bash(unzip:*)",
+      "Bash(rsync:*)",
+      "Bash(wget:*)",
+      "Bash(curl:*)",
+
+      "Bash(huggingface-cli:*)",
+      "Bash(hf:*)",
+      "Bash(wandb:*)",
+      "Bash(make:*)",
+      "Bash(bash scripts/*)",
+      "Bash(./scripts/*)"
+    ],
+
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf /home*)",
+      "Bash(rm -rf /ceph_data*)",
+      "Bash(sudo rm:*)",
+      "Bash(mkfs:*)",
+      "Bash(dd if=:*)",
+      "Bash(shutdown:*)",
+      "Bash(reboot:*)",
+
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -fdx:*)",
+
+      "$comment_gpu: GPUs 0-4 belong to another user. Never reset or kill on them.",
+      "Bash(nvidia-smi --gpu-reset:*)",
+      "Bash(fuser -k:*)",
+      "Bash(pkill -9 -u:*)",
+
+      "$comment_results: rule R2 — results JSON is append-only program output, never hand-edited.",
+      "Edit(**/results/**/*.json)",
+      "Write(**/results/**/*.json)",
+      "Edit(**/run_manifest.json)",
+      "Write(**/run_manifest.json)",
+      "Edit(RESULTS.md)",
+      "Write(RESULTS.md)"
+    ]
+  },
+
+  "env": {
+    "GROUND_ROOT": "/home/tahirahmad/GROUND_project",
+    "GROUND_CEPH": "/ceph_data/tahir_ahmad",
+    "GROUND_GPUS": "5,6,7,8,9",
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "HF_HOME": "/ceph_data/tahir_ahmad/data/hf",
+    "TORCH_HOME": "/ceph_data/tahir_ahmad/data/torch",
+    "TOKENIZERS_PARALLELISM": "false",
+    "WANDB_MODE": "offline",
+    "WANDB_DIR": "/ceph_data/tahir_ahmad/logs/wandb"
+  }
+}
