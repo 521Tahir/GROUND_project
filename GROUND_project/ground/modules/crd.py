@@ -121,7 +121,19 @@ class BucketedCRD(LogitsProcessor):
         v_concept = self._violation_per_concept(device)           # [N]
         if not v_concept.any():
             return scores
-        t2c = self._device_t2c[: scores.shape[-1]]
+        # model logits can be WIDER than the tokenizer vocab (embedding
+        # padding: Qwen 152064 logits vs 151665 tokens) — pad the map with
+        # -1 (unmapped) instead of assuming t2c covers the logits width.
+        # Latent until 2.0.7: the empty-prefix early-return above always
+        # fired before this line.
+        V = scores.shape[-1]
+        t2c = self._device_t2c
+        if t2c.shape[0] < V:
+            t2c = torch.cat([t2c, torch.full((V - t2c.shape[0],), -1,
+                                             dtype=t2c.dtype,
+                                             device=t2c.device)])
+        else:
+            t2c = t2c[:V]
         v_tok = torch.zeros_like(scores[0])
         mapped = t2c >= 0
         v_tok[mapped] = v_concept[t2c[mapped]]

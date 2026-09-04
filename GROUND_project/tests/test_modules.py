@@ -177,3 +177,14 @@ class TestCRDWiring:
         for c in range(100, 100 + 70):     # cap honored
             h._push_prefix_concept(c)
         assert len(h.crd.got) <= 64
+
+    def test_call_handles_logits_wider_than_tokenizer(self):
+        """Qwen pads embeddings: logits 152064 vs tokenizer 151665. CRD must
+        pad its token→concept map, not crash (latent until the prefix feed
+        was wired; caused 1000/1000 empty generations)."""
+        crd = TestCRDBucketing._crd(TestCRDBucketing(), 8000)
+        wide = torch.randn(1, 8400)          # logits wider than t2c
+        out = crd(torch.zeros(1, 1, dtype=torch.long), wide.clone())
+        assert out.shape == wide.shape
+        assert torch.isfinite(out).all()
+        assert not torch.equal(out, wide), "violations must apply"

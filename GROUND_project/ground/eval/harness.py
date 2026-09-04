@@ -123,6 +123,16 @@ def main():
                                    max_new_tokens=args.max_new_tokens)
             except Exception as e:
                 p = ""
+                n_gen_fail = getattr(main, "_n_gen_fail", 0) + 1
+                main._n_gen_fail = n_gen_fail
+                if n_gen_fail <= 3:
+                    import traceback
+                    print(f"[generation FAILED, example {i}] "
+                          f"{traceback.format_exc()[-500:]}", flush=True)
+                if n_gen_fail == 50:
+                    raise SystemExit(
+                        "50 generation failures — refusing to score a run "
+                        "of empty predictions (R6)")
             preds.append(p)
             f.write(json.dumps({"id": r["id"], "prompt": r["prompt"],
                                 "prediction": p,
