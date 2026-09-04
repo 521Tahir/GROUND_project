@@ -108,6 +108,8 @@ def main():
     }
     blob = json.dumps({"manifest": manifest, "metrics": metrics}, indent=1)
     (out_dir / "metrics.json").write_text(blob)
+    (out_dir / "run_manifest.json").write_text(
+        json.dumps(manifest, indent=1))
     (out_dir / "metrics.sha").write_text(
         hashlib.sha256(blob.encode()).hexdigest()[:16])
     print(json.dumps(metrics, indent=1))
