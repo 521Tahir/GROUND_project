@@ -189,7 +189,17 @@ def main():
                 torch.cuda.empty_cache()
                 n_oom = getattr(main, "_n_oom", 0) + 1
                 main._n_oom = n_oom
-                print(f"  [OOM step {bi}] skipped (total {n_oom})", flush=True)
+                detail = ""
+                if n_oom <= 8:   # identify the pathological samples
+                    try:
+                        w, h = s["image"].size
+                    except Exception:
+                        w = h = -1
+                    detail = (f" | img={w}x{h} prompt[:90]="
+                              f"{s['prompt'][:90]!r} ans[:40]="
+                              f"{s['answer'][:40]!r}")
+                print(f"  [OOM step {bi}] skipped (total {n_oom}){detail}",
+                      flush=True)
                 if n_oom > 500:
                     raise SystemExit(
                         "OOM cascade: >500 skipped steps — training would "
