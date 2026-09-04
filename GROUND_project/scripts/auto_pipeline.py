@@ -94,6 +94,18 @@ def submit_eval_wave():
                 sh(f"python scripts/gpu_queue.py submit --config {cfg} "
                    f"--seeds {s} --exp EV1 --cmd \"{cmd}\"")
                 n += 1
+        # caption pass (CHAIR + OCR/OVC ride the same generations)
+        for method, model in (
+                ("ground", f"ground:{CKPT}/ground_qwen_s{s}"),
+                ("qwen2_5_vl_7b", "qwen2_5_vl_7b")):
+            cfg = ROOT / f"configs/eval_{method}_captions_s{s}.yaml"
+            cmd = (f"python -m ground.eval.captions --model '{model}' "
+                   f"--method-name {method} --n 500 --seed {s} --exp E03")
+            cfg.write_text(f"exp: eval_wave1\nmethod: {method}\n"
+                           f"benchmark: captions\nseed: {s}\ncmd: {cmd}\n")
+            sh(f"python scripts/gpu_queue.py submit --config {cfg} "
+               f"--seeds {s} --exp EV1 --cmd \"{cmd}\"")
+            n += 1
     print(f"eval wave submitted: {n} jobs")
 
 
