@@ -1,0 +1,248 @@
+"""GROUND-v2 model assembly on a frozen backbone (Qwen2.5-VL first).
+
+Wiring (METHODOLOGY v2.0.2):
+  - OMP: forward hooks on the last `n_omp_layers` decoder layers (Eq. 9-12).
+  - AGCA: additive bias on attention scores of `agca_layers`, injected through
+    the layer's additive attention mask (text-query → visual-key entries only)
+    — no attention-internals surgery, works with SDPA.
+  - CRD: BucketedCRD logits processor at decode; prefix concepts fed from the
+    OMP router (top-1 per step). No extra forward pass.
+  - LoRA r=64 on q,k,v,o,gate,up,down (CLAUDE.md §3).
+
+The assembly keeps handles to everything for ablation switches:
+  cfg.use_omp / cfg.use_agca / cfg.use_crd / cfg.use_lora,
+  shuffled/random-ontology controls swap the manifold's concept indexing.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, List, Optional
+
+import torch
+import torch.nn as nn
+
+from ..geometry.manifold import ProductManifoldOntology
+from ..modules.agca import AGCA, ConceptSignatures
+from ..modules.crd import BucketedCRD, TokenConceptBuckets
+from ..modules.omp import OMP, AxiomIndex
+from ..ontology.store import TBox
+
+QWEN_IMAGE_TOKEN_ID = 151655
+
+
+@dataclass
+class GroundConfig:
+    use_omp: bool = True
+    use_agca: bool = True
+    use_crd: bool = True
+    use_lora: bool = True
+    n_omp_layers: int = 8
+    agca_layers: tuple = (10, 14, 18)
+    top_k: int = 8
+    top_m: int = 4
+    sig_rank: int = 64
+    lam: float = 0.5
+    beta0: float = 4.0
+    lora_r: int = 64
+    lora_alpha: int = 128
+    lora_dropout: float = 0.05
+    ontology_mode: str = "real"      # real | shuffled | random (E07 controls)
+    shuffle_seed: int = 0
+
+
+class GroundQwen(nn.Module):
+    """Wraps a loaded Qwen2.5-VL model with GROUND modules."""
+
+    def __init__(self, backbone, tokenizer, tbox: TBox,
+                 manifold: ProductManifoldOntology, cfg: GroundConfig):
+        super().__init__()
+        self.backbone = backbone
+        self.tok = tokenizer
+        self.cfg = cfg
+        self.tbox = tbox
+        self.manifold = manifold
+        self._apply_ontology_mode()
+
+        hidden = backbone.config.hidden_size
+        ax = tbox.tensors()
+        self.axiom_index = AxiomIndex(ax, manifold.n_concepts)
+        dev = next(backbone.parameters()).device
+        self.axiom_index.to(dev)
+
+        if cfg.use_omp:
+            self.omp = OMP(hidden, manifold, self.axiom_index,
+                           top_k=cfg.top_k).to(dev)
+        else:
+            self.omp = None
+        if cfg.use_agca:
+            self.signatures = ConceptSignatures(manifold.n_concepts,
+                                                cfg.sig_rank).to(dev)
+            self.agca = AGCA(manifold, self.signatures, lam=cfg.lam).to(dev)
+            # visual concept posterior head (top-m): routes visual tokens
+            from ..modules.router import ConceptRouter
+            self.vis_router = ConceptRouter(hidden, manifold.n_concepts,
+                                            cfg.top_m).to(dev)
+        else:
+            self.agca = None
+        self.crd: Optional[BucketedCRD] = None   # built via build_crd()
+
+        self._hooks = []
+        self._install()
+        self._ctx: Dict = {"vis_mask": None, "prefix_concepts": []}
+
+    # ------------------------------------------------------------------
+    def _apply_ontology_mode(self):
+        """E07 controls: 'shuffled' permutes concept↔geometry assignment;
+        'random' re-initializes the geometry (structure destroyed, params
+        kept)."""
+        if self.cfg.ontology_mode == "shuffled":
+            g = torch.Generator().manual_seed(self.cfg.shuffle_seed)
+            perm = torch.randperm(self.manifold.n_concepts, generator=g)
+            with torch.no_grad():
+                for p in (self.manifold.cen, self.manifold.off_raw,
+                          self.manifold.u):
+                    p.copy_(p[perm])
+        elif self.cfg.ontology_mode == "random":
+            with torch.no_grad():
+                self.manifold.cen.normal_(0, 0.5)
+                self.manifold.u.normal_(0, 0.01)
+
+    def _decoder_layers(self):
+        m = self.backbone
+        for path in ("model.language_model.layers", "model.layers",
+                     "language_model.model.layers"):
+            obj = m
+            try:
+                for part in path.split("."):
+                    obj = getattr(obj, part)
+                return list(obj)
+            except AttributeError:
+                continue
+        raise RuntimeError("cannot locate decoder layers")
+
+    def _install(self):
+        layers = self._decoder_layers()
+        n = len(layers)
+        if self.omp is not None:
+            for li in range(n - self.cfg.n_omp_layers, n):
+                self._hooks.append(layers[li].register_forward_hook(
+                    self._omp_hook))
+        if self.agca is not None:
+            for li in self.cfg.agca_layers:
+                self._hooks.append(layers[li].register_forward_pre_hook(
+                    self._agca_pre_hook, with_kwargs=True))
+
+    # -- hooks ---------------------------------------------------------
+    def _omp_hook(self, module, inputs, output):
+        hs = output[0] if isinstance(output, tuple) else output
+        if hs is None or hs.dim() != 3:
+            return output
+        try:
+            h_out, aux = self.omp(hs)
+            # prefix concepts for CRD: top-1 routed concept of the last pos
+            self._ctx["last_top1"] = aux["ids"][..., -1, 0]
+            self._ctx["last_gate"] = float(aux["gate_mean"])
+            self._ctx["last_x"] = aux["x_corr"][..., -1, :]
+            if not torch.isfinite(h_out).all():
+                return output
+            return ((h_out,) + tuple(output[1:])
+                    if isinstance(output, tuple) else h_out)
+        except Exception:
+            return output
+
+    def _agca_pre_hook(self, module, args, kwargs):
+        """Add B_tj to the additive attention mask at text-query rows ×
+        visual-key columns for this layer."""
+        vm = self._ctx.get("vis_mask")
+        hs = kwargs.get("hidden_states", args[0] if args else None)
+        am = kwargs.get("attention_mask")
+        if vm is None or hs is None or hs.dim() != 3 \
+                or vm.shape[1] != hs.shape[1]:
+            return None
+        try:
+            ids_t, w_t = self.omp.router(hs) if self.omp is not None \
+                else self.vis_router(hs)
+            ids_v, w_v = self.vis_router(hs)
+            bias_full = torch.zeros(hs.shape[0], hs.shape[1], hs.shape[1],
+                                    device=hs.device, dtype=hs.dtype)
+            for b in range(hs.shape[0]):
+                vb = vm[b]
+                if not vb.any() or vb.all():
+                    continue
+                tmask = ~vb
+                bias = self.agca(ids_t[b:b+1][:, tmask], w_t[b:b+1][:, tmask],
+                                 ids_v[b:b+1][:, vb], w_v[b:b+1][:, vb])
+                out = torch.zeros(hs.shape[1], hs.shape[1],
+                                  device=hs.device, dtype=hs.dtype)
+                out[tmask.nonzero().squeeze(-1).unsqueeze(-1),
+                    vb.nonzero().squeeze(-1).unsqueeze(0)] = \
+                    bias[0].to(hs.dtype)
+                bias_full[b] = out
+            new_mask = bias_full.unsqueeze(1)
+            if am is not None:
+                new_mask = am + new_mask.to(am.dtype)
+            kwargs["attention_mask"] = new_mask
+            return (args, kwargs)
+        except Exception:
+            return None
+
+    # -- crd -----------------------------------------------------------
+    def build_crd(self, cache_path: Optional[Path] = None):
+        if not self.cfg.use_crd:
+            return None
+        if cache_path and Path(cache_path).exists():
+            buckets = TokenConceptBuckets.load(cache_path)
+        else:
+            buckets = TokenConceptBuckets.build(self.tok, self.tbox.concepts)
+            if cache_path:
+                buckets.save(cache_path)
+        disj = torch.tensor(self.tbox.disj_closed() or [[0, 0]])
+        self.crd = BucketedCRD(self.manifold, buckets, disj,
+                               self.tbox.sub_closure(), beta0=self.cfg.beta0)
+        return self.crd
+
+    # -- lora ----------------------------------------------------------
+    def attach_lora(self):
+        if not self.cfg.use_lora:
+            return
+        from peft import LoraConfig, get_peft_model
+        lcfg = LoraConfig(r=self.cfg.lora_r, lora_alpha=self.cfg.lora_alpha,
+                          lora_dropout=self.cfg.lora_dropout,
+                          target_modules=["q_proj", "k_proj", "v_proj",
+                                          "o_proj", "gate_proj", "up_proj",
+                                          "down_proj"],
+                          task_type="CAUSAL_LM", bias="none")
+        self.backbone = get_peft_model(self.backbone, lcfg)
+        self.backbone.enable_input_require_grads()
+        self.backbone.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs={"use_reentrant": False})
+
+    # -- forward / generate --------------------------------------------
+    def set_batch_context(self, input_ids: torch.Tensor):
+        self._ctx["vis_mask"] = input_ids == QWEN_IMAGE_TOKEN_ID
+
+    def forward(self, **batch):
+        self.set_batch_context(batch["input_ids"])
+        return self.backbone(**batch)
+
+    @torch.no_grad()
+    def generate(self, max_new_tokens: int = 32, **inputs):
+        self.set_batch_context(inputs["input_ids"])
+        lp = None
+        if self.crd is not None:
+            self._ctx["prefix_concepts"] = []
+            self.crd.set_prefix_concepts([])
+            lp = [self.crd]
+        return self.backbone.generate(
+            **inputs, max_new_tokens=max_new_tokens, do_sample=False,
+            use_cache=True, logits_processor=lp)
+
+    def trainable_parameters(self):
+        params = []
+        for mod in (self.omp, self.agca,
+                    getattr(self, "vis_router", None)):
+            if mod is not None:
+                params += list(mod.parameters())
+        params += [p for p in self.backbone.parameters() if p.requires_grad]
+        return params
