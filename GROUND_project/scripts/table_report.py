@@ -63,11 +63,12 @@ def main():
     blob = {}
     for bench, key, label, higher in BENCHES:
         row = {}
+        scale = 1.0 if key.startswith("ovc") else 100.0   # ovc is a count
         for m in METHODS:
             v = collect(m, bench, key)
             if v:
-                mu = st.mean(v) * 100
-                sd = st.stdev(v) * 100 if len(v) > 1 else 0.0
+                mu = st.mean(v) * scale
+                sd = st.stdev(v) * scale if len(v) > 1 else 0.0
                 row[m] = (mu, sd, len(v))
         if not row:
             continue
