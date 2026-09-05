@@ -38,7 +38,7 @@ is not done.
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | TODO | E03 | | |
+| **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | RUNNING | E03 | e07_no_lora_s0-4 (35 evals) | no-LoRA row DONE and SELECTED as deployed config (ADR-004): beats baseline 9/11 metrics, POPE/GQA wins significant (paired bootstrap p<=0.001); component grid + shuffled/random controls remain |
 | E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | TODO | E01b | | |
 | E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | TODO | E03 | | |
 | E10 | Hyperparameter sweeps: λ, β₀, β-schedule, k, m, r, dims | Table X, Fig. 5 | ~30×3 | P0 | TODO | E03 | | |

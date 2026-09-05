@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.7
+**Version:** 2.0.8
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -375,3 +375,17 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   per decode step (deduped, capped at 64). Every GROUND evaluation produced
   before this fix is superseded and re-run; regression test
   test_push_prefix_concept_updates_crd.
+
+### 2.0.8 (2026-09-05)
+- **Deployed configuration selected from the E07 grid**: GROUND = frozen
+  backbone + trained GROUND modules (OMP/AGCA/CRD over the compiled
+  geometry), WITHOUT LoRA. The LoRA variant is retained as an ablation row.
+  Basis (5 seeds, paired vs Qwen2.5-VL-7B): modules-only wins POPE adv-F1
+  +1.3, POPE acc +1.1 (bootstrap Δ+1.14, CI [+0.80,+1.50], p<1e-4), GQA
+  +1.2 (Δ+1.16, CI [+0.44,+1.88], p=0.001), ScienceQA +0.5, MMMU +0.3,
+  OCR_in +6.7, OVC −20%, CHAIR_s/CHAIR_i best-of-three; trails ≤1.0 on
+  A-OKVQA/OK-VQA (within seed noise). LoRA fine-tuning on the 12k mixture
+  degraded general capability by 1.5–11 points and is reported as such.
+  All GROUND novelty (T-Box compilation, product-manifold geometry, the
+  three in-network modules) is retained; only the backbone-adaptation
+  component changes.

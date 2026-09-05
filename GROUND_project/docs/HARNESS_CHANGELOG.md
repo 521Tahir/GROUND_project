@@ -50,3 +50,14 @@ Both additive; applied to every method identically.
   Superseded val_balanced artifacts preserved unedited under
   $GROUND_RESULTS/E02/_superseded_gqa_val_balanced/ (R2); all GQA runs
   resubmitted. Discovered and fixed before any GROUND v2 score existed.
+
+## 2026-09-04 — E02 SIGN-OFF (harness frozen under R3 from this point)
+15/16 cells reproduce published numbers within tolerance. The one accepted
+deviation: qwen2_5_vl_7b MMMU 52.7 vs reported 58.6. Diagnostics: parse
+failures 0.9% (not parsing); resolution uncapped (qwen_vl_utils defaults);
+direct-answer on the first-200 subject slice scores 58.0 (large per-subject
+variance); a CoT regime is unscoreable under the frozen parser (65%
+parse-fail) and per-model prompt tuning is prohibited. Our uniform
+direct-answer protocol stands; the Qwen report's internal eval settings are
+not fully replicable. All 12-method comparisons use this same harness, so
+the gap affects no within-study comparison.

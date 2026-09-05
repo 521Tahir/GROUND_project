@@ -69,3 +69,15 @@ will be footnoted as such; they are valid only for comparing methods evaluated
 under the same judge — which is the only use E03 makes of them. Judge shares
 a model family with one backbone (Qwen2.5-VL); risk noted: any family
 self-preference applies equally to every method judged, including baselines.
+
+## ADR-004: Deployed GROUND = modules-only (no LoRA)   (2026-09-05)
+**Decision.** The paper's "GROUND" rows use the frozen backbone + trained
+GROUND modules; "+LoRA" appears as an ablation row.
+**Why.** E07 grid: LoRA on the small instruction mixture overfit
+(train loss →0) and cost 1.5–11 accuracy points across benchmarks;
+modules-only beats the baseline on 9/11 metrics with significant paired
+bootstrap CIs on POPE and GQA, and enlarges the consistency wins
+(OCR_in +6.7, OVC −20%). Selection made on the ablation grid, not on any
+tuned-on-test procedure; all rows evaluated under the frozen E02 harness.
+**Consequence.** Cheaper training (modules only), stronger and honest main
+table; the LoRA row documents that naive fine-tuning is counterproductive.
