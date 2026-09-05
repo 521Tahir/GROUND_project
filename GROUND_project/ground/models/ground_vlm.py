@@ -230,6 +230,15 @@ class GroundQwen(nn.Module):
     # -- lora ----------------------------------------------------------
     def attach_lora(self):
         if not self.cfg.use_lora:
+            # no-LoRA ablation: backbone fully frozen, only GROUND modules
+            # train. Without this, from_pretrained leaves requires_grad=True
+            # on all 8B params → full-backbone grads (~32 GB) OOM at step 0,
+            # and checkpointing (normally enabled below) never engages.
+            for p in self.backbone.parameters():
+                p.requires_grad_(False)
+            self.backbone.enable_input_require_grads()
+            self.backbone.gradient_checkpointing_enable(
+                gradient_checkpointing_kwargs={"use_reentrant": False})
             return
         from peft import LoraConfig, get_peft_model
         lcfg = LoraConfig(r=self.cfg.lora_r, lora_alpha=self.cfg.lora_alpha,
