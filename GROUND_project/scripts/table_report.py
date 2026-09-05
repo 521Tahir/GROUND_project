@@ -19,10 +19,13 @@ from pathlib import Path
 R = Path(os.environ.get("GROUND_RESULTS",
                         "/ceph_data/tahirahmad/GROUND_v2/results"))
 
-METHODS = ["qwen2_5_vl_7b", "ground", "ground_no_lora"]
-LABELS = {"qwen2_5_vl_7b": "Baseline (Qwen2.5-VL-7B)",
-          "ground": "GROUND (+LoRA)",
-          "ground_no_lora": "GROUND (modules-only)"}
+METHODS = ["qwen2_5_vl_7b", "ground", "ground_no_lora",
+           "ground_shuffled", "ground_random"]
+LABELS = {"qwen2_5_vl_7b": "Baseline",
+          "ground": "GROUND+LoRA",
+          "ground_no_lora": "GROUND",
+          "ground_shuffled": "shuffled-ont.",
+          "ground_random": "random-ont."}
 BENCHES = [("pope", "f1_adversarial", "POPE adv-F1", True),
            ("pope", "accuracy", "POPE acc", True),
            ("gqa", "accuracy", "GQA", True),
@@ -33,7 +36,8 @@ BENCHES = [("pope", "f1_adversarial", "POPE adv-F1", True),
            ("captions", "ocr_in", "OCR_in", True),
            ("captions", "ovc_in", "OVC/gen", False),      # lower better
            ("captions", "chair_s", "CHAIR_s", False),
-           ("captions", "chair_i", "CHAIR_i", False)]
+           ("captions", "chair_i", "CHAIR_i", False),
+           ("certify", "ccr", "CCR (m=0.05)", True)]
 
 
 def collect(method, bench, key):
