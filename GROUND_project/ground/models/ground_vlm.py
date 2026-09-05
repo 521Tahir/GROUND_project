@@ -127,16 +127,17 @@ class GroundQwen(nn.Module):
         layers = self._decoder_layers()
         n = len(layers)
         if self.omp is not None:
+            import functools
             for li in range(n - self.cfg.n_omp_layers, n):
                 self._hooks.append(layers[li].register_forward_hook(
-                    self._omp_hook))
+                    functools.partial(self._omp_hook, is_last=(li == n - 1))))
         if self.agca is not None:
             for li in self.cfg.agca_layers:
                 self._hooks.append(layers[li].register_forward_pre_hook(
                     self._agca_pre_hook, with_kwargs=True))
 
     # -- hooks ---------------------------------------------------------
-    def _omp_hook(self, module, inputs, output):
+    def _omp_hook(self, module, inputs, output, is_last=False):
         hs = output[0] if isinstance(output, tuple) else output
         if hs is None or hs.dim() != 3:
             return output
@@ -146,6 +147,13 @@ class GroundQwen(nn.Module):
             self._ctx["last_top1"] = aux["ids"][..., -1, 0]
             if self.crd is not None and not self.training:
                 self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
+            if is_last and self._ctx.get("capture_cert") \
+                    and not self.training:
+                # E05 certification: one (projected point, top-1 concept)
+                # pair per decode step, from the deepest hooked layer
+                self._ctx.setdefault("cert_pairs", []).append(
+                    (aux["x_corr"][0, -1].detach().float().cpu(),
+                     int(aux["ids"][0, -1, 0])))
             self._ctx["last_gate"] = float(aux["gate_mean"])
             self._ctx["last_x"] = aux["x_corr"][..., -1, :]
             if not torch.isfinite(h_out).all():
