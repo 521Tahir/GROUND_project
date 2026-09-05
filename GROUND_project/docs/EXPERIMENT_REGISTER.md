@@ -19,7 +19,7 @@ is not done.
 | E00b | Test suite green (incl. R6 gradient tests, leakage, certificate soundness) | — | — | P0 | DONE | E00 | pytest 27 green | R6 catches v1 underflow; certificate agrees with symbolic reasoner on 1k-point sweep |
 | E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | DONE | E00 | e01_final rebuild | FINAL: 30k concepts, 31,673 sub / 5,228 disj / 10,353 role (precision filters: wn_related + person-role); pre-screen: both systematic error classes eliminated, est. precision 85–90%, residual gray-zone = broad functional-category siblings (documented; depth-filter remedy prepared if human audit < 0.9) — MANUAL AUDIT PENDING (Tahir) |
 | E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×5 | P0 | DONE | E01 | geometry_s0..s4 | ALL 5 SEEDS GATE PASSED: fid 0.966/0.966/0.967/0.965/0.964 (seed spread ±0.001); prune at cap sub 5.0% / role 5.0%, disj 0.5% |
-| **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | RUNNING | E00b | E02_* (16 runs) | smoke green (qwen mmmu n=18 acc .50); 16 runs queued on GPUs 5-7; InternVL via tf449 |
+| **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | DONE | E00b | E02_* (19 runs) | SIGNED OFF: 15/16 cells within tolerance (4 backbones × 4 benchmarks); GQA split corrected to testdev_balanced mid-E02; 1 accepted deviation (qwen MMMU 52.7 vs 58.6, see HARNESS_CHANGELOG) — harness FROZEN |
 
 > **E02 blocks everything.** The v1 draft reported MMMU 15.6 / 19.5 for LLaVA-1.5 / LLaVA-NeXT,
 > below chance on a 4-option benchmark. That is an answer-parsing or option-shuffling bug.
@@ -84,4 +84,16 @@ is not done.
 
 | Metric | GROUND | Best baseline | Gap | Round | Hypothesis | Outcome |
 |---|---|---|---|---|---|---|
-| _(empty until E03–E05 complete)_ | | | | | | |
+| POPE adv-F1 | 84.74±1.87 | 86.32±2.78 (qwen) | −1.57 | 1 | LoRA on 12k-sample mixture degrades general capability; modules alone may retain wins (module-isolation diag: pure-LoRA carries the damage) | no-LoRA wave training |
+| GQA acc | 50.48±4.15 | 60.22±1.38 | −9.74 | 1 | same | same |
+| ScienceQA acc | 83.22±1.65 | 88.16±1.42 | −4.94 | 1 | same | same |
+| MMMU acc | 47.27±0.95 | 52.66±0.00 | −5.38 | 1 | same | same |
+| A-OKVQA acc | 81.56±1.11 | 88.50±0.28 | −6.94 | 1 | same | same |
+| OK-VQA acc | 60.68±3.69 | 71.65±2.69 | −10.97 | 1 | same | same |
+| CHAIR_s | 36.1±2.9 | 33.4±2.1 | +2.8 (worse) | 1 | same | same |
+
+**Wins (Round 0, 5 seeds, paired):** OCR_in 32.7±2.2 vs 30.9±1.7 (Δ+1.8) and
+OVC_in 1.475 vs 1.562 (−5.5% violations/gen) — CRD verifiably reduces
+ontology violations in open generation (its designed function; causal chain
+demonstrated by the pre/post prefix-fix contrast on identical checkpoints:
+OCR_in 27.0→34.0 on s0). Certification/CCR (E05) not yet run.

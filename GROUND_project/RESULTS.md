@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-04T20:56:46.041539+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-05T02:56:47.920629+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## DIAG
 
@@ -57,13 +57,13 @@ _rendered 2026-09-04T20:56:46.041539+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### captions
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | chair_s=32.60±0.00 | 1 | 500 | chair_i=16.4±0.0; ocr_in=27.0±0.0; ovc_in=187.2±0.0; ocr_held=99.8±0.0 |
-| qwen2_5_vl_7b | chair_s=33.40±1.91 | 3 | 500 | chair_i=16.8±0.7; ocr_in=31.4±1.1; ovc_in=156.3±2.8; ocr_held=99.5±0.2 |
+| ground | chair_s=35.53±2.94 | 6 | 500 | chair_i=17.8±1.7; ocr_in=31.7±3.0; ovc_in=154.1±19.7; ocr_held=99.6±0.3 |
+| qwen2_5_vl_7b | chair_s=33.36±2.11 | 5 | 500 | chair_i=16.8±0.7; ocr_in=30.9±1.7; ovc_in=156.2±8.3; ocr_held=99.3±0.3 |
 
 ### pope
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | accuracy=86.12±2.53 | 4 | 1000 | f1_adversarial=84.7±2.2; f1_popular=86.3±1.8; f1_random=88.9±1.1; parse_fail_rate=0.0±0.0 |
+| ground | accuracy=77.50±27.31 | 10 | 1000 | f1_adversarial=76.2±26.8; f1_popular=77.7±27.3; f1_random=79.4±28.0; parse_fail_rate=0.0±0.0 |
 | qwen2_5_vl_7b | accuracy=87.58±0.82 | 5 | 1000 | f1_adversarial=86.3±2.8; f1_popular=85.8±1.5; f1_random=87.0±1.4; parse_fail_rate=0.0±0.0 |
 
 ## E04
@@ -71,31 +71,31 @@ _rendered 2026-09-04T20:56:46.041539+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### aokvqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | accuracy=81.63±1.56 | 3 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground | accuracy=81.59±1.18 | 8 | 1000 | parse_fail_rate=0.0±0.0 |
 | qwen2_5_vl_7b | accuracy=88.50±0.28 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ### gqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | accuracy=49.80±4.62 | 4 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground | accuracy=45.16±16.33 | 10 | 1000 | parse_fail_rate=0.0±0.0 |
 | qwen2_5_vl_7b | accuracy=60.22±1.38 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ### mmmu
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | accuracy=47.50±1.24 | 3 | 847 | parse_fail_rate=0.0±0.0 |
+| ground | accuracy=47.36±0.99 | 8 | 847 | parse_fail_rate=0.0±0.0 |
 | qwen2_5_vl_7b | accuracy=52.66±0.00 | 5 | 847 | parse_fail_rate=0.9±0.0 |
 
 ### okvqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | accuracy=58.89±4.01 | 3 | 1000 | parse_fail_rate=0.0±0.0 |
-| qwen2_5_vl_7b | accuracy=71.05±2.69 | 4 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground | accuracy=60.01±3.64 | 8 | 1000 | parse_fail_rate=0.0±0.0 |
+| qwen2_5_vl_7b | accuracy=71.65±2.69 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ### scienceqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground | accuracy=83.70±1.45 | 4 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground | accuracy=75.09±26.42 | 10 | 1000 | parse_fail_rate=10.0±31.6 |
 | qwen2_5_vl_7b | accuracy=88.16±1.42 | 5 | 1000 | parse_fail_rate=0.1±0.1 |
 
 ## SMOKE
