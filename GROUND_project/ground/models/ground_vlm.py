@@ -156,6 +156,15 @@ class GroundQwen(nn.Module):
                      int(aux["ids"][0, -1, 0])))
             self._ctx["last_gate"] = float(aux["gate_mean"])
             self._ctx["last_x"] = aux["x_corr"][..., -1, :]
+            if is_last and self.training and \
+                    self._ctx.get("capture_align"):
+                # Round-2 semantic alignment (METHODOLOGY 2.0.9): keep the
+                # deepest layer's hidden states + full-sequence corrected
+                # points WITH grad, so the trainer can supervise the router
+                # (CE on lexicon-matched concepts) and pull every answer
+                # position into its gold box. Cleared per sample.
+                self._ctx["align_hs"] = hs
+                self._ctx["align_x"] = aux["x_corr"]
             if not torch.isfinite(h_out).all():
                 self._ctx["omp_nonfinite"] = self._ctx.get(
                     "omp_nonfinite", 0) + 1

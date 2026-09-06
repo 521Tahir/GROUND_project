@@ -26,7 +26,7 @@ from ..models.ground_vlm import GroundConfig, GroundQwen
 from ..models.wrapper import VLM
 from ..ontology.store import TBox
 
-LOSS_W = dict(ground=0.3, cons=0.2, geo=0.05)      # β_g, γ, ε
+LOSS_W = dict(ground=0.3, cons=0.2, geo=0.05, route=0.5)  # β_g, γ, ε, ρ
 
 
 def build(args, device):
@@ -81,6 +81,8 @@ def main():
     ap.add_argument("--ontology-mode", default="real",
                     choices=["real", "shuffled", "random"])
     ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--align", action="store_true",
+                    help="Round-2 semantic alignment: router CE supervision\n                    + all-answer-position box pull (METHODOLOGY 2.0.9)")
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
     if args.smoke:
@@ -156,14 +158,24 @@ def main():
                 ans_ids = gm.tok.encode(s["answer"],
                                         add_special_tokens=False)
                 labels[:, : labels.shape[1] - len(ans_ids) - 2] = -100
+                if args.align:
+                    gm._ctx["capture_align"] = True
                 out = gm(**enc, labels=labels)
                 loss = out.loss
                 # L_ground: pull the corrected point into gold-concept boxes
                 cids = concept_targets(s["answer"], tb, matcher)
                 if cids and gm.omp is not None and "last_x" in gm._ctx:
                     from ..geometry import boxes as B
-                    x = gm._ctx["last_x"].float()
                     cid = torch.tensor(cids[:1], device=device)
+                    if args.align and "align_x" in gm._ctx:
+                        # Round-2 (2.0.9): pull EVERY answer position into
+                        # the gold box, not just the final one — the
+                        # one-point pull left the projection→box channel
+                        # unformed (CCR 0.0, shuffled ≡ real)
+                        n_ans = min(len(ans_ids), 64)
+                        x = gm._ctx["align_x"][0, -n_ans:].float()
+                    else:
+                        x = gm._ctx["last_x"].float()
                     # per-dim mean: raw box energy sums 128 dims and lands
                     # ~O(500) vs L_task ~O(1), so β_g=0.3 made L_ground
                     # dominate ~100x on concept-bearing samples (probe:
@@ -173,6 +185,17 @@ def main():
                                       tau=gm.manifold.tau_box).mean() \
                         / gm.manifold.d_e
                     loss = loss + LOSS_W["ground"] * lg.to(loss.dtype)
+                    if args.align and "align_hs" in gm._ctx:
+                        # Round-2 router supervision: CE toward the gold
+                        # concept at the answer positions — the router was
+                        # previously never told what any concept MEANS
+                        n_ans = min(len(ans_ids), 64)
+                        h_ans = gm._ctx["align_hs"][0, -n_ans:]
+                        logits = gm.omp.router.proj(h_ans.float()) \
+                            / gm.omp.router.tau
+                        tgt = cid.expand(logits.shape[0])
+                        lr_ = torch.nn.functional.cross_entropy(logits, tgt)
+                        loss = loss + LOSS_W["route"] * lr_.to(loss.dtype)
                 # ε geometry maintenance (after unfreeze)
                 if ep >= args.freeze_geo_epochs and len(ax["sub"]):
                     j = torch.randint(0, len(ax["sub"]), (256,), device=device)

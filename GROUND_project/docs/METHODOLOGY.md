@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.8
+**Version:** 2.0.9
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -389,3 +389,15 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   All GROUND novelty (T-Box compilation, product-manifold geometry, the
   three in-network modules) is retained; only the backbone-adaptation
   component changes.
+
+### 2.0.9 (2026-09-06)
+- **Added** Round-2 semantic-alignment training (--align): (a) router
+  supervision — cross-entropy toward the lexicon-matched gold concept at all
+  answer positions (ρ=0.5); (b) the grounding pull now applies to EVERY
+  answer position's corrected point, not only the final one. Motivation
+  (E07 controls + E05, 5 seeds): shuffled- and random-ontology controls
+  matched real GROUND on every metric, and CCR = 0.0 with step-pass 0.0 —
+  the router was never told what any concept means and the projection→box
+  channel never formed; all Round-1 gains were architectural. Round-2 aims
+  to make the semantic channel load-bearing; its validity test is the
+  RETRAINED shuffled control under the same recipe.
