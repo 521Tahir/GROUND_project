@@ -54,8 +54,10 @@ def cfg_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:10]
 
 
-def gpu_free(gpu, mem_threshold_mb=2000):
-    """A GPU is free if it holds no significant allocation and we have no job on it."""
+def gpu_free(gpu, mem_threshold_mb=16000):
+    """A GPU is usable if enough memory is free for one of our jobs (~30 GB
+    peak). The old 2 GB threshold let a 4 GB squatter idle a whole card;
+    16 GB used still leaves 33 GB free on a 48 GB A6000."""
     out = sh(f"nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits")
     for line in out.splitlines():
         idx, used = [x.strip() for x in line.split(",")]
