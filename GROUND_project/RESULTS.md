@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-05T02:56:47.920629+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-06T07:03:55.906654+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## DIAG
 
@@ -97,6 +97,43 @@ _rendered 2026-09-05T02:56:47.920629+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 |---|---|---|---|---|
 | ground | accuracy=75.09±26.42 | 10 | 1000 | parse_fail_rate=10.0±31.6 |
 | qwen2_5_vl_7b | accuracy=88.16±1.42 | 5 | 1000 | parse_fail_rate=0.1±0.1 |
+
+## E07
+
+### aokvqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | accuracy=87.86±0.34 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### captions
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | chair_s=34.36±2.75 | 5 | 500 | chair_i=16.9±1.0; ocr_in=37.4±1.7; ovc_in=126.7±4.3; ocr_held=99.3±0.5 |
+
+### gqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | accuracy=61.38±0.77 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### mmmu
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | accuracy=52.99±0.82 | 5 | 847 | parse_fail_rate=0.8±0.8 |
+
+### okvqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | accuracy=70.66±2.15 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### pope
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | accuracy=88.72±0.75 | 5 | 1000 | f1_adversarial=87.6±2.3; f1_popular=87.1±1.3; f1_random=88.8±1.0; parse_fail_rate=0.0±0.0 |
+
+### scienceqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_no_lora | accuracy=88.64±1.19 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ## SMOKE
 
