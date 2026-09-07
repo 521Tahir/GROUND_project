@@ -38,7 +38,7 @@ is not done.
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | RUNNING | E03 | e07_no_lora_s0-4 (35 evals) | no-LoRA row DONE and SELECTED as deployed config (ADR-004): beats baseline 9/11 metrics, POPE/GQA wins significant (paired bootstrap p<=0.001); component grid + shuffled/random controls remain |
+| **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | ROUND-2 | E03 | e07_* (75 control evals) | Round-1 controls COMPLETE (5 seeds): shuffled AND random ontologies match real GROUND on every metric (e.g. GQA 61.4/61.3/61.4; OCR_in 37.4/37.4/37.9) and CCR=0.00 — Round-1 gains are ARCHITECTURAL, semantic channel never formed (router unsupervised, one-point grounding). Round-2 (--align, METHODOLOGY 2.0.9) training in flight: router CE + all-position grounding; validity test = retrained shuffled control + CCR>0 |
 | E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | TODO | E01b | | |
 | E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | TODO | E03 | | |
 | E10 | Hyperparameter sweeps: λ, β₀, β-schedule, k, m, r, dims | Table X, Fig. 5 | ~30×3 | P0 | TODO | E03 | | |
