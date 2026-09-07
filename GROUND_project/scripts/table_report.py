@@ -19,13 +19,15 @@ from pathlib import Path
 R = Path(os.environ.get("GROUND_RESULTS",
                         "/ceph_data/tahirahmad/GROUND_v2/results"))
 
-METHODS = ["qwen2_5_vl_7b", "ground", "ground_no_lora",
-           "ground_shuffled", "ground_random"]
+METHODS = ["qwen2_5_vl_7b", "ground_no_lora", "ground_r2",
+           "ground_r2sh", "ground_shuffled", "ground_random"]
 LABELS = {"qwen2_5_vl_7b": "Baseline",
           "ground": "GROUND+LoRA",
-          "ground_no_lora": "GROUND",
-          "ground_shuffled": "shuffled-ont.",
-          "ground_random": "random-ont."}
+          "ground_no_lora": "GROUND-R1",
+          "ground_r2": "GROUND-R2",
+          "ground_r2sh": "R2-shuffled",
+          "ground_shuffled": "R1-shuffled",
+          "ground_random": "R1-random"}
 BENCHES = [("pope", "f1_adversarial", "POPE adv-F1", True),
            ("pope", "accuracy", "POPE acc", True),
            ("gqa", "accuracy", "GQA", True),
