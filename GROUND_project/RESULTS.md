@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-07T01:44:59.594327+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-07T15:55:35.368421+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## DIAG
 
@@ -149,6 +149,38 @@ _rendered 2026-09-07T01:44:59.594327+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_no_lora | accuracy=88.64±1.19 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_random | accuracy=88.52±1.22 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_shuffled | accuracy=88.60±1.04 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+
+## R2
+
+### captions
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r2 | chair_s=33.48±2.47 | 5 | 500 | chair_i=16.7±1.3; ocr_in=35.9±2.1; ovc_in=130.2±6.5; ocr_held=99.5±0.2 |
+| ground_r2sh | chair_s=33.88±3.58 | 5 | 500 | chair_i=16.9±1.9; ocr_in=37.2±3.2; ovc_in=125.8±8.1; ocr_held=99.5±0.3 |
+
+### certify
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r2 | ccr=0.00±0.00 | 5 | 200 | — |
+| ground_r2sh | ccr=0.00±0.00 | 5 | 200 | — |
+
+### gqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r2 | accuracy=60.30±1.20 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_r2sh | accuracy=60.40±1.43 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### pope
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r2 | accuracy=88.92±0.51 | 5 | 1000 | f1_adversarial=87.8±1.9; f1_popular=87.4±1.2; f1_random=89.0±1.4; parse_fail_rate=0.0±0.0 |
+| ground_r2sh | accuracy=89.00±0.45 | 5 | 1000 | f1_adversarial=87.8±1.9; f1_popular=87.6±1.0; f1_random=89.2±1.6; parse_fail_rate=0.0±0.0 |
+
+### scienceqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r2 | accuracy=88.56±0.95 | 5 | 1000 | parse_fail_rate=0.1±0.1 |
+| ground_r2sh | accuracy=88.64±1.13 | 5 | 1000 | parse_fail_rate=0.2±0.1 |
 
 ## SMOKE
 
