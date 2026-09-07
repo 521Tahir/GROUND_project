@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-06T07:03:55.906654+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-07T01:44:59.594327+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## DIAG
 
@@ -98,6 +98,13 @@ _rendered 2026-09-06T07:03:55.906654+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground | accuracy=75.09±26.42 | 10 | 1000 | parse_fail_rate=10.0±31.6 |
 | qwen2_5_vl_7b | accuracy=88.16±1.42 | 5 | 1000 | parse_fail_rate=0.1±0.1 |
 
+## E05
+
+### certify
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground | ccr=0.00±0.00 | 5 | 200 | — |
+
 ## E07
 
 ### aokvqa
@@ -109,11 +116,15 @@ _rendered 2026-09-06T07:03:55.906654+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
 | ground_no_lora | chair_s=34.36±2.75 | 5 | 500 | chair_i=16.9±1.0; ocr_in=37.4±1.7; ovc_in=126.7±4.3; ocr_held=99.3±0.5 |
+| ground_random | chair_s=35.16±3.28 | 5 | 500 | chair_i=17.3±1.3; ocr_in=37.9±1.9; ovc_in=125.9±6.3; ocr_held=99.2±0.4 |
+| ground_shuffled | chair_s=34.48±2.70 | 5 | 500 | chair_i=16.9±1.4; ocr_in=37.4±2.0; ovc_in=125.2±3.0; ocr_held=99.0±0.4 |
 
 ### gqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
 | ground_no_lora | accuracy=61.38±0.77 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_random | accuracy=61.36±0.87 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_shuffled | accuracy=61.32±1.02 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ### mmmu
 | model | primary (mean±std) | seeds | n/run | extras |
@@ -129,11 +140,15 @@ _rendered 2026-09-06T07:03:55.906654+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
 | ground_no_lora | accuracy=88.72±0.75 | 5 | 1000 | f1_adversarial=87.6±2.3; f1_popular=87.1±1.3; f1_random=88.8±1.0; parse_fail_rate=0.0±0.0 |
+| ground_random | accuracy=88.60±0.73 | 5 | 1000 | f1_adversarial=87.4±2.5; f1_popular=86.9±1.5; f1_random=88.7±1.2; parse_fail_rate=0.0±0.0 |
+| ground_shuffled | accuracy=88.62±0.75 | 5 | 1000 | f1_adversarial=87.5±2.6; f1_popular=86.9±1.4; f1_random=88.7±1.3; parse_fail_rate=0.0±0.0 |
 
 ### scienceqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
 | ground_no_lora | accuracy=88.64±1.19 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_random | accuracy=88.52±1.22 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_shuffled | accuracy=88.60±1.04 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ## SMOKE
 
