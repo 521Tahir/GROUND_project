@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.9
+**Version:** 2.0.10
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -401,3 +401,13 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   channel never formed; all Round-1 gains were architectural. Round-2 aims
   to make the semantic channel load-bearing; its validity test is the
   RETRAINED shuffled control under the same recipe.
+
+### 2.0.10 (2026-09-07)
+- **Fixed** the projection→geometry scale mismatch: w_e's unbounded output
+  sat ~30× outside the compiled box field (probe on r2_s0: mean min-slack
+  −15.5 vs mean half-width 0.45; box energy ≈ 515), making Proposition-1
+  certification structurally impossible (CCR 0.00 everywhere) and leaving
+  the geometry unconsulted (the control-equivalence finding). The Euclidean
+  projection is now x = tanh(W_e h) · s with s a trainable scale initialized
+  from the manifold's own statistics (max|cen| + mean off). Round-3 pilot
+  (seed 0) validates before rollout.
