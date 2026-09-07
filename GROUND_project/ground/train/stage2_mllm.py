@@ -26,7 +26,8 @@ from ..models.ground_vlm import GroundConfig, GroundQwen
 from ..models.wrapper import VLM
 from ..ontology.store import TBox
 
-LOSS_W = dict(ground=0.3, cons=0.2, geo=0.05, route=0.5)  # β_g, γ, ε, ρ
+LOSS_W = dict(ground=0.3, cons=0.2, geo=0.05, route=0.5,
+              member=3.0)  # β_g, γ, ε, ρ, μ (membership hinge)
 
 
 def build(args, device):
@@ -185,6 +186,17 @@ def main():
                                       tau=gm.manifold.tau_box).mean() \
                         / gm.manifold.d_e
                     loss = loss + LOSS_W["ground"] * lg.to(loss.dtype)
+                    if args.align:
+                        # 2.0.12: optimize Prop-1 membership DIRECTLY — hinge
+                        # on the min-dim slack vs the certification margin.
+                        # After scale matching (2.0.11) step-pass moved 0 →
+                        # 0.004; smooth energy alone is too gentle to drive
+                        # 128-dim membership.
+                        cenx = gm.manifold.cen[cid].float()
+                        offx = gm.manifold.off[cid].float()
+                        slack = (offx - (x - cenx).abs()).min(-1).values
+                        lmem = torch.relu(0.10 - slack).mean()
+                        loss = loss + LOSS_W["member"] * lmem.to(loss.dtype)
                     if args.align and "align_hs" in gm._ctx:
                         # Round-2 router supervision: CE toward the gold
                         # concept at the answer positions — the router was

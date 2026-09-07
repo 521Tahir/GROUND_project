@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.11
+**Version:** 2.0.12
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -419,3 +419,11 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   field's std/mean, so the projection starts inside the box population and
   stays in a trainable regime. Slack trajectory: −15.5 (unbounded) → −3.07
   (tanh) → target > +m.
+
+### 2.0.12 (2026-09-07)
+- **Added** membership hinge L_mem = relu(0.10 − min-dim slack) at answer
+  positions, weight μ=3.0 (--align runs): optimizes Proposition-1
+  membership directly. Basis: after 2.0.11's scale matching, step-pass
+  moved 0 → 0.004 — the channel exists, the smooth per-dim energy at
+  β_g=0.3 is simply too gentle to drive 128-dim membership. Hinge target
+  0.10 = 2× the reported margin.
