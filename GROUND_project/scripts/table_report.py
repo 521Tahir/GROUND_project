@@ -44,7 +44,7 @@ BENCHES = [("pope", "f1_adversarial", "POPE adv-F1", True),
 
 def collect(method, bench, key):
     vals = {}
-    for p in glob.glob(str(R / "E0*" / f"*_{method}_{bench}_*" /
+    for p in glob.glob(str(R / "*" / f"*_{method}_{bench}_*" /
                            "metrics.json")):
         if "_superseded" in p or "SMOKE" in p or "DIAG" in p:
             continue
