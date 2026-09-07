@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.10
+**Version:** 2.0.11
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -411,3 +411,11 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   projection is now x = tanh(W_e h) · s with s a trainable scale initialized
   from the manifold's own statistics (max|cen| + mean off). Round-3 pilot
   (seed 0) validates before rollout.
+
+### 2.0.11 (2026-09-07)
+- **Changed** projection matching (supersedes the 2.0.10 tanh bound, which
+  saturated to the hypercube corners — probe slack −3.07 ≈ −scale exactly):
+  x = LayerNorm(W_e h) with weight/bias initialized to the box-centre
+  field's std/mean, so the projection starts inside the box population and
+  stays in a trainable regime. Slack trajectory: −15.5 (unbounded) → −3.07
+  (tanh) → target > +m.

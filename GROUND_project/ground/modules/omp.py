@@ -67,14 +67,16 @@ class OMP(nn.Module):
         self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k)
         d_e, d_h = manifold.d_e, manifold.d_h
         self.w_e = nn.Linear(hidden_size, d_e)
-        # 2.0.10: bound the Euclidean projection into the compiled box
-        # coordinate field. Unbounded w_e output sat ~30x outside the boxes
-        # (probe: mean slack -15.5 vs half-width 0.45) — no loss weight
-        # could close that; CCR was structurally 0. Scale is set from the
-        # manifold's own statistics and trainable.
+        # 2.0.10/2.0.11: match the Euclidean projection to the compiled box
+        # coordinate field. Unbounded w_e sat ~30x outside the boxes (slack
+        # -15.5); tanh*scale saturated to the hypercube corners (slack -3.07
+        # ~= -scale exactly). LayerNorm keeps pre-activations in a trainable
+        # regime; gamma/beta init from the manifold's own statistics puts
+        # the projection INSIDE the box population from step 0.
+        self.x_norm = nn.LayerNorm(d_e)
         with torch.no_grad():
-            span = float(manifold.cen.abs().max() + manifold.off.mean())
-        self.x_scale = nn.Parameter(torch.tensor(max(span, 1.0)))
+            self.x_norm.weight.fill_(float(manifold.cen.std()))
+            self.x_norm.bias.copy_(manifold.cen.mean(dim=0).float())
         self.w_h = nn.Linear(hidden_size, d_h)
         self.w_b = nn.Linear(d_e + d_h, hidden_size)
         self.w_g = nn.Linear(hidden_size, hidden_size)
@@ -122,7 +124,7 @@ class OMP(nn.Module):
         corrected manifold point (for CRD/certificate), and gate stats."""
         h32 = h.float()          # decoder streams arrive bf16; OMP is fp32
         ids, w = self.router(h32)
-        x = torch.tanh(self.w_e(h32)) * self.x_scale
+        x = self.x_norm(self.w_e(h32))
         c1 = self.manifold.curvature(ids[..., 0]).float()
         z = hyp.expmap0(self.w_h(h32), c1)
 
