@@ -368,7 +368,13 @@ class GroundEval:
         self.gm = GroundQwen(base.model, base.tok, tbox, manifold, cfg)
         cfg.ontology_mode = load_mode
         if cfg.use_omp and "omp" in blob:
-            self.gm.omp.load_state_dict(blob["omp"])
+            if "x_norm.weight" not in blob["omp"]:
+                # pre-2.0.11 checkpoint: reproduce its exact behavior by
+                # bypassing the projection LayerNorm added later
+                self.gm.omp.use_xnorm = False
+                self.gm.omp.load_state_dict(blob["omp"], strict=False)
+            else:
+                self.gm.omp.load_state_dict(blob["omp"])
         if cfg.use_agca and "agca" in blob:
             self.gm.agca.load_state_dict(blob["agca"])
             self.gm.vis_router.load_state_dict(blob["vis_router"])

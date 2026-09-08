@@ -77,6 +77,7 @@ class OMP(nn.Module):
         with torch.no_grad():
             self.x_norm.weight.fill_(float(manifold.cen.std()))
             self.x_norm.bias.copy_(manifold.cen.mean(dim=0).float())
+        self.use_xnorm = True   # pre-2.0.11 checkpoints bypass (vintage)
         self.w_h = nn.Linear(hidden_size, d_h)
         self.w_b = nn.Linear(d_e + d_h, hidden_size)
         self.w_g = nn.Linear(hidden_size, hidden_size)
@@ -124,7 +125,8 @@ class OMP(nn.Module):
         corrected manifold point (for CRD/certificate), and gate stats."""
         h32 = h.float()          # decoder streams arrive bf16; OMP is fp32
         ids, w = self.router(h32)
-        x = self.x_norm(self.w_e(h32))
+        x = self.x_norm(self.w_e(h32)) if self.use_xnorm \
+            else self.w_e(h32)
         c1 = self.manifold.curvature(ids[..., 0]).float()
         z = hyp.expmap0(self.w_h(h32), c1)
 
