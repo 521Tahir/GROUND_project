@@ -52,6 +52,10 @@ def main():
     ap.add_argument("--lr-e", type=float, default=1e-2)
     ap.add_argument("--lr-h", type=float, default=5e-3)
     ap.add_argument("--prune-cap", type=float, default=0.05)
+    ap.add_argument("--variant", default="full",
+                    choices=["full", "box_only", "cone_only", "single_space",
+                             "fixed_curvature", "v1_product_disj"],
+                    help="E08 geometry ablations (Table VIII)")
     ap.add_argument("--device", default="cuda:0")
     args = ap.parse_args()
 
@@ -85,7 +89,17 @@ def main():
     sched_e = torch.optim.lr_scheduler.CosineAnnealingLR(opt_e, args.steps)
     sched_h = torch.optim.lr_scheduler.CosineAnnealingLR(opt_h, args.steps)
 
+    if args.variant == "fixed_curvature":
+        m.gamma.requires_grad_(False)          # c_s frozen at init 1.0
+    if args.variant == "v1_product_disj":
+        from ..geometry import boxes as _B
+        m.disjointness = lambda h, t: _B.disjointness_loss_v1_product(
+            m.cen[h], m.off[h], m.cen[t], m.off[t], tau=m.tau_box)
     phase_a = int(args.steps * 0.6)
+    if args.variant == "box_only":
+        phase_a = args.steps                    # never enable cone/role
+    if args.variant == "cone_only":
+        phase_a = 0                             # cones from step 0; boxes off
     t0 = time.time()
     hist = []
 
@@ -98,7 +112,7 @@ def main():
     for step in range(args.steps):
         loss = torch.zeros((), device=dev)
         s = sample(ax["sub"], args.batch)
-        if s is not None:
+        if s is not None and args.variant != "cone_only":
             loss = loss + W["sub"] * m.subsumption(s[:, 0], s[:, 1]).mean()
         d = sample(ax["disj"], args.batch)
         if d is not None:
@@ -107,7 +121,8 @@ def main():
         nb = torch.randint(0, n, (args.batch // 2,), device=dev)
         loss = loss + W["neg"] * m.negative(na, nb).mean()
         if step >= phase_a:
-            if s is not None:
+            if s is not None and args.variant not in ("single_space",
+                                                       "box_only"):
                 loss = loss + W["cone"] * m.cone(s[:, 0], s[:, 1]).mean()
             r = sample(ax["role"], args.batch)
             if r is not None:
