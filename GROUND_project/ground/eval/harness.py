@@ -101,7 +101,11 @@ def main():
     records = load_benchmark(args.benchmark, args.n, args.seed)
     if args.limit_check:
         records = records[: args.limit_check]
-    if args.model == "vcd":
+    if args.model == "posthoc_verifier":
+        from ..baselines.posthoc import PosthocVerifierQwen
+        model = PosthocVerifierQwen(device=args.device)
+        method = args.method_name or "posthoc_verifier"
+    elif args.model == "vcd":
         from ..baselines.vcd import VCDQwen
         model = VCDQwen(device=args.device)
         method = args.method_name or "vcd"
