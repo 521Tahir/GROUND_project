@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-07T15:55:35.368421+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-08T05:11:50.099378+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## DIAG
 
@@ -181,6 +181,72 @@ _rendered 2026-09-07T15:55:35.368421+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 |---|---|---|---|---|
 | ground_r2 | accuracy=88.56±0.95 | 5 | 1000 | parse_fail_rate=0.1±0.1 |
 | ground_r2sh | accuracy=88.64±1.13 | 5 | 1000 | parse_fail_rate=0.2±0.1 |
+
+## R3
+
+### captions
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3 | chair_s=30.80±0.00 | 1 | 500 | chair_i=15.3±0.0; ocr_in=37.8±0.0; ovc_in=128.4±0.0; ocr_held=99.2±0.0 |
+
+### certify
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3 | ccr=0.00±0.00 | 1 | 200 | — |
+
+### gqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3 | accuracy=59.20±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### pope
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3 | accuracy=89.10±0.00 | 1 | 1000 | f1_adversarial=86.9±0.0; f1_popular=86.3±0.0; f1_random=91.2±0.0; parse_fail_rate=0.0±0.0 |
+
+## R3B
+
+### captions
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3b | chair_s=33.40±0.00 | 1 | 500 | chair_i=16.1±0.0; ocr_in=36.0±0.0; ovc_in=129.4±0.0; ocr_held=99.0±0.0 |
+
+### certify
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3b | ccr=0.00±0.00 | 1 | 200 | — |
+
+### gqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3b | accuracy=59.10±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### pope
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3b | accuracy=87.80±0.00 | 1 | 1000 | f1_adversarial=84.1±0.0; f1_popular=85.3±0.0; f1_random=90.2±0.0; parse_fail_rate=0.0±0.0 |
+
+## R3C
+
+### captions
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3c | chair_s=34.40±0.00 | 1 | 500 | chair_i=16.1±0.0; ocr_in=35.8±0.0; ovc_in=125.0±0.0; ocr_held=98.6±0.0 |
+
+### certify
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3c | ccr=0.00±0.00 | 1 | 200 | — |
+
+### gqa
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3c | accuracy=58.80±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+
+### pope
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_r3c | accuracy=87.70±0.00 | 1 | 1000 | f1_adversarial=84.1±0.0; f1_popular=84.9±0.0; f1_random=90.2±0.0; parse_fail_rate=0.0±0.0 |
 
 ## SMOKE
 
