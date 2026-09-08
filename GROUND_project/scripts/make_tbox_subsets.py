@@ -34,16 +34,18 @@ def subset(tb: TBox, p: float, rng: random.Random) -> TBox:
 
 def corrupt(tb: TBox, q: float, rng: random.Random) -> TBox:
     n = len(tb.concepts)
-    def rewire(lst, width):
+    def rewire(lst, slots):
+        # slots: which row positions hold CONCEPT ids (the role slot of a
+        # role axiom must never be rewired to a concept id)
         out = []
         for row in lst:
             if rng.random() < q:
                 row = list(row)
-                row[rng.randrange(width)] = rng.randrange(n)
+                row[rng.choice(slots)] = rng.randrange(n)
             out.append(tuple(row))
         return sorted(set(out))
-    return TBox(tb.concepts, tb.roles, rewire(tb.sub, 2),
-                rewire(tb.disj, 2), rewire(tb.role_ax, 3),
+    return TBox(tb.concepts, tb.roles, rewire(tb.sub, [0, 1]),
+                rewire(tb.disj, [0, 1]), rewire(tb.role_ax, [0, 2]),
                 tb.subtree_of, {**tb.meta, "e09_corruption": q})
 
 
