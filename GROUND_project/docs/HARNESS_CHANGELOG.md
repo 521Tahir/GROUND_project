@@ -72,3 +72,7 @@ the gap affects no within-study comparison.
   match runs stored under different experiment directories (E07 GROUND vs
   E03/E04 baselines). Scoring path unchanged (same frozen
   `score_records`).
+- `ground/eval/calibrate.py` (new, 2026-09-08): ECE/MCE/Brier from the
+  first-token letter distribution on MC benchmarks; Concept-F1 for router
+  methods vs COCO gold objects. New metric module, added before any
+  method's calibration score existed; identical protocol for all methods.
