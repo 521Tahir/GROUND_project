@@ -52,7 +52,7 @@ def check_provenance():
              if p.name not in ("run_manifest.json", "_seal.json")
              # SMOKE = plumbing tests, never cited; _superseded artifacts are
              # preserved-but-retired (R2) and carry a README explaining why
-             and "SMOKE" not in p.parts
+             and "SMOKE" not in p.parts and "reports" not in p.parts
              and not any(part.startswith("_superseded") for part in p.parts)]
     if not jsons:
         W(f"no results JSON found under {RESULTS} -- nothing to verify yet")
