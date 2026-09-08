@@ -123,10 +123,22 @@ def main():
               f"_n{len(records)}_s{args.seed}")
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
+    oracle = os.environ.get("GROUND_ROUTER_MODE") == "oracle" and \
+        hasattr(model, "set_oracle_concepts")
+    if oracle:
+        from .extractor import PhraseMatcher
+        matcher = PhraseMatcher(model.gm.tbox.concepts)
     preds = []
     with open(out_dir / "predictions.jsonl", "w") as f:
         for i, r in enumerate(records):
             try:
+                if oracle:
+                    gold_txt = str(r.get("gold",
+                                   r.get("options", [""])[r.get("gold_idx", 0)]
+                                   if r.get("options") else ""))
+                    cids = [c for _, _, c in
+                            matcher.find(gold_txt.lower().split())]
+                    model.set_oracle_concepts(cids)
                 p = model.generate(r["image"], r["prompt"],
                                    max_new_tokens=args.max_new_tokens)
             except Exception as e:

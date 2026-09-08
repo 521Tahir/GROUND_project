@@ -388,6 +388,34 @@ class GroundEval:
             self.gm.build_crd(cache_path=ckpt / "crd_buckets.json")
         self.gm.eval()
         self.device = device
+        # E15 router-quality modes: GROUND_ROUTER_MODE=random replaces
+        # routed ids with uniform-random concepts; =oracle uses the ids set
+        # per example via set_oracle_concepts() (upper bound). Diagnostic
+        # switches — runs use exp E15, never main-table rows.
+        mode = os.environ.get("GROUND_ROUTER_MODE", "learned")
+        self._oracle_ids = None
+        if mode in ("random", "oracle") and self.gm.omp is not None:
+            real_router = self.gm.omp.router
+            outer = self
+
+            class _Shim(torch.nn.Module):
+                def forward(self, h):
+                    ids, w = real_router(h)
+                    if mode == "random":
+                        ids = torch.randint(0, outer.gm.manifold.n_concepts,
+                                            ids.shape, device=ids.device)
+                    elif outer._oracle_ids is not None:
+                        o = outer._oracle_ids.to(ids.device)
+                        k = ids.shape[-1]
+                        rep = o[torch.arange(ids.numel()) % len(o)]
+                        ids = rep.view(ids.shape) if o.numel() else ids
+                        w = torch.full_like(w, 1.0 / k)
+                    return ids, w
+            self.gm.omp.router = _Shim()
+
+    def set_oracle_concepts(self, cids):
+        import torch as _t
+        self._oracle_ids = _t.tensor(cids, dtype=_t.long) if cids else None
 
     def generate(self, image, prompt: str, max_new_tokens: int = 32,
                  logits_processor=None) -> str:
