@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Table XIV — MuSLR accuracy by reasoning depth: joins stored predictions
-with dataset depth tags by id and rescoreswith the frozen scorer."""
+with dataset depth tags by id and rescores with the frozen scorer."""
 import glob, json, os, sys
 from collections import defaultdict
 from pathlib import Path
@@ -28,11 +28,23 @@ def rows(method):
             agg[depth][0] += int(ok); agg[depth][1] += 1
     return agg
 
-print("TABLE XIV. MuSLR accuracy by reasoning depth.")
-g, q = rows("ground"), rows("qwen2_5_vl_7b")
-depths = sorted(set(g) | set(q))
-print(f"{'depth':10s}{'baseline':>12s}{'GROUND':>12s}{'Δ':>8s}{'n':>7s}")
+print("TABLE XIV. MuSLR accuracy by reasoning depth "
+      "(MR-MKG: external system, not reproduced).")
+cols = [("Baseline", rows("qwen2_5_vl_7b")), ("VCD", rows("vcd")),
+        ("Post-hoc", rows("posthoc_verifier")), ("GROUND", rows("ground"))]
+depths = sorted(set().union(*[set(c[1]) for c in cols]))
+hdr = f"{'depth':8s}" + "".join(f"{n:>11s}" for n, _ in cols) + \
+      f"{'Δ (G-B)':>10s}{'n':>7s}"
+print(hdr)
 for d in depths:
-    bq = q[d][0]/q[d][1]*100 if q[d][1] else float('nan')
-    bg = g[d][0]/g[d][1]*100 if g[d][1] else float('nan')
-    print(f"{d:10s}{bq:12.1f}{bg:12.1f}{bg-bq:+8.1f}{g[d][1]:7d}")
+    vals = {}
+    row = f"{d:8s}"
+    for name, agg in cols:
+        c, t = agg[d]
+        vals[name] = c / t * 100 if t else None
+        row += f"{vals[name]:11.1f}" if vals[name] is not None else f"{'TBD':>11s}"
+    delta = (f"{vals['GROUND']-vals['Baseline']:+10.1f}"
+             if vals.get("GROUND") is not None
+             and vals.get("Baseline") is not None else f"{'—':>10s}")
+    n = cols[-1][1][d][1] or cols[0][1][d][1]
+    print(row + delta + f"{n:7d}")

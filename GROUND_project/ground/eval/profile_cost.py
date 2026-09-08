@@ -110,7 +110,12 @@ def main():
     peak_gb = torch.cuda.max_memory_allocated() / 2**30
     n_tok = sum(toks)
     wall = sum(walls)
+    # method-added trainable params (GROUND modules; 0 for pure decoders)
+    gm = getattr(model, "gm", None)
+    added_params = (sum(p.numel() for p in gm.parameters())
+                    if gm is not None else 0)
     metrics = {
+        "added_params": added_params,
         "prefill_ms": 1000 * sum(t_first) / len(t_first),
         "decode_ms_per_tok": 1000 * (wall - sum(t_first)) / max(n_tok, 1),
         "tokens_per_s": n_tok / wall,

@@ -105,44 +105,75 @@ def table_iv():
         print(row)
 
 
+def _calib_cell(key, metric):
+    """Mean over the three MC calibration benchmarks, per matched seed."""
+    if key is None:
+        return "TBD"
+    per_seed = {}
+    for b in ("calib_scienceqa", "calib_aokvqa", "calib_mmmu"):
+        # cells() returns values only; need seeds — re-glob with seeds
+        for p in glob.glob(str(R / "*" / f"*_{key}_{b}_*" / "metrics.json")):
+            if any(t in p for t in ("_superseded", "SMOKE", "DIAG")):
+                continue
+            m = json.loads(Path(p).read_text())
+            if m["manifest"]["model"] != key or metric not in m["metrics"]:
+                continue
+            per_seed.setdefault(m["manifest"]["seed"], []).append(
+                m["metrics"][metric])
+    v = [st.mean(x) for x in per_seed.values() if len(x) == 3]
+    if not v:
+        return "TBD"
+    sd = st.stdev(v) if len(v) > 1 else 0.0
+    return f"{st.mean(v):.3f}±{sd:.3f}({len(v)})"
+
+
 def table_v():
-    cols = [("captions", "ocr_in", "OCR-in", 100),
-            ("captions", "ocr_held", "OCR-held", 100),
-            ("certify", "ccr", "CCR", 100),
+    cols = [("captions", "ocr_in", "OCR-in ↑", 100),
+            ("captions", "ocr_held", "OCR-held ↑", 100),
+            ("certify", "ccr", "CCR ↑", 100),
             ("captions", "ovc_in", "OVC ↓", 1)]
-    print("TABLE V. Ontology consistency, certification, calibration "
-          "(ECE/MCE/Brier/Concept-F1: not yet run).")
-    hdr = f"{'Method':28s}" + "".join(f"{c[2]:>14s}" for c in cols)
+    print("TABLE V. Ontology consistency, certification, calibration. "
+          "ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token "
+          "letter distributions (n=500 each); Concept-F1 vs COCO gold "
+          "objects (router methods only).")
+    hdr = (f"{'Method':28s}" + "".join(f"{c[2]:>13s}" for c in cols)
+           + f"{'ECE ↓':>15s}{'Brier ↓':>15s}{'Concept-F1 ↑':>15s}")
     print(hdr); print("-" * len(hdr))
     for label, key in METHOD_ROWS:
         row = f"{label:28s}"
         for bench, k, _, sc in cols:
             if k == "ccr" and key not in ("ground_no_lora",):
-                row += f"{'n/a':>14s}"     # baselines: no projection to certify
+                row += f"{'n/a':>13s}"     # baselines: no projection to certify
             else:
-                row += f"{fmt(key, bench, k, sc):>14s}"
+                row += f"{fmt(key, bench, k, sc):>13s}"
+        row += f"{_calib_cell(key, 'ece'):>15s}"
+        row += f"{_calib_cell(key, 'brier'):>15s}"
+        cf = (fmt(key, "conceptf1", "concept_f1", 100)
+              if key == "ground_no_lora" else "n/a")
+        row += f"{cf:>15s}"
         print(row)
 
 
 def table_vii():
-    rows = [("GROUND (full)", "ground_no_lora"),
-            ("+ LoRA", "ground"),
-            ("w/o OMP", "ground_no_omp"),
-            ("w/o AGCA", "ground_no_agca"),
-            ("w/o CRD", "ground_no_crd"),
-            ("+ router supervision (R2)", "ground_r2"),
-            ("shuffled ontology (control)", "ground_shuffled"),
-            ("random ontology (control)", "ground_random")]
+    # (label, key, OMP, AGCA, CRD) — ✓/✗ per manuscript layout
+    rows = [("GROUND (full)", "ground_no_lora", "V", "V", "V"),
+            ("w/o OMP", "ground_no_omp", "x", "V", "V"),
+            ("w/o AGCA", "ground_no_agca", "V", "x", "V"),
+            ("w/o CRD", "ground_no_crd", "V", "V", "x"),
+            ("+ LoRA", "ground", "V", "V", "V"),
+            ("+ router supervision (R2)", "ground_r2", "V", "V", "V"),
+            ("shuffled ontology (control)", "ground_shuffled", "V", "V", "V"),
+            ("random ontology (control)", "ground_random", "V", "V", "V")]
     cols = [("pope", "f1_adversarial", "POPE-adv F1", 100),
+            ("captions", "chair_s", "CHAIR_s ↓", 100),
             ("gqa", "accuracy", "GQA", 100),
-            ("scienceqa", "accuracy", "ScienceQA", 100),
-            ("captions", "ocr_in", "OCR-in", 100),
-            ("captions", "ovc_in", "OVC ↓", 1)]
+            ("captions", "ocr_held", "OCR-held ↑", 100)]
     print("TABLE VII. Component ablation + controls (5 seeds).")
-    hdr = f"{'Variant':30s}" + "".join(f"{c[2]:>14s}" for c in cols)
+    hdr = (f"{'Configuration':30s}{'OMP':>5s}{'AGCA':>6s}{'CRD':>5s}"
+           + "".join(f"{c[2]:>14s}" for c in cols))
     print(hdr); print("-" * len(hdr))
-    for label, key in rows:
-        row = f"{label:30s}"
+    for label, key, o, a, c in rows:
+        row = f"{label:30s}{o:>5s}{a:>6s}{c:>5s}"
         for bench, k, _, sc in cols:
             row += f"{fmt(key, bench, k, sc):>14s}"
         print(row)
@@ -152,36 +183,43 @@ def table_viii():
     import glob as g
     CK = Path(os.environ.get("GROUND_CKPT",
                              "/ceph_data/tahirahmad/GROUND_v2/checkpoints"))
-    print("TABLE VIII. Geometry ablation (stage-1 fidelity; gate >= 0.95).")
-    hdr = (f"{'Variant':22s}{'fidelity':>10s}{'sub':>8s}{'disj':>8s}"
-           f"{'role':>8s}{'gate':>7s}{'seeds':>7s}")
+    print("TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + "
+          "downstream (seed 0, stage-2 retrained per variant).")
+    hdr = (f"{'Geometric variant':24s}{'POPE-adv F1':>13s}{'GQA':>12s}"
+           f"{'MuSLR':>12s}{'OCR-held ↑':>12s}{'fidelity ↑':>11s}"
+           f"{'gate':>6s}")
     print(hdr); print("-" * len(hdr))
-    rows = [("full (deployed)", "geometry"), ("box only", "e08_box_only"),
-            ("cone only", "e08_cone_only"),
-            ("single space (no cones)", "e08_single_space"),
-            ("fixed curvature", "e08_fixed_curvature"),
-            ("v1 product-form l_disj", "e08_v1_product_disj")]
-    for label, pref in rows:
-        fids, subs, dis, rol, gates = [], [], [], [], []
+    rows = [("full (deployed)", "geometry", "ground_no_lora"),
+            ("box only", "e08_box_only", "ground_e08_box_only"),
+            ("cone only", "e08_cone_only", "ground_e08_cone_only"),
+            ("single space (no cones)", "e08_single_space",
+             "ground_e08_single_space"),
+            ("fixed curvature", "e08_fixed_curvature",
+             "ground_e08_fixed_curvature"),
+            ("v1 product-form l_disj", "e08_v1_product_disj",
+             "ground_e08_v1_product_disj")]
+    for label, pref, m in rows:
+        fids, gates = [], []
         for f in sorted(g.glob(str(CK / f"{pref}_s*" /
                                    "stage1_metrics.json"))):
-            m = json.loads(Path(f).read_text())
-            fids.append(m["fidelity_final"])
-            d = m["history"][-1]["detail"] if m.get("history") else {}
-            subs.append(d.get("sub", 0)); dis.append(d.get("disj", 0))
-            rol.append(d.get("role", 0)); gates.append(m["gate_passed"])
-        if not fids:
-            print(f"{label:22s}{'TBD':>10s}"); continue
-        print(f"{label:22s}{st.mean(fids):10.3f}{st.mean(subs):8.3f}"
-              f"{st.mean(dis):8.3f}{st.mean(rol):8.3f}"
-              f"{str(all(gates)):>7s}{len(fids):7d}")
+            j = json.loads(Path(f).read_text())
+            fids.append(j["fidelity_final"]); gates.append(j["gate_passed"])
+        fid = (f"{st.mean(fids):.3f}({len(fids)})" if fids else "TBD")
+        gate = str(all(gates)) if gates else "TBD"
+        print(f"{label:24s}"
+              f"{fmt(m, 'pope', 'f1_adversarial'):>13s}"
+              f"{fmt(m, 'gqa', 'accuracy'):>12s}"
+              f"{fmt(m, 'muslr', 'accuracy'):>12s}"
+              f"{fmt(m, 'captions', 'ocr_held'):>12s}"
+              f"{fid:>11s}{gate:>6s}")
 
 
 def table_ix():
     print("TABLE IX. Ontology coverage / corruption (stage-1 fidelity + "
           "downstream, seed 0).")
-    hdr = (f"{'T-Box variant':16s}{'fidelity':>10s}{'OCR-in':>10s}"
-           f"{'OCR-held':>10s}{'POPE-adv F1':>13s}{'GQA':>10s}")
+    hdr = (f"{'T-Box variant':16s}{'fidelity':>10s}{'OCR-in':>13s}"
+           f"{'OCR-held':>13s}{'POPE-adv F1':>14s}{'GQA':>13s}"
+           f"{'MMMU':>13s}")
     print(hdr); print("-" * len(hdr))
     CK = Path(os.environ.get("GROUND_CKPT",
                              "/ceph_data/tahirahmad/GROUND_v2/checkpoints"))
@@ -191,19 +229,21 @@ def table_ix():
                if f.exists() else "TBD")
         m = f"ground_e09_{v}"
         row = (f"{v:16s}{fid:>10s}"
-               f"{fmt(m, 'captions', 'ocr_in'):>10s}"
-               f"{fmt(m, 'captions', 'ocr_held'):>10s}"
-               f"{fmt(m, 'pope', 'f1_adversarial'):>13s}"
-               f"{fmt(m, 'gqa', 'accuracy'):>10s}")
+               f"{fmt(m, 'captions', 'ocr_in'):>13s}"
+               f"{fmt(m, 'captions', 'ocr_held'):>13s}"
+               f"{fmt(m, 'pope', 'f1_adversarial'):>14s}"
+               f"{fmt(m, 'gqa', 'accuracy'):>13s}"
+               f"{fmt(m, 'mmmu', 'accuracy'):>13s}")
         print(row)
     f0 = CK / "geometry_s0" / "stage1_metrics.json"
     fid0 = (f"{json.loads(f0.read_text())['fidelity_final']:.3f}"
             if f0.exists() else "TBD")
     print(f"{'full (100%/0%)':16s}{fid0:>10s}"
-          f"{fmt('ground_no_lora', 'captions', 'ocr_in'):>10s}"
-          f"{fmt('ground_no_lora', 'captions', 'ocr_held'):>10s}"
-          f"{fmt('ground_no_lora', 'pope', 'f1_adversarial'):>13s}"
-          f"{fmt('ground_no_lora', 'gqa', 'accuracy'):>10s}")
+          f"{fmt('ground_no_lora', 'captions', 'ocr_in'):>13s}"
+          f"{fmt('ground_no_lora', 'captions', 'ocr_held'):>13s}"
+          f"{fmt('ground_no_lora', 'pope', 'f1_adversarial'):>14s}"
+          f"{fmt('ground_no_lora', 'gqa', 'accuracy'):>13s}"
+          f"{fmt('ground_no_lora', 'mmmu', 'accuracy'):>13s}")
 
 
 def table_x():
@@ -299,9 +339,12 @@ def table_xiii():
     files = sorted(glob.glob(str(R / "analysis" / "table13_*.json")))
     if not files:
         print("TBD — run scripts/analyze.py"); return
-    hdr = (f"{'Benchmark':12s}{'GROUND':>12s}{'backbone':>12s}{'Δ':>8s}"
-           f"{'95% CI':>18s}{'p (Holm)':>10s}")
+    hdr = (f"{'Benchmark':12s}{'GROUND':>10s}{'backbone':>10s}{'Δ':>8s}"
+           f"{'95% CI':>17s}{'p (raw)':>9s}{'p (Holm)':>9s}{'d':>7s}")
     print(hdr); print("-" * len(hdr))
+
+    def pf(p):
+        return "<1e-4" if p < 1e-4 else f"{p:.4f}"
     for f in files:
         j = json.loads(Path(f).read_text())
         for b, r in j["results"].items():
@@ -309,10 +352,9 @@ def table_xiii():
                 print(f"{b:12s}{'MISSING RUNS':>12s}"); continue
             bo = r["bootstrap"]
             ci = f"[{100*bo['ci95'][0]:+.2f},{100*bo['ci95'][1]:+.2f}]"
-            p = bo["p_holm"]
-            print(f"{b:12s}{100*r['mean_a']:11.2f} {100*r['mean_b']:11.2f} "
-                  f"{100*bo['delta']:+7.2f}{ci:>18s}"
-                  f"{('<1e-4' if p < 1e-4 else f'{p:.4f}'):>10s}")
+            print(f"{b:12s}{100*r['mean_a']:9.2f} {100*r['mean_b']:9.2f} "
+                  f"{100*bo['delta']:+7.2f}{ci:>17s}{pf(bo['p_raw']):>9s}"
+                  f"{pf(bo['p_holm']):>9s}{r['cohens_d']:7.2f}")
 
 
 STUBS = {
