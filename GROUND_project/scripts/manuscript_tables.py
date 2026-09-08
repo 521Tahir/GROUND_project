@@ -139,6 +139,35 @@ def table_vii():
         print(row)
 
 
+def table_viii():
+    import glob as g
+    CK = Path(os.environ.get("GROUND_CKPT",
+                             "/ceph_data/tahirahmad/GROUND_v2/checkpoints"))
+    print("TABLE VIII. Geometry ablation (stage-1 fidelity; gate >= 0.95).")
+    hdr = (f"{'Variant':22s}{'fidelity':>10s}{'sub':>8s}{'disj':>8s}"
+           f"{'role':>8s}{'gate':>7s}{'seeds':>7s}")
+    print(hdr); print("-" * len(hdr))
+    rows = [("full (deployed)", "geometry"), ("box only", "e08_box_only"),
+            ("cone only", "e08_cone_only"),
+            ("single space (no cones)", "e08_single_space"),
+            ("fixed curvature", "e08_fixed_curvature"),
+            ("v1 product-form l_disj", "e08_v1_product_disj")]
+    for label, pref in rows:
+        fids, subs, dis, rol, gates = [], [], [], [], []
+        for f in sorted(g.glob(str(CK / f"{pref}_s*" /
+                                   "stage1_metrics.json"))):
+            m = json.loads(Path(f).read_text())
+            fids.append(m["fidelity_final"])
+            d = m["history"][-1]["detail"] if m.get("history") else {}
+            subs.append(d.get("sub", 0)); dis.append(d.get("disj", 0))
+            rol.append(d.get("role", 0)); gates.append(m["gate_passed"])
+        if not fids:
+            print(f"{label:22s}{'TBD':>10s}"); continue
+        print(f"{label:22s}{st.mean(fids):10.3f}{st.mean(subs):8.3f}"
+              f"{st.mean(dis):8.3f}{st.mean(rol):8.3f}"
+              f"{str(all(gates)):>7s}{len(fids):7d}")
+
+
 def table_xiii():
     print("TABLE XIII. Significance vs strongest baseline (paired bootstrap "
           "10k, example-level, Holm–Bonferroni).")
@@ -150,7 +179,6 @@ def table_xiii():
 STUBS = {
     "VI": "Backbone generality — requires GROUND ports to LLaVA/InternVL "
           "(not yet implemented; Qwen-only in v2).",
-    "VIII": "Geometry ablation — stage-1 variants queued (CPU).",
     "IX": "Coverage/corruption sweep — not yet run.",
     "X": "Hyperparameter sweeps — protocol staged (configs/e10_sweep_readme.md).",
     "XI": "Computational cost — profiling script pending.",
@@ -199,6 +227,8 @@ def main():
             table_v()
         elif t == "VII":
             table_vii()
+        elif t == "VIII":
+            table_viii()
         elif t == "XIII":
             table_xiii()
         else:
