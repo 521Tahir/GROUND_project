@@ -53,7 +53,11 @@ def main():
     coco = DATA / "coco"
     ann = load_chair_annotations(coco, n=args.n, seed=args.seed)
 
-    if args.model.startswith("ground:"):
+    if args.model == "vcd":
+        from ..baselines.vcd import VCDQwen
+        model = VCDQwen(device=args.device)
+        method = args.method_name or "vcd"
+    elif args.model.startswith("ground:"):
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)
         method = args.method_name or "ground"

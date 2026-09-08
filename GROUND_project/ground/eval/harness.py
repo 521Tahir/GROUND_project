@@ -101,7 +101,11 @@ def main():
     records = load_benchmark(args.benchmark, args.n, args.seed)
     if args.limit_check:
         records = records[: args.limit_check]
-    if args.model.startswith("ground:"):
+    if args.model == "vcd":
+        from ..baselines.vcd import VCDQwen
+        model = VCDQwen(device=args.device)
+        method = args.method_name or "vcd"
+    elif args.model.startswith("ground:"):
         # trained GROUND checkpoint (LoRA + modules); scoring identical
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)
