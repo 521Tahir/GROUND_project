@@ -91,7 +91,13 @@ def main():
 
     t0 = time.time()
     records = load_amber(args.task, args.n, args.seed)
-    if args.model.startswith("ground:"):
+    if args.model == "posthoc_verifier":
+        from ..baselines.posthoc import PosthocVerifierQwen
+        model = PosthocVerifierQwen(device=args.device)
+    elif args.model == "vcd":
+        from ..baselines.vcd import VCDQwen
+        model = VCDQwen(device=args.device)
+    elif args.model.startswith("ground:"):
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)
     else:

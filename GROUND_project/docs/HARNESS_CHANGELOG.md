@@ -61,3 +61,14 @@ parse-fail) and per-model prompt tuning is prohibited. Our uniform
 direct-answer protocol stands; the Qwen report's internal eval settings are
 not fully replicable. All 12-method comparisons use this same harness, so
 the gap affects no within-study comparison.
+
+## 2026-09-08 — model-dispatch additions (no metric/protocol change)
+- `ground/eval/amber.py`, `ground/eval/mmhal.py`: added `vcd` /
+  `posthoc_verifier` model dispatch, mirroring captions.py, so Table III's
+  AMBER + MMHal columns can be filled for those baselines. Metric
+  computation, prompts, splits, and parsing untouched; applies identically
+  to every method. Made before any VCD/post-hoc AMBER/MMHal score existed.
+- `scripts/analyze.py`: added `--exp-a/--exp-b` so paired bootstrap can
+  match runs stored under different experiment directories (E07 GROUND vs
+  E03/E04 baselines). Scoring path unchanged (same frozen
+  `score_records`).

@@ -116,6 +116,10 @@ def per_example_correct(run_dir: Path, benchmark: str) -> List[float]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", required=True)
+    ap.add_argument("--exp-a", default=None,
+                    help="exp dir holding method-a runs (default: --exp)")
+    ap.add_argument("--exp-b", default=None,
+                    help="exp dir holding method-b runs (default: --exp)")
     ap.add_argument("--method-a", required=True)
     ap.add_argument("--method-b", required=True)
     ap.add_argument("--benchmarks", nargs="+", required=True)
@@ -124,8 +128,8 @@ def main():
 
     report, pvals = {}, {}
     for b in args.benchmarks:
-        ra = load_runs(args.exp, args.method_a, b)
-        rb = load_runs(args.exp, args.method_b, b)
+        ra = load_runs(args.exp_a or args.exp, args.method_a, b)
+        rb = load_runs(args.exp_b or args.exp, args.method_b, b)
         if not ra or not rb:
             report[b] = {"status": "MISSING RUNS",
                          "a": len(ra), "b": len(rb)}
