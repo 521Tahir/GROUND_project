@@ -1,0 +1,13 @@
+TABLE I. Compiled T-Box statistics.
+Ontology statistic                      WordNet   ConceptNet Visual Genome Merged T-Box                            
+-------------------------------------------------------------------------------------------------------------------
+Atomic concepts |C|                     30000     —          —             30000                                   
+Roles |R|                               —         5          5             5                                       
+Subsumption axioms C ⊑ D                31673     —          —             31673                                   
+Derived disjointness C ⊓ D ⊑ ⊥          derived   part       filter        5228                                    
+Existential role axioms C ⊑ ∃r.D        —         0          10353         10353                                   
+Domain / range restrictions             —         —          —             0 (not compiled in v2)                  
+Maximum taxonomy depth                  19        —          —             19                                      
+Mean branching factor                   5.18      —          —             5.18                                    
+Axioms removed by EL reasoner           —         —          —             1                                       
+Disjointness precision (audited, n=500) —         —          —             PENDING human audit (pre-screen est. 85–90%)
