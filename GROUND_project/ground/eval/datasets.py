@@ -47,6 +47,25 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 kind="yesno", gold=r["answer"].strip().lower() == "yes",
                 split_tag=r.get("category", "unknown")))   # rand/pop/adv
 
+    elif name == "gqa_dev":
+        # E10 dev split: train_balanced samples far beyond the train-mix
+        # window (offset 200k+) — never in any eval subset, never trained on
+        ds = hf.load_dataset("vikhyatk/gqa", split="train_balanced")
+        base = 200_000
+        idxs = [base + i for i in _subset(min(len(ds) - base, 50_000),
+                                          n, seed)]
+        for i in idxs:
+            r = ds[i]
+            qa = r.get("qa", [])
+            if not qa:
+                continue
+            q = qa[0]
+            out.append(dict(
+                id=f"gqa_dev/{i}", image=r["image"], question=q["question"],
+                prompt=q["question"].strip() +
+                       "\nAnswer the question using a single word or phrase.",
+                kind="open_exact", gold=q["answer"]))
+
     elif name == "gqa":
         # official reporting split: testdev_balanced (val_balanced runs ~10
         # points hot for models trained on GQA train — see HARNESS_CHANGELOG

@@ -350,6 +350,7 @@ class GroundEval:
         if disable:
             print(f"[GroundEval] modules disabled for diagnosis: "
                   f"{sorted(disable)}", flush=True)
+        _env = os.environ
         cfg = GroundConfig(
             use_omp=not train_cfg.get("no_omp", False) and "omp" not in disable,
             use_agca=not train_cfg.get("no_agca", False)
@@ -358,7 +359,11 @@ class GroundEval:
             use_lora=not train_cfg.get("no_lora", False)
                      and "lora" not in disable,
             ontology_mode=train_cfg.get("ontology_mode", "real"),
-            shuffle_seed=train_cfg.get("seed", 0))
+            shuffle_seed=train_cfg.get("seed", 0),
+            # E10 inference-time sweep overrides (dev-set selection only)
+            lam=float(_env.get("GROUND_EVAL_LAMBDA", GroundConfig.lam)),
+            beta0=float(_env.get("GROUND_EVAL_BETA0", GroundConfig.beta0)),
+            top_k=int(_env.get("GROUND_EVAL_TOPK", GroundConfig.top_k)))
         base = VLM("qwen2_5_vl_7b", device=device)
         self.processor = base.processor
         self.tok = base.tok
