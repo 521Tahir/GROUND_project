@@ -1,0 +1,30 @@
+TABLE II. Implementation configuration (as deployed; every value from the
+committed configs/METHODOLOGY v2.0.12, not aspirational).
+
+Backbone                    Qwen2.5-VL-7B-Instruct (frozen; no LoRA — ADR-004)
+Vision tower                frozen, native resolution at eval;
+                            train-time cap min 256·28², max 1024·28² px
+Manifold                    R^128 × Poincaré^128; 32 subtrees, per-subtree
+                            learnable curvature c_s = softplus(γ_s)
+Stage-1 (geometry)          20k steps, batch 4096 axioms, AdamW 1e-2 (Euclid)
+                            + RiemannianAdam 5e-3 (hyperbolic), two-phase
+                            60/40, convergence pruning cap 5%/family,
+                            hard gate fidelity ≥ 0.95 (all 5 seeds passed)
+Stage-2 (modules)           1 epoch × 12,025 samples (5-dataset mixture,
+                            leakage-safe complements), AdamW 2e-5 cosine,
+                            grad-accum 16, bf16 + grad checkpointing
+OMP                         last 8 decoder layers, top-k = 8, LayerNorm-
+                            matched projection (2.0.11)
+AGCA                        layers (10, 14, 18), top-m = 4, rank-64
+                            signatures (atanh-space fit, held-out κ-RMSE
+                            0.077-0.080), λ = 0.5
+CRD                         bucketed, β₀ = 4.0 entropy-gated
+Loss weights                β_g = 0.3 (per-dim), γ = 0.2, ε = 0.05,
+                            ρ = 0.5 (router CE), μ = 3.0 (membership hinge)
+Seeds                       0-4 for all headline tables (5); sweeps 3
+Hardware                    5 × NVIDIA RTX A6000 48 GB (shared cluster)
+Compute budget (this study) ~296 tracked runs; stage-2 training ≈ 4.5 GPU-h
+                            per seed; full eval grid ≈ 0.3 GPU-h per cell;
+                            campaign total ≈ 350 GPU-h
+Software                    PyTorch 2.x, transformers 4.57.3 (InternVL eval
+                            via pinned tf 4.49 env), geoopt, peft
