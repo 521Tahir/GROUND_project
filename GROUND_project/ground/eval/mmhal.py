@@ -151,6 +151,7 @@ def judge_local(records, judge_name: str, device: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
+    ap.add_argument("--method-name", default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--exp", default="E03")
     ap.add_argument("--judge", default=DEFAULT_JUDGE)
@@ -159,14 +160,19 @@ def main():
     args = ap.parse_args()
 
     import torch
-    from ..models.wrapper import VLM
     t0 = time.time()
     records = load_mmhal()
-    run_id = f"{args.exp}_{args.model}_mmhal_n96_s{args.seed}"
+    method = args.method_name or (args.model if not args.model.startswith("ground:") else "ground")
+    run_id = f"{args.exp}_{method}_mmhal_n96_s{args.seed}"
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model = VLM(args.model, device=args.device)
+    if args.model.startswith("ground:"):
+        from ..models.ground_vlm import GroundEval
+        model = GroundEval(args.model.split(":", 1)[1], device=args.device)
+    else:
+        from ..models.wrapper import VLM
+        model = VLM(args.model, device=args.device)
     for i, r in enumerate(records):
         try:
             r["model_answer"] = model.generate(
@@ -202,7 +208,8 @@ def main():
                   for t, v in sorted(per_type.items())}}
 
     manifest = {
-        "run_id": run_id, "exp": args.exp, "model": args.model,
+        "run_id": run_id, "exp": args.exp, "model": method,
+        "model_source": args.model,
         "benchmark": "mmhal", "n": 96, "seed": args.seed,
         "max_new_tokens": args.max_new_tokens,
         "judge_model": args.judge, "judge_revision": judge_rev,

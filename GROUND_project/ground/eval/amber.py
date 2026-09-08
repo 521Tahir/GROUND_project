@@ -81,6 +81,7 @@ def official_score(inference_json: Path, task: str) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
+    ap.add_argument("--method-name", default=None)
     ap.add_argument("--task", choices=["g", "d"], required=True)
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
@@ -88,13 +89,18 @@ def main():
     ap.add_argument("--device", default="cuda:0")
     args = ap.parse_args()
 
-    from ..models.wrapper import VLM
     t0 = time.time()
     records = load_amber(args.task, args.n, args.seed)
-    model = VLM(args.model, device=args.device)
+    if args.model.startswith("ground:"):
+        from ..models.ground_vlm import GroundEval
+        model = GroundEval(args.model.split(":", 1)[1], device=args.device)
+    else:
+        from ..models.wrapper import VLM
+        model = VLM(args.model, device=args.device)
 
     bench = f"amber_{args.task}"
-    run_id = f"{args.exp}_{args.model}_{bench}_n{len(records)}_s{args.seed}"
+    method = args.method_name or (args.model if not args.model.startswith("ground:") else "ground")
+    run_id = f"{args.exp}_{method}_{bench}_n{len(records)}_s{args.seed}"
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -126,7 +132,8 @@ def main():
     metrics["n"] = len(records)
 
     manifest = {
-        "run_id": run_id, "exp": args.exp, "model": args.model,
+        "run_id": run_id, "exp": args.exp, "model": method,
+        "model_source": args.model,
         "benchmark": bench, "n": len(records), "seed": args.seed,
         "max_new_tokens": MAX_NEW[args.task],
         "scorer": "official AMBER inference.py (spaCy en_core_web_lg, sim 0.8)",
