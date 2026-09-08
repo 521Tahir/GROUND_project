@@ -76,3 +76,8 @@ the gap affects no within-study comparison.
   first-token letter distribution on MC benchmarks; Concept-F1 for router
   methods vs COCO gold objects. New metric module, added before any
   method's calibration score existed; identical protocol for all methods.
+- `ground/models/ground_vlm.py`, `ground/train/stage2_mllm.py`
+  (2026-09-08): LLaVA-1.5 backbone support for Table VI (image-token id
+  read from model config; llava input prep branch; causal-mask synthesis
+  when SDPA passes no mask). Qwen path byte-identical; no eval protocol
+  change.

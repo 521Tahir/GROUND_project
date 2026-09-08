@@ -154,6 +154,36 @@ def table_v():
         print(row)
 
 
+def table_vi():
+    print("TABLE VI. Backbone generality (base vs + GROUND, 5 seeds).")
+    cols = [("pope", "f1_adversarial", "POPE-adv F1", 100),
+            ("captions", "chair_s", "CHAIR_s ↓", 100),
+            ("gqa", "accuracy", "GQA", 100),
+            ("mmmu", "accuracy", "MMMU", 100),
+            ("captions", "ocr_held", "OCR-held ↑", 100)]
+    hdr = (f"{'Backbone':16s}{'Variant':10s}"
+           + "".join(f"{c[2]:>14s}" for c in cols) + f"{'Δ avg':>8s}")
+    print(hdr); print("-" * len(hdr))
+    pairs = [("LLaVA-1.5-7B", "llava_1_5_7b", "ground_llava"),
+             ("Qwen2.5-VL-7B", "qwen2_5_vl_7b", "ground_no_lora")]
+    for bb, base, grd in pairs:
+        deltas = []
+        for variant, key in (("base", base), ("+ GROUND", grd)):
+            row = f"{bb:16s}{variant:10s}"
+            for bench, k, _, sc in cols:
+                row += f"{fmt(key, bench, k, sc):>14s}"
+            if variant == "base":
+                print(row + f"{'—':>8s}")
+            else:
+                for bench, k, _, sc in cols:
+                    b_v, g_v = cells(base, bench, k), cells(key, bench, k)
+                    if b_v and g_v:
+                        d = (st.mean(g_v) - st.mean(b_v)) * sc
+                        deltas.append(-d if "↓" in _ else d)
+                da = (f"{st.mean(deltas):+.2f}" if deltas else "TBD")
+                print(row + f"{da:>8s}")
+
+
 def table_vii():
     # (label, key, OMP, AGCA, CRD) — ✓/✗ per manuscript layout
     rows = [("GROUND (full)", "ground_no_lora", "V", "V", "V"),
@@ -358,8 +388,6 @@ def table_xiii():
 
 
 STUBS = {
-    "VI": "Backbone generality — requires GROUND ports to LLaVA/InternVL "
-          "(not yet implemented; Qwen-only in v2).",
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
     "XVII": "Cross-domain transfer — optional (P2).",
@@ -401,6 +429,8 @@ def main():
             table_iv()
         elif t == "V":
             table_v()
+        elif t == "VI":
+            table_vi()
         elif t == "VII":
             table_vii()
         elif t == "VIII":

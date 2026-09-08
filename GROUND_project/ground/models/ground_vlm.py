@@ -33,6 +33,16 @@ from ..ontology.store import TBox
 QWEN_IMAGE_TOKEN_ID = 151655
 
 
+def image_token_id_of(backbone) -> int:
+    """The id marking visual positions in input_ids, read from the model's
+    own config (Qwen: image_token_id; LLaVA-family: image_token_index)."""
+    for attr in ("image_token_id", "image_token_index"):
+        v = getattr(backbone.config, attr, None)
+        if v is not None:
+            return int(v)
+    return QWEN_IMAGE_TOKEN_ID
+
+
 @dataclass
 class GroundConfig:
     use_omp: bool = True
@@ -64,9 +74,11 @@ class GroundQwen(nn.Module):
         self.cfg = cfg
         self.tbox = tbox
         self.manifold = manifold
+        self.image_token_id = image_token_id_of(backbone)
         self._apply_ontology_mode()
 
-        hidden = backbone.config.hidden_size
+        hidden = getattr(backbone.config, "hidden_size", None) or \
+            backbone.config.text_config.hidden_size
         ax = tbox.tensors()
         self.axiom_index = AxiomIndex(ax, manifold.n_concepts)
         dev = next(backbone.parameters()).device
@@ -216,6 +228,15 @@ class GroundQwen(nn.Module):
             new_mask = bias_full.unsqueeze(1)
             if am is not None:
                 new_mask = am + new_mask.to(am.dtype)
+            else:
+                # SDPA no-padding fast path passes mask=None and relies on
+                # is_causal — injecting a bias-only mask would drop
+                # causality, so synthesize the causal part explicitly
+                T = hs.shape[1]
+                causal = torch.full((T, T), torch.finfo(hs.dtype).min,
+                                    device=hs.device, dtype=hs.dtype)
+                causal = torch.triu(causal, diagonal=1)
+                new_mask = new_mask + causal
             kwargs["attention_mask"] = new_mask
             self._ctx["agca_ok"] = self._ctx.get("agca_ok", 0) + 1
             return (args, kwargs)
@@ -292,7 +313,7 @@ class GroundQwen(nn.Module):
         self._ctx = {"vis_mask": None, "prefix_concepts": [], **counters}
 
     def set_batch_context(self, input_ids: torch.Tensor):
-        self._ctx["vis_mask"] = input_ids == QWEN_IMAGE_TOKEN_ID
+        self._ctx["vis_mask"] = input_ids == self.image_token_id
 
     def forward(self, **batch):
         self.set_batch_context(batch["input_ids"])
@@ -364,7 +385,8 @@ class GroundEval:
             lam=float(_env.get("GROUND_EVAL_LAMBDA", GroundConfig.lam)),
             beta0=float(_env.get("GROUND_EVAL_BETA0", GroundConfig.beta0)),
             top_k=int(_env.get("GROUND_EVAL_TOPK", GroundConfig.top_k)))
-        base = VLM("qwen2_5_vl_7b", device=device)
+        self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
+        base = VLM(self.backbone_name, device=device)
         self.processor = base.processor
         self.tok = base.tok
         # ontology_mode was applied at TRAINING time and is baked into the
@@ -424,15 +446,24 @@ class GroundEval:
 
     def generate(self, image, prompt: str, max_new_tokens: int = 32,
                  logits_processor=None) -> str:
-        msgs = [{"role": "user", "content": [
-            {"type": "image", "image": image},
-            {"type": "text", "text": prompt}]}]
-        text = self.processor.apply_chat_template(
-            msgs, tokenize=False, add_generation_prompt=True)
-        from qwen_vl_utils import process_vision_info
-        imgs, _ = process_vision_info(msgs)
-        inputs = self.processor(text=[text], images=imgs, padding=True,
-                                return_tensors="pt").to(self.device)
+        if self.backbone_name == "qwen2_5_vl_7b":
+            msgs = [{"role": "user", "content": [
+                {"type": "image", "image": image},
+                {"type": "text", "text": prompt}]}]
+            text = self.processor.apply_chat_template(
+                msgs, tokenize=False, add_generation_prompt=True)
+            from qwen_vl_utils import process_vision_info
+            imgs, _ = process_vision_info(msgs)
+            inputs = self.processor(text=[text], images=imgs, padding=True,
+                                    return_tensors="pt").to(self.device)
+        else:   # llava-family: processor handles the image directly
+            msgs = [{"role": "user", "content": [
+                {"type": "image"},
+                {"type": "text", "text": prompt}]}]
+            text = self.processor.apply_chat_template(
+                msgs, tokenize=False, add_generation_prompt=True)
+            inputs = self.processor(images=image.convert("RGB"), text=text,
+                                    return_tensors="pt").to(self.device)
         out = self.gm.generate(max_new_tokens=max_new_tokens, **inputs)
         new = out[0, inputs["input_ids"].shape[1]:]
         return self.tok.decode(new, skip_special_tokens=True).strip()

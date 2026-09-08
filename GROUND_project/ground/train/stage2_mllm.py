@@ -40,7 +40,7 @@ def build(args, device):
     m.load_state_dict(blob["state_dict"])
     m = m.to(device)
 
-    base = VLM("qwen2_5_vl_7b", device=device)
+    base = VLM(args.backbone, device=device)
     cfg = GroundConfig(use_omp=not args.no_omp, use_agca=not args.no_agca,
                        use_crd=not args.no_crd, use_lora=not args.no_lora,
                        ontology_mode=args.ontology_mode,
@@ -81,6 +81,8 @@ def main():
     ap.add_argument("--no-lora", action="store_true")
     ap.add_argument("--ontology-mode", default="real",
                     choices=["real", "shuffled", "random"])
+    ap.add_argument("--backbone", default="qwen2_5_vl_7b",
+                    choices=["qwen2_5_vl_7b", "llava_1_5_7b"])
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--align", action="store_true",
                     help="Round-2 semantic alignment: router CE supervision\n                    + all-answer-position box pull (METHODOLOGY 2.0.9)")
@@ -135,19 +137,33 @@ def main():
                                           add_special_tokens=False))
                 if n_txt > 1500:
                     continue
-                msgs = [{"role": "user", "content": [
-                    {"type": "image", "image": s["image"],
-                     # training-time resolution cap (~≤320 visual tokens):
-                     # native-res images OOM under OMP's create_graph on a
-                     # 48GB card. Eval keeps native resolution (E02 setting).
-                     "min_pixels": 256 * 28 * 28,
-                     "max_pixels": 1024 * 28 * 28},
-                    {"type": "text", "text": s["prompt"]}]},
-                    {"role": "assistant", "content": s["answer"]}]
-                text = processor.apply_chat_template(msgs, tokenize=False)
-                imgs, _ = process_vision_info(msgs)
-                enc = processor(text=[text], images=imgs, padding=True,
-                                return_tensors="pt").to(device)
+                if args.backbone == "qwen2_5_vl_7b":
+                    msgs = [{"role": "user", "content": [
+                        {"type": "image", "image": s["image"],
+                         # training-time resolution cap (~≤320 visual
+                         # tokens): native-res images OOM under OMP's
+                         # create_graph on a 48GB card. Eval keeps native
+                         # resolution (E02 setting).
+                         "min_pixels": 256 * 28 * 28,
+                         "max_pixels": 1024 * 28 * 28},
+                        {"type": "text", "text": s["prompt"]}]},
+                        {"role": "assistant", "content": s["answer"]}]
+                    text = processor.apply_chat_template(msgs,
+                                                         tokenize=False)
+                    imgs, _ = process_vision_info(msgs)
+                    enc = processor(text=[text], images=imgs, padding=True,
+                                    return_tensors="pt").to(device)
+                else:   # llava-family: fixed 336px, image via processor
+                    msgs = [{"role": "user", "content": [
+                        {"type": "image"},
+                        {"type": "text", "text": s["prompt"]}]},
+                        {"role": "assistant", "content": [
+                            {"type": "text", "text": s["answer"]}]}]
+                    text = processor.apply_chat_template(msgs,
+                                                         tokenize=False)
+                    enc = processor(images=s["image"].convert("RGB"),
+                                    text=text,
+                                    return_tensors="pt").to(device)
                 if enc["input_ids"].shape[1] > 900:
                     # rare long samples (T≈1000+) spike peak alloc ~+4 GB
                     # and drive allocator fragmentation to the 48 GB
