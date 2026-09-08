@@ -31,7 +31,7 @@ is not done.
 |---|---|---|---|---|---|---|---|---|
 | E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal | Table III | 12×5 | P0 | TODO | E02,E01b | | |
 | E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | TODO | E02,E01b | | |
-| E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | TODO | E02,E01b | | |
+| E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | PARTIAL | E02,E01b | E05C_*, R3*/certify | OCR/OVC DONE (GROUND wins: OCR_in 37.4 vs 30.9, OVC −19%). CCR: 0.00 at m=0.05 after 3 remediation rounds (Phase-4 closed); step-pass trajectory 0→0→0.004→0.010 across scale-bound→LayerNorm→membership-hinge documents the channel exists but per-step membership does not reach certifiable levels at this architecture/budget — reported honestly per R4. ECE/Brier/Concept-F1 not yet run |
 | E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | TODO | E03 | | |
 
 ## Phase 3 — Ablations and controls

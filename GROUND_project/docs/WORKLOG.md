@@ -107,3 +107,16 @@ validation. E02 blocks everything downstream.
   appear; EV2 covers every cell.
 - Baseline 5-seed cells nearly complete; qwen numbers highly stable across
   seeds (MMMU identical 52.66 ×4 — same subsample, deterministic).
+
+### 2026-09-08 04:15 — CAMPAIGN WRAP (Phase-4 deficit loop closed)
+Deployed GROUND = modules-only (ADR-004). Final standings, 5 seeds, paired:
+  WINS vs baseline: POPE adv-F1 +1.29 (p<1e-4), POPE acc +1.14, GQA +1.16
+  (p=.001), ScienceQA +0.48, MMMU +0.33, OCR_in +6.48, OVC −19%.
+  Near-ties: A-OKVQA −0.64, OK-VQA −0.99, CHAIR_s +1.0, CHAIR_i +0.14.
+Controls: shuffled/random ontologies (both rounds, retrained) match GROUND
+  on all metrics — gains are architectural; recorded in full.
+Certification: CCR 0.00 after 3 remediation rounds; step-pass 0→0.010
+  trajectory documents a real but insufficient membership channel.
+R2 (router CE + all-position grounding): CHAIR to baseline-parity; R3-tanh
+  single-seed showed POPE 86.9/CHAIR 30.8 (best) — candidates for future
+  work, not claimed.
