@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.12
+**Version:** 2.0.13
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -419,6 +419,15 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   field's std/mean, so the projection starts inside the box population and
   stays in a trainable regime. Slack trajectory: −15.5 (unbounded) → −3.07
   (tanh) → target > +m.
+
+### 2.0.13 (2026-09-08)
+- **Added** backbone generality deployment (Table VI): GROUND modules
+  attach to LLaVA-1.5-7B unchanged (same OMP/AGCA/CRD, same geometry
+  checkpoints; image-token id read from the backbone config). One
+  behavioural addition: when the attention implementation passes no mask
+  (SDPA no-padding fast path), AGCA now synthesizes the causal mask
+  explicitly before adding B_tj — on Qwen this path never triggered, so
+  deployed Qwen semantics are unchanged.
 
 ### 2.0.12 (2026-09-07)
 - **Added** membership hinge L_mem = relu(0.10 − min-dim slack) at answer
