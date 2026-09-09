@@ -54,16 +54,46 @@ def cfg_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:10]
 
 
+def gpu_used_all():
+    """One nvidia-smi call → {gpu: MiB used}. Called once per fill cycle;
+    per-pair calls stalled the daemon for minutes at 250+ pending."""
+    out = sh(f"nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits")
+    used = {}
+    for line in out.splitlines():
+        try:
+            idx, mb = [x.strip() for x in line.split(",")]
+            used[int(idx)] = int(mb)
+        except ValueError:
+            continue
+    return used
+
+
+def gpu_used_mb(gpu):
+    return gpu_used_all().get(gpu, 10**9)
+
+
+def is_training(job):
+    return "stage2_mllm" in (job.get("cmd") or "")
+
+
 def gpu_free(gpu, mem_threshold_mb=16000):
     """A GPU is usable if enough memory is free for one of our jobs (~30 GB
     peak). The old 2 GB threshold let a 4 GB squatter idle a whole card;
     16 GB used still leaves 33 GB free on a 48 GB A6000."""
-    out = sh(f"nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits")
-    for line in out.splitlines():
-        idx, used = [x.strip() for x in line.split(",")]
-        if int(idx) == gpu:
-            return int(used) < mem_threshold_mb
-    return False
+    return gpu_used_mb(gpu) < mem_threshold_mb
+
+
+def gpu_fits(used_mb, job, n_here):
+    """Co-location policy: an eval (~16-22 GB peak) may share a card with
+    one other eval (2 max); a stage-2 training (~40 GB peak) requires the
+    card to itself. Decided by measured memory + slot count, never by
+    hoping the allocator copes."""
+    if is_training(job):
+        return n_here == 0 and used_mb < 8000
+    return n_here < 2 and used_mb < 24000
+
+
+EVAL_EST_MB, TRAIN_EST_MB = 18000, 42000
 
 
 def submit(args):
@@ -117,50 +147,72 @@ def launch(job, gpu):
 
 
 def run(args):
-    active = {}   # gpu -> (proc, job)
+    active = {}   # gpu -> list of (proc, job); up to 2 evals or 1 training
     try:
         while True:
             # reap
-            for gpu, (proc, job) in list(active.items()):
-                rc = proc.poll()
-                if rc is None:
-                    continue
-                rid = job["run_id"]
-                (QUEUE / "running" / f"{rid}.json").unlink(missing_ok=True)
-                if rc == 0:
-                    (QUEUE / "done" / f"{rid}.json").write_text(json.dumps({**job, "finished_at": now()}, indent=2))
-                    print(f"[gpu {gpu}] DONE {rid}")
-                else:
-                    tail = sh(f"tail -40 {shlex.quote(str(LOGS / (rid + '.log')))}")
-                    oom = "out of memory" in tail.lower() or "CUDA out of memory" in tail
-                    job["attempts"] += 1
-                    if oom and job["attempts"] < 2:
-                        job["micro_batch"] = max(1, int(job["micro_batch"]) // 2)
-                        print(f"[gpu {gpu}] OOM {rid} -> retry at micro_batch={job['micro_batch']}")
-                        (QUEUE / "pending" / f"{rid}.json").write_text(json.dumps(job, indent=2))
-                    else:
-                        job["failed_at"] = now(); job["exit_code"] = rc; job["tail"] = tail
-                        (QUEUE / "failed" / f"{rid}.json").write_text(json.dumps(job, indent=2))
-                        print(f"[gpu {gpu}] FAILED {rid} rc={rc} -- needs diagnosis, "
-                              f"do not silently drop it or the table will have a hole")
-                del active[gpu]
+            for gpu, slots in list(active.items()):
+                for slot in list(slots):
+                    proc, job = slot
+                    rc = proc.poll()
+                    if rc is None:
+                        continue
+                    slots.remove(slot)
+                    _finish(gpu, job, rc)
+                if not slots:
+                    del active[gpu]
 
-            # fill
+            # fill — one memory snapshot per cycle; placements this cycle
+            # are accounted against it so a second job never launches into
+            # memory the first is about to claim
             pending = sorted((QUEUE / "pending").glob("*.json"),
                              key=lambda p: (json.loads(p.read_text()).get("priority", "P1"), p.stat().st_mtime))
-            for gpu in GPUS:
-                if gpu in active or not pending:
+            snap = gpu_used_all() if pending else {}
+            for pf in list(pending):
+                if not pf.exists():
                     continue
-                if not gpu_free(gpu):
-                    continue
-                job = json.loads(pending.pop(0).read_text())
-                active[gpu] = (launch(job, gpu), job)
+                job = json.loads(pf.read_text())
+                placed = False
+                for gpu in GPUS:
+                    slots = active.setdefault(gpu, [])
+                    if gpu_fits(snap.get(gpu, 10**9), job, len(slots)):
+                        slots.append((launch(job, gpu), job))
+                        snap[gpu] = snap.get(gpu, 0) + (
+                            TRAIN_EST_MB if is_training(job) else EVAL_EST_MB)
+                        placed = True
+                        break
+                if not placed and is_training(job):
+                    continue    # keep scanning: an eval may still fit
+                if not placed:
+                    break       # no card fits an eval → all saturated
 
-            if not args.daemon and not active and not list((QUEUE / "pending").glob("*.json")):
+            if not args.daemon and not any(active.values()) \
+                    and not list((QUEUE / "pending").glob("*.json")):
                 print("queue drained"); break
             time.sleep(args.poll)
     except KeyboardInterrupt:
         print("\ninterrupt: leaving running jobs alive; re-attach with `run --daemon`")
+
+
+def _finish(gpu, job, rc):
+    rid = job["run_id"]
+    (QUEUE / "running" / f"{rid}.json").unlink(missing_ok=True)
+    if rc == 0:
+        (QUEUE / "done" / f"{rid}.json").write_text(json.dumps({**job, "finished_at": now()}, indent=2))
+        print(f"[gpu {gpu}] DONE {rid}")
+    else:
+        tail = sh(f"tail -40 {shlex.quote(str(LOGS / (rid + '.log')))}")
+        oom = "out of memory" in tail.lower() or "CUDA out of memory" in tail
+        job["attempts"] += 1
+        if oom and job["attempts"] < 2:
+            job["micro_batch"] = max(1, int(job["micro_batch"]) // 2)
+            print(f"[gpu {gpu}] OOM {rid} -> retry at micro_batch={job['micro_batch']}")
+            (QUEUE / "pending" / f"{rid}.json").write_text(json.dumps(job, indent=2))
+        else:
+            job["failed_at"] = now(); job["exit_code"] = rc; job["tail"] = tail
+            (QUEUE / "failed" / f"{rid}.json").write_text(json.dumps(job, indent=2))
+            print(f"[gpu {gpu}] FAILED {rid} rc={rc} -- needs diagnosis, "
+                  f"do not silently drop it or the table will have a hole")
 
 
 def status(args):
