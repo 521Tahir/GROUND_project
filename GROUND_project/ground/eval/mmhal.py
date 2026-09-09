@@ -158,6 +158,7 @@ def main():
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--max-new-tokens", type=int, default=512)
     args = ap.parse_args()
+    os.environ["GROUND_EVAL_SEED"] = str(args.seed)
 
     import torch
     t0 = time.time()

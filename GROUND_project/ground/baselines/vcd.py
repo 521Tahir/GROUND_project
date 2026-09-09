@@ -7,10 +7,13 @@ with v' the diffusion-noised image (forward process, t=500 of a linear
 1e-4→0.02 schedule over 1000 steps → ᾱ_t ≈ 0.27), and the adaptive
 plausibility constraint: candidate tokens must satisfy
   p_θ(y | v, x_<t) ≥ β · max_w p_θ(w | v, x_<t)          (β = 0.1)
-Greedy over the contrasted logits (deterministic, matching our protocol).
+Decoding SAMPLES from the contrasted distribution (temperature 1, top-p 1),
+matching the official implementation; seeded per run for reproducibility.
 α = 1.0, β = 0.1 (paper defaults).
 """
 from __future__ import annotations
+
+import os
 
 import numpy as np
 import torch
@@ -46,6 +49,9 @@ class VCDQwen:
         self.alpha = alpha
         self.beta = beta
         self.noise_t = noise_t
+        # decode-sampling seed: harness runs set GROUND_RUN_ID env; fall
+        # back to the eval seed env or 0 so runs stay reproducible
+        self.seed = int(os.environ.get("GROUND_EVAL_SEED", "0"))
 
     def _prep(self, image, prompt):
         from qwen_vl_utils import process_vision_info
@@ -70,13 +76,21 @@ class VCDQwen:
         lc, ln = out_c.logits[:, -1], out_n.logits[:, -1]
         eos = self.tok.eos_token_id
         ids = []
+        # Official VCD (CVPR'24) SAMPLES from the contrasted distribution
+        # (temperature 1, top-p 1). Greedy argmax on the contrast
+        # degenerates on long-form output (repetition loops, off-manifold
+        # tokens) and unfairly cripples the baseline — see
+        # HARNESS_CHANGELOG 2026-09-09.
+        gen = torch.Generator(device=self.device)
+        gen.manual_seed(self.seed)
         for _ in range(max_new_tokens):
             probs_c = torch.softmax(lc.float(), -1)
             cutoff = self.beta * probs_c.max()
             contrast = (1 + self.alpha) * lc.float() - self.alpha * ln.float()
             contrast = contrast.masked_fill(probs_c < cutoff,
                                             float("-inf"))
-            nxt = int(contrast.argmax(-1))
+            dist = torch.softmax(contrast, -1)
+            nxt = int(torch.multinomial(dist[0], 1, generator=gen))
             if nxt == eos:
                 break
             ids.append(nxt)

@@ -96,6 +96,7 @@ def main():
                     help="name used in run_id/manifest (defaults to --model; "
                          "required for ground:<ckpt> models)")
     args = ap.parse_args()
+    os.environ["GROUND_EVAL_SEED"] = str(args.seed)
 
     t0 = time.time()
     records = load_benchmark(args.benchmark, args.n, args.seed)

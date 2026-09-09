@@ -95,3 +95,15 @@ the gap affects no within-study comparison.
   GROUND rows unaffected (their runs passed PIL-compatible inputs).
   Discovered from the impossible 0.0/3.0-flat cells, not from any GROUND
   score; fix applies to all methods simultaneously.
+
+## 2026-09-09 — VCD decode: greedy → sampling (baseline-fidelity fix)
+- Observed: VCD long-form output degenerates under our greedy decode
+  (repetition loops, off-distribution tokens; MMHal 1.41 vs backbone 3.8)
+  — an artifact of greedy argmax on contrasted logits, not of VCD.
+- Official VCD (Leng et al., CVPR'24) SAMPLES from the contrasted
+  distribution (temperature 1, top-p 1). Our decode now does the same,
+  seeded per run. This is a fix in the BASELINE's favour, made the moment
+  its first long-form score landed, before any VCD row was compared in a
+  table. All VCD runs produced under greedy decode are superseded
+  (results/*/_superseded_vcd_greedy/) and re-run; every pending VCD job
+  picks up the corrected decode.

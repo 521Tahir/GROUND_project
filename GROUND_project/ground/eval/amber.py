@@ -88,6 +88,7 @@ def main():
     ap.add_argument("--exp", default="E03")
     ap.add_argument("--device", default="cuda:0")
     args = ap.parse_args()
+    os.environ["GROUND_EVAL_SEED"] = str(args.seed)
 
     t0 = time.time()
     records = load_amber(args.task, args.n, args.seed)

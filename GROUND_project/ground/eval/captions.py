@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--tbox-held", default=str(
         DATA / "ontology" / "tbox_held.json"))
     args = ap.parse_args()
+    os.environ["GROUND_EVAL_SEED"] = str(args.seed)
 
     from .chair import chair_scores, load_chair_annotations
     from .extractor import ConsistencyChecker, ocr_ovc
