@@ -53,9 +53,21 @@ def load_amber(task: str, n: int | None, seed: int):
     return out
 
 
+def _scorer_python() -> str:
+    """The scorer needs spaCy; model envs (internvl/mPLUG) don't have it.
+    Prefer the current interpreter when it can import spacy, else fall
+    back to the main env. Scorer code itself is untouched (R3)."""
+    import importlib.util
+    if os.environ.get("GROUND_SCORER_PYTHON"):
+        return os.environ["GROUND_SCORER_PYTHON"]
+    if importlib.util.find_spec("spacy") is not None:
+        return sys.executable
+    return "/home/tahirahmad/miniconda3/bin/python"
+
+
 def official_score(inference_json: Path, task: str) -> dict:
     """Run the AMBER-repo scorer unchanged; parse its printed metrics."""
-    cmd = [sys.executable, "inference.py",
+    cmd = [_scorer_python(), "inference.py",
            "--inference_data", str(inference_json.resolve()),
            "--evaluation_type", task]
     r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True,
@@ -87,11 +99,26 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--exp", default="E03")
     ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--rescore", action="store_true",
+                    help="score an existing amber_inference.json (e.g. "
+                         "after a scorer-env failure); no generation")
     args = ap.parse_args()
     os.environ["GROUND_EVAL_SEED"] = str(args.seed)
 
     t0 = time.time()
     records = load_amber(args.task, args.n, args.seed)
+    if args.rescore:
+        method = args.method_name or (
+            args.model if not args.model.startswith("ground:") else "ground")
+        bench = f"amber_{args.task}"
+        run_id = f"{args.exp}_{method}_{bench}_n{len(records)}_s{args.seed}"
+        out_dir = RESULTS / args.exp / run_id
+        inf_path = out_dir / "amber_inference.json"
+        if not inf_path.exists():
+            raise SystemExit(f"--rescore: {inf_path} not found")
+        _finalize(args, method, bench, run_id, out_dir, inf_path,
+                  len(records), t0)
+        return
     if args.model == "posthoc_verifier":
         from ..baselines.posthoc import PosthocVerifierQwen
         model = PosthocVerifierQwen(device=args.device)
@@ -147,19 +174,25 @@ def main():
 
     inf_path = out_dir / "amber_inference.json"
     inf_path.write_text(json.dumps(inference))
+    _finalize(args, method, bench, run_id, out_dir, inf_path,
+              len(records), t0)
+
+
+def _finalize(args, method, bench, run_id, out_dir, inf_path, n, t0):
     print("[amber] scoring with official inference.py ...", flush=True)
     metrics = official_score(inf_path, args.task)
-    metrics["n"] = len(records)
+    metrics["n"] = n
 
     manifest = {
         "run_id": run_id, "exp": args.exp, "model": method,
         "model_source": args.model,
-        "benchmark": bench, "n": len(records), "seed": args.seed,
+        "benchmark": bench, "n": n, "seed": args.seed,
         "max_new_tokens": MAX_NEW[args.task],
         "scorer": "official AMBER inference.py (spaCy en_core_web_lg, sim 0.8)",
         "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
         "wall_s": time.time() - t0,
         "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
+        "rescored": bool(getattr(args, "rescore", False)),
     }
     blob = json.dumps({"manifest": manifest, "metrics": metrics}, indent=1)
     (out_dir / "metrics.json").write_text(blob)
