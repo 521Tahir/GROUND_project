@@ -107,3 +107,15 @@ the gap affects no within-study comparison.
   table. All VCD runs produced under greedy decode are superseded
   (results/*/_superseded_vcd_greedy/) and re-run; every pending VCD job
   picks up the corrected decode.
+
+## 2026-09-09 (2) — VCD stepped decode ran at mrope position 0 (root cause)
+- Sampling alone did not fix the degeneration ("addCriterion"/"自动生成"
+  loops). Root cause found in Qwen2_5_VLModel.forward: a decode-step call
+  without `cache_position` falls back to delta=zeros, i.e. EVERY manually
+  stepped token was rope-encoded at position 0; additionally rope_deltas
+  is model-level state, so the noisy prefill overwrote the clean stream's
+  delta. VCDQwen now passes explicit cache_position per stream and
+  restores each stream's rope_deltas before its forward.
+- Every VCD result generated before this fix is superseded
+  (results/*/_superseded_vcd_greedy/, *_superseded_vcd_rope/) and re-run.
+  Fix is in the baseline's favour; made before any VCD row was compared.

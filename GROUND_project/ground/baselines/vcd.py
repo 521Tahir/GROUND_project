@@ -70,9 +70,14 @@ class VCDQwen:
         clean = self._prep(image, prompt)
         noisy = self._prep(add_diffusion_noise(image.convert("RGB"),
                                                self.noise_t), prompt)
+        inner = self.model.model          # Qwen2_5_VLModel (owns rope_deltas)
         out_c = self.model(**clean, use_cache=True)
+        delta_c = inner.rope_deltas.clone()
         out_n = self.model(**noisy, use_cache=True)
+        delta_n = inner.rope_deltas.clone()
         past_c, past_n = out_c.past_key_values, out_n.past_key_values
+        len_c = clean["input_ids"].shape[1]
+        len_n = noisy["input_ids"].shape[1]
         lc, ln = out_c.logits[:, -1], out_n.logits[:, -1]
         eos = self.tok.eos_token_id
         ids = []
@@ -95,10 +100,20 @@ class VCDQwen:
                 break
             ids.append(nxt)
             step = torch.tensor([[nxt]], device=self.device)
-            out_c = self.model(input_ids=step, past_key_values=past_c,
-                               use_cache=True)
-            out_n = self.model(input_ids=step, past_key_values=past_n,
-                               use_cache=True)
+            # mrope: without cache_position the model would place every
+            # decode step at position 0 (delta falls back to zeros) — and
+            # rope_deltas is shared model state, so restore each stream's
+            # own delta before its forward (the two prefills overwrote it)
+            inner.rope_deltas = delta_c
+            out_c = self.model(
+                input_ids=step, past_key_values=past_c, use_cache=True,
+                cache_position=torch.tensor([len_c], device=self.device))
+            inner.rope_deltas = delta_n
+            out_n = self.model(
+                input_ids=step, past_key_values=past_n, use_cache=True,
+                cache_position=torch.tensor([len_n], device=self.device))
+            len_c += 1
+            len_n += 1
             past_c, past_n = out_c.past_key_values, out_n.past_key_values
             lc, ln = out_c.logits[:, -1], out_n.logits[:, -1]
         return self.tok.decode(ids, skip_special_tokens=True).strip()
