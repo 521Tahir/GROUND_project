@@ -25,7 +25,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("LLaVA-NeXT-7B [37]", "llava_next_7b"),
     ("Qwen2.5-VL-7B [2]", "qwen2_5_vl_7b"),
     ("InternVL2.5-8B [3]", "internvl2_5_8b"),
-    ("mPLUG-Owl3-7B [5]", None),
+    ("mPLUG-Owl3-7B [5]", "mplug_owl3_7b"),
     ("VCD [16]", "vcd"),
     ("OPERA [17]", None),
     ("SPIN [18]", None),
