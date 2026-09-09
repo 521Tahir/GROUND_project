@@ -179,13 +179,23 @@ def main():
     else:
         from ..models.wrapper import VLM
         model = VLM(args.model, device=args.device)
+    from PIL import Image
+    n_fail, first_tb = 0, None
     for i, r in enumerate(records):
         try:
+            img = Image.open(r["image"]).convert("RGB")
             r["model_answer"] = model.generate(
-                r["image"], r["question"],
+                img, r["question"],
                 max_new_tokens=args.max_new_tokens)
         except Exception:
             r["model_answer"] = ""
+            n_fail += 1
+            if first_tb is None:
+                import traceback
+                first_tb = traceback.format_exc()
+            if n_fail >= 20:
+                raise SystemExit(f"{n_fail}/96 generation failures — "
+                                 f"aborting.\nfirst traceback:\n{first_tb}")
         if (i + 1) % 16 == 0:
             print(f"  {i+1}/96 ({time.time()-t0:.0f}s)", flush=True)
     del model

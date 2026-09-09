@@ -81,3 +81,17 @@ the gap affects no within-study comparison.
   read from model config; llava input prep branch; causal-mask synthesis
   when SDPA passes no mask). Qwen path byte-identical; no eval protocol
   change.
+
+## 2026-09-09 — AMBER/MMHal image loading bug (affects LLaVA/InternVL rows)
+- Observed: every LLaVA AMBER/MMHal prediction empty (AMBER F1 0.0; MMHal
+  judged 3.0 on empty strings). Cause: both scripts passed image FILE PATHS
+  to model.generate(); the Qwen wrapper accepts paths, the LLaVA/InternVL
+  wrappers require PIL and raised AttributeError, silently caught per-item.
+- Fix: both scripts open images as PIL for every method (Qwen re-verified
+  unaffected: PIL accepted identically), and 100%-failure loops now abort
+  loudly instead of writing garbage (same guard the harness has).
+- All 30 affected LLaVA runs moved unedited to
+  $GROUND_RESULTS/E03/_superseded_llava_pathbug/ and resubmitted. Qwen and
+  GROUND rows unaffected (their runs passed PIL-compatible inputs).
+  Discovered from the impossible 0.0/3.0-flat cells, not from any GROUND
+  score; fix applies to all methods simultaneously.

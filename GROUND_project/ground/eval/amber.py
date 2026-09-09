@@ -110,14 +110,27 @@ def main():
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    from PIL import Image
     inference = []
+    n_fail, first_tb = 0, None
     with open(out_dir / "predictions.jsonl", "w") as f:
         for i, r in enumerate(records):
             try:
-                p = model.generate(r["image"], r["prompt"],
+                img = Image.open(r["image"]).convert("RGB")
+                p = model.generate(img, r["prompt"],
                                    max_new_tokens=MAX_NEW[args.task])
             except Exception:
                 p = ""
+                n_fail += 1
+                if first_tb is None:
+                    import traceback
+                    first_tb = traceback.format_exc()
+                if n_fail >= 50:
+                    # a silent 100%-failure run once produced AMBER F1=0.0
+                    # rows for LLaVA (str path vs PIL) — abort loudly instead
+                    raise SystemExit(
+                        f"{n_fail} generation failures — aborting.\n"
+                        f"first traceback:\n{first_tb}")
             if args.task == "d":
                 yn = A.parse_yes_no(p)
                 resp = "Yes" if yn is True else "No" if yn is False else ""
