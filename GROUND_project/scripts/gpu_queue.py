@@ -189,10 +189,12 @@ def run(args):
                             TRAIN_EST_MB if is_training(job) else EVAL_EST_MB)
                         placed = True
                         break
-                if not placed and is_training(job):
-                    continue    # keep scanning: an eval may still fit
+                if not placed and (is_training(job) or is_heavy_eval(job)):
+                    # needs an empty card; keep scanning so lighter,
+                    # lower-priority jobs can backfill half-used cards
+                    continue
                 if not placed:
-                    break       # no card fits an eval → all saturated
+                    break       # no card fits a normal eval → saturated
 
             if not args.daemon and not any(active.values()) \
                     and not list((QUEUE / "pending").glob("*.json")):
