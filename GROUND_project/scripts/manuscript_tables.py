@@ -303,18 +303,32 @@ def table_xi():
     rows = [("Qwen2.5-VL-7B (backbone)", "qwen2_5_vl_7b"),
             ("VCD", "vcd"), ("Post-hoc DL verifier", "posthoc_verifier"),
             ("GROUND (ours)", "ground_no_lora")]
+    def cost_cells(m, key):
+        # E11 repeats are labelled <method>_r1/_r2/_r3 (three independent
+        # measurements per method) — aggregate them with any bare-name run
+        vals = []
+        for p in glob.glob(str(R / "E11" / f"E11_{m}*_cost_*" /
+                               "metrics.json")):
+            j = json.loads(Path(p).read_text())
+            man = j["manifest"]["model"]
+            if man == m or (man.startswith(m + "_r")
+                            and man[len(m) + 2:].isdigit()):
+                if key in j["metrics"]:
+                    vals.append(j["metrics"][key])
+        return vals
+
     base_wall = None
     data = {}
     for label, m in rows:
-        v = cells(m, "cost", "wall_s_per_image")
+        v = cost_cells(m, "wall_s_per_image")
         data[m] = v
         if m == "qwen2_5_vl_7b" and v:
             base_wall = st.mean(v)
     for label, m in rows:
-        pf = cells(m, "cost", "prefill_ms")
-        dm = cells(m, "cost", "decode_ms_per_tok")
-        ts = cells(m, "cost", "tokens_per_s")
-        pk = cells(m, "cost", "peak_mem_gb")
+        pf = cost_cells(m, "prefill_ms")
+        dm = cost_cells(m, "decode_ms_per_tok")
+        ts = cost_cells(m, "tokens_per_s")
+        pk = cost_cells(m, "peak_mem_gb")
         wl = data[m]
         if not wl:
             print(f"{label:26s}{'TBD':>12s}"); continue
