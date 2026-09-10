@@ -119,3 +119,14 @@ the gap affects no within-study comparison.
 - Every VCD result generated before this fix is superseded
   (results/*/_superseded_vcd_greedy/, *_superseded_vcd_rope/) and re-run.
   Fix is in the baseline's favour; made before any VCD row was compared.
+
+## 2026-09-10 — gqa_dev loader empty + E11 contention guard scope
+- gqa_dev (E10 dev sweeps only, never a reported benchmark) drew from a
+  fixed 200k offset, but vikhyatk/gqa train_balanced has 72,140 rows —
+  every dev run scored n=0. New pool: complement of the exact GQA indices
+  each training seed (0-4) drew, reconstructed by replaying the train-mix
+  rng (gqa_train_ids). Affected E10 runs superseded and re-run.
+- profile_cost's idle-GPU guard summed compute-app memory across ALL
+  cards, so it could never pass on a busy node; now filters by the
+  visible card's UUID. E11 jobs additionally get an exclusive card from
+  the scheduler. Applies to all methods equally.

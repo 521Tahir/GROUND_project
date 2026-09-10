@@ -85,8 +85,10 @@ def gpu_free(gpu, mem_threshold_mb=16000):
 
 def is_heavy_eval(job):
     """VCD runs two full KV streams (~30 GB peak on long-form) — it OOMs
-    when co-located with another eval."""
-    return "--model vcd" in (job.get("cmd") or "")
+    when co-located. E11 cost profiling refuses contended cards by
+    design, so it needs exclusivity too."""
+    cmd = job.get("cmd") or ""
+    return "--model vcd" in cmd or "profile_cost" in cmd
 
 
 def gpu_fits(used_mb, job, n_here):

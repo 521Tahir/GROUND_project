@@ -48,12 +48,16 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 split_tag=r.get("category", "unknown")))   # rand/pop/adv
 
     elif name == "gqa_dev":
-        # E10 dev split: train_balanced samples far beyond the train-mix
-        # window (offset 200k+) — never in any eval subset, never trained on
+        # E10 dev split: complement of every training seed's GQA draw
+        # (train_balanced has 72,140 rows; the previous fixed 200k offset
+        # was out of bounds and yielded n=0 — HARNESS_CHANGELOG 2026-09-10)
+        from ..data.train_mix import gqa_train_ids
         ds = hf.load_dataset("vikhyatk/gqa", split="train_balanced")
-        base = 200_000
-        idxs = [base + i for i in _subset(min(len(ds) - base, 50_000),
-                                          n, seed)]
+        banned: set = set()
+        for s in range(5):
+            banned |= gqa_train_ids(seed=s)
+        pool = [i for i in range(len(ds)) if i not in banned]
+        idxs = [pool[j] for j in _subset(len(pool), n, seed)]
         for i in idxs:
             r = ds[i]
             qa = r.get("qa", [])

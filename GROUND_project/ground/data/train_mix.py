@@ -28,6 +28,24 @@ def _eval_subset_ids(n_total: int, n_eval: int, seed: int) -> Set[int]:
     return set(idx[:n_eval])
 
 
+def gqa_train_ids(per_ds: int = 3000, seed: int = 0) -> Set[int]:
+    """Exactly the train_balanced indices load_train_mixture(seed) draws
+    for GQA, by replaying its rng consumption (shuffle aokvqa-range,
+    shuffle scienceqa-range, shuffle gqa-range). Used by the gqa_dev
+    loader to build a leakage-safe complement pool."""
+    import datasets as hf
+    lens = []
+    for repo, split in (("HuggingFaceM4/A-OKVQA", "train"),
+                        ("lmms-lab/ScienceQA-IMG", "train"),
+                        ("vikhyatk/gqa", "train_balanced")):
+        lens.append(len(hf.load_dataset(repo, split=split)))
+    rng = random.Random(seed)
+    for n in lens[:2]:
+        ids = list(range(n)); rng.shuffle(ids)
+    ids = list(range(lens[2])); rng.shuffle(ids)
+    return set(ids[:per_ds])
+
+
 def load_train_mixture(per_ds: int = 3000, seed: int = 0,
                        eval_n: int = 600) -> List[Dict]:
     import datasets as hf

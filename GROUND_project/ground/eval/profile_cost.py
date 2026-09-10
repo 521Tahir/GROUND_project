@@ -29,20 +29,39 @@ PROMPT = "Please describe this image in detail."
 
 
 def others_on_gpu() -> int:
-    """MiB used by processes other than us on the visible GPU."""
+    """MiB used by processes other than us on the VISIBLE GPU only.
+    (The first version summed compute apps across ALL cards, so the guard
+    could never pass on a busy node — HARNESS_CHANGELOG 2026-09-10.)"""
     me = os.getpid()
+    vis = os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",")[0].strip()
+    uuid = None
+    if vis.isdigit():
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=index,uuid",
+             "--format=csv,noheader"], capture_output=True, text=True).stdout
+        for ln in out.splitlines():
+            idx, u = [x.strip() for x in ln.split(",")]
+            if idx == vis:
+                uuid = u
+                break
     out = subprocess.run(
-        ["nvidia-smi", "--query-compute-apps=pid,used_memory",
+        ["nvidia-smi", "--query-compute-apps=pid,used_memory,gpu_uuid",
          "--format=csv,noheader,nounits"],
         capture_output=True, text=True).stdout
     total = 0
     for ln in out.splitlines():
+        parts = [x.strip() for x in ln.split(",")]
+        if len(parts) < 3:
+            continue
         try:
-            pid, mem = [int(x) for x in ln.split(",")]
+            pid, mem = int(parts[0]), int(parts[1])
         except ValueError:
             continue
-        if pid != me:
-            total += mem
+        if pid == me:
+            continue
+        if uuid is not None and parts[2] != uuid:
+            continue
+        total += mem
     return total
 
 
