@@ -83,13 +83,21 @@ def gpu_free(gpu, mem_threshold_mb=16000):
     return gpu_used_mb(gpu) < mem_threshold_mb
 
 
+def is_heavy_eval(job):
+    """VCD runs two full KV streams (~30 GB peak on long-form) — it OOMs
+    when co-located with another eval."""
+    return "--model vcd" in (job.get("cmd") or "")
+
+
 def gpu_fits(used_mb, job, n_here):
     """Co-location policy: an eval (~16-22 GB peak) may share a card with
-    one other eval (2 max); a stage-2 training (~40 GB peak) requires the
-    card to itself. Decided by measured memory + slot count, never by
-    hoping the allocator copes."""
+    one other eval (2 max); a stage-2 training (~40 GB peak) and a VCD
+    eval (~30 GB peak) require the card to themselves. Decided by measured
+    memory + slot count, never by hoping the allocator copes."""
     if is_training(job):
         return n_here == 0 and used_mb < 8000
+    if is_heavy_eval(job):
+        return n_here == 0 and used_mb < 12000
     return n_here < 2 and used_mb < 24000
 
 
