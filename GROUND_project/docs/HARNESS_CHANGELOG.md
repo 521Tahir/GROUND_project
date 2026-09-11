@@ -147,3 +147,16 @@ the gap affects no within-study comparison.
   rollbacks. Same mrope cache_position handling as VCD.
 - Dispatch added to harness/captions/amber/mmhal for both; applies
   identically to every benchmark. Added before any score existed.
+
+## 2026-09-11 (2) — SPIN + OPERA validation fixes; MR-MKG adapted row
+- SPIN: three fixes before any score existed — (a) official Qwen config
+  (layers 0-20, routed 0.7, mask 0.08; LLaVA params over-suppress Qwen to
+  EOS), (b) exact official gating (pre-softmax image logits, std-norm
+  softmax gate), (c) config must claim the recognized "eager" impl or the
+  model builds masks for the wrong path (null-suppression control caught
+  this). Null control now reproduces backbone behavior.
+- OPERA: beam batch expansion tiled pixel_values (repeat_interleave on the
+  flat patch tensor scrambled the image; observed all-"no" POPE).
+- MR-MKG [12] realized as an ADAPTED row (LoRA on KG-augmented prompts,
+  retriever identical to the KG-RAG row; labelled "adapted" in the
+  manuscript). 5 trainings + eval handoff queued.
