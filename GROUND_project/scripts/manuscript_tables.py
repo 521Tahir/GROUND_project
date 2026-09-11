@@ -27,10 +27,10 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("InternVL2.5-8B [3]", "internvl2_5_8b"),
     ("mPLUG-Owl3-7B [5]", "mplug_owl3_7b"),
     ("VCD [16]", "vcd"),
-    ("OPERA [17]", None),
-    ("SPIN [18]", None),
+    ("OPERA [17]", "opera"),
+    ("SPIN [18]", "spin"),
     ("MR-MKG [12]", None),
-    ("KG/Ontology-RAG [13]", None),
+    ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),
     ("GROUND (ours)", "ground_no_lora"),
 ]
