@@ -89,8 +89,8 @@ def is_heavy_eval(job):
     design, so it needs exclusivity too."""
     cmd = job.get("cmd") or ""
     return ("--model vcd" in cmd or "--model opera" in cmd
-            or "profile_cost" in cmd
-            or ("mmhal" in cmd and "--model spin" in cmd))
+            or "--model spin" in cmd    # eager attn: OOMs co-located
+            or "profile_cost" in cmd)
 
 
 def gpu_fits(used_mb, job, n_here):
