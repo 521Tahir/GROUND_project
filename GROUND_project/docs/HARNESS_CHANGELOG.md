@@ -130,3 +130,20 @@ the gap affects no within-study comparison.
   cards, so it could never pass on a busy node; now filters by the
   visible card's UUID. E11 jobs additionally get an exclusive card from
   the scheduler. Applies to all methods equally.
+
+## 2026-09-11 — new baseline implementations (rows [13], [17])
+- `ground/baselines/kgrag.py` — KG/Ontology-RAG (KAPING-style, Baek et
+  al. [13]): entity-match the question against the concept lexicon,
+  verbalize each matched concept's T-Box axioms, keep top-10 by lexical
+  overlap, prepend to the prompt. Knowledge source = the SAME compiled
+  T-Box GROUND uses. Deviation: lexical ranking instead of a dense
+  retriever (none available on-cluster); recorded here.
+- `ground/baselines/opera.py` — OPERA (Huang et al., CVPR'24 [17]):
+  beam-5 decoding with the over-trust penalty (σ=50 scaled log-domain
+  column product over a w=10 window of generated-token attentions,
+  last layer, head-averaged) and retrospection-allocation (r=15;
+  rollback realized as re-decode with the over-trusted token banned at
+  its position — functionally the paper's cache rollback). ≤10
+  rollbacks. Same mrope cache_position handling as VCD.
+- Dispatch added to harness/captions/amber/mmhal for both; applies
+  identically to every benchmark. Added before any score existed.

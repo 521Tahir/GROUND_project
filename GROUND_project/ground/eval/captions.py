@@ -62,6 +62,14 @@ def main():
         from ..baselines.vcd import VCDQwen
         model = VCDQwen(device=args.device)
         method = args.method_name or "vcd"
+    elif args.model == "opera":
+        from ..baselines.opera import OperaQwen
+        model = OperaQwen(device=args.device)
+        method = args.method_name or "opera"
+    elif args.model == "kg_rag":
+        from ..baselines.kgrag import KgRagQwen
+        model = KgRagQwen(device=args.device)
+        method = args.method_name or "kg_rag"
     elif args.model.startswith("ground:"):
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)

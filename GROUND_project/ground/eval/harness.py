@@ -110,6 +110,14 @@ def main():
         from ..baselines.vcd import VCDQwen
         model = VCDQwen(device=args.device)
         method = args.method_name or "vcd"
+    elif args.model == "opera":
+        from ..baselines.opera import OperaQwen
+        model = OperaQwen(device=args.device)
+        method = args.method_name or "opera"
+    elif args.model == "kg_rag":
+        from ..baselines.kgrag import KgRagQwen
+        model = KgRagQwen(device=args.device)
+        method = args.method_name or "kg_rag"
     elif args.model.startswith("ground:"):
         # trained GROUND checkpoint (LoRA + modules); scoring identical
         from ..models.ground_vlm import GroundEval
