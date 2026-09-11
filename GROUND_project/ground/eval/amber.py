@@ -131,6 +131,9 @@ def main():
     elif args.model == "kg_rag":
         from ..baselines.kgrag import KgRagQwen
         model = KgRagQwen(device=args.device)
+    elif args.model == "spin":
+        from ..baselines.spin import SpinQwen
+        model = SpinQwen(device=args.device)
     elif args.model.startswith("ground:"):
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)
