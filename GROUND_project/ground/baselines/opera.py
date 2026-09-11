@@ -81,8 +81,18 @@ class OperaQwen:
         L0 = inputs["input_ids"].shape[1]
         eos = self.tok.eos_token_id
 
-        binputs = {k: (v.repeat_interleave(B, 0) if torch.is_tensor(v)
-                       else v) for k, v in inputs.items()}
+        # batch expansion: [B, ...] tensors repeat along batch dim, but
+        # pixel_values is a FLAT patch tensor [n_patches, C] — interleaving
+        # it scrambles every image (observed: all-"no" POPE, vision dead).
+        # Tile whole tensors instead for the patch-shaped inputs.
+        binputs = {}
+        for k, v in inputs.items():
+            if not torch.is_tensor(v):
+                binputs[k] = v
+            elif k in ("pixel_values", "pixel_values_videos"):
+                binputs[k] = torch.cat([v] * B, 0)
+            else:
+                binputs[k] = v.repeat_interleave(B, 0)
         out = self.model(**binputs, use_cache=True)
         past = out.past_key_values
         deltaB = inner.rope_deltas.clone()
