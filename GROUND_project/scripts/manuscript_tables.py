@@ -29,7 +29,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("VCD [16]", "vcd"),
     ("OPERA [17]", "opera"),
     ("SPIN [18]", "spin"),
-    ("MR-MKG [12]", None),
+    ("MR-MKG [12]", "mrmkg"),
     ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),
     ("GROUND (ours)", "ground_no_lora"),
