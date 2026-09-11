@@ -93,11 +93,15 @@ def is_heavy_eval(job):
             or "profile_cost" in cmd)
 
 
-def gpu_fits(used_mb, job, n_here):
+def gpu_fits(used_mb, job, slots):
     """Co-location policy: an eval (~16-22 GB peak) may share a card with
-    one other eval (2 max); a stage-2 training (~40 GB peak) and a VCD
-    eval (~30 GB peak) require the card to themselves. Decided by measured
-    memory + slot count, never by hoping the allocator copes."""
+    one other eval (2 max); a stage-2 training (~40 GB peak) and a heavy
+    eval (~30 GB peak) require the card to themselves — in BOTH
+    directions: nothing may join a card whose slot holds a training or
+    heavy eval (a light eval joining OPERA's card OOMed it mid-run)."""
+    n_here = len(slots)
+    if any(is_training(j) or is_heavy_eval(j) for _, j in slots):
+        return False
     if is_training(job):
         return n_here == 0 and used_mb < 8000
     if is_heavy_eval(job):
@@ -187,7 +191,7 @@ def run(args):
                 placed = False
                 for gpu in GPUS:
                     slots = active.setdefault(gpu, [])
-                    if gpu_fits(snap.get(gpu, 10**9), job, len(slots)):
+                    if gpu_fits(snap.get(gpu, 10**9), job, slots):
                         slots.append((launch(job, gpu), job))
                         snap[gpu] = snap.get(gpu, 0) + (
                             TRAIN_EST_MB if is_training(job) else EVAL_EST_MB)
