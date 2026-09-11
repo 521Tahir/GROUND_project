@@ -157,6 +157,12 @@ def main():
     ap.add_argument("--judge", default=DEFAULT_JUDGE)
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--max-new-tokens", type=int, default=512)
+    ap.add_argument("--phase", choices=["all", "gen", "judge"],
+                    default="all",
+                    help="two-phase mode for heavy models (OPERA's beam "
+                         "state + the judge OOM even on an empty card): "
+                         "'gen' saves answers.json and exits; 'judge' "
+                         "loads it and only judges")
     args = ap.parse_args()
     os.environ["GROUND_EVAL_SEED"] = str(args.seed)
 
@@ -168,6 +174,12 @@ def main():
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    if args.phase == "judge":
+        saved = json.loads((out_dir / "answers.json").read_text())
+        for r, a in zip(records, saved):
+            r["model_answer"] = a
+        _judge_and_write(args, records, out_dir, run_id, method, t0)
+        return
     if args.model == "posthoc_verifier":
         from ..baselines.posthoc import PosthocVerifierQwen
         model = PosthocVerifierQwen(device=args.device)
@@ -213,7 +225,16 @@ def main():
             print(f"  {i+1}/96 ({time.time()-t0:.0f}s)", flush=True)
     del model
     gc.collect(); torch.cuda.empty_cache()
+    (out_dir / "answers.json").write_text(
+        json.dumps([r["model_answer"] for r in records]))
+    if args.phase == "gen":
+        print("[mmhal] generation phase done — judge separately")
+        return
+    _judge_and_write(args, records, out_dir, run_id, method, t0)
 
+
+def _judge_and_write(args, records, out_dir, run_id, method, t0):
+    import torch, gc
     print(f"[mmhal] judging with {args.judge} ...", flush=True)
     judged, judge_rev = judge_local(records, args.judge, args.device)
 
