@@ -6,10 +6,9 @@ Mechanism (official repo YUECHE77/SPIN, README defaults):
   layer by their attention mass on IMAGE tokens; keep the top
   `routed_heads` fraction intact and scale the remaining heads' outputs
   by `small_num_mask`. Applied to all language layers.
-    POPE / short answers : routed_heads=0.8,  small_num_mask=0.1
-    CHAIR / captions     : routed_heads=0.95, small_num_mask=0.08
-  (task regime chosen by max_new_tokens, matching how the official repo
-  parameterizes each evaluation; recorded in HARNESS_CHANGELOG.)
+  Qwen-family settings (the repo's Qwen-VL-Chat configuration — its
+  LLaVA settings over-suppress Qwen into immediate EOS, observed):
+    layers 0-20, routed_heads=0.7, small_num_mask=0.08 for all tasks.
 
 Realized as a custom attention function (registered in transformers'
 ALL_ATTENTION_FUNCTIONS) active only on tagged language-model attention
@@ -71,19 +70,14 @@ class SpinQwen:
         ALL_ATTENTION_FUNCTIONS["spin_eager"] = _spin_eager
         lm = self.model.model.language_model
         lm.config._attn_implementation = "spin_eager"
-        for layer in lm.layers:
-            layer.self_attn._spin = True
+        for li, layer in enumerate(lm.layers):
+            layer.self_attn._spin = li < 20     # official Qwen range 0-20
         self.image_token_id = int(getattr(self.model.config,
                                           "image_token_id", 151655))
 
     def generate(self, image, prompt: str, max_new_tokens: int = 32,
                  logits_processor=None) -> str:
-        # regime per official repo: QA params for short answers,
-        # CHAIR params for caption-length generation
-        if max_new_tokens <= 32:
-            _CTX["routed"], _CTX["small"] = 0.8, 0.1
-        else:
-            _CTX["routed"], _CTX["small"] = 0.95, 0.08
+        _CTX["routed"], _CTX["small"] = 0.7, 0.08   # official Qwen params
         from qwen_vl_utils import process_vision_info
         msgs = [{"role": "user", "content": [
             {"type": "image", "image": image},
