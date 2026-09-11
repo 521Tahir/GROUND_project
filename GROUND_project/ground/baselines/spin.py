@@ -23,37 +23,44 @@ _CTX = {"img_mask": None, "routed": 0.8, "small": 0.1, "on": False}
 
 def _spin_eager(module, query, key, value, attention_mask,
                 scaling=None, dropout=0.0, **kwargs):
+    """Official SPIN gating (attentionSPIN.py), ported: rank heads by the
+    PRE-softmax attention logits of the LAST query row summed over the
+    image-token range, std-normalize, softmax-gate, keep top-k heads at 1
+    and scale the rest by small_num_mask; multiply per-head outputs
+    before o_proj. Earlier prefill rows are never scaled (official
+    behavior: mask=1 for all rows but the last)."""
     from transformers.models.qwen2_5_vl.modeling_qwen2_5_vl import (
-        eager_attention_forward)
-    out, w = eager_attention_forward(module, query, key, value,
-                                     attention_mask, scaling=scaling,
-                                     dropout=0.0, **kwargs)
-    # out: [B, Tq, H, D]; w: [B, H, Tq, K]
-    if _CTX["on"] and getattr(module, "_spin", False) and w is not None \
+        repeat_kv)
+    key_states = repeat_kv(key, module.num_key_value_groups)
+    value_states = repeat_kv(value, module.num_key_value_groups)
+    aw = torch.matmul(query, key_states.transpose(2, 3)) * scaling
+    if attention_mask is not None:
+        aw = aw + attention_mask[:, :, :, : key_states.shape[-2]]
+        aw = torch.max(aw, torch.tensor(torch.finfo(aw.dtype).min,
+                                        device=aw.device))
+    B, H, Tq, K = aw.shape
+    mask = None
+    if _CTX["on"] and getattr(module, "_spin", False) \
             and _CTX["img_mask"] is not None:
-        # suppress only GENERATION rows: the current decode step (Tq==1),
-        # or just the final row of the prefill (it produces the first
-        # token). Scaling earlier prompt rows corrupts the KV the whole
-        # sequence conditions on (observed: garbage output).
-        Tq = w.shape[2]
         img = _CTX["img_mask"]
-        K = w.shape[-1]
-        m = torch.zeros(K, dtype=torch.bool, device=w.device)
+        sel = torch.zeros(K, dtype=torch.bool, device=aw.device)
         n = min(img.shape[0], K)
-        m[:n] = img[:n]
-        if m.any():
-            mass = w[..., m].sum(-1)                     # [B, H, Tq]
-            H = mass.shape[1]
+        sel[:n] = img[:n]
+        if sel.any():
+            scores = aw[:, :, -1, :][..., sel].sum(-1)   # [B, H] pre-softmax
+            std = scores.std(dim=1, keepdim=True).clamp_min(1e-6)
+            gates = torch.softmax(scores / std, dim=1)
             keep = max(1, int(round(_CTX["routed"] * H)))
-            thr = mass.topk(keep, dim=1).values.min(1, keepdim=True).values
-            supp = (mass < thr).permute(0, 2, 1).unsqueeze(-1)  # [B,Tq,H,1]
-            row_gate = torch.zeros(Tq, dtype=torch.bool, device=w.device)
-            row_gate[-1] = True                          # generation row only
-            supp = supp & row_gate.view(1, Tq, 1, 1)
-            scale = torch.where(supp, torch.full_like(out, _CTX["small"]),
-                                torch.ones_like(out))
-            out = out * scale
-    return out, w
+            idx = torch.topk(gates, k=keep, dim=1).indices
+            mask = torch.full((B, H), _CTX["small"], dtype=query.dtype,
+                              device=aw.device)
+            mask.scatter_(1, idx, 1.0)
+    p = torch.softmax(aw, dim=-1, dtype=torch.float32).to(query.dtype)
+    out = torch.matmul(p, value_states)                  # [B, H, Tq, D]
+    out = out.transpose(1, 2).contiguous()               # [B, Tq, H, D]
+    if mask is not None:
+        out[:, -1, :, :] = out[:, -1, :, :] * mask.unsqueeze(-1)
+    return out, p
 
 
 class SpinQwen:
@@ -77,7 +84,9 @@ class SpinQwen:
 
     def generate(self, image, prompt: str, max_new_tokens: int = 32,
                  logits_processor=None) -> str:
-        _CTX["routed"], _CTX["small"] = 0.7, 0.08   # official Qwen params
+        import os as _os
+        _CTX["routed"] = float(_os.environ.get("GROUND_SPIN_ROUTED", 0.7))
+        _CTX["small"] = float(_os.environ.get("GROUND_SPIN_SMALL", 0.08))
         from qwen_vl_utils import process_vision_info
         msgs = [{"role": "user", "content": [
             {"type": "image", "image": image},
