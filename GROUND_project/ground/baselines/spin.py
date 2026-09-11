@@ -74,9 +74,14 @@ class SpinQwen:
         self.tok = self.base.tok
         self.processor = self.base.processor
         self.device = device
-        ALL_ATTENTION_FUNCTIONS["spin_eager"] = _spin_eager
+        # config must say a RECOGNIZED implementation ("eager") or the
+        # model prepares causal masks for the wrong path (observed: the
+        # null-suppression control itself broke). We override the eager
+        # registry entry; untagged modules fall through to identical
+        # plain eager math inside _spin_eager.
+        ALL_ATTENTION_FUNCTIONS["eager"] = _spin_eager
         lm = self.model.model.language_model
-        lm.config._attn_implementation = "spin_eager"
+        lm.config._attn_implementation = "eager"
         for li, layer in enumerate(lm.layers):
             layer.self_attn._spin = li < 20     # official Qwen range 0-20
         self.image_token_id = int(getattr(self.model.config,
