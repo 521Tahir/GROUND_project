@@ -70,6 +70,10 @@ def main():
         from ..baselines.kgrag import KgRagQwen
         model = KgRagQwen(device=args.device)
         method = args.method_name or "kg_rag"
+    elif args.model.startswith("mrmkg:"):
+        from ..baselines.mrmkg import MrMkgQwen
+        model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
+        method = args.method_name or "mrmkg"
     elif args.model == "spin":
         from ..baselines.spin import SpinQwen
         model = SpinQwen(device=args.device)

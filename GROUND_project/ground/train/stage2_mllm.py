@@ -81,6 +81,10 @@ def main():
     ap.add_argument("--no-lora", action="store_true")
     ap.add_argument("--ontology-mode", default="real",
                     choices=["real", "shuffled", "random"])
+    ap.add_argument("--kg-prompts", action="store_true",
+                    help="MR-MKG-adapted baseline: prepend retrieved,"
+                         " verbalized T-Box facts to every training prompt"
+                         " (use with --no-omp --no-agca --no-crd; LoRA on)")
     ap.add_argument("--backbone", default="qwen2_5_vl_7b",
                     choices=["qwen2_5_vl_7b", "llava_1_5_7b"])
     ap.add_argument("--device", default="cuda:0")
@@ -95,6 +99,23 @@ def main():
     random.seed(args.seed)
     device = args.device
     gm, processor, tb = build(args, device)
+    kg_facts = None
+    if args.kg_prompts:
+        from ..baselines.kgrag import KgRagQwen, TEMPLATE as KG_TEMPLATE
+
+        class _F:      # retrieval only — reuse KgRagQwen's index/matcher
+            pass
+        _f = _F()
+        from ..eval.extractor import PhraseMatcher, _norm_words
+        _f.tb, _f.top_k = tb, 10
+        _f.matcher = PhraseMatcher(tb.concepts)
+        _f._norm = staticmethod(_norm_words)
+        _f._by_concept = {}
+        KgRagQwen._index(_f)
+        def kg_facts(prompt):
+            fs = KgRagQwen._facts(_f, prompt)
+            return KG_TEMPLATE.format(facts="\n".join(fs), prompt=prompt) \
+                if fs else prompt
     from ..eval.extractor import PhraseMatcher
     matcher = PhraseMatcher(tb.concepts)
     ax = {k: v.to(device) for k, v in tb.tensors().items()}
@@ -133,6 +154,8 @@ def main():
             try:
                 # oversized text (MuSLR chains) spikes activations under
                 # create_graph past 48 GB — skip rather than risk an OOM
+                if kg_facts is not None:
+                    s = {**s, "prompt": kg_facts(s["prompt"])}
                 n_txt = len(gm.tok.encode(s["prompt"] + s["answer"],
                                           add_special_tokens=False))
                 if n_txt > 1500:

@@ -180,6 +180,9 @@ def main():
     elif args.model == "kg_rag":
         from ..baselines.kgrag import KgRagQwen
         model = KgRagQwen(device=args.device)
+    elif args.model.startswith("mrmkg:"):
+        from ..baselines.mrmkg import MrMkgQwen
+        model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
     elif args.model == "spin":
         from ..baselines.spin import SpinQwen
         model = SpinQwen(device=args.device)
