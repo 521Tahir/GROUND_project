@@ -36,6 +36,10 @@ class OperaQwen:
         self.tok = self.base.tok
         self.processor = self.base.processor
         self.device = device
+        # attention weights are required every step; SDPA returns None for
+        # output_attentions — switch the language model to eager (the
+        # official OPERA implementation is eager-attention as well)
+        self.model.model.language_model.config._attn_implementation = "eager"
         self.beam = beam
         self.sigma = sigma
         self.alpha = alpha

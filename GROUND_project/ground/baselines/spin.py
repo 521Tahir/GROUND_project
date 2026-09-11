@@ -32,6 +32,11 @@ def _spin_eager(module, query, key, value, attention_mask,
     # out: [B, Tq, H, D]; w: [B, H, Tq, K]
     if _CTX["on"] and getattr(module, "_spin", False) and w is not None \
             and _CTX["img_mask"] is not None:
+        # suppress only GENERATION rows: the current decode step (Tq==1),
+        # or just the final row of the prefill (it produces the first
+        # token). Scaling earlier prompt rows corrupts the KV the whole
+        # sequence conditions on (observed: garbage output).
+        Tq = w.shape[2]
         img = _CTX["img_mask"]
         K = w.shape[-1]
         m = torch.zeros(K, dtype=torch.bool, device=w.device)
@@ -43,6 +48,9 @@ def _spin_eager(module, query, key, value, attention_mask,
             keep = max(1, int(round(_CTX["routed"] * H)))
             thr = mass.topk(keep, dim=1).values.min(1, keepdim=True).values
             supp = (mass < thr).permute(0, 2, 1).unsqueeze(-1)  # [B,Tq,H,1]
+            row_gate = torch.zeros(Tq, dtype=torch.bool, device=w.device)
+            row_gate[-1] = True                          # generation row only
+            supp = supp & row_gate.view(1, Tq, 1, 1)
             scale = torch.where(supp, torch.full_like(out, _CTX["small"]),
                                 torch.ones_like(out))
             out = out * scale
