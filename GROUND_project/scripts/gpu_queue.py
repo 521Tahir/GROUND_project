@@ -127,7 +127,11 @@ def submit(args):
             "priority": args.priority,
         }
         p = QUEUE / "pending" / f"{run_id}.json"
-        if p.exists() or (QUEUE / "done" / f"{run_id}.json").exists():
+        if p.exists() or (QUEUE / "done" / f"{run_id}.json").exists() \
+                or (QUEUE / "running" / f"{run_id}.json").exists():
+            # running/ included: a 15-min resubmitter once stacked NINE
+            # live processes of one run_id because only pending/done were
+            # checked
             print(f"skip (exists): {run_id}")
             continue
         p.write_text(json.dumps(job, indent=2))
