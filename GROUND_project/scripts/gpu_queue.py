@@ -181,13 +181,23 @@ def run(args):
             # fill — one memory snapshot per cycle; placements this cycle
             # are accounted against it so a second job never launches into
             # memory the first is about to claim
-            pending = sorted((QUEUE / "pending").glob("*.json"),
-                             key=lambda p: (json.loads(p.read_text()).get("priority", "P1"), p.stat().st_mtime))
+            def _prio(pf):
+                # a file being rewritten by a submitter can be empty for a
+                # moment — never let that kill the daemon (it did)
+                try:
+                    return (json.loads(pf.read_text()).get("priority", "P1"),
+                            pf.stat().st_mtime)
+                except (json.JSONDecodeError, OSError):
+                    return ("P9", 9e18)
+            pending = sorted((QUEUE / "pending").glob("*.json"), key=_prio)
             snap = gpu_used_all() if pending else {}
             for pf in list(pending):
                 if not pf.exists():
                     continue
-                job = json.loads(pf.read_text())
+                try:
+                    job = json.loads(pf.read_text())
+                except (json.JSONDecodeError, OSError):
+                    continue
                 placed = False
                 for gpu in GPUS:
                     slots = active.setdefault(gpu, [])
