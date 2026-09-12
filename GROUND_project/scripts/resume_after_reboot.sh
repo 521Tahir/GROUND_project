@@ -1,4 +1,6 @@
 #!/bin/bash
+# cron has a minimal PATH — make conda python visible for every child
+export PATH="/home/tahirahmad/miniconda3/bin:$PATH"
 # Resume the GROUND experiment campaign after a reboot / power loss.
 # The queue is file-based ($GROUND_CEPH/queue/{pending,running,done,failed}),
 # so no work is lost: this script re-arms the daemon and re-queues any job
@@ -50,7 +52,7 @@ if ! pgrep -f "gpu_queue.py run --daemon" >/dev/null 2>&1; then
     if ls -l "$p/fd" 2>/dev/null | grep -q queue_daemon3; then daemon_up=1; break; fi
   done
   if [ "$daemon_up" = 0 ]; then
-    setsid bash -c "source $GROUND_ROOT/scripts/env.sh; cd $GROUND_ROOT; exec python -u scripts/gpu_queue.py run --daemon" \
+    setsid bash -c "source $GROUND_ROOT/scripts/env.sh; cd $GROUND_ROOT; exec /home/tahirahmad/miniconda3/bin/python -u scripts/gpu_queue.py run --daemon" \
       >> "$GROUND_LOGS/queue_daemon3.log" 2>&1 < /dev/null &
     echo "resume: queue daemon restarted"
   fi

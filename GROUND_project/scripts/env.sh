@@ -31,3 +31,6 @@ export OMP_NUM_THREADS=8
 
 mkdir -p "$GROUND_DATA" "$GROUND_CKPT" "$GROUND_LOGS" "$GROUND_RESULTS" \
          "$GROUND_QUEUE/pending" "$GROUND_QUEUE/running" "$GROUND_QUEUE/done" "$GROUND_QUEUE/failed"
+
+# cron/reboot contexts lack conda in PATH — ensure jobs can find python
+export PATH="/home/tahirahmad/miniconda3/bin:$PATH"
