@@ -42,9 +42,19 @@ def _spin_eager(module, query, key, value, attention_mask,
         # gating needs).
         am4 = attention_mask[:, :, :, :K] if attention_mask is not None \
             else None
-        out_sdpa = torch.nn.functional.scaled_dot_product_attention(
-            query, key_states, value_states, attn_mask=am4,
-            scale=scaling)
+        # chunk over query rows: with a float mask SDPA can fall back to
+        # the math backend and materialize [B,H,Tq,K] in its softmax
+        # (27 GB at T≈11k, observed). 1024-row chunks keep it exact and
+        # bounded.
+        chunks = []
+        CH = 1024
+        for lo in range(0, Tq, CH):
+            hi = min(lo + CH, Tq)
+            amc = am4[:, :, lo:hi, :] if am4 is not None else None
+            chunks.append(torch.nn.functional.scaled_dot_product_attention(
+                query[:, :, lo:hi, :], key_states, value_states,
+                attn_mask=amc, scale=scaling))
+        out_sdpa = torch.cat(chunks, dim=2)
         aw_last = torch.matmul(query[:, :, -1:, :],
                                key_states.transpose(2, 3)) * scaling
         if am4 is not None:
