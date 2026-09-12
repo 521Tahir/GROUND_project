@@ -64,4 +64,10 @@ if ! ls /proc/[0-9]*/cmdline 2>/dev/null | xargs grep -ls ground_backup_loop 2>/
     >> "$GROUND_LOGS/backup_loop.log" 2>&1 < /dev/null &
   echo "resume: backup loop restarted"
 fi
+# 4. restart the consolidated eval-handoff watcher if not running
+if ! ls /proc/[0-9]*/cmdline 2>/dev/null | xargs grep -ls ground_eval_handoffs 2>/dev/null | head -1 >/dev/null; then
+  setsid bash "$GROUND_ROOT/scripts/eval_handoffs.sh" \
+    >> "$GROUND_LOGS/eval_handoffs.log" 2>&1 < /dev/null &
+  echo "resume: eval-handoff watcher restarted"
+fi
 echo "resume: done"
