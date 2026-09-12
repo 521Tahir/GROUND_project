@@ -102,10 +102,12 @@ def gpu_fits(used_mb, job, slots):
     n_here = len(slots)
     if any(is_training(j) or is_heavy_eval(j) for _, j in slots):
         return False
+    # strict: a restart-orphan mid-load once sat under the old 12 GB bar
+    # and later OOMed the heavy job placed beside it
     if is_training(job):
-        return n_here == 0 and used_mb < 8000
+        return n_here == 0 and used_mb < 3000
     if is_heavy_eval(job):
-        return n_here == 0 and used_mb < 12000
+        return n_here == 0 and used_mb < 3000
     return n_here < 2 and used_mb < 24000
 
 
