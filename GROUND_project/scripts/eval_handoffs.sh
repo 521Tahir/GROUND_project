@@ -54,7 +54,9 @@ while true; do
   done
   # E13 two-stage GROUND: stage-B training + gate evals
   for s in 0 1 2 3 4; do
-    if [ -d "$GROUND_CKPT/task_lora_s$s/lora" ] && [ ! -f "$GROUND_CKPT/ground_tl_s$s/ground_modules.pt" ]; then
+    if [ -d "$GROUND_CKPT/task_lora_s$s/lora" ] \
+        && [ ! -f "$GROUND_CKPT/ground_tl_s$s/ground_modules.pt" ] \
+        && ! ls "$GROUND_CEPH/queue/running" 2>/dev/null | grep -q "^GTLB${s}_"; then
       sub $s "GTLB$s" P1 "python -m ground.train.stage2_mllm --init-lora $GROUND_CKPT/task_lora_s$s/lora --no-lora --align --geometry $GROUND_CKPT/geometry_s$s --tbox $GROUND_CKPT/geometry_s$s/tbox_train_pruned.json --out $GROUND_CKPT/ground_tl_s$s --seed $s --epochs 1"
     fi
     if [ -f "$GROUND_CKPT/ground_tl_s$s/ground_modules.pt" ]; then
