@@ -33,12 +33,47 @@ def _spin_eager(module, query, key, value, attention_mask,
         repeat_kv)
     key_states = repeat_kv(key, module.num_key_value_groups)
     value_states = repeat_kv(value, module.num_key_value_groups)
+    B, H, Tq, K = (query.shape[0], query.shape[1], query.shape[2],
+                   key_states.shape[2])
+    if Tq > 1:
+        # eager materializes [B,H,Tq,K] — 69 GB at T≈11k (native-res
+        # AMBER images). Compute the OUTPUT via memory-efficient SDPA and
+        # only the LAST row's weights explicitly (that row is all the
+        # gating needs).
+        am4 = attention_mask[:, :, :, :K] if attention_mask is not None \
+            else None
+        out_sdpa = torch.nn.functional.scaled_dot_product_attention(
+            query, key_states, value_states, attn_mask=am4,
+            scale=scaling)
+        aw_last = torch.matmul(query[:, :, -1:, :],
+                               key_states.transpose(2, 3)) * scaling
+        if am4 is not None:
+            aw_last = aw_last + am4[:, :, -1:, :]
+        p_last = torch.softmax(aw_last, dim=-1,
+                               dtype=torch.float32).to(query.dtype)
+        out = out_sdpa.transpose(1, 2).contiguous()      # [B,Tq,H,D]
+        if _CTX["on"] and getattr(module, "_spin", False) \
+                and _CTX["img_mask"] is not None:
+            img = _CTX["img_mask"]
+            sel = torch.zeros(K, dtype=torch.bool, device=query.device)
+            n = min(img.shape[0], K)
+            sel[:n] = img[:n]
+            if sel.any():
+                scores = aw_last[:, :, 0, :][..., sel].sum(-1)   # [B,H]
+                std = scores.std(dim=1, keepdim=True).clamp_min(1e-6)
+                gates = torch.softmax(scores / std, dim=1)
+                keep = max(1, int(round(_CTX["routed"] * H)))
+                idx = torch.topk(gates, k=keep, dim=1).indices
+                mask = torch.full((B, H), _CTX["small"],
+                                  dtype=query.dtype, device=query.device)
+                mask.scatter_(1, idx, 1.0)
+                out[:, -1, :, :] = out[:, -1, :, :] * mask.unsqueeze(-1)
+        return out, p_last
     aw = torch.matmul(query, key_states.transpose(2, 3)) * scaling
     if attention_mask is not None:
         aw = aw + attention_mask[:, :, :, : key_states.shape[-2]]
         aw = torch.max(aw, torch.tensor(torch.finfo(aw.dtype).min,
                                         device=aw.device))
-    B, H, Tq, K = aw.shape
     mask = None
     if _CTX["on"] and getattr(module, "_spin", False) \
             and _CTX["img_mask"] is not None:

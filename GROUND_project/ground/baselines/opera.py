@@ -36,10 +36,11 @@ class OperaQwen:
         self.tok = self.base.tok
         self.processor = self.base.processor
         self.device = device
-        # attention weights are required every step; SDPA returns None for
-        # output_attentions — switch the language model to eager (the
-        # official OPERA implementation is eager-attention as well)
-        self.model.model.language_model.config._attn_implementation = "eager"
+        # attention weights are required at DECODE steps only; eager
+        # prefill on native-res images allocates O(T²) (observed 69 GB at
+        # T≈11k on AMBER) — so prefill runs under SDPA and the config is
+        # flipped to eager just for the stepped decode forwards.
+        self._lm_cfg = self.model.model.language_model.config
         self.beam = beam
         self.sigma = sigma
         self.alpha = alpha
@@ -93,7 +94,9 @@ class OperaQwen:
                 binputs[k] = torch.cat([v] * B, 0)
             else:
                 binputs[k] = v.repeat_interleave(B, 0)
+        self._lm_cfg._attn_implementation = "sdpa"
         out = self.model(**binputs, use_cache=True)
+        self._lm_cfg._attn_implementation = "eager"
         past = out.past_key_values
         deltaB = inner.rope_deltas.clone()
         logp0 = torch.log_softmax(out.logits[0, -1].float(), -1)
