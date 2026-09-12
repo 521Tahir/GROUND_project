@@ -219,6 +219,17 @@ class GroundQwen(nn.Module):
                 tmask = ~vb
                 bias = self.agca(ids_t[b:b+1][:, tmask], w_t[b:b+1][:, tmask],
                                  ids_v[b:b+1][:, vb], w_v[b:b+1][:, vb])
+                # 2.0.14 adaptive scaling: raw κ-compatibility bias is
+                # orders of magnitude below attention logits (E10: GQA-dev
+                # identical for λ=0..2 → AGCA was a near-no-op; the w/o-AGCA
+                # ablation matched or beat full). Standardize per text row
+                # over visual keys so λ is "logit units of ontology
+                # preference": b' = λ·(b − mean_j b)/std_j b.
+                if bias.numel() and os.environ.get(
+                        "GROUND_AGCA_RAW", "0") != "1":
+                    mu = bias.mean(-1, keepdim=True)
+                    sd = bias.std(-1, keepdim=True).clamp_min(1e-6)
+                    bias = self.cfg.lam * (bias - mu) / sd
                 out = torch.zeros(hs.shape[1], hs.shape[1],
                                   device=hs.device, dtype=hs.dtype)
                 out[tmask.nonzero().squeeze(-1).unsqueeze(-1),

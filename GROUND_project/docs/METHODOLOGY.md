@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.13
+**Version:** 2.0.14
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -419,6 +419,16 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   field's std/mean, so the projection starts inside the box population and
   stays in a trainable regime. Slack trajectory: −15.5 (unbounded) → −3.07
   (tanh) → target > +m.
+
+### 2.0.14 (2026-09-12)
+- **Changed** AGCA bias application: the κ-compatibility bias is now
+  standardized per text-query row over visual keys and scaled by λ
+  (b' = λ·(b−μ)/σ), making λ "logit units of ontology preference".
+  Basis: the raw bias was orders of magnitude below attention logits —
+  E10's λ sweep was flat from 0 to 2 and the w/o-AGCA ablation matched
+  or beat full GROUND (3 seeds), i.e. AGCA was a near-no-op. Vintage
+  behavior reproducible via GROUND_AGCA_RAW=1. Deployed pending the E13
+  two-stage gate evals; all GROUND rows re-run if adopted.
 
 ### 2.0.13 (2026-09-08)
 - **Added** backbone generality deployment (Table VI): GROUND modules
