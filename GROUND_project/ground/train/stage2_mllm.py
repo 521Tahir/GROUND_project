@@ -41,6 +41,14 @@ def build(args, device):
     m = m.to(device)
 
     base = VLM(args.backbone, device=device)
+    if getattr(args, "init_lora", None):
+        # two-stage recipe: merge a task-adapted LoRA into the backbone,
+        # then train GROUND modules on the adapted weights (joint LoRA +
+        # module training destabilizes — E07 "+LoRA" row; sequential
+        # keeps the task gains AND the module mechanism)
+        from peft import PeftModel
+        base.model = PeftModel.from_pretrained(
+            base.model, args.init_lora).merge_and_unload()
     cfg = GroundConfig(use_omp=not args.no_omp, use_agca=not args.no_agca,
                        use_crd=not args.no_crd, use_lora=not args.no_lora,
                        ontology_mode=args.ontology_mode,
@@ -81,6 +89,10 @@ def main():
     ap.add_argument("--no-lora", action="store_true")
     ap.add_argument("--ontology-mode", default="real",
                     choices=["real", "shuffled", "random"])
+    ap.add_argument("--init-lora", default=None,
+                    help="path to a trained task-LoRA dir; merged into the"
+                         " backbone before module training (two-stage"
+                         " recipe). Use with --no-lora.")
     ap.add_argument("--kg-prompts", action="store_true",
                     help="MR-MKG-adapted baseline: prepend retrieved,"
                          " verbalized T-Box facts to every training prompt"

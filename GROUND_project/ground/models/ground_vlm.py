@@ -387,6 +387,12 @@ class GroundEval:
             top_k=int(_env.get("GROUND_EVAL_TOPK", GroundConfig.top_k)))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
         base = VLM(self.backbone_name, device=device)
+        if train_cfg.get("init_lora"):
+            # two-stage checkpoints: the modules were trained on a backbone
+            # with this task-LoRA merged in — reproduce the same weights
+            from peft import PeftModel
+            base.model = PeftModel.from_pretrained(
+                base.model, train_cfg["init_lora"]).merge_and_unload()
         self.processor = base.processor
         self.tok = base.tok
         # ontology_mode was applied at TRAINING time and is baked into the
