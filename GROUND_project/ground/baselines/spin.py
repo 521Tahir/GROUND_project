@@ -119,14 +119,21 @@ class SpinQwen:
         self.tok = self.base.tok
         self.processor = self.base.processor
         self.device = device
-        # config must say a RECOGNIZED implementation ("eager") or the
-        # model prepares causal masks for the wrong path (observed: the
-        # null-suppression control itself broke). We override the eager
-        # registry entry; untagged modules fall through to identical
-        # plain eager math inside _spin_eager.
-        ALL_ATTENTION_FUNCTIONS["eager"] = _spin_eager
+        # Register under a CUSTOM name, not "eager": the Qwen text
+        # attention hardcodes `eager_attention_forward` whenever
+        # config=="eager" and NEVER consults the registry (verified in
+        # modeling_qwen2_5_vl), so overriding "eager" was dead code —
+        # SPIN's suppression never ran and long sequences OOMed on the
+        # unchunked original. A name != "eager" resolves via
+        # ALL_ATTENTION_FUNCTIONS to _spin_eager (which chunks for T>1),
+        # while transformers still builds the eager 4D causal mask for an
+        # unrecognized impl, so causality is preserved.
+        ALL_ATTENTION_FUNCTIONS["spin"] = _spin_eager
         lm = self.model.model.language_model
-        lm.config._attn_implementation = "eager"
+        lm.config._attn_implementation = "spin"
+        # vision tower stays on its own efficient SDPA path
+        if hasattr(self.model.model, "visual"):
+            self.model.model.visual.config._attn_implementation = "sdpa"
         for li, layer in enumerate(lm.layers):
             layer.self_attn._spin = li < 20     # official Qwen range 0-20
         self.image_token_id = int(getattr(self.model.config,
