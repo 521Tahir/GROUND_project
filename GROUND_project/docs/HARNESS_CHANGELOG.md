@@ -173,3 +173,19 @@ the gap affects no within-study comparison.
   a null-suppression control (routed=1.0) differing from routed=0.7.
   All 25 prior SPIN cells superseded (_superseded_spin_inactive/) and the
   full SPIN grid re-run. No GROUND numbers affected.
+
+## 2026-09-13 (2) — SPIN not faithfully reproducible on Qwen2.5-VL
+- After fixing the registry no-op (custom impl name so gating runs), SPIN
+  produced catastrophic output on Qwen2.5-VL: garbage generations
+  ("You are the assistant.", code fences) even at near-zero suppression
+  (routed=0.9, small=0.5 — ~3 of H heads gently scaled). This isolates the
+  fault to the hand-rolled attention replacement failing to replicate
+  Qwen2.5-VL's mrope+GQA attention, NOT to the head-gating strength.
+- Official SPIN (YUECHE77/SPIN) supports LLaVA-1.5/MiniGPT4/Shikra/
+  Qwen-VL-Chat only — Qwen2.5-VL is unsupported, and a faithful port is
+  not achievable here without reimplementing that attention exactly.
+- Decision (R4): SPIN's Table III/IV/V cells are marked "not reproduced on
+  Qwen2.5-VL backbone" rather than reporting backbone-clone (suppression
+  inactive) or degenerate (suppression active) numbers. All SPIN result
+  dirs moved to _superseded_spin_inactive/ and _superseded_spin_overkill/.
+  This is an honest limitation, not a GROUND win by baseline-crippling.
