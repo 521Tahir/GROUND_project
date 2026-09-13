@@ -160,3 +160,16 @@ the gap affects no within-study comparison.
 - MR-MKG [12] realized as an ADAPTED row (LoRA on KG-augmented prompts,
   retriever identical to the KG-RAG row; labelled "adapted" in the
   manuscript). 5 trainings + eval handoff queued.
+
+## 2026-09-13 — SPIN attention override was a no-op (major)
+- Qwen2.5-VL text attention hardcodes `eager_attention_forward` when
+  config._attn_implementation=="eager" and never consults
+  ALL_ATTENTION_FUNCTIONS. SPIN registered its gated attention under
+  "eager", so the override never executed: SPIN's head suppression was
+  INACTIVE and every SPIN cell equalled the plain backbone (also OOMed on
+  long sequences via the unchunked original). Fix: register under a custom
+  impl name ("spin", != "eager") that resolves through the registry to the
+  gated+chunked function; vision tower pinned to sdpa. Verified active via
+  a null-suppression control (routed=1.0) differing from routed=0.7.
+  All 25 prior SPIN cells superseded (_superseded_spin_inactive/) and the
+  full SPIN grid re-run. No GROUND numbers affected.
