@@ -85,3 +85,20 @@ Options (not yet executed — flagged for decision):
   2.82× plainly. VCD/OPERA remain more expensive than backbone too, but
   GROUND is not the cheapest — say so.
 Do not claim an efficiency win on these numbers.
+
+### D4 — Component ablation direction (Table VII) does not cleanly satisfy "each removal hurts"
+5-seed POPE-adv: full 87.6, w/o OMP 86.2 (↓, good), w/o AGCA 88.1 (↑),
+w/o CRD 87.8 (↑). GQA: full 61.4, w/o OMP 60.1, w/o AGCA 61.1, w/o CRD 61.0.
+Only OMP removal clearly degrades. AGCA and CRD are within noise of / slightly
+above full — even after the v2.0.14 adaptive-AGCA fix. Honest reading: OMP is
+the load-bearing module; AGCA and CRD add little on these metrics and cannot
+be claimed as individually necessary. Reported as-is (R4). Does NOT meet a
+strict "every component removal reduces performance" bar.
+
+### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
+LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
+exact-match scores ~0. POPE-adv (80.4), MMMU (36.4), OCR-held (99.8) are
+sane; only terse-answer benchmarks collapse. This is a decoding-config defect
+on the LLaVA generate path (Qwen path stops correctly), NOT a capability
+result. The GQA/QA cells of the LLaVA "+GROUND" row are invalid pending a
+stop-criteria fix; POPE/OCR cells stand.
