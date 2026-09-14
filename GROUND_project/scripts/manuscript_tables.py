@@ -90,6 +90,19 @@ def table_iii():
         print(row)
 
 
+def _e13(bench):
+    import glob as g, json as j, statistics as _st
+    v={}
+    for p in g.glob(str(R / "E13" / f"E13_ground_tl_{bench}_*" / "metrics.json")):
+        m=j.loads(Path(p).read_text())
+        if "accuracy" in m["metrics"]:
+            v[m["manifest"]["seed"]]=m["metrics"]["accuracy"]
+    v=list(v.values())
+    if not v: return "TBD"
+    mu=_st.mean(v)*100; sd=_st.stdev(v)*100 if len(v)>1 else 0.0
+    return f"{mu:.1f}±{sd:.1f}({len(v)})"
+
+
 def table_iv():
     cols = [("aokvqa", "A-OKVQA"), ("okvqa", "OK-VQA"), ("gqa", "GQA"),
             ("scienceqa", "ScienceQA-IMG"), ("mmmu", "MMMU"),
@@ -103,6 +116,15 @@ def table_iv():
         for bench, _ in cols:
             row += f"{fmt(key, bench, 'accuracy'):>16s}"
         print(row)
+    # E13 two-stage variant (ablation row; not a separate method)
+    import glob as _g
+    if _g.glob(str(R / "E13" / "*ground_tl*" / "metrics.json")):
+        row = f"{'GROUND-TL (2-stage) †':28s}"
+        for bench, _ in cols:
+            row += f"{_e13(bench):>16s}"
+        print(row)
+        print("  † task-LoRA→modules variant; +QA, −1.8 POPE-adv "
+              "(see docs/DEFICIT_ANALYSIS.md)")
 
 
 def _calib_cell(key, metric):
