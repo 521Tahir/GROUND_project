@@ -98,7 +98,12 @@ strict "every component removal reduces performance" bar.
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
 exact-match scores ~0. POPE-adv (80.4), MMMU (36.4), OCR-held (99.8) are
-sane; only terse-answer benchmarks collapse. This is a decoding-config defect
-on the LLaVA generate path (Qwen path stops correctly), NOT a capability
-result. The GQA/QA cells of the LLaVA "+GROUND" row are invalid pending a
-stop-criteria fix; POPE/OCR cells stand.
+sane; only terse-answer benchmarks collapse. DIAGNOSIS (updated): NOT a decoding-config or CRD issue — disabling CRD
+does not fix it (GQA still 0.0, same ramble). GROUND's OMP/AGCA corrections,
+tuned on Qwen2.5-VL, perturb LLaVA-1.5's hidden states enough to collapse its
+EOS behaviour on terse-answer tasks. The modules do NOT transfer to a second
+backbone for generation control without per-backbone retuning. Implication:
+the Table VI "backbone generality" claim is weaker than hoped — POPE/CHAIR/
+MMMU/OCR cells for LLaVA+GROUND are sane, but QA generation is degenerate.
+Reported honestly; a faithful LLaVA+GROUND row needs OMP/AGCA retuning for
+LLaVA (significant work, not attempted). Marked degenerate, not fixed.
