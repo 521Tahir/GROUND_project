@@ -88,6 +88,23 @@ def table_iii():
             scale = 1 if k in ("descriminative_task_f1", "mmhal_score") else 100
             row += f"{fmt(key, bench, k, scale):>16s}"
         print(row)
+    import glob as _g
+    if _g.glob(str(R / "E13" / "*ground_tl_pope*" / "metrics.json")):
+        row = f"{'GROUND-TL (2-stage) †':28s}"
+        for bench, k, _ in cols:
+            scale = 1 if k in ("descriminative_task_f1","mmhal_score") else 100
+            v=[]
+            import json as _j
+            for p_ in _g.glob(str(R/"E13"/f"E13_ground_tl_{bench}_*"/"metrics.json")):
+                m=_j.loads(Path(p_).read_text())
+                if k in m["metrics"]: v.append(m["metrics"][k])
+            if v:
+                import statistics as _st
+                mu=_st.mean(v)*scale; sd=_st.stdev(v)*scale if len(v)>1 else 0.0
+                row += f"{mu:.1f}±{sd:.1f}({len(v)})".rjust(16)
+            else:
+                row += f"{'TBD':>16s}"
+        print(row)
 
 
 def _e13(bench):
