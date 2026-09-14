@@ -65,3 +65,23 @@ Reported as-is; the trade-off is the story, not a deficit to erase.
   supports LLaVA/Qwen-VL-Chat only; hand-port corrupts Qwen2.5-VL's
   mrope+GQA attention — see HARNESS_CHANGELOG 2026-09-13). Marked
   not-reproduced rather than reported as broken.
+
+### D3 — Computational cost (Table XI) — contradicts abstract's efficiency claim
+Measured (batch 1, 20 COCO images, 256 new tokens, idle A6000):
+- backbone 1.00× (25.1 ms/tok), post-hoc 1.00× (passthrough on short),
+  VCD 2.09× (50.0 ms/tok), **GROUND 2.82× (67.9 ms/tok) — slowest**.
+GROUND is single-*forward* (no contrastive second pass), but OMP (8 layers,
+per-token routing+projection) + AGCA (3 layers, bias) + CRD (per-decode-step
+logits processing) add ~2.7× per-token compute. **The manuscript's stated
+cost advantage over VCD/OPERA does NOT hold as implemented.**
+
+Options (not yet executed — flagged for decision):
+- **Round-C engineering**: the AGCA per-(batch,head) Python loop and CRD
+  bucket scan are the obvious targets; vectorizing them could cut the
+  per-token overhead materially. This is legitimate inference optimization
+  (no method change).
+- **Reframe (honest fallback)**: drop the cost-advantage claim; position
+  GROUND's cost as "modest overhead for certified consistency," report
+  2.82× plainly. VCD/OPERA remain more expensive than backbone too, but
+  GROUND is not the cheapest — say so.
+Do not claim an efficiency win on these numbers.
