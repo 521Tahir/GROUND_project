@@ -43,7 +43,13 @@ adaptive AGCA v2.0.14). 5-seed result:
 
 GROUND-TL closes the QA gap (matches the strongest baseline on GQA/SQA) **but
 gives back 1.8 pts on POPE-adv** — the exact hallucination/accuracy tension
-ADR-004 avoids. **No single GROUND config is best on every column.**
+ADR-004 avoids. **No single GROUND config is best on every column** — now confirmed across
+the FULL hallucination suite (not just POPE-adv). GROUND-TL 5-seed hallucination:
+POPE-rand 88.2 (vs 88.8), POPE-pop 87.6 (vs 87.1↑), POPE-adv 85.8 (vs 87.6↓),
+AMBER 85.7 (vs 88.3↓2.6), MMHal 3.9 (vs 4.1↓), CHAIR ~34.9 (≈). The task-LoRA
+finetuning trades hallucination robustness (esp. AMBER discriminative and
+POPE-adv) for reasoning accuracy. The trade-off is fundamental: modules-only
+is hallucination-best, GROUND-TL is QA-best, neither dominates.
 
 **Conclusion (Phase-4 exit b):** report both. Headline the modules-only
 config — the paper's thesis is ontology-grounded *hallucination* reduction,
