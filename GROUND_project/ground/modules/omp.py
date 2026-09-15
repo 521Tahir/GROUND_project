@@ -142,10 +142,15 @@ class OMP(nn.Module):
         e_cone = hyp.cone_loss(z, u_c, cc.float(), K=m.cone_k)
         return e_mem + e_ax + 0.1 * e_cone
 
-    def forward(self, h: torch.Tensor
+    def forward(self, h: torch.Tensor, vg_disagree: Optional[torch.Tensor] = None
                 ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
         """h: [B,T,H] → (h_out, aux). aux carries router ids/weights, the
-        corrected manifold point (for CRD/certificate), and gate stats."""
+        corrected manifold point (for CRD/certificate), and gate stats.
+
+        vg_disagree ([B,T] in [0,1], v3.2 VGC mode): per-token text↔vision
+        ontological disagreement supplied by the wrapper (it owns vis_router +
+        signatures). High where the token names a concept the image does not
+        support — i.e. where object hallucination originates."""
         h32 = h.float()          # decoder streams arrive bf16; OMP is fp32
         ids, w = self.router(h32)
         x = self.x_norm(self.w_e(h32)) if self.use_xnorm \
@@ -183,21 +188,38 @@ class OMP(nn.Module):
                 conf = w[..., 0].clamp(0.0, 1.0).unsqueeze(-1)  # [B,T,1]
                 gamma = torch.nn.functional.softplus(self.caoc_gamma)
                 scale = conf.pow(gamma)
-            else:                                              # v3.1 SOC
-                if self.caoc_mode == "entropy":
-                    p = w.float().clamp_min(1e-9)
-                    H = -(p * p.log()).sum(-1)                 # [B,T]
-                    d = 1.0 - H / math.log(max(2, w.shape[-1]))
-                else:                                          # "margin"
-                    d = ((w[..., 0] - w[..., 1]) if w.shape[-1] > 1
-                         else w[..., 0]).float().clamp(0.0, 1.0)
-                # mean-centre over tokens (detached reference keeps the
-                # per-sequence correction budget ~fixed; kappa only
-                # *redistributes* correction toward decisive tokens)
-                d_ref = d.mean(dim=-1, keepdim=True).detach()
-                kappa = torch.nn.functional.softplus(self.soc_kappa)
-                scale = torch.exp(kappa * (d - d_ref)).clamp(0.2, 5.0).unsqueeze(-1)
-                soc_scale = scale
+            else:                                              # v3.1 SOC / v3.2 VGC
+                if self.caoc_mode == "vgdis":
+                    # v3.2 VGC: discriminator is text↔vision disagreement,
+                    # supplied by the wrapper. Independent of the (task-LoRA-
+                    # shifted) text states that make router self-confidence
+                    # uninformative. When absent (text-only / no image) the
+                    # correction is left un-modulated (identity).
+                    if vg_disagree is None:
+                        scale = torch.ones_like(corr[..., :1])
+                    else:
+                        d = vg_disagree.float().clamp(0.0, 1.0)
+                        d_ref = d.mean(dim=-1, keepdim=True).detach()
+                        kappa = torch.nn.functional.softplus(self.soc_kappa)
+                        scale = torch.exp(kappa * (d - d_ref)).clamp(0.2, 5.0
+                                                                     ).unsqueeze(-1)
+                        soc_scale = scale
+                else:
+                    if self.caoc_mode == "entropy":
+                        p = w.float().clamp_min(1e-9)
+                        H = -(p * p.log()).sum(-1)             # [B,T]
+                        d = 1.0 - H / math.log(max(2, w.shape[-1]))
+                    else:                                      # "margin"
+                        d = ((w[..., 0] - w[..., 1]) if w.shape[-1] > 1
+                             else w[..., 0]).float().clamp(0.0, 1.0)
+                    # mean-centre over tokens (detached reference keeps the
+                    # per-sequence correction budget ~fixed; kappa only
+                    # *redistributes* correction toward decisive tokens)
+                    d_ref = d.mean(dim=-1, keepdim=True).detach()
+                    kappa = torch.nn.functional.softplus(self.soc_kappa)
+                    scale = torch.exp(kappa * (d - d_ref)).clamp(0.2, 5.0
+                                                                 ).unsqueeze(-1)
+                    soc_scale = scale
             corr = corr * scale.to(corr.dtype)
         h_out = h + corr.to(h.dtype)
 

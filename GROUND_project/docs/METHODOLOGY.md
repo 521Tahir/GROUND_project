@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.1.0
+**Version:** 3.2.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -147,6 +147,25 @@ the correction budget — amplifying it on high-`d` object/attribute tokens (whe
 hallucination originates) and suppressing it on low-`d` diffuse reasoning tokens. This
 decouples "constrain naming" from "suppress reasoning": the tension that forced the
 modules-only (hallucination-best) and task-LoRA (reasoning-best) configs apart.
+
+**VGC — Visually-Grounded Correction (v3.2, `caoc_mode=vgdis`).** The v3.1 decisiveness
+`d_t` is computed from the (task-LoRA-shifted) *text* states, which — measured on the E14
+gate — makes it too uniform to separate hallucinated from grounded tokens (all SOC
+variants tracked GROUND-TL). VGC replaces it with a **text↔vision disagreement**
+discriminator that is independent of the text stream:
+
+```
+Φ_img = mean_{j∈image} Σ_c p_j[c] φ(c),   b_img = mean_{j∈image} Σ_c p_j[c] b(c)   (12a)
+Φ_t   = Σ_c r_t[c] φ(c),                    b_t   = Σ_c r_t[c] b(c)                 (12b)
+support_t = tanh( ⟨Φ_t, Φ_img⟩ + b_t + b_img + b0 ) ,   d_t = (1 − support_t)/2     (12c)
+```
+
+`φ,b,b0` are the fitted rank-`r` κ-signatures (§5); `p_j` the vis_router posterior over
+image patch `j`. `support_t` is exactly the ontological compatibility (Eq. 15 κ) between
+the concept mixture a token *names* and the concept mixture the *image supports*, so
+`d_t` is high precisely where language asserts a concept the image does not license —
+the definition of object hallucination. One inner product per token; `Φ_img` is cached at
+prefill and reused across decode steps. Fed into Eq. (12′) in place of the routing margin.
 
 The earlier v3.0 form (`s_t = w_t[0]^γ`, down-scaling only) is retained as `caoc_mode=conf`
 but was found to be a **near no-op** — the renormalized top-1 weight saturates near 1, so
@@ -302,6 +321,20 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.2.0 (2026-09-15) — VGC: Visually-Grounded Correction (Eq. 12a–c)
+- **Added** `caoc_mode=vgdis`: the correction-scaling discriminator becomes the text↔vision
+  ontological disagreement `d_t=(1−tanh(⟨Φ_t,Φ_img⟩+b_t+b_img+b0))/2` computed from the
+  fitted κ-signatures — independent of the task-LoRA-shifted text states. Image concept
+  signature `Φ_img` cached at prefill, reused per decode step; `vis_mask` drives which
+  positions form it.
+- **Why:** the E14 gate showed both v3.0 (conf) and all v3.1 (margin/entropy) variants
+  collapse onto GROUND-TL — router-self-confidence discriminators are derived from the same
+  corrupted states they mean to police, so they cannot separate hallucinated from grounded
+  tokens (POPE-adv 0.817–0.825 < modules-only 0.830; DEFICIT_ANALYSIS D6). VGC's signal is
+  the actual hallucination signature (name a concept the image doesn't support).
+- Behavioural check: per-token scale std 0.56 at init, `soc_kappa` receives gradient, and
+  the no-image path degrades to identity. Reuses `soc_kappa`; `conf` default unchanged.
 
 ### 3.1.0 (2026-09-15) — SOC: Selective Ontological Correction (Eq. 12′)
 - **Replaced** the v3.0 confidence down-scaling (`s_t = w[0]^γ`) with a non-saturating,

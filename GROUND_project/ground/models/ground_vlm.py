@@ -153,13 +153,58 @@ class GroundQwen(nn.Module):
                 self._hooks.append(layers[li].register_forward_pre_hook(
                     self._agca_pre_hook, with_kwargs=True))
 
+    # -- VGC (v3.2): text↔vision ontological disagreement ---------------
+    def _vg_disagreement(self, hs):
+        """Per-token disagreement d∈[0,1] between the concept a text token
+        names and the concepts the image supports, via the fitted κ-signatures
+        (METHODOLOGY §4.4 v3.2). One inner product per token:
+            support = tanh(⟨Φ_t, Φ_img⟩ + b_t + b_img + b0),  d = (1−support)/2
+        Φ_img is the vis_router concept mixture averaged over image patches;
+        during generation the prompt has the image tokens, so Φ_img is cached
+        at prefill and reused at every decode step."""
+        if getattr(self, "signatures", None) is None \
+                or getattr(self, "vis_router", None) is None or self.omp is None:
+            return None
+        sig = self.signatures
+        vm = self._ctx.get("vis_mask")
+        # 1) image concept signature Φ_img,b_img — from visual positions if
+        #    present in this pass (prefill / training), else the prefill cache
+        if vm is not None and vm.shape[1] == hs.shape[1] and bool(vm.any()):
+            ids_v, w_v = self.vis_router(hs.float())
+            fv = (sig.phi[ids_v] * w_v.unsqueeze(-1)).sum(-2)        # [B,T,r]
+            bv = (sig.bias[ids_v] * w_v).sum(-1)                     # [B,T]
+            vmf = vm.float().unsqueeze(-1)
+            denom = vmf.sum(1).clamp_min(1.0)                        # [B,1]
+            phi_img = (fv * vmf).sum(1) / denom                      # [B,r]
+            bias_img = (bv * vm.float()).sum(1) / denom.squeeze(-1)  # [B]
+            self._ctx["vg_img"] = (phi_img.detach(), bias_img.detach())
+        else:
+            cached = self._ctx.get("vg_img")
+            if cached is None:
+                return None
+            phi_img, bias_img = cached
+            if phi_img.shape[0] != hs.shape[0]:
+                return None
+        # 2) text token concept signature Φ_t,b_t (reuse OMP's text router)
+        ids_t, w_t = self.omp.router(hs.float())
+        ft = (sig.phi[ids_t] * w_t.unsqueeze(-1)).sum(-2)            # [B,T,r]
+        bt = (sig.bias[ids_t] * w_t).sum(-1)                         # [B,T]
+        inner = torch.einsum("btr,br->bt", ft.float(), phi_img.float())
+        support = torch.tanh(inner + bt + bias_img.unsqueeze(1) + sig.bias0)
+        d = (1.0 - support) * 0.5                                    # [B,T]∈[0,1]
+        if vm is not None and vm.shape[1] == hs.shape[1]:
+            d = d.masked_fill(vm, 0.0)          # image tokens: no correction
+        return d
+
     # -- hooks ---------------------------------------------------------
     def _omp_hook(self, module, inputs, output, is_last=False):
         hs = output[0] if isinstance(output, tuple) else output
         if hs is None or hs.dim() != 3:
             return output
         try:
-            h_out, aux = self.omp(hs)
+            vg = self._vg_disagreement(hs) \
+                if getattr(self.omp, "caoc_mode", "conf") == "vgdis" else None
+            h_out, aux = self.omp(hs, vg_disagree=vg)
             # prefix concepts for CRD: top-1 routed concept of the last pos
             self._ctx["last_top1"] = aux["ids"][..., -1, 0]
             if self.crd is not None and not self.training:
@@ -330,6 +375,7 @@ class GroundQwen(nn.Module):
 
     def set_batch_context(self, input_ids: torch.Tensor):
         self._ctx["vis_mask"] = input_ids == self.image_token_id
+        self._ctx.pop("vg_img", None)   # VGC: drop any prior image summary
 
     def forward(self, **batch):
         self.set_batch_context(batch["input_ids"])

@@ -97,10 +97,12 @@ def main():
     ap.add_argument("--caoc", action="store_true",
                     help="v3.0/v3.1 selective ontological correction")
     ap.add_argument("--caoc-mode", default="conf",
-                    choices=["conf", "margin", "entropy"],
+                    choices=["conf", "margin", "entropy", "vgdis"],
                     help="conf=v3.0 (down-only, top-1 weight^gamma); "
                          "margin/entropy=v3.1 SOC (non-saturating "
-                         "decisiveness, mean-centred amplify+suppress)")
+                         "decisiveness, mean-centred amplify+suppress); "
+                         "vgdis=v3.2 VGC (text↔vision ontological "
+                         "disagreement via κ-signatures)")
     ap.add_argument("--soc-kappa", type=float, default=1.0,
                     help="v3.1 initial decisiveness sharpness (softplus)")
     ap.add_argument("--kg-prompts", action="store_true",

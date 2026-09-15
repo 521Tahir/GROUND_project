@@ -122,10 +122,30 @@ renormalized top-1 router weight `conf→1`, which it does on most tokens — so
 effectively identity and GROUND+CAOC ≡ GROUND-TL. Worse, the down-only form (`conf^γ ≤ 1`)
 can only *attenuate* correction; it can never correct grounded tokens harder than the
 uniform gate, so it cannot cross the merged-backbone hallucination ceiling (~85.7 AMBER).
-**Fix (Round B): SOC v3.1** (METHODOLOGY 3.1.0, Eq. 12′) — non-saturating routing-margin /
-entropy decisiveness, mean-centred and exponentiated, amplify+suppress. Behavioural check:
-~5× larger sharpness gradient under saturated routing, per-token scale ∈ [0.62, 2.57].
-Under evaluation (seeds/tables) — see EXPERIMENT_REGISTER E14.
+**Round B: SOC v3.1** (METHODOLOGY 3.1.0, Eq. 12′) — non-saturating routing-margin /
+entropy decisiveness, mean-centred, amplify+suppress. **Result: also missed** the bar.
+3-variant seed-0 gate (margin κ=1, margin κ=2, entropy κ=1):
+
+| variant | POPE-adv | GQA | SQA | MMMU | MMHal |
+|---|---|---|---|---|---|
+| SOC margin κ=1 | 0.821 | 0.629 | 0.932 | 0.534 | 4.00 |
+| SOC margin κ=2 | 0.825 | 0.634 | 0.931 | 0.532 | 4.00 |
+| SOC entropy κ=1| 0.817 | 0.631 | 0.931 | — | 3.90 |
+| modules-only | **0.830** | 61.4 | 88.6 | 53.0 | **4.1** |
+| GROUND-TL | 0.828 | **63.5** | **93.6** | **54.5** | 3.9 |
+
+All three keep GROUND-TL QA but POPE-adv stays 0.817–0.825 < modules-only 0.830 (κ=2
+best but still short). The routing-margin/entropy discriminators are computed from the
+same task-LoRA-shifted text states that already make the config hallucinate, so they are
+too uniform to separate hallucinated from grounded tokens — `soc_kappa` barely moved from
+init in all three. AMBER (long-pole, non-decisive since POPE-adv already settled it) ~86.
+
+**Fix (Round C): VGC v3.2** (METHODOLOGY 3.2.0, Eq. 12a–c) — discriminator switched to
+text↔vision ontological disagreement via κ-signatures, independent of the text stream.
+Under evaluation — see EXPERIMENT_REGISTER E14. This is the last of the 3 optimization
+rounds `/goal` Phase 4 permits; if VGC also cannot make one config lead every column, the
+honest outcome (CLAUDE.md §5) is modules-only as the hallucination headline + GROUND-TL as
+the QA variant, both already characterized above (D1).
 
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
