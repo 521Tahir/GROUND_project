@@ -52,7 +52,7 @@ def build(args, device):
     cfg = GroundConfig(use_omp=not args.no_omp, use_agca=not args.no_agca,
                        use_crd=not args.no_crd, use_lora=not args.no_lora,
                        ontology_mode=args.ontology_mode,
-                       shuffle_seed=args.seed)
+                       shuffle_seed=args.seed, caoc=args.caoc)
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
     gm.attach_lora()
     if cfg.use_agca:
@@ -93,6 +93,8 @@ def main():
                     help="path to a trained task-LoRA dir; merged into the"
                          " backbone before module training (two-stage"
                          " recipe). Use with --no-lora.")
+    ap.add_argument("--caoc", action="store_true",
+                    help="v3.0 confidence-adaptive ontological correction")
     ap.add_argument("--kg-prompts", action="store_true",
                     help="MR-MKG-adapted baseline: prepend retrieved,"
                          " verbalized T-Box facts to every training prompt"

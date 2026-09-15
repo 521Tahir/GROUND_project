@@ -60,11 +60,17 @@ class OMP(nn.Module):
     """Eq. (9)–(12). Operates on decoder hidden states [B, T, H]."""
 
     def __init__(self, hidden_size: int, manifold: ProductManifoldOntology,
-                 axiom_index: AxiomIndex, top_k: int = 8, eta_init: float = 0.05):
+                 axiom_index: AxiomIndex, top_k: int = 8, eta_init: float = 0.05,
+                 caoc: bool = False):
         super().__init__()
         self.manifold = manifold
         self.index = axiom_index
         self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k)
+        # CAOC (v3.0): confidence-adaptive correction. Learnable sharpness on
+        # the top-1 router weight; registered always so state_dict is stable,
+        # active only when self.caoc is set.
+        self.caoc = caoc
+        self.caoc_gamma = nn.Parameter(torch.tensor(1.0))
         d_e, d_h = manifold.d_e, manifold.d_h
         self.w_e = nn.Linear(hidden_size, d_e)
         # 2.0.10/2.0.11: match the Euclidean projection to the compiled box
@@ -142,10 +148,23 @@ class OMP(nn.Module):
         lam = 2.0 / (1.0 - c1 * (z * z).sum(-1, keepdim=True)).clamp_min(1e-4)
         z_t = hyp.project_ball(z - eta * gz / lam.pow(2), c1)
 
-        # Eq. (12): gated write-back
+        # Eq. (12): gated write-back.
+        # CAOC (v3.0, METHODOLOGY §4.4): scale the correction per position by
+        # the router's top-1 concept confidence, so ontology-grounded tokens
+        # (object/attribute names — where hallucination originates) are
+        # strongly corrected while low-confidence reasoning tokens pass
+        # through almost unconstrained. This decouples "constrain generation"
+        # from "suppress reasoning", the tension that forced modules-only vs
+        # finetuned configs apart. conf∈[0,1] is the top-1 router weight;
+        # a learnable sharpness γ (softplus) lets training set selectivity.
         feats = torch.cat([x_t, hyp.logmap0(z_t, c1)], dim=-1)
         gate = torch.sigmoid(self.w_g(h32))
-        h_out = h + (gate * self.w_b(feats)).to(h.dtype)
+        corr = gate * self.w_b(feats)
+        if self.caoc:
+            conf = w[..., 0].clamp(0.0, 1.0).unsqueeze(-1)      # [B,T,1]
+            gamma = torch.nn.functional.softplus(self.caoc_gamma)
+            corr = corr * conf.pow(gamma).to(corr.dtype)
+        h_out = h + corr.to(h.dtype)
 
         if self.training:
             with torch.no_grad():

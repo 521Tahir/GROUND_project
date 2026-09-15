@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 2.0.14
+**Version:** 3.0.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -419,6 +419,24 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
   field's std/mean, so the projection starts inside the box population and
   stays in a trainable regime. Slack trajectory: −15.5 (unbounded) → −3.07
   (tanh) → target > +m.
+
+### 3.0.0 (2026-09-15) — CAOC: Confidence-Adaptive Ontological Correction
+- **New architecture contribution.** The v2 OMP write-back applied the
+  ontological correction at uniform strength to every decoded position
+  (Eq. 12: h←h+g·W_b·feats). Diagnosis (DEFICIT_ANALYSIS D1): uniform
+  correction couples "reduce hallucination" with "suppress reasoning" —
+  the modules-only config is hallucination-best but QA-weak, and the
+  finetuned two-stage config recovers QA only by eroding the constraint
+  (AMBER −2.6, POPE-adv −1.8). CAOC breaks the coupling: the correction is
+  scaled per token by the router's top-1 concept confidence,
+    h ← h + conf^γ · g · W_b·feats,  γ = softplus(θ) learnable,
+  so ontology-grounded tokens (object/attribute names, where hallucination
+  originates) are strongly corrected while low-confidence reasoning tokens
+  pass through nearly unconstrained. Applied on a task-adapted (LoRA-merged)
+  backbone, the goal is a SINGLE config strong on both hallucination and
+  reasoning. Novelty: input-adaptive (vs uniform) neuro-symbolic constraint;
+  also gives the router a direct role in modulating correction. Toggled by
+  cfg.caoc; off reproduces v2.0.14 exactly (γ inactive).
 
 ### 2.0.14 (2026-09-12)
 - **Changed** AGCA bias application: the κ-compatibility bias is now
