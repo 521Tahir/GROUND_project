@@ -120,3 +120,24 @@ Certification: CCR 0.00 after 3 remediation rounds; step-pass 0→0.010
 R2 (router CE + all-position grounding): CHAIR to baseline-parity; R3-tanh
   single-seed showed POPE 86.9/CHAIR 30.8 (best) — candidates for future
   work, not claimed.
+
+## Session 2026-09-15 — Phase-4 Round B: SOC v3.1
+
+CAOC v3.0 seed-0 gate FAILED the "leads both" bar: GROUND+CAOC ≡ GROUND-TL
+(POPE-adv 82.0, AMBER 85.5, MMHal 4.03, GQA 62.9, SQA 93.6, MMMU 53.1).
+Root cause from the checkpoint: caoc_gamma frozen at init (0.996) — the
+conf^γ gate's γ-gradient vanishes as the top-1 router weight saturates ~1,
+and down-only scaling cannot beat the merged-backbone hallucination ceiling.
+See DEFICIT_ANALYSIS D6, METHODOLOGY 3.0.0.
+
+Round B: SOC v3.1 (METHODOLOGY 3.1.0, Eq. 12′) — non-saturating decisiveness
+modulation s=clamp(exp(κ(d−d̄)),0.2,5), d=routing margin | 1−H/log k,
+mean-centred, amplify+suppress. Behavioural test: ~5× larger κ-gradient,
+per-token scale ∈[0.62,2.57]. 52/52 tests pass. Committed e64635e.
+
+RUNNING (seed-0 mini-sweep, GPUs 5/6/7): ground_soc_m1_s0 (margin κ=1),
+ground_soc_m2_s0 (margin κ=2), ground_soc_e1_s0 (entropy κ=1). Gate watcher
+(soc_gate.log) auto-submits the 6-metric E14 gate per variant on checkpoint.
+NEXT: read gate verdict; if a variant recovers POPE-adv/AMBER toward
+modules-only (87.6/88.3) while keeping QA (63.5/93.6), scale to 5 seeds and
+advance Table III→IV; else Round C (ontology-gated mixture, no LoRA merge).
