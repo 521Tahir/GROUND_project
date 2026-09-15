@@ -10,6 +10,7 @@ OMP may be overriding perception.
 """
 from __future__ import annotations
 
+import math
 from typing import Dict, Optional, Tuple
 
 import torch
@@ -61,16 +62,32 @@ class OMP(nn.Module):
 
     def __init__(self, hidden_size: int, manifold: ProductManifoldOntology,
                  axiom_index: AxiomIndex, top_k: int = 8, eta_init: float = 0.05,
-                 caoc: bool = False):
+                 caoc: bool = False, caoc_mode: str = "conf",
+                 soc_kappa_init: float = 1.0):
         super().__init__()
         self.manifold = manifold
         self.index = axiom_index
         self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k)
-        # CAOC (v3.0): confidence-adaptive correction. Learnable sharpness on
-        # the top-1 router weight; registered always so state_dict is stable,
-        # active only when self.caoc is set.
+        # Selective Ontological Correction — the write-back is modulated per
+        # token by how *decisively* the router grounds that token.
+        #
+        # v3.0 "conf": down-scale by (top-1 weight)^gamma. Found to be a near
+        #   no-op: the renormalized top-1 weight saturates ~1 on most tokens
+        #   so the gamma gradient vanishes and gamma never leaves its init;
+        #   GROUND+CAOC collapsed onto GROUND-TL (DEFICIT_ANALYSIS D6).
+        # v3.1 "margin"/"entropy": scale by a *non-saturating* decisiveness
+        #   discriminator d in [0,1] (routing margin w0-w1, or 1-normalized
+        #   entropy), mean-centred per sequence and exponentiated so it can
+        #   BOTH amplify (high-d object/attribute tokens, where hallucination
+        #   originates) and suppress (low-d diffuse reasoning tokens):
+        #       s = clamp(exp(kappa * (d - mean_t d)), 0.2, 5.0).
+        #   Unlike v3.0 this pushes correction ABOVE the uniform-gate level on
+        #   grounded tokens, which is required to beat the merged-backbone
+        #   hallucination ceiling that the down-only form could not.
         self.caoc = caoc
-        self.caoc_gamma = nn.Parameter(torch.tensor(1.0))
+        self.caoc_mode = (caoc_mode if caoc else "conf")
+        self.caoc_gamma = nn.Parameter(torch.tensor(1.0))            # v3.0
+        self.soc_kappa = nn.Parameter(torch.tensor(float(soc_kappa_init)))  # v3.1
         d_e, d_h = manifold.d_e, manifold.d_h
         self.w_e = nn.Linear(hidden_size, d_e)
         # 2.0.10/2.0.11: match the Euclidean projection to the compiled box
@@ -160,10 +177,28 @@ class OMP(nn.Module):
         feats = torch.cat([x_t, hyp.logmap0(z_t, c1)], dim=-1)
         gate = torch.sigmoid(self.w_g(h32))
         corr = gate * self.w_b(feats)
+        soc_scale = None
         if self.caoc:
-            conf = w[..., 0].clamp(0.0, 1.0).unsqueeze(-1)      # [B,T,1]
-            gamma = torch.nn.functional.softplus(self.caoc_gamma)
-            corr = corr * conf.pow(gamma).to(corr.dtype)
+            if self.caoc_mode == "conf":                       # v3.0 (legacy)
+                conf = w[..., 0].clamp(0.0, 1.0).unsqueeze(-1)  # [B,T,1]
+                gamma = torch.nn.functional.softplus(self.caoc_gamma)
+                scale = conf.pow(gamma)
+            else:                                              # v3.1 SOC
+                if self.caoc_mode == "entropy":
+                    p = w.float().clamp_min(1e-9)
+                    H = -(p * p.log()).sum(-1)                 # [B,T]
+                    d = 1.0 - H / math.log(max(2, w.shape[-1]))
+                else:                                          # "margin"
+                    d = ((w[..., 0] - w[..., 1]) if w.shape[-1] > 1
+                         else w[..., 0]).float().clamp(0.0, 1.0)
+                # mean-centre over tokens (detached reference keeps the
+                # per-sequence correction budget ~fixed; kappa only
+                # *redistributes* correction toward decisive tokens)
+                d_ref = d.mean(dim=-1, keepdim=True).detach()
+                kappa = torch.nn.functional.softplus(self.soc_kappa)
+                scale = torch.exp(kappa * (d - d_ref)).clamp(0.2, 5.0).unsqueeze(-1)
+                soc_scale = scale
+            corr = corr * scale.to(corr.dtype)
         h_out = h + corr.to(h.dtype)
 
         if self.training:
@@ -174,4 +209,7 @@ class OMP(nn.Module):
                 self.gate_updates.fill_(n)
         aux = {"ids": ids, "weights": w, "x_corr": x_t, "z_corr": z_t,
                "gate_mean": gate.detach().mean(), "energy": energy.detach()}
+        if soc_scale is not None:
+            aux["soc_scale_mean"] = soc_scale.detach().mean()
+            aux["soc_scale_std"] = soc_scale.detach().std()
         return h_out, aux

@@ -61,7 +61,9 @@ class GroundConfig:
     lora_dropout: float = 0.05
     ontology_mode: str = "real"      # real | shuffled | random (E07 controls)
     shuffle_seed: int = 0
-    caoc: bool = False               # v3.0 confidence-adaptive correction
+    caoc: bool = False               # v3.0/v3.1 selective ontological correction
+    caoc_mode: str = "conf"          # conf (v3.0) | margin | entropy (v3.1 SOC)
+    soc_kappa_init: float = 1.0      # v3.1 initial decisiveness sharpness
 
 
 class GroundQwen(nn.Module):
@@ -87,7 +89,9 @@ class GroundQwen(nn.Module):
 
         if cfg.use_omp:
             self.omp = OMP(hidden, manifold, self.axiom_index,
-                           top_k=cfg.top_k, caoc=cfg.caoc).to(dev)
+                           top_k=cfg.top_k, caoc=cfg.caoc,
+                           caoc_mode=cfg.caoc_mode,
+                           soc_kappa_init=cfg.soc_kappa_init).to(dev)
         else:
             self.omp = None
         if cfg.use_agca:
@@ -397,7 +401,9 @@ class GroundEval:
             lam=float(_env.get("GROUND_EVAL_LAMBDA", GroundConfig.lam)),
             beta0=float(_env.get("GROUND_EVAL_BETA0", GroundConfig.beta0)),
             top_k=int(_env.get("GROUND_EVAL_TOPK", GroundConfig.top_k)),
-            caoc=bool(train_cfg.get("caoc", False)))
+            caoc=bool(train_cfg.get("caoc", False)),
+            caoc_mode=str(train_cfg.get("caoc_mode", "conf")),
+            soc_kappa_init=float(train_cfg.get("soc_kappa", 1.0)))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
         base = VLM(self.backbone_name, device=device)
         if train_cfg.get("init_lora"):

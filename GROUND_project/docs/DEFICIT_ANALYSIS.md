@@ -101,6 +101,32 @@ the load-bearing module; AGCA and CRD add little on these metrics and cannot
 be claimed as individually necessary. Reported as-is (R4). Does NOT meet a
 strict "every component removal reduces performance" bar.
 
+### D6 — CAOC v3.0 (confidence down-scaling) is a near no-op → SOC v3.1
+Seed-0 gate of GROUND+CAOC (task-LoRA-merged backbone + `--caoc`) against the two
+reference configs (headline metric = AMBER `descriminative_task_f1`, POPE-adv F1):
+
+| metric | modules-only | GROUND-TL | GROUND+CAOC s0 |
+|---|---|---|---|
+| POPE-adv F1 | **87.6** | 85.8 | 82.0 |
+| AMBER F1 | **88.3** | 85.7 (s0 84.7) | 85.5 (s0) |
+| MMHal | 4.1 | 3.9 | 4.03 |
+| GQA | 61.4 | **63.5** | 62.9 |
+| ScienceQA | 88.6 | **93.6** | 93.6 |
+| MMMU | 53.0 | **54.5** | 53.1 |
+
+CAOC reproduced GROUND-TL's profile exactly (kept QA, did not recover discriminative
+hallucination). **Root cause, confirmed from the checkpoint:** the learnable sharpness
+`caoc_gamma` never moved from init (raw 0.9957 vs 1.0; softplus 1.31). The write-back
+scaling `corr·conf^γ` has a γ-gradient `∝ corr·conf^γ·ln(conf)` that vanishes as the
+renormalized top-1 router weight `conf→1`, which it does on most tokens — so the gate is
+effectively identity and GROUND+CAOC ≡ GROUND-TL. Worse, the down-only form (`conf^γ ≤ 1`)
+can only *attenuate* correction; it can never correct grounded tokens harder than the
+uniform gate, so it cannot cross the merged-backbone hallucination ceiling (~85.7 AMBER).
+**Fix (Round B): SOC v3.1** (METHODOLOGY 3.1.0, Eq. 12′) — non-saturating routing-margin /
+entropy decisiveness, mean-centred and exponentiated, amplify+suppress. Behavioural check:
+~5× larger sharpness gradient under saturated routing, per-token scale ∈ [0.62, 2.57].
+Under evaluation (seeds/tables) — see EXPERIMENT_REGISTER E14.
+
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
 exact-match scores ~0. POPE-adv (80.4), MMMU (36.4), OCR-held (99.8) are

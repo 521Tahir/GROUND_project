@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.0.0
+**Version:** 3.1.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -130,8 +130,31 @@ r_t   = softmax_{top-k}( W_r h_t / τ_r )                              (8)
 ξ_t   = ( W_E h_t , exp^c_0(W_H h_t) )                                (9)
 E_O   = Σ_C r_t[C] E_box(x_t,C) + Σ_{α ∈ A_t} w_α ℓ_α(ξ_t)            (10)
 ξ̃_t   = R_{ξ_t}( −η ∇^R_ξ E_O(ξ_t) )                                  (11)
-h^out = h_t + g_t ⊙ W_b [ x̃_t ; log^c_0(z̃_t) ],  g_t = σ(W_g h_t)     (12)
+h^out = h_t + s_t · g_t ⊙ W_b [ x̃_t ; log^c_0(z̃_t) ],  g_t = σ(W_g h_t) (12)
 ```
+
+**Selective Ontological Correction (SOC, v3.1).** `s_t` in Eq. (12) is a per-token
+*decisiveness* modulation of the write-back:
+
+```
+d_t = w_t[0] − w_t[1]           (routing margin)   or   1 − H(w_t)/log k   (entropy)
+s_t = clamp( exp( κ · (d_t − mean_t d_t) ), 0.2, 5.0 ),   κ = softplus(κ_raw)   (12′)
+```
+
+`d_t ∈ [0,1]` measures how decisively the router grounds token `t`; it is mean-centred
+over the sequence (the reference `mean_t d_t` is detached) so `κ` only *redistributes*
+the correction budget — amplifying it on high-`d` object/attribute tokens (where object
+hallucination originates) and suppressing it on low-`d` diffuse reasoning tokens. This
+decouples "constrain naming" from "suppress reasoning": the tension that forced the
+modules-only (hallucination-best) and task-LoRA (reasoning-best) configs apart.
+
+The earlier v3.0 form (`s_t = w_t[0]^γ`, down-scaling only) is retained as `caoc_mode=conf`
+but was found to be a **near no-op** — the renormalized top-1 weight saturates near 1, so
+the `γ` gradient vanishes and `γ` never leaves its initialization (measured 0.996 vs init
+1.0 after a full seed-0 run); GROUND+CAOC collapsed exactly onto GROUND-TL. The v3.1 margin
+form gives a ~5× larger sharpness gradient under the same saturated routing and, crucially,
+can push the correction *above* the uniform-gate level, which down-scaling cannot. See
+DEFICIT_ANALYSIS D6.
 
 `A_t` contains only axioms incident to the routed concepts — size `O(k·ā)`, independent of
 total concept count. `∇^R` is the Riemannian gradient (Euclidean gradient rescaled by the
@@ -279,6 +302,22 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.1.0 (2026-09-15) — SOC: Selective Ontological Correction (Eq. 12′)
+- **Replaced** the v3.0 confidence down-scaling (`s_t = w[0]^γ`) with a non-saturating,
+  mean-centred decisiveness modulation `s_t = clamp(exp(κ(d_t − d̄)), 0.2, 5.0)`, where
+  `d_t` is the routing margin (`w[0]−w[1]`) or `1 − H/log k`. Selectable via `caoc_mode ∈
+  {conf, margin, entropy}`; `soc_kappa` sets the initial sharpness.
+- **Why:** v3.0 was empirically a near no-op — the seed-0 gate showed `γ` frozen at its
+  init (0.996 vs 1.0) and GROUND+CAOC identical to GROUND-TL (AMBER 85.5 vs 84.7, POPE-adv
+  82.0, GQA 62.9, SQA 93.6). The renormalized top-1 weight saturates ~1, killing the `γ`
+  gradient, and the down-only form cannot correct grounded tokens harder than the uniform
+  gate — so it cannot cross the merged-backbone hallucination ceiling. v3.1 fixes both:
+  ~5× larger sharpness gradient under saturated routing and per-token amplification up to 5×.
+- Legacy `conf` mode retained for provenance; default unchanged (`conf`) so pre-v3.1
+  checkpoints load identically.
+
+### 3.0.0 (2026-09-15) — CAOC (superseded by 3.1.0; retained as `caoc_mode=conf`)
 
 ### 2.0.0 — initial v2 spec (supersedes the v1 manuscript)
 - **Fixed** disjointness loss: product form → log-volume form (§3.3). The v1 form silently
