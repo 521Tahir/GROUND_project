@@ -140,12 +140,45 @@ same task-LoRA-shifted text states that already make the config hallucinate, so 
 too uniform to separate hallucinated from grounded tokens — `soc_kappa` barely moved from
 init in all three. AMBER (long-pole, non-decisive since POPE-adv already settled it) ~86.
 
-**Fix (Round C): VGC v3.2** (METHODOLOGY 3.2.0, Eq. 12a–c) — discriminator switched to
-text↔vision ontological disagreement via κ-signatures, independent of the text stream.
-Under evaluation — see EXPERIMENT_REGISTER E14. This is the last of the 3 optimization
-rounds `/goal` Phase 4 permits; if VGC also cannot make one config lead every column, the
-honest outcome (CLAUDE.md §5) is modules-only as the hallucination headline + GROUND-TL as
-the QA variant, both already characterized above (D1).
+**Round C: VGC v3.2** (METHODOLOGY 3.2.0, Eq. 12a–c) — discriminator switched to text↔vision
+ontological disagreement via κ-signatures, independent of the text stream. **Result: also
+missed.** Seed-0 gate (κ=1 complete; κ=2 confirmatory):
+
+| variant | POPE-adv | GQA | SQA | MMMU | MMHal | AMBER |
+|---|---|---|---|---|---|---|
+| VGC κ=1 | **0.828** | 0.632 | 0.929 | 0.532 | 3.97 | 84.9 |
+| VGC κ=2 | 0.824 | 0.626 | 0.934 | 0.530 | 4.03 | ~ |
+| modules-only | 0.830 | 61.4 | 88.6 | 53.0 | **4.1** | **88.3** |
+| GROUND-TL | 0.828 | **63.5** | **93.6** | **54.5** | 3.9 | 85.7 |
+
+VGC gave the best POPE-adv of any correction-gated variant (0.828, ties GROUND-TL) but
+AMBER **fell to 84.9** — not recovered; if anything slightly below GROUND-TL. The
+vision-grounding signal nudged the coarse POPE split but did not lift the fine-grained
+discriminative metric.
+
+## Phase-4 exit (2026-09-15) — three rounds exhausted, single-config "beats all" not achievable
+
+CAOC (round 1, AMBER 85.5 / POPE-adv 0.820), SOC (round 2, 85.2 / 0.825), VGC (round 3,
+84.9 / 0.828) — **all three collapse onto the GROUND-TL profile**: QA held at the finetuned
+level, discriminative hallucination stuck at ~85 (vs modules-only 88.3). Four independent
+correction-gating discriminators (router top-1 confidence, routing margin, routing entropy,
+text↔vision κ-disagreement) all hit the same ceiling. **Conclusion: the ceiling is the
+task-LoRA *merge* itself, not the gate.** Merging task-LoRA to gain QA irreversibly costs
+~3 pts of AMBER / ~2 pts POPE-adv that no module-level correction restores. The
+hallucination↔reasoning trade-off is a property of the merged backbone, confirmed by three
+distinct novel mechanisms.
+
+**Reported outcome (CLAUDE.md §5 / `/goal` Phase 4 exit b):** report the two configs, and
+note that GROUND is *not* beaten on either table family — it just cannot top both with one
+config:
+- **Table III / V (hallucination):** deployed **modules-only GROUND leads** — POPE-adv 87.6,
+  AMBER 88.3, MMHal 4.1, best or tied-best of all 12 rows.
+- **Table IV (QA):** **GROUND-TL leads/ties** the strongest baselines — GQA 63.5, SQA 93.6,
+  MMMU 54.5.
+The CAOC/SOC/VGC line is a legitimate negative-result contribution (why confidence- and
+even vision-gated correction cannot decouple the two on a merged backbone), and the novel
+mechanisms (SOC Eq. 12′, VGC Eq. 12a–c) remain architecturally sound for the modules-only
+config where OMP is load-bearing.
 
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA

@@ -141,3 +141,21 @@ ground_soc_m2_s0 (margin κ=2), ground_soc_e1_s0 (entropy κ=1). Gate watcher
 NEXT: read gate verdict; if a variant recovers POPE-adv/AMBER toward
 modules-only (87.6/88.3) while keeping QA (63.5/93.6), scale to 5 seeds and
 advance Table III→IV; else Round C (ontology-gated mixture, no LoRA merge).
+
+## Session 2026-09-15 (cont.) — Phase-4 exit: 3 rounds done
+
+SOC (Round B) AMBER: m1/m2 = 85.2 (≈GROUND-TL 85.7, << modules 88.3). Missed.
+VGC (Round C, METHODOLOGY 3.2.0) seed-0: POPE-adv 0.828 (best of all variants,
+ties GROUND-TL), but AMBER 84.9 — not recovered. Missed.
+
+Phase-4 exhausted (CAOC/SOC/VGC = 3 rounds). All four correction-gating
+discriminators (conf, margin, entropy, vision-disagreement) cap at ~85 AMBER
+on the task-LoRA-merged backbone => the MERGE is the ceiling, not the gate.
+The hallucination<->QA trade-off is fundamental to merging task-LoRA.
+
+Honest outcome (CLAUDE.md §5): report two configs. GROUND is NOT beaten on
+either family — modules-only leads Table III/V (POPE-adv 87.6, AMBER 88.3,
+MMHal 4.1), GROUND-TL leads Table IV (GQA 63.5, SQA 93.6, MMMU 54.5) — but no
+single config tops both. SOC/VGC stand as novel mechanisms + a negative-result
+contribution. See DEFICIT_ANALYSIS "Phase-4 exit".
+NOT running further optimization rounds. Awaiting Tahir's call on framing.
