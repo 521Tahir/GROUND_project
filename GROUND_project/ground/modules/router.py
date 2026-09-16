@@ -29,6 +29,28 @@ import torch
 import torch.nn as nn
 
 
+# v3.5.0/3.5.2: lexicon entries that are never concept mentions/assertions.
+# WordNet-derived T-Boxes contain "a", "image", "here", ... as concepts;
+# naming them (a) teaches the router to fire on articles/prompt words and
+# (b) turns every emitted article into an ontological "assertion". Used for
+# router targets (training) and for AssertConfirm (inference). Attributes
+# such as colours are NOT listed — they are legitimate assertions.
+MENTION_STOPLIST = {
+    "a", "an", "the", "this", "that", "these", "those", "it", "its", "he",
+    "she", "they", "we", "you", "i", "me", "us", "them", "one", "ones",
+    "some", "any", "all", "each", "many", "much", "few", "more", "most",
+    "other", "same", "such", "own", "so", "no", "not", "yes", "as", "at",
+    "by", "for", "from", "in", "into", "of", "on", "to", "with", "and",
+    "or", "but", "if", "then", "than", "is", "are", "was", "were", "be",
+    "been", "being", "has", "have", "had", "do", "does", "did", "can",
+    "could", "may", "might", "will", "would", "shall", "should", "must",
+    "here", "there", "where", "when", "what", "which", "who", "how", "why",
+    "image", "picture", "photo", "photograph", "scene", "view", "shot",
+    "thing", "things", "something", "anything", "nothing", "way", "time",
+    "present", "set", "kind", "sort", "type", "lot", "lots", "number",
+}
+
+
 @torch.no_grad()
 def lexical_anchor(lm_head_weight: torch.Tensor, tokenizer,
                    concept_names: Sequence[str]) -> torch.Tensor:

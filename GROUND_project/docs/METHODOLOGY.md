@@ -322,6 +322,16 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ## Changelog
 
+### 3.5.2 (2026-09-16) — Stoplisted lexicon entries are never assertions
+- **Finding (LAR2 s0 under 3.5.1):** assertion confirmation removed every anchor-geometry hub
+  (*libertine, cuckold, andes, midway*) — Concept-F1 0.048 → 0.090, routes/image 32.5 →
+  12.7 — but `a` (199/200) and `image` (195/200) remained, because the model genuinely emits
+  " a" and " image" and the WordNet-derived lexicon lists them as concepts.
+- **Changed (inference only):** `AssertConfirm` additionally rejects concepts whose name is in
+  `MENTION_STOPLIST` (now shared from `ground/modules/router.py` with the 3.5.0 training
+  target filter): an article or the prompt word is not an ontological assertion. Attributes
+  (colours etc.) are not stoplisted. Correction path unchanged.
+
 ### 3.5.1 (2026-09-16) — Assertion confirmation (inference; anchored checkpoints)
 - **Finding (LAR3 s0):** the target stoplist moved the biases (`a` −0.99, `image` −0.75) but
   `a` was still routed on 200/200 and `image` on 194/200 COCO captions: at the position that

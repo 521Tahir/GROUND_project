@@ -26,24 +26,9 @@ from ..models.ground_vlm import GroundConfig, GroundQwen
 from ..models.wrapper import VLM
 from ..ontology.store import TBox
 
-# v3.5.0: concepts that must never be router TARGETS. They are lexicon
-# entries (WordNet has "a", "image", "here", ...) but naming them teaches the
-# router to fire on articles and prompt words — measured: 'a' and 'image'
-# routed on 200/200 COCO captions, CCR ≡ 0 (WORKLOG 2026-09-16 13:50).
-MENTION_STOPLIST = {
-    "a", "an", "the", "this", "that", "these", "those", "it", "its", "he",
-    "she", "they", "we", "you", "i", "me", "us", "them", "one", "ones",
-    "some", "any", "all", "each", "many", "much", "few", "more", "most",
-    "other", "same", "such", "own", "so", "no", "not", "yes", "as", "at",
-    "by", "for", "from", "in", "into", "of", "on", "to", "with", "and",
-    "or", "but", "if", "then", "than", "is", "are", "was", "were", "be",
-    "been", "being", "has", "have", "had", "do", "does", "did", "can",
-    "could", "may", "might", "will", "would", "shall", "should", "must",
-    "here", "there", "where", "when", "what", "which", "who", "how", "why",
-    "image", "picture", "photo", "photograph", "scene", "view", "shot",
-    "thing", "things", "something", "anything", "nothing", "way", "time",
-    "present", "set", "kind", "sort", "type", "lot", "lots", "number",
-}
+# v3.5.0: concepts that must never be router TARGETS (shared with the
+# inference-time assertion filter, v3.5.2) — see ground/modules/router.py.
+from ..modules.router import MENTION_STOPLIST  # noqa: E402
 
 
 def build_mention_trie(tokenizer, concept_names, stoplist=None):

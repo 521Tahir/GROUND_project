@@ -51,7 +51,8 @@ class AssertConfirm(LogitsProcessor):
             cid, routed, x = self.prev
             tok = int(input_ids[0, -1])
             ok = routed and gm._first_tok is not None \
-                and 0 <= cid < len(gm._first_tok) and gm._first_tok[cid] == tok
+                and 0 <= cid < len(gm._first_tok) and gm._first_tok[cid] == tok \
+                and gm.tbox.concepts[cid] not in MENTION_STOPLIST   # v3.5.2
             if ok:
                 if gm.crd is not None:
                     gm._push_prefix_concept(cid)
@@ -62,6 +63,7 @@ class AssertConfirm(LogitsProcessor):
         return scores
 from ..modules.crd import BucketedCRD, TokenConceptBuckets
 from ..modules.omp import OMP, AxiomIndex
+from ..modules.router import MENTION_STOPLIST
 from ..ontology.store import TBox
 
 QWEN_IMAGE_TOKEN_ID = 151655

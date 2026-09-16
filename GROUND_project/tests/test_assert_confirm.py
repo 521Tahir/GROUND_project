@@ -19,10 +19,14 @@ class _CRD:
 class _GM:
     """Minimal stand-in for GroundQwen: first-token table, ctx, CRD, push."""
 
+    class _TB:
+        concepts = ["a", "cat", "dining table"]   # concept 0 is stoplisted
+
     def __init__(self):
         self._first_tok = [11, 22, 33]        # concept 0→tok 11, 1→22, 2→33
         self._ctx = {"prefix_concepts": [], "capture_cert": True}
         self.crd = _CRD()
+        self.tbox = self._TB()
 
     def _push_prefix_concept(self, cid, cap=64):
         pc = self._ctx["prefix_concepts"]
@@ -59,6 +63,15 @@ def test_abstained_route_never_asserts_even_if_token_matches():
     gm = _GM(); proc = AssertConfirm(gm)
     _step(proc, gm, emitted_tok=1, pending=(2, False, torch.zeros(4)))
     _step(proc, gm, emitted_tok=33, pending=None)
+    assert gm._ctx["prefix_concepts"] == [] and "cert_pairs" not in gm._ctx
+
+
+def test_stoplisted_concept_never_asserts_even_when_emitted():
+    """v3.5.2: 'a' is a lexicon entry the model really emits, but an article
+    is not an ontological assertion."""
+    gm = _GM(); proc = AssertConfirm(gm)
+    _step(proc, gm, emitted_tok=99, pending=(0, True, torch.zeros(4)))
+    _step(proc, gm, emitted_tok=11, pending=None)      # 11 == first tok of "a"
     assert gm._ctx["prefix_concepts"] == [] and "cert_pairs" not in gm._ctx
 
 
