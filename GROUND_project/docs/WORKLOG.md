@@ -261,3 +261,12 @@ LAR-TL table cells, LAR2 s1/s2 training.
 incl. 'a'/'image'/'libertine'). LAR3 = LAR2 + --mention-stoplist +
 --mention-member (METHODOLOGY 3.5.0) queued first in the training line
 (LAR3t0 → LAR2t1 → LAR2t2). LAR2 AMBER/CHAIR, LAR-TL cells pending.
+16:00 LAR2 s0 AMBER-d F1 86.5 (P 84.4 R 88.8): existence 94.5/R 89.7 (v1
+93.5/87.8; backbone 95.3/91.2; old modules 96.9/94.1), attribute +0.3, state
++0.2, action +1.0, relation +0.6 vs backbone. Residual −0.3 F1 vs backbone is
+entirely existence recall: LAR2 says "no" ~1.5% more on present objects — the
+same calibration that wins POPE-adv hard negatives. The old modules-only
+AMBER lead was a yes-shift (existence R 94.1) from a random router.
+LAR-TL s0: POPE-adv 0.825, GQA 0.620, SQA 0.931, MMMU 0.534, MMHal 3.99 —
+tracks GROUND-TL; merge ceiling holds with a real router. LAR3 s0 training
+started 15:55 (GPU 7).
