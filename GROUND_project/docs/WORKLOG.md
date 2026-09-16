@@ -306,3 +306,12 @@ first-token collisions ('andes'←' and', 'in time'←' in') remained ⇒ 3.5.3
 full-name confirmation. All pre-3.5.3 Concept-F1/CCR runs superseded; 8
 re-runs queued first (lar2 s0/s1/s2, lar3 s0). Held certify jobs dropped.
 Decision on seeds 3/4 (LAR2 vs LAR3) after 3.5.3 CF1/CCR (~2 h).
+22:10 LAR2 s0 under 3.5.3 (full-name confirmation): Concept-F1 0.117 (deployed
+0.0004; 3.5.0-era 0.048), 8.9 assertions/img, micro-P 0.079, R 0.220; top
+asserted = colours/attributes + objects (white, black, setting, design,
+standing, side, person); no 'a'/'image'/'andes'/'in time'. Sample assertions:
+breakfast → plate, side, bacon, breakfast; surfer → man, shirt, head, arm,
+board, ocean, watch, bracelet, tattoo; bird → bird, frame, black, yellow.
+Incident: a stale pre-3.5.2 supersede loop moved the fresh 3.5.3 result into
+the existing *_superseded_pre352 dir; recovered (data intact), dual markers
+set, guard loop stamps .352 on every .353 result. LAR2 s1 POPE-adv 0.864.
