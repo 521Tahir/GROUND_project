@@ -210,8 +210,39 @@ Retrain-free diagnostics on the deployed checkpoint (`diag_router_anchor*.log`):
 **Fix: LAR v3.3** (METHODOLOGY 3.3.0, Eq. 8′) — LM-head lexical anchor + low-rank delta +
 per-concept bias, a *learned* abstain gate that multiplies the OMP write-back / AGCA text
 weights and gates the CRD prefix push, and per-position router CE over N+1 classes at every
-lexicon mention in prompt+answer. Running as E15 (seeds 0–2 + shuffled control); the
-mechanism gate (Concept-F1, CCR, control comparison) is evaluated before any table cell.
+lexicon mention in prompt+answer. E15.
+
+**Outcome (seed 0, identical draws; 5-seed pending).** Mechanism: Concept-F1 0.0004 →
+0.042 (LAR) → 0.048 (LAR2 = 3.3.1 per-group LRs); gold-concept recall 0.005 → 0.29;
+routes/image 64 → 41 → 32; routed names are the image's objects. Table cells, LAR2 vs
+backbone / old modules-only / best same-backbone baseline:
+
+| metric | LAR2 | backbone | old GROUND (random router) | best baseline |
+|---|---|---|---|---|
+| POPE acc | **88.8** | 86.4 | 85.5 | 87.3 (MR-MKG) |
+| POPE-adv F1 | **86.1** | 82.0 | 83.0 | 83.8 (KG-RAG) |
+| POPE-rand / pop F1 | **91.2** / 86.1 | 88.0 / 84.1 | 90.0 / 84.7 | 90.9 / 86.2 |
+| MMHal | 4.06 | 3.76 | 4.18 | — |
+| CHAIR_s / CHAIR_i | 33.0 / 16.1 | 31.6 / 16.0 | 33.2 / 16.4 | — |
+| AMBER-d F1 | 86.5 | 86.8 | 88.5 | 88.0 (MR-MKG) |
+| GQA / SQA / MMMU | 59.7 / 88.3 / 52.8 | 57.8 / 87.9 / 52.7 | — | 62.8 / 93.3 / 54.0 (GROUND-TL) |
+
+LAR-v1 was consistent over 3 seeds (POPE-adv +2.5/+0.4/+0.7 vs backbone; AMBER −0.6/−0.1/
+−0.6). The residual AMBER gap is *existence recall* (LAR2 89.7 vs backbone 91.2; old
+GROUND 94.1): the old row's AMBER lead was a yes-shift from a random router, LAR's
+correction shifts toward "no" — the same calibration that wins POPE-adv hard negatives.
+Every other AMBER sub-task is at or above the backbone.
+
+**Structure is still not load-bearing.** LAR shuffled-ontology control (seed 0): POPE-adv
+0.849 / GQA 0.592 / Concept-F1 0.041 vs LAR 0.845 / 0.591 / 0.042. An ontological
+visual-verification signal (entail/disjoint support of the queried concept from the
+anchored vis_router) is at chance (AUC ≤ 0.60; shuffled ≥ real). The gains come from
+**grounding** (lexically-anchored routing + abstaining correction), not from T-Box
+geometry. CRD's disjointness penalty only acts at scene scope, where it trades +3.0
+CHAIR_s for +6.5 OCR-in; entity scope (correct DL semantics) ≡ no CRD. CCR ≡ 0 for LAR/LAR2
+(function-word targets + membership trained only at answer positions) → LAR3 (3.5.0).
+Merged-backbone variant LAR-TL tracks GROUND-TL (POPE-adv 0.825, GQA 0.620): the
+task-LoRA merge ceiling holds even with a real router.
 
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
