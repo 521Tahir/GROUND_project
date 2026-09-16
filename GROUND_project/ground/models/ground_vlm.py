@@ -43,23 +43,37 @@ class AssertConfirm(LogitsProcessor):
 
     def __init__(self, gm):
         self.gm = gm
-        self.prev = None
+        self.pending: list = []      # [cid, remaining name tokens, x]
 
     def __call__(self, input_ids, scores):
         gm = self.gm
-        if self.prev is not None and input_ids.shape[-1] > 0:
-            cid, routed, x = self.prev
+        if input_ids.shape[-1] > 0 and self.pending:
+            # v3.5.3: advance every open assertion by the token just emitted;
+            # a concept is asserted only when its ENTIRE name has been
+            # emitted (first-token matching let " and"→"andes", " in"→"in
+            # time" assert on every conjunction/preposition).
             tok = int(input_ids[0, -1])
-            ok = routed and gm._first_tok is not None \
-                and 0 <= cid < len(gm._first_tok) and gm._first_tok[cid] == tok \
-                and gm.tbox.concepts[cid] not in MENTION_STOPLIST   # v3.5.2
-            if ok:
-                if gm.crd is not None:
-                    gm._push_prefix_concept(cid)
-                    gm.crd.note_routed(cid, True)
-                if x is not None:
-                    gm._ctx.setdefault("cert_pairs", []).append((x, cid))
-        self.prev = gm._ctx.pop("pending_assert", None)
+            keep = []
+            for cid, rem, x in self.pending:
+                if rem and rem[0] == tok:
+                    rem = rem[1:]
+                    if rem:
+                        keep.append((cid, rem, x))
+                        continue
+                    if gm.crd is not None:
+                        gm._push_prefix_concept(cid)
+                        gm.crd.note_routed(cid, True)
+                    if x is not None:
+                        gm._ctx.setdefault("cert_pairs", []).append((x, cid))
+                # mismatch (or completed) → drop
+            self.pending = keep
+        pa = gm._ctx.pop("pending_assert", None)
+        if pa is not None:
+            cid, routed, x = pa
+            if routed and gm._name_toks is not None \
+                    and 0 <= cid < len(gm._name_toks) \
+                    and gm.tbox.concepts[cid] not in MENTION_STOPLIST:   # 3.5.2
+                self.pending.append((cid, list(gm._name_toks[cid]), x))
         return scores
 from ..modules.crd import BucketedCRD, TokenConceptBuckets
 from ..modules.omp import OMP, AxiomIndex
@@ -159,13 +173,16 @@ class GroundQwen(nn.Module):
         # AssertConfirm to accept a routed concept as an assertion only when
         # the model actually starts emitting that name.
         self._first_tok: Optional[List[int]] = None
+        self._name_toks: Optional[List[List[int]]] = None   # v3.5.3 full names
         if cfg.anchor_router:
-            ft = []
+            ft, nt = [], []
             for nm in tbox.concepts:
                 ids = tokenizer(" " + nm, add_special_tokens=False)["input_ids"] \
                     or tokenizer(nm, add_special_tokens=False)["input_ids"] or [-1]
                 ft.append(int(ids[0]))
+                nt.append([int(i) for i in ids])
             self._first_tok = ft
+            self._name_toks = nt
 
         self._hooks = []
         self._install()

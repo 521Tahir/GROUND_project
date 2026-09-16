@@ -1,5 +1,6 @@
-"""v3.5.1 AssertConfirm — a routed concept is asserted only when the token the
-model emits next begins that concept's name (METHODOLOGY 3.5.1)."""
+"""v3.5.1–3.5.3 AssertConfirm — a routed concept is asserted only when the
+model emits that concept's ENTIRE name (METHODOLOGY 3.5.1/3.5.3) and the name
+is not a stoplisted lexicon entry (3.5.2)."""
 import torch
 
 from ground.models.ground_vlm import AssertConfirm
@@ -17,13 +18,16 @@ class _CRD:
 
 
 class _GM:
-    """Minimal stand-in for GroundQwen: first-token table, ctx, CRD, push."""
+    """Minimal stand-in for GroundQwen."""
 
     class _TB:
-        concepts = ["a", "cat", "dining table"]   # concept 0 is stoplisted
+        # 0: stoplisted article; 1: single-token; 2: two-token name whose
+        # first token (44) is also a common function token
+        concepts = ["a", "cat", "in time"]
 
     def __init__(self):
-        self._first_tok = [11, 22, 33]        # concept 0→tok 11, 1→22, 2→33
+        self._name_toks = [[11], [22], [44, 55]]
+        self._first_tok = [11, 22, 44]
         self._ctx = {"prefix_concepts": [], "capture_cert": True}
         self.crd = _CRD()
         self.tbox = self._TB()
@@ -36,47 +40,67 @@ class _GM:
 
 
 def _step(proc, gm, emitted_tok, pending):
-    """Simulate one decode step: the hook left `pending`, then the processor
-    sees input_ids whose last token is what the model emitted before."""
-    gm._ctx["pending_assert"] = pending
+    """One decode step: the hook left `pending` for this position, then the
+    processor sees input_ids whose last token is what was emitted before."""
+    if pending is not None:
+        gm._ctx["pending_assert"] = pending
     ids = torch.tensor([[5, 6, emitted_tok]])
     return proc(ids, torch.zeros(1, 50))
 
 
-def test_confirmed_only_when_emitted_token_matches_name():
+X = torch.zeros(4)
+
+
+def test_single_token_name_asserts_when_emitted():
     gm = _GM(); proc = AssertConfirm(gm)
-    x = torch.zeros(4)
-    # step t: route concept 1 (routed=True); nothing to confirm yet
-    _step(proc, gm, emitted_tok=99, pending=(1, True, x))
-    assert gm._ctx["prefix_concepts"] == [] and "cert_pairs" not in gm._ctx
-    # step t+1: model emitted token 22 == first token of concept 1 → assert
-    _step(proc, gm, emitted_tok=22, pending=(0, True, x))
+    _step(proc, gm, emitted_tok=99, pending=(1, True, X))   # route "cat"
+    assert gm._ctx["prefix_concepts"] == []
+    _step(proc, gm, emitted_tok=22, pending=None)           # model emits "cat"
     assert gm._ctx["prefix_concepts"] == [1]
-    assert gm._ctx["cert_pairs"] == [(x, 1)]
-    assert gm.crd.noted == [(1, True)]
-    # step t+2: model emitted 77 ≠ first token of concept 0 → no assertion
-    _step(proc, gm, emitted_tok=77, pending=(2, True, x))
-    assert gm._ctx["prefix_concepts"] == [1] and len(gm._ctx["cert_pairs"]) == 1
+    assert gm._ctx["cert_pairs"] == [(X, 1)] and gm.crd.noted == [(1, True)]
 
 
-def test_abstained_route_never_asserts_even_if_token_matches():
+def test_wrong_token_never_asserts():
     gm = _GM(); proc = AssertConfirm(gm)
-    _step(proc, gm, emitted_tok=1, pending=(2, False, torch.zeros(4)))
-    _step(proc, gm, emitted_tok=33, pending=None)
+    _step(proc, gm, emitted_tok=99, pending=(1, True, X))
+    _step(proc, gm, emitted_tok=77, pending=None)
     assert gm._ctx["prefix_concepts"] == [] and "cert_pairs" not in gm._ctx
+
+
+def test_multi_token_name_needs_full_sequence():
+    gm = _GM(); proc = AssertConfirm(gm)
+    _step(proc, gm, emitted_tok=99, pending=(2, True, X))   # route "in time"
+    _step(proc, gm, emitted_tok=44, pending=None)           # " in" — not yet
+    assert gm._ctx["prefix_concepts"] == []
+    _step(proc, gm, emitted_tok=55, pending=None)           # " time" — full
+    assert gm._ctx["prefix_concepts"] == [2]
+
+
+def test_first_token_collision_does_not_assert():
+    """' in' followed by anything else must not assert 'in time' (3.5.3)."""
+    gm = _GM(); proc = AssertConfirm(gm)
+    _step(proc, gm, emitted_tok=99, pending=(2, True, X))
+    _step(proc, gm, emitted_tok=44, pending=None)           # " in"
+    _step(proc, gm, emitted_tok=88, pending=None)           # " the"
+    _step(proc, gm, emitted_tok=55, pending=None)           # a later " time"
+    assert gm._ctx["prefix_concepts"] == [] and "cert_pairs" not in gm._ctx
+
+
+def test_abstained_route_never_asserts():
+    gm = _GM(); proc = AssertConfirm(gm)
+    _step(proc, gm, emitted_tok=1, pending=(1, False, X))
+    _step(proc, gm, emitted_tok=22, pending=None)
+    assert gm._ctx["prefix_concepts"] == []
 
 
 def test_stoplisted_concept_never_asserts_even_when_emitted():
-    """v3.5.2: 'a' is a lexicon entry the model really emits, but an article
-    is not an ontological assertion."""
     gm = _GM(); proc = AssertConfirm(gm)
-    _step(proc, gm, emitted_tok=99, pending=(0, True, torch.zeros(4)))
-    _step(proc, gm, emitted_tok=11, pending=None)      # 11 == first tok of "a"
+    _step(proc, gm, emitted_tok=99, pending=(0, True, X))
+    _step(proc, gm, emitted_tok=11, pending=None)           # model emits "a"
     assert gm._ctx["prefix_concepts"] == [] and "cert_pairs" not in gm._ctx
 
 
 def test_scores_unchanged():
     gm = _GM(); proc = AssertConfirm(gm)
     s = torch.randn(1, 50)
-    out = proc(torch.tensor([[1, 2, 3]]), s)
-    assert torch.equal(out, s)
+    assert torch.equal(proc(torch.tensor([[1, 2, 3]]), s), s)

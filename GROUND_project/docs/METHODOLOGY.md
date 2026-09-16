@@ -322,6 +322,17 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ## Changelog
 
+### 3.5.3 (2026-09-16) — Full-name assertion confirmation
+- **Finding (LAR3 s0 under 3.5.2):** Concept-F1 0.100, 11 assertions/image, real content
+  (*plate, bacon, breakfast; man, shirt, board, ocean*), `a`/`image` gone — but "andes"
+  asserted on 129/200 images and "in time"/"ono" on dozens: multi-token names whose *first*
+  token is " and", " in", " on" were confirmed by every conjunction/preposition.
+- **Changed (inference only):** `AssertConfirm` keeps a list of open candidate assertions
+  and advances each by the emitted token; a concept is asserted only when its **entire**
+  name token sequence has been emitted (a mismatch drops the candidate). Multi-token objects
+  ("parking meter", "dining table") still assert when named in full. Correction path
+  unchanged; earlier 3.5.1/3.5.2 Concept-F1/CCR runs superseded and re-run.
+
 ### 3.5.2 (2026-09-16) — Stoplisted lexicon entries are never assertions
 - **Finding (LAR2 s0 under 3.5.1):** assertion confirmation removed every anchor-geometry hub
   (*libertine, cuckold, andes, midway*) — Concept-F1 0.048 → 0.090, routes/image 32.5 →
