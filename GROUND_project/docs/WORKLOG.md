@@ -287,3 +287,10 @@ LAR2 s0 QA-extra: A-OKVQA 87.8, OK-VQA 71.5, MuSLR 60.2 (old modules 87.9/
 Training now: LAR3 s0 (GPU7, ETA ~19:45), LAR2 s1 (GPU8, ~20:15), LAR2 s2
 (GPU5, ~20:30); GPUs 6/9 foreign. Decision at LAR3 gate: LAR2 vs LAR3 for
 seeds 3/4 and as the deployed GROUND row.
+20:15 LAR3 s0: Concept-F1 0.049 (LAR2 0.048), routes/img 33.4, POPE-adv 0.865
+(LAR2 0.861), GQA 0.595 (0.597). Bias moved (a −0.99, image −0.75) but 'a'
+200/200 and 'image' 194/200 still routed at inference: at the position that
+emits " a" the anchor row of " a" is top-1 by many σ; a ±1 bias / z-gate cannot
+overrule it. Structural ⇒ fix at the ASSERTION level: a routed concept counts
+as asserted (prefix push, certificate pair) only if the next emitted token
+begins its name (one-step-deferred lexical confirmation). Inference-only.
