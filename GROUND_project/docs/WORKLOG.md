@@ -159,3 +159,28 @@ MMHal 4.1), GROUND-TL leads Table IV (GQA 63.5, SQA 93.6, MMMU 54.5) — but no
 single config tops both. SOC/VGC stand as novel mechanisms + a negative-result
 contribution. See DEFICIT_ANALYSIS "Phase-4 exit".
 NOT running further optimization rounds. Awaiting Tahir's call on framing.
+
+## Session 2026-09-16 — /goal re-issued: deep re-analysis → ROOT CAUSE FOUND
+
+Re-derived the deficit list from reports/manuscript_tables.txt and applied
+the /goal Phase-4 "hard stop on the mechanism" check that the previous
+rounds skipped:
+  * Table VII: full 87.6 vs shuffled-ontology 87.5 vs random 87.4 POPE-adv
+    (GQA 61.4/61.3/61.4) — GROUND does NOT beat its own controls.
+  * Table V: Concept-F1 = 0.0 (measured: CAL/*conceptf1* = 0.0004), CCR = 0.0.
+Inspected CAL_ground_no_lora_conceptf1_n200_s0/predictions.jsonl: the router
+emits a different concept at every decode step (|pred|=64/img); over 200 COCO
+images its 3464 distinct routed concepts overlap the 74 gold-object concepts in
+13. Dominant "hub" concepts on COCO photos: politeness, urinary tract,
+carbamate, containment, stoker. => THE CONCEPT ROUTER IS RANDOM/COLLAPSED.
+Cause: 30k-way linear router, deployed e07_no_lora checkpoint trained with NO
+router supervision (--align absent; even --align supervises only the first
+lexicon-matched concept of the answer, at answer positions, QA-only mixture).
+Consequence: OMP energy, AGCA bias, CRD buckets, certificate, and all three
+Phase-4 gating discriminators (CAOC/SOC/VGC) were computed over meaningless
+concepts — explains shuffled-control parity, CCR 0, κ never learning.
+Fix under test (retrain-free diag on GPU 9, diag_router_anchor.log):
+lexically-anchored router — W_r[c] := mean LM-head rows of concept c's name
+tokens (logit-lens anchor); Concept-F1 before/after. If it lands, retrain
+modules-only with the anchored (+abstaining) router and re-gate Table III/IV/V
++ shuffled control.
