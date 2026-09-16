@@ -33,6 +33,10 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),
     ("GROUND (ours)", "ground_no_lora"),
+    # v3.3.1 LAR2: lexically-anchored abstaining router (E15). The v2 row above
+    # was measured to route at random (DEFICIT_ANALYSIS D7); LAR2 is the
+    # working-mechanism config. Seed count shown per cell.
+    ("GROUND-LAR (ours, v3.3)", "ground_lar2"),
 ]
 
 
