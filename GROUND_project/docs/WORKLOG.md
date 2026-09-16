@@ -329,3 +329,12 @@ with mean_step_pass_rate. LAR3 ≡ LAR2 on Tables III/IV + Concept-F1 and is
 better geometry ⇒ LAR3 is the config to scale. Queued LAR3 s1–s4 (P1; start
 when cards empty; pull if LAR3 AMBER/CHAIR regress). 3.5.3 certify runs in
 progress (CCR so far 0.000 at 25–50/200 for LAR2 seeds).
+23:30 INCIDENT: 3.5.3 certify re-runs (ACc) shared run-id dirs with still-
+running 3.5.2 jobs (ACb) → when the old job wrote metrics.json the supersede
+loop renamed the dir under the 3.5.3 job → lar2 s0 3.5.3 certify crashed at
+its final write (CCR so far 0.000 at 200/200). lar3 s0 has the same hazard.
+Recovery: lar3 dir pre-stamped so loops skip it; watcher waits for both lar3
+certify jobs to exit, sets the dual-written dir aside (_corrupt_dualwrite),
+re-queues clean 3.5.3 certify for lar3 s0 + lar2 s0 (ACd). lar2 s1/s2 certify
+have no twin (safe). Lesson: never re-queue a run-id while a job with that
+run-id is still running.
