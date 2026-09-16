@@ -244,3 +244,10 @@ reference on the same draw (MR-MKG 87.3/89.9/85.1/83.3; GROUND-TL 87.5; LAR v1
 hubs: 'a','image','libertine' — function-word concepts are mention TARGETS in
 the trie (fix next: stoplist on supervision targets). Queued LAR2 s1, s2.
 Certificate now covers routed assertions only (3.4.1) — L2cert0 pending.
+12:25 CRD scope (paired n=200, lar_s0): none 34.5/16.7 OCR .340 OVC 1.69 |
+scene 37.5/17.9 OCR .405 OVC 1.26 | entity 34.5/16.7 OCR .345 OVC 1.68.
+Entity scope ≡ no-CRD (within-mention violations are rare). CRD only acts at
+scene scope, trading +3.0 CHAIR_s for +6.5 OCR-in. Deploy entity scope
+(default for anchor-router ckpts); report scene scope as an optional
+consistency mode, not a hallucination mechanism. LAR2 s0: SQA 88.3 (v1 87.4,
+backbone 87.9).
