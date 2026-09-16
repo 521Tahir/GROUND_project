@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.2.0
+**Version:** 3.3.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -321,6 +321,31 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.3.0 (2026-09-16) — LAR: Lexically-Anchored Abstaining Router (Eq. 8′)
+- **Root cause found (Round A on the mechanism, WORKLOG 2026-09-16).** The deployed router
+  (free `W_r`, 30k classes, no per-position supervision) was measured to be random:
+  Concept-F1 0.0004 on COCO; dominant routed concepts on photos were *politeness*,
+  *urinary tract*, *carbamate*. Every downstream module (OMP energy, AGCA bias, CRD
+  buckets, certificate) and all three v3.0–3.2 gates consumed noise — which is why
+  GROUND never beat its shuffled-ontology control and CCR was 0. DEFICIT_ANALYSIS D7.
+- **Replaced** the free projection with `W_r = W_anchor + A B + b` (8′a): `W_anchor[c]`
+  = mean backbone LM-head row over concept `c`'s name tokens (logit-lens anchor,
+  recomputed at load, never stored), rank-64 trainable delta, per-concept bias.
+  Retrain-free diag: gold-object concept overlap 9→33/62, routes become "plate,
+  saucer, bacon" on a breakfast image.
+- **Added** a learned abstain gate `p_t = σ((s_t − b_∅)/τ_a)` on the standardized top-1
+  logit (8′b). `p_t` multiplies the OMP write-back (Eq. 12), the AGCA text weights
+  `r_t` (Eq. 13) and gates the CRD prefix push (Eq. 16): tokens that name no concept are
+  left untouched. Diags showed lexical/statistical abstain heuristics and hard
+  ontology restriction do not work — the threshold must be learned.
+- **Training:** per-position router CE over `N+1` classes (null = `N`) at every lexicon
+  mention in prompt *and* answer (token-trie longest match, continuation positions
+  included) plus a sampled 25% of non-mention positions as null targets — replaces the
+  answer-only single-concept CE of 2.0.9. Flags `--anchor-router --router-rank
+  --route-null-frac` (requires `--align`). `vis_router` shares the anchor.
+- Tests: `tests/test_router_anchor.py` (anchor routes a name-state to its concept; gate
+  bounded; all LAR params receive gradient; target builder). Plain mode unchanged.
 
 ### 3.2.0 (2026-09-15) — VGC: Visually-Grounded Correction (Eq. 12a–c)
 - **Added** `caoc_mode=vgdis`: the correction-scaling discriminator becomes the text↔vision

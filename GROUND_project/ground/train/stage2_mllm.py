@@ -26,6 +26,52 @@ from ..models.ground_vlm import GroundConfig, GroundQwen
 from ..models.wrapper import VLM
 from ..ontology.store import TBox
 
+def build_mention_trie(tokenizer, concept_names):
+    """first-token → [(token tuple, cid)] longest-first, for --anchor-router
+    per-position router targets (METHODOLOGY 3.3.0)."""
+    trie = {}
+    for cid, nm in enumerate(concept_names):
+        ids = tuple(tokenizer(" " + nm, add_special_tokens=False)["input_ids"])
+        if not ids:
+            continue
+        trie.setdefault(ids[0], []).append((ids, cid))
+    for k in trie:
+        trie[k].sort(key=lambda x: -len(x[0]))
+    return trie
+
+
+def router_targets(input_ids, trie, ignore_mask, null_frac, gen):
+    """Per-position targets [T]: cid where the NEXT tokens spell a concept
+    name (and on every continuation position of that mention), -1 for a
+    sampled fraction of other text positions (null class), -100 elsewhere."""
+    ids = input_ids.tolist()
+    T = len(ids)
+    tgt = torch.full((T,), -100, dtype=torch.long)
+    i = 0
+    while i < T:
+        hit = None
+        for seq, cid in trie.get(ids[i], ()):
+            L = len(seq)
+            if i + L <= T and tuple(ids[i:i + L]) == seq:
+                hit = (L, cid)
+                break
+        if hit:
+            L, cid = hit
+            if i - 1 >= 0:
+                tgt[i - 1] = cid                 # state that emits token 1
+            tgt[i:i + L - 1] = cid               # continuation positions
+            i += L
+        else:
+            i += 1
+    cand = ((tgt == -100) & ~ignore_mask.cpu()).nonzero().squeeze(-1)
+    if cand.numel() and null_frac > 0:
+        n = max(1, int(cand.numel() * null_frac))
+        pick = cand[torch.randperm(cand.numel(), generator=gen)[:n]]
+        tgt[pick] = -1
+    tgt[-1] = -100
+    return tgt
+
+
 LOSS_W = dict(ground=0.3, cons=0.2, geo=0.05, route=0.5,
               member=3.0)  # β_g, γ, ε, ρ, μ (membership hinge)
 
@@ -53,7 +99,9 @@ def build(args, device):
                        use_crd=not args.no_crd, use_lora=not args.no_lora,
                        ontology_mode=args.ontology_mode,
                        shuffle_seed=args.seed, caoc=args.caoc,
-                       caoc_mode=args.caoc_mode, soc_kappa_init=args.soc_kappa)
+                       caoc_mode=args.caoc_mode, soc_kappa_init=args.soc_kappa,
+                       anchor_router=args.anchor_router,
+                       router_rank=args.router_rank)
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
     gm.attach_lora()
     if cfg.use_agca:
@@ -105,6 +153,14 @@ def main():
                          "disagreement via κ-signatures)")
     ap.add_argument("--soc-kappa", type=float, default=1.0,
                     help="v3.1 initial decisiveness sharpness (softplus)")
+    ap.add_argument("--anchor-router", action="store_true",
+                    help="v3.3 LAR: LM-head lexical anchor + low-rank delta "
+                         "+ learned abstain; per-position router CE over all "
+                         "lexicon mentions in prompt+answer (needs --align)")
+    ap.add_argument("--router-rank", type=int, default=64)
+    ap.add_argument("--route-null-frac", type=float, default=0.25,
+                    help="fraction of non-mention positions sampled as "
+                         "null-class router targets per sample")
     ap.add_argument("--kg-prompts", action="store_true",
                     help="MR-MKG-adapted baseline: prepend retrieved,"
                          " verbalized T-Box facts to every training prompt"
@@ -143,6 +199,9 @@ def main():
     from ..eval.extractor import PhraseMatcher
     matcher = PhraseMatcher(tb.concepts)
     ax = {k: v.to(device) for k, v in tb.tensors().items()}
+    mention_trie = build_mention_trie(gm.tok, tb.concepts) \
+        if args.anchor_router else None
+    route_gen = torch.Generator().manual_seed(args.seed)
 
     # from_pretrained loads the backbone in EVAL mode; without train() the
     # backbone's gradient checkpointing never engages (HF gates it on
@@ -260,7 +319,8 @@ def main():
                         slack = (offx - (x - cenx).abs()).min(-1).values
                         lmem = torch.relu(0.10 - slack).mean()
                         loss = loss + LOSS_W["member"] * lmem.to(loss.dtype)
-                    if args.align and "align_hs" in gm._ctx:
+                    if args.align and "align_hs" in gm._ctx \
+                            and not args.anchor_router:
                         # Round-2 router supervision: CE toward the gold
                         # concept at the answer positions — the router was
                         # previously never told what any concept MEANS
@@ -271,6 +331,45 @@ def main():
                         tgt = cid.expand(logits.shape[0])
                         lr_ = torch.nn.functional.cross_entropy(logits, tgt)
                         loss = loss + LOSS_W["route"] * lr_.to(loss.dtype)
+                if args.anchor_router and args.align \
+                        and "align_hs" in gm._ctx and gm.omp is not None:
+                    # v3.3 LAR: per-position router CE over N+1 classes
+                    # (null = N) at EVERY lexicon mention in prompt+answer
+                    # plus a sampled fraction of non-mention positions —
+                    # hundreds of supervised positions/sample instead of ≤1.
+                    rt = router_targets(enc["input_ids"][0], mention_trie,
+                                        gm._ctx["vis_mask"][0],
+                                        args.route_null_frac, route_gen
+                                        ).to(device)
+                    keep = rt != -100
+                    if keep.any():
+                        hs_all = gm._ctx["align_hs"][0][keep]
+                        r = gm.omp.router
+                        lg = r.logits(hs_all)                        # [P,N]
+                        s = (lg.max(-1).values - lg.mean(-1)) \
+                            / (lg.std(-1) + 1e-6)
+                        # null logit lives on the same standardized scale
+                        # as the abstain gate (Eq. 8′b) so CE trains b_∅
+                        null_col = (r.null_logit * (lg.std(-1) + 1e-6)
+                                    + lg.mean(-1)).unsqueeze(-1)
+                        lg2 = torch.cat([lg, null_col], -1)          # [P,N+1]
+                        tgt = rt[keep].clone()
+                        tgt[tgt < 0] = lg.shape[-1]                  # null id
+                        lr_ = torch.nn.functional.cross_entropy(lg2, tgt)
+                        loss = loss + LOSS_W["route"] * lr_.to(loss.dtype)
+                        if bi % (20 * args.grad_accum) == 0:
+                            with torch.no_grad():
+                                p_m = r.route_p(lg[tgt < lg.shape[-1]]
+                                                ).mean().item() \
+                                    if (tgt < lg.shape[-1]).any() else -1
+                                p_n = r.route_p(lg[tgt == lg.shape[-1]]
+                                                ).mean().item() \
+                                    if (tgt == lg.shape[-1]).any() else -1
+                            print(f"    [lar] mentions={int((tgt<lg.shape[-1]).sum())} "
+                                  f"null={int((tgt==lg.shape[-1]).sum())} "
+                                  f"p_route(mention)={p_m:.2f} "
+                                  f"p_route(null)={p_n:.2f} ce={lr_.item():.3f}",
+                                  flush=True)
                 # ε geometry maintenance (after unfreeze)
                 if ep >= args.freeze_geo_epochs and len(ax["sub"]):
                     j = torch.randint(0, len(ax["sub"]), (256,), device=device)

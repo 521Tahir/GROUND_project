@@ -64,6 +64,8 @@ class GroundConfig:
     caoc: bool = False               # v3.0/v3.1 selective ontological correction
     caoc_mode: str = "conf"          # conf (v3.0) | margin | entropy (v3.1 SOC)
     soc_kappa_init: float = 1.0      # v3.1 initial decisiveness sharpness
+    anchor_router: bool = False      # v3.3 LAR: LM-head-anchored abstaining router
+    router_rank: int = 64            # v3.3 low-rank delta on the anchor
 
 
 class GroundQwen(nn.Module):
@@ -87,11 +89,21 @@ class GroundQwen(nn.Module):
         dev = next(backbone.parameters()).device
         self.axiom_index.to(dev)
 
+        # v3.3 LAR: one LM-head lexical anchor shared by both routers.
+        # Recomputed here (deterministic in backbone+tokenizer+T-Box), never
+        # stored in the checkpoint.
+        anchor = None
+        if cfg.anchor_router:
+            from ..modules.router import lexical_anchor
+            anchor = lexical_anchor(backbone.get_output_embeddings().weight,
+                                    tokenizer, tbox.concepts).to(dev)
         if cfg.use_omp:
             self.omp = OMP(hidden, manifold, self.axiom_index,
                            top_k=cfg.top_k, caoc=cfg.caoc,
                            caoc_mode=cfg.caoc_mode,
-                           soc_kappa_init=cfg.soc_kappa_init).to(dev)
+                           soc_kappa_init=cfg.soc_kappa_init,
+                           router_anchor=anchor,
+                           router_rank=cfg.router_rank).to(dev)
         else:
             self.omp = None
         if cfg.use_agca:
@@ -101,7 +113,8 @@ class GroundQwen(nn.Module):
             # visual concept posterior head (top-m): routes visual tokens
             from ..modules.router import ConceptRouter
             self.vis_router = ConceptRouter(hidden, manifold.n_concepts,
-                                            cfg.top_m).to(dev)
+                                            cfg.top_m, anchor=anchor,
+                                            rank=cfg.router_rank).to(dev)
         else:
             self.agca = None
         self.crd: Optional[BucketedCRD] = None   # built via build_crd()
@@ -208,7 +221,10 @@ class GroundQwen(nn.Module):
             # prefix concepts for CRD: top-1 routed concept of the last pos
             self._ctx["last_top1"] = aux["ids"][..., -1, 0]
             if self.crd is not None and not self.training:
-                self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
+                # v3.3 LAR: only a routed (non-abstained) token feeds CRD
+                rp = aux.get("route_p")
+                if rp is None or float(rp[0, -1]) > 0.5:
+                    self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
             if is_last and self._ctx.get("capture_cert") \
                     and not self.training:
                 # E05 certification: one (projected point, top-1 concept)
@@ -259,6 +275,10 @@ class GroundQwen(nn.Module):
         try:
             ids_t, w_t = self.omp.router(hs) if self.omp is not None \
                 else self.vis_router(hs)
+            rp = (self.omp.router if self.omp is not None
+                  else self.vis_router).last_route_p
+            if rp is not None:          # v3.3 LAR: abstained text tokens
+                w_t = w_t * rp.unsqueeze(-1).to(w_t.dtype)   # inject no bias
             ids_v, w_v = self.vis_router(hs)
             bias_full = torch.zeros(hs.shape[0], hs.shape[1], hs.shape[1],
                                     device=hs.device, dtype=hs.dtype)
@@ -449,7 +469,9 @@ class GroundEval:
             top_k=int(_env.get("GROUND_EVAL_TOPK", GroundConfig.top_k)),
             caoc=bool(train_cfg.get("caoc", False)),
             caoc_mode=str(train_cfg.get("caoc_mode", "conf")),
-            soc_kappa_init=float(train_cfg.get("soc_kappa", 1.0)))
+            soc_kappa_init=float(train_cfg.get("soc_kappa", 1.0)),
+            anchor_router=bool(train_cfg.get("anchor_router", False)),
+            router_rank=int(train_cfg.get("router_rank", 64)))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
         base = VLM(self.backbone_name, device=device)
         if train_cfg.get("init_lora"):

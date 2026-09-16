@@ -63,11 +63,15 @@ class OMP(nn.Module):
     def __init__(self, hidden_size: int, manifold: ProductManifoldOntology,
                  axiom_index: AxiomIndex, top_k: int = 8, eta_init: float = 0.05,
                  caoc: bool = False, caoc_mode: str = "conf",
-                 soc_kappa_init: float = 1.0):
+                 soc_kappa_init: float = 1.0,
+                 router_anchor: Optional[torch.Tensor] = None,
+                 router_rank: int = 64):
         super().__init__()
         self.manifold = manifold
         self.index = axiom_index
-        self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k)
+        # v3.3: anchored+abstaining router when an LM-head anchor is given
+        self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k,
+                                    anchor=router_anchor, rank=router_rank)
         # Selective Ontological Correction — the write-back is modulated per
         # token by how *decisively* the router grounds that token.
         #
@@ -153,6 +157,7 @@ class OMP(nn.Module):
         support — i.e. where object hallucination originates."""
         h32 = h.float()          # decoder streams arrive bf16; OMP is fp32
         ids, w = self.router(h32)
+        route_p = getattr(self.router, "last_route_p", None)   # v3.3 LAR gate
         x = self.x_norm(self.w_e(h32)) if self.use_xnorm \
             else self.w_e(h32)
         c1 = self.manifold.curvature(ids[..., 0]).float()
@@ -221,6 +226,10 @@ class OMP(nn.Module):
                                                                  ).unsqueeze(-1)
                     soc_scale = scale
             corr = corr * scale.to(corr.dtype)
+        if route_p is not None:
+            # v3.3 LAR: router-native abstain — tokens that name no concept
+            # receive (almost) no ontological correction.
+            corr = corr * route_p.unsqueeze(-1).to(corr.dtype)
         h_out = h + corr.to(h.dtype)
 
         if self.training:
@@ -234,4 +243,7 @@ class OMP(nn.Module):
         if soc_scale is not None:
             aux["soc_scale_mean"] = soc_scale.detach().mean()
             aux["soc_scale_std"] = soc_scale.detach().std()
+        if route_p is not None:
+            aux["route_p"] = route_p
+            aux["route_p_mean"] = route_p.detach().mean()
         return h_out, aux
