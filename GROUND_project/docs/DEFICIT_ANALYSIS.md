@@ -244,6 +244,28 @@ CHAIR_s for +6.5 OCR-in; entity scope (correct DL semantics) ≡ no CRD. CCR ≡
 Merged-backbone variant LAR-TL tracks GROUND-TL (POPE-adv 0.825, GQA 0.620): the
 task-LoRA merge ceiling holds even with a real router.
 
+**Table V after 3.5.x (assertion confirmation, inference-only).** Routing was faithful to
+the logit-lens anchor but every routed token had been treated as an *assertion*, so
+articles ("a"), prompt words ("image") and first-token collisions ("andes" ← " and") filled
+the prefix set and made every generation uncertifiable. With 3.5.3 (a concept is asserted
+only when its full name is emitted, stoplisted lexicon entries excluded):
+
+| checkpoint | Concept-F1 | assertions/img | micro-P | micro-R |
+|---|---|---|---|---|
+| deployed v2 router | 0.0004 | 64.0 | 0.000 | 0.005 |
+| LAR2 s0 / s1 / s2 | 0.117 / 0.122 / 0.129 | 8.9 / 8.8 / 8.6 | 0.079 / 0.080 / 0.086 | 0.22 / 0.24 / 0.25 |
+| LAR3 s0 | 0.117 | 8.8 | 0.078 | 0.22 |
+
+Assertion sets are objects and attributes (breakfast → *plate, side, bacon, breakfast*;
+surfer → *man, shirt, head, arm, board, ocean, watch, bracelet, tattoo*). Concept-F1 is
+still bounded by the 80-category COCO reference (every correct non-COCO object counts as a
+false positive). Per-assertion box membership at margin 0.05 (pre-3.5.1 runs, over all
+routed tokens): deployed 0.000, LAR2 0.014, **LAR3 0.086** — the all-mention membership pull
+(3.5.0) is the only LAR2/LAR3 difference and it raises membership 6×. CCR is a conjunction
+over ~9 assertions per caption (≈ pᵏ), so it remains ≈ 0 unless membership becomes very
+reliable; Table V reports CCR together with the per-assertion pass rate. LAR3 is the
+config being scaled to 5 seeds.
+
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
 exact-match scores ~0. POPE-adv (80.4), MMMU (36.4), OCR-held (99.8) are
