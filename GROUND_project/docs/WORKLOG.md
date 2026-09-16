@@ -338,3 +338,11 @@ certify jobs to exit, sets the dual-written dir aside (_corrupt_dualwrite),
 re-queues clean 3.5.3 certify for lar3 s0 + lar2 s0 (ACd). lar2 s1/s2 certify
 have no twin (safe). Lesson: never re-queue a run-id while a job with that
 run-id is still running.
+23:55 3.5.3 certify: LAR2 s1 CCR 0 / pass 0.021, s2 0 / 0.028; LAR3 s0 0 /
+0.028 (metrics recovered from the set-aside dir). LAR3's earlier 6× membership
+was on non-name positions; on confirmed object names LAR3 ≡ LAR2 (~2–3 %).
+⇒ the whole-caption certificate (margin 0.05) is not achieved by any config;
+Table V reports CCR = 0 with mean_step_pass_rate. LAR3 ≡ LAR2 on every axis ⇒
+scale LAR2: parked LAR3 s1–s4, queued LAR2 s3/s4 (P1). LAR3 s0 stays as the
+"+stoplist +all-mention membership" ablation (no effect). LAR2 s2: POPE-adv
+0.902, GQA 0.613.
