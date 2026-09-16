@@ -184,3 +184,22 @@ lexically-anchored router — W_r[c] := mean LM-head rows of concept c's name
 tokens (logit-lens anchor); Concept-F1 before/after. If it lands, retrain
 modules-only with the anchored (+abstaining) router and re-gate Table III/IV/V
 + shuffled control.
+Diag results (retrain-free, GPU 9): LM-head MEAN anchor → Concept-F1 0.038,
+gold-concept overlap 9→33/62, semantic routes (plate/saucer/bacon). First-token
+anchor, lexical/statistical abstain heuristics, hard physical-subtree
+restriction all worse (see DEFICIT_ANALYSIS D7). ⇒ abstain must be LEARNED.
+Built LAR v3.3 (METHODOLOGY 3.3.0): anchor + rank-64 delta + bias + learned
+abstain gate p_t (gates OMP write-back, AGCA r_t, CRD prefix push) + per-position
+router CE (N+1 classes) at every lexicon mention in prompt+answer. 56/56 tests,
+--smoke green. Commit b6edf8f.
+Infra: gpu_queue training placement was deadlocked by the psora tenant (~11.3 GB
+per card vs 8 GB cap) → cap raised to 14 GB (commit), daemon restarted.
+LAUNCHED (E15): lar_s0 (GPU5), lar_shuffled_s0 control (GPU6), lar_s1 (GPU7),
+lar_s2 (GPU8); GPU9 reserved for gates. Watcher lar_gate.log fires the
+mechanism gate first (Concept-F1 n=200, certify n=200), then pope/amber_d/
+mmhal/captions/gqa/scienceqa/mmmu; control gets conceptf1+pope+gqa.
+ETA: ~4-5 h training (psora sharing every card), +15 min mechanism gate,
++~2 h table gate.
+DECISION RULE: (1) Concept-F1 must rise by an order of magnitude and routed
+concepts must be objects; (2) LAR must beat the shuffled control by a clear
+margin (hard stop otherwise); (3) only then compare Table III/IV cells.

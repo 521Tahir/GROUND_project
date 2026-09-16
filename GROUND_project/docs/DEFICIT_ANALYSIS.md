@@ -180,6 +180,39 @@ even vision-gated correction cannot decouple the two on a merged backbone), and 
 mechanisms (SOC Eq. 12′, VGC Eq. 12a–c) remain architecturally sound for the modules-only
 config where OMP is load-bearing.
 
+### D7 — ROOT CAUSE: the concept router was random (found 2026-09-16, after D6)
+The `/goal` hard-stop check that Phase 4 skipped: Table VII shows GROUND does **not** beat
+its shuffled-ontology control (POPE-adv 87.6 vs 87.5 vs random 87.4; GQA 61.4/61.3/61.4),
+and Table V has Concept-F1 = 0.0 and CCR = 0.0. Direct inspection of
+`CAL_ground_no_lora_conceptf1_n200_s0/predictions.jsonl`: the router emits a *different*
+concept at every decode step (|pred| = 64/image = the cap), and over 200 COCO images its
+3,464 distinct routed concepts overlap the 74 gold-object concepts in **13**; the dominant
+routed concepts on photographs are *politeness, urinary tract, carbamate, containment,
+stoker*. Measured Concept-F1 = 0.0004. **The router never grounded a token to the right
+concept**, so OMP's energy, AGCA's bias, CRD's buckets, the certificate and all three
+Phase-4 gates (D6) operated on noise — which is exactly why the shuffled control tied, CCR
+was 0, AGCA/CRD ablations did not hurt, and κ never learned. The +1 pt gains over the
+backbone came from added trainable capacity, as CLAUDE.md §5 warns.
+
+Cause: a free 30k-way linear router with no per-position supervision (the deployed
+`e07_no_lora` config was trained without `--align`; `--align` itself supervised only the
+first lexicon-matched concept of the *answer*, at answer positions, on a QA-only mixture).
+
+Retrain-free diagnostics on the deployed checkpoint (`diag_router_anchor*.log`):
+| router | Concept-F1 | gold concepts hit | routes on a breakfast-table image |
+|---|---|---|---|
+| deployed | 0.000 | 9/62 | elephant, finger, foil, notepad… |
+| LM-head mean anchor | **0.038** | **33/62** | plate, saucer, bacon, sausage, meal… |
+| first-token anchor | 0.006 | 5/53 | (name collisions, junk single-token concepts) |
+| + lexical/statistical abstain heuristics | ≈ same | — | not selective |
+| + hard physical-subtree restriction | 0.004 | 3/53 | manufactures nonsense hubs |
+
+**Fix: LAR v3.3** (METHODOLOGY 3.3.0, Eq. 8′) — LM-head lexical anchor + low-rank delta +
+per-concept bias, a *learned* abstain gate that multiplies the OMP write-back / AGCA text
+weights and gates the CRD prefix push, and per-position router CE over N+1 classes at every
+lexicon mention in prompt+answer. Running as E15 (seeds 0–2 + shuffled control); the
+mechanism gate (Concept-F1, CCR, control comparison) is evaluated before any table cell.
+
 ### D5 — Table VI LLaVA-1.5 + GROUND GQA = 0.1% is a generation-stopping bug
 LLaVA+GROUND emits a correct first token then rambles (no clean EOS), so GQA
 exact-match scores ~0. POPE-adv (80.4), MMMU (36.4), OCR-held (99.8) are
