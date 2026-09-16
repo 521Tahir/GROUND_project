@@ -322,6 +322,14 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ## Changelog
 
+### 3.4.1 (2026-09-16) — Certificate covers assertions only
+- With the LAR abstain gate, a decode position with `p_t ≤ 0.5` asserts no concept. The
+  E05 certificate (§7, Eq. 19) therefore collects `(x̃_t, C_t)` pairs only at routed
+  positions; previously every token contributed a pair, so an article routed to "a" made
+  every generation uncertifiable (CCR ≡ 0 regardless of the geometry). The metric (CCR =
+  certified generations / generations) and its code are unchanged; only what the model
+  asserts changed. Legacy (non-anchored) checkpoints have no gate and behave as before.
+
 ### 3.4.0 (2026-09-16) — Entity-scoped CRD (Eq. 16–17 scope)
 - **Finding:** with a real router prefix (LAR), scene-scope CRD — penalising every token
   of any concept disjoint with any prefix concept's ancestors — raises ontology consistency

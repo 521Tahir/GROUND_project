@@ -233,10 +233,15 @@ class GroundQwen(nn.Module):
             if is_last and self._ctx.get("capture_cert") \
                     and not self.training:
                 # E05 certification: one (projected point, top-1 concept)
-                # pair per decode step, from the deepest hooked layer
-                self._ctx.setdefault("cert_pairs", []).append(
-                    (aux["x_corr"][0, -1].detach().float().cpu(),
-                     int(aux["ids"][0, -1, 0])))
+                # pair per decode step, from the deepest hooked layer.
+                # v3.3: an abstained position (LAR gate p<=0.5) asserts no
+                # concept, so it contributes no pair — the certificate covers
+                # the model's assertions, not every token.
+                rp_c = aux.get("route_p")
+                if rp_c is None or float(rp_c[0, -1]) > 0.5:
+                    self._ctx.setdefault("cert_pairs", []).append(
+                        (aux["x_corr"][0, -1].detach().float().cpu(),
+                         int(aux["ids"][0, -1, 0])))
             self._ctx["last_gate"] = float(aux["gate_mean"])
             self._ctx["last_x"] = aux["x_corr"][..., -1, :]
             if is_last and self.training and \
