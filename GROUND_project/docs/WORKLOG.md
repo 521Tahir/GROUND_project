@@ -231,3 +231,9 @@ Hypothesis: LAR2's learned abstain (answer token names no concept) removes
 the shift while keeping concept-token corrections. LAR2t0 telemetry at
 first batches: p_route(mention) 0.9 vs p_route(null) 0.17–0.29 (v1: 0.95 vs
 0.68) — gate now learning. LAR2t0 + LARTLt0 training; held s1/s2 evals released.
+10:30 CRD diag (paired n=200, lar_s0): CRD on chair_s 37.5 / chair_i 17.9,
+OCR-in 40.5, OVC-in 1.26 | CRD off 34.5 / 16.7, OCR-in 34.0, OVC-in 1.69.
+⇒ scene-scope CRD enforces consistency but costs +3.0 CHAIR_s (co-occurrence
+≠ same-individual disjointness). Implementing entity-scoped CRD (v3.4):
+penalty only while the current mention continues, against the current
+mention's concept; boundary tokens reset. Seed-1 LAR POPE-adv 0.860.
