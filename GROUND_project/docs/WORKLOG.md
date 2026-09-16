@@ -210,3 +210,12 @@ embedding). CRD design flaw exposed: penalizes co-occurrence, not same-
 individual inconsistency. Next: structure-dependent ontological visual
 verification (OVV) for yes/no existence at decode; signal AUC diag first.
 GPU 9 is held by another lab user (tooba/NAACL, 43 GB) — not ours today.
+06:20 OVV signal diag (150 POPE q, LAR s0 vs shuffled): AUC presence 0.583/0.577,
+entail 0.590/0.602, disjoint 0.484/0.485, ovv 0.576/0.589 — structural terms
+at chance, shuffled ≥ real ⇒ no structure-dependent verification signal. NOT
+building OVV. Visual router under-grounded (presence AUC 0.58; LM-head anchor
+without supervision on visual tokens). Control Concept-F1 0.0413 ≈ LAR 0.0417.
+Seed-2 POPE-adv: LAR 0.902 vs backbone 0.895 / modules 0.874 / TL 0.868.
+Conclusion so far: LAR gains = grounding, not T-Box structure (honest reframe).
+Queued LARTLt0: LAR modules on task-LoRA-merged backbone (tests whether a real
+router-gated correction survives the merge; targets Table IV).
