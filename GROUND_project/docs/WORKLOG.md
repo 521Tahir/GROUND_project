@@ -294,3 +294,7 @@ emits " a" the anchor row of " a" is top-1 by many σ; a ±1 bias / z-gate canno
 overrule it. Structural ⇒ fix at the ASSERTION level: a routed concept counts
 as asserted (prefix push, certificate pair) only if the next emitted token
 begins its name (one-step-deferred lexical confirmation). Inference-only.
+20:40 LAR3 s0 Table III/IV ≈ LAR2 (POPE-adv .865/.861, GQA .595/.597, SQA
+.884/.883, MMMU .528/.528). LAR2 s1, s2 checkpoints landed; gates queued (24).
+3.5.1 AssertConfirm re-runs of Concept-F1/CCR for lar2/lar3 running — Table V
+decides LAR2 vs LAR3 for seeds 3/4 and the deployed row. GPU 6 tenant left.
