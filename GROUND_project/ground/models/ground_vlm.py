@@ -24,8 +24,42 @@ import os
 import torch
 import torch.nn as nn
 
+from transformers import LogitsProcessor
+
 from ..geometry.manifold import ProductManifoldOntology
 from ..modules.agca import AGCA, ConceptSignatures
+
+
+class AssertConfirm(LogitsProcessor):
+    """v3.5.1 (METHODOLOGY 3.5.1): one-step-deferred assertion confirmation.
+
+    At decode step t the deepest OMP layer leaves (cid, routed, x̃) in
+    gm._ctx["pending_assert"]. This processor runs at step t+1, when
+    input_ids[0, -1] is the token the model emitted at t. The concept is
+    asserted — pushed to the CRD prefix (Eq. 16), opened as the entity-scope
+    mention, and paired for the certificate (Eq. 19) — only if that token
+    begins the concept's name. Scores are returned unchanged.
+    """
+
+    def __init__(self, gm):
+        self.gm = gm
+        self.prev = None
+
+    def __call__(self, input_ids, scores):
+        gm = self.gm
+        if self.prev is not None and input_ids.shape[-1] > 0:
+            cid, routed, x = self.prev
+            tok = int(input_ids[0, -1])
+            ok = routed and gm._first_tok is not None \
+                and 0 <= cid < len(gm._first_tok) and gm._first_tok[cid] == tok
+            if ok:
+                if gm.crd is not None:
+                    gm._push_prefix_concept(cid)
+                    gm.crd.note_routed(cid, True)
+                if x is not None:
+                    gm._ctx.setdefault("cert_pairs", []).append((x, cid))
+        self.prev = gm._ctx.pop("pending_assert", None)
+        return scores
 from ..modules.crd import BucketedCRD, TokenConceptBuckets
 from ..modules.omp import OMP, AxiomIndex
 from ..ontology.store import TBox
@@ -119,6 +153,17 @@ class GroundQwen(nn.Module):
         else:
             self.agca = None
         self.crd: Optional[BucketedCRD] = None   # built via build_crd()
+        # v3.5.1: first token of each concept name (" " + name) — used by
+        # AssertConfirm to accept a routed concept as an assertion only when
+        # the model actually starts emitting that name.
+        self._first_tok: Optional[List[int]] = None
+        if cfg.anchor_router:
+            ft = []
+            for nm in tbox.concepts:
+                ids = tokenizer(" " + nm, add_special_tokens=False)["input_ids"] \
+                    or tokenizer(nm, add_special_tokens=False)["input_ids"] or [-1]
+                ft.append(int(ids[0]))
+            self._first_tok = ft
 
         self._hooks = []
         self._install()
@@ -221,24 +266,27 @@ class GroundQwen(nn.Module):
             h_out, aux = self.omp(hs, vg_disagree=vg)
             # prefix concepts for CRD: top-1 routed concept of the last pos
             self._ctx["last_top1"] = aux["ids"][..., -1, 0]
-            if self.crd is not None and not self.training:
-                # v3.3 LAR: only a routed (non-abstained) token feeds CRD
-                rp = aux.get("route_p")
-                routed = rp is None or float(rp[0, -1]) > 0.5
-                cid = int(aux["ids"][0, -1, 0])
-                if routed:
-                    self._push_prefix_concept(cid)
-                if is_last:                      # v3.4 entity scope state
-                    self.crd.note_routed(cid, routed)
-            if is_last and self._ctx.get("capture_cert") \
-                    and not self.training:
-                # E05 certification: one (projected point, top-1 concept)
-                # pair per decode step, from the deepest hooked layer.
-                # v3.3: an abstained position (LAR gate p<=0.5) asserts no
-                # concept, so it contributes no pair — the certificate covers
-                # the model's assertions, not every token.
-                rp_c = aux.get("route_p")
-                if rp_c is None or float(rp_c[0, -1]) > 0.5:
+            if not self.training and self.cfg.anchor_router:
+                # v3.5.1 assertion confirmation: a routed concept at the
+                # deepest layer becomes an ASSERTION (CRD prefix, entity
+                # scope, certificate pair) only once the token the model
+                # emits next begins that concept's name. Decided one step
+                # later by AssertConfirm (generate()). Anchor hubs such as
+                # "a"/"image" are routed with many-σ margins that no bias or
+                # gate can overrule (WORKLOG 2026-09-16 20:15); they are never
+                # emitted as names, so they never assert.
+                if is_last:
+                    rp = aux.get("route_p")
+                    routed = rp is None or float(rp[0, -1]) > 0.5
+                    self._ctx["pending_assert"] = (
+                        int(aux["ids"][0, -1, 0]), routed,
+                        aux["x_corr"][0, -1].detach().float().cpu()
+                        if self._ctx.get("capture_cert") else None)
+            elif not self.training:
+                # legacy (non-anchored) checkpoints: unchanged v2 behaviour
+                if self.crd is not None:
+                    self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
+                if is_last and self._ctx.get("capture_cert"):
                     self._ctx.setdefault("cert_pairs", []).append(
                         (aux["x_corr"][0, -1].detach().float().cpu(),
                          int(aux["ids"][0, -1, 0])))
@@ -434,6 +482,11 @@ class GroundQwen(nn.Module):
             self._ctx["prefix_concepts"] = []
             self.crd.set_prefix_concepts([])
             lp = [self.crd]
+        if self.cfg.anchor_router:
+            # v3.5.1: assertions are confirmed one step later by the emitted
+            # token; runs before CRD so the prefix is current for Eq. (17)
+            self._ctx.pop("pending_assert", None)
+            lp = [AssertConfirm(self)] + (lp or [])
         return self.backbone.generate(
             **inputs, max_new_tokens=max_new_tokens, do_sample=False,
             use_cache=True, logits_processor=lp)

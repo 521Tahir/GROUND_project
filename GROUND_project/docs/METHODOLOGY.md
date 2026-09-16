@@ -322,6 +322,20 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ## Changelog
 
+### 3.5.1 (2026-09-16) — Assertion confirmation (inference; anchored checkpoints)
+- **Finding (LAR3 s0):** the target stoplist moved the biases (`a` −0.99, `image` −0.75) but
+  `a` was still routed on 200/200 and `image` on 194/200 COCO captions: at the position that
+  is about to emit " a", the anchor row of " a" is the top logit by many σ, which no ±1 bias
+  or z-score gate can overrule. Routing is faithful to the logit-lens anchor; the error is
+  treating every routed concept as an *assertion*.
+- **Changed (inference only, anchored checkpoints):** a concept routed at the deepest OMP
+  layer at step `t` is asserted — pushed to the CRD prefix `C_{<t}` (Eq. 16), opened as the
+  entity-scope mention (3.4.0) and paired for the certificate (Eq. 19) — only if the token
+  emitted at `t` begins that concept's name (`AssertConfirm`, a logits processor running one
+  step later). The OMP correction, AGCA bias and abstain gate are untouched, so Table III/IV
+  cells are unaffected by construction; Concept-F1 and CCR change because the model's
+  assertion set changes. Legacy checkpoints keep the v2 path.
+
 ### 3.5.0 (2026-09-16) — LAR3 training: mention stoplist + all-mention membership
 - **Finding (LAR2, seed 0):** the abstain gate cut routes/image 41→32 and lifted every fast
   table cell (POPE acc 88.8 / adv 86.1, GQA 59.7, SQA 88.3, MMMU 52.8, MMHal 4.06 — all ≥
