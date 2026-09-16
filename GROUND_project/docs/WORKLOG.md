@@ -315,3 +315,9 @@ board, ocean, watch, bracelet, tattoo; bird → bird, frame, black, yellow.
 Incident: a stale pre-3.5.2 supersede loop moved the fresh 3.5.3 result into
 the existing *_superseded_pre352 dir; recovered (data intact), dual markers
 set, guard loop stamps .352 on every .353 result. LAR2 s1 POPE-adv 0.864.
+22:25 3.5.3 Concept-F1 (n=200): LAR2 s0/s1/s2 = 0.117/0.122/0.129, LAR3 s0 =
+0.117 (deployed 0.0004); ~8.7 assertions/img, micro-P ~0.08, R ~0.23;
+assertion sets are objects+attributes (toilet img → seat, lid, toilet,
+bathroom, black). LAR3 ≡ LAR2 on Concept-F1 ⇒ stoplist/membership training
+changes are irrelevant once assertions are lexically confirmed; CCR is the
+only remaining LAR2-vs-LAR3 differentiator (3.5.3 certify runs pending).
