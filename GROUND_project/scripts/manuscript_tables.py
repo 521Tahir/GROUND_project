@@ -185,14 +185,14 @@ def table_v():
     for label, key in METHOD_ROWS:
         row = f"{label:28s}"
         for bench, k, _, sc in cols:
-            if k == "ccr" and key not in ("ground_no_lora",):
+            if k == "ccr" and key not in ("ground_no_lora", "ground_lar2"):
                 row += f"{'n/a':>13s}"     # baselines: no projection to certify
             else:
                 row += f"{fmt(key, bench, k, sc):>13s}"
         row += f"{_calib_cell(key, 'ece'):>15s}"
         row += f"{_calib_cell(key, 'brier'):>15s}"
         cf = (fmt(key, "conceptf1", "concept_f1", 100)
-              if key == "ground_no_lora" else "n/a")
+              if key in ("ground_no_lora", "ground_lar2") else "n/a")
         row += f"{cf:>15s}"
         print(row)
 

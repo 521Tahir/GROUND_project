@@ -346,3 +346,13 @@ Table V reports CCR = 0 with mean_step_pass_rate. LAR3 ≡ LAR2 on every axis �
 scale LAR2: parked LAR3 s1–s4, queued LAR2 s3/s4 (P1). LAR3 s0 stays as the
 "+stoplist +all-mention membership" ablation (no effect). LAR2 s2: POPE-adv
 0.902, GQA 0.613.
+00:05 Interim render (LAR2 n≤3 vs 5-seed rows, not like-for-like yet):
+POPE rand/pop/adv 89.0/86.8/87.6, GQA 60.5, SQA 89.0, MMMU 52.6, MMHal 4.1.
+Renderer now shows CCR/Concept-F1 for ground_lar2 (Table V).
+NEXT (automated overnight): LAR2 s1/s2 remaining cells; clean certify lar2/
+lar3 s0 (ACd); LAR3 s0 AMBER/CHAIR; LAR2 s3/s4 train (P1, take cards when
+the eval backlog drains) → watcher gates them (3.5.3 markers) → then:
+python scripts/manuscript_tables.py; python scripts/verify_results.py;
+relabel rows (GROUND-LAR = deployed working-mechanism row; old GROUND row →
+"v2 (random router)" ablation; LAR3 = +stoplist/+membership ablation).
+BLOCKED on Tahir: Table I disjointness audit, Table XVI annotators.
