@@ -298,3 +298,11 @@ begins its name (one-step-deferred lexical confirmation). Inference-only.
 .884/.883, MMMU .528/.528). LAR2 s1, s2 checkpoints landed; gates queued (24).
 3.5.1 AssertConfirm re-runs of Concept-F1/CCR for lar2/lar3 running — Table V
 decides LAR2 vs LAR3 for seeds 3/4 and the deployed row. GPU 6 tenant left.
+21:35 3.5.1→3.5.3 assertion confirmation (inference-only; correction path
+unchanged): 3.5.1 (first-token) removed anchor hubs — LAR2 s0 Concept-F1
+0.048→0.090, routes/img 32.5→12.7; 3.5.2 stoplists 'a'/'image' as assertions;
+LAR3 s0 under 3.5.2: Concept-F1 0.100, 11 assertions/img, real content — but
+first-token collisions ('andes'←' and', 'in time'←' in') remained ⇒ 3.5.3
+full-name confirmation. All pre-3.5.3 Concept-F1/CCR runs superseded; 8
+re-runs queued first (lar2 s0/s1/s2, lar3 s0). Held certify jobs dropped.
+Decision on seeds 3/4 (LAR2 vs LAR3) after 3.5.3 CF1/CCR (~2 h).
