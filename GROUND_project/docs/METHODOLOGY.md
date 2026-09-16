@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.4.0
+**Version:** 3.5.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -321,6 +321,21 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.5.0 (2026-09-16) — LAR3 training: mention stoplist + all-mention membership
+- **Finding (LAR2, seed 0):** the abstain gate cut routes/image 41→32 and lifted every fast
+  table cell (POPE acc 88.8 / adv 86.1, GQA 59.7, SQA 88.3, MMMU 52.8, MMHal 4.06 — all ≥
+  backbone on the same draw), but CCR stayed 0.000 and the hubs *a / image / libertine*
+  persisted. Cause 1: WordNet-derived lexicon entries such as "a", "image", "here", "set" are
+  mention *targets* in the trie, so the router is trained to fire on articles and prompt
+  words. Cause 2: the Prop-1 membership hinge (2.0.12) was applied only at answer positions,
+  never at mentions inside generated text, so routed objects rarely sit inside their boxes
+  with the certification margin.
+- **Changed (training only, opt-in):** `--mention-stoplist` removes function/prompt-word
+  concepts (`MENTION_STOPLIST`, plus names < 3 chars) from router targets; `--mention-member`
+  applies the membership hinge `relu(0.10 − slack)` at every routed mention position
+  (target box = the mention's concept), weight `LOSS_W["member"]`. Both off by default so
+  `lar2_*` seeds remain reproducible; `lar3_*` = LAR2 + both.
 
 ### 3.4.1 (2026-09-16) — Certificate covers assertions only
 - With the LAR abstain gate, a decode position with `p_t ≤ 0.5` asserts no concept. The

@@ -26,11 +26,33 @@ from ..models.ground_vlm import GroundConfig, GroundQwen
 from ..models.wrapper import VLM
 from ..ontology.store import TBox
 
-def build_mention_trie(tokenizer, concept_names):
+# v3.5.0: concepts that must never be router TARGETS. They are lexicon
+# entries (WordNet has "a", "image", "here", ...) but naming them teaches the
+# router to fire on articles and prompt words — measured: 'a' and 'image'
+# routed on 200/200 COCO captions, CCR ≡ 0 (WORKLOG 2026-09-16 13:50).
+MENTION_STOPLIST = {
+    "a", "an", "the", "this", "that", "these", "those", "it", "its", "he",
+    "she", "they", "we", "you", "i", "me", "us", "them", "one", "ones",
+    "some", "any", "all", "each", "many", "much", "few", "more", "most",
+    "other", "same", "such", "own", "so", "no", "not", "yes", "as", "at",
+    "by", "for", "from", "in", "into", "of", "on", "to", "with", "and",
+    "or", "but", "if", "then", "than", "is", "are", "was", "were", "be",
+    "been", "being", "has", "have", "had", "do", "does", "did", "can",
+    "could", "may", "might", "will", "would", "shall", "should", "must",
+    "here", "there", "where", "when", "what", "which", "who", "how", "why",
+    "image", "picture", "photo", "photograph", "scene", "view", "shot",
+    "thing", "things", "something", "anything", "nothing", "way", "time",
+    "present", "set", "kind", "sort", "type", "lot", "lots", "number",
+}
+
+
+def build_mention_trie(tokenizer, concept_names, stoplist=None):
     """first-token → [(token tuple, cid)] longest-first, for --anchor-router
-    per-position router targets (METHODOLOGY 3.3.0)."""
+    per-position router targets (METHODOLOGY 3.3.0; 3.5.0 optional stoplist)."""
     trie = {}
     for cid, nm in enumerate(concept_names):
+        if stoplist is not None and (nm in stoplist or len(nm) < 3):
+            continue
         ids = tuple(tokenizer(" " + nm, add_special_tokens=False)["input_ids"])
         if not ids:
             continue
@@ -165,6 +187,12 @@ def main():
     ap.add_argument("--route-null-frac", type=float, default=0.25,
                     help="fraction of non-mention positions sampled as "
                          "null-class router targets per sample")
+    ap.add_argument("--mention-stoplist", action="store_true",
+                    help="v3.5.0: exclude function-word/prompt-word concepts "
+                         "from router mention targets (MENTION_STOPLIST)")
+    ap.add_argument("--mention-member", action="store_true",
+                    help="v3.5.0: Prop-1 membership hinge at every routed "
+                         "mention position (not only answer positions)")
     ap.add_argument("--kg-prompts", action="store_true",
                     help="MR-MKG-adapted baseline: prepend retrieved,"
                          " verbalized T-Box facts to every training prompt"
@@ -203,7 +231,9 @@ def main():
     from ..eval.extractor import PhraseMatcher
     matcher = PhraseMatcher(tb.concepts)
     ax = {k: v.to(device) for k, v in tb.tensors().items()}
-    mention_trie = build_mention_trie(gm.tok, tb.concepts) \
+    mention_trie = build_mention_trie(
+        gm.tok, tb.concepts,
+        MENTION_STOPLIST if args.mention_stoplist else None) \
         if args.anchor_router else None
     route_gen = torch.Generator().manual_seed(args.seed)
 
@@ -378,6 +408,21 @@ def main():
                         tgt[tgt < 0] = lg.shape[-1]                  # null id
                         lr_ = torch.nn.functional.cross_entropy(lg2, tgt)
                         loss = loss + LOSS_W["route"] * lr_.to(loss.dtype)
+                        if args.mention_member and "align_x" in gm._ctx:
+                            # v3.5.0: Prop-1 membership hinge at EVERY
+                            # routed mention (not only answer positions) so
+                            # a generation's assertions can certify
+                            # (CCR ≡ 0 while only answers were pulled).
+                            mpos = (rt >= 0).nonzero().squeeze(-1)
+                            if mpos.numel():
+                                xm = gm._ctx["align_x"][0][mpos].float()
+                                cm = rt[mpos]
+                                cenm = gm.manifold.cen[cm].float()
+                                offm = gm.manifold.off[cm].float()
+                                slack_m = (offm - (xm - cenm).abs()
+                                           ).min(-1).values
+                                lmm = torch.relu(0.10 - slack_m).mean()
+                                loss = loss + LOSS_W["member"] * lmm.to(loss.dtype)
                         if bi % (20 * args.grad_accum) == 0:
                             with torch.no_grad():
                                 p_m = r.route_p(lg[tgt < lg.shape[-1]]
