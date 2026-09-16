@@ -66,6 +66,7 @@ class GroundConfig:
     soc_kappa_init: float = 1.0      # v3.1 initial decisiveness sharpness
     anchor_router: bool = False      # v3.3 LAR: LM-head-anchored abstaining router
     router_rank: int = 64            # v3.3 low-rank delta on the anchor
+    crd_scope: str = "scene"         # v3.4: scene (legacy) | entity (same-individual)
 
 
 class GroundQwen(nn.Module):
@@ -223,8 +224,12 @@ class GroundQwen(nn.Module):
             if self.crd is not None and not self.training:
                 # v3.3 LAR: only a routed (non-abstained) token feeds CRD
                 rp = aux.get("route_p")
-                if rp is None or float(rp[0, -1]) > 0.5:
-                    self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
+                routed = rp is None or float(rp[0, -1]) > 0.5
+                cid = int(aux["ids"][0, -1, 0])
+                if routed:
+                    self._push_prefix_concept(cid)
+                if is_last:                      # v3.4 entity scope state
+                    self.crd.note_routed(cid, routed)
             if is_last and self._ctx.get("capture_cert") \
                     and not self.training:
                 # E05 certification: one (projected point, top-1 concept)
@@ -344,6 +349,21 @@ class GroundQwen(nn.Module):
         disj = torch.tensor(self.tbox.disj_closed() or [[0, 0]])
         self.crd = BucketedCRD(self.manifold, buckets, disj,
                                self.tbox.sub_closure(), beta0=self.cfg.beta0)
+        # v3.4: entity-scoped CRD (METHODOLOGY 3.4.0). Boundary tokens end a
+        # mention: punctuation, determiners, conjunctions, prepositions.
+        scope = os.environ.get("GROUND_CRD_SCOPE", self.cfg.crd_scope)
+        if scope == "entity":
+            words = [",", ".", ";", ":", "!", "?", "\n", " and", " or", " with",
+                     " a", " an", " the", " of", " on", " in", " at", " to",
+                     " next", " near", " is", " are", " while", " that",
+                     " which", " there", " some", " two", " three", " several"]
+            ids = set()
+            for w in words:
+                for v in (w, w.strip(), w.capitalize()):
+                    t = self.tok.encode(v, add_special_tokens=False)
+                    if len(t) == 1:
+                        ids.add(t[0])
+            self.crd.set_scope("entity", ids)
         return self.crd
 
     # -- lora ----------------------------------------------------------
@@ -471,7 +491,12 @@ class GroundEval:
             caoc_mode=str(train_cfg.get("caoc_mode", "conf")),
             soc_kappa_init=float(train_cfg.get("soc_kappa", 1.0)),
             anchor_router=bool(train_cfg.get("anchor_router", False)),
-            router_rank=int(train_cfg.get("router_rank", 64)))
+            router_rank=int(train_cfg.get("router_rank", 64)),
+            # v3.4: legacy rows keep scene scope; LAR checkpoints (real
+            # prefix concepts) use entity scope unless the cfg says otherwise
+            crd_scope=str(train_cfg.get(
+                "crd_scope", "entity" if train_cfg.get("anchor_router")
+                else "scene")))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
         base = VLM(self.backbone_name, device=device)
         if train_cfg.get("init_lora"):

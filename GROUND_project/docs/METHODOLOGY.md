@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.3.0
+**Version:** 3.4.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -321,6 +321,20 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.4.0 (2026-09-16) — Entity-scoped CRD (Eq. 16–17 scope)
+- **Finding:** with a real router prefix (LAR), scene-scope CRD — penalising every token
+  of any concept disjoint with any prefix concept's ancestors — raises ontology consistency
+  (OCR-in 34.0→40.5, OVC-in 1.69→1.26) but costs **+3.0 CHAIR_s / +1.2 CHAIR_i** (paired
+  n=200, `lar_s0`): it forbids scene co-occurrence, which DL disjointness does not
+  constrain. `Dog ⊓ Table ⊑ ⊥` is about one individual.
+- **Changed:** `crd_scope=entity` — the violation energy is computed only while the current
+  mention continues, against the current mention's concept `C_cur` (Eq. 17 with
+  `C_{<t} := {C_cur}`); a boundary token (punctuation, determiner, conjunction,
+  preposition, copula) resets the mention. The wrapper reports `(concept, routed)` for the
+  last decoded position from the deepest OMP layer via `BucketedCRD.note_routed`.
+- Legacy rows keep `scene` (reproducible); anchor-router checkpoints default to `entity`;
+  `GROUND_CRD_SCOPE` env overrides for diagnostics only.
 
 ### 3.3.1 (2026-09-16) — LAR training: per-group learning rates
 - Seed-0 gate of 3.3.0 (E15 `ground_lar`): Concept-F1 0.0004 → **0.042**, gold-concept

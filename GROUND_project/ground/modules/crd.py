@@ -85,6 +85,27 @@ class BucketedCRD(LogitsProcessor):
             self._disj.setdefault(b, set()).add(a)
         self.prefix_concepts: list = []   # updated externally per step
         self._device_t2c = None
+        # v3.4 entity scope: DL disjointness constrains the SAME individual,
+        # not scene co-occurrence. Scene scope (v2) penalised every token of
+        # any class disjoint with any prefix concept — measured +3.0 CHAIR_s
+        # on lar_s0 once the prefix was real (WORKLOG 2026-09-16). In entity
+        # scope the penalty applies only while the current mention continues
+        # and only against the current mention's concept.
+        self.scope = "scene"
+        self.boundary_ids: set = set()
+        self._in_mention = False
+        self._cur_concept: Optional[int] = None
+
+    def set_scope(self, scope: str, boundary_ids=()):
+        assert scope in ("scene", "entity")
+        self.scope = scope
+        self.boundary_ids = set(int(i) for i in boundary_ids)
+
+    def note_routed(self, concept_id: int, routed: bool):
+        """Wrapper hook: the last decoded position was (not) a routed mention."""
+        if routed:
+            self._cur_concept = int(concept_id)
+            self._in_mention = True
 
     # -- prefix state (fed by the model wrapper from OMP routing) ----------
     def set_prefix_concepts(self, concept_ids):
@@ -95,10 +116,15 @@ class BucketedCRD(LogitsProcessor):
         only concepts disjoint-with-prefix (via closure) get V > 0.
         Returns dense [N] float (cheap: one scatter into a zeros vector)."""
         v = torch.zeros(self.m.n_concepts, device=device)
-        if not self.prefix_concepts:
+        if self.scope == "entity":
+            src = [self._cur_concept] if (self._in_mention and
+                                          self._cur_concept is not None) else []
+        else:
+            src = self.prefix_concepts
+        if not src:
             return v
         hit: Dict[int, float] = {}
-        for p in self.prefix_concepts:
+        for p in src:
             ancestors = self.sub_closure.get(p, {p}) | {p}
             for anc in ancestors:
                 for d in self._disj.get(anc, ()):  # d and its descendants…
@@ -118,6 +144,11 @@ class BucketedCRD(LogitsProcessor):
         device = scores.device
         if self._device_t2c is None or self._device_t2c.device != device:
             self._device_t2c = self.buckets.token_to_concept.to(device)
+        if self.scope == "entity" and input_ids is not None \
+                and input_ids.shape[-1] > 0:
+            # a boundary token ends the current mention → no constraint
+            if int(input_ids[0, -1]) in self.boundary_ids:
+                self._in_mention = False
         v_concept = self._violation_per_concept(device)           # [N]
         if not v_concept.any():
             return scores
