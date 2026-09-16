@@ -321,3 +321,11 @@ assertion sets are objects+attributes (toilet img → seat, lid, toilet,
 bathroom, black). LAR3 ≡ LAR2 on Concept-F1 ⇒ stoplist/membership training
 changes are irrelevant once assertions are lexically confirmed; CCR is the
 only remaining LAR2-vs-LAR3 differentiator (3.5.3 certify runs pending).
+22:30 Per-assertion membership pass rate (certify, margin 0.05, pre-3.5.1 runs
+over all routed tokens): deployed 0.000, LAR2 0.014, LAR3 0.086 — the
+all-mention membership pull (3.5.0) raised membership 6×. CCR ≈ p^k over k≈9
+assertions/caption ⇒ stays ~0 unless membership is very reliable; report CCR
+with mean_step_pass_rate. LAR3 ≡ LAR2 on Tables III/IV + Concept-F1 and is
+better geometry ⇒ LAR3 is the config to scale. Queued LAR3 s1–s4 (P1; start
+when cards empty; pull if LAR3 AMBER/CHAIR regress). 3.5.3 certify runs in
+progress (CCR so far 0.000 at 25–50/200 for LAR2 seeds).
