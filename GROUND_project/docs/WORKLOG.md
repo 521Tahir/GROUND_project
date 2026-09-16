@@ -237,3 +237,10 @@ OCR-in 40.5, OVC-in 1.26 | CRD off 34.5 / 16.7, OCR-in 34.0, OVC-in 1.69.
 ≠ same-individual disjointness). Implementing entity-scoped CRD (v3.4):
 penalty only while the current mention continues, against the current
 mention's concept; boundary tokens reset. Seed-1 LAR POPE-adv 0.860.
+12:05 LAR2 (v3.3.1, abstain LR fix) seed-0: Concept-F1 0.048, routes/img
+41.4→32.5, POPE acc 88.8 / rand 91.2 / pop 86.1 / adv 86.1 — leads every
+reference on the same draw (MR-MKG 87.3/89.9/85.1/83.3; GROUND-TL 87.5; LAR v1
+87.7/84.5; backbone 86.4/82.0). GQA 59.7 (v1 59.1, backbone 57.8). Remaining
+hubs: 'a','image','libertine' — function-word concepts are mention TARGETS in
+the trie (fix next: stoplist on supervision targets). Queued LAR2 s1, s2.
+Certificate now covers routed assertions only (3.4.1) — L2cert0 pending.
