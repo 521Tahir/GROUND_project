@@ -270,3 +270,11 @@ AMBER lead was a yes-shift (existence R 94.1) from a random router.
 LAR-TL s0: POPE-adv 0.825, GQA 0.620, SQA 0.931, MMMU 0.534, MMHal 3.99 —
 tracks GROUND-TL; merge ceiling holds with a real router. LAR3 s0 training
 started 15:55 (GPU 7).
+16:05 LAR2 s0 complete (same-draw vs backbone / old modules / best baseline):
+POPE acc 88.8 (86.4/85.5/87.3 MR-MKG) rand 91.2 pop 86.1 adv 86.1
+(82.0/83.0/83.8) — leads all; MMHal 4.06 (3.76/4.18); CHAIR_s 33.0 CHAIR_i 16.1
+(31.6/16.0; 33.2/16.4); AMBER 86.5 (86.8/88.5/88.0); GQA 59.7 (57.8); SQA 88.3
+(87.9); MMMU 52.8 (52.7); Concept-F1 0.048; CCR 0.0. ⇒ LAR2 = deployable
+modules-only config for Table III (leads POPE ×4 + MMHal; CHAIR/SQA/MMMU ≈
+backbone; AMBER −0.3 from existence recall). LAR3 (stoplist + all-mention
+membership) running for Table V (CCR/Concept-F1).
