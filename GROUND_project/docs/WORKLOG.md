@@ -278,3 +278,12 @@ POPE acc 88.8 (86.4/85.5/87.3 MR-MKG) rand 91.2 pop 86.1 adv 86.1
 modules-only config for Table III (leads POPE ×4 + MMHal; CHAIR/SQA/MMMU ≈
 backbone; AMBER −0.3 from existence recall). LAR3 (stoplist + all-mention
 membership) running for Table V (CCR/Concept-F1).
+17:05 LAR-TL s0 final: AMBER 84.7 (= GROUND-TL 84.7), POPE-adv 0.825, GQA
+0.620, SQA 0.931, MMMU 0.534, MMHal 3.99 — a GROUND-TL clone; the task-LoRA
+merge ceiling holds with a real router. Not pursuing LAR-TL further; the
+QA-table leader stays the GROUND-TL family, hallucination leader LAR2.
+LAR2 s0 QA-extra: A-OKVQA 87.8, OK-VQA 71.5, MuSLR 60.2 (old modules 87.9/
+70.7/59.0; backbone 88.5/71.7/58.9).
+Training now: LAR3 s0 (GPU7, ETA ~19:45), LAR2 s1 (GPU8, ~20:15), LAR2 s2
+(GPU5, ~20:30); GPUs 6/9 foreign. Decision at LAR3 gate: LAR2 vs LAR3 for
+seeds 3/4 and as the deployed GROUND row.
