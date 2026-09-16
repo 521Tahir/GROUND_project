@@ -322,6 +322,16 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ## Changelog
 
+### 3.3.1 (2026-09-16) — LAR training: per-group learning rates
+- Seed-0 gate of 3.3.0 (E15 `ground_lar`): Concept-F1 0.0004 → **0.042**, gold-concept
+  recall 0.005 → 0.288, 136/200 images with a correct route (vs 2); POPE-adv +1.5, GQA +1.3
+  over the backbone on the same seed-0 draw. But the abstain gate never fired at inference
+  (41 routes/image; content-free hubs on 200/200 images): `b_∅` and the per-concept bias are
+  scalars that moved ~1e-3 at the module LR 2e-5.
+- **Changed (training only, no method change):** optimizer param groups — `b_∅`/bias at
+  `--router-scalar-lr` (1e-2, no weight decay), `A,B` at `--router-delta-lr` (2e-4), the
+  rest at `--lr`. Re-run as `lar2_*`.
+
 ### 3.3.0 (2026-09-16) — LAR: Lexically-Anchored Abstaining Router (Eq. 8′)
 - **Root cause found (Round A on the mechanism, WORKLOG 2026-09-16).** The deployed router
   (free `W_r`, 30k classes, no per-position supervision) was measured to be random:

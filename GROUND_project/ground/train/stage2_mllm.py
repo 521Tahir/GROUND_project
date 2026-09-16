@@ -158,6 +158,10 @@ def main():
                          "+ learned abstain; per-position router CE over all "
                          "lexicon mentions in prompt+answer (needs --align)")
     ap.add_argument("--router-rank", type=int, default=64)
+    ap.add_argument("--router-scalar-lr", type=float, default=1e-2,
+                    help="v3.3.1 LR for the router's null_logit + per-concept bias")
+    ap.add_argument("--router-delta-lr", type=float, default=2e-4,
+                    help="v3.3.1 LR for the router's low-rank delta A,B")
     ap.add_argument("--route-null-frac", type=float, default=0.25,
                     help="fraction of non-mention positions sampled as "
                          "null-class router targets per sample")
@@ -217,8 +221,25 @@ def main():
     geo_params = list(gm.manifold.parameters())
     for p in geo_params:
         p.requires_grad_(False)          # frozen for the first E_f epochs
-    opt = torch.optim.AdamW([p for p in params if p.requires_grad],
-                            lr=args.lr, weight_decay=0.01)
+    live = [p for p in params if p.requires_grad]
+    if args.anchor_router and gm.omp is not None:
+        # v3.3.1: the router's scalar/bias params (b_∅, per-concept bias) and
+        # its low-rank delta need their own LR — at 2e-5 they moved ~1e-3 in
+        # a full run (lar_s0: null_logit 4.001, bias std 0.002) so the abstain
+        # gate never fired at inference (41 routes/img, content-free hubs).
+        routers = [gm.omp.router] + ([gm.vis_router] if getattr(gm, "vis_router", None) is not None else [])
+        scal = {id(p) for r in routers for p in (r.bias, r.null_logit)}
+        delta = {id(p) for r in routers for p in (r.A, r.B)}
+        groups = [
+            {"params": [p for p in live if id(p) not in scal and id(p) not in delta],
+             "lr": args.lr},
+            {"params": [p for p in live if id(p) in delta], "lr": args.router_delta_lr},
+            {"params": [p for p in live if id(p) in scal], "lr": args.router_scalar_lr,
+             "weight_decay": 0.0},
+        ]
+        opt = torch.optim.AdamW(groups, lr=args.lr, weight_decay=0.01)
+    else:
+        opt = torch.optim.AdamW(live, lr=args.lr, weight_decay=0.01)
     total_steps = args.epochs * math.ceil(len(data) / args.grad_accum)
     warm = max(10, int(0.03 * total_steps))
     sched = torch.optim.lr_scheduler.LambdaLR(
