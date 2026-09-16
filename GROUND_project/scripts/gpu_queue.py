@@ -104,10 +104,14 @@ def gpu_fits(used_mb, job, slots):
         return False
     # (the mid-load-orphan hazard is gone since submit/run dedup fixes;
     # small foreign tenants ~10 GB must not deadlock heavy placement)
+    # 2026-09-16: a foreign tenant (psora E52) holds a steady ~11.3 GB on
+    # every card; stage-2 trainings peak 28-37 GB and heavy evals ~30 GB, so
+    # a ≤14 GB tenant still leaves ≥34 GB. The old 8000/12000 caps deadlocked
+    # all training placement for as long as the tenant ran.
     if is_training(job):
-        return n_here == 0 and used_mb < 8000
+        return n_here == 0 and used_mb < 14000
     if is_heavy_eval(job):
-        return n_here == 0 and used_mb < 12000
+        return n_here == 0 and used_mb < 14000
     return n_here < 2 and used_mb < 24000
 
 
