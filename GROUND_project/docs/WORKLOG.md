@@ -257,3 +257,7 @@ recall). LAR2 s0 fast cells: POPE acc 88.8 adv 86.1, GQA 59.7, SQA 88.3,
 MMMU 52.8, MMHal 4.06 — no regression vs backbone on any; LAR-TL s0 CF1 0.050.
 Pending: LAR2 CCR/AMBER/CHAIR (decide abstain effect on the two v1 deficits),
 LAR-TL table cells, LAR2 s1/s2 training.
+13:55 LAR2 s0 CCR = 0.0 (assertion-scoped certificate, 32 routes/gen still
+incl. 'a'/'image'/'libertine'). LAR3 = LAR2 + --mention-stoplist +
+--mention-member (METHODOLOGY 3.5.0) queued first in the training line
+(LAR3t0 → LAR2t1 → LAR2t2). LAR2 AMBER/CHAIR, LAR-TL cells pending.
