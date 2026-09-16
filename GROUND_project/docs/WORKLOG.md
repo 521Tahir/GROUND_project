@@ -203,3 +203,10 @@ ETA: ~4-5 h training (psora sharing every card), +15 min mechanism gate,
 DECISION RULE: (1) Concept-F1 must rise by an order of magnitude and routed
 concepts must be objects; (2) LAR must beat the shuffled control by a clear
 margin (hard stop otherwise); (3) only then compare Table III/IV cells.
+06:00 HARD-STOP FINDING (seed 0): LAR shuffled-ontology control POPE-adv 0.849 /
+GQA 0.592 vs LAR 0.845 / 0.591 — structure not load-bearing even with a
+correct router (W_b is a free map; geometry acts as an arbitrary concept
+embedding). CRD design flaw exposed: penalizes co-occurrence, not same-
+individual inconsistency. Next: structure-dependent ontological visual
+verification (OVV) for yes/no existence at decode; signal AUC diag first.
+GPU 9 is held by another lab user (tooba/NAACL, 43 GB) — not ours today.
