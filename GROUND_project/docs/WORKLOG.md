@@ -219,3 +219,15 @@ Seed-2 POPE-adv: LAR 0.902 vs backbone 0.895 / modules 0.874 / TL 0.868.
 Conclusion so far: LAR gains = grounding, not T-Box structure (honest reframe).
 Queued LARTLt0: LAR modules on task-LoRA-merged backbone (tests whether a real
 router-gated correction survives the merge; targets Table IV).
+07:50 LAR v1 seed-0 (same-draw vs backbone): POPE acc 87.7 vs 86.4 (adv F1
+84.5 vs 82.0; modules 83.0; TL 82.8), GQA 59.1 vs 57.8, MMHal 4.04 vs 3.76,
+SQA 87.4 vs 87.9, MMMU 52.3 vs 52.7, AMBER-d F1 86.2 vs 86.8 (P +1.7, R −3.1;
+modules 88.5). Seed-2 POPE-adv 0.902 vs 0.895/0.874/0.868. CCR 0.0 (no
+inference-time abstain: ~41 routes/generation must all certify).
+AMBER sub-tasks: recall loss concentrated in existence (87.8 vs 91.2 vs
+modules 94.1) and state (75.9 vs 80.2); F1 gains on action/relation ⇒ the
+real correction applied at the yes/no answer position shifts toward "no".
+Hypothesis: LAR2's learned abstain (answer token names no concept) removes
+the shift while keeping concept-token corrections. LAR2t0 telemetry at
+first batches: p_route(mention) 0.9 vs p_route(null) 0.17–0.29 (v1: 0.95 vs
+0.68) — gate now learning. LAR2t0 + LARTLt0 training; held s1/s2 evals released.
