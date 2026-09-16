@@ -251,3 +251,9 @@ scene scope, trading +3.0 CHAIR_s for +6.5 OCR-in. Deploy entity scope
 (default for anchor-router ckpts); report scene scope as an optional
 consistency mode, not a hallucination mechanism. LAR2 s0: SQA 88.3 (v1 87.4,
 backbone 87.9).
+13:45 LAR v1 3 seeds (same-draw): POPE-adv F1 vs backbone +2.5/+0.4/+0.7
+(vs modules +1.5/+0.6/+2.8); AMBER-d F1 vs backbone −0.6/−0.1/−0.6 (existence
+recall). LAR2 s0 fast cells: POPE acc 88.8 adv 86.1, GQA 59.7, SQA 88.3,
+MMMU 52.8, MMHal 4.06 — no regression vs backbone on any; LAR-TL s0 CF1 0.050.
+Pending: LAR2 CCR/AMBER/CHAIR (decide abstain effect on the two v1 deficits),
+LAR-TL table cells, LAR2 s1/s2 training.
