@@ -359,3 +359,7 @@ BLOCKED on Tahir: Table I disjointness audit, Table XVI annotators.
 00:50 LAR3 s0 final: AMBER 86.5 (LAR2 86.5), CHAIR_s 32.8 (33.0) — LAR3 ≡ LAR2
 on every cell; kept as the "+stoplist +all-mention membership" ablation.
 LAR2 s2: SQA 88.3, MMMU 51.7 (3-seed MMMU mean 52.3 vs backbone 52.7).
+01:20 Clean 3.5.3 certify (margin 0.05, n=200): LAR2 s0/s1/s2 CCR 0/0/0,
+mean_step_pass 0.024/0.021/0.028; LAR3 s0 0 / 0.028. Table V (LAR row):
+Concept-F1 ≈0.12 (0.117/0.122/0.129), CCR 0.0, per-assertion membership 2–3%.
+The colliding ACclar2cert0 run is the +1 in failed/ (superseded by ACd).
