@@ -367,3 +367,7 @@ The colliding ACclar2cert0 run is the +1 in failed/ (superseded by ACd).
 fully gated; s3 ≈06:05, s4 ≈06:40 then gates. Idle cards → queued Table VII
 requirements for the LAR row: shuffled-ontology control s1–s4 (P1) and
 component ablations w/o OMP / AGCA / CRD seed 0 (P2). Watcher to follow.
+03:55 GPU availability: GPUs 7 and 8 now hold foreign 16.2 GB jobs (>14 GB
+training cap), GPU 9 the 43.6 GB one → only 5/6 are ours (LAR2 s3/s4
+training). Queued control s1–s4 + ablations s0 (7 trainings) start when 5/6
+free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
