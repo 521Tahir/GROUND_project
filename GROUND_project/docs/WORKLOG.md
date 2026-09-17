@@ -356,3 +356,6 @@ python scripts/manuscript_tables.py; python scripts/verify_results.py;
 relabel rows (GROUND-LAR = deployed working-mechanism row; old GROUND row →
 "v2 (random router)" ablation; LAR3 = +stoplist/+membership ablation).
 BLOCKED on Tahir: Table I disjointness audit, Table XVI annotators.
+00:50 LAR3 s0 final: AMBER 86.5 (LAR2 86.5), CHAIR_s 32.8 (33.0) — LAR3 ≡ LAR2
+on every cell; kept as the "+stoplist +all-mention membership" ablation.
+LAR2 s2: SQA 88.3, MMMU 51.7 (3-seed MMMU mean 52.3 vs backbone 52.7).
