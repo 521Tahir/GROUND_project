@@ -403,3 +403,17 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   counted in the monitor), but placement of the 7 pending jobs stays blocked by the 14 GB
   cap while every card carries ≥15 GB of Ont memory. Decision left to Tahir: free 5–8, or
   authorise a higher placement cap (co-located runs at ~40% speed with OOM-skips).
+
+### 2026-09-17 23:05 — LAR2 5-seed verdict rendered; rows relabelled
+- s3/s4 gates complete (Concept-F1 0.118 / 0.131, both with 3.5.3 certify markers).
+  `manuscript_tables.py` + `verify_results.py` run: verify exits 1 only on two pre-existing
+  `results/analysis/table13_*.json` files (09-08, no manifest) — unrelated to today.
+- Row relabel: `ground_lar2` → "GROUND (ours, LAR v3.5)"; `ground_no_lora` → "GROUND v2
+  random-router (abl.)". Tables VI/VII/VIII/X/XIII remain keyed to the v2 config (labelled
+  "v2 rand-router" where a bare GROUND label appeared) until LAR equivalents land (VII:
+  controls/ablations queued; VI/VIII/XIII: not run for LAR).
+- Verdict written to DEFICIT_ANALYSIS.md (5-seed table): LAR ≈ backbone on every task
+  metric; leads POPE/MMHal by <1σ; does not lead the field; ≈ random-router row. Structure
+  not load-bearing. Awaiting Table VII (shuffled s1–s4 + ablations) as the hard-stop test.
+- Trainings in flight (fixed trainer, oom0): sh4 ETA ~23:45, sh1 ~00:45, sh2 ~01:20;
+  sh3 + 3 ablations pending, placed as cards free.

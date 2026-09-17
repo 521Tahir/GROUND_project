@@ -278,3 +278,47 @@ the Table VI "backbone generality" claim is weaker than hoped — POPE/CHAIR/
 MMMU/OCR cells for LLaVA+GROUND are sane, but QA generation is degenerate.
 Reported honestly; a faithful LLaVA+GROUND row needs OMP/AGCA retuning for
 LLaVA (significant work, not attempted). Marked degenerate, not fixed.
+
+## LAR v3.5 at 5 seeds (2026-09-17 23:05) — like-for-like verdict
+
+All five LAR2 seeds (s0–s4; s3/s4 recovered after the co-tenant incident) gated with
+3.5.3 markers. Rendered by `scripts/manuscript_tables.py`; every cell traces to
+`$GROUND_RESULTS/E15/E15_ground_lar2_*_s{0..4}`. Mean ± std over 5 seeds.
+
+| Metric | LAR v3.5 | Qwen2.5-VL-7B | v2 rand-router | best reference |
+|---|---|---|---|---|
+| POPE-rand F1 | 88.5±2.1 | 87.0±1.4 | 88.8±1.0 | 90.0 (KG-RAG) |
+| POPE-pop F1 | 86.9±0.9 | 85.8±1.5 | 87.1±1.3 | 87.6 (GROUND-TL) |
+| POPE-adv F1 | 87.7±1.6 | 86.3±2.8 | 87.6±2.3 | 87.6 (VCD) |
+| CHAIR_s ↓ | 33.9±2.0 | 33.4±2.1 | 34.4±2.8 | 17.6 (OPERA) |
+| CHAIR_i ↓ | 16.9±0.8 | 16.8±0.7 | 16.9±1.0 | 12.3 (OPERA) |
+| AMBER F1 | 87.4±0.8 | 87.4±0.5 | 88.3±0.5 | 88.3 (v2) |
+| MMHal | 4.1±0.0 | 3.8±0.0 | 4.1±0.1 | 4.1 |
+| A-OKVQA | 88.2±0.6 | 88.5±0.3 | 87.9±0.3 | 88.5 (backbone) |
+| OK-VQA | 71.0±2.7 | 71.7±2.7 | 70.7±2.1 | 75.3 (MR-MKG) |
+| GQA | 60.4±0.6 | 60.2±1.4 | 61.4±0.8 | 63.5 (MR-MKG) |
+| ScienceQA-IMG | 88.4±1.3 | 88.2±1.4 | 88.6±1.2 | 93.7 (MR-MKG) |
+| MMMU | 52.2±0.4 | 52.7±0.0 | 53.0±0.8 | 54.5 (GROUND-TL) |
+| MuSLR | 59.6±0.4 | 58.9±0.4 | 59.0±1.2 | 66.6 (GROUND-TL) |
+| OCR-in | 32.3±1.4 | 30.9±1.7 | 37.4±1.7 | 56.2 (OPERA) |
+| OCR-held | 99.4±0.3 | 99.3±0.3 | 99.3±0.5 | 99.7 (OPERA) |
+| CCR | 0.0 | n/a | 0.0 | — |
+| Concept-F1 | **12.3±0.7** | n/a | 0.0±0.0 | — |
+
+**Verdict.** The mechanism now demonstrably routes (Concept-F1 12.3 vs 0.0 on every seed),
+but routing does not move any downstream metric beyond seed noise: LAR v3.5 is within 1σ of
+the backbone on all 15 task metrics, leads it on POPE (+1.5/+1.1/+1.4) and MMHal (+0.3),
+and trails it slightly on A-OKVQA/OK-VQA/MMMU. It does **not** lead the field: POPE-rand
+(KG-RAG), all reasoning benchmarks (MR-MKG / GROUND-TL), CHAIR and OCR-in (OPERA) remain
+deficits. The 3-seed impression "leads every reference on POPE" did not survive seeds 3–4.
+Against the v2 random-router row LAR is ≈ equal (POPE-adv +0.1, CHAIR_s −0.5, GQA −1.0,
+AMBER −0.9, OCR-in −5.1): a working router and a random one produce the same downstream
+numbers, which is the strongest evidence yet that the T-Box structure is not load-bearing
+in this architecture (D6/D7). Table VII on the LAR row (shuffled control s1–s4, component
+ablations) lands overnight and is the hard-stop test.
+
+Phase-4 status: Rounds A (bugs: harness, random router → LAR), B (per-group LRs, CRD scope,
+stoplist, assertion confirmation) and C (LAR itself; entity-scoped CRD; AssertConfirm) are
+exhausted on the routing deficit. Remaining deficits are method-level and are documented
+here per Phase-4 exit (b); the manuscript's contribution is reframed around single-pass
+cost (Table XI), calibration/consistency, and the honest negative result on certification.

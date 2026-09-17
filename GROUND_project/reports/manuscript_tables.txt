@@ -1,4 +1,70 @@
 ====================================================================================================
+TABLE I. Compiled T-Box statistics.
+Ontology statistic                      WordNet   ConceptNet Visual Genome Merged T-Box                            
+-------------------------------------------------------------------------------------------------------------------
+Atomic concepts |C|                     30000     —          —             30000                                   
+Roles |R|                               —         5          5             5                                       
+Subsumption axioms C ⊑ D                31673     —          —             31673                                   
+Derived disjointness C ⊓ D ⊑ ⊥          derived   part       filter        5228                                    
+Existential role axioms C ⊑ ∃r.D        —         0          10353         10353                                   
+Domain / range restrictions             —         —          —             0 (not compiled in v2)                  
+Maximum taxonomy depth                  19        —          —             19                                      
+Mean branching factor                   5.18      —          —             5.18                                    
+Axioms removed by EL reasoner           —         —          —             1                                       
+Disjointness precision (audited, n=500) —         —          —             PENDING human audit (pre-screen est. 85–90%)
+
+====================================================================================================
+TABLE II. Implementation configuration (as deployed; every value from the
+committed configs/METHODOLOGY v2.0.12, not aspirational).
+
+Backbone                    Qwen2.5-VL-7B-Instruct (frozen; no LoRA — ADR-004)
+Vision tower                frozen, native resolution at eval;
+                            train-time cap min 256·28², max 1024·28² px
+Manifold                    R^128 × Poincaré^128; 32 subtrees, per-subtree
+                            learnable curvature c_s = softplus(γ_s)
+Stage-1 (geometry)          20k steps, batch 4096 axioms, AdamW 1e-2 (Euclid)
+                            + RiemannianAdam 5e-3 (hyperbolic), two-phase
+                            60/40, convergence pruning cap 5%/family,
+                            hard gate fidelity ≥ 0.95 (all 5 seeds passed)
+Stage-2 (modules)           1 epoch × 12,025 samples (5-dataset mixture,
+                            leakage-safe complements), AdamW 2e-5 cosine,
+                            grad-accum 16, bf16 + grad checkpointing
+OMP                         last 8 decoder layers, top-k = 8, LayerNorm-
+                            matched projection (2.0.11)
+AGCA                        layers (10, 14, 18), top-m = 4, rank-64
+                            signatures (atanh-space fit, held-out κ-RMSE
+                            0.077-0.080), λ = 0.5
+CRD                         bucketed, β₀ = 4.0 entropy-gated
+Loss weights                β_g = 0.3 (per-dim), γ = 0.2, ε = 0.05,
+                            ρ = 0.5 (router CE), μ = 3.0 (membership hinge)
+Seeds                       0-4 for all headline tables (5); sweeps 3
+Hardware                    5 × NVIDIA RTX A6000 48 GB (shared cluster)
+Compute budget (this study) ~296 tracked runs; stage-2 training ≈ 4.5 GPU-h
+                            per seed; full eval grid ≈ 0.3 GPU-h per cell;
+                            campaign total ≈ 350 GPU-h
+Software                    PyTorch 2.x, transformers 4.57.3 (InternVL eval
+                            via pinned tf 4.49 env), geoopt, peft
+
+====================================================================================================
+TABLE III. Hallucination results (mean ± std over 5 seeds), Qwen2.5-VL-7B backbone.
+Method                          POPE-rand F1     POPE-pop F1     POPE-adv F1       CHAIR_s ↓       CHAIR_i ↓        AMBER F1         MMHal ↑
+--------------------------------------------------------------------------------------------------------------------------------------------
+LLaVA-1.5-7B [1]                 86.1±2.6(5)     85.0±1.1(5)     81.9±4.2(5)     49.1±1.3(5)     25.3±0.6(5)     76.3±1.0(5)      2.5±0.0(5)
+LLaVA-NeXT-7B [37]               88.2±1.9(5)     86.9±1.0(5)     86.9±1.9(5)     30.8±1.0(5)     16.0±0.9(5)     73.8±0.7(5)      3.4±0.0(5)
+Qwen2.5-VL-7B [2]                87.0±1.4(5)     85.8±1.5(5)     86.3±2.8(5)     33.4±2.1(5)     16.8±0.7(5)     87.4±0.5(5)      3.8±0.0(5)
+InternVL2.5-8B [3]               93.6±1.3(5)     90.1±0.7(5)     87.2±2.0(5)     31.1±2.9(5)     15.4±0.5(5)     82.8±0.8(5)      3.5±0.0(5)
+mPLUG-Owl3-7B [5]                86.9±1.9(5)     86.6±1.2(5)     86.8±3.2(5)     24.1±1.3(5)     12.9±0.6(5)     90.0±0.4(5)      1.6±0.0(5)
+VCD [16]                         87.9±2.3(5)     86.7±3.0(5)     87.6±2.7(5)     37.6±2.1(5)     18.5±0.7(5)     87.3±0.4(5)      3.8±0.1(5)
+OPERA [17]                       87.7±1.4(5)     86.0±1.7(5)     86.9±2.4(5)     17.6±1.6(5)     12.3±1.0(5)     85.2±0.8(5)      3.2±0.0(5)
+SPIN [18]                                TBD             TBD             TBD             TBD             TBD             TBD             TBD
+MR-MKG [12]                      88.8±0.8(5)     87.1±1.3(5)     86.8±2.5(5)     33.0±2.0(5)     16.5±1.0(5)     88.2±0.3(5)      2.8±0.5(5)
+KG/Ontology-RAG [13]             90.0±2.0(5)     85.4±1.3(5)     85.6±1.3(5)     29.3±2.3(5)     14.9±1.1(5)     84.2±0.5(5)      3.9±0.0(5)
+Post-hoc DL verifier [14]        87.0±1.4(5)     85.8±1.5(5)     86.3±2.8(5)     28.3±2.4(5)     15.2±0.9(5)     87.4±0.5(5)      3.8±0.1(5)
+GROUND (ours, LAR v3.5)          88.5±2.1(5)     86.9±0.9(5)     87.7±1.6(5)     33.9±2.0(5)     16.9±0.8(5)     87.4±0.8(5)      4.1±0.0(5)
+GROUND v2 random-router (abl.)     88.8±1.0(5)     87.1±1.3(5)     87.6±2.3(5)     34.4±2.8(5)     16.9±1.0(5)     88.3±0.5(5)      4.1±0.1(5)
+GROUND-TL (2-stage) †            88.2±1.2(5)     87.6±1.3(5)     85.8±2.2(5)     35.2±1.5(5)     17.6±0.4(5)     86.0±0.9(5)      4.0±0.1(5)
+
+====================================================================================================
 TABLE IV. Reasoning results (mean ± std over 5 seeds), Qwen2.5-VL-7B backbone. Accuracy.
 Method                               A-OKVQA          OK-VQA             GQA   ScienceQA-IMG            MMMU           MuSLR
 ----------------------------------------------------------------------------------------------------------------------------
@@ -13,7 +79,145 @@ SPIN [18]                                TBD             TBD             TBD    
 MR-MKG [12]                      88.3±0.4(5)     75.3±2.0(5)     63.5±0.6(5)     93.7±0.7(5)     54.2±0.2(5)     65.9±3.0(5)
 KG/Ontology-RAG [13]             82.8±0.4(5)     48.5±1.7(5)     50.8±1.1(5)     85.9±1.6(5)     46.3±0.0(5)     62.7±0.3(5)
 Post-hoc DL verifier [14]        88.5±0.3(5)     71.7±2.7(5)     60.2±1.4(5)     88.2±1.4(5)     52.7±0.0(5)     58.9±0.4(5)
-GROUND (ours)                    87.9±0.3(5)     70.7±2.1(5)     61.4±0.8(5)     88.6±1.2(5)     53.0±0.8(5)     59.0±1.2(5)
-GROUND-TL (2-stage) †                    TBD             TBD     63.5±0.8(5)     93.6±0.9(5)             TBD             TBD
+GROUND (ours, LAR v3.5)          88.2±0.6(5)     71.0±2.7(5)     60.4±0.6(5)     88.4±1.3(5)     52.2±0.4(5)     59.6±0.4(5)
+GROUND v2 random-router (abl.)     87.9±0.3(5)     70.7±2.1(5)     61.4±0.8(5)     88.6±1.2(5)     53.0±0.8(5)     59.0±1.2(5)
+GROUND-TL (2-stage) †            87.6±0.5(5)     75.1±1.3(5)     63.5±0.8(5)     93.6±0.9(5)     54.5±0.4(5)     66.6±2.2(5)
   † task-LoRA→modules variant; +QA, −1.8 POPE-adv (see docs/DEFICIT_ANALYSIS.md)
+
+====================================================================================================
+TABLE V. Ontology consistency, certification, calibration. ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); Concept-F1 vs COCO gold objects (router methods only).
+Method                           OCR-in ↑   OCR-held ↑        CCR ↑        OVC ↓          ECE ↓        Brier ↓   Concept-F1 ↑
+-----------------------------------------------------------------------------------------------------------------------------
+LLaVA-1.5-7B [1]              33.4±2.3(5)  99.9±0.1(5)          n/a   1.3±0.1(5)            TBD            TBD            n/a
+LLaVA-NeXT-7B [37]            26.7±1.2(5)  99.7±0.3(5)          n/a   1.7±0.0(5)            TBD            TBD            n/a
+Qwen2.5-VL-7B [2]             30.9±1.7(5)  99.3±0.3(5)          n/a   1.6±0.1(5) 0.074±0.010(5) 0.310±0.015(5)            n/a
+InternVL2.5-8B [3]            31.2±1.7(5)  99.3±0.5(5)          n/a   1.7±0.1(5)            TBD            TBD            n/a
+mPLUG-Owl3-7B [5]             42.6±1.2(5)  99.6±0.1(5)          n/a   1.1±0.0(5)            TBD            TBD            n/a
+VCD [16]                      29.7±3.6(5)  99.4±0.4(5)          n/a   1.5±0.1(5)            TBD            TBD            n/a
+OPERA [17]                    56.2±1.8(5)  99.7±0.3(5)          n/a   1.0±0.1(5)            TBD            TBD            n/a
+SPIN [18]                             TBD          TBD          n/a          TBD            TBD            TBD            n/a
+MR-MKG [12]                   35.0±2.6(5)  99.4±0.5(5)          n/a   1.3±0.1(5)            TBD            TBD            n/a
+KG/Ontology-RAG [13]          35.5±1.9(5)  99.6±0.3(5)          n/a   1.4±0.1(5)            TBD            TBD            n/a
+Post-hoc DL verifier [14]     92.6±0.5(5)  99.4±0.3(5)          n/a   0.1±0.0(5)            TBD            TBD            n/a
+GROUND (ours, LAR v3.5)       32.3±1.4(5)  99.4±0.3(5)   0.0±0.0(5)   1.5±0.0(5)            TBD            TBD    12.3±0.7(5)
+GROUND v2 random-router (abl.)  37.4±1.7(5)  99.3±0.5(5)   0.0±0.0(5)   1.3±0.0(5) 0.094±0.011(5) 0.318±0.016(5)     0.0±0.0(5)
+
+====================================================================================================
+TABLE VI. Backbone generality (base vs + GROUND, 5 seeds).
+Backbone        Variant      POPE-adv F1     CHAIR_s ↓           GQA          MMMU    OCR-held ↑   Δ avg
+--------------------------------------------------------------------------------------------------------
+LLaVA-1.5-7B    base         81.9±4.2(5)   49.1±1.3(5)   59.0±0.9(5)   36.1±0.0(5)   99.9±0.1(5)       —
+LLaVA-1.5-7B    + GROUND     80.4±4.2(5)   53.0±2.3(5)    0.5±0.6(5)   36.4±0.5(5)   99.8±0.2(5)  -12.75
+Qwen2.5-VL-7B   base         86.3±2.8(5)   33.4±2.1(5)   60.2±1.4(5)   52.7±0.0(5)   99.3±0.3(5)       —
+Qwen2.5-VL-7B   + GROUND     87.6±2.3(5)   34.4±2.8(5)   61.4±0.8(5)   53.0±0.8(5)   99.3±0.5(5)   +0.36
+
+====================================================================================================
+TABLE VII. Component ablation + controls (5 seeds).
+Configuration                   OMP  AGCA  CRD   POPE-adv F1     CHAIR_s ↓           GQA    OCR-held ↑
+------------------------------------------------------------------------------------------------------
+GROUND v2 rand-router (full)      V     V    V   87.6±2.3(5)   34.4±2.8(5)   61.4±0.8(5)   99.3±0.5(5)
+w/o OMP                           x     V    V   86.2±3.1(5)   34.9±1.0(5)   60.1±1.2(5)   99.3±0.4(5)
+w/o AGCA                          V     x    V   88.1±2.0(5)   33.9±1.8(5)   61.1±0.9(5)   99.5±0.5(5)
+w/o CRD                           V     V    x   87.8±2.6(5)   34.1±1.4(5)   61.0±0.7(5)   99.3±0.5(5)
++ LoRA                            V     V    V   84.7±1.9(5)   36.1±2.9(5)   50.5±4.2(5)   99.5±0.3(5)
++ router supervision (R2)         V     V    V   87.8±1.9(5)   33.5±2.5(5)   60.3±1.2(5)   99.5±0.2(5)
+shuffled ontology (control)       V     V    V   87.5±2.6(5)   34.5±2.7(5)   61.3±1.0(5)   99.0±0.4(5)
+random ontology (control)         V     V    V   87.4±2.5(5)   35.2±3.3(5)   61.4±0.9(5)   99.2±0.4(5)
+
+====================================================================================================
+TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + downstream (seed 0, stage-2 retrained per variant).
+Geometric variant         POPE-adv F1         GQA       MuSLR  OCR-held ↑ fidelity ↑  gate
+------------------------------------------------------------------------------------------
+full (deployed)           87.6±2.3(5) 61.4±0.8(5) 59.0±1.2(5) 99.3±0.5(5)   0.966(5)  True
+box only                  86.5±0.0(1) 60.0±0.0(1) 60.1±0.0(1) 99.2±0.0(1)   0.796(3) False
+cone only                 85.7±0.0(1) 58.5±0.0(1) 59.3±0.0(1) 99.8±0.0(1)   0.326(3) False
+single space (no cones)   86.1±0.0(1) 60.5±0.0(1) 60.7±0.0(1) 98.6±0.0(1)   0.966(3)  True
+fixed curvature           86.1±0.0(1) 60.2±0.0(1) 60.3±0.0(1) 99.0±0.0(1)   0.966(3)  True
+v1 product-form l_disj            TBD         TBD         TBD         TBD   0.000(3) False
+
+====================================================================================================
+TABLE IX. Ontology coverage / corruption (stage-1 fidelity + downstream, seed 0).
+T-Box variant     fidelity       OCR-in     OCR-held   POPE-adv F1          GQA         MMMU
+--------------------------------------------------------------------------------------------
+cov25                1.000  32.6±0.0(1)  99.4±0.0(1)   86.5±0.0(1)  60.3±0.0(1)  52.4±0.0(1)
+cov50                0.997  31.6±0.0(1)  98.8±0.0(1)   87.3±0.0(1)  60.8±0.0(1)  53.1±0.0(1)
+cov75                0.984  35.0±0.0(1)  99.2±0.0(1)   87.3±0.0(1)  60.5±0.0(1)  52.3±0.0(1)
+cor10                0.963  38.8±0.0(1)  99.2±0.0(1)   86.5±0.0(1)  60.7±0.0(1)  53.2±0.0(1)
+cor20                0.962  36.8±0.0(1)  99.0±0.0(1)   86.5±0.0(1)  60.5±0.0(1)  52.5±0.0(1)
+full (100%/0%)       0.966  37.4±1.7(5)  99.3±0.5(5)   87.6±2.3(5)  61.4±0.8(5)  53.0±0.8(5)
+
+====================================================================================================
+TABLE X. Hyperparameter sweeps (gqa_dev n=500 / captions n=200, 3 seeds; deployed value marked *).
+  λ (ontology gate) — GQA-dev accuracy:
+    λ=0.0     78.0±0.0(1)
+    λ=0.25    78.0±0.0(1)
+    λ=0.5     78.0±0.0(1) *
+    λ=1.0     78.0±0.0(1)
+    λ=2.0     78.0±0.0(1)
+  router top-k — GQA-dev accuracy:
+    k=1                TBD
+    k=4        78.4±0.0(1)
+    k=8        78.0±0.0(1) *
+    k=16       78.2±0.0(1)
+    k=32       78.4±0.0(1)
+  CRD β₀ — OCR-in / OVC (captions n=200):
+    β₀=1.0    34.5±0.0(1)  1.3±0.0(1)
+    β₀=2.0    36.5±0.0(1)  1.3±0.0(1)
+    β₀=4.0    38.0±0.0(1)  1.3±0.0(1) *
+    β₀=8.0    37.5±0.0(1)  1.3±0.0(1)
+
+====================================================================================================
+TABLE XI. Computational cost (batch 1, 20 COCO images, 256 new tokens, idle A6000).
+Method                      prefill ms  ms/token  tokens/s  peak GB rel. wall
+-----------------------------------------------------------------------------
+Qwen2.5-VL-7B (backbone)           197      25.1      38.2     15.6      1.00×
+VCD                                466      50.0      19.1     15.8      2.09×
+Post-hoc DL verifier               194      36.4      26.4     15.6      1.00×
+GROUND v2 rand-router              334      67.9      14.4     17.0      2.82×
+
+====================================================================================================
+TABLE XII. AGCA scaling with ontology size (ms per call / peak GB).
+      |C|             dense      sparse top-m    rank-64 (ours)
+---------------------------------------------------------------
+     1000    102.83ms/ 7.4GB     47.55ms/ 3.9GB      0.19ms/ 0.0GB
+    10000               OOM     40.56ms/ 3.9GB      0.28ms/ 0.0GB
+    30000               OOM     41.75ms/ 3.9GB      0.14ms/ 0.0GB
+   100000               OOM     43.44ms/ 4.0GB      0.14ms/ 0.1GB
+
+====================================================================================================
+TABLE XIII. GROUND vs Qwen2.5-VL-7B backbone (paired bootstrap 10k, example-level, matched seeds, Holm–Bonferroni).
+Benchmark       GROUND  backbone       Δ           95% CI  p (raw) p (Holm)      d
+----------------------------------------------------------------------------------
+pope            88.72     87.58   +1.14    [+0.80,+1.50]    <1e-4    <1e-4   1.45
+gqa             61.38     60.22   +1.16    [+0.42,+1.90]   0.0016   0.0080   1.04
+scienceqa       88.64     88.16   +0.48    [+0.02,+0.96]   0.0239   0.0956   0.37
+mmmu            52.99     52.66   +0.35    [-0.60,+1.31]   0.2481   0.7443   0.57
+aokvqa          87.86     88.50   -0.64    [-1.12,-0.16]   0.9967   1.0000  -2.06
+okvqa           70.66     71.65   -0.99    [-1.89,-0.10]   0.9858   1.0000  -0.41
+
+====================================================================================================
+TABLE XIV. MuSLR accuracy by reasoning depth (MR-MKG: external system, not reproduced).
+depth      Baseline        VCD   Post-hoc     GROUND   Δ (G-B)      n
+depth2         64.2       59.6       64.2       62.8      -1.4    911
+depth3         58.3       54.9       58.3       61.0      +2.8    798
+depth4         54.5       48.1       54.5       56.3      +1.8    721
+depth5         63.3       55.1       63.3       61.8      -1.5    613
+depth6         59.6       55.9       59.6       57.8      -1.7    631
+depth7         59.8       55.5       59.8       60.2      +0.4    512
+depth8         49.0       43.4       49.0       49.7      +0.7    433
+depth9         57.5       53.8       57.5       57.5      +0.0    381
+
+====================================================================================================
+TABLE XV. Router quality (POPE-adv F1 / GQA acc, 3 seeds).
+Router                   POPE-adv F1         GQA
+------------------------------------------------
+learned (deployed)       87.7±3.2(3) 61.7±1.0(3)
+oracle concepts          87.7±3.2(3) 61.7±1.1(3)
+random concepts          87.7±3.2(3) 61.5±1.1(3)
+
+====================================================================================================
+TABLE XVI. Human evaluation — blinded 200-item pack ready at reports/human_eval_pack/; awaits annotators.
+
+====================================================================================================
+TABLE XVII. Cross-domain transfer — optional (P2).
 

@@ -32,11 +32,13 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("MR-MKG [12]", "mrmkg"),
     ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),
-    ("GROUND (ours)", "ground_no_lora"),
-    # v3.3.1 LAR2: lexically-anchored abstaining router (E15). The v2 row above
-    # was measured to route at random (DEFICIT_ANALYSIS D7); LAR2 is the
-    # working-mechanism config. Seed count shown per cell.
-    ("GROUND-LAR (ours, v3.3)", "ground_lar2"),
+    # Deployed method = v3.5 LAR (lexically-anchored abstaining router, E15):
+    # the only config whose router is measured to work (Concept-F1 12.3 vs
+    # 0.0). Relabelled 2026-09-17 once all 5 seeds landed. The v2 row is kept
+    # as an ablation: it routed at random (DEFICIT_ANALYSIS D7), so its cells
+    # measure added capacity, not the mechanism.
+    ("GROUND (ours, LAR v3.5)", "ground_lar2"),
+    ("GROUND v2 random-router (abl.)", "ground_no_lora"),
 ]
 
 
@@ -229,7 +231,7 @@ def table_vi():
 
 def table_vii():
     # (label, key, OMP, AGCA, CRD) — ✓/✗ per manuscript layout
-    rows = [("GROUND (full)", "ground_no_lora", "V", "V", "V"),
+    rows = [("GROUND v2 rand-router (full)", "ground_no_lora", "V", "V", "V"),
             ("w/o OMP", "ground_no_omp", "x", "V", "V"),
             ("w/o AGCA", "ground_no_agca", "V", "x", "V"),
             ("w/o CRD", "ground_no_crd", "V", "V", "x"),
@@ -345,7 +347,7 @@ def table_xi():
     print(hdr); print("-" * len(hdr))
     rows = [("Qwen2.5-VL-7B (backbone)", "qwen2_5_vl_7b"),
             ("VCD", "vcd"), ("Post-hoc DL verifier", "posthoc_verifier"),
-            ("GROUND (ours)", "ground_no_lora")]
+            ("GROUND v2 rand-router", "ground_no_lora")]
     def cost_cells(m, key):
         # E11 repeats are labelled <method>_r1/_r2/_r3 (three independent
         # measurements per method) — aggregate them with any bare-name run
