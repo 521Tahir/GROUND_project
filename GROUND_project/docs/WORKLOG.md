@@ -387,3 +387,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   t3/t4 front-dated to launch before sh1. ~8 GPU-hours lost. sh2/sh3/sh4 still run the
   old code and remain exposed until they finish. Tahir push-notified to keep the Ont job
   off GPUs 5–9.
+- 07:35 escalation: `tahir_Ont-code` processes appeared on all of GPUs 5,6,7,8 (11–19 GB
+  each, 100% util shared) → LAR2 t3 + controls sh2/sh3/sh4 ran at ~40% speed (≈48 s/step vs
+  ≈18 s/step alone); zero OOM-skips at that point. Tahir push-notified again.
+- 10:09 sh4 (pre-fix code, step 560/752) died with the same IndexError after an Ont-triggered
+  OOM on GPU 5 (Ont now 28 GB + 15 GB there); queue re-queued it (attempt 1). ~10:30 sh2 died
+  a second time; the scratchpad guard (`lar2_oomcrash_requeue_guard.sh`) moved it from
+  `failed/` back to `pending/` with attempts reset. Six training launches lost today to the
+  co-tenant. Pending order: t4, sh1, sh4, sh2, then the three ablations; none can be placed
+  while every card carries >14 GB of foreign memory. Third push sent.
