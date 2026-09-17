@@ -396,3 +396,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   `failed/` back to `pending/` with attempts reset. Six training launches lost today to the
   co-tenant. Pending order: t4, sh1, sh4, sh2, then the three ablations; none can be placed
   while every card carries >14 GB of foreign memory. Third push sent.
+- ~11:55 sh3 (pre-fix code, GPU 7) died at step 720/752 after an Ont-triggered OOM — seventh
+  lost launch; queue re-queued it (attempt 1). LAR2 t4 launched 11:55 on GPU 8 (fixed code,
+  commit 575fd52); an Ont process (15.9 GB) joined that card minutes later. GPU 7 refilled
+  with two Ont processes (41 GB). Remaining runs are all on the fixed trainer (OOM → skip,
+  counted in the monitor), but placement of the 7 pending jobs stays blocked by the 14 GB
+  cap while every card carries ≥15 GB of Ont memory. Decision left to Tahir: free 5–8, or
+  authorise a higher placement cap (co-located runs at ~40% speed with OOM-skips).
