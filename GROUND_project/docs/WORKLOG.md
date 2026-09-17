@@ -371,3 +371,19 @@ component ablations w/o OMP / AGCA / CRD seed 0 (P2). Watcher to follow.
 training cap), GPU 9 the 43.6 GB one → only 5/6 are ours (LAR2 s3/s4
 training). Queued control s1–s4 + ablations s0 (7 trainings) start when 5/6
 free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
+
+### 2026-09-17 05:50–06:07 — INCIDENT: OOM-skip diagnostic crashed three trainings
+- LAR2 t4 (GPU 5, step 580, 05:50), control sh1 (GPU 7, step ~380, 05:57) and LAR2 t3
+  (GPU 6, step ~725 of a 3.5 h run, 06:07) all died with
+  `IndexError: too many indices for tensor of dimension 1` at `stage2_mllm.py:464`.
+- Trigger: a real CUDA OOM when Tahir's own `tahir_Ont-code` job (21–23 GB) co-located on
+  the card (pid 3669110 on GPU 5, pid 3694001 on GPU 6). The OOM-skip handler then crashed
+  on its diagnostic print because line 385 reassigned `s` (sample dict) to the standardized
+  router-margin tensor. `s` was dead after that line → training semantics unchanged.
+- Fix: rename to `_zmarg`; wrap the OOM detail in try/except so the skip path can never
+  raise. No METHODOLOGY change (no loss/equation touched). Tests green (see commit).
+- Queue re-queued the three jobs (its "OOM retry" halved `micro_batch` in the JSON, but
+  `--cmd` jobs ignore that field → same effective batch as seeds 0–2, no confound).
+  t3/t4 front-dated to launch before sh1. ~8 GPU-hours lost. sh2/sh3/sh4 still run the
+  old code and remain exposed until they finish. Tahir push-notified to keep the Ont job
+  off GPUs 5–9.

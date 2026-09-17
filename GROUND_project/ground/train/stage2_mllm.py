@@ -382,7 +382,10 @@ def main():
                         hs_all = gm._ctx["align_hs"][0][keep]
                         r = gm.omp.router
                         lg = r.logits(hs_all)                        # [P,N]
-                        s = (lg.max(-1).values - lg.mean(-1)) \
+                        # NB: must not be named `s` — that shadowed the
+                        # sample dict and crashed the OOM-skip diagnostic
+                        # (LAR2 t3/t4/sh1 lost, 2026-09-17)
+                        _zmarg = (lg.max(-1).values - lg.mean(-1)) \
                             / (lg.std(-1) + 1e-6)
                         # null logit lives on the same standardized scale
                         # as the abstain gate (Eq. 8′b) so CE trains b_∅
@@ -456,13 +459,15 @@ def main():
                 main._n_oom = n_oom
                 detail = ""
                 if n_oom <= 8:   # identify the pathological samples
+                    # the skip path must never raise: a co-tenant OOM is
+                    # exactly when this runs, and a crash here loses the run
                     try:
                         w, h = s["image"].size
-                    except Exception:
-                        w = h = -1
-                    detail = (f" | img={w}x{h} prompt[:90]="
-                              f"{s['prompt'][:90]!r} ans[:40]="
-                              f"{s['answer'][:40]!r}")
+                        detail = (f" | img={w}x{h} prompt[:90]="
+                                  f"{str(s['prompt'])[:90]!r} ans[:40]="
+                                  f"{str(s['answer'])[:40]!r}")
+                    except Exception as de:
+                        detail = f" | (sample detail unavailable: {type(de).__name__})"
                 print(f"  [OOM step {bi}] skipped (total {n_oom}){detail}",
                       flush=True)
                 if n_oom > 500:
