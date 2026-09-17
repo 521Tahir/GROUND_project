@@ -363,3 +363,7 @@ LAR2 s2: SQA 88.3, MMMU 51.7 (3-seed MMMU mean 52.3 vs backbone 52.7).
 mean_step_pass 0.024/0.021/0.028; LAR3 s0 0 / 0.028. Table V (LAR row):
 Concept-F1 ≈0.12 (0.117/0.122/0.129), CCR 0.0, per-assertion membership 2–3%.
 The colliding ACclar2cert0 run is the +1 in failed/ (superseded by ACd).
+03:50 LAR2 s2 closed: AMBER 86.5, CHAIR_s 34.6 (backbone 87.1/35.4). Seeds 0–2
+fully gated; s3 ≈06:05, s4 ≈06:40 then gates. Idle cards → queued Table VII
+requirements for the LAR row: shuffled-ontology control s1–s4 (P1) and
+component ablations w/o OMP / AGCA / CRD seed 0 (P2). Watcher to follow.
