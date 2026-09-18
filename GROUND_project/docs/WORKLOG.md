@@ -650,3 +650,26 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   below the flip threshold is visible.
 - Queued: fused2 presence_dev + AIS (real, shuffled); sweep B (S-CRD grid, 9 runs, tags B22sc*).
 - METHODOLOGY 4.1.5–4.1.7 written (add2d49).
+
+### 2026-09-18 19:50 — two claim-path bugs (v4.1.8, v4.1.9), AIS now targeted, refit
+- **v4.1.8 (9ebdf0a)**: deployed claim concept was parsed from the full prompt; the harness
+  suffix supplied the last match. Every deployed yes/no claim run before this (stage-A
+  shift, dead zone, fused, fused2, all AIS) scored a wrong concept. Found by replaying 25
+  DEV queries through the deployed path against the diagnostic's rows: m and ê(λ=0)
+  identical, deployed ê(λ=1) an unrelated value; axiom swap itself verified working
+  (ê(vehicle) on zebra images 0.05 → 0.94 under `zebra ⊑ vehicle`).
+- **v4.1.9 (54b8d70)**: claim parser reused the brake mask, which excludes category roots
+  (animal, vehicle, person, food, furniture, …) → hypernym claims and all "person" queries
+  bypassed the claim path; AIS dependent claims were unscorable by construction.
+- **AIS (fused, v4.1.9)** `GXDEV_ground_gx22_fused4_ais_zebra_s0`: real AIS 1.00 — 1 flip,
+  all on dependent claims; mean ΔP(yes) dep_new +0.102, dep_old −0.006, unrelated 0.000
+  (n=40 images, 240 claims). Shuffled: 0 flips, ΔP dep_new +0.096, unrelated 0.000. The
+  edit is perfectly targeted; magnitude is bounded by the DEV-optimal fit (a≈0.59 on a
+  margin of ±8 dominates b≈3.7 on evidence ∈ [−1, 1]). Reported as is.
+- **Refit with roots** `GXDEV_gx22_claim_fusion_roots_s0` (n=592): LM-only .9291/.9236;
+  λ=0 .9426/.9408, λ=.5 .9426/.9408, λ=1 .9409/.9392. Deployed: λ=1,
+  (a,b,c)=(0.589, 3.719, −0.632). fused4 presence real/shuffled running.
+- Sweep B first cell: S-CRD off .360/.183 vs on(0.5,2,1) .345/.170, backbone .385/.193.
+- Caption DEV runs cost ~2 h each at two per card; held 9 low-value cells
+  (`queue/hold_sweeps/`). Seeds 0–2 retrains queued (out `gx22_s{0,1,2}_ret`), take cards
+  5/8 when seeds 3/4 finish (~20:40/21:00).
