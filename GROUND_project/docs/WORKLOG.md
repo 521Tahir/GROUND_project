@@ -697,3 +697,22 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   calibration → stage-2 real + shuffled (consistent control) → fusion refit → gate (presence,
   hyper, AIS, certify, CHAIR-dev) for both. Seeds 0–2 v2.2 retrains held
   (`queue/hold_retrain/`) — superseded by v2.3 if the gate passes.
+
+### 2026-09-18 21:40 — v2.3 stage-1 passed after a longer schedule; pruning protects benchmark chains
+- Stage-1 on v2.3c at 40k steps: fidelity 0.931 (sub .947, disj .998, role .863) → hard-gate
+  FAIL (multi-parent T-Box has more edges and roles than v2.2's tree; the curve was still
+  rising). 100k steps: 0.954 (sub .955, disj 1.0, role .935) → PASS. Cost: 25 min.
+- Stage-1 pruning (5% worst-realised per family) had removed 9 edges on benchmark chains
+  (wheeled vehicle ⊑ vehicle, dog ⊑ canine, edible fruit ⊑ produce, …): visual recall on the
+  pruned T-Box fell 0.617 → 0.50. Fix (187a266): pruning never removes a subsumption edge
+  whose child lies on a protected ancestor chain; `scripts/reprune_geometry.py` re-pruned the
+  saved geometry (fidelity 0.954, 90 chain edges kept, recall back to 0.617 = 34/39).
+- Router v2.3 calibration (zero-shot lens, layer 27): DEV AUC 0.953 (v2.2: 0.952).
+- Stage-2 real (`gx23_s0`) and consistently shuffled (`gx23_shuffled_s0`, v4.2.0) training on
+  cards 6/8 from 21:35 (~3.4 h each); `v23_chain2.sh` then refits fusion on DEV and submits
+  the gate (presence, hyper, AIS, certify, CHAIR-dev) for both.
+- Shuffled-L AIS on v2.2: fails by construction (`animal` is not an ancestor of `zebra`
+  under the relabelled logic) — the intervention is only defined on the real ontology.
+- Sweep C (presence-dev): η×{0, .5, 1, 2, 4} → .945/.950/.945/.945/.943 — POES inert on
+  claims; τ_e=0.5 .945. Sweep B (CHAIR-dev): S-CRD off .360/.183; (0.5,2,1) .345/.170;
+  (0.3,2,1) .315/.156; (0.7,2,1) .330/.161. Remaining cells held until the v2.3 gate is placed.
