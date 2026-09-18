@@ -56,12 +56,17 @@ class ImageABox:
         C ∈ T_I, else the top-k-mean cell posterior (v4.0.3 — T_I is an
         efficiency structure for conflicts, never a coverage limit)."""
         i = self.pos.get(cid)
-        if i is not None and self.evidence is not None:
-            return float(self.evidence[i])
+        lifted = float(self.evidence[i]) if (i is not None and self.evidence is not None) else None
+        pooled = None
         if self.cell_probs is not None and 0 <= cid < self.cell_probs.shape[1]:
             col = self.cell_probs[:, cid].float()
-            return float(col.topk(min(self.pool_k, col.numel())).values.mean())
-        return default
+            pooled = float(col.topk(min(self.pool_k, col.numel())).values.mean())
+        # v4.1.6: the lift adds hierarchy knowledge but must never LOWER the
+        # calibrated cell evidence (entity means under-estimate: claim AUC
+        # 0.944 pooled vs 0.900 lifted on the same router)
+        if lifted is None and pooled is None:
+            return default
+        return max(v for v in (lifted, pooled) if v is not None)
 
     def entity_evidence(self, cid: int, k: int) -> float:
         e = self.entities[k]
