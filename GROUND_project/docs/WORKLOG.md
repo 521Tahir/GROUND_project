@@ -490,3 +490,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   LAR2nocrd0. Old control/ablation watcher neutralised via `.gated_*` markers (no new gates).
 - Kept: `gx_chain.sh` (RRsmoke0 → E18 → integration smoke → E19 real+shuffled → gate →
   reasoner check → stop for decision). All prior results/manifests/commits untouched.
+- 02:12 Tahir authorised stopping our running jobs: EVt30g{1,2,4}s100 (informal), LAR2noomp0,
+  LAR2sh3 terminated (SIGTERM, then their python children); records filed under
+  `queue/withdrawn_table3/` (not table holes). GPUs 6/7/8 released; GPU 9 is a foreign tenant.
+- RRsmoke0 PASSED validation (300 imgs; [done], ckpt saved; DEV AUC top8: L16 .672, L20 .675,
+  L24 .688, L27 .703). Chain launched RRfull0 (20k imgs, GPU 5). Added for DEV selection:
+  RRzero0 (untrained anchor lens = zero-shot DEV reference), RR40k1 (40k imgs, seed 1),
+  RR40kr2 (40k imgs, rank 128, lr 1e-3). Router choice is made on DEV AUC; E19 training does
+  not depend on the router (ABox hook is inference-only), so the best router is swapped in at
+  gate/eval time.
