@@ -9,7 +9,10 @@ source "$(dirname "$0")/env.sh"
 cd "$GROUND_ROOT"
 CK=${1:?ckpt}; MN=${2:?method}; S=${3:?seed}; PRIO=${4:-P0}
 M="ground:\$GROUND_CKPT/$CK"; E=GXDEV
-sub(){ python scripts/gpu_queue.py submit --config configs/e03_ground_train_s$S.yaml --seeds $S --exp "$1" --priority $PRIO --cmd "$2" | tail -1; }
+# The daemon runs jobs in its own env: embed the ABox router and the gate's fixed
+# S-CRD / claim defaults (identical for real and shuffled) into every command.
+ENV="GROUND_ABOX=${GROUND_ABOX:?set GROUND_ABOX=<region_router.pt>} GROUND_SCRD=${GROUND_SCRD:-0.5,2,1} GROUND_CLAIM=${GROUND_CLAIM:-2,1,0.5}"
+sub(){ python scripts/gpu_queue.py submit --config configs/e03_ground_train_s$S.yaml --seeds $S --exp "$1" --priority $PRIO --cmd "$ENV $2" | tail -1; }
 sub GXpres$S "python -m ground.eval.harness --model $M --method-name ${MN}_dev --benchmark presence_dev --n 600 --seed $S --exp $E"
 sub GXcap$S  "python -m ground.eval.captions --model $M --method-name $MN --split dev --n 200 --seed $S --exp $E"
 sub GXgqa$S  "python -m ground.eval.harness --model $M --method-name ${MN}_dev --benchmark gqa_dev --n 500 --seed $S --exp $E"
