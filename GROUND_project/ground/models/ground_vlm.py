@@ -123,6 +123,7 @@ class GroundConfig:
     evidence_tau: float = 0.0        # z-units of Eq. (20); set from the dev sweep
     evidence_gamma: float = 0.0      # logit penalty per unit evidence deficit
     evidence_topk: int = 20
+    steer: str = "writeback"         # v4.0 POES: writeback (v2/v3) | pullback
 
 
 class GroundQwen(nn.Module):
@@ -160,7 +161,8 @@ class GroundQwen(nn.Module):
                            caoc_mode=cfg.caoc_mode,
                            soc_kappa_init=cfg.soc_kappa_init,
                            router_anchor=anchor,
-                           router_rank=cfg.router_rank).to(dev)
+                           router_rank=cfg.router_rank,
+                           steer=cfg.steer).to(dev)
         else:
             self.omp = None
         if cfg.use_agca:
@@ -656,6 +658,7 @@ class GroundEval:
             soc_kappa_init=float(train_cfg.get("soc_kappa", 1.0)),
             anchor_router=bool(train_cfg.get("anchor_router", False)),
             router_rank=int(train_cfg.get("router_rank", 64)),
+            steer=str(train_cfg.get("steer", "writeback")),
             # v3.4: legacy rows keep scene scope; LAR checkpoints (real
             # prefix concepts) use entity scope unless the cfg says otherwise
             crd_scope=str(train_cfg.get(

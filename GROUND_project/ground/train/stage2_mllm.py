@@ -108,7 +108,7 @@ def build(args, device):
                        shuffle_seed=args.seed, caoc=args.caoc,
                        caoc_mode=args.caoc_mode, soc_kappa_init=args.soc_kappa,
                        anchor_router=args.anchor_router,
-                       router_rank=args.router_rank)
+                       router_rank=args.router_rank, steer=args.steer)
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
     gm.attach_lora()
     if cfg.use_agca:
@@ -142,6 +142,8 @@ def main():
     ap.add_argument("--epochs", type=int, default=1)
     ap.add_argument("--per-ds", type=int, default=3000)
     ap.add_argument("--grad-accum", type=int, default=16)
+    ap.add_argument("--steer", default="writeback", choices=["writeback", "pullback"],
+                    help="v4.0 POES pullback steering vs v2/v3 gated write-back")
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--freeze-geo-epochs", type=int, default=1)
     ap.add_argument("--no-omp", action="store_true")

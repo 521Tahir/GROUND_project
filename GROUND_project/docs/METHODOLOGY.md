@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.7.0
+**Version:** 4.0.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -191,6 +191,30 @@ may be overriding perception. Log it every run.
 
 ---
 
+## 4′. POES — Pullback Ontological Energy Steering (v4.0; replaces the §4 write-back)
+
+§4 projects `ξ_t = P(h_t) = (x_t, z_t)`, takes one proximal step on the active-axiom
+energy `E_O` (Eq. 10–11) and writes the corrected point back through a learned
+`W_b` gated by `σ(W_g h_t)` (Eq. 12). The write-back is the flaw: `W_b` can
+reinterpret any manifold correction as free capacity, which is how a working router
+and a random router came to yield identical downstream numbers (DEFICIT D6/D7;
+Suggestion.txt §2). v4.0 removes the write-back and steers the hidden state along
+the *pullback* of the ontology energy through the projection:
+
+    g_t  = ∇_{h_t} E_O( P(h_t) | A )                                (Eq. 11′)
+    h'_t = h_t − η_t ‖h_t‖ · g_t / (‖g_t‖ + ε),   η_t = η₀ · p_t · g_vis(t)   (Eq. 12′)
+
+`p_t` is the router's abstain gate (Eq. 8′b), `g_vis` the visual-evidence gate of the
+entity the token attends to (identity until the ABox module lands), `η₀` learnable
+(init 0.05, scale-free because the step is ‖h_t‖-relative). `A` is the image ABox
+(ADR-005 §1); until it lands the energy is conditioned on the routed concepts'
+active axioms exactly as in Eq. 10. The corrected manifold point used by CRD and the
+certificate is `P(h'_t)`, the projection of the steered state. Trainable: `P`
+(`w_e`, `x_norm`, `w_h`) and `η₀`; nothing can absorb the correction into an
+unconstrained feature space, so permuting the T-Box permutes the direction
+(`tests/test_poes.py`). Flag: `--steer pullback` (checkpoint key `steer`); the
+`writeback` path is retained solely for the ablation row.
+
 ## 5. Sparse Axiom-Gated Cross-modal Attention (AGCA)
 
 ```
@@ -364,6 +388,17 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 4.0.0 (2026-09-18) — GROUND-X: POES replaces the OMP write-back (ADR-005 §2)
+- **Changed (major):** the gated learned write-back (Eq. 12) is replaced by pullback
+  energy steering (Eq. 11′–12′, §4′): `h'_t = h_t − η_t‖h_t‖ ∇_h E_O/‖∇_h E_O‖`. No `W_b`,
+  no `W_g`; the ontology energy's gradient through the projection IS the correction.
+  Certificate/CRD point = `P(h'_t)`. Tests: direction changes under a T-Box permutation,
+  step norm = η_t‖h_t‖, gradients reach `P`.
+- **Roadmap (ADR-005):** image ABox from a dev-selected region-concept router (E18)
+  conditions the energy; entity-aware AGCA on the local ontology; span/claim-level CRD;
+  local exact certificate ∧ visual evidence; axiom-intervention sensitivity (AIS).
+  Go/no-go gate on seed 0 before any 5-seed run.
 
 ### 3.7.0 (2026-09-18) — Correctness batch from the external audit (Suggestion.txt §1, §6, §7, §14)
 - **AGCA κ disjointness term (Eq. 14).** v2 computed `1−exp(−ℓ⊥)` with a stray `.neg()`, an

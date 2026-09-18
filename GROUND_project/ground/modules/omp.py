@@ -65,9 +65,13 @@ class OMP(nn.Module):
                  caoc: bool = False, caoc_mode: str = "conf",
                  soc_kappa_init: float = 1.0,
                  router_anchor: Optional[torch.Tensor] = None,
-                 router_rank: int = 64):
+                 router_rank: int = 64, steer: str = "writeback"):
         super().__init__()
         self.manifold = manifold
+        # v4.0 POES: "pullback" steers h along −∇_h E_O (no learned write-back);
+        # "writeback" is the v2/v3 gated W_b path (kept for the ablation row)
+        assert steer in ("writeback", "pullback")
+        self.steer = steer
         self.index = axiom_index
         # v3.3: anchored+abstaining router when an LM-head anchor is given
         self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k,
@@ -146,6 +150,49 @@ class OMP(nn.Module):
         e_cone = hyp.cone_loss(z, u_c, cc.float(), K=m.cone_k)
         return e_mem + e_ax + 0.1 * e_cone
 
+    def project(self, h32: torch.Tensor, ids: torch.Tensor):
+        """ξ = P(h): Euclidean box coordinates x and Poincaré point z."""
+        x = self.x_norm(self.w_e(h32)) if self.use_xnorm else self.w_e(h32)
+        c1 = self.manifold.curvature(ids[..., 0]).float()
+        z = hyp.expmap0(self.w_h(h32), c1)
+        return x, z, c1
+
+    def _forward_pullback(self, h, h32, ids, w, route_p, vg_disagree=None):
+        """v4.0 POES — Pullback Ontological Energy Steering (METHODOLOGY §4′):
+
+            g_t   = ∇_{h_t} E_O(P(h_t) | A)          (autograd through P)
+            h'_t  = h_t − η_t ‖h_t‖ · g_t / (‖g_t‖ + ε),   η_t = η₀ · p_t · g_vis
+
+        The correction DIRECTION is the pullback of the ontology energy through
+        the projection: there is no learned matrix that could reinterpret the
+        manifold correction as free capacity, so permuting the T-Box permutes
+        the energy and hence the direction (tests/test_poes.py). ‖h_t‖-relative
+        step keeps η₀ scale-free across layers."""
+        with torch.enable_grad():
+            h_g = h32.detach().requires_grad_(True)
+            x, z, c1 = self.project(h_g, ids)
+            energy = self._energy(x, z, ids, w.float()).sum()
+            (g_h,) = torch.autograd.grad(energy, h_g, create_graph=self.training)
+        eta = self.log_eta.exp().float()
+        step = eta * h32.detach().norm(dim=-1, keepdim=True)
+        dirn = g_h / (g_h.norm(dim=-1, keepdim=True) + 1e-6)
+        corr = -step * dirn
+        if route_p is not None:                        # abstain gate g_unc
+            corr = corr * route_p.unsqueeze(-1).to(corr.dtype)
+        g_vis = self._ctx_gate if hasattr(self, "_ctx_gate") else None
+        if g_vis is not None and g_vis.shape[:2] == corr.shape[:2]:
+            corr = corr * g_vis.unsqueeze(-1).to(corr.dtype)   # visual evidence gate
+        h_out = h + corr.to(h.dtype)
+        # corrected manifold point = projection of the STEERED state
+        x_t, z_t, _ = self.project(h_out.float(), ids)
+        aux = {"ids": ids, "weights": w, "x_corr": x_t, "z_corr": z_t,
+               "gate_mean": step.detach().mean(), "energy": energy.detach(),
+               "pullback_norm": g_h.detach().norm(dim=-1).mean()}
+        if route_p is not None:
+            aux["route_p"] = route_p
+            aux["route_p_mean"] = route_p.detach().mean()
+        return h_out, aux
+
     def forward(self, h: torch.Tensor, vg_disagree: Optional[torch.Tensor] = None
                 ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
         """h: [B,T,H] → (h_out, aux). aux carries router ids/weights, the
@@ -158,6 +205,8 @@ class OMP(nn.Module):
         h32 = h.float()          # decoder streams arrive bf16; OMP is fp32
         ids, w = self.router(h32)
         route_p = getattr(self.router, "last_route_p", None)   # v3.3 LAR gate
+        if self.steer == "pullback":
+            return self._forward_pullback(h, h32, ids, w, route_p, vg_disagree)
         x = self.x_norm(self.w_e(h32)) if self.use_xnorm \
             else self.w_e(h32)
         c1 = self.manifold.curvature(ids[..., 0]).float()
