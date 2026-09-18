@@ -860,6 +860,8 @@ class GroundEval:
             # GROUND_SCRD="tau,gamma_v,gamma_o", GROUND_CLAIM="alpha,lambda,s0"
             **_abox_cfg(_env, train_cfg))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
+        # v4.0 DEV knob: GROUND_POES_ETA scales the trained η₀ at evaluation
+        self._poes_eta_mult = float(_env.get("GROUND_POES_ETA", "1.0"))
         base = VLM(self.backbone_name, device=device)
         if train_cfg.get("init_lora"):
             # two-stage checkpoints: the modules were trained on a backbone
@@ -885,6 +887,10 @@ class GroundEval:
         if cfg.use_agca and "agca" in blob:
             self.gm.agca.load_state_dict(blob["agca"])
             self.gm.vis_router.load_state_dict(blob["vis_router"])
+        if getattr(self, "_poes_eta_mult", 1.0) != 1.0 and self.gm.omp is not None:
+            with torch.no_grad():
+                self.gm.omp.log_eta.add_(torch.log(torch.tensor(self._poes_eta_mult)))
+            print(f"[eval] POES eta x{self._poes_eta_mult}", flush=True)
             self.gm.signatures.load_state_dict(blob["signatures"])
         if cfg.use_lora:
             from peft import PeftModel
