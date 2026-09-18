@@ -34,6 +34,12 @@ is not done.
 | E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | PARTIAL | E02,E01b | E05C_*, R3*/certify | OCR/OVC DONE (GROUND wins: OCR_in 37.4 vs 30.9, OVC −19%). CCR: 0.00 at m=0.05 after 3 remediation rounds (Phase-4 closed); step-pass trajectory 0→0→0.004→0.010 across scale-bound→LayerNorm→membership-hinge documents the channel exists but per-step membership does not reach certifiable levels at this architecture/budget — reported honestly per R4. ECE/Brier/Concept-F1 not yet run |
 | E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | TODO | E03 | | |
 
+| E17 | GROUND-X data: COCO-train region labels, grounding dev split (5k), dev queries/captions | — | data | P0 | TODO | — | | ADR-005 |
+| E18 | Region-concept router (hierarchy-aware, COCO-train) + entity ABox; dev AUC ≥ 0.85 gate | Table XV′ | 1×3 | P0 | TODO | E17 | | ADR-005 §1 |
+| E19 | POES + entity-aware AGCA + S-CRD stage-2, seed 0 real vs shuffled; go/no-go (b)(d) | — | 2×1 | P0 | TODO | E18 | | ADR-005 §2–3 |
+| E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | TODO | E19 | | ADR-005 |
+| E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | TODO | E20 | | after gate |
+
 ## Phase 3 — Ablations and controls
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |

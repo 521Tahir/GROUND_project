@@ -81,3 +81,67 @@ bootstrap CIs on POPE and GQA, and enlarges the consistency wins
 tuned-on-test procedure; all rows evaluated under the frozen E02 harness.
 **Consequence.** Cheaper training (modules only), stronger and honest main
 table; the LoRA row documents that naive fine-tuning is counterproductive.
+
+## ADR-005: GROUND-X — entity-centric TBox+ABox pullback grounding   (2026-09-18)
+**Decision.** Stop tuning the v3 architecture. The 5-seed LAR result (Concept-F1 12.3 vs
+0.0, yet LAR ≈ backbone ≈ random-router on every task metric; shuffled control ≈ real)
+is the hard-stop condition of CLAUDE.md §5/Phase 4. Following the external audit
+(`Suggestion.txt`), GROUND is rebuilt so the ontology is *structurally necessary* for
+prediction. Three headline components; everything consumes one image-specific symbolic
+state.
+
+**1. Image ABox (visual entity grounding).**
+- Region-concept router `q(C | v_i)` on the frozen backbone's visual-token states at
+  layer L (selected on the grounding DEV split only), trained on COCO-train instance
+  boxes mapped to visual-token cells (Qwen2.5-VL grid from `image_grid_thw`), with a
+  hierarchy-aware loss: gold concept and its `⊑*` ancestors positive, closed-disjoint
+  concepts hard negatives, null for background cells. VG attributes/relations later.
+- Entities `e_k` = connected token groups sharing a top concept above threshold (plus the
+  null background). ABox `A_I = {C(e_k)}` ∪ spatial relations from cell geometry
+  (`left_of, above, near`). Local ontology `T_I` = closure over concepts in `A_I`
+  (K_local ≈ 10²–10³), so every downstream product is `[·, K_local]`, not `[·, 30k]`.
+- Grounding dev split: 5,000 COCO-train images (seed 0) never used to train the router;
+  POPE-style presence queries and CHAIR captions on these images drive every selection
+  (layer, pooling, τ, γ, η₀). COCO-val (POPE/CHAIR/AMBER pool) is touched once, at the end.
+
+**2. POES — Pullback Ontological Energy Steering (replaces OMP write-back).**
+- `ξ_t = P(h_t)` (existing box/cone projection). Energy conditioned on the ABox:
+  `E_O(ξ_t | A_I) = E_box(ξ_t, C_{e(t)}) + Σ_{D ∈ Disj*(C_{e(t)})} E_repel(ξ_t, D)
+  + Σ_{D ⊒* C_{e(t)}} E_box(ξ_t, D)`, where `e(t)` is the entity the token attends to
+  (argmax of entity-aware attention) and the sums run over `T_I`.
+- Update `h'_t = h_t − η_t ∇_h E_O / (‖∇_h E_O‖ + ε)`, `η_t = η₀ · g_vis(e(t)) · g_unc(t)`,
+  `g_vis` = router evidence of the entity's concept, `g_unc` = 1 − router abstain `p_t`.
+  `∇_h E_O = J_Pᵀ ∇_ξ E_O` in closed form (P linear) — one small matvec, no autograd at
+  inference. **No learned write-back matrix**: the correction direction is the pullback of
+  the ontology energy, so permuting the T-Box permutes the energy and the direction.
+- Trainable: `P`, `η₀`, gate MLPs. Geometry frozen from stage 1. Losses: task CE + span
+  energy on true mention spans (v3.5 mention trie) + null; no legacy all-answer loss.
+
+**3. Certified claim formation.**
+- Entity-aware AGCA: κ (v3.7, with the declared-disjointness term) between the token's
+  routed concept and each visual cell's entity concept, exact on `T_I`; text→visual
+  attention bias ↑ for `⊑*`-compatible, ↓ for disjoint.
+- S-CRD: decode state `S_t = (e_t, C_t, span-prefix)`; the mention trie forms assertions
+  `C(e_t)` at span completion; penalty at the first token of a candidate span =
+  `γ_O · E_O(C(e_t) | A_I)` (entity-scoped disjointness / subsumption) `+ γ_v · (τ − ê)⁺`
+  (visual evidence deficit on `e_t`'s cells). Yes/no claims: parse `∃e: C(e)`, score
+  `s(q) = ê(C) − λ E_O(∃e: C(e) | A_I)`, shift `l_yes += α s(q)`, `l_no −= α s(q)`.
+- Certificate: v3.7 local exact ∧ visual evidence `ê(C, e) ≥ τ`; report CCR_assertion and
+  CCR_generation. Independent check: an EL reasoner (owlready2/ELK) re-derives every
+  certified entailment/refutation on a 200-assertion sample.
+- AIS (axiom-intervention sensitivity): `T' = T − {α} + {α'}` (e.g. zebra ⊑ animal →
+  zebra ⊑ vehicle), weights/image/prompt fixed; `AIS = Δ(dependent claims) / Δ(all)`.
+  Shuffled ontology must fail it.
+
+**Go/no-go gate before any 5-seed run (seed 0, dev splits).** (a) region-router presence
+AUC ≥ 0.85 on grounding-dev (current lens 0.80, geometry 0.58); (b) real − shuffled ≥ 2 pts
+on POPE-adv (dev-style queries) and CHAIR_s (dev captions); (c) AIS: ≥ 80% of prediction
+changes on dependent claims, ≤ 10% on unrelated; (d) GQA-dev / MMMU within 1 pt of the
+backbone; (e) CCR_assertion > 0 with reasoner agreement. Fail → fix the mechanism, not the
+metric.
+
+**Why.** Every earlier gain was capacity: the write-back `W_b` could reinterpret any
+correction; CRD acted on single tokens; disjointness was applied at scene scope; the
+visual signal was unsupervised. **Consequence.** Stage-2 retraining for every row of
+Tables III–V; LAR2-era cells become the "v3 (pre-redesign)" reference; all AGCA-bearing
+results predate the κ fix and are superseded.
