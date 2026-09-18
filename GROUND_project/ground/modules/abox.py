@@ -133,14 +133,16 @@ def build_abox(probs: torch.Tensor, null_prob: torch.Tensor, gh: int, gw: int,
         return ab
     loc_t = torch.tensor(local_l, device=probs.device)
     ev = torch.zeros(len(local_l), device=probs.device)
+    # hierarchy lift over ALL of T_I: q(D|e) ≥ q(C|e) for every D ⊒* C. Children
+    # before parents (sort by closure depth) so one pass propagates fully.
+    order = sorted(local_l, key=lambda c: -len(anc.get(c, ())))
+    lifts = [(pos[c], [pos[a] for a in anc.get(c, ()) if a in pos]) for c in order]
     for e in ents:
         q = probs[e.cells][:, loc_t].mean(0)                   # [K_local]
-        # hierarchy lift: q(D|e) ≥ q(C|e) for D ⊒* C — do it for the top concept
-        # (the only one with a reliable posterior) and its ancestors
-        for d in anc.get(e.concept, set()) | {e.concept}:
-            i = pos.get(d)
-            if i is not None:
-                q[i] = torch.maximum(q[i], torch.tensor(e.prob, device=q.device))
+        q[pos[e.concept]] = torch.maximum(q[pos[e.concept]], torch.tensor(e.prob, device=q.device))
+        for i, ups in lifts:
+            if ups:
+                q[ups] = torch.maximum(q[ups], q[i])
         e.q = q
         ev = torch.maximum(ev, q)
     ab.evidence = ev

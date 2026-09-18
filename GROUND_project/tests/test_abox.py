@@ -48,6 +48,21 @@ def test_relations_and_conflicts():
     assert entity_conflicts(ab, 0, dog.id, DISJ) == 0.0
 
 
+def test_lift_holds_for_every_concept_in_local_ontology():
+    probs, null, gh, gw = _grid()
+    probs[[7, 11], 3] = 0.6                       # the concept-5 entity also carries some dog mass
+    ab = build_abox(probs, null, gh, gw, ANC, DISJ, tau_e=0.5, min_cells=2)
+    for e in ab.entities:
+        for c in ab.local:
+            for a in ANC.get(c, set()):
+                if a in ab.pos:
+                    assert ab.entity_evidence(a, e.id) >= ab.entity_evidence(c, e.id) - 1e-6
+    for c in ab.local:
+        for a in ANC.get(c, set()):
+            if a in ab.pos:
+                assert ab.e_hat(a) >= ab.e_hat(c) - 1e-6
+
+
 def test_empty_image():
     probs = torch.full((6, N), 0.01); null = torch.ones(6)
     ab = build_abox(probs, null, 2, 3, ANC, DISJ)
