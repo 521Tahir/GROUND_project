@@ -42,8 +42,8 @@ is not done.
 
 | E17 | GROUND-X data: COCO-train region labels, grounding dev split (5k), dev queries/captions | — | data | P0 | DONE | — | | ADR-005 |
 | E18 | Region-concept router + entity ABox; DEV AUC gate | Table XV′ | 1×3 | P0 | DONE (zero-shot lens L27, DEV AUC .952; trained .956 within noise → lens deployed) | E17 | | ADR-005 §1 |
-| E19 | POES + entity-aware AGCA + S-CRD stage-2, seed 0 real vs shuffled; go/no-go (b)(d) | — | 2×1 | P0 | RUNNING on T-Box v2.1 (gx21_s0 / gx21_shuffled_s0); v2.0 pair kept as broken-ontology reference | E18 | | ADR-005 §2–3 |
-| E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | TODO | E19 | | ADR-005 |
+| E19 | POES + entity-aware AGCA + S-CRD stage-2, seed 0 real vs shuffled; go/no-go (b)(d) | — | 2×1 | P0 | RUNNING on T-Box v2.2 (gx22_s0 / gx22_shuffled_s0; seeds 3–4 training, 0–2 to retrain under the frozen recipe). DEV so far: CHAIR-dev real .345/.170, shuffled .345/.160, backbone .385/.193; presence fused claim rule re-evaluating after the v4.1.8 parser fix (deployed claim concept was wrong in every prior run); sweeps B (S-CRD) and C (η, τ_e, λ) queued | E18 | | ADR-005 §2–3 |
+| E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | RUNNING: certify DEV real ccr_assertion .031 vs shuffled .000 (reasoner check 0 disagreements on v2.2); AIS re-running after v4.1.8 fix, now with continuous ΔP(yes) | E19 | | ADR-005 |
 | E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | BLOCKED_BY_TABLE_III | E20 | | after gate |
 
 | E22 | Official-protocol harness pass: OK-VQA val split, MuSLR test split, MMHal official judge; all methods re-run on changed benchmarks | III–IV | ~120 | P1 | BLOCKED_BY_TABLE_III | E21 | | Suggestion §13; R3 |
