@@ -15,9 +15,10 @@ from ground.ontology.store import TBox
 from ground.geometry.manifold import ProductManifoldOntology
 
 ap = argparse.ArgumentParser(); ap.add_argument("--n", type=int, default=500)
-ap.add_argument("--seed", type=int, default=0); args = ap.parse_args()
+ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--tbox", default=os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json"); args = ap.parse_args()
 t0 = time.time()
-tb = TBox.load(os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json")
+tb = TBox.load(args.tbox)
 r = from_tbox(tb); print(f"[reasoner] saturated {len(tb.concepts)} concepts in {time.time()-t0:.1f}s; unsat={len(r.unsat)}")
 m = ProductManifoldOntology(len(tb.concepts), 2, d_e=4, d_h=4, n_subtrees=1,
                             subtree_of=torch.zeros(len(tb.concepts), dtype=torch.long))
