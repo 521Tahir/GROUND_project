@@ -524,3 +524,15 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   ABox, ê falls back to top-8-mean / entity-mean cell posterior (METHODOLOGY 4.0.3, tests).
 - Resubmitted GXint1z + GXintpres1z; chain 5 gates on claim AUC ≥ 0.8, entities ≥ 80%,
   lift ≥ 99%, evidence on cert pairs, 0 < S-CRD fires < 100/caption.
+
+### 2026-09-18 04:45 — Integration v3 PASSED; Table III baseline-validity audit
+- Integration (lar2_s0 + deployed router, 40 DEV imgs): entities 100%, 22.7/img; claim AUC
+  0.944; hierarchy lift 1.000 (fix: lift over all of T_I per entity); cert pairs 333/333 with
+  evidence; yes/no 0.92; S-CRD ~325 penalties/caption at γ_v=2 (strength decided on DEV).
+  presence_dev n=100 on lar2_s0: no ABox .920/.915, claim shift α=2 .910/.901 → α is a
+  stage-A sweep parameter (α=0 permitted). Chain waits for E19 (ETA 05:50) → gates.
+- Baseline validity (Table III rows): harness frozen at E02 sign-off 2026-09-04 09:26; every
+  later change touching POPE/CHAIR/AMBER/MMHal was followed by re-runs of the affected rows
+  (LLaVA AMBER/MMHal 09-09; VCD 09-09/10 after its decode fixes; OPERA rows all after the
+  09-11 06:23 fix; KG-RAG/MR-MKG at introduction 09-11); the 09-18 entries are GROUND-only
+  (certify) or additive DEV splits. No comparison row needs re-running for Table III.
