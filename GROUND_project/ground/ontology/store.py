@@ -178,7 +178,10 @@ class TBox:
         # the visual vocabulary (concepts are ranked by VG frequency; the first
         # 5,000 are protected) — a leaf holdout disconnects the leaf, and the
         # benchmarks' object concepts must keep their ancestry.
-        protect = set(range(min(len(self.concepts), 5000)))
+        # (toy/test T-Boxes are not VG-ranked: nothing is protected there, so the
+        # holdout still exercises pass 3 on pure trees)
+        protect_n = int(self.meta.get("protect_top", 5000 if len(self.concepts) > 5000 else 0))
+        protect = set(range(min(len(self.concepts), protect_n)))
         for mode in ("leaf_multi", "multi", "leaf_single"):
             for tr, idxs in by_tree.items():
                 rng.shuffle(idxs)
