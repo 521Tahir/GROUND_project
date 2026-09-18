@@ -536,3 +536,14 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (LLaVA AMBER/MMHal 09-09; VCD 09-09/10 after its decode fixes; OPERA rows all after the
   09-11 06:23 fix; KG-RAG/MR-MKG at introduction 09-11); the 09-18 entries are GROUND-only
   (certify) or additive DEV splits. No comparison row needs re-running for Table III.
+
+### 2026-09-18 05:55 — E19 landed; gates queued
+- gx_s0 (real) and gx_shuffled_s0 (POES pullback, entity-aware AGCA @25/26, LAR mention
+  supervision, modules only; identical settings) finished 05:45 (752 steps, 0 OOM-skips).
+- Gate jobs queued for both (DEV: presence_dev n=600, captions dev n=200, gqa_dev n=500,
+  mmmu n=300, certify n=100) with the deployed zero-shot router, GROUND_SCRD=0.5,2,1,
+  GROUND_CLAIM=2,1,0.5 embedded identically. AIS first attempt failed on an assertion
+  (zebra ⊑ animal is inferred, not a direct axiom) → script rewires the direct parent edge
+  (zebra ⊑ equine → vehicle) and queries the inferred ancestor; resubmitted (GXais2s00/sh0).
+- Chain 6 waits on the actual run ids (tag 's00' real / 'sh0' shuffled), then runs the
+  reasoner check and stops at GATE_COMPLETE for the mechanism decision.
