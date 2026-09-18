@@ -627,3 +627,26 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   .923/.916** — POES/AGCA training alone lifts presence; the α=2 shift had cost 2.6 pts.
   Sweep A (α 4/8 × s₀ × δ) running; seeds 3–4 resumed at P2 under the frozen training recipe;
   seeds 0–2 (visual-steered) will be retrained under it before the official run.
+
+### 2026-09-18 18:00 — v2.2 gate: CHAIR-dev, claim fusion deployment fix, λ grid
+- **CHAIR-dev (n=200, `captions --split dev`)**: gx22 real chair_s 0.345 / chair_i 0.170 vs
+  backbone 0.385 / 0.193 (objects/caption 2.63). Shuffled CHAIR-dev still running.
+- **Certify DEV (n=100)**: real ccr_assertion 0.031 (2179 assertions), shuffled 0.000
+  (1994) — the local certificate now passes only where the closure is realised in the
+  geometry; shuffled logic realises nothing. Generation-level CCR 0.000 for both (k ≈ 20
+  assertions per caption ⇒ p^k).
+- **Fused presence, first deployment** (params fitted at λ=0): real .925/.917, shuffled
+  .918/.909 — *below* the cross-fitted estimate (.945/.937). Cause found: the fit measured
+  the raw LM margin, the deployed processor ran after CRD/S-CRD had modified the logits.
+  Fix (67a6da8): fused processor first in the list, S-CRD skips yes/no ids.
+- **Fused AIS = 0.00 for both** (λ=0): with ê = max(lift, pooled) the ontology can only
+  raise evidence and the pooled lens already answers "animal" on zebra images; the only
+  channel that can *lower* evidence after an edit is the conflict term. λ therefore joins
+  the DEV fit (grid {0, .5, 1}, `GXDEV_gx22_claim_fusion_lam_s0`):
+  λ=0 .9455/.9369, λ=.5 .9436/.9344, λ=1 .9436/.9344 (LM-only .9286/.9139; conflicts in
+  6/532 queries). **Decision: λ=1, (a,b,c)=(0.588,3.756,−0.719)** — one DEV query of
+  accuracy for a causally open claim path.
+- AIS diagnostic now also reports mean ΔP(yes)/Δê per claim kind (7c9fa8e) so sensitivity
+  below the flip threshold is visible.
+- Queued: fused2 presence_dev + AIS (real, shuffled); sweep B (S-CRD grid, 9 runs, tags B22sc*).
+- METHODOLOGY 4.1.5–4.1.7 written (add2d49).
