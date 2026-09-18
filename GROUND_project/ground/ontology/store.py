@@ -122,15 +122,26 @@ class TBox:
         for r, idxs in by_role.items():
             rng.shuffle(idxs)
             hold_r |= set(idxs[: int(len(idxs) * frac)])
-        # subsumption: stratify by subtree of the child
+        # subsumption: stratify by subtree of the child, but NEVER hold out a
+        # child's last remaining parent edge (v2.1): a random holdout
+        # disconnected leaves such as zebra ⊑ ungulate / car ⊑ wheeled
+        # vehicle, leaving them with no ancestry at all.
         by_tree: Dict[int, List[int]] = {}
+        n_par: Dict[int, int] = {}
         for i, (h, _) in enumerate(self.sub):
             tree = self.subtree_of[h] if self.subtree_of else 0
             by_tree.setdefault(tree, []).append(i)
+            n_par[h] = n_par.get(h, 0) + 1
         hold_s: Set[int] = set()
         for tr, idxs in by_tree.items():
             rng.shuffle(idxs)
-            hold_s |= set(idxs[: int(len(idxs) * frac)])
+            quota = int(len(idxs) * frac)
+            for i in idxs:
+                if len(hold_s & set(idxs)) >= quota:
+                    break
+                h = self.sub[i][0]
+                if n_par[h] > 1:
+                    hold_s.add(i); n_par[h] -= 1
 
         def pick(lst, held, keep):
             return [x for i, x in enumerate(lst) if (i in held) != keep]

@@ -167,6 +167,17 @@ def main():
                 m.off[ax["role"][:, 0]],
                 m.cen[ax["role"][:, 2]], m.off[ax["role"][:, 2]])
             keep["role"] = _prune_mask(v, args.prune_cap)
+    # v2.1: pruning must never remove a child's last remaining parent edge
+    # (it left 33/78 COCO concepts parentless in geometry_s0)
+    if "sub" in keep:
+        kept = set(int(i) for i in keep["sub"])
+        n_par = {}
+        for i in kept:
+            h = tb.sub[i][0]; n_par[h] = n_par.get(h, 0) + 1
+        for i in range(len(tb.sub)):
+            if i not in kept and n_par.get(tb.sub[i][0], 0) == 0:
+                kept.add(i); n_par[tb.sub[i][0]] = 1
+        keep["sub"] = sorted(kept)
     tb_pruned = TBox(tb.concepts, tb.roles,
                      [tb.sub[i] for i in keep.get("sub", range(len(tb.sub)))],
                      [tb.disj[i] for i in keep.get("disj", range(len(tb.disj)))],

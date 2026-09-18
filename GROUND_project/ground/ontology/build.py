@@ -147,12 +147,21 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
             name = lemma_name(syn)
             freq = vg_counts.get(name, 0) if vg_counts else 1
             depth = min(len(p) for p in paths)
-            cand.append((syn, name, freq, depth))
-    # rank: VG frequency desc, then shallower depth (generic first)
-    cand.sort(key=lambda t: (-t[2], t[3]))
+            # v2.1 sense selection: several synsets share a lemma ("dog" =
+            # canine / fellow / andiron ...). VG frequency is keyed by NAME so
+            # all senses tie, and the old depth tie-break handed the name to
+            # the shallowest, i.e. usually WRONG, sense (dog ⊑ chap, horse ⊑
+            # gymnastic apparatus, bird ⊑ meat). Tie-break by WordNet sense
+            # frequency (tagged lemma counts) and then sense number instead.
+            sense_count = sum(l.count() for l in syn.lemmas())
+            sense_idx = int(syn.name().rsplit(".", 1)[-1])
+            cand.append((syn, name, freq, depth, sense_count, sense_idx))
+    # rank: VG frequency desc, then most frequent sense, then sense number,
+    # then shallower depth
+    cand.sort(key=lambda t: (-t[2], -t[4], t[5], t[3]))
     seen: Set[str] = set()
     chosen = []
-    for syn, name, freq, depth in cand:
+    for syn, name, freq, depth, _, _ in cand:
         if name in seen:
             continue
         seen.add(name)
@@ -170,7 +179,9 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
         for path in syn.hypernym_paths():
             for anc in reversed(path[:-1]):
                 an = lemma_name(anc)
-                if an in c2i and an != name:
+                # v2.1: connect to the in-vocab ancestor only if the concept
+                # carrying that name IS this synset (no cross-sense edges)
+                if an in c2i and an != name and syn_of[an] == anc:
                     sub.add((c2i[name], c2i[an]))
                     break
 
