@@ -124,6 +124,17 @@ class GroundConfig:
     evidence_gamma: float = 0.0      # logit penalty per unit evidence deficit
     evidence_topk: int = 20
     steer: str = "writeback"         # v4.0 POES: writeback (v2/v3) | pullback
+    # v4.0 image ABox + S-CRD (ADR-005 §1, §3); region_router = path to
+    # region_router.pt (dev-selected layer inside); all thresholds from DEV
+    use_abox: bool = False
+    region_router: str = ""
+    abox_tau_e: float = 0.5
+    scrd_tau: float = 0.5            # Eq. 24 visual deficit threshold (entity posterior)
+    scrd_gamma_v: float = 0.0        # Eq. 24 visual penalty weight
+    scrd_gamma_o: float = 0.0        # Eq. 24 ontology (disjointness) penalty weight
+    claim_alpha: float = 0.0         # Eq. 23 yes/no shift strength (0 = off)
+    claim_lambda: float = 1.0        # Eq. 22
+    claim_s0: float = 0.5            # Eq. 23 decision point
 
 
 class GroundQwen(nn.Module):
@@ -207,6 +218,32 @@ class GroundQwen(nn.Module):
             self._evidence_index = first_token_index(self._first_tok, m)
             self._final_norm = self._locate_final_norm()
 
+        # v4.0 image ABox: region-concept router head (E18) applied at prefill
+        self._region_head = None
+        self._region_layer = None
+        self._anc = self._disj_d = None
+        self._claims = None
+        if cfg.use_abox and cfg.anchor_router and cfg.region_router:
+            self._load_region_router(cfg.region_router, hidden, dev)
+            self._anc = tbox.sub_closure()
+            self._disj_d = {}
+            for a_, b_ in tbox.disj_closed():
+                self._disj_d.setdefault(a_, set()).add(b_)
+                self._disj_d.setdefault(b_, set()).add(a_)
+            from ..modules.scrd import ClaimParser
+            from ..eval.extractor import PhraseMatcher
+            from ..modules.evidence import physical_mask
+            self._claims = ClaimParser(PhraseMatcher(tbox.concepts), tbox.concepts,
+                                       MENTION_STOPLIST,
+                                       physical=physical_mask(tbox, stoplist=MENTION_STOPLIST))
+            if self._evidence_index is None:
+                from ..modules.evidence import physical_mask as _pm, first_token_index
+                self._evidence_index = first_token_index(
+                    self._first_tok, _pm(tbox, stoplist=MENTION_STOPLIST))
+            if self._final_norm is None:
+                self._final_norm = self._locate_final_norm()
+            self._yes_ids, self._no_ids = self._yesno_ids(tokenizer)
+
         self._hooks = []
         self._install()
         self._ctx: Dict = {"vis_mask": None, "prefix_concepts": []}
@@ -261,6 +298,57 @@ class GroundQwen(nn.Module):
             for li in self.cfg.evidence_layers:
                 self._hooks.append(layers[li].register_forward_hook(
                     functools.partial(self._evidence_hook, li=li, is_last=(li == last))))
+        self._install_abox_hook(layers)
+
+    def _load_region_router(self, path, hidden, dev):
+        from ..train.region_router import RegionHead
+        blob = torch.load(path, map_location="cpu")
+        L = int(blob["best_layer"])
+        head = RegionHead(hidden, self.manifold.n_concepts, int(blob["rank"]))
+        sd = {k.split(".", 1)[1]: v for k, v in blob["heads"].items() if k.startswith(f"{L}.")}
+        head.load_state_dict(sd)
+        self._region_head = head.to(dev).eval()
+        self._region_layer = L
+        for p_ in self._region_head.parameters():
+            p_.requires_grad_(False)
+
+    @staticmethod
+    def _yesno_ids(tok):
+        yes, no = set(), set()
+        for w in ("Yes", " Yes", "yes", " yes", "YES"):
+            t = tok.encode(w, add_special_tokens=False)
+            if len(t) == 1: yes.add(t[0])
+        for w in ("No", " No", "no", " no", "NO"):
+            t = tok.encode(w, add_special_tokens=False)
+            if len(t) == 1: no.add(t[0])
+        return sorted(yes), sorted(no)
+
+    def _abox_hook(self, module, inputs, output):
+        """v4.0: at prefill, region posteriors on the visual cells → ABox."""
+        if self.training:
+            return None
+        vm = self._ctx.get("vis_mask")
+        hs = output[0] if isinstance(output, tuple) else output
+        if vm is None or hs is None or hs.dim() != 3 \
+                or vm.shape[1] != hs.shape[1] or not bool(vm[0].any()):
+            return None
+        thw = self._ctx.get("grid_thw")
+        if thw is None:
+            return None
+        gh, gw = int(thw[1]) // 2, int(thw[2]) // 2
+        with torch.no_grad():
+            hv = self._final_norm(hs[0][vm[0]]).float()
+            if hv.shape[0] != gh * gw:
+                return None
+            lg, nl = self._region_head(hv, self.omp.router.anchor)
+            from ..modules.abox import build_abox
+            self._ctx["abox"] = build_abox(torch.sigmoid(lg), torch.sigmoid(nl), gh, gw,
+                                           self._anc, self._disj_d, tau_e=self.cfg.abox_tau_e)
+        return None
+
+    def _install_abox_hook(self, layers):
+        if self._region_head is not None:
+            self._hooks.append(layers[self._region_layer].register_forward_hook(self._abox_hook))
 
     def _locate_final_norm(self):
         for path in ("model.language_model.norm", "model.norm",
@@ -552,6 +640,7 @@ class GroundQwen(nn.Module):
         self._ctx["vis_mask"] = input_ids == self.image_token_id
         self._ctx.pop("vg_img", None)   # VGC: drop any prior image summary
         self._ctx.pop("vis_evidence", None)   # v3.6: per-image cache
+        self._ctx.pop("abox", None)           # v4.0: per-image ABox
         self._ev_cap = {}
 
     def forward(self, **batch):
@@ -571,7 +660,37 @@ class GroundQwen(nn.Module):
             # token; runs before CRD so the prefix is current for Eq. (17)
             self._ctx.pop("pending_assert", None)
             lp = [AssertConfirm(self)] + (lp or [])
-        if self._evidence_index is not None and self.cfg.evidence_gamma > 0:
+        if self._region_head is not None:
+            thw = inputs.get("image_grid_thw")
+            self._ctx["grid_thw"] = thw[0].tolist() if thw is not None else None
+            from ..modules.scrd import SpanCRD, YesNoShift, claim_score
+            procs = []
+            if self.cfg.scrd_gamma_v > 0 or self.cfg.scrd_gamma_o > 0:
+                self._scrd = SpanCRD(self, self._disj_d, self._anc, self.cfg.scrd_tau,
+                                     self.cfg.scrd_gamma_v, self.cfg.scrd_gamma_o,
+                                     self.cfg.evidence_topk)
+                procs.append(self._scrd)
+            prompt = self._ctx.get("prompt")
+            if self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):
+                cids = self._claims.concepts(prompt)
+                if cids:
+                    # the ABox is built during the prefill forward, which happens
+                    # inside backbone.generate — so the shift is resolved lazily
+                    gm = self
+                    class _LazyYesNo(LogitsProcessor):
+                        def __init__(s_): s_.inner = None
+                        def __call__(s_, ids, scores):
+                            if s_.inner is None:
+                                sc = claim_score(gm._ctx.get("abox"), cids[-1], gm._disj_d,
+                                                 gm.cfg.claim_lambda)
+                                s_.inner = YesNoShift(gm._yes_ids, gm._no_ids,
+                                                      sc if sc is not None else gm.cfg.claim_s0,
+                                                      gm.cfg.claim_alpha, gm.cfg.claim_s0)
+                                gm._ctx["claim_score"] = sc
+                            return s_.inner(ids, scores)
+                    procs.append(_LazyYesNo())
+            lp = (lp or []) + procs
+        elif self._evidence_index is not None and self.cfg.evidence_gamma > 0:
             from ..modules.evidence import EvidenceBrake
             self._brake = EvidenceBrake(self, self.cfg.evidence_tau,
                                         self.cfg.evidence_gamma,
@@ -589,6 +708,28 @@ class GroundQwen(nn.Module):
                 params += list(mod.parameters())
         params += [p for p in self.backbone.parameters() if p.requires_grad]
         return params
+
+
+def _abox_cfg(env: dict, train_cfg: dict) -> dict:
+    out = {}
+    rr = env.get("GROUND_ABOX") or train_cfg.get("region_router")
+    if rr:
+        out.update(use_abox=True, region_router=str(rr))
+    if env.get("GROUND_SCRD"):
+        t, gv, go = (float(x) for x in env["GROUND_SCRD"].split(","))
+        out.update(scrd_tau=t, scrd_gamma_v=gv, scrd_gamma_o=go)
+    else:
+        for k in ("scrd_tau", "scrd_gamma_v", "scrd_gamma_o"):
+            if k in train_cfg: out[k] = float(train_cfg[k])
+    if env.get("GROUND_CLAIM"):
+        a, l, s0 = (float(x) for x in env["GROUND_CLAIM"].split(","))
+        out.update(claim_alpha=a, claim_lambda=l, claim_s0=s0)
+    else:
+        for k in ("claim_alpha", "claim_lambda", "claim_s0"):
+            if k in train_cfg: out[k] = float(train_cfg[k])
+    if env.get("GROUND_ABOX_TAU"):
+        out["abox_tau_e"] = float(env["GROUND_ABOX_TAU"])
+    return out
 
 
 def _evidence_cfg(env: Optional[str], train_cfg: dict) -> dict:
@@ -666,7 +807,10 @@ class GroundEval:
                 else "scene")),
             # v3.6 evidence brake: GROUND_EVIDENCE="tau,gamma[,topk]" enables it
             # on any anchored checkpoint (dev sweeps); else the trained cfg
-            **_evidence_cfg(_env.get("GROUND_EVIDENCE"), train_cfg))
+            **_evidence_cfg(_env.get("GROUND_EVIDENCE"), train_cfg),
+            # v4.0 ABox / S-CRD / claims: GROUND_ABOX=<region_router.pt>,
+            # GROUND_SCRD="tau,gamma_v,gamma_o", GROUND_CLAIM="alpha,lambda,s0"
+            **_abox_cfg(_env, train_cfg))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
         base = VLM(self.backbone_name, device=device)
         if train_cfg.get("init_lora"):
@@ -752,6 +896,7 @@ class GroundEval:
                 msgs, tokenize=False, add_generation_prompt=True)
             inputs = self.processor(images=image.convert("RGB"), text=text,
                                     return_tensors="pt").to(self.device)
+        self.gm._ctx["prompt"] = prompt          # v4.0 claim parsing
         out = self.gm.generate(max_new_tokens=max_new_tokens, **inputs)
         new = out[0, inputs["input_ids"].shape[1]:]
         return self.tok.decode(new, skip_special_tokens=True).strip()
