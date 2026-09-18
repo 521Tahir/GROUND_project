@@ -145,15 +145,18 @@ def build_abox(probs: torch.Tensor, null_prob: torch.Tensor, gh: int, gw: int,
     return ab
 
 
-def entity_conflicts(ab: ImageABox, cid: int, k: int, disj: Dict[int, Set[int]]) -> float:
+def entity_conflicts(ab: ImageABox, cid: int, k: int, disj: Dict[int, Set[int]],
+                     min_q: float = 0.2) -> float:
     """Ontology energy of asserting C(e_k) given what e_k already is: the
-    evidence mass of concepts declared disjoint with C on that entity."""
+    evidence mass of concepts declared disjoint with C on that entity.
+    Posterior mass below `min_q` is the router's background floor, not
+    evidence, and is ignored."""
     e = ab.entities[k]
     if e.q is None:
         return 0.0
     tot = 0.0
     for d in disj.get(cid, set()):
         i = ab.pos.get(d)
-        if i is not None:
+        if i is not None and float(e.q[i]) >= min_q:
             tot += float(e.q[i])
     return tot

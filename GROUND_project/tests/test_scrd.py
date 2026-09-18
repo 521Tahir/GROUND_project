@@ -1,0 +1,71 @@
+"""v4.0 S-CRD (ADR-005 §3): existence claims read the ABox (Eq. 22–23);
+span penalties suppress unevidenced and entity-inconsistent object names
+(Eq. 24) and leave everything else untouched."""
+import torch
+
+from ground.modules.abox import build_abox
+from ground.modules.scrd import ClaimParser, SpanCRD, YesNoShift, claim_score
+
+N = 10
+ANC = {3: {1, 0}, 1: {0}, 5: {4}}
+DISJ = {1: {4, 5}, 4: {1, 3}, 3: {4, 5}, 5: {1, 3}}
+
+
+def _abox():
+    gh, gw = 3, 4
+    probs = torch.full((gh * gw, N), 0.05); null = torch.full((gh * gw,), 0.9)
+    for c in (0, 1, 4, 5):
+        probs[c, 3] = 0.8; null[c] = 0.1          # one entity: concept 3 (dog)
+    return build_abox(probs, null, gh, gw, ANC, DISJ, tau_e=0.5, min_cells=2)
+
+
+class _Matcher:
+    def __init__(self, names): self.names = names
+    def find(self, words):
+        return [(i, i, self.names.index(w)) for i, w in enumerate(words) if w in self.names]
+
+
+def test_claim_parser_and_score():
+    names = ["animal", "canine", "x", "dog", "vehicle", "car", "y", "z", "image", "there"]
+    cp = ClaimParser(_Matcher(names), names, stoplist=set())
+    assert cp.is_yesno("Is there a dog in the image?")
+    assert not cp.is_yesno("Describe the image.")
+    assert cp.concepts("Is there a dog in the image?") == [3]
+    ab = _abox()
+    s_dog = claim_score(ab, 3, DISJ); s_animal = claim_score(ab, 0, DISJ)
+    s_car = claim_score(ab, 5, DISJ)
+    assert s_dog > 0.7 and s_animal >= s_dog          # lifted evidence
+    assert s_car < s_dog and s_car < 0.2               # unevidenced + disjoint with the dog
+    assert claim_score(None, 3, DISJ) is None
+
+
+def test_yes_no_shift_fires_once():
+    sh = YesNoShift(yes_ids=[1], no_ids=[2], s=0.9, alpha=2.0, s0=0.5)
+    sc = torch.zeros(1, 4)
+    out = sh(None, sc.clone())
+    assert abs(float(out[0, 1]) - 0.8) < 1e-6 and abs(float(out[0, 2]) + 0.8) < 1e-6
+    out2 = sh(None, sc.clone())
+    assert torch.equal(out2, sc)                        # first token only
+
+
+class _GM:
+    def __init__(self, ab, index, cur=None):
+        self._ctx = {"abox": ab}; self._evidence_index = index
+        class _C: pass
+        self.crd = _C(); self.crd._cur_concept = cur
+
+
+def test_span_penalty_targets_unevidenced_and_disjoint_only():
+    ab = _abox()
+    # tokens: 11 → concept 3 (dog, evidenced), 12 → 5 (car, unevidenced & disjoint),
+    # 13 → 0 (animal, lifted), 14 → non-object
+    index = {11: torch.tensor([3]), 12: torch.tensor([5]), 13: torch.tensor([0])}
+    sc = torch.zeros(1, 16); sc[0, [11, 12, 13, 14]] = 5.0
+    # no entity in scope → image-level evidence only
+    out = SpanCRD(_GM(ab, index, cur=None), DISJ, ANC, tau=0.5, gamma_v=2.0, gamma_o=1.0)(None, sc.clone())
+    assert float(out[0, 11]) == 5.0 and float(out[0, 13]) == 5.0 and float(out[0, 14]) == 5.0
+    assert float(out[0, 12]) < 5.0 - 0.8                  # deficit ≥ 0.45 → −0.9
+    # dog entity in scope → re-typing it as a car also pays the disjointness mass
+    out2 = SpanCRD(_GM(ab, index, cur=3), DISJ, ANC, tau=0.5, gamma_v=2.0, gamma_o=1.0)(None, sc.clone())
+    assert float(out2[0, 12]) < float(out[0, 12])
+    assert float(out2[0, 11]) == 5.0
