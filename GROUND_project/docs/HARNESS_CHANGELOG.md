@@ -214,3 +214,10 @@ the gap affects no within-study comparison.
   POES η₀) is made here; COCO-val (POPE/CHAIR/AMBER pool) is evaluated once, at the end.
   The v3.6 evidence-brake layer selection that used POPE test items is retired
   (METHODOLOGY 3.7.0). Baselines are unaffected (they are never run on the dev splits).
+
+## 2026-09-18 (3) — Certificate: visual-evidence condition
+- `certify.py` reads cert pairs `(x, cid, ê)`; when the model attaches entity-level
+  evidence ê (only with an image ABox, v4.0), an assertion is certified only if the
+  local exact check passes AND ê ≥ `--tau-evidence` (default 0.5; recorded in metrics).
+  Pairs without ê (v2/v3 checkpoints) are unaffected. Strictly stricter; CCR was 0.0
+  for every row when added. GROUND-only metric, no baseline re-run.

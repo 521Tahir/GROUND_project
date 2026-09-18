@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--exp", default="E05")
     ap.add_argument("--margin", type=float, default=0.05)
+    ap.add_argument("--tau-evidence", type=float, default=0.5,
+                    help="v4.0: minimum entity-level visual evidence for a certified assertion")
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--device", default="cuda:0")
     args = ap.parse_args()
@@ -74,8 +76,15 @@ def main():
             except Exception:
                 cap = ""
             pairs = model.gm._ctx.get("cert_pairs", [])
-            per_step = [cert.certify_point(x.to(args.device), c)
-                        for x, c in pairs]
+            # v4.0: (x, cid[, ê]) — visual evidence ê ≥ --tau-evidence is the
+            # certificate's second condition when an ABox produced it
+            per_step = []
+            for pr in pairs:
+                x, c = pr[0], pr[1]; ev = pr[2] if len(pr) > 2 else None
+                ok = cert.certify_point(x.to(args.device), c)
+                if ok and ev is not None and ev < args.tau_evidence:
+                    ok = False
+                per_step.append(bool(ok))
             certified = bool(per_step) and all(per_step)
             flags.append(certified)
             step_rates.append(sum(per_step) / max(len(per_step), 1))
@@ -93,7 +102,7 @@ def main():
                "ccr_assertion": ccr_assertion(per_assert),
                "n_assertions": sum(len(p) for p in per_assert),
                "mean_step_pass_rate": sum(step_rates) / max(len(step_rates), 1),
-               "margin": args.margin, "n": len(ann)}
+               "margin": args.margin, "tau_evidence": args.tau_evidence, "n": len(ann)}
     manifest = {
         "run_id": run_id, "exp": args.exp, "model": args.method_name,
         "model_source": args.model, "benchmark": "certify",

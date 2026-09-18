@@ -64,7 +64,17 @@ class AssertConfirm(LogitsProcessor):
                         gm._push_prefix_concept(cid)
                         gm.crd.note_routed(cid, True)
                     if x is not None:
-                        gm._ctx.setdefault("cert_pairs", []).append((x, cid))
+                        # v4.0: carry the entity-level visual evidence of the
+                        # assertion (None without an ABox) — the certificate's
+                        # second condition (METHODOLOGY §7, ADR-005 §3)
+                        ab = gm._ctx.get("abox"); ev = None
+                        if ab is not None and ab.evidence is not None:
+                            ev = ab.e_hat(cid, 0.0)
+                            crd = gm.crd; cur = getattr(crd, "_cur_concept", None)
+                            if cur is not None and cur >= 0 and ab.entities:
+                                k = max(ab.entities, key=lambda e: ab.entity_evidence(cur, e.id)).id
+                                ev = max(ev, ab.entity_evidence(cid, k))
+                        gm._ctx.setdefault("cert_pairs", []).append((x, cid, ev))
                 # mismatch (or completed) → drop
             self.pending = keep
         pa = gm._ctx.pop("pending_assert", None)
