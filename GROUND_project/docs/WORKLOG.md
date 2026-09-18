@@ -585,3 +585,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   checkpoints are the official seeds if the mechanism gate passes and are discarded
   otherwise. v2.0 CHAIR-dev reference (n=200): real .325/.182, shuffled .325/.169, LAR2
   .320/.162, ~2.6 obj/caption — S-CRD at γ_v=2 did not move CHAIR on the broken ontology.
+- 11:25 E19 v2.1 landed (gx21_s0 / gx21_shuffled_s0, 752 steps, 0 OOM-skips). Two
+  scheduling defects fixed: the gate tag did not strip `gx21_` (shuffled gate skipped as a
+  duplicate → tags now checkpoint-unique, commit 822ede9), and seeds 3–4 had taken the freed
+  cards (trainings are exclusive → the gate could not be placed) → stopped and re-queued at
+  P2 behind the gate. Gates queued: real (GXpresgx0…) and shuffled (GXpresgx21shuffled0…):
+  presence_dev n=600, captions dev n=200, gqa_dev n=500, mmmu n=300, certify n=100, AIS
+  zebra ⊑ animal → vehicle; identical env (zero-shot router, SCRD 0.5,2,1, CLAIM 2,1,0.5).
