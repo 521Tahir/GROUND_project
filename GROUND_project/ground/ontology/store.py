@@ -128,20 +128,26 @@ class TBox:
         # vehicle, leaving them with no ancestry at all.
         by_tree: Dict[int, List[int]] = {}
         n_par: Dict[int, int] = {}
-        for i, (h, _) in enumerate(self.sub):
+        has_child: Set[int] = set()
+        for i, (h, p) in enumerate(self.sub):
             tree = self.subtree_of[h] if self.subtree_of else 0
             by_tree.setdefault(tree, []).append(i)
             n_par[h] = n_par.get(h, 0) + 1
+            has_child.add(p)
+        # only LEAF children with ≥2 parents are eligible: holding out an
+        # internal edge (wheeled vehicle ⊑ vehicle) keeps every child connected
+        # but cuts a whole subtree off its sortal root
         hold_s: Set[int] = set()
         for tr, idxs in by_tree.items():
             rng.shuffle(idxs)
             quota = int(len(idxs) * frac)
+            taken = 0
             for i in idxs:
-                if len(hold_s & set(idxs)) >= quota:
+                if taken >= quota:
                     break
                 h = self.sub[i][0]
-                if n_par[h] > 1:
-                    hold_s.add(i); n_par[h] -= 1
+                if n_par[h] > 1 and h not in has_child:
+                    hold_s.add(i); n_par[h] -= 1; taken += 1
 
         def pick(lst, held, keep):
             return [x for i, x in enumerate(lst) if (i in held) != keep]
