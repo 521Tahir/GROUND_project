@@ -433,6 +433,21 @@ class GroundQwen(nn.Module):
         try:
             vg = self._vg_disagreement(hs) \
                 if getattr(self.omp, "caoc_mode", "conf") == "vgdis" else None
+            # v4.0 POES visual gate g_vis (Eq. 12′): tokens whose routed concept
+            # the image ABox evidences are steered more; without an ABox the
+            # gate is identity. Computed from the router's top-1 of THIS pass.
+            self.omp._ctx_gate = None
+            ab = self._ctx.get("abox") if not self.training else None
+            if ab is not None and ab.evidence is not None and ab.entities \
+                    and getattr(self.omp, "steer", "writeback") == "pullback":
+                with torch.no_grad():
+                    ids1, _ = self.omp.router(hs.float())
+                    c1 = ids1[..., 0]                                  # [B,T]
+                    g = torch.full(c1.shape, 0.5, device=hs.device)
+                    for b in range(c1.shape[0]):
+                        for t in range(c1.shape[1]):
+                            g[b, t] = 0.5 + 0.5 * ab.e_hat(int(c1[b, t]), 0.0)
+                    self.omp._ctx_gate = g
             h_out, aux = self.omp(hs, vg_disagree=vg)
             # prefix concepts for CRD: top-1 routed concept of the last pos
             self._ctx["last_top1"] = aux["ids"][..., -1, 0]
@@ -508,6 +523,27 @@ class GroundQwen(nn.Module):
             if rp is not None:          # v3.3 LAR: abstained text tokens
                 w_t = w_t * rp.unsqueeze(-1).to(w_t.dtype)   # inject no bias
             ids_v, w_v = self.vis_router(hs)
+            # v4.0 entity-aware AGCA (ADR-005 §3): when the image ABox exists
+            # at this layer (AGCA layers placed after the region layer), the
+            # visual keys carry their ENTITY's lifted posterior over T_I
+            # instead of the unsupervised vis_router top-m; background cells
+            # carry no concept (weight 0 → no bias).
+            ab = self._ctx.get("abox") if not self.training else None
+            if ab is not None and ab.entities and hs.shape[0] == 1:
+                m_ = ids_v.shape[-1]
+                ids_e = torch.zeros_like(ids_v); w_e = torch.zeros_like(w_v)
+                vpos = vm[0].nonzero().squeeze(-1)
+                loc = torch.tensor(ab.local, device=hs.device)
+                for e in ab.entities:
+                    if e.q is None:
+                        continue
+                    top = e.q.topk(min(m_, e.q.numel()))
+                    cid = loc[top.indices]; wt = top.values.to(w_v.dtype)
+                    for c in e.cells:
+                        if c < vpos.numel():
+                            ids_e[0, vpos[c], :cid.numel()] = cid
+                            w_e[0, vpos[c], :wt.numel()] = wt
+                ids_v, w_v = ids_e, w_e
             bias_full = torch.zeros(hs.shape[0], hs.shape[1], hs.shape[1],
                                     device=hs.device, dtype=hs.dtype)
             for b in range(hs.shape[0]):
@@ -800,6 +836,8 @@ class GroundEval:
             anchor_router=bool(train_cfg.get("anchor_router", False)),
             router_rank=int(train_cfg.get("router_rank", 64)),
             steer=str(train_cfg.get("steer", "writeback")),
+            agca_layers=tuple(int(x) for x in str(train_cfg.get(
+                "agca_layers", "10,14,18")).split(",")),
             # v3.4: legacy rows keep scene scope; LAR checkpoints (real
             # prefix concepts) use entity scope unless the cfg says otherwise
             crd_scope=str(train_cfg.get(
