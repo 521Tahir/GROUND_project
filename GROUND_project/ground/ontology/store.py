@@ -98,7 +98,22 @@ class TBox:
         for i in reversed(bad):
             del self.disj[i]
         self.meta["dropped_inconsistent_disj"] = len(bad)
-        return {"dropped_disj": len(bad),
+        # v2.1.1: a declared A ⊥ B is also inconsistent when some concept
+        # inherits from BOTH (multi-parent WordNet nodes: sky, grass, building
+        # became unsatisfiable on T-Box v2.1). Drop such axioms — an
+        # unsatisfiable concept refutes every certificate and every claim.
+        below = {}
+        for c, ups in clo.items():
+            for u in ups:
+                below.setdefault(u, set()).add(c)
+        bad2 = []
+        for i, (a, b) in enumerate(self.disj):
+            if (below.get(a, set()) | {a}) & (below.get(b, set()) | {b}):
+                bad2.append(i)
+        for i in reversed(bad2):
+            del self.disj[i]
+        self.meta["dropped_unsat_disj"] = len(bad2)
+        return {"dropped_disj": len(bad), "dropped_unsat_disj": len(bad2),
                 "sub": len(self.sub), "disj": len(self.disj),
                 "role": len(self.role_ax)}
 
@@ -141,10 +156,16 @@ class TBox:
         # pass 1: leaf children with ≥2 parents; pass 2 (only if pass 1 held
         # nothing): any child with ≥2 parents; pass 3 (pure trees, tests):
         # single-parent LEAVES — disconnecting a leaf is the least harmful cut
+        # v2.2 (tree T-Box, no multi-parent edges): pass 3 holds out single-
+        # parent LEAF edges at a quarter of the fraction and never a concept in
+        # the visual vocabulary (concepts are ranked by VG frequency; the first
+        # 5,000 are protected) — a leaf holdout disconnects the leaf, and the
+        # benchmarks' object concepts must keep their ancestry.
+        protect = set(range(min(len(self.concepts), 5000)))
         for mode in ("leaf_multi", "multi", "leaf_single"):
             for tr, idxs in by_tree.items():
                 rng.shuffle(idxs)
-                quota = int(len(idxs) * frac)
+                quota = int(len(idxs) * (frac / 4 if mode == "leaf_single" else frac))
                 taken = len(hold_s & set(idxs))
                 for i in idxs:
                     if taken >= quota:
@@ -152,7 +173,7 @@ class TBox:
                     h = self.sub[i][0]
                     ok = ((mode == "leaf_multi" and n_par[h] > 1 and h not in has_child) or
                           (mode == "multi" and n_par[h] > 1) or
-                          (mode == "leaf_single" and h not in has_child))
+                          (mode == "leaf_single" and h not in has_child and h not in protect))
                     if ok:
                         hold_s.add(i); n_par[h] -= 1; taken += 1
             if hold_s:

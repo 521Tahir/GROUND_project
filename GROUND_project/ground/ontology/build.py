@@ -176,7 +176,12 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
     #    to the nearest in-vocab ancestor)
     sub: Set[Tuple[int, int]] = set()
     for name, syn in syn_of.items():
-        for path in syn.hypernym_paths():
+        # v2.2: ONE edge per synset, from its primary hypernym path (WordNet's
+        # first). Adding an edge per path made multi-inheritance nodes (sky,
+        # grass, building, person) inherit from two declared-disjoint sortal
+        # roots: 11,148/30,000 concepts were unsatisfiable on v2.1. A tree
+        # keeps sortal disjointness consistent by construction.
+        for path in syn.hypernym_paths()[:1]:
             for anc in reversed(path[:-1]):
                 an = lemma_name(anc)
                 # v2.1: connect to the in-vocab ancestor only if the concept
