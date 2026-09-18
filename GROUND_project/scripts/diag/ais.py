@@ -46,14 +46,13 @@ def swap_logic(gm, tb: TBox):
     if gm.omp is not None:
         gm.omp.index = gm.axiom_index
     gm.tbox = tb
+    from ground.ontology.disjoint import DisjointOracle
+    oracle = DisjointOracle(tb, dev)
     if getattr(gm, "_anc", None) is not None:
-        gm._anc = tb.sub_closure()
-        gm._disj_d = {}
-        for a, b in tb.disj_closed():
-            gm._disj_d.setdefault(a, set()).add(b); gm._disj_d.setdefault(b, set()).add(a)
+        gm._anc = tb.sub_closure(); gm._disj_d = oracle
+    gm._disj_oracle = oracle
     if getattr(gm, "agca", None) is not None:
-        from ground.modules.agca import DisjointIndex
-        gm.agca.disj = DisjointIndex.from_tbox(tb, dev)
+        gm.agca.disj = oracle
 
 
 def main():

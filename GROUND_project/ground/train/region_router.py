@@ -93,9 +93,8 @@ def main():
     tb = TBox.load(args.geometry + "/tbox_train_pruned.json")
     names = tb.concepts; N = len(names)
     anc = tb.sub_closure()
-    disj = {}
-    for a, b in tb.disj_closed():
-        disj.setdefault(a, set()).add(b); disj.setdefault(b, set()).add(a)
+    from ground.ontology.disjoint import DisjointOracle
+    oracle = DisjointOracle(tb)                      # v4.1.1 implicit Disj*
     vlm = VLM("qwen2_5_vl_7b", device=args.device)
     model, proc, tok = vlm.model, vlm.processor, vlm.tok
     for p in model.parameters():
@@ -211,7 +210,10 @@ def main():
                 pos.add(c); pos |= anc.get(c, set())
             hard = set()
             for c in labs[i]:
-                hard |= disj.get(c, set())
+                for A in oracle.up[c]:
+                    for B in oracle.partners.get(A, ()):
+                        bl = oracle.below(B)
+                        hard |= set(random.sample(list(bl), min(8, len(bl))))
             hard = list(hard - pos)
             neg = set(random.sample(range(N), args.neg)) - pos
             if hard:

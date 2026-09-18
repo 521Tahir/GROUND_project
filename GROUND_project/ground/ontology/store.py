@@ -138,16 +138,19 @@ class TBox:
         # internal edge (wheeled vehicle ⊑ vehicle) keeps every child connected
         # but cuts a whole subtree off its sortal root
         hold_s: Set[int] = set()
-        for tr, idxs in by_tree.items():
-            rng.shuffle(idxs)
-            quota = int(len(idxs) * frac)
-            taken = 0
-            for i in idxs:
-                if taken >= quota:
-                    break
-                h = self.sub[i][0]
-                if n_par[h] > 1 and h not in has_child:
-                    hold_s.add(i); n_par[h] -= 1; taken += 1
+        for leaf_only in (True, False):
+            for tr, idxs in by_tree.items():
+                rng.shuffle(idxs)
+                quota = int(len(idxs) * frac)
+                taken = len(hold_s & set(idxs))
+                for i in idxs:
+                    if taken >= quota:
+                        break
+                    h = self.sub[i][0]
+                    if n_par[h] > 1 and (h not in has_child or not leaf_only):
+                        hold_s.add(i); n_par[h] -= 1; taken += 1
+            if hold_s:
+                break          # fallback pass only when no leaf edge qualifies
 
         def pick(lst, held, keep):
             return [x for i, x in enumerate(lst) if (i in held) != keep]

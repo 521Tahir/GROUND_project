@@ -41,8 +41,11 @@ class DisjointIndex:
             self.to(device)
 
     @classmethod
-    def from_tbox(cls, tbox, device=None) -> "DisjointIndex":
-        return cls(tbox.disj_closed(), len(tbox.concepts), device)
+    def from_tbox(cls, tbox, device=None):
+        """v4.1.1: the closed set is implicit (67 M pairs on T-Box v2.1) —
+        returns a DisjointOracle with the same __call__/__len__ interface."""
+        from ..ontology.disjoint import DisjointOracle
+        return DisjointOracle(tbox, device)
 
     def to(self, device):
         self.keys = self.keys.to(device); self.pairs = self.pairs.to(device)
@@ -148,7 +151,10 @@ class ConceptSignatures(nn.Module):
         bias = torch.zeros(n, device=dev, requires_grad=True)
         bias0 = torch.zeros((), device=dev, requires_grad=True)
         opt = torch.optim.Adam([phi, bias, bias0], lr=lr)
-        dpairs = disj.pairs.to(dev) if (disj is not None and len(disj)) else None
+        dpairs = None
+        if disj is not None and len(disj):
+            dpairs = (disj.sample_pairs(65536, device=dev) if hasattr(disj, "sample_pairs")
+                      else disj.pairs.to(dev))
         for _ in range(iters):
             # v3.7: 50% random / 25% axiom-adjacent / 25% declared-disjoint —
             # random pairs almost never hit Disj*, so without explicit

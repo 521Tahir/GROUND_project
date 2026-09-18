@@ -36,11 +36,11 @@ class Certificate:
         self._disj: Dict[int, Set[int]] = {}
         self._sat: Dict[int, bool] = {}
         self._cache: Dict[int, tuple] = {}
+        self._oracle = None
         if self.local:
+            from ..ontology.disjoint import DisjointOracle
             self._anc = tbox.sub_closure()
-            for a, b in tbox.disj_closed():
-                self._disj.setdefault(a, set()).add(b)
-                self._disj.setdefault(b, set()).add(a)
+            self._oracle = DisjointOracle(tbox)      # v4.1.1: implicit Disj*
             self.n_concepts = len(tbox.concepts)
 
     # -- closure ---------------------------------------------------------
@@ -48,18 +48,13 @@ class Certificate:
         return self._anc.get(c, set())
 
     def refuted(self, c: int) -> Set[int]:
-        out: Set[int] = set()
-        for d in self.entailed(c) | {c}:
-            out |= self._disj.get(d, set())
-        return out - {c}
+        return self._oracle.refuted(c) if self._oracle is not None else set()
 
     def satisfiable(self, c: int) -> bool:
         """EL check: C is unsatisfiable iff two of its (reflexive) ancestors
         are declared disjoint."""
         if c not in self._sat:
-            up = self.entailed(c) | {c}
-            self._sat[c] = not any(
-                (self._disj.get(d, set()) & up) for d in up)
+            self._sat[c] = self._oracle.satisfiable(c) if self._oracle is not None else True
         return self._sat[c]
 
     def _ids(self, c: int):

@@ -193,8 +193,9 @@ class GroundQwen(nn.Module):
             # v3.7: closed declared-disjointness index for κ (Suggestion §1);
             # the shuffled/random controls permute the T-Box before this
             # point, so their index is permuted with them
-            from ..modules.agca import DisjointIndex
-            self.agca.disj = DisjointIndex.from_tbox(tbox, dev)
+            from ..ontology.disjoint import DisjointOracle
+            self._disj_oracle = DisjointOracle(tbox, dev)
+            self.agca.disj = self._disj_oracle
             # visual concept posterior head (top-m): routes visual tokens
             from ..modules.router import ConceptRouter
             self.vis_router = ConceptRouter(hidden, manifold.n_concepts,
@@ -236,10 +237,10 @@ class GroundQwen(nn.Module):
         if cfg.use_abox and cfg.anchor_router and cfg.region_router:
             self._load_region_router(cfg.region_router, hidden, dev)
             self._anc = tbox.sub_closure()
-            self._disj_d = {}
-            for a_, b_ in tbox.disj_closed():
-                self._disj_d.setdefault(a_, set()).add(b_)
-                self._disj_d.setdefault(b_, set()).add(a_)
+            if getattr(self, "_disj_oracle", None) is None:
+                from ..ontology.disjoint import DisjointOracle
+                self._disj_oracle = DisjointOracle(tbox, dev)
+            self._disj_d = self._disj_oracle          # v4.1.1 implicit Disj*
             from ..modules.scrd import ClaimParser
             from ..eval.extractor import PhraseMatcher
             from ..modules.evidence import physical_mask
@@ -622,8 +623,10 @@ class GroundQwen(nn.Module):
             buckets = TokenConceptBuckets.build(self.tok, self.tbox.concepts)
             if cache_path:
                 buckets.save(cache_path)
-        disj = torch.tensor(self.tbox.disj_closed() or [[0, 0]])
-        self.crd = BucketedCRD(self.manifold, buckets, disj,
+        if getattr(self, "_disj_oracle", None) is None:
+            from ..ontology.disjoint import DisjointOracle
+            self._disj_oracle = DisjointOracle(self.tbox)
+        self.crd = BucketedCRD(self.manifold, buckets, self._disj_oracle,
                                self.tbox.sub_closure(), beta0=self.cfg.beta0)
         # v3.4: entity-scoped CRD (METHODOLOGY 3.4.0). Boundary tokens end a
         # mention: punctuation, determiners, conjunctions, prepositions.

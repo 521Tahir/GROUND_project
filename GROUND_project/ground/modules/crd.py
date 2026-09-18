@@ -80,9 +80,14 @@ class BucketedCRD(LogitsProcessor):
         # subsumption closure of both endpoints, precomputed offline)
         n = manifold.n_concepts
         self._disj: Dict[int, set] = {}
-        for a, b in disj_pairs.tolist():
-            self._disj.setdefault(a, set()).add(b)
-            self._disj.setdefault(b, set()).add(a)
+        # v4.1.1: an implicit DisjointOracle (67 M closed pairs on T-Box v2.1)
+        # replaces the materialised pair tensor; refuted(p) is cached per concept
+        self._oracle = disj_pairs if hasattr(disj_pairs, "refuted") else None
+        self._ref_cache: Dict[int, set] = {}
+        if self._oracle is None:
+            for a, b in disj_pairs.tolist():
+                self._disj.setdefault(a, set()).add(b)
+                self._disj.setdefault(b, set()).add(a)
         self.prefix_concepts: list = []   # updated externally per step
         self._device_t2c = None
         # v3.4 entity scope: DL disjointness constrains the SAME individual,
@@ -125,6 +130,13 @@ class BucketedCRD(LogitsProcessor):
             return v
         hit: Dict[int, float] = {}
         for p in src:
+            if self._oracle is not None:
+                ref = self._ref_cache.get(p)
+                if ref is None:
+                    ref = self._oracle.refuted(p); self._ref_cache[p] = ref
+                for d in ref:
+                    hit[d] = hit.get(d, 0.0) + 1.0
+                continue
             ancestors = self.sub_closure.get(p, {p}) | {p}
             for anc in ancestors:
                 for d in self._disj.get(anc, ()):  # d and its descendants…

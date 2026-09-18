@@ -123,8 +123,11 @@ def build_abox(probs: torch.Tensor, null_prob: torch.Tensor, gh: int, gw: int,
     local: Set[int] = set()
     for e in ents:
         local.add(e.concept); local |= anc.get(e.concept, set())
-    for c in list(local):
-        local |= disj.get(c, set())
+    if isinstance(disj, dict):                   # small/test T-Boxes: materialised
+        for c in list(local):
+            local |= disj.get(c, set())
+    # with the implicit oracle (v4.1.1) T_I is the ⊑*-closure only; conflicts
+    # are tested against T_I members on demand
     local_l = sorted(local); pos = {c: i for i, c in enumerate(local_l)}
     ab = ImageABox(gh=gh, gw=gw, entities=ents, local=local_l, pos=pos,
                    cell_probs=probs.to(torch.float16))
@@ -172,8 +175,8 @@ def entity_conflicts(ab: ImageABox, cid: int, k: int, disj: Dict[int, Set[int]],
     if e.q is None:
         return 0.0
     tot = 0.0
-    for d in disj.get(cid, set()):
-        i = ab.pos.get(d)
-        if i is not None and float(e.q[i]) >= min_q:
+    members = disj.get(cid, set())               # set (dict) or oracle membership view
+    for d, i in ab.pos.items():
+        if d != cid and float(e.q[i]) >= min_q and d in members:
             tot += float(e.q[i])
     return tot
