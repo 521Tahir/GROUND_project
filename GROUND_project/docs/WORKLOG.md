@@ -547,3 +547,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (zebra ⊑ equine → vehicle) and queries the inferred ancestor; resubmitted (GXais2s00/sh0).
 - Chain 6 waits on the actual run ids (tag 's00' real / 'sh0' shuffled), then runs the
   reasoner check and stops at GATE_COMPLETE for the mechanism decision.
+
+### 2026-09-18 07:05 — ROOT CAUSE: the T-Box had no correct structure for object concepts
+- AIS could not run (zebra ⊑ animal not derivable) → `tbox_sanity.py`: deployed pruned T-Box
+  33/78 COCO concepts parentless, animal reachable from 0/78; full T-Box dog ⊑ chap etc.
+  Three construction defects fixed (METHODOLOGY 4.1.0; commit c4165b1). Rebuild running →
+  `ontology_v21/`; `ont_chain.sh`: sanity → stage-1 (geometry_v21_s0) → E19 v2.1 real +
+  shuffled → gates. The running gate on the old ontology is kept as the "v2.0 T-Box"
+  reference (expected real ≈ shuffled), not as the mechanism verdict.

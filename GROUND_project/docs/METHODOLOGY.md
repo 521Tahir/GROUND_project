@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.0.3
+**Version:** 4.1.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -443,6 +443,26 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.1.0 (2026-09-18) — T-Box v2.1: ontology construction fixes (E01, Suggestion §3/§9)
+- **Finding (`scripts/diag/tbox_sanity.py`, 78 COCO concepts):** in the deployed
+  `geometry_s0/tbox_train_pruned.json` 33/78 have no parent, *animal* is an ancestor of 0/78,
+  *artifact* of 0/78, *physical entity* of 2/78; even `tbox_full.json` reaches *animal* from
+  3/78 (dog ⊑ chap, horse ⊑ gymnastic apparatus, bird ⊑ meat). Three construction defects:
+  (i) `build.py` keyed concepts by lemma string and broke VG-frequency ties by *shallower
+  depth*, handing a name to its shallowest — usually wrong — WordNet sense; (ii) skip-level
+  subsumption connected a concept to whatever synset carried the ancestor's name (cross-sense
+  edges); (iii) the 20% holdout and stage-1's 5% fit-pruning removed children's *last*
+  parent edges, disconnecting leaves (zebra ⊑ ungulate, car ⊑ wheeled vehicle).
+  This is the mechanistic explanation of real ≡ shuffled in every earlier control: the
+  ontology carried no correct structure for the object concepts the benchmarks measure.
+- **Changed (§2):** sense selection breaks VG-frequency ties by WordNet tagged sense
+  frequency, then sense number, then depth; subsumption edges only to the in-vocabulary
+  ancestor whose concept IS that synset; holdout and stage-1 pruning never remove a child's
+  last parent edge. Rebuilt as `data/ontology_v21/`; stage-1 refit as `geometry_v21_s0`.
+  The old files are retained; all GROUND-X rows (E19 onward) use v2.1. Table I statistics
+  are regenerated from the new build; OCR-in/held references for Table V will be re-scored
+  for every method from stored captions under v2.1 (harness note to follow at Table V).
 
 ### 4.0.3 (2026-09-18) — ABox evidence has full concept coverage (integration-smoke fix)
 - **Finding (integration smoke, lar2_s0 + deployed router, 40 DEV images):** entities on
