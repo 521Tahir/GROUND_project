@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.7
+**Version:** 4.1.8
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,15 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.1.8 (2026-09-18) — Claim concept parsed from the question sentence only (bug fix)
+- Deployed claim path parsed the concept from the *full prompt*; the harness instruction
+  suffix ("… using a single word or phrase.") supplied the last match, so every deployed
+  yes/no claim (stage-A shift, dead zone, fused rule, all AIS runs) scored a wrong,
+  image-only concept. The DEV fits (`claim_fusion.py`) parsed the bare question and were
+  correct, which is why deployment never reproduced them (fused .925 vs fitted .944).
+  `ClaimParser.concepts` now parses up to the first `?`. Consequence: the stage-A
+  conclusion "the additive shift hurts at every α" was measured under this bug; the
+  fused rule is kept because it subsumes the shift, not because of that comparison.
 ### 4.1.7 (2026-09-18) — Fused yes/no claim rule (Eq. 23′)
 - Additive shift (Eq. 23) hurt DEV presence accuracy at every α (0.902 → ≤ 0.76 at α = 4);
   replaced by a logistic fusion of the raw LM margin and the ABox claim score, fitted on

@@ -31,6 +31,8 @@ def test_claim_parser_and_score():
     assert cp.is_yesno("Is there a dog in the image?")
     assert not cp.is_yesno("Describe the image.")
     assert cp.concepts("Is there a dog in the image?") == [3]
+    # v4.1.8: the harness instruction suffix must not supply the claimed concept
+    assert cp.concepts("Is there a dog in the image? Answer with a single car or z.") == [3]
     ab = _abox()
     s_dog = claim_score(ab, 3, DISJ); s_animal = claim_score(ab, 0, DISJ)
     s_car = claim_score(ab, 5, DISJ)

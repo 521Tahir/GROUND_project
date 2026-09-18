@@ -48,7 +48,13 @@ class ClaimParser:
         return bool(_YESNO.match(question))
 
     def concepts(self, question: str) -> List[int]:
+        """Concepts of the existence claim. Only the question sentence (up to
+        its '?') is parsed: harness prompts append an instruction suffix
+        ("… using a single word or phrase.") whose words must never become
+        the claimed concept (v4.1.8 fix)."""
         from ..eval.extractor import _norm_words
+        if "?" in question:
+            question = question.split("?", 1)[0]
         words = _norm_words(question)
         out = []
         for _, _, cid in self.matcher.find(words):
