@@ -87,14 +87,18 @@ def main():
     claims = [("dep_old", D), ("dep_new", Dn)] + [("unrelated", u) for u in U]
     suffix = " Answer the question using a single word or phrase."
 
+    probs = {}
+
     def run(tag):
         out = {}
         for r in recs:
             img = Image.open(io.BytesIO(zf.read(f"train2014/{r['file']}"))).convert("RGB")
             for kind, cid in claims:
                 q = f"Is there a {names[cid]} in the image?"
+                gm._ctx.pop("claim_p", None); gm._ctx.pop("claim_evidence", None)
                 ans = model.generate(img, q + suffix, max_new_tokens=4)
                 out[(r["image_id"], kind, cid)] = bool(A.parse_yes_no(ans))
+                probs[(tag, r["image_id"], kind, cid)] = (gm._ctx.get("claim_p"), gm._ctx.get("claim_evidence"))
         return out
 
     base = run("T")
@@ -108,6 +112,15 @@ def main():
         stats[kind] = {"n": len(keys), "changed": ch, "rate": ch / max(len(keys), 1),
                        "yes_before": sum(base[k] for k in keys) / max(len(keys), 1),
                        "yes_after": sum(edit[k] for k in keys) / max(len(keys), 1)}
+        # continuous sensitivity (fused rule only): mean ΔP(yes) and mean Δê on this claim kind
+        dp = [probs[("T'",) + k][0] - probs[("T",) + k][0] for k in keys
+              if probs.get(("T",) + k, (None,))[0] is not None and probs.get(("T'",) + k, (None,))[0] is not None]
+        de = [probs[("T'",) + k][1] - probs[("T",) + k][1] for k in keys
+              if probs.get(("T",) + k, (None, None))[1] is not None and probs.get(("T'",) + k, (None, None))[1] is not None]
+        if dp:
+            stats[kind]["mean_dP_yes"] = sum(dp) / len(dp); stats[kind]["mean_abs_dP_yes"] = sum(abs(x) for x in dp) / len(dp)
+        if de:
+            stats[kind]["mean_d_evidence"] = sum(de) / len(de)
     dep = stats["dep_old"]["changed"] + stats["dep_new"]["changed"]
     allc = sum(v["changed"] for v in stats.values())
     ais = dep / max(allc, 1)

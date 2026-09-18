@@ -752,7 +752,11 @@ class GroundQwen(nn.Module):
                                     from ..modules.scrd import FusedYesNo
                                     s_.inner = FusedYesNo(gm._yes_ids, gm._no_ids, e, a_, b_, c_)
                                 gm._ctx["claim_evidence"] = e
-                            return s_.inner(ids, scores)
+                            out = s_.inner(ids, scores)
+                            p_ = getattr(s_.inner, "p", None)
+                            if p_ is not None:
+                                gm._ctx["claim_p"] = p_; gm._ctx["claim_m"] = s_.inner.m
+                            return out
                     procs.insert(0, _LazyFused())        # reads the raw LM margin (fit-time semantics)
             elif self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):
                 cids = self._claims.concepts(prompt)
