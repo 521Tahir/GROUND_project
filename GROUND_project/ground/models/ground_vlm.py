@@ -248,7 +248,8 @@ class GroundQwen(nn.Module):
             from ..modules.evidence import physical_mask
             self._claims = ClaimParser(PhraseMatcher(tbox.concepts), tbox.concepts,
                                        MENTION_STOPLIST,
-                                       physical=physical_mask(tbox, stoplist=MENTION_STOPLIST))
+                                       physical=physical_mask(tbox, stoplist=MENTION_STOPLIST,
+                                                              claimable_roots=True))
             if self._evidence_index is None:
                 from ..modules.evidence import physical_mask as _pm, first_token_index
                 self._evidence_index = first_token_index(

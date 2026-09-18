@@ -51,3 +51,13 @@ def test_lens_evidence_shape_and_scale_invariance():
     e2 = lens_evidence([hs * 3.0], vm, norm, anchor, top=4)
     assert torch.allclose(e1, e2, atol=1e-4)     # z-scoring removes token scale
     assert lens_evidence([hs], torch.zeros(T, dtype=torch.bool), norm, anchor) is None
+
+
+def test_claimable_roots_only_for_claims():
+    from ground.ontology.store import TBox
+    from ground.modules.evidence import physical_mask
+    names = ["object", "animal", "dog", "vehicle", "car", "physical entity"]
+    tb = TBox(names, [], [(1, 0), (2, 1), (3, 0), (4, 3), (0, 5)], [], [], [0] * 6, {})
+    brake = physical_mask(tb); claims = physical_mask(tb, claimable_roots=True)
+    assert brake.tolist() == [False, False, True, False, True, False]
+    assert claims.tolist() == [False, True, True, True, True, False]

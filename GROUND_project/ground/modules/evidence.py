@@ -31,16 +31,29 @@ PHYSICAL_ROOTS = ("physical entity", "physical object", "object", "whole",
                   "person", "vehicle", "furniture", "container", "structure")
 
 
+# Roots that are themselves claimable categories ("Is there an animal / a person /
+# food in the image?"): existence claims about them are exactly where the
+# hierarchy lift (§1′) is the mechanism. Excluded from the caption brake
+# (a caption never asserts "physical entity"), included for claims (v4.1.9).
+CLAIMABLE_ROOTS = ("animal", "food", "plant", "person", "vehicle", "furniture",
+                   "container", "structure")
+
+
 def physical_mask(tbox, min_name_chars: int = 3,
-                  stoplist: Optional[Iterable[str]] = None) -> torch.Tensor:
-    """Bool [N]: concepts the brake may act on."""
+                  stoplist: Optional[Iterable[str]] = None,
+                  claimable_roots: bool = False) -> torch.Tensor:
+    """Bool [N]: concepts the brake may act on (claimable_roots=False) or that
+    an existence claim may be about (claimable_roots=True)."""
     names = tbox.concepts
     c2i = {c: i for i, c in enumerate(names)}
     roots = {c2i[r] for r in PHYSICAL_ROOTS if r in c2i}
+    keep = {c2i[r] for r in CLAIMABLE_ROOTS if r in c2i} if claimable_roots else set()
     anc = tbox.sub_closure()                       # concept -> ancestor ids
     stop = set(stoplist or ())
     m = torch.zeros(len(names), dtype=torch.bool)
     for c in range(len(names)):
+        if c in keep:
+            m[c] = True; continue
         if c in roots:
             continue                               # roots themselves are not objects
         if len(names[c]) < min_name_chars or names[c] in stop:

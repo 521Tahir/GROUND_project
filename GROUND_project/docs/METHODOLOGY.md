@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.8
+**Version:** 4.1.9
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,13 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.1.9 (2026-09-18) — Category roots are claimable
+- The claim parser reused the caption-brake physical mask, which excludes its own roots
+  (animal, vehicle, person, food, furniture, …) because a caption never asserts them. That
+  sent every hypernym existence claim — and every POPE/DEV "person" query — to the LM alone,
+  and made the AIS dependent claims ("animal", "vehicle") unscorable by construction.
+  `physical_mask(..., claimable_roots=True)` keeps `CLAIMABLE_ROOTS`; the brake mask is
+  unchanged. Fusion parameters are refitted on DEV with the widened parser.
 ### 4.1.8 (2026-09-18) — Claim concept parsed from the question sentence only (bug fix)
 - Deployed claim path parsed the concept from the *full prompt*; the harness instruction
   suffix ("… using a single word or phrase.") supplied the last match, so every deployed
