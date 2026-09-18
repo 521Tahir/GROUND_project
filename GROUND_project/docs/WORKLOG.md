@@ -716,3 +716,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - Sweep C (presence-dev): η×{0, .5, 1, 2, 4} → .945/.950/.945/.945/.943 — POES inert on
   claims; τ_e=0.5 .945. Sweep B (CHAIR-dev): S-CRD off .360/.183; (0.5,2,1) .345/.170;
   (0.3,2,1) .315/.156; (0.7,2,1) .330/.161. Remaining cells held until the v2.3 gate is placed.
+- 23:35 v2.2 cells: shuffled-L CHAIR-dev .360/.187 vs real .345/.170 (backbone .385/.193) —
+  under the consistent control real also wins on captions. Sweep C POES-off captions
+  (η×0): .295/.151 vs η×1 .345/.170 — steering HURTS open generation at seed 0 (n=200);
+  AGCA λ∈{0,1,2} presence .945/.945/.943 (inert). v2.3 gate gets POES-off caption cells
+  (real, shuffled) and a τ=0.3 S-CRD cell to decide the frozen inference config.
