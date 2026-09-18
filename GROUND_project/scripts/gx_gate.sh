@@ -9,7 +9,7 @@ source "$(dirname "$0")/env.sh"
 cd "$GROUND_ROOT"
 CK=${1:?ckpt}; MN=${2:?method}; S=${3:?seed}; PRIO=${4:-P0}
 M="ground:\$GROUND_CKPT/$CK"; E=GXDEV
-T=$(echo "$CK" | sed 's/^gx_//;s/_s[0-9]*$//'); T=${T:0:2}   # run-id tag: '' real, 'sh' shuffled
+T=$(echo "$CK" | sed -E "s/_s[0-9]+$//;s/_//g")   # run-id tag unique per checkpoint: gx21s0 / gx21shuffled
 # The daemon runs jobs in its own env: embed the ABox router and the gate's fixed
 # S-CRD / claim defaults (identical for real and shuffled) into every command.
 ENV="GROUND_ABOX=${GROUND_ABOX:?set GROUND_ABOX=<region_router.pt>} GROUND_SCRD=${GROUND_SCRD:-0.5,2,1} GROUND_CLAIM=${GROUND_CLAIM:-2,1,0.5}"
