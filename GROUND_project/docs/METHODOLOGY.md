@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.2
+**Version:** 4.1.3
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -443,6 +443,23 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.1.3 (2026-09-18) — T-Box v2.2: primary-path tree; unsatisfiability guard
+- **Finding (v2.1, independent EL reasoner):** 11,148 / 30,000 concepts unsatisfiable
+  (25,599 in the unpruned full T-Box) — the v2.1 builder added a subsumption edge for EVERY
+  WordNet hypernym path, so multi-inheritance nodes (sky, grass, building, person) inherit
+  from two declared-disjoint sortal roots (part ⊥ whole, artifact ⊥ substance, material ⊥
+  fluid, …). An unsatisfiable concept refutes every certificate and claim it touches.
+- **Changed (§2):** one subsumption edge per synset, from its primary hypernym path
+  (WordNet's first) — a tree, so sortal disjointness is consistent by construction;
+  `validate()` additionally drops any declared A ⊥ B that some concept inherits from both
+  sides (safety net; 0 on v2.2); the leaf-edge holdout runs at 5% and never touches the
+  5,000 most VG-frequent concepts (the benchmarks' object vocabulary keeps its ancestry).
+  v2.2 train: 28,457 ⊑ / 3,588 ⊥; held 1,484 ⊑ / 896 ⊥ / 2,319 roles; 0 unsatisfiable;
+  0 certificate/reasoner disagreements (300 sampled); all 78 COCO concepts connected,
+  *animal* reachable from 11, *physical entity* from 77.
+- All GROUND-X rows use v2.2 (`ontology_v22/`, `geometry_v22_s{seed}`); v2.1 artifacts are
+  retained as `ontology_v21/`, `geometry_v21_s*`, `gx21_*` (superseded).
 
 ### 4.1.2 (2026-09-18) — Signed signature factorisation (Eq. 15′) and implicit closed disjointness
 - **Finding:** on T-Box v2.1 the closed disjointness set has 67 M pairs (578 k on v2.0):

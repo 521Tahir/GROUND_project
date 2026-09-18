@@ -592,3 +592,15 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   P2 behind the gate. Gates queued: real (GXpresgx0…) and shuffled (GXpresgx21shuffled0…):
   presence_dev n=600, captions dev n=200, gqa_dev n=500, mmmu n=300, certify n=100, AIS
   zebra ⊑ animal → vehicle; identical env (zero-shot router, SCRD 0.5,2,1, CLAIM 2,1,0.5).
+
+### 2026-09-18 11:45 — v2.1 unsatisfiable (37%); T-Box v2.2 (primary-path tree)
+- Reasoner check on v2.1 pruned: 11,148 unsat concepts (sky, grass, building, head, pole…);
+  culprit axioms: artifact ⊥ substance, material ⊥ fluid, part ⊥ whole … via WordNet
+  multi-inheritance (one ⊑ edge per hypernym path). Fix: primary path only (tree) +
+  unsat-dropping validation + protected leaf holdout (METHODOLOGY 4.1.3, commit d493e18).
+  v2.2 train: 0 unsat, 0 disagreements, COCO all connected.
+- v2.1 pipeline stopped: pending v2.1 gate/seed jobs withdrawn, seed trainings s1/s2 stopped
+  (records in withdrawn_table3/); the four running v2.1 real-gate evals finish as reference.
+  S1v22 queued (front-dated); chain22: stage-1 → E19 v2.2 real+shuffled → gates.
+- Table III ETA shifts by the v2.2 cycle (~+5 h): gate ≈ 17:30, DEV sweeps evening,
+  5-seed official runs overnight, table ≈ 19 Sep morning–midday.
