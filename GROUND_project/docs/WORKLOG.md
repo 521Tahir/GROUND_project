@@ -562,3 +562,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   ≥2 parents after a first draft cut `vehicle` to 2/7 through an internal edge
   (draft kept as `ontology_v21_draft1/`). Stage-1 `geometry_v21_s0` submitted (S1v21,
   front-dated); chain: → E19 v2.1 real/shuffled → gates (+AIS, now derivable).
+- 07:20 Stage-1 v2.1: default 4k steps → fid 0.83 (GATE FAIL, under-trained); 40k steps
+  (10 min) → pre-prune 0.942, post-prune **0.954** (sub .954 / disj .990 / role .881),
+  pruned 54 ⊑ / 39 ⊥ / 464 roles; last-parent protection active. GATE PASSED →
+  `geometry_v21_s0`. Chain submits E19 v2.1 (gx21_s0, gx21_shuffled_s0).

@@ -24,7 +24,7 @@ is not done.
 | E00 | Migrate v1 code to METHODOLOGY v2.0.0 | — | — | P0 | RUNNING | — | | geometry+modules+ontology+stage1 done; models/eval/train-stage2 pending |
 | E00b | Test suite green (incl. R6 gradient tests, leakage, certificate soundness) | — | — | P0 | DONE | E00 | pytest 27 green | R6 catches v1 underflow; certificate agrees with symbolic reasoner on 1k-point sweep |
 | E01 | Ontology compilation, EL validation, 500-pair disjointness audit | Table I | 1 | P0 | DONE | E00 | e01_final rebuild | FINAL: 30k concepts, 31,673 sub / 5,228 disj / 10,353 role (precision filters: wn_related + person-role); pre-screen: both systematic error classes eliminated, est. precision 85–90%, residual gray-zone = broad functional-category siblings (documented; depth-filter remedy prepared if human audit < 0.9) — MANUAL AUDIT PENDING (Tahir) |
-| E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×5 | P0 | DONE | E01 | geometry_s0..s4 | ALL 5 SEEDS GATE PASSED: fid 0.966/0.966/0.967/0.965/0.964 (seed spread ±0.001); prune at cap sub 5.0% / role 5.0%, disj 0.5% |
+| E01b | Stage-1 geometry fit; geometric fidelity ≥ 0.95 gate | Table VIII | 1×5 | P0 | DONE + v2.1 refit geometry_v21_s0 (fid 0.954 post-prune, 40k steps, 54 ⊑ pruned) | E01 | geometry_s0..s4 | ALL 5 SEEDS GATE PASSED: fid 0.966/0.966/0.967/0.965/0.964 (seed spread ±0.001); prune at cap sub 5.0% / role 5.0%, disj 0.5% |
 | **E02** | **Harness validation — reproduce published numbers** | App. A | 5×1 | **P0** | DONE | E00b | E02_* (19 runs) | SIGNED OFF: 15/16 cells within tolerance (4 backbones × 4 benchmarks); GQA split corrected to testdev_balanced mid-E02; 1 accepted deviation (qwen MMMU 52.7 vs 58.6, see HARNESS_CHANGELOG) — harness FROZEN |
 
 > **E02 blocks everything.** The v1 draft reported MMMU 15.6 / 19.5 for LLaVA-1.5 / LLaVA-NeXT,
@@ -42,7 +42,7 @@ is not done.
 
 | E17 | GROUND-X data: COCO-train region labels, grounding dev split (5k), dev queries/captions | — | data | P0 | DONE | — | | ADR-005 |
 | E18 | Region-concept router + entity ABox; DEV AUC gate | Table XV′ | 1×3 | P0 | DONE (zero-shot lens L27, DEV AUC .952; trained .956 within noise → lens deployed) | E17 | | ADR-005 §1 |
-| E19 | POES + entity-aware AGCA + S-CRD stage-2, seed 0 real vs shuffled; go/no-go (b)(d) | — | 2×1 | P0 | RUNNING (GXret0/GXsht0, ETA 05:50) | E18 | | ADR-005 §2–3 |
+| E19 | POES + entity-aware AGCA + S-CRD stage-2, seed 0 real vs shuffled; go/no-go (b)(d) | — | 2×1 | P0 | RUNNING on T-Box v2.1 (gx21_s0 / gx21_shuffled_s0); v2.0 pair kept as broken-ontology reference | E18 | | ADR-005 §2–3 |
 | E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | TODO | E19 | | ADR-005 |
 | E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | BLOCKED_BY_TABLE_III | E20 | | after gate |
 
