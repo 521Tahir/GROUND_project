@@ -604,3 +604,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   S1v22 queued (front-dated); chain22: stage-1 → E19 v2.2 real+shuffled → gates.
 - Table III ETA shifts by the v2.2 cycle (~+5 h): gate ≈ 17:30, DEV sweeps evening,
   5-seed official runs overnight, table ≈ 19 Sep morning–midday.
+- 11:55 E19 v2.2 (GX22ret0 / GX22sht0) training; signature fits 0.130 / 0.133 (r64, 1,500
+  iters; v2.2 sweep: 1,500 → .131, 3,000 → .164, r96/3,000 → .118). Stage-1 v2.2 for seeds
+  1–4 queued; seeds_chain22 trains gx22_s1..s4 (P1) as each fit passes. ETA: E19 v2.2 ~15:15,
+  gates ~17:00, decision ~17:30.
