@@ -182,6 +182,15 @@ def main():
     # ---- train ----
     step, seen = 0, 0
     best = {"auc": -1}
+    if not recs:                         # --n-train 0: zero-shot (anchor lens) DEV reference
+        res = evaluate()
+        for L in layers:
+            print(f"  [dev L{L:02d}] AUC max={res[L]['max']:.3f} top8={res[L]['top8']:.3f} "
+                  f"mean={res[L]['mean']:.3f}", flush=True)
+        Path(args.out).mkdir(parents=True, exist_ok=True)
+        json.dump({"zero_shot": True, "dev": {str(k): v for k, v in res.items()},
+                   "n_dev_images": len(dev_imgs)}, open(Path(args.out) / "dev_metrics.json", "w"), indent=1)
+        print(f"[done] zero-shot {time.time()-t0:.0f}s", flush=True); return
     for rec in recs:
         try:
             hs, gh, gw = visual_states(load_img(rec["file"]))
