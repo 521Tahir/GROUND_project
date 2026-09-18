@@ -221,3 +221,15 @@ the gap affects no within-study comparison.
   local exact check passes AND ê ≥ `--tau-evidence` (default 0.5; recorded in metrics).
   Pairs without ê (v2/v3 checkpoints) are unaffected. Strictly stricter; CCR was 0.0
   for every row when added. GROUND-only metric, no baseline re-run.
+
+## 2026-09-18 — additive DEV benchmark `presence_dev_hyper` (category-level existence claims)
+- Added `presence_dev_hyper` to `ground/eval/datasets.py`: yes/no claims about six
+  category-level concepts (animal, vehicle, food, furniture, appliance, sports equipment)
+  on the held-out COCO-TRAIN grounding DEV images; gold = COCO supercategory of the
+  annotated instances (external standard, independent of our T-Box); 2 present + 2
+  absent per image (`scripts/build_hyper_presence.py`). DEV only; no existing metric,
+  split, prompt or parser changed. Added BEFORE any method was scored on it — motivated
+  by the finding that the deployed T-Box entails the correct visual hypernym for 32% of
+  COCO categories (`scripts/diag/tbox_visual_check.py`), i.e. the hierarchy lift had
+  nothing correct to act on. Any test-set counterpart would be built from COCO-val and
+  registered separately.

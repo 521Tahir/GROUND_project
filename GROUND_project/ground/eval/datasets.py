@@ -68,6 +68,24 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 prompt=q + " Answer the question using a single word or phrase.",
                 kind="yesno", gold=bool(r["gold"]), split_tag="dev"))
 
+    elif name == "presence_dev_hyper":
+        # v4.2.0 hypernym existence DEV set (scripts/build_hyper_presence.py):
+        # category-level claims with COCO-supercategory gold on the same
+        # held-out COCO-TRAIN images; never touches COCO-val.
+        import io, json, os, zipfile
+        from PIL import Image
+        data = Path(os.environ["GROUND_DATA"])
+        rows = [json.loads(l) for l in open(data / "grounding" / "dev_presence_hyper.jsonl")]
+        zf = zipfile.ZipFile(data / "coco" / "train2014.zip")
+        for i in _subset(len(rows), n, seed):
+            r = rows[i]
+            img = Image.open(io.BytesIO(zf.read(f"train2014/{r['file']}"))).convert("RGB")
+            out.append(dict(
+                id=f"presence_dev_hyper/{r['image_id']}/{r['hyper']}", image=img,
+                question=r["question"],
+                prompt=r["question"] + " Answer the question using a single word or phrase.",
+                kind="yesno", gold=bool(r["gold"]), split_tag="dev"))
+
     elif name == "gqa_dev":
         # E10 dev split: complement of every training seed's GQA draw
         # (train_balanced has 72,140 rows; the previous fixed 200k offset

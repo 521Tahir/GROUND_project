@@ -24,6 +24,7 @@ import argparse
 import collections
 import gzip
 import json
+import os
 import random
 import zipfile
 from pathlib import Path
@@ -125,8 +126,14 @@ def load_conceptnet_edges(src_dir: Path, vocab: Set[str]
     return out
 
 
+# v2.3: names whose several WordNet senses share one lemma but are one visual
+# category ("food": nutrient food.n.01 ∪ solid food food.n.02) — the concept
+# accepts hyponyms of every listed sense.
+MERGED_SENSES = {"food": ("food.n.01", "food.n.02")}
+
+
 def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
-          src_dir: Optional[Path] = None, audit_pairs: int = 500
+          src_dir: Optional[Path] = None, sense_map: Optional[str] = None, audit_pairs: int = 500
           ) -> Tuple[TBox, List[Tuple[str, str]]]:
     from nltk.corpus import wordnet as wn
     rng = random.Random(seed)
@@ -137,6 +144,13 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
 
     # -- concept vocabulary: physical-entity nouns, VG-filtered if available
     phys = wn.synset("physical_entity.n.01")
+    # v2.3 forced senses for the benchmark vocabulary (data/coco_wordnet_map.json)
+    forced: Dict[str, "wn.synset"] = {}
+    if sense_map:
+        for nm, sn in json.load(open(sense_map))["map"].items():
+            forced[nm.strip().lower()] = wn.synset(sn)
+    obj_root = wn.synset("object.n.01")
+    food_roots = {wn.synset("food.n.01"), wn.synset("food.n.02")}
     abstract_keep = {wn.synset(s) for s in
                      ("color.n.01", "shape.n.02", "attribute.n.02")}
     cand = []
@@ -155,13 +169,22 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
             # frequency (tagged lemma counts) and then sense number instead.
             sense_count = sum(l.count() for l in syn.lemmas())
             sense_idx = int(syn.name().rsplit(".", 1)[-1])
-            cand.append((syn, name, freq, depth, sense_count, sense_idx))
-    # rank: VG frequency desc, then most frequent sense, then sense number,
-    # then shallower depth
-    cand.sort(key=lambda t: (-t[2], -t[4], t[5], t[3]))
+            # v2.3 visual-sortal preference: a sense that is a physical OBJECT
+            # (or food) outranks a substance/location/abstract sense of the
+            # same name — the vocabulary denotes things that appear in images
+            obj_like = int(obj_root in anc or bool(anc & food_roots))
+            cand.append((syn, name, freq, depth, sense_count, sense_idx, obj_like))
+    # v2.3 forced senses: the benchmark name takes exactly its mapped synset
+    for nm, syn in forced.items():
+        freq = vg_counts.get(nm, 0) if vg_counts else 1
+        cand = [t for t in cand if t[1] != nm]
+        cand.append((syn, nm, freq, 0, 10 ** 9, 0, 1))
+    # rank: VG frequency desc, object-like sense, most frequent sense, sense
+    # number, then shallower depth
+    cand.sort(key=lambda t: (-t[2], -t[6], -t[4], t[5], t[3]))
     seen: Set[str] = set()
     chosen = []
-    for syn, name, freq, depth, _, _ in cand:
+    for syn, name, freq, depth, _, _, _ in cand:
         if name in seen:
             continue
         seen.add(name)
@@ -171,6 +194,10 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
     concepts = [n for _, n in chosen]
     syn_of = {n: s for s, n in chosen}
     c2i = {n: i for i, n in enumerate(concepts)}
+    senses_of = {n: {s} for n, s in syn_of.items()}
+    for n, sns in MERGED_SENSES.items():
+        if n in senses_of:
+            senses_of[n] |= {wn.synset(x) for x in sns}
 
     # -- subsumption from hypernym edges within the vocabulary (skip-level
     #    to the nearest in-vocab ancestor)
@@ -181,12 +208,16 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
         # grass, building, person) inherit from two declared-disjoint sortal
         # roots: 11,148/30,000 concepts were unsatisfiable on v2.1. A tree
         # keeps sortal disjointness consistent by construction.
-        for path in syn.hypernym_paths()[:1]:
+        # v2.3: the DEEPEST hypernym path (WordNet's first path is not the
+        # sortal one: wheeled vehicle → container before → vehicle, dog →
+        # domestic animal before → canine → … → animal)
+        for path in [max(syn.hypernym_paths(), key=len)]:
             for anc in reversed(path[:-1]):
                 an = lemma_name(anc)
                 # v2.1: connect to the in-vocab ancestor only if the concept
-                # carrying that name IS this synset (no cross-sense edges)
-                if an in c2i and an != name and syn_of[an] == anc:
+                # carrying that name IS this synset (no cross-sense edges;
+                # v2.3: or one of its merged senses)
+                if an in c2i and an != name and anc in senses_of[an]:
                     sub.add((c2i[name], c2i[an]))
                     break
 
@@ -302,11 +333,14 @@ def main():
     ap.add_argument("--theta-dj", type=float, default=0.02)
     ap.add_argument("--holdout-frac", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--sense-map", default=os.path.join(os.environ.get("GROUND_ROOT", "."),
+                                                        "data", "coco_wordnet_map.json"))
     args = ap.parse_args()
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     tbox, audit = build(args.n_concepts, args.theta_dj, args.seed,
-                        Path(args.src_dir) if args.src_dir else None)
+                        Path(args.src_dir) if args.src_dir else None,
+                        sense_map=args.sense_map if os.path.exists(args.sense_map) else None)
     counts = tbox.validate()
     train, held = tbox.split_holdout(args.holdout_frac, args.seed)
     tbox.save(out / "tbox_full.json")
