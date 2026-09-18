@@ -608,3 +608,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   iters; v2.2 sweep: 1,500 → .131, 3,000 → .164, r96/3,000 → .118). Stage-1 v2.2 for seeds
   1–4 queued; seeds_chain22 trains gx22_s1..s4 (P1) as each fit passes. ETA: E19 v2.2 ~15:15,
   gates ~17:00, decision ~17:30.
+- 15:25 E19 v2.2 landed (gx22_s0 / gx22_shuffled_s0; 752 steps, 0 OOM-skips). Gate queued
+  for both (presence_dev 600, captions dev 200, gqa_dev 500, mmmu 300, certify 100, AIS
+  zebra→vehicle) + component-activity smoke on gx22_s0 (GXint22). Seeds 1–2 v2.2 training
+  (land ~16:05/16:40); seeds 3–4 re-queued at P2 behind the gate. Decision ≈ 17:00.
