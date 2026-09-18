@@ -145,6 +145,7 @@ class GroundConfig:
     claim_alpha: float = 0.0         # Eq. 23 yes/no shift strength (0 = off)
     claim_lambda: float = 1.0        # Eq. 22
     claim_s0: float = 0.5            # Eq. 23 decision point
+    claim_dead: float = 0.0          # v4.1.5 dead zone |s − s₀| < δ → LM answers alone
 
 
 class GroundQwen(nn.Module):
@@ -746,7 +747,8 @@ class GroundQwen(nn.Module):
                                                  gm.cfg.claim_lambda)
                                 s_.inner = YesNoShift(gm._yes_ids, gm._no_ids,
                                                       sc if sc is not None else gm.cfg.claim_s0,
-                                                      gm.cfg.claim_alpha, gm.cfg.claim_s0)
+                                                      gm.cfg.claim_alpha, gm.cfg.claim_s0,
+                                                      gm.cfg.claim_dead)
                                 gm._ctx["claim_score"] = sc
                             return s_.inner(ids, scores)
                     procs.append(_LazyYesNo())
@@ -783,10 +785,13 @@ def _abox_cfg(env: dict, train_cfg: dict) -> dict:
         for k in ("scrd_tau", "scrd_gamma_v", "scrd_gamma_o"):
             if k in train_cfg: out[k] = float(train_cfg[k])
     if env.get("GROUND_CLAIM"):
-        a, l, s0 = (float(x) for x in env["GROUND_CLAIM"].split(","))
+        parts = [float(x) for x in env["GROUND_CLAIM"].split(",")]
+        a, l, s0 = parts[:3]
         out.update(claim_alpha=a, claim_lambda=l, claim_s0=s0)
+        if len(parts) > 3:
+            out["claim_dead"] = parts[3]
     else:
-        for k in ("claim_alpha", "claim_lambda", "claim_s0"):
+        for k in ("claim_alpha", "claim_lambda", "claim_s0", "claim_dead"):
             if k in train_cfg: out[k] = float(train_cfg[k])
     if env.get("GROUND_ABOX_TAU"):
         out["abox_tau_e"] = float(env["GROUND_ABOX_TAU"])

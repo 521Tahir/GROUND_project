@@ -78,9 +78,13 @@ class YesNoShift(LogitsProcessor):
     """Eq. (23) at the first generated position only."""
 
     def __init__(self, yes_ids: Sequence[int], no_ids: Sequence[int],
-                 s: float, alpha: float, s0: float):
+                 s: float, alpha: float, s0: float, dead: float = 0.0):
         self.yes, self.no = list(yes_ids), list(no_ids)
-        self.delta = float(alpha) * (float(s) - float(s0))
+        # v4.1.5 decisive-claim rule: the ABox overrides the LM only where its
+        # evidence is decisive, |s − s₀| ≥ dead; inside the dead zone the LM
+        # answers alone (δ, α, s₀ from DEV).
+        d = float(s) - float(s0)
+        self.delta = float(alpha) * d if abs(d) >= float(dead) else 0.0
         self.fired = False
 
     def __call__(self, input_ids, scores):
