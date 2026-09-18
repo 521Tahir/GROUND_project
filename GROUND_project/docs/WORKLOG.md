@@ -673,3 +673,27 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - Caption DEV runs cost ~2 h each at two per card; held 9 low-value cells
   (`queue/hold_sweeps/`). Seeds 0–2 retrains queued (out `gx22_s{0,1,2}_ret`), take cards
   5/8 when seeds 3/4 finish (~20:40/21:00).
+
+### 2026-09-18 20:35 — gate (a) failure diagnosed: control too weak + broken hierarchy; v2.3 chain
+- **Fused claim rule deployed correctly** (`GXDEV_ground_gx22_fused4_dev_presence_dev_n600_s0`):
+  real .945/.943 vs backbone .923/.916; but shuffled (old control) .947/.945 → gate (a) FAIL.
+- **Root cause 1 — the E07 control never touched the logic.** `ontology_mode=shuffled`
+  permuted concept↔geometry only; ABox lift, conflicts, S-CRD, fusion, certificate
+  closures and AIS all read the real T-Box. v4.2.0 (17c4c19): consistently shuffled
+  ontology (geometry rows + axioms relabelled with one permutation, train and load).
+  Re-evaluated the v2.2 shuffled checkpoint under it: presence .933/.928 → real beats
+  shuffled by +1.2/+1.5 at seed 0; the ontology-blind pooled lens evidence carries the
+  rest of the gain over the backbone. Remaining shuffled-L cells (hyper, CHAIR-dev,
+  certify, AIS) queued.
+- **Root cause 2 — the T-Box hierarchy was wrong for the visual vocabulary.**
+  `tbox_visual_check.py` (gold = COCO supercategories): v2.2 entails the right category for
+  31.7% of COCO objects. v2.3c (eade123, 54f96e6): 34/39 on the five WordNet-natural
+  hypernyms; EL⊥ reasoner 0 disagreements/0 unsat; 19 sortal-disjointness pairs dropped by
+  validate() to admit multi-parent nodes. Details in METHODOLOGY 4.2.1.
+- **POES is inert on claims**: presence-dev η=0 .945/.944 = η=1 .945/.943 (sweep C).
+- New DEV benchmark `presence_dev_hyper` (six category-level claims, external gold,
+  HARNESS_CHANGELOG 2026-09-18); references for backbone / real / shuffled-L running.
+- v2.3 chain launched (`v23_chain.sh`): stage-1 (40k) → grounding_v23 + router v23
+  calibration → stage-2 real + shuffled (consistent control) → fusion refit → gate (presence,
+  hyper, AIS, certify, CHAIR-dev) for both. Seeds 0–2 v2.2 retrains held
+  (`queue/hold_retrain/`) — superseded by v2.3 if the gate passes.
