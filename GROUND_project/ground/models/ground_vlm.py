@@ -731,7 +731,8 @@ class GroundQwen(nn.Module):
             if self.cfg.scrd_gamma_v > 0 or self.cfg.scrd_gamma_o > 0:
                 self._scrd = SpanCRD(self, self._disj_d, self._anc, self.cfg.scrd_tau,
                                      self.cfg.scrd_gamma_v, self.cfg.scrd_gamma_o,
-                                     self.cfg.evidence_topk)
+                                     self.cfg.evidence_topk,
+                                     skip_ids=list(self._yes_ids) + list(self._no_ids))
                 procs.append(self._scrd)
             prompt = self._ctx.get("prompt")
             if self.cfg.claim_fusion and prompt and self._claims.is_yesno(prompt):
@@ -743,7 +744,8 @@ class GroundQwen(nn.Module):
                         def __call__(s_, ids, scores):
                             if s_.inner is None:
                                 ab = gm._ctx.get("abox")
-                                e = ab.e_hat(cids[-1], 0.0) if (ab is not None and ab.evidence is not None) else None
+                                from ..modules.scrd import claim_score
+                                e = claim_score(ab, cids[-1], gm._disj_d, gm.cfg.claim_lambda)
                                 if e is None:
                                     s_.inner = lambda i, sc: sc         # no ABox → LM alone
                                 else:
@@ -751,7 +753,7 @@ class GroundQwen(nn.Module):
                                     s_.inner = FusedYesNo(gm._yes_ids, gm._no_ids, e, a_, b_, c_)
                                 gm._ctx["claim_evidence"] = e
                             return s_.inner(ids, scores)
-                    procs.append(_LazyFused())
+                    procs.insert(0, _LazyFused())        # reads the raw LM margin (fit-time semantics)
             elif self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):
                 cids = self._claims.concepts(prompt)
                 if cids:
@@ -771,7 +773,9 @@ class GroundQwen(nn.Module):
                                 gm._ctx["claim_score"] = sc
                             return s_.inner(ids, scores)
                     procs.append(_LazyYesNo())
-            lp = (lp or []) + procs
+            fused = [p_ for p_ in procs if p_.__class__.__name__ == "_LazyFused"]
+            rest = [p_ for p_ in procs if p_.__class__.__name__ != "_LazyFused"]
+            lp = fused + (lp or []) + rest
         elif self._evidence_index is not None and self.cfg.evidence_gamma > 0:
             from ..modules.evidence import EvidenceBrake
             self._brake = EvidenceBrake(self, self.cfg.evidence_tau,

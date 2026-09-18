@@ -128,9 +128,11 @@ class SpanCRD(LogitsProcessor):
     asserted in the open mention span, via crd._cur_concept when present)."""
 
     def __init__(self, gm, disj: Dict[int, Set[int]], anc: Dict[int, Set[int]],
-                 tau: float, gamma_v: float, gamma_o: float, topk: int = 20):
+                 tau: float, gamma_v: float, gamma_o: float, topk: int = 20,
+                 skip_ids=()):
         self.gm, self.disj, self.anc = gm, disj, anc
         self.tau, self.gv, self.go, self.topk = float(tau), float(gamma_v), float(gamma_o), int(topk)
+        self.skip = set(int(t) for t in skip_ids)      # yes/no answer tokens are never object names
         self.n_braked = 0
 
     def _entity_in_scope(self, ab: ImageABox) -> Optional[int]:
@@ -154,7 +156,7 @@ class SpanCRD(LogitsProcessor):
         cand = scores[0].topk(min(self.topk, scores.shape[-1])).indices.tolist()
         for t in cand:
             cs = idx.get(t)
-            if cs is None:
+            if cs is None or t in self.skip:
                 continue
             # best-supported concept starting with this token
             if k is None:

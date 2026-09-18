@@ -51,9 +51,14 @@ for k, r in enumerate(recs):
         gm.generate = orig
     ab = gm._ctx.get("abox")
     e = claim_score(ab, cids[-1], gm._disj_d, 0.0) if ab is not None else None
-    rows.append({"m": g.m, "e": e if e is not None else 0.0, "gold": int(bool(r["gold"])), "ans": ans})
+    from ground.modules.abox import entity_conflicts
+    conf = (min(entity_conflicts(ab, cids[-1], x.id, gm._disj_d) for x in ab.entities) if (ab is not None and ab.entities) else 0.0)
+    rows.append({"m": g.m, "e": e if e is not None else 0.0, "conflict": conf, "gold": int(bool(r["gold"])), "ans": ans})
     if k % 100 == 0: print(f"  {k}/{len(recs)} {time.time()-t0:.0f}s", flush=True)
-X = torch.tensor([[r["m"], r["e"]] for r in rows]); y = torch.tensor([r["gold"] for r in rows], dtype=torch.float)
+y = torch.tensor([r["gold"] for r in rows], dtype=torch.float)
+LAMBDAS = (0.0, 0.5, 1.0)
+X_by_lam = {l: torch.tensor([[r["m"], r["e"] - l * r["conflict"]] for r in rows]) for l in LAMBDAS}
+X = X_by_lam[0.0]
 def fit(Xtr, ytr):
     w = torch.zeros(2, requires_grad=True); b = torch.zeros((), requires_grad=True)
     opt = torch.optim.Adam([w, b], lr=0.05)
@@ -65,7 +70,15 @@ def f1(pred, g):
     tp = float((pred & (g == 1)).sum()); fp = float((pred & (g == 0)).sum()); fn = float((~pred & (g == 1)).sum())
     return 2 * tp / max(2 * tp + fp + fn, 1)
 n = len(rows); idx = torch.randperm(n, generator=torch.Generator().manual_seed(0)); folds = [idx[: n // 2], idx[n // 2:]]
-res = {"n": n, "lm_only": {}, "fused": {}, "evidence_only": {}}
+res = {"n": n, "lm_only": {}, "fused": {}, "evidence_only": {}, "fused_by_lambda": {},
+       "n_with_conflict": int(sum(1 for r in rows if r["conflict"] > 0))}
+for l in LAMBDAS:
+    Xl = X_by_lam[l]; af = 0.0; ff = 0.0
+    for tr, te in ((folds[0], folds[1]), (folds[1], folds[0])):
+        w, b = fit(Xl[tr], y[tr]); pf = (Xl[te] @ w + b) > 0; g = y[te] == 1
+        af += float((pf == g).float().mean()) / 2; ff += f1(pf, y[te]) / 2
+    w, b = fit(Xl, y)
+    res["fused_by_lambda"][str(l)] = {"acc": af, "f1": ff, "full_fit": [float(w[0]), float(w[1]), float(b)]}
 acc_lm = acc_f = acc_e = 0.0; f1_lm = f1_f = f1_e = 0.0; params = []
 for tr, te in ((folds[0], folds[1]), (folds[1], folds[0])):
     w, b = fit(X[tr], y[tr]); params.append((w.tolist(), float(b)))
