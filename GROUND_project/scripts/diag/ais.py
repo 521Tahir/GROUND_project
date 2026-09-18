@@ -30,7 +30,10 @@ from ground.ontology.store import TBox
 
 
 def edited_tbox(tb: TBox, c: int, old: int, new: int) -> TBox:
-    sub = [tuple(x) for x in tb.sub if tuple(x) != (c, old)] + [(c, new)]
+    """Rewire C's DIRECT parent edge(s) to `new`. `old` is the dependent
+    ancestor the claims query (it need not be a direct parent: zebra ⊑ animal
+    is inferred through equine ⊑ ... ⊑ animal)."""
+    sub = [tuple(x) for x in tb.sub if tuple(x)[0] != c] + [(c, new)]
     return TBox(list(tb.concepts), list(tb.roles), sub, [tuple(x) for x in tb.disj],
                 [tuple(x) for x in tb.role_ax], list(tb.subtree_of), dict(tb.meta))
 
@@ -68,7 +71,11 @@ def main():
     gm = model.gm; tb = gm.tbox; names = tb.concepts; idx = {n: i for i, n in enumerate(names)}
     C, D, Dn = idx[args.concept], idx[args.old], idx[args.new]
     U = [idx[u] for u in args.unrelated.split(",") if u in idx]
-    assert (C, D) in {tuple(x) for x in tb.sub}, f"{args.concept} ⊑ {args.old} is not an axiom"
+    anc = tb.sub_closure()
+    assert D in anc.get(C, set()), f"{args.old} is not an ancestor of {args.concept}"
+    assert Dn not in anc.get(C, set()), f"{args.new} already subsumes {args.concept}"
+    parents = [names[b] for a, b in map(tuple, tb.sub) if a == C]
+    print(f"[ais] direct parents of {args.concept}: {parents} → rewired to {args.new}", flush=True)
     data = Path(os.environ["GROUND_DATA"])
     cats = json.load(open(data / "grounding" / "categories.json"))
     cat_ids = [int(k) for k, v in cats.items() if v["cid"] == C]
