@@ -514,3 +514,13 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   Loader now reads τ_e from the router's calibration.
 - E19 real/shuffled POES trainings started 02:15 (GPUs 7/8, ETA ~05:40); chain v3 runs the
   integration smoke on lar2_s0 as soon as the router is selected.
+
+### 2026-09-18 04:20 — Integration smoke v1 FAILED → ABox coverage fix (v4.0.3) → retest
+- lar2_s0 + deployed zero-shot router (40 DEV images): entities on 100% of images (22.7/image,
+  T_I ≈ 555 concepts), lift 100%, cert pairs 354/354 with evidence, yes/no acc 0.91 — but
+  claim AUC 0.674 (trained-router twin 0.687) vs router cell AUC 0.95, S-CRD fired 13k×/40
+  captions, and presence_dev n=100 with claim shift α=2 scored acc .900/F1 .889 vs .920/.915
+  without the ABox. Cause: ê(C) undefined (=0) outside T_I. Fix: cell posteriors kept in the
+  ABox, ê falls back to top-8-mean / entity-mean cell posterior (METHODOLOGY 4.0.3, tests).
+- Resubmitted GXint1z + GXintpres1z; chain 5 gates on claim AUC ≥ 0.8, entities ≥ 80%,
+  lift ≥ 99%, evidence on cert pairs, 0 < S-CRD fires < 100/caption.
