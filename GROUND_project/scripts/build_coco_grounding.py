@@ -31,8 +31,8 @@ ALIASES = {"handbag": "bag", "suitcase": "bag", "skis": "ski",
 SKIP = {"traffic light"}          # no T-Box concept; unlabelled rather than mislabelled
 DEV_N, SEED = 5000, 0
 
-data = Path(os.environ["GROUND_DATA"]); out = data / "grounding"; out.mkdir(exist_ok=True)
-tb = TBox.load(os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json")
+data = Path(os.environ["GROUND_DATA"]); out = data / os.environ.get("GROUND_GROUNDING_DIR", "grounding"); out.mkdir(exist_ok=True)
+tb = TBox.load(os.environ.get("GROUND_TBOX", os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json"))
 names = tb.concepts; matcher = PhraseMatcher(names)
 z = zipfile.ZipFile(data / "coco" / "annotations_trainval2014.zip")
 inst = json.loads(z.read("annotations/instances_train2014.json"))

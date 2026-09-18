@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.0
+**Version:** 4.2.1
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,25 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.1 (2026-09-18) — T-Box v2.3: correct hierarchy for the visual vocabulary (E01)
+- Finding (`scripts/diag/tbox_visual_check.py`, external gold = COCO supercategories): the
+  deployed v2.2 T-Box entailed the correct category for 31.7% of COCO objects (dog ⋢
+  animal, car ⋢ vehicle, apple ⋢ food; COCO "mouse" = rodent). The ABox lift — the only
+  place the hierarchy can act on a claim — had nothing correct to act on.
+- v2.3 construction: (i) benchmark senses fixed by a published-style COCO→WordNet 3.0 map
+  plus 30 category anchors (`data/coco_wordnet_map.json`); (ii) among a name's remaining
+  senses, physical-object senses outrank substance/location/abstract ones; (iii) EVERY
+  WordNet hypernym path contributes its nearest in-vocab ancestor (form ∨ function:
+  edible fruit ⊑ fruit ⊓ produce; wheeled vehicle ⊑ container ⊓ vehicle) — v2.2's
+  first-path tree was often the non-sortal path; unsatisfiability from sortal
+  disjointness is resolved by `validate()` (19 declared pairs dropped); (iv) explicit sense
+  merges food.n.01 ∪ food.n.02 and appliance.n.01 ∪ n.02; (v) benchmark names and anchors
+  are protected in every holdout pass. Result: 34/39 on the five WordNet-natural
+  hypernyms (animal 10/10, food 10/10, appliance 4/5, vehicle 6/8, furniture 4/6); the
+  misses are WordNet's own semantics (bus/train = public transport; toilet/sink =
+  plumbing fixture). EL⊥ reasoner: 0 disagreements, 0 unsatisfiable concepts.
+- Everything downstream (geometry, region-router calibration, grounding files, stage-2)
+  is rebuilt on v2.3; v2.2 numbers stay in the WORKLOG as the diagnosed baseline.
 ### 4.2.0 (2026-09-18) — Shuffled-ontology control permutes logic and geometry consistently
 - Finding: with the fused claim rule deployed correctly, presence-DEV is real .945/.943 vs
   shuffled .947/.945 (backbone .923/.916). The E07 "shuffled" control permuted only the

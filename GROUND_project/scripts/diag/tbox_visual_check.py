@@ -21,6 +21,12 @@ ap.add_argument("--tbox", default=os.environ["GROUND_CKPT"] + "/geometry_v22_s0/
 ap.add_argument("--out", default=None); args = ap.parse_args()
 tb = TBox.load(args.tbox); idx = {n: i for i, n in enumerate(tb.concepts)}; anc = tb.sub_closure()
 cats = json.load(open(os.environ["GROUND_DATA"] + "/grounding/categories.json"))
+# resolve COCO categories BY NAME in the T-Box under test (stored cids belong to
+# the vocabulary categories.json was built against); COCO name first, then the
+# aliased concept name
+for v in cats.values():
+    v["cid"] = idx.get(v["name"], idx.get(v["concept"], -1))
+cats = {k: v for k, v in cats.items() if v["cid"] >= 0}
 z = zipfile.ZipFile(os.environ["GROUND_DATA"] + "/coco/annotations_trainval2014.zip")
 coco = json.load(z.open([x for x in z.namelist() if "instances_train2014" in x][0]))["categories"]
 super_of = {c["name"]: c["supercategory"] for c in coco}

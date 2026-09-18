@@ -28,7 +28,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--layer", type=int, default=27)
 ap.add_argument("--n-dev", type=int, default=600); ap.add_argument("--out", required=True)
 ap.add_argument("--device", default="cuda:0"); args = ap.parse_args(); t0 = time.time()
 data = Path(os.environ["GROUND_DATA"])
-tb = TBox.load(os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json"); names = tb.concepts
+tb = TBox.load(os.environ.get("GROUND_TBOX", os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json")); names = tb.concepts
 vlm = VLM("qwen2_5_vl_7b", device=args.device); model, proc, tok = vlm.model, vlm.processor, vlm.tok
 dev = args.device; anchor = lexical_anchor(model.get_output_embeddings().weight, tok, names).to(dev)
 img_tok = image_token_id_of(model)
@@ -94,7 +94,7 @@ with torch.no_grad():
     head.B.zero_(); head.bias.fill_(-a_ * z0_); head.scale.fill_(a_); head.w_null.zero_(); head.b_null.fill_(-10.0)
 torch.save({"heads": {f"{args.layer}.{k}": v for k, v in head.state_dict().items()}, "layers": [args.layer], "rank": 1,
             "best_layer": args.layer, "dev": {args.layer: {"top8": res["auc_top8"], "max": res["auc_max"]}},
-            "calibration": res, "geometry": os.environ["GROUND_CKPT"] + "/geometry_s0"}, out / "region_router.pt")
+            "calibration": res, "geometry": os.environ.get("GROUND_TBOX", os.environ["GROUND_CKPT"] + "/geometry_s0")}, out / "region_router.pt")
 json.dump({"best_layer": args.layer, "dev": {str(args.layer): {"top8": res["auc_top8"], "max": res["auc_max"]}},
            "calibration": res}, open(out / "dev_metrics.json", "w"), indent=1)
 print(f"[done] wrote {out}/region_router.pt {time.time()-t0:.0f}s", flush=True)
