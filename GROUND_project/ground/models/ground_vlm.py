@@ -121,6 +121,7 @@ class GroundConfig:
     lora_dropout: float = 0.05
     ontology_mode: str = "real"      # real | shuffled | random (E07 controls)
     shuffle_seed: int = 0
+    geometry_baked: bool = False     # loader: the geometry permutation is already in the saved manifold
     caoc: bool = False               # v3.0/v3.1 selective ontological correction
     caoc_mode: str = "conf"          # conf (v3.0) | margin | entropy (v3.1 SOC)
     soc_kappa_init: float = 1.0      # v3.1 initial decisiveness sharpness
@@ -165,6 +166,7 @@ class GroundQwen(nn.Module):
 
         hidden = getattr(backbone.config, "hidden_size", None) or \
             backbone.config.text_config.hidden_size
+        tbox = self.tbox                      # (possibly relabelled by the control)
         ax = tbox.tensors()
         self.axiom_index = AxiomIndex(ax, manifold.n_concepts)
         dev = next(backbone.parameters()).device
@@ -264,16 +266,26 @@ class GroundQwen(nn.Module):
 
     # ------------------------------------------------------------------
     def _apply_ontology_mode(self):
-        """E07 controls: 'shuffled' permutes concept↔geometry assignment;
-        'random' re-initializes the geometry (structure destroyed, params
-        kept)."""
+        """E07 controls. 'shuffled' (v4.2.0): concept i takes the geometry row
+        AND the axioms of concept perm[i] — the ontology graph is intact but
+        decoupled from the concept names, for the geometry (POES/AGCA) and
+        for every logic-bearing structure (ABox lift, conflicts, S-CRD,
+        claim fusion, certificate closures) alike. Before v4.2.0 only the
+        geometry was permuted and the logic stayed real, so the control
+        could not test the logic layer at all. 'random' re-initializes the
+        geometry (structure destroyed, params kept)."""
         if self.cfg.ontology_mode == "shuffled":
             g = torch.Generator().manual_seed(self.cfg.shuffle_seed)
             perm = torch.randperm(self.manifold.n_concepts, generator=g)
-            with torch.no_grad():
-                for p in (self.manifold.cen, self.manifold.off_raw,
-                          self.manifold.u):
-                    p.copy_(p[perm])
+            if not self.cfg.geometry_baked:
+                with torch.no_grad():
+                    for p in (self.manifold.cen, self.manifold.off_raw,
+                              self.manifold.u):
+                        p.copy_(p[perm])
+                    self.manifold.subtree_of.copy_(self.manifold.subtree_of[perm])
+            inv = torch.empty_like(perm); inv[perm] = torch.arange(perm.numel())
+            self.tbox = self.tbox.relabel(inv.tolist())      # old id a → new id inv[a]
+            self._shuffle_perm = perm
         elif self.cfg.ontology_mode == "random":
             with torch.no_grad():
                 self.manifold.cen.normal_(0, 0.5)
@@ -924,9 +936,11 @@ class GroundEval:
                 base.model, train_cfg["init_lora"]).merge_and_unload()
         self.processor = base.processor
         self.tok = base.tok
-        # ontology_mode was applied at TRAINING time and is baked into the
-        # saved manifold state — do not re-apply at load
-        load_mode, cfg.ontology_mode = cfg.ontology_mode, "real"
+        # the geometry permutation of the shuffled control was applied at
+        # TRAINING time and is baked into the saved manifold state — do not
+        # re-apply it; the logic relabelling (v4.2.0) is re-derived at load
+        # from the same seed
+        load_mode = cfg.ontology_mode; cfg.geometry_baked = True
         self.gm = GroundQwen(base.model, base.tok, tbox, manifold, cfg)
         cfg.ontology_mode = load_mode
         if cfg.use_omp and "omp" in blob:

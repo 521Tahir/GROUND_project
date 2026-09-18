@@ -113,6 +113,7 @@ def build(args, device):
                        use_abox=bool(args.region_router), region_router=args.region_router,
                        sig_rank=args.sig_rank)
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
+    tb = gm.tbox                    # v4.2.0: relabelled under the shuffled control
     gm.attach_lora()
     if cfg.use_agca:
         from ..modules.agca import DisjointIndex

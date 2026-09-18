@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.9
+**Version:** 4.2.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,21 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.0 (2026-09-18) — Shuffled-ontology control permutes logic and geometry consistently
+- Finding: with the fused claim rule deployed correctly, presence-DEV is real .945/.943 vs
+  shuffled .947/.945 (backbone .923/.916). The E07 "shuffled" control permuted only the
+  concept↔geometry assignment; every logic-bearing structure of GROUND-X (ABox lift,
+  entity conflicts, S-CRD, claim fusion, certificate closures, AIS) still read the *real*
+  T-Box, so on the claim path real and shuffled were the same program by construction.
+- The control is now a consistently shuffled ontology: concept i takes the geometry row,
+  the curvature subtree and the axioms of concept perm[i] (`TBox.relabel`), at training
+  and at inference (the loader re-derives the relabelling from the training seed; the
+  geometry permutation stays baked in the saved manifold). The graph is intact, its
+  attachment to concept names is destroyed — "structure without meaning".
+- Consequence for reporting: every earlier real-vs-shuffled comparison tested the
+  geometry-dependent modules (POES, AGCA, CRD, certificate margins) only. The v2.2
+  shuffled checkpoint is re-evaluated under the new control before any gate verdict;
+  a v4.2.0-trained shuffled control follows for the 5-seed tables.
 ### 4.1.9 (2026-09-18) — Category roots are claimable
 - The claim parser reused the caption-brake physical mask, which excludes its own roots
   (animal, vehicle, person, food, furniture, …) because a caption never asserts them. That

@@ -35,6 +35,23 @@ class TBox:
             self._c2i = {c: i for i, c in enumerate(self.concepts)}
         return self._c2i
 
+    def relabel(self, new_of_old: List[int]) -> "TBox":
+        """Concept ids re-mapped (old id → new id); names, roles, meta kept.
+        Used by the shuffled-ontology control (v4.2.0): after the geometry
+        rows are permuted, the axioms are relabelled with the same map so the
+        control is a *consistently* shuffled ontology (structure ↔ names
+        decoupled) rather than a real logic over a permuted geometry."""
+        m = list(new_of_old)
+        n = len(self.concepts)
+        sub_of = [0] * n
+        for old, new in enumerate(m):
+            sub_of[new] = self.subtree_of[old] if self.subtree_of else 0
+        return TBox(list(self.concepts), list(self.roles),
+                    [(m[a], m[b]) for a, b in self.sub],
+                    [(m[a], m[b]) for a, b in self.disj],
+                    [(m[a], r, m[b]) for a, r, b in self.role_ax],
+                    sub_of if self.subtree_of else [], dict(self.meta))
+
     def tensors(self) -> Dict[str, torch.Tensor]:
         def t(x, w):
             return (torch.tensor(x, dtype=torch.long) if x
