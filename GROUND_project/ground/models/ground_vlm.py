@@ -117,6 +117,12 @@ class GroundConfig:
     anchor_router: bool = False      # v3.3 LAR: LM-head-anchored abstaining router
     router_rank: int = 64            # v3.3 low-rank delta on the anchor
     crd_scope: str = "scene"         # v3.4: scene (legacy) | entity (same-individual)
+    # v3.6: visual-evidence assertion brake (Eq. 20–21); inference-only
+    use_evidence: bool = False
+    evidence_layers: tuple = (24, 27)
+    evidence_tau: float = 0.0        # z-units of Eq. (20); set from the dev sweep
+    evidence_gamma: float = 0.0      # logit penalty per unit evidence deficit
+    evidence_topk: int = 20
 
 
 class GroundQwen(nn.Module):
@@ -184,6 +190,16 @@ class GroundQwen(nn.Module):
             self._first_tok = ft
             self._name_toks = nt
 
+        # v3.6 evidence brake: physical-concept first-token index + final norm
+        self._evidence_index = None
+        self._final_norm = None
+        self._ev_cap: Dict[int, torch.Tensor] = {}
+        if cfg.use_evidence and cfg.anchor_router:
+            from ..modules.evidence import physical_mask, first_token_index
+            m = physical_mask(tbox, stoplist=MENTION_STOPLIST)
+            self._evidence_index = first_token_index(self._first_tok, m)
+            self._final_norm = self._locate_final_norm()
+
         self._hooks = []
         self._install()
         self._ctx: Dict = {"vis_mask": None, "prefix_concepts": []}
@@ -230,6 +246,46 @@ class GroundQwen(nn.Module):
             for li in self.cfg.agca_layers:
                 self._hooks.append(layers[li].register_forward_pre_hook(
                     self._agca_pre_hook, with_kwargs=True))
+        if self._evidence_index is not None:
+            # registered AFTER the OMP hooks so the lens sees the corrected
+            # states, exactly as scripts/diag/diag_lens_evidence.py measured
+            import functools
+            last = max(self.cfg.evidence_layers)
+            for li in self.cfg.evidence_layers:
+                self._hooks.append(layers[li].register_forward_hook(
+                    functools.partial(self._evidence_hook, li=li, is_last=(li == last))))
+
+    def _locate_final_norm(self):
+        for path in ("model.language_model.norm", "model.norm",
+                     "language_model.model.norm"):
+            obj = self.backbone
+            try:
+                for part in path.split("."):
+                    obj = getattr(obj, part)
+                return obj
+            except AttributeError:
+                continue
+        raise RuntimeError("cannot locate final norm for the evidence lens")
+
+    def _evidence_hook(self, module, inputs, output, li=0, is_last=False):
+        """v3.6 Eq. (20): capture visual-token states at prefill only (the
+        pass that contains image tokens); compute e[c] at the last evidence
+        layer and cache it for the whole generation."""
+        if self.training:
+            return None
+        vm = self._ctx.get("vis_mask")
+        hs = output[0] if isinstance(output, tuple) else output
+        if vm is None or hs is None or hs.dim() != 3 \
+                or vm.shape[1] != hs.shape[1] or not bool(vm[0].any()):
+            return None
+        self._ev_cap[li] = hs[0]
+        if is_last and all(l in self._ev_cap for l in self.cfg.evidence_layers):
+            from ..modules.evidence import lens_evidence
+            self._ctx["vis_evidence"] = lens_evidence(
+                [self._ev_cap[l] for l in self.cfg.evidence_layers], vm[0],
+                self._final_norm, self.omp.router.anchor)
+            self._ev_cap = {}
+        return None
 
     # -- VGC (v3.2): text↔vision ontological disagreement ---------------
     def _vg_disagreement(self, hs):
@@ -488,6 +544,8 @@ class GroundQwen(nn.Module):
     def set_batch_context(self, input_ids: torch.Tensor):
         self._ctx["vis_mask"] = input_ids == self.image_token_id
         self._ctx.pop("vg_img", None)   # VGC: drop any prior image summary
+        self._ctx.pop("vis_evidence", None)   # v3.6: per-image cache
+        self._ev_cap = {}
 
     def forward(self, **batch):
         self.set_batch_context(batch["input_ids"])
@@ -506,6 +564,12 @@ class GroundQwen(nn.Module):
             # token; runs before CRD so the prefix is current for Eq. (17)
             self._ctx.pop("pending_assert", None)
             lp = [AssertConfirm(self)] + (lp or [])
+        if self._evidence_index is not None and self.cfg.evidence_gamma > 0:
+            from ..modules.evidence import EvidenceBrake
+            self._brake = EvidenceBrake(self, self.cfg.evidence_tau,
+                                        self.cfg.evidence_gamma,
+                                        self.cfg.evidence_topk)
+            lp = (lp or []) + [self._brake]
         return self.backbone.generate(
             **inputs, max_new_tokens=max_new_tokens, do_sample=False,
             use_cache=True, logits_processor=lp)
@@ -518,6 +582,24 @@ class GroundQwen(nn.Module):
                 params += list(mod.parameters())
         params += [p for p in self.backbone.parameters() if p.requires_grad]
         return params
+
+
+def _evidence_cfg(env: Optional[str], train_cfg: dict) -> dict:
+    """v3.6: evidence-brake fields from GROUND_EVIDENCE='tau,gamma[,topk]'
+    (dev sweeps on existing anchored checkpoints) or the trained config."""
+    if env:
+        parts = [float(x) for x in env.split(",")]
+        out = {"use_evidence": True, "evidence_tau": parts[0],
+               "evidence_gamma": parts[1]}
+        if len(parts) > 2:
+            out["evidence_topk"] = int(parts[2])
+        return out
+    if train_cfg.get("use_evidence"):
+        return {"use_evidence": True,
+                "evidence_tau": float(train_cfg.get("evidence_tau", 0.0)),
+                "evidence_gamma": float(train_cfg.get("evidence_gamma", 0.0)),
+                "evidence_topk": int(train_cfg.get("evidence_topk", 20))}
+    return {}
 
 
 class GroundEval:
@@ -573,7 +655,10 @@ class GroundEval:
             # prefix concepts) use entity scope unless the cfg says otherwise
             crd_scope=str(train_cfg.get(
                 "crd_scope", "entity" if train_cfg.get("anchor_router")
-                else "scene")))
+                else "scene")),
+            # v3.6 evidence brake: GROUND_EVIDENCE="tau,gamma[,topk]" enables it
+            # on any anchored checkpoint (dev sweeps); else the trained cfg
+            **_evidence_cfg(_env.get("GROUND_EVIDENCE"), train_cfg))
         self.backbone_name = train_cfg.get("backbone", "qwen2_5_vl_7b")
         base = VLM(self.backbone_name, device=device)
         if train_cfg.get("init_lora"):

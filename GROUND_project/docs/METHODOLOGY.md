@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.5.0
+**Version:** 3.6.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -264,6 +264,47 @@ table caption that reports CCR. Stage 2 does not begin until fidelity ≥ 0.95 (
 
 ---
 
+## 7A. Visual-evidence assertion brake (v3.6)
+
+The router (§4, Eq. 8′) is a *text-context* model: it recognises which concept is
+about to be named from the hidden state, and it is confident about a hallucinated
+object exactly as often as about a real one, because both are produced by the same
+language prior. Separating them needs an image signal. The κ-signature visual
+posterior (§5) scored AUC 0.58 on POPE presence and is not that signal. The lexical
+anchor `W_anchor` (Eq. 8′a) is: applied as a logit lens to the **visual** tokens it
+reads which concept names the image itself "predicts".
+
+**Evidence (Eq. 20).** At prefill, for decoder layers `L ∈ E` (deployed `E = {24, 27}`)
+and every image position `v`,
+
+    s_v[c] = ⟨ norm(h_v^L), W_anchor[c] ⟩,
+    z_v[c] = ( s_v[c] − mean_c s_v ) / std_c s_v,
+    e[c]   = mean_L  mean_{top-8 v} z_v[c].
+
+`e ∈ ℝ^N` is computed once per image (one `[T_v, N]` product per layer, after the OMP
+correction of that layer) and cached for the whole generation; no extra forward
+pass. Measured on POPE (LAR2 s0, n = 200): AUC 0.79–0.80 on random / popular /
+adversarial (`scripts/diag/diag_lens_evidence.py`).
+
+**Brake (Eq. 21).** At each decode step, for the top-K (K = 20) candidate tokens `t`
+that begin the name of a *physical* concept (a descendant of *physical entity*,
+*object*, *whole*, *artifact*, *organism* or *matter*; stoplisted hubs and names
+shorter than 3 characters excluded),
+
+    ê(t)      = max { e[c] : first_tok(c) = t }                      (21a)
+    logit[t] −= γ · clamp( τ − ê(t), 0, 2 ).                          (21b)
+
+An object name the image does not evidence is suppressed in proportion to its
+evidence deficit; evidenced names and non-object tokens are untouched, so
+single-letter and yes/no answers are unaffected. `τ` (z-units) and `γ` (logits) are
+fixed on the captions dev protocol (Table X; seeds 100–102, disjoint from the test
+seeds) and recorded in `docs/DECISIONS.md`. Cost: one gather of ≤ K entries per step.
+
+**Certificate (§7, to follow).** An assertion will be certified only if it is both
+geometrically consistent (Eq. 19) and visually evidenced (`e[c] ≥ τ`); this second
+condition is specified here and wired in a later patch so that CCR runs remain
+comparable until then.
+
 ## 8. Training
 
 **Stage 1 — geometry only:**
@@ -321,6 +362,20 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.6.0 (2026-09-18) — Visual-evidence assertion brake (§7A, Eq. 20–21)
+- **Finding (5-seed LAR v3.5):** the router works (Concept-F1 12.3 vs 0.0) but no downstream
+  metric moves beyond seed noise; the CHAIR/OCR-in deficit to OPERA is a decoding-time
+  suppression GROUND did not have, and CRD (scene scope) made CHAIR_s worse (+3.0). A router
+  confidence brake cannot work: text context is confident about hallucinated objects too.
+- **Diagnostic:** the κ-signature visual posterior separates present/absent objects at AUC
+  0.58; the lexical anchor as a logit lens on the visual tokens at layers 24/27 reaches
+  0.79–0.80 on every POPE split with no training (`scripts/diag/diag_lens_evidence.py`).
+- **Added (inference only, module `ground/modules/evidence.py`):** per-image evidence `e[c]`
+  cached at prefill (Eq. 20) and an `EvidenceBrake` logits processor (Eq. 21) restricted to
+  physical concepts. Enabled by `use_evidence` in the config or `GROUND_EVIDENCE=τ,γ[,K]` on
+  any anchored checkpoint. Tests: `tests/test_evidence.py`. Training unchanged; all LAR2
+  checkpoints are reused. Certificate condition specified, not yet wired.
 
 ### 3.5.3 (2026-09-16) — Full-name assertion confirmation
 - **Finding (LAR3 s0 under 3.5.2):** Concept-F1 0.100, 11 assertions/image, real content
