@@ -555,3 +555,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   `ontology_v21/`; `ont_chain.sh`: sanity → stage-1 (geometry_v21_s0) → E19 v2.1 real +
   shuffled → gates. The running gate on the old ontology is kept as the "v2.0 T-Box"
   reference (expected real ≈ shuffled), not as the mechanism verdict.
+- 07:15 T-Box v2.1 built (`ontology_v21/`): 30,000 concepts, 31,653 ⊑, 4,734 ⊥ (2 dropped
+  by EL validation), 11,601 roles; train 30,279 ⊑ / 3,788 ⊥; held 1,374 leaf ⊑ / 946 ⊥ /
+  2,319 roles. COCO sanity (train): no-parent 0/78 (was 33), animal 11 (was 0), vehicle 7,
+  artifact 53 (was 0), physical entity 77 (was 2). Holdout restricted to leaf children with
+  ≥2 parents after a first draft cut `vehicle` to 2/7 through an internal edge
+  (draft kept as `ontology_v21_draft1/`). Stage-1 `geometry_v21_s0` submitted (S1v21,
+  front-dated); chain: → E19 v2.1 real/shuffled → gates (+AIS, now derivable).
