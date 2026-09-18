@@ -22,9 +22,50 @@ from ..geometry.manifold import ProductManifoldOntology
 _MAX_N_SQ_GUARD = 4096  # dense kernels only permitted below this N (tests/E12)
 
 
+class DisjointIndex:
+    """Closed declared disjointness Disj* = {(a,b): A ⊥ B, a ⊑* A, b ⊑* B} as a
+    sorted key tensor for O(log P) batched lookup (v3.7). This — not box
+    overlap — is what the κ disjointness term must read: overlap of two
+    boxes is exactly what COMPATIBLE concepts (dog ⊑ animal) have."""
+
+    def __init__(self, pairs, n_concepts: int, device=None):
+        self.n = int(n_concepts)
+        if len(pairs) == 0:
+            self.pairs = torch.zeros(0, 2, dtype=torch.long)
+        else:
+            self.pairs = torch.as_tensor(pairs, dtype=torch.long)
+        lo = torch.minimum(self.pairs[:, 0], self.pairs[:, 1])
+        hi = torch.maximum(self.pairs[:, 0], self.pairs[:, 1])
+        self.keys = torch.unique(lo * self.n + hi)
+        if device is not None:
+            self.to(device)
+
+    @classmethod
+    def from_tbox(cls, tbox, device=None) -> "DisjointIndex":
+        return cls(tbox.disj_closed(), len(tbox.concepts), device)
+
+    def to(self, device):
+        self.keys = self.keys.to(device); self.pairs = self.pairs.to(device)
+        return self
+
+    def __len__(self):
+        return int(self.keys.numel())
+
+    def __call__(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+        """1.0 where (a,b) ∈ Disj*, else 0.0 (same shape as a)."""
+        if self.keys.numel() == 0:
+            return torch.zeros_like(a, dtype=torch.float32)
+        key = torch.minimum(a, b) * self.n + torch.maximum(a, b)
+        return torch.isin(key, self.keys.to(key.device)).float()
+
+
+_warned_no_disj = False
+
+
 def exact_kappa_pairs(m: ProductManifoldOntology, a: torch.Tensor,
                       b: torch.Tensor, rho: float = 1.0, sig: float = 1.0,
-                      zeta: float = 0.5) -> torch.Tensor:
+                      zeta: float = 0.5, disj: "DisjointIndex | None" = None
+                      ) -> torch.Tensor:
     """Eq. (14) for explicit id pairs a,b of identical shape → κ same shape.
 
     ov  — normalized box overlap volume fraction (log-domain, exp'd)
@@ -40,9 +81,22 @@ def exact_kappa_pairs(m: ProductManifoldOntology, a: torch.Tensor,
     log_va = (2 * off_a).clamp_min(1e-30).log().sum(-1)
     log_vb = (2 * off_b).clamp_min(1e-30).log().sum(-1)
     ov = torch.exp(log_inter - 0.5 * (log_va + log_vb)).clamp(0, 1)
-    dj = torch.exp(-boxes.disjointness_loss(cen_a, off_a, cen_b, off_b,
-                                            tau=m.tau_box, v_min=m.v_min)
-                   .neg()).neg().add(1).clamp(0, 1)  # 1−exp(−ℓ⊥): 0 if separated
+    # dj — declared-disjointness indicator on the CLOSED axiom set (v3.7).
+    # History: v2 computed 1−exp(−ℓ⊥) with an extra .neg(), i.e. an
+    # identically-zero term; the literal fix 1−exp(−ℓ⊥) is wrong too, since
+    # ℓ⊥ (Eq. 4) is large exactly when boxes OVERLAP — the signature of a
+    # compatible pair — and would invert κ. Only the T-Box says which pairs
+    # are disjoint (Suggestion.txt §1; tests/test_agca_semantic.py).
+    if disj is not None:
+        dj = disj(a, b).to(cen_a.dtype)
+    else:
+        global _warned_no_disj
+        if not _warned_no_disj:
+            import warnings
+            warnings.warn("exact_kappa_pairs: no DisjointIndex given — κ has "
+                          "no disjointness term (geometry-only κ)")
+            _warned_no_disj = True
+        dj = torch.zeros_like(ov)
     c = m.curvature(b).float()
     u_a_h = hyp.project_ball(m.u[a].float(), c)
     u_b_h = hyp.project_ball(m.u[b].float(), c)
@@ -73,7 +127,8 @@ class ConceptSignatures(nn.Module):
 
     def fit(self, m: ProductManifoldOntology, iters: int = 600,
             pairs_per_iter: int = 8192, lr: float = 0.01,
-            seed: int = 0, edges: torch.Tensor | None = None) -> float:
+            seed: int = 0, edges: torch.Tensor | None = None,
+            disj: "DisjointIndex | None" = None) -> float:
         """SGD fit in atanh (pre-tanh) space; returns held-out κ-space RMSE.
 
         Fitting tanh(raw) to κ by MSE is unstable on a near-constant κ
@@ -93,17 +148,25 @@ class ConceptSignatures(nn.Module):
         bias = torch.zeros(n, device=dev, requires_grad=True)
         bias0 = torch.zeros((), device=dev, requires_grad=True)
         opt = torch.optim.Adam([phi, bias, bias0], lr=lr)
+        dpairs = disj.pairs.to(dev) if (disj is not None and len(disj)) else None
         for _ in range(iters):
-            half = pairs_per_iter // 2 if edges is not None else pairs_per_iter
-            a = torch.randint(0, n, (half,), device=dev)
-            b = torch.randint(0, n, (half,), device=dev)
-            if edges is not None:
-                j = torch.randint(0, len(edges), (pairs_per_iter - half,),
-                                  device=dev)
-                a = torch.cat([a, edges[j, 0]])
-                b = torch.cat([b, edges[j, 1]])
+            # v3.7: 50% random / 25% axiom-adjacent / 25% declared-disjoint —
+            # random pairs almost never hit Disj*, so without explicit
+            # sampling the signature cannot learn the disjointness term
+            n_rand = pairs_per_iter
+            n_edge = pairs_per_iter // 4 if edges is not None else 0
+            n_dis = pairs_per_iter // 4 if dpairs is not None else 0
+            n_rand -= n_edge + n_dis
+            a = torch.randint(0, n, (n_rand,), device=dev)
+            b = torch.randint(0, n, (n_rand,), device=dev)
+            if n_edge:
+                j = torch.randint(0, len(edges), (n_edge,), device=dev)
+                a = torch.cat([a, edges[j, 0]]); b = torch.cat([b, edges[j, 1]])
+            if n_dis:
+                j = torch.randint(0, len(dpairs), (n_dis,), device=dev)
+                a = torch.cat([a, dpairs[j, 0]]); b = torch.cat([b, dpairs[j, 1]])
             with torch.no_grad():
-                target = exact_kappa_pairs(m, a, b)
+                target = exact_kappa_pairs(m, a, b, disj=disj)
                 t_raw = torch.atanh(target.clamp(-0.999, 0.999))
             raw = (phi[a] * phi[b]).sum(-1) + bias[a] + bias[b] + bias0
             loss = torch.nn.functional.mse_loss(raw, t_raw)
@@ -116,7 +179,7 @@ class ConceptSignatures(nn.Module):
                               generator=torch.Generator(dev).manual_seed(1))
             b = torch.randint(0, n, (65536,), device=dev,
                               generator=torch.Generator(dev).manual_seed(2))
-            t = exact_kappa_pairs(m, a, b)
+            t = exact_kappa_pairs(m, a, b, disj=disj)
             p = torch.tanh((self.phi[a] * self.phi[b]).sum(-1)
                            + self.bias[a] + self.bias[b] + self.bias0)
             return float((p - t).pow(2).mean().sqrt())
@@ -138,6 +201,7 @@ class AGCA(nn.Module):
         self.lam = nn.Parameter(torch.tensor(float(lam)))
         assert mode in ("rank", "sparse")
         self.mode = mode
+        self.disj: "DisjointIndex | None" = None   # v3.7: set by the model
 
     def forward(self, ids_t, w_t, ids_v, w_v) -> torch.Tensor:
         if self.mode == "rank":
@@ -154,7 +218,8 @@ class AGCA(nn.Module):
         Tv, mm = ids_v.shape[1], ids_v.shape[2]
         a = ids_t.unsqueeze(2).unsqueeze(-1).expand(B, Tt, Tv, k, mm)
         b = ids_v.unsqueeze(1).unsqueeze(-2).expand(B, Tt, Tv, k, mm)
-        kap = exact_kappa_pairs(self.manifold, a.reshape(-1), b.reshape(-1))
+        kap = exact_kappa_pairs(self.manifold, a.reshape(-1), b.reshape(-1),
+                                disj=self.disj)
         kap = kap.view(B, Tt, Tv, k, mm)
         w = w_t.unsqueeze(2).unsqueeze(-1) * w_v.unsqueeze(1).unsqueeze(-2)
         return self.lam * (w * kap).sum((-1, -2))

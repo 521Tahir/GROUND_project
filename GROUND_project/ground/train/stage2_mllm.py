@@ -112,9 +112,14 @@ def build(args, device):
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
     gm.attach_lora()
     if cfg.use_agca:
+        from ..modules.agca import DisjointIndex
         edges = torch.tensor(tb.sub + tb.disj, device=device)
+        # v3.7: κ's disjointness term reads the CLOSED declared-disjoint set
+        # (578k pairs on the deployed T-Box), sampled explicitly in the fit
+        disj = DisjointIndex.from_tbox(tb, device)
+        gm.agca.disj = disj
         err = gm.signatures.fit(m, iters=600, pairs_per_iter=8192,
-                                edges=edges)
+                                edges=edges, disj=disj)
         print(f"[signatures] rank-{cfg.sig_rank} fit heldout_rmse={err:.4f}",
               flush=True)
         if err > 0.15:
@@ -323,7 +328,14 @@ def main():
                 loss = out.loss
                 # L_ground: pull the corrected point into gold-concept boxes
                 cids = concept_targets(s["answer"], tb, matcher)
-                if cids and gm.omp is not None and "last_x" in gm._ctx:
+                # v3.7: the legacy objective below pulls EVERY answer position
+                # into the FIRST matched concept's box ("A man is holding a
+                # red tennis racket" → all 8 tokens → box(man)). Under the
+                # anchored mention router the per-mention CE + membership
+                # hinge (v3.3/v3.5) supervise true concept spans only, so the
+                # legacy loss is disabled there (Suggestion.txt §6).
+                if cids and gm.omp is not None and "last_x" in gm._ctx \
+                        and not args.anchor_router:
                     from ..geometry import boxes as B
                     cid = torch.tensor(cids[:1], device=device)
                     if args.align and "align_x" in gm._ctx:

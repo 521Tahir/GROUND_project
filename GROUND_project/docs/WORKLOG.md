@@ -435,3 +435,22 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   poolings) on lar2_s0. Gate: AUC ≳ 0.75 on some layer → implement brake, captions s0 diag →
   if CHAIR_s drops, 5 seeds all benches. Expectation stated to Tahir (R4): reasoning parity
   is the ceiling; the 16-pt CHAIR gap to OPERA is unlikely to close fully.
+
+### 2026-09-18 01:30 — /goal re-issued with Suggestion.txt as the redesign roadmap (GROUND-X)
+- Read the audit. Verdict adopted: no more tuning of the current architecture; correctness
+  first, then entity-centric redesign (image ABox → pullback energy steering → entity-aware
+  AGCA → span/claim CRD → local certificate → adapters), each behind a go/no-go gate.
+- Correctness batch (commit follows): AGCA κ disjointness term was identically zero (stray
+  `.neg()`); fixed as the closed declared-disjointness indicator (the literal 1−exp(−ℓ⊥) fix
+  would invert κ — recorded in METHODOLOGY 3.7.0). Legacy all-answer grounding loss disabled
+  under LAR. Local exact certificate + `ccr_assertion`. `src/ground` retired. 70 tests pass.
+- Evidence-brake dev sweep on COCO-val seed 100 withdrawn (same pool as the CHAIR/POPE
+  tests); the three already-running points finish as an informal signal only. Selection will
+  be redone on a COCO-train dev split (train2014 download at 9.3/13 GB).
+- Running: Table VII controls sh2 (landing ~01:25) / sh3 (~03:00), ablations queued,
+  calibration cells. These LAR2-era cells remain valid as the *pre-redesign* baseline and
+  as the hard-stop reference for the go/no-go gate.
+- NEXT: (1) COCO-train grounding dev split builder; (2) METHODOLOGY v4.0 design doc for
+  GROUND-X (ABox schema, POES energy, S-CRD state, AIS metric) in docs/DECISIONS.md before
+  code; (3) visual entity router training data from COCO-train instances; (4) POES module
+  replacing OMP write-back; (5) go/no-go: real vs shuffled at seed 0 + AIS.

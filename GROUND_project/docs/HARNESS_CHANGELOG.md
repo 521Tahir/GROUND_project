@@ -189,3 +189,14 @@ the gap affects no within-study comparison.
   inactive) or degenerate (suppression active) numbers. All SPIN result
   dirs moved to _superseded_spin_inactive/ and _superseded_spin_overkill/.
   This is an honest limitation, not a GROUND win by baseline-crippling.
+
+## 2026-09-18 — Certificate strengthened (local exact) + assertion-level CCR
+- `ground/eval/certify.py` now constructs `Certificate(manifold, margin, tbox=gm.tbox)`
+  (v3.7 local exact certificate, METHODOLOGY §7): an assertion is certified only if
+  C is EL-satisfiable, the margin condition holds, every entailed ancestor box
+  contains the point and no refuted (closed-disjoint) box does. Strictly stricter
+  than v2 (margin only); can only lower CCR. Discovered from Suggestion.txt §7 while
+  CCR was 0.0 for every method, i.e. before any number could be affected.
+- Adds `ccr_assertion` (certified assertions / all assertions, pooled) and
+  `n_assertions` to the metrics next to the unchanged generation-level `ccr`.
+  Both are reported; certify runs exist only for GROUND rows, so no baseline re-run.

@@ -46,12 +46,13 @@ def main():
     import torch
     from .chair import load_chair_annotations
     from ..models.ground_vlm import GroundEval
-    from ..modules.certificate import Certificate, ccr
+    from ..modules.certificate import Certificate, ccr, ccr_assertion
 
     t0 = time.time()
     ann = load_chair_annotations(DATA / "coco", n=args.n, seed=args.seed)
     model = GroundEval(args.model.split(":", 1)[1], device=args.device)
-    cert = Certificate(model.gm.manifold, margin=args.margin)
+    cert = Certificate(model.gm.manifold, margin=args.margin,
+                       tbox=model.gm.tbox)   # v3.7 local exact certificate
 
     run_id = (f"{args.exp}_{args.method_name}_certify"
               f"_n{len(ann)}_s{args.seed}")
@@ -60,7 +61,7 @@ def main():
 
     from PIL import Image
     zf = zipfile.ZipFile(DATA / "coco" / "val2014.zip")
-    flags, step_rates = [], []
+    flags, step_rates, per_assert = [], [], []
     with open(out_dir / "predictions.jsonl", "w") as f:
         for i, a in enumerate(ann):
             img = Image.open(io.BytesIO(
@@ -78,6 +79,7 @@ def main():
             certified = bool(per_step) and all(per_step)
             flags.append(certified)
             step_rates.append(sum(per_step) / max(len(per_step), 1))
+            per_assert.append(per_step)
             f.write(json.dumps({
                 "image_id": a["image_id"], "caption": cap,
                 "n_steps": len(per_step), "certified": certified,
@@ -88,6 +90,8 @@ def main():
                       f"CCR so far {ccr(flags):.3f}", flush=True)
 
     metrics = {"ccr": ccr(flags),
+               "ccr_assertion": ccr_assertion(per_assert),
+               "n_assertions": sum(len(p) for p in per_assert),
                "mean_step_pass_rate": sum(step_rates) / max(len(step_rates), 1),
                "margin": args.margin, "n": len(ann)}
     manifest = {

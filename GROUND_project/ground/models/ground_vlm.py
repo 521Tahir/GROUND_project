@@ -167,6 +167,11 @@ class GroundQwen(nn.Module):
             self.signatures = ConceptSignatures(manifold.n_concepts,
                                                 cfg.sig_rank).to(dev)
             self.agca = AGCA(manifold, self.signatures, lam=cfg.lam).to(dev)
+            # v3.7: closed declared-disjointness index for κ (Suggestion §1);
+            # the shuffled/random controls permute the T-Box before this
+            # point, so their index is permuted with them
+            from ..modules.agca import DisjointIndex
+            self.agca.disj = DisjointIndex.from_tbox(tbox, dev)
             # visual concept posterior head (top-m): routes visual tokens
             from ..modules.router import ConceptRouter
             self.vis_router = ConceptRouter(hidden, manifold.n_concepts,

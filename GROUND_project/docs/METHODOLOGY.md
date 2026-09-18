@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 3.6.0
+**Version:** 3.7.0
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -243,6 +243,8 @@ prefix concepts from OMP.
 
 ## 7. Soundness certificate and CCR
 
+> **v3.7:** the certificate is *local exact* — see Changelog 3.7.0 and `ground/modules/certificate.py`; CCR_assertion is reported beside CCR_generation.
+
 **Proposition 1 (one-sided soundness).** Let `T` be an EL T-Box whose subsumption and
 disjointness axioms are exactly satisfied by the compiled boxes (`ℓ_⊑ = 0` for every `C ⊑ D`;
 `B(C) ∩ B(D) = ∅` for every declared disjoint pair). If a projected point `x̃_t` satisfies
@@ -362,6 +364,27 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 3.7.0 (2026-09-18) — Correctness batch from the external audit (Suggestion.txt §1, §6, §7, §14)
+- **AGCA κ disjointness term (Eq. 14).** v2 computed `1−exp(−ℓ⊥)` with a stray `.neg()`, an
+  identically-zero term in every run to date. The literal fix is also wrong: ℓ⊥ (Eq. 4) is
+  large exactly when boxes overlap, the signature of a *compatible* pair, and would invert κ.
+  Now `dj(a,b) = 1[(a,b) ∈ Disj*]`, the closed declared-disjointness indicator (578k pairs on
+  the deployed T-Box; `DisjointIndex`), so declared-disjoint concepts are incompatible
+  regardless of geometric noise. The signature fit samples 25% declared-disjoint pairs so
+  the rank-r factorisation can learn the term. Semantic test: κ(compatible overlap) >
+  κ(declared-disjoint overlap) at bf16 and after the fit (`tests/test_agca_semantic.py`).
+  Every AGCA-bearing result predates this fix and is superseded once retrained.
+- **Legacy answer-grounding loss disabled under the anchored router.** It pulled every
+  answer position into the first matched concept's box; per-mention CE + membership hinge
+  (v3.3/v3.5) supervise true spans only.
+- **§7 Local exact certificate** (replaces margin-only): (i) EL satisfiability of C,
+  (ii) margin(x̃,C) ≥ m, (iii) x̃ ∈ B(D) ∀ C ⊑* D, (iv) x̃ ∉ B(E) ∀ E ∈ Disj*({C}∪anc(C)).
+  CCR_assertion reported beside CCR_generation (≈ p^k collapses by construction).
+- **Packaging.** The v1 package in `src/ground` is retired to `legacy_src/` (not importable);
+  `pyproject` targets the top-level `ground/`. The v3.6 evidence brake's layer/pooling
+  selection used POPE test items and is demoted to a diagnostic; selection is redone on a
+  COCO-train development split before any deployment (§7A caveat).
 
 ### 3.6.0 (2026-09-18) — Visual-evidence assertion brake (§7A, Eq. 20–21)
 - **Finding (5-seed LAR v3.5):** the router works (Concept-F1 12.3 vs 0.0) but no downstream
