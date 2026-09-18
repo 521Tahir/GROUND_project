@@ -578,3 +578,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   certificate, ABox conflicts, S-CRD, CRD, AIS and router negatives. 86 tests green.
 - Resubmitted E19 v2.1 (GX21ret1 / GX21sht1, identical settings, ETA ~11:20); chain →
   gates (+AIS: zebra ⊑ animal derivable in v2.1) → mechanism decision.
+- 08:30 Idle-card use: stage-1 v2.1 for seeds 1–4 queued (S1v21s1–4, 40k steps) and
+  `seeds_chain.sh` submits GROUND-X seed trainings (gx21_s1..s4, identical E19 recipe:
+  pullback, AGCA@25/26, sig 64/1500, LAR mention supervision, modules only) as each fit
+  passes. Training-side settings are fixed (the sweep tunes inference knobs), so these
+  checkpoints are the official seeds if the mechanism gate passes and are discarded
+  otherwise. v2.0 CHAIR-dev reference (n=200): real .325/.182, shuffled .325/.169, LAR2
+  .320/.162, ~2.6 obj/caption — S-CRD at γ_v=2 did not move CHAIR on the broken ontology.
