@@ -44,19 +44,33 @@ class ImageABox:
     pos: Dict[int, int] = field(default_factory=dict)  # cid -> index in `local`
     relations: List[Tuple[str, int, int]] = field(default_factory=list)
     evidence: Optional[torch.Tensor] = None         # [K_local] = max_k q(c|e_k)
+    cell_probs: Optional[torch.Tensor] = None       # [T, N] fp16 router posteriors
+    pool_k: int = 8
 
     # -- queries -------------------------------------------------------
     def concepts(self) -> Set[int]:
         return {e.concept for e in self.entities}
 
     def e_hat(self, cid: int, default: float = 0.0) -> float:
+        """Image-level evidence for ANY concept: the entity-lifted value when
+        C ∈ T_I, else the top-k-mean cell posterior (v4.0.3 — T_I is an
+        efficiency structure for conflicts, never a coverage limit)."""
         i = self.pos.get(cid)
-        return float(self.evidence[i]) if (i is not None and self.evidence is not None) else default
+        if i is not None and self.evidence is not None:
+            return float(self.evidence[i])
+        if self.cell_probs is not None and 0 <= cid < self.cell_probs.shape[1]:
+            col = self.cell_probs[:, cid].float()
+            return float(col.topk(min(self.pool_k, col.numel())).values.mean())
+        return default
 
     def entity_evidence(self, cid: int, k: int) -> float:
         e = self.entities[k]
         i = self.pos.get(cid)
-        return float(e.q[i]) if (i is not None and e.q is not None) else 0.0
+        if i is not None and e.q is not None:
+            return float(e.q[i])
+        if self.cell_probs is not None and 0 <= cid < self.cell_probs.shape[1]:
+            return float(self.cell_probs[e.cells, cid].float().mean())
+        return 0.0
 
     def entities_for(self, cid: int, anc: Dict[int, Set[int]]) -> List[int]:
         """entities whose top concept is C or a descendant of C."""
@@ -112,7 +126,8 @@ def build_abox(probs: torch.Tensor, null_prob: torch.Tensor, gh: int, gw: int,
     for c in list(local):
         local |= disj.get(c, set())
     local_l = sorted(local); pos = {c: i for i, c in enumerate(local_l)}
-    ab = ImageABox(gh=gh, gw=gw, entities=ents, local=local_l, pos=pos)
+    ab = ImageABox(gh=gh, gw=gw, entities=ents, local=local_l, pos=pos,
+                   cell_probs=probs.to(torch.float16))
     if not ents:
         ab.evidence = torch.zeros(0, device=probs.device)
         return ab

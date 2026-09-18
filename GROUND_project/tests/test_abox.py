@@ -32,7 +32,7 @@ def test_entities_and_local_ontology():
     assert set(ab.local) == {3, 1, 0, 5, 4}        # closure + disjoint sets
     # hierarchy lift: e(animal=0) ≥ e(dog=3)
     assert ab.e_hat(0) >= ab.e_hat(3) > 0.7
-    assert ab.e_hat(7, default=-1.0) == -1.0       # not in T_I
+    assert ab.e_hat(7) < 0.1                       # not in T_I → pooled cell posterior (background)
 
 
 def test_relations_and_conflicts():

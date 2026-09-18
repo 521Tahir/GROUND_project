@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.0.2
+**Version:** 4.0.3
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -443,6 +443,16 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.0.3 (2026-09-18) — ABox evidence has full concept coverage (integration-smoke fix)
+- **Finding (integration smoke, lar2_s0 + deployed router, 40 DEV images):** entities on
+  100% of images, all certificate pairs with evidence, but claim AUC 0.67–0.69 against
+  0.95 for the same router on raw cells, and S-CRD firing ~330×/caption. Cause: `ê(C)`
+  was defined only on T_I, so any queried/candidate concept outside the entities' closure
+  read as unevidenced.
+- **Changed (§1′, Eq. 20′):** the ABox keeps the per-cell posteriors (fp16); for C ∉ T_I,
+  `ê(C)` = top-8-mean cell posterior and `ê(C, e_k)` = mean posterior over e_k's cells.
+  T_I remains the index for disjointness conflicts and entity lifting only.
 
 ### 4.0.2 (2026-09-18) — Deployed region router = calibrated zero-shot lens (E18, DEV)
 - **Finding (grounding DEV, 1,500 held-out COCO-train images, 3+3 present/absent queries):**
