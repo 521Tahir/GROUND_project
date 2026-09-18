@@ -417,3 +417,21 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   not load-bearing. Awaiting Table VII (shuffled s1–s4 + ablations) as the hard-stop test.
 - Trainings in flight (fixed trainer, oom0): sh4 ETA ~23:45, sh1 ~00:45, sh2 ~01:20;
   sh3 + 3 ablations pending, placed as cards free.
+
+### 2026-09-18 00:40 — Round C on the CHAIR/OCR deficit: visual evidence for assertions
+- Tahir: results not best after the 5-seed LAR verdict; goal restated. Diagnosis given: routing
+  fixed (Concept-F1 12.3) but structure not load-bearing; reasoning deficit = task adaptation
+  (GROUND-TL already ≈ MR-MKG), CHAIR/OCR deficit = decoding-time suppression (OPERA) which
+  GROUND lacks; CRD did not deliver it (scene scope +3.0 CHAIR_s).
+- Design: an assertion-level *visual evidence* brake. A text-context signal (router p_t) cannot
+  separate hallucinated from real objects (language priors drive both), so the brake needs an
+  image signal; the geometry-based one scored AUC 0.58 (diag_ovv_signal). Candidate available
+  without training: LAR's lexical anchor W_anchor as a logit lens on the visual tokens at
+  prefill, evidence(c) = pooled_v z(<norm(h_v), W_anchor[c]>). If usable, refine with a
+  low-rank head trained on COCO-train (train2014 download started; val2014 excluded → no
+  leakage into POPE/CHAIR/AMBER). Deployed v4 = LAR + TL merge + brake; brake also becomes
+  the second certificate condition (geometrically consistent ∧ visually evidenced).
+- Queued `DIAGlens0` (scripts/diag/diag_lens_evidence.py, POPE n=200, layers 8–27, four
+  poolings) on lar2_s0. Gate: AUC ≳ 0.75 on some layer → implement brake, captions s0 diag →
+  if CHAIR_s drops, 5 seeds all benches. Expectation stated to Tahir (R4): reasoning parity
+  is the ceiling; the 16-pt CHAIR gap to OPERA is unlikely to close fully.
