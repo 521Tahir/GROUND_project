@@ -147,9 +147,9 @@ def main():
         assert out[layers[0]].shape[0] == gh * gw, (out[layers[0]].shape, gh, gw)
         return out, gh, gw
 
-    recs = [json.loads(l) for l in open(data / "grounding" / "coco_train_regions.jsonl")]
+    recs = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "coco_train_regions.jsonl")]
     random.Random(args.seed).shuffle(recs); recs = recs[:args.n_train]
-    dev_q = [json.loads(l) for l in open(data / "grounding" / "dev_presence.jsonl")]
+    dev_q = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "dev_presence.jsonl")]
     dev_imgs = sorted({q["image_id"] for q in dev_q})[:args.n_dev]
     dev_set = set(dev_imgs)
     dev_q = [q for q in dev_q if q["image_id"] in dev_set]

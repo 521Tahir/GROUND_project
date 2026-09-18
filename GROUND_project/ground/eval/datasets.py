@@ -56,7 +56,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
         import io, json, os, zipfile
         from PIL import Image
         data = Path(os.environ["GROUND_DATA"])
-        rows = [json.loads(l) for l in open(data / "grounding" / "dev_presence.jsonl")]
+        rows = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "dev_presence.jsonl")]
         zf = zipfile.ZipFile(data / "coco" / "train2014.zip")
         for i in _subset(len(rows), n, seed):
             r = rows[i]
@@ -75,7 +75,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
         import io, json, os, zipfile
         from PIL import Image
         data = Path(os.environ["GROUND_DATA"])
-        rows = [json.loads(l) for l in open(data / "grounding" / "dev_presence_hyper.jsonl")]
+        rows = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "dev_presence_hyper.jsonl")]
         zf = zipfile.ZipFile(data / "coco" / "train2014.zip")
         for i in _subset(len(rows), n, seed):
             r = rows[i]

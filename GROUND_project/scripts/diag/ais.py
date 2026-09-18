@@ -76,9 +76,9 @@ def main():
     parents = [names[b] for a, b in map(tuple, tb.sub) if a == C]
     print(f"[ais] direct parents of {args.concept}: {parents} → rewired to {args.new}", flush=True)
     data = Path(os.environ["GROUND_DATA"])
-    cats = json.load(open(data / "grounding" / "categories.json"))
+    cats = json.load(open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "categories.json"))
     cat_ids = [int(k) for k, v in cats.items() if v["cid"] == C]
-    recs = [json.loads(l) for l in open(data / "grounding" / "coco_dev_regions.jsonl")]
+    recs = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "coco_dev_regions.jsonl")]
     recs = [r for r in recs if any(b[0] == C for b in r["boxes"])][:args.n]
     assert recs, "no DEV image contains the concept"
     zf = zipfile.ZipFile(data / "coco" / "train2014.zip")

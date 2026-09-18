@@ -43,7 +43,7 @@ def find(paths):
 dec = list(find(("model.language_model.layers", "model.layers"))); norm = find(("model.language_model.norm", "model.norm"))
 cap = {}; h = dec[args.layer].register_forward_hook(lambda m, i, o: cap.__setitem__("hs", o[0] if isinstance(o, tuple) else o))
 zf = zipfile.ZipFile(data / "coco" / "train2014.zip")
-qs = [json.loads(l) for l in open(data / "grounding" / "dev_presence.jsonl")]
+qs = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "dev_presence.jsonl")]
 by = {}
 for q in qs: by.setdefault(q["image_id"], []).append(q)
 imgs = sorted(by)[: args.n_dev]
