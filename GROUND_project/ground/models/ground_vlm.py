@@ -419,24 +419,28 @@ class GroundQwen(nn.Module):
         if vm is not None and vm.shape[1] == hs.shape[1] and bool(vm.any()):
             ids_v, w_v = self.vis_router(hs.float())
             fv = (sig.phi[ids_v] * w_v.unsqueeze(-1)).sum(-2)        # [B,T,r]
+            gv = (sig.psi[ids_v] * w_v.unsqueeze(-1)).sum(-2)
             bv = (sig.bias[ids_v] * w_v).sum(-1)                     # [B,T]
             vmf = vm.float().unsqueeze(-1)
             denom = vmf.sum(1).clamp_min(1.0)                        # [B,1]
             phi_img = (fv * vmf).sum(1) / denom                      # [B,r]
+            psi_img = (gv * vmf).sum(1) / denom                      # [B,r] (Eq. 15′)
             bias_img = (bv * vm.float()).sum(1) / denom.squeeze(-1)  # [B]
-            self._ctx["vg_img"] = (phi_img.detach(), bias_img.detach())
+            self._ctx["vg_img"] = (phi_img.detach(), psi_img.detach(), bias_img.detach())
         else:
             cached = self._ctx.get("vg_img")
             if cached is None:
                 return None
-            phi_img, bias_img = cached
+            phi_img, psi_img, bias_img = cached
             if phi_img.shape[0] != hs.shape[0]:
                 return None
         # 2) text token concept signature Φ_t,b_t (reuse OMP's text router)
         ids_t, w_t = self.omp.router(hs.float())
         ft = (sig.phi[ids_t] * w_t.unsqueeze(-1)).sum(-2)            # [B,T,r]
+        gt = (sig.psi[ids_t] * w_t.unsqueeze(-1)).sum(-2)
         bt = (sig.bias[ids_t] * w_t).sum(-1)                         # [B,T]
-        inner = torch.einsum("btr,br->bt", ft.float(), phi_img.float())
+        inner = torch.einsum("btr,br->bt", ft.float(), phi_img.float()) \
+            - torch.einsum("btr,br->bt", gt.float(), psi_img.float())
         support = torch.tanh(inner + bt + bias_img.unsqueeze(1) + sig.bias0)
         d = (1.0 - support) * 0.5                                    # [B,T]∈[0,1]
         if vm is not None and vm.shape[1] == hs.shape[1]:

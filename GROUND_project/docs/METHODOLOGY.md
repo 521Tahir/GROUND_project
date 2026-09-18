@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.0
+**Version:** 4.1.2
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -443,6 +443,22 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.1.2 (2026-09-18) — Signed signature factorisation (Eq. 15′) and implicit closed disjointness
+- **Finding:** on T-Box v2.1 the closed disjointness set has 67 M pairs (578 k on v2.0):
+  7% of all concept pairs carry dj = 1. The rank-r fit of Eq. 15, κ ≈ tanh(⟨φₐ,φ_b⟩ + bₐ +
+  b_b + b₀), failed the R6 guard (held-out RMSE 0.175 at r = 64, 0.206 at r = 128, 0.173 at
+  1,500 iterations): a Gram matrix plus a constant is PSD up to that constant and cannot
+  represent the sparse *signed* block pattern of declared disjointness at any rank.
+- **Changed (Eq. 15′):** κ ≈ tanh(⟨φₐ,φ_b⟩ − ⟨ψₐ,ψ_b⟩ + bₐ + b_b + b₀), a difference of two
+  rank-r Gram terms (indefinite); per-pair cost 2r, tables [N, 2r]. Fit unchanged otherwise
+  (atanh-space MSE, 50/25/25 random/axiom/closed-disjoint sampling).
+- **Changed (4.1.1, `ground/ontology/disjoint.py`):** Disj* is never materialised; a
+  `DisjointOracle` over the 3.7 k declared pairs and reflexive ancestor sets answers
+  disjoint(a,b), refuted(c), satisfiable(c) and a batched tensor query (D·Adj·Dᵀ) for κ.
+  AGCA, the certificate, ABox conflicts (tested against T_I members on demand; T_I is now
+  the ⊑*-closure only), S-CRD, CRD and AIS use it. Agreement with the materialised closure
+  and the EL reasoner is unit-tested.
 
 ### 4.1.0 (2026-09-18) — T-Box v2.1: ontology construction fixes (E01, Suggestion §3/§9)
 - **Finding (`scripts/diag/tbox_sanity.py`, 78 COCO concepts):** in the deployed

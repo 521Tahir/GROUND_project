@@ -124,6 +124,10 @@ class ConceptSignatures(nn.Module):
     def __init__(self, n_concepts: int, rank: int = 64):
         super().__init__()
         self.register_buffer("phi", torch.zeros(n_concepts, rank))
+        # v4.1.2 signed factorisation (Eq. 15′): κ ≈ tanh(<φa,φb> − <ψa,ψb> + biases).
+        # The Gram form alone is PSD up to a constant and cannot represent the
+        # sparse signed block pattern of the declared-disjointness term.
+        self.register_buffer("psi", torch.zeros(n_concepts, rank))
         self.register_buffer("bias", torch.zeros(n_concepts))
         self.register_buffer("bias0", torch.zeros(()))
         self.rank = rank
@@ -148,9 +152,11 @@ class ConceptSignatures(nn.Module):
         dev = m.cen.device
         phi = (torch.randn(n, self.rank, generator=g) * 0.05
                ).to(dev).requires_grad_(True)
+        psi = (torch.randn(n, self.rank, generator=g) * 0.05
+               ).to(dev).requires_grad_(True)
         bias = torch.zeros(n, device=dev, requires_grad=True)
         bias0 = torch.zeros((), device=dev, requires_grad=True)
-        opt = torch.optim.Adam([phi, bias, bias0], lr=lr)
+        opt = torch.optim.Adam([phi, psi, bias, bias0], lr=lr)
         dpairs = None
         if disj is not None and len(disj):
             dpairs = (disj.sample_pairs(65536, device=dev) if hasattr(disj, "sample_pairs")
@@ -174,10 +180,12 @@ class ConceptSignatures(nn.Module):
             with torch.no_grad():
                 target = exact_kappa_pairs(m, a, b, disj=disj)
                 t_raw = torch.atanh(target.clamp(-0.999, 0.999))
-            raw = (phi[a] * phi[b]).sum(-1) + bias[a] + bias[b] + bias0
+            raw = (phi[a] * phi[b]).sum(-1) - (psi[a] * psi[b]).sum(-1) \
+                + bias[a] + bias[b] + bias0
             loss = torch.nn.functional.mse_loss(raw, t_raw)
             opt.zero_grad(); loss.backward(); opt.step()
         self.phi.copy_(phi.detach())
+        self.psi.copy_(psi.detach())
         self.bias.copy_(bias.detach())
         self.bias0.copy_(bias0.detach())
         with torch.no_grad():   # held-out κ-space error on fresh pairs
@@ -187,6 +195,7 @@ class ConceptSignatures(nn.Module):
                               generator=torch.Generator(dev).manual_seed(2))
             t = exact_kappa_pairs(m, a, b, disj=disj)
             p = torch.tanh((self.phi[a] * self.phi[b]).sum(-1)
+                           - (self.psi[a] * self.psi[b]).sum(-1)
                            + self.bias[a] + self.bias[b] + self.bias0)
             return float((p - t).pow(2).mean().sqrt())
 
@@ -214,9 +223,12 @@ class AGCA(nn.Module):
             # Φᵀr_t and Φᵀp_j via gather: [B,T,k,r]·w → [B,T,r]
             ft = (self.sig.phi[ids_t] * w_t.unsqueeze(-1)).sum(-2)
             fv = (self.sig.phi[ids_v] * w_v.unsqueeze(-1)).sum(-2)
+            gt = (self.sig.psi[ids_t] * w_t.unsqueeze(-1)).sum(-2)
+            gv = (self.sig.psi[ids_v] * w_v.unsqueeze(-1)).sum(-2)
             bt = (self.sig.bias[ids_t] * w_t).sum(-1)          # [B,Tt]
             bv = (self.sig.bias[ids_v] * w_v).sum(-1)          # [B,Tv]
-            inner = torch.einsum("btr,bvr->btv", ft.float(), fv.float())
+            inner = torch.einsum("btr,bvr->btv", ft.float(), fv.float()) \
+                - torch.einsum("btr,bvr->btv", gt.float(), gv.float())
             inner = inner + bt.unsqueeze(-1) + bv.unsqueeze(1) + self.sig.bias0
             return self.lam * torch.tanh(inner)
         # exact-sparse: gather κ over k×m pairs per (t,j)
