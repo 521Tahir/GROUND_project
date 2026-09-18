@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.4
+**Version:** 4.1.7
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -300,6 +300,21 @@ concepts only, hubs excluded) and scored on the ABox:
     l'_yes = l_yes + α (s − s₀),   l'_no = l_no − α (s − s₀)   at the first token   (Eq. 23)
 
 `conflict(C, e_k)` = posterior mass (≥ 0.2) of concepts declared disjoint with C on e_k.
+`ê(C)` is the ABox evidence of §1′: max of the entity lift and the pooled cell posterior
+(v4.1.6) — the T-Box lift may raise calibrated cell evidence but never lower it.
+
+Deployed claim rule (v4.1.7, replaces the additive shift of Eq. 23, which lost DEV
+accuracy at every α, and its dead-zone variant of v4.1.5):
+
+    m      = logsumexp(l_yes) − logsumexp(l_no)            (raw LM margin, before any processor)
+    P(yes) = σ(a·m + b·s(q) + c)                                                 (Eq. 23′)
+
+`(a, b, c)` and λ are fitted on the grounding DEV presence queries (2-fold cross-fitted,
+never on POPE/AMBER); the yes/no logits are set so that the argmax follows P(yes) and no
+other token is touched. λ is part of the fit because the conflict term is the only channel
+through which an axiom edit can *lower* evidence (the pooled posterior is axiom-blind), so
+λ = 0 would make the claim path causally insensitive (§9′). The fused processor runs first
+in the processor list (it must see the margin the fit saw); S-CRD skips the yes/no ids.
 
 Object assertions (open generation). For the top-K candidate tokens that begin a physical
 concept name, with e_t the entity in scope (highest posterior for the last concept
@@ -444,6 +459,22 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.1.7 (2026-09-18) — Fused yes/no claim rule (Eq. 23′)
+- Additive shift (Eq. 23) hurt DEV presence accuracy at every α (0.902 → ≤ 0.76 at α = 4);
+  replaced by a logistic fusion of the raw LM margin and the ABox claim score, fitted on
+  DEV with 2-fold cross-fitting (`scripts/diag/claim_fusion.py`). First fit (λ = 0):
+  cross-fitted +1.6 acc / +2.3 F1 over LM-only on 532 DEV queries with parsed concepts.
+- Deployment fix (same day): the fused processor must read the *raw* margin — it now runs
+  first in the processor list and S-CRD skips the yes/no ids; the evidence term is the
+  full Eq. 22 score `ê − λ·conflict`, λ fitted jointly (grid {0, 0.5, 1}) so the axiom
+  channel stays open. `GROUND_FUSION=a,b,c`, `GROUND_CLAIM=0,λ,s0`.
+### 4.1.6 (2026-09-18) — ABox evidence = max(lift, pooled)
+- The entity lift (§1′) had been *replacing* the pooled cell posterior, lowering evidence
+  for concepts the lens sees but the router's entity set does not carry (coverage loss).
+  Evidence is now `max(lifted, pooled top-8)`; the lift can only add.
+### 4.1.5 (2026-09-18) — Decisive-claim dead zone (superseded by 4.1.7)
+- Eq. 23 applied only when |s − s₀| ≥ δ; inside the dead zone the LM answered alone.
+  Kept in `YesNoShift(dead=…)` for the ablation; not deployed.
 ### 4.1.4 (2026-09-18) — POES steers text positions only
 - **Finding (component smoke on the trained v2.2 model):** every GROUND-X component is
   active (POES pullback on 23,968 positions, ABox gate set 21,904×, entities on 100% of
