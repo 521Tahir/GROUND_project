@@ -40,6 +40,8 @@ is not done.
 | E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | TODO | E19 | | ADR-005 |
 | E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | TODO | E20 | | after gate |
 
+| E22 | Official-protocol harness pass: OK-VQA val split, MuSLR test split, MMHal official judge; all methods re-run on changed benchmarks | III–IV | ~120 | P1 | TODO | E21 | | Suggestion §13; R3 |
+
 ## Phase 3 — Ablations and controls
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |

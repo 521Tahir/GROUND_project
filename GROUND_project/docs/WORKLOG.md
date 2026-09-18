@@ -468,3 +468,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   evaluators (`presence_dev`, `captions --split dev`; HARNESS_CHANGELOG); AIS script
   (E20, `scripts/diag/ais.py`). METHODOLOGY 4.0.1 (§1′, §5 note, §6′, §9′). 80 tests.
 - RRsmoke0 queued; light-eval slots held by the four informal brake evals (~45 min left).
+- 02:25 committed: certificate visual-evidence condition (certify `--tau-evidence`); independent
+  EL⊥ reasoner + closure check (0/500 disagreements, 0 unsat on the deployed T-Box);
+  `scripts/gx_submit.sh` (E19 training: real/shuffled) and `scripts/gx_gate.sh` (DEV gate:
+  presence_dev, captions dev, gqa_dev, mmmu, certify, AIS). RRsmoke0 still queued behind the
+  four informal brake evals (eval-slot policy).
+- P1 harness item (Suggestion §13, not started): OK-VQA official val split, MuSLR official
+  test split, MMHal official judge. R3 requires all 12 methods × 5 seeds re-run on any
+  changed benchmark (~120 evals + a judge). Decision deferred to after the GROUND-X gate;
+  recorded here so the final tables are not silently non-standard.
