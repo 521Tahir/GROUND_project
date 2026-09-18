@@ -612,3 +612,18 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   for both (presence_dev 600, captions dev 200, gqa_dev 500, mmmu 300, certify 100, AIS
   zebra→vehicle) + component-activity smoke on gx22_s0 (GXint22). Seeds 1–2 v2.2 training
   (land ~16:05/16:40); seeds 3–4 re-queued at P2 behind the gate. Decision ≈ 17:00.
+
+### 2026-09-18 16:50 — v2.2 gate, first half: mechanism active; two decision-path defects fixed
+- Component smoke on gx22_s0: POES pullback active (23,968 positions), ABox gate set 21,904×,
+  entities 100% (17.6/img), lift 1.000, cert pairs 289/289 with evidence, S-CRD firing.
+- DEV n=600: real presence .902/.888 vs shuffled .893/.877 (+0.9/+1.1); gqa_dev 74.4 vs 73.8;
+  MMMU-300 48.7 vs 51.3 (noise). Backbone .923/.916. AIS = 0.00 for both: at α=2 the claim
+  shift (≤ ±0.8 logits) never overrides the LM — the ontology was not load-bearing on
+  decisions. Fixes: v4.1.4 POES steers text positions only (inference effect small:
+  claim AUC .896→.900); v4.1.5 decisive-claim dead zone (α, s₀, δ from DEV); v4.1.6 ABox
+  evidence = max(lifted, pooled) — λ ∈ {0, .5, 1} made no difference (.899–.900), so the
+  0.944→0.900 drop vs the write-back model was the entity-mean estimator on v2.2's rich T_I.
+- Stage-A baseline (no claim shift, text-only inference): presence_dev **.928/.922 > backbone
+  .923/.916** — POES/AGCA training alone lifts presence; the α=2 shift had cost 2.6 pts.
+  Sweep A (α 4/8 × s₀ × δ) running; seeds 3–4 resumed at P2 under the frozen training recipe;
+  seeds 0–2 (visual-steered) will be retrained under it before the official run.
