@@ -147,44 +147,7 @@ def main():
                   flush=True)
 
     # ---- noise pruning (cap per family), then final fidelity -------------
-    pruned = {}
-    with torch.no_grad():
-        keep = {}
-        if len(ax["sub"]):
-            v = boxes.subsumption_loss(m.cen[ax["sub"][:, 0]], m.off[ax["sub"][:, 0]],
-                                       m.cen[ax["sub"][:, 1]], m.off[ax["sub"][:, 1]])
-            keep["sub"] = _prune_mask(v, args.prune_cap)
-        if len(ax["disj"]):
-            sepa = boxes.boxes_strictly_disjoint(
-                m.cen[ax["disj"][:, 0]], m.off[ax["disj"][:, 0]],
-                m.cen[ax["disj"][:, 1]], m.off[ax["disj"][:, 1]])
-            v = torch.where(sepa, torch.zeros_like(sepa, dtype=torch.float),
-                            torch.ones_like(sepa, dtype=torch.float))
-            keep["disj"] = _prune_mask(v, args.prune_cap)
-        if len(ax["role"]):
-            v = boxes.subsumption_loss(
-                m.cen[ax["role"][:, 0]] + m.role_bump[ax["role"][:, 1]],
-                m.off[ax["role"][:, 0]],
-                m.cen[ax["role"][:, 2]], m.off[ax["role"][:, 2]])
-            keep["role"] = _prune_mask(v, args.prune_cap)
-    # v2.1: pruning must never remove a child's last remaining parent edge
-    # (it left 33/78 COCO concepts parentless in geometry_s0)
-    if "sub" in keep:
-        kept = set(int(i) for i in keep["sub"])
-        n_par = {}
-        for i in kept:
-            h = tb.sub[i][0]; n_par[h] = n_par.get(h, 0) + 1
-        for i in range(len(tb.sub)):
-            if i not in kept and n_par.get(tb.sub[i][0], 0) == 0:
-                kept.add(i); n_par[tb.sub[i][0]] = 1
-        keep["sub"] = sorted(kept)
-    tb_pruned = TBox(tb.concepts, tb.roles,
-                     [tb.sub[i] for i in keep.get("sub", range(len(tb.sub)))],
-                     [tb.disj[i] for i in keep.get("disj", range(len(tb.disj)))],
-                     [tb.role_ax[i] for i in keep.get("role", range(len(tb.role_ax)))],
-                     tb.subtree_of, {**tb.meta, "pruned_from": str(args.tbox)})
-    for fam, orig in (("sub", tb.sub), ("disj", tb.disj), ("role", tb.role_ax)):
-        pruned[fam] = len(orig) - len(getattr(tb_pruned, fam if fam != "role" else "role_ax"))
+    tb_pruned, pruned = prune_tbox(m, tb, ax, args.prune_cap, str(args.tbox))
 
     ax_p = {k: v.to(dev) for k, v in tb_pruned.tensors().items()}
     fid_final = geometric_fidelity(m, ax_p)
@@ -202,6 +165,63 @@ def main():
                       ("fidelity_final", "pruned", "gate_passed")}, indent=1))
     if not final["gate_passed"]:
         raise SystemExit("HARD GATE FAILED: fidelity < 0.95 — stage 2 blocked")
+
+
+def prune_tbox(m, tb, ax, cap: float, src: str = ""):
+    """Drop up to `cap` of the worst-realised axioms per family, never a child's
+    last parent (v2.1) and never (v2.3) a subsumption edge whose child lies on
+    the ancestor chain of a protected name (benchmark vocabulary + category
+    anchors, `tb.meta["protect_names"]`): those chains ARE the hierarchy the
+    ABox lift acts on, and an unrealised edge there is a geometry deficit to
+    report, not an axiom to discard."""
+    pruned = {}
+    with torch.no_grad():
+        keep = {}
+        if len(ax["sub"]):
+            v = boxes.subsumption_loss(m.cen[ax["sub"][:, 0]], m.off[ax["sub"][:, 0]],
+                                       m.cen[ax["sub"][:, 1]], m.off[ax["sub"][:, 1]])
+            keep["sub"] = _prune_mask(v, cap)
+        if len(ax["disj"]):
+            sepa = boxes.boxes_strictly_disjoint(
+                m.cen[ax["disj"][:, 0]], m.off[ax["disj"][:, 0]],
+                m.cen[ax["disj"][:, 1]], m.off[ax["disj"][:, 1]])
+            v = torch.where(sepa, torch.zeros_like(sepa, dtype=torch.float),
+                            torch.ones_like(sepa, dtype=torch.float))
+            keep["disj"] = _prune_mask(v, cap)
+        if len(ax["role"]):
+            v = boxes.subsumption_loss(
+                m.cen[ax["role"][:, 0]] + m.role_bump[ax["role"][:, 1]],
+                m.off[ax["role"][:, 0]],
+                m.cen[ax["role"][:, 2]], m.off[ax["role"][:, 2]])
+            keep["role"] = _prune_mask(v, cap)
+    if "sub" in keep:
+        kept = set(int(i) for i in keep["sub"])
+        n_par = {}
+        for i in kept:
+            h = tb.sub[i][0]; n_par[h] = n_par.get(h, 0) + 1
+        # v2.3: protected chains
+        anc = tb.sub_closure(); c2i = tb.c2i; chain = set()
+        for nm in tb.meta.get("protect_names", []):
+            if nm in c2i:
+                chain.add(c2i[nm]); chain |= anc.get(c2i[nm], set())
+        n_protected = 0
+        for i in range(len(tb.sub)):
+            if i in kept:
+                continue
+            h = tb.sub[i][0]
+            if n_par.get(h, 0) == 0 or h in chain:
+                kept.add(i); n_par[h] = n_par.get(h, 0) + 1
+                n_protected += int(h in chain)
+        keep["sub"] = sorted(kept)
+        pruned["sub_kept_protected"] = n_protected
+    tb_pruned = TBox(tb.concepts, tb.roles,
+                     [tb.sub[i] for i in keep.get("sub", range(len(tb.sub)))],
+                     [tb.disj[i] for i in keep.get("disj", range(len(tb.disj)))],
+                     [tb.role_ax[i] for i in keep.get("role", range(len(tb.role_ax)))],
+                     tb.subtree_of, {**tb.meta, "pruned_from": src})
+    for fam, orig in (("sub", tb.sub), ("disj", tb.disj), ("role", tb.role_ax)):
+        pruned[fam] = len(orig) - len(getattr(tb_pruned, fam if fam != "role" else "role_ax"))
+    return tb_pruned, pruned
 
 
 def _prune_mask(violation: torch.Tensor, cap: float):
