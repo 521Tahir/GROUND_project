@@ -852,6 +852,7 @@ class GroundEval:
             soc_kappa_init=float(train_cfg.get("soc_kappa", 1.0)),
             anchor_router=bool(train_cfg.get("anchor_router", False)),
             router_rank=int(train_cfg.get("router_rank", 64)),
+            sig_rank=int(train_cfg.get("sig_rank", 64)),
             steer=str(train_cfg.get("steer", "writeback")),
             agca_layers=tuple(int(x) for x in str(train_cfg.get(
                 "agca_layers", "10,14,18")).split(",")),

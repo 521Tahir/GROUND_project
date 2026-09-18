@@ -110,7 +110,8 @@ def build(args, device):
                        anchor_router=args.anchor_router,
                        router_rank=args.router_rank, steer=args.steer,
                        agca_layers=tuple(int(x) for x in args.agca_layers.split(",")),
-                       use_abox=bool(args.region_router), region_router=args.region_router)
+                       use_abox=bool(args.region_router), region_router=args.region_router,
+                       sig_rank=args.sig_rank)
     gm = GroundQwen(base.model, base.tok, tb, m, cfg)
     gm.attach_lora()
     if cfg.use_agca:
@@ -120,7 +121,7 @@ def build(args, device):
         # (578k pairs on the deployed T-Box), sampled explicitly in the fit
         disj = DisjointIndex.from_tbox(tb, device)
         gm.agca.disj = disj
-        err = gm.signatures.fit(m, iters=600, pairs_per_iter=8192,
+        err = gm.signatures.fit(m, iters=args.sig_iters, pairs_per_iter=8192,
                                 edges=edges, disj=disj)
         print(f"[signatures] rank-{cfg.sig_rank} fit heldout_rmse={err:.4f}",
               flush=True)
@@ -144,6 +145,10 @@ def main():
     ap.add_argument("--epochs", type=int, default=1)
     ap.add_argument("--per-ds", type=int, default=3000)
     ap.add_argument("--grad-accum", type=int, default=16)
+    ap.add_argument("--sig-rank", type=int, default=64,
+                    help="AGCA signature rank r (E12 sweep parameter); the fit must pass the "
+                         "0.15 held-out RMSE guard (R6)")
+    ap.add_argument("--sig-iters", type=int, default=600)
     ap.add_argument("--region-router", default="",
                     help="v4.0 GROUND-X: path to region_router.pt (E18); recorded in the "
                          "checkpoint config so evaluation builds the image ABox")
