@@ -24,7 +24,11 @@ from ground.ontology.store import TBox
 from ground.eval.extractor import PhraseMatcher, _norm_words
 
 ALIASES = {"handbag": "bag", "suitcase": "bag", "skis": "ski",
-           "donut": "doughnut", "tv": "television", "remote": "remote control"}
+           "donut": "doughnut", "tv": "television", "remote": "remote control",
+           "hot dog": "hotdog", "cell phone": "telephone", "hair drier": "dryer",
+           "teddy bear": "teddy", "stop sign": "signboard", "wine glass": "wineglass",
+           "potted plant": "houseplant", "sports ball": "ball", "fire hydrant": "hydrant"}
+SKIP = {"traffic light"}          # no T-Box concept; unlabelled rather than mislabelled
 DEV_N, SEED = 5000, 0
 
 data = Path(os.environ["GROUND_DATA"]); out = data / "grounding"; out.mkdir(exist_ok=True)
@@ -34,18 +38,25 @@ z = zipfile.ZipFile(data / "coco" / "annotations_trainval2014.zip")
 inst = json.loads(z.read("annotations/instances_train2014.json"))
 
 cat2cid = {}
+name2id = {n: i for i, n in enumerate(names)}
 for c in inst["categories"]:
+    if c["name"] in SKIP:
+        continue
     q = ALIASES.get(c["name"], c["name"])
-    hits = [cid for _, _, cid in matcher.find(_norm_words(q))]
-    assert hits, f"category {c['name']!r} ({q!r}) not in the T-Box"
-    cat2cid[c["id"]] = {"name": c["name"], "query": q, "cid": hits[-1],
-                        "concept": names[hits[-1]]}
+    if q in name2id:                       # exact full-phrase concept wins
+        cid = name2id[q]
+    else:
+        hits = [cid for _, _, cid in matcher.find(_norm_words(q))]
+        assert hits, f"category {c['name']!r} ({q!r}) not in the T-Box"
+        cid = hits[-1]
+    cat2cid[c["id"]] = {"name": c["name"], "query": q, "cid": cid,
+                        "concept": names[cid]}
 json.dump(cat2cid, open(out / "categories.json", "w"), indent=1)
 
 imgs = {im["id"]: im for im in inst["images"]}
 per_img = {}
 for a in inst["annotations"]:
-    if a.get("iscrowd", 0):
+    if a.get("iscrowd", 0) or a["category_id"] not in cat2cid:
         continue
     im = imgs[a["image_id"]]; x, y, w, h = a["bbox"]
     if w < 4 or h < 4:
