@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.0.1
+**Version:** 4.0.2
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -443,6 +443,22 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.0.2 (2026-09-18) — Deployed region router = calibrated zero-shot lens (E18, DEV)
+- **Finding (grounding DEV, 1,500 held-out COCO-train images, 3+3 present/absent queries):**
+  the untrained lexical-anchor lens (Eq. 20) at layer 27 separates present/absent concepts
+  at pooled AUC(top8) 0.950–0.952; a hierarchy-aware BCE head (per-concept bias + rank-64
+  delta) trained on COCO-train cells reaches 0.703 @300, 0.911 @5k, 0.940 @10k, 0.956 @20k
+  images (40k/seed-1: 0.950; 40k/rank-128: 0.925). The trained head's edge (+0.004) is
+  within the AUC standard error and its per-concept biases were fitted on 79 categories
+  (every other concept only ever a negative), so it would bias the ABox toward COCO classes.
+- **Deployed (§1′):** the zero-shot lens at L_r = 27 with a global 2-parameter calibration
+  fitted on DEV (`scripts/diag/lens_calibrate.py`, 600 images / 3,199 queries):
+  `p(c|v) = σ(1.452 · (z_v[c] − 4.311))`, `null(v) = 1 − max_c p(c|v)`, `τ_e = 0.67`
+  (DEV presence F1 0.881 on max-cell). No per-concept parameters. A trained head replaces
+  it only if it beats the lens by ≥ 0.01 pooled DEV AUC (chain rule).
+- Consequence: the `RegionHead` class stays (rank-1, B = 0) so the loader path is one; the
+  trained heads are kept as artifacts (`region_router_s0`, `_40k_s1`, `_40k_r128_s2`).
 
 ### 4.0.1 (2026-09-18) — GROUND-X inference-time components (ADR-005 §1, §3)
 - **Added:** §1′ image ABox (`abox.py`), entity-aware AGCA note in §5, §6′ S-CRD
