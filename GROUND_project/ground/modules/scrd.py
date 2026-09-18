@@ -96,6 +96,32 @@ class YesNoShift(LogitsProcessor):
         return scores
 
 
+class FusedYesNo(LogitsProcessor):
+    """v4.1.7 claim fusion (Eq. 23′), first generated position only:
+        m  = logsumexp(l_yes) − logsumexp(l_no)          (LM margin, unshifted)
+        p  = σ(a·m + b·ê + c)                           (a, b, c fitted on DEV)
+    the yes/no logits are set so that argmax follows p (other tokens untouched):
+        l_yes ← M + ½·logit(p),  l_no ← M − ½·logit(p),  M = max(l_yes, l_no)."""
+
+    def __init__(self, yes_ids, no_ids, e_hat, a: float, b: float, c: float):
+        self.yes, self.no = list(yes_ids), list(no_ids)
+        self.e, self.a, self.b, self.c = float(e_hat), float(a), float(b), float(c)
+        self.fired = False; self.m = None; self.p = None
+
+    def __call__(self, input_ids, scores):
+        if self.fired:
+            return scores
+        self.fired = True
+        sc = scores[0].float()
+        self.m = float(torch.logsumexp(sc[self.yes], 0) - torch.logsumexp(sc[self.no], 0))
+        z = self.a * self.m + self.b * self.e + self.c
+        self.p = float(torch.sigmoid(torch.tensor(z)))
+        M = float(max(sc[self.yes].max(), sc[self.no].max()))
+        scores[0, self.yes] = M + 0.5 * z
+        scores[0, self.no] = M - 0.5 * z
+        return scores
+
+
 class SpanCRD(LogitsProcessor):
     """Eq. (24). Needs gm._ctx['abox'] (ImageABox), gm._evidence_index
     (first token → physical concept ids), gm.crd (entity scope: last concept

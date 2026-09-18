@@ -146,6 +146,7 @@ class GroundConfig:
     claim_lambda: float = 1.0        # Eq. 22
     claim_s0: float = 0.5            # Eq. 23 decision point
     claim_dead: float = 0.0          # v4.1.5 dead zone |s − s₀| < δ → LM answers alone
+    claim_fusion: tuple = ()         # v4.1.7 (a, b, c): P(yes)=σ(a·m + b·ê + c); empty = off
 
 
 class GroundQwen(nn.Module):
@@ -733,7 +734,25 @@ class GroundQwen(nn.Module):
                                      self.cfg.evidence_topk)
                 procs.append(self._scrd)
             prompt = self._ctx.get("prompt")
-            if self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):
+            if self.cfg.claim_fusion and prompt and self._claims.is_yesno(prompt):
+                cids = self._claims.concepts(prompt)
+                if cids:
+                    gm = self; a_, b_, c_ = self.cfg.claim_fusion
+                    class _LazyFused(LogitsProcessor):
+                        def __init__(s_): s_.inner = None
+                        def __call__(s_, ids, scores):
+                            if s_.inner is None:
+                                ab = gm._ctx.get("abox")
+                                e = ab.e_hat(cids[-1], 0.0) if (ab is not None and ab.evidence is not None) else None
+                                if e is None:
+                                    s_.inner = lambda i, sc: sc         # no ABox → LM alone
+                                else:
+                                    from ..modules.scrd import FusedYesNo
+                                    s_.inner = FusedYesNo(gm._yes_ids, gm._no_ids, e, a_, b_, c_)
+                                gm._ctx["claim_evidence"] = e
+                            return s_.inner(ids, scores)
+                    procs.append(_LazyFused())
+            elif self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):
                 cids = self._claims.concepts(prompt)
                 if cids:
                     # the ABox is built during the prefill forward, which happens
@@ -795,6 +814,10 @@ def _abox_cfg(env: dict, train_cfg: dict) -> dict:
             if k in train_cfg: out[k] = float(train_cfg[k])
     if env.get("GROUND_ABOX_TAU"):
         out["abox_tau_e"] = float(env["GROUND_ABOX_TAU"])
+    if env.get("GROUND_FUSION"):
+        out["claim_fusion"] = tuple(float(x) for x in env["GROUND_FUSION"].split(","))
+    elif train_cfg.get("claim_fusion"):
+        out["claim_fusion"] = tuple(float(x) for x in train_cfg["claim_fusion"])
     return out
 
 
