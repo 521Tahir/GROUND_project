@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.0.0
+**Version:** 4.0.1
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -29,6 +29,25 @@ commit, bump the version, and add a Changelog entry. Semantic versioning:
 | `m` | certificate margin |
 
 ---
+
+## 1′. Image ABox and the local ontology (v4.0, ADR-005 §1)
+
+A region-concept router `q(C | v_i)` (E18) on the frozen backbone's visual-token
+states at a DEV-selected layer L_r labels every merged visual cell. Trained on
+COCO-train instance boxes with hierarchy-aware targets — the covering concept and
+all its `⊑*` ancestors positive, its closed-disjoint concepts hard negatives, null for
+background — as a LAR-style head (anchor + rank-r delta + bias on the z-scored lens).
+At prefill:
+
+    entities  e_k  = 4-connected cells sharing a top concept with q ≥ τ_e (≥ 2 cells)
+    q(C | e_k)     = mean posterior over the entity's cells, hierarchy-lifted
+                     (q(D|e) ≥ q(C|e) for D ⊒* C)
+    A_I            = { C(e_k) } ∪ { left_of / above / near (e_k, e_l) }
+    T_I            = ⊑*-closure of the asserted concepts ∪ their closed-disjoint sets
+    ê(C)           = max_k q(C | e_k),   ê(C, e_k) = q(C | e_k)             (Eq. 20′)
+
+Every downstream product is indexed by T_I (K_local ≈ 10²–10³), never by the 30k
+vocabulary. `ground/modules/abox.py`; τ_e from DEV.
 
 ## 2. Ontology construction
 
@@ -238,6 +257,13 @@ Both exact-sparse and rank-`r` paths stay in the codebase; E12 reports the appro
 
 ---
 
+> **v4.0 entity-aware AGCA (ADR-005 §3).** When the image ABox exists at an AGCA layer
+> (AGCA layers are placed after L_r, flag `--agca-layers`), each visual key carries its
+> entity's lifted posterior over T_I in place of the unsupervised `vis_router` top-m;
+> background cells carry no concept. κ uses the v3.7 declared-disjointness term, so
+> attention from a text token routed to C is biased toward cells whose entity is
+> `⊑*`-compatible with C and away from cells whose entity is declared disjoint.
+
 ## 6. Bucketed Consistency-Regularized Decoding (CRD)
 
 ```
@@ -264,6 +290,25 @@ CRD requires **no additional forward pass** — it reuses cached concept regions
 prefix concepts from OMP.
 
 ---
+
+## 6′. S-CRD — span/entity/claim-level decoding (v4.0, ADR-005 §3)
+
+Existence claims (yes/no prompts). The question is parsed to `q = ∃e: C(e)` (physical
+concepts only, hubs excluded) and scored on the ABox:
+
+    s(q)   = ê(C) − λ · min_k conflict(C, e_k)                                 (Eq. 22)
+    l'_yes = l_yes + α (s − s₀),   l'_no = l_no − α (s − s₀)   at the first token   (Eq. 23)
+
+`conflict(C, e_k)` = posterior mass (≥ 0.2) of concepts declared disjoint with C on e_k.
+
+Object assertions (open generation). For the top-K candidate tokens that begin a physical
+concept name, with e_t the entity in scope (highest posterior for the last concept
+asserted in the open mention span; none if the span is empty):
+
+    penalty(C) = γ_v (τ − ê(C, e_t))⁺  +  γ_O · conflict(C, e_t)                (Eq. 24)
+
+The v3.6 brake (Eq. 21) is the special case with image-level ê and γ_O = 0 and is
+retired. `ground/modules/scrd.py`; α, λ, s₀, τ, γ_v, γ_O from DEV.
 
 ## 7. Soundness certificate and CCR
 
@@ -375,6 +420,16 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 
 ---
 
+## 9′. Axiom-intervention sensitivity (AIS) (v4.0, ADR-005)
+
+`T' = T − {C ⊑ D} + {C ⊑ D'}` with weights, compiled geometry, image, prompt and router
+fixed; only the logic GROUND-X consumes is re-derived (axiom index → POES energy;
+closures → ABox lifting, S-CRD conflicts, claim scores, certificate; declared-disjoint
+index → κ). Over DEV images whose ABox contains an entity of C, ask "Is there a D / D' /
+U?" (U unrelated). `AIS = changes on dependent claims / changes on all claims`; chance =
+share of dependent claims. `scripts/diag/ais.py`. Reported in Table XVIII with the
+shuffled-ontology control, which must fail it.
+
 ## 10. Statistical protocol
 
 - 5 seeds (`0–4`) for headline tables; 3 for sweeps, stated in the caption.
@@ -388,6 +443,14 @@ near-ceiling baseline `OCR` as an extractor bug, not a finding.
 ---
 
 ## Changelog
+
+### 4.0.1 (2026-09-18) — GROUND-X inference-time components (ADR-005 §1, §3)
+- **Added:** §1′ image ABox (`abox.py`), entity-aware AGCA note in §5, §6′ S-CRD
+  (`scrd.py`; Eq. 22–24), §9′ AIS (`scripts/diag/ais.py`), POES visual gate g_vis =
+  0.5 + 0.5·ê(c₁) from the ABox. All gated by `use_abox`/`region_router` (checkpoint keys or
+  `GROUND_ABOX`/`GROUND_SCRD`/`GROUND_CLAIM` env for DEV evaluation on existing checkpoints).
+- **Dev protocol (HARNESS_CHANGELOG 2026-09-18 (2)):** `presence_dev` and `captions --split dev`
+  on held-out COCO-train; every selection is made there.
 
 ### 4.0.0 (2026-09-18) — GROUND-X: POES replaces the OMP write-back (ADR-005 §2)
 - **Changed (major):** the gated learned write-back (Eq. 12) is replaced by pullback

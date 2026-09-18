@@ -454,3 +454,17 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   GROUND-X (ABox schema, POES energy, S-CRD state, AIS metric) in docs/DECISIONS.md before
   code; (3) visual entity router training data from COCO-train instances; (4) POES module
   replacing OMP write-back; (5) go/no-go: real vs shuffled at seed 0 + AIS.
+
+### 2026-09-18 01:45 — GROUND-X build, first pieces
+- Committed: ADR-005 (design + go/no-go gate); E17 data (76,733 train / 5,000 DEV COCO-train
+  images, 581k boxes, 79 categories; DEV presence queries); E18 region-router trainer
+  (hierarchy-aware, dev-selected layer); v4.0.0 POES (`--steer pullback`, tests); image ABox
+  module (entities, T_I, lifted evidence, relations, conflicts; tests). S-CRD module written
+  (claim parser, Eq. 22–24 yes/no shift + span penalty on the ABox) — integration next.
+- Controls: sh2 landed 01:25 (gate queued); sh3 ~03:00; no-OMP ablation training started.
+- train2014.zip at 12.0/13.5 GB; RRsmoke0 (300 imgs) submits when the archive closes, then
+  the 20k-image E18 run (~1.5 h) → dev AUC gate (≥ 0.85) → ABox at prefill.
+- 02:10 committed: POES g_vis gate; entity-aware AGCA override (+`--agca-layers`); dev-split
+  evaluators (`presence_dev`, `captions --split dev`; HARNESS_CHANGELOG); AIS script
+  (E20, `scripts/diag/ais.py`). METHODOLOGY 4.0.1 (§1′, §5 note, §6′, §9′). 80 tests.
+- RRsmoke0 queued; light-eval slots held by the four informal brake evals (~45 min left).
