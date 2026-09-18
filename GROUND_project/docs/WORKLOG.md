@@ -499,3 +499,18 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   RR40kr2 (40k imgs, rank 128, lr 1e-3). Router choice is made on DEV AUC; E19 training does
   not depend on the router (ABox hook is inference-only), so the best router is swapped in at
   gate/eval time.
+
+### 2026-09-18 02:55 — E18 region router: zero-shot lens beats the trained head on DEV
+- Zero-shot anchor lens (Eq. 20, no training) on the grounding DEV split (1,500 imgs, 3+3
+  present/absent "popular" concepts per image): pooled AUC(top8) L16 .643, L20 .670,
+  **L24 .906, L27 .950**. Trained head (hierarchy-aware BCE, per-concept bias + rank-64
+  delta): .703 @300 imgs, .911 @5k imgs at L27 — training on the 79 COCO categories
+  distorts the shared z-scale that lets ONE threshold work across all 30k concepts.
+- Decision (DEV evidence): deploy the zero-shot lens at L27 with a global 2-parameter
+  calibration fitted on DEV (`scripts/diag/lens_calibrate.py`, 600 imgs / 3,199 queries):
+  p = σ(1.452·(z − 4.311)), AUC .952/.953, τ_e = 0.67 → DEV presence F1 0.881 (max-cell).
+  Packaged as `region_router_zeroshot/region_router.pt` (rank-1 head, B = 0). The 20k/40k
+  trained variants finish and are compared; chain v3 selects the best DEV AUC automatically.
+  Loader now reads τ_e from the router's calibration.
+- E19 real/shuffled POES trainings started 02:15 (GPUs 7/8, ETA ~05:40); chain v3 runs the
+  integration smoke on lar2_s0 as soon as the router is selected.
