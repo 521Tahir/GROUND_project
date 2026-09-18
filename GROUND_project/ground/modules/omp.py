@@ -72,6 +72,8 @@ class OMP(nn.Module):
         # "writeback" is the v2/v3 gated W_b path (kept for the ablation row)
         assert steer in ("writeback", "pullback")
         self.steer = steer
+        self.text_only = True          # v4.1.4: never steer visual positions
+        self._ctx_vis_mask = None
         self.index = axiom_index
         # v3.3: anchored+abstaining router when an LM-head anchor is given
         self.router = ConceptRouter(hidden_size, manifold.n_concepts, top_k,
@@ -179,6 +181,12 @@ class OMP(nn.Module):
         corr = -step * dirn
         if route_p is not None:                        # abstain gate g_unc
             corr = corr * route_p.unsqueeze(-1).to(corr.dtype)
+        # v4.1.4: POES steers TEXT positions only. Visual tokens are the
+        # evidence the ABox reads (Eq. 20′); steering them at layers 20–27
+        # degraded the lens (claim AUC 0.944 → 0.896 on the same router).
+        vm = getattr(self, "_ctx_vis_mask", None)
+        if vm is not None and vm.shape[:2] == corr.shape[:2] and self.text_only:
+            corr = corr.masked_fill(vm.unsqueeze(-1), 0.0)
         g_vis = self._ctx_gate if hasattr(self, "_ctx_gate") else None
         if g_vis is not None and g_vis.shape[:2] == corr.shape[:2]:
             corr = corr * g_vis.unsqueeze(-1).to(corr.dtype)   # visual evidence gate

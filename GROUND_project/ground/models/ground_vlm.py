@@ -459,6 +459,7 @@ class GroundQwen(nn.Module):
             # the image ABox evidences are steered more; without an ABox the
             # gate is identity. Computed from the router's top-1 of THIS pass.
             self.omp._ctx_gate = None
+            self.omp._ctx_vis_mask = self._ctx.get("vis_mask")   # v4.1.4 text-only steering
             ab = self._ctx.get("abox") if not self.training else None
             if ab is not None and ab.evidence is not None and ab.entities \
                     and getattr(self.omp, "steer", "writeback") == "pullback":

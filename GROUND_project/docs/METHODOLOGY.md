@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.1.3
+**Version:** 4.1.4
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -443,6 +443,17 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.1.4 (2026-09-18) — POES steers text positions only
+- **Finding (component smoke on the trained v2.2 model):** every GROUND-X component is
+  active (POES pullback on 23,968 positions, ABox gate set 21,904×, entities on 100% of
+  images, all certificate pairs with evidence), but the ABox claim AUC fell from 0.944
+  (write-back model, same router) to 0.896: Eq. 12′ was applied at every position, so the
+  visual tokens at layers 20–27 — the evidence the lens reads (Eq. 20′) — were steered.
+- **Changed (§4′):** the pullback correction is masked to non-visual positions
+  (`OMP.text_only = True`; visual mask supplied by the wrapper). Visual states are evidence,
+  language states are what the ontology energy corrects. Applies at training and inference;
+  seeds trained before this patch are re-trained under the same recipe.
 
 ### 4.1.3 (2026-09-18) — T-Box v2.2: primary-path tree; unsatisfiability guard
 - **Finding (v2.1, independent EL reasoner):** 11,148 / 30,000 concepts unsatisfiable
