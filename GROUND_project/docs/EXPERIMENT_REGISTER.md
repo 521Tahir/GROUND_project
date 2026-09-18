@@ -11,6 +11,12 @@ is not done.
 
 ---
 
+> **EXECUTION MODE (2026-09-18 02:05): TABLE-BY-TABLE.** Table III is ACTIVE; every later
+> table is BLOCKED_BY_TABLE_III. Only Table III prerequisites run (E17→E18→E19→E20 gate,
+> DEV-only optimisation, then the official 5-seed Table III). Old-architecture Table VII
+> controls/ablations and Table V calibration are paused (pending jobs withdrawn to
+> `queue/withdrawn_table3/`; running trainings finish and are kept as artifacts).
+
 ## Phase 1 — Foundations (blocking)
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
@@ -29,27 +35,27 @@ is not done.
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal | Table III | 12×5 | P0 | TODO | E02,E01b | | |
-| E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | TODO | E02,E01b | | |
+| E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal | Table III | 12×5 | P0 | **ACTIVE** (GROUND-X rows pending gate) | E02,E01b | | |
+| E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | BLOCKED_BY_TABLE_III | E02,E01b | | |
 | E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | PARTIAL | E02,E01b | E05C_*, R3*/certify | OCR/OVC DONE (GROUND wins: OCR_in 37.4 vs 30.9, OVC −19%). CCR: 0.00 at m=0.05 after 3 remediation rounds (Phase-4 closed); step-pass trajectory 0→0→0.004→0.010 across scale-bound→LayerNorm→membership-hinge documents the channel exists but per-step membership does not reach certifiable levels at this architecture/budget — reported honestly per R4. ECE/Brier/Concept-F1 not yet run |
-| E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | TODO | E03 | | |
+| E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
 
 | E17 | GROUND-X data: COCO-train region labels, grounding dev split (5k), dev queries/captions | — | data | P0 | TODO | — | | ADR-005 |
 | E18 | Region-concept router (hierarchy-aware, COCO-train) + entity ABox; dev AUC ≥ 0.85 gate | Table XV′ | 1×3 | P0 | TODO | E17 | | ADR-005 §1 |
 | E19 | POES + entity-aware AGCA + S-CRD stage-2, seed 0 real vs shuffled; go/no-go (b)(d) | — | 2×1 | P0 | TODO | E18 | | ADR-005 §2–3 |
 | E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | TODO | E19 | | ADR-005 |
-| E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | TODO | E20 | | after gate |
+| E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | BLOCKED_BY_TABLE_III | E20 | | after gate |
 
-| E22 | Official-protocol harness pass: OK-VQA val split, MuSLR test split, MMHal official judge; all methods re-run on changed benchmarks | III–IV | ~120 | P1 | TODO | E21 | | Suggestion §13; R3 |
+| E22 | Official-protocol harness pass: OK-VQA val split, MuSLR test split, MMHal official judge; all methods re-run on changed benchmarks | III–IV | ~120 | P1 | BLOCKED_BY_TABLE_III | E21 | | Suggestion §13; R3 |
 
 ## Phase 3 — Ablations and controls
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
 | **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | ROUND-2 | E03 | e07_* (75 control evals) | Round-1 controls COMPLETE (5 seeds): shuffled AND random ontologies match real GROUND on every metric (e.g. GQA 61.4/61.3/61.4; OCR_in 37.4/37.4/37.9) and CCR=0.00 — Round-1 gains are ARCHITECTURAL, semantic channel never formed (router unsupervised, one-point grounding). Round-2 (--align, METHODOLOGY 2.0.9) training in flight: router CE + all-position grounding; validity test = retrained shuffled control + CCR>0 |
-| E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | TODO | E01b | | |
-| E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | TODO | E03 | | |
-| E10 | Hyperparameter sweeps: λ, β₀, β-schedule, k, m, r, dims | Table X, Fig. 5 | ~30×3 | P0 | TODO | E03 | | |
+| E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | BLOCKED_BY_TABLE_III | E01b | | |
+| E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
+| E10 | Hyperparameter sweeps: λ, β₀, β-schedule, k, m, r, dims | Table X, Fig. 5 | ~30×3 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
 
 > **E07 is the paper's load-bearing experiment.** The shuffled- and random-ontology rows hold
 > parameters and architecture fixed while destroying semantic content. The gap between full
@@ -61,17 +67,17 @@ is not done.
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| E11 | Cost profile: prefill, decode ms/tok, tokens/s, peak mem, TFLOPs, vs VCD/OPERA/post-hoc | Table XI | 9×3 | P0 | TODO | E03 | | |
-| E12 | Ontology-scale sweep 1k–100k; dense vs sparse-gather vs rank-r; κ approx. error | Table XII, Fig. 6 | 5×3 | P0 | TODO | E01b | | |
+| E11 | Cost profile: prefill, decode ms/tok, tokens/s, peak mem, TFLOPs, vs VCD/OPERA/post-hoc | Table XI | 9×3 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
+| E12 | Ontology-scale sweep 1k–100k; dense vs sparse-gather vs rank-r; κ approx. error | Table XII, Fig. 6 | 5×3 | P0 | BLOCKED_BY_TABLE_III | E01b | | |
 
 ## Phase 5 — Analysis
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| E13 | Bootstrap + Holm–Bonferroni + Cohen's d; Δ arithmetic check | Table XIII | analysis | P0 | TODO | E03–E05 | | |
-| E14 | MuSLR accuracy by reasoning depth | Table XIV | from E04 | P1 | TODO | E04 | | |
-| E15 | Router quality: learned / oracle / random; headroom | Table XV | 3×5 | P1 | TODO | E03 | | |
-| E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | TODO | E03 | | |
+| E13 | Bootstrap + Holm–Bonferroni + Cohen's d; Δ arithmetic check | Table XIII | analysis | P0 | BLOCKED_BY_TABLE_III | E03–E05 | | |
+| E14 | MuSLR accuracy by reasoning depth | Table XIV | from E04 | P1 | BLOCKED_BY_TABLE_III | E04 | | |
+| E15 | Router quality: learned / oracle / random; headroom | Table XV | 3×5 | P1 | BLOCKED_BY_TABLE_III | E03 | | |
+| E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | BLOCKED_BY_TABLE_III | E03 | | |
 | E17 | Reliability diagrams; AGCA attention-mass and entropy analysis | Figs. 7, 9 | from logs | P1 | TODO | E05 | | |
 | E18 | Qualitative panel with axiom attribution, incl. ≥1 failure case | Fig. 10 | manual | P1 | TODO | E03 | | |
 | E19 | Cross-domain transfer: VQA-RAD, SLAKE, UMLS subset | Table XVII | 3×5 | P2 | TODO | E06 | | |

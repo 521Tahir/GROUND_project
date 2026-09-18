@@ -477,3 +477,16 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   test split, MMHal official judge. R3 requires all 12 methods × 5 seeds re-run on any
   changed benchmark (~120 evals + a judge). Decision deferred to after the GROUND-X gate;
   recorded here so the final tables are not silently non-standard.
+
+## 2026-09-18 02:05 — SWITCH TO TABLE-BY-TABLE EXECUTION (Tahir)
+- New directive: one manuscript table at a time; Table III first with the updated
+  GROUND-X architecture (ADR-005; METHODOLOGY 4.0.1), DEV-only optimisation, mechanism gate,
+  freeze, then the official 5-seed Table III. Later tables BLOCKED_BY_TABLE_III.
+- Queue at switch: running = RRsmoke0 (Table III prerequisite, started 02:01 GPU 6),
+  informal brake evals EVt30g1/g2/g4 (finish naturally ~02:20; not used for selection),
+  old-arch Table VII trainings LAR2noomp0 (GPU 5) and LAR2sh3 (GPU 8) — cannot be killed
+  from this session; they finish ~03:05 and their checkpoints are kept as artifacts.
+  Pending withdrawn to `queue/withdrawn_table3/`: L2sh{cf,gqa,pope}2, LAR2noagca0,
+  LAR2nocrd0. Old control/ablation watcher neutralised via `.gated_*` markers (no new gates).
+- Kept: `gx_chain.sh` (RRsmoke0 → E18 → integration smoke → E19 real+shuffled → gate →
+  reasoner check → stop for decision). All prior results/manifests/commits untouched.
