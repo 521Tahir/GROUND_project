@@ -182,6 +182,10 @@ class TBox:
         # holdout still exercises pass 3 on pure trees)
         protect_n = int(self.meta.get("protect_top", 5000 if len(self.concepts) > 5000 else 0))
         protect = set(range(min(len(self.concepts), protect_n)))
+        # v2.3: the benchmark vocabulary and category anchors (build meta) are
+        # protected in EVERY pass — the T-Box is multi-parent again, so pass 1
+        # would otherwise hold out benchmark-object edges (dining table ⊑ furniture)
+        protect |= {self.c2i[n] for n in self.meta.get("protect_names", []) if n in self.c2i}
         for mode in ("leaf_multi", "multi", "leaf_single"):
             for tr, idxs in by_tree.items():
                 rng.shuffle(idxs)
@@ -191,9 +195,10 @@ class TBox:
                     if taken >= quota:
                         break
                     h = self.sub[i][0]
-                    ok = ((mode == "leaf_multi" and n_par[h] > 1 and h not in has_child) or
-                          (mode == "multi" and n_par[h] > 1) or
-                          (mode == "leaf_single" and h not in has_child and h not in protect))
+                    ok = h not in protect and (
+                        (mode == "leaf_multi" and n_par[h] > 1 and h not in has_child) or
+                        (mode == "multi" and n_par[h] > 1) or
+                        (mode == "leaf_single" and h not in has_child))
                     if ok:
                         hold_s.add(i); n_par[h] -= 1; taken += 1
             if hold_s:

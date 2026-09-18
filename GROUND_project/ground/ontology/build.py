@@ -129,7 +129,7 @@ def load_conceptnet_edges(src_dir: Path, vocab: Set[str]
 # v2.3: names whose several WordNet senses share one lemma but are one visual
 # category ("food": nutrient food.n.01 ∪ solid food food.n.02) — the concept
 # accepts hyponyms of every listed sense.
-MERGED_SENSES = {"food": ("food.n.01", "food.n.02")}
+MERGED_SENSES = {"food": ("food.n.01", "food.n.02"), "appliance": ("appliance.n.01", "appliance.n.02")}
 
 
 def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
@@ -147,7 +147,8 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
     # v2.3 forced senses for the benchmark vocabulary (data/coco_wordnet_map.json)
     forced: Dict[str, "wn.synset"] = {}
     if sense_map:
-        for nm, sn in json.load(open(sense_map))["map"].items():
+        sm = json.load(open(sense_map))
+        for nm, sn in {**sm.get("anchors", {}), **sm["map"]}.items():
             forced[nm.strip().lower()] = wn.synset(sn)
     obj_root = wn.synset("object.n.01")
     food_roots = {wn.synset("food.n.01"), wn.synset("food.n.02")}
@@ -193,11 +194,15 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
             break
     concepts = [n for _, n in chosen]
     syn_of = {n: s for s, n in chosen}
+    protect_names = sorted(n for n in forced if n in syn_of)   # benchmark + anchors
     c2i = {n: i for i, n in enumerate(concepts)}
     senses_of = {n: {s} for n, s in syn_of.items()}
     for n, sns in MERGED_SENSES.items():
         if n in senses_of:
             senses_of[n] |= {wn.synset(x) for x in sns}
+    # (a general same-sortal sense union was tried and rejected: it chains a
+    # name's hyponyms through the OTHER sense's parents — furniture ⊑
+    # furnishing(n.01) while furnishing's chosen sense n.02 ⊑ clothing.)
 
     # -- subsumption from hypernym edges within the vocabulary (skip-level
     #    to the nearest in-vocab ancestor)
@@ -208,10 +213,13 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
         # grass, building, person) inherit from two declared-disjoint sortal
         # roots: 11,148/30,000 concepts were unsatisfiable on v2.1. A tree
         # keeps sortal disjointness consistent by construction.
-        # v2.3: the DEEPEST hypernym path (WordNet's first path is not the
-        # sortal one: wheeled vehicle → container before → vehicle, dog →
-        # domestic animal before → canine → … → animal)
-        for path in [max(syn.hypernym_paths(), key=len)]:
+        # v2.3: EVERY hypernym path contributes its nearest in-vocab ancestor
+        # (WordNet multiple inheritance is form ∨ function: edible fruit is a
+        # fruit AND produce/food; wheeled vehicle a container AND a vehicle).
+        # v2.2 kept WordNet's first path only, which is often the non-sortal
+        # one. Unsatisfiability from sortal disjointness is resolved in
+        # TBox.validate() (drops the offending declared pair).
+        for path in syn.hypernym_paths():
             for anc in reversed(path[:-1]):
                 an = lemma_name(anc)
                 # v2.1: connect to the in-vocab ancestor only if the concept
@@ -320,7 +328,8 @@ def build(n_concepts: int = 30000, theta_dj: float = 0.02, seed: int = 0,
                 subtree_of,
                 {"sources": {"wordnet": True, "vg": vg_counts is not None,
                              "conceptnet": cn is not None},
-                 "theta_dj": theta_dj, "n_requested": n_concepts, "seed": seed})
+                 "theta_dj": theta_dj, "n_requested": n_concepts, "seed": seed,
+                 "protect_names": protect_names})
     rng.shuffle(audit_pool)
     return tbox, audit_pool[:audit_pairs]
 
