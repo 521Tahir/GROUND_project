@@ -566,3 +566,15 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (10 min) → pre-prune 0.942, post-prune **0.954** (sub .954 / disj .990 / role .881),
   pruned 54 ⊑ / 39 ⊥ / 464 roles; last-parent protection active. GATE PASSED →
   `geometry_v21_s0`. Chain submits E19 v2.1 (gx21_s0, gx21_shuffled_s0).
+
+### 2026-09-18 07:50 — v2.1 exposes two scaling defects; fixed (4.1.1 / 4.1.2)
+- E19 v2.1 first attempt failed the R6 signature guard: rank-64 κ fit RMSE 0.176 (v2.0:
+  0.077). Cause: the corrected sortal subtrees give 67 M closed-disjoint pairs (v2.0: 578 k),
+  and Eq. 15's Gram form cannot represent the signed block pattern (r=128: 0.206, worse).
+  Fix: signed factorisation Eq. 15′ (φ − ψ) → RMSE 0.125 at r=64 / 1,500 iters (600: 0.181;
+  r=128 diverges at lr 0.01). `--sig-rank/--sig-iters` recorded in the checkpoint config.
+- Materialised closures were infeasible at 67 M pairs (110 s + GBs per process): implicit
+  `DisjointOracle` (declared pairs × ancestor sets; batched D·Adj·Dᵀ) now backs AGCA κ, the
+  certificate, ABox conflicts, S-CRD, CRD, AIS and router negatives. 86 tests green.
+- Resubmitted E19 v2.1 (GX21ret1 / GX21sht1, identical settings, ETA ~11:20); chain →
+  gates (+AIS: zebra ⊑ animal derivable in v2.1) → mechanism decision.
