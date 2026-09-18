@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ast
 import random
+from pathlib import Path
 from typing import Dict, Iterator, List, Optional
 
 LETTERS = "ABCDEFGHIJ"
@@ -46,6 +47,26 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                        " Answer the question using a single word or phrase.",
                 kind="yesno", gold=r["answer"].strip().lower() == "yes",
                 split_tag=r.get("category", "unknown")))   # rand/pop/adv
+
+    elif name == "presence_dev":
+        # v4.0 GROUND-X grounding DEV split (ADR-005 §1): POPE-style existence
+        # queries on held-out COCO-TRAIN images built by
+        # scripts/build_coco_grounding.py. Used for every selection decision;
+        # never touches COCO-val (the POPE/CHAIR/AMBER pool).
+        import io, json, os, zipfile
+        from PIL import Image
+        data = Path(os.environ["GROUND_DATA"])
+        rows = [json.loads(l) for l in open(data / "grounding" / "dev_presence.jsonl")]
+        zf = zipfile.ZipFile(data / "coco" / "train2014.zip")
+        for i in _subset(len(rows), n, seed):
+            r = rows[i]
+            img = Image.open(io.BytesIO(zf.read(f"train2014/{r['file']}"))).convert("RGB")
+            q = f"Is there a {r['concept']} in the image?"
+            out.append(dict(
+                id=f"presence_dev/{r['image_id']}/{r['cid']}", image=img,
+                question=q,
+                prompt=q + " Answer the question using a single word or phrase.",
+                kind="yesno", gold=bool(r["gold"]), split_tag="dev"))
 
     elif name == "gqa_dev":
         # E10 dev split: complement of every training seed's GQA draw

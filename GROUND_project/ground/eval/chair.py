@@ -161,13 +161,25 @@ def extract_coco_objects(text: str) -> Set[str]:
     return found
 
 
-def load_chair_annotations(coco_dir: Path, n: int = 500, seed: int = 0):
-    """→ list of {image_path, gold_objects} from val2014 instances+captions."""
+def load_chair_annotations(coco_dir: Path, n: int = 500, seed: int = 0,
+                           split: str = "val"):
+    """→ list of {image_path, gold_objects} from val2014 instances+captions.
+
+    split="dev" (v4.0, HARNESS_CHANGELOG 2026-09-18): the same construction on
+    the 5,000 held-out COCO-TRAIN images of the grounding DEV split
+    ($GROUND_DATA/grounding/coco_dev_regions.jsonl). Used for selecting
+    GROUND-X thresholds; the val protocol is untouched."""
     import random
     ann_zip = coco_dir / "annotations_trainval2014.zip"
+    tag = "train" if split == "dev" else "val"
     with zipfile.ZipFile(ann_zip) as z:
-        inst = json.loads(z.read("annotations/instances_val2014.json"))
-        caps = json.loads(z.read("annotations/captions_val2014.json"))
+        inst = json.loads(z.read(f"annotations/instances_{tag}2014.json"))
+        caps = json.loads(z.read(f"annotations/captions_{tag}2014.json"))
+    keep = None
+    if split == "dev":
+        import os
+        dev_f = Path(os.environ["GROUND_DATA"]) / "grounding" / "coco_dev_regions.jsonl"
+        keep = {json.loads(l)["image_id"] for l in open(dev_f)}
     cat_name = {c["id"]: c["name"] for c in inst["categories"]}
     gold: Dict[int, Set[str]] = {}
     for a in inst["annotations"]:
@@ -176,7 +188,7 @@ def load_chair_annotations(coco_dir: Path, n: int = 500, seed: int = 0):
         gold.setdefault(c["image_id"], set()).update(
             extract_coco_objects(c["caption"]))
     files = {i["id"]: i["file_name"] for i in inst["images"]}
-    ids = sorted(gold)
+    ids = sorted(gold if keep is None else (set(gold) & keep))
     random.Random(seed).shuffle(ids)
     out = []
     for i in ids[:n]:

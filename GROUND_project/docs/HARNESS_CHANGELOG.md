@@ -200,3 +200,17 @@ the gap affects no within-study comparison.
 - Adds `ccr_assertion` (certified assertions / all assertions, pooled) and
   `n_assertions` to the metrics next to the unchanged generation-level `ccr`.
   Both are reported; certify runs exist only for GROUND rows, so no baseline re-run.
+
+## 2026-09-18 (2) — Development-split evaluators for GROUND-X (additive; test protocols untouched)
+- `load_benchmark("presence_dev")`: POPE-style existence queries on the 5,000 held-out
+  COCO-TRAIN images of the grounding DEV split (`scripts/build_coco_grounding.py`;
+  3 present + 3 absent "popular" concepts per image). Same prompt suffix and yes/no
+  parsing as POPE. Result dirs carry benchmark `presence_dev`, which no table reads.
+- `captions --split dev`: CHAIR/OCR on the same DEV images with gold objects from
+  instances_train2014 + captions_train2014 (identical construction to val); the method
+  name is forced to end in `_dev` so the renderer's method-key globs cannot pick a
+  dev run up as a table cell.
+- Purpose: every GROUND-X selection (region-router layer, τ_e, S-CRD τ/γ, claim α/λ/s₀,
+  POES η₀) is made here; COCO-val (POPE/CHAIR/AMBER pool) is evaluated once, at the end.
+  The v3.6 evidence-brake layer selection that used POPE test items is retired
+  (METHODOLOGY 3.7.0). Baselines are unaffected (they are never run on the dev splits).

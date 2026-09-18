@@ -39,6 +39,9 @@ def main():
     ap.add_argument("--exp", default="E03")
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--split", default="val", choices=["val", "dev"],
+                    help="dev = GROUND-X grounding DEV split (COCO-train held-out); "
+                         "method name gets a _dev suffix so no table can read it")
     ap.add_argument("--tbox-train", default=str(
         DATA / "ontology" / "tbox_train.json"))
     ap.add_argument("--tbox-held", default=str(
@@ -52,7 +55,7 @@ def main():
 
     t0 = time.time()
     coco = DATA / "coco"
-    ann = load_chair_annotations(coco, n=args.n, seed=args.seed)
+    ann = load_chair_annotations(coco, n=args.n, seed=args.seed, split=args.split)
 
     if args.model == "posthoc_verifier":
         from ..baselines.posthoc import PosthocVerifierQwen
@@ -87,17 +90,20 @@ def main():
         model = VLM(args.model, device=args.device)
         method = args.method_name or args.model
 
+    if args.split == "dev" and not method.endswith("_dev"):
+        method += "_dev"
     run_id = f"{args.exp}_{method}_captions_n{len(ann)}_s{args.seed}"
     out_dir = RESULTS / args.exp / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
     from PIL import Image
     captions, golds = [], []
-    zf = zipfile.ZipFile(coco / "val2014.zip")
+    zdir = "train2014" if args.split == "dev" else "val2014"
+    zf = zipfile.ZipFile(coco / f"{zdir}.zip")
     with open(out_dir / "predictions.jsonl", "w") as f:
         for i, a in enumerate(ann):
             img = Image.open(io.BytesIO(
-                zf.read(f"val2014/{a['file_name']}"))).convert("RGB")
+                zf.read(f"{zdir}/{a['file_name']}"))).convert("RGB")
             try:
                 cap = model.generate(img, PROMPT,
                                      max_new_tokens=args.max_new_tokens)
@@ -124,6 +130,7 @@ def main():
     manifest = {
         "run_id": run_id, "exp": args.exp, "model": method,
         "model_source": args.model, "benchmark": "captions",
+        "split": args.split,
         "n": len(ann), "seed": args.seed,
         "max_new_tokens": args.max_new_tokens, "prompt": PROMPT,
         "tbox_train": args.tbox_train, "tbox_held": args.tbox_held,
