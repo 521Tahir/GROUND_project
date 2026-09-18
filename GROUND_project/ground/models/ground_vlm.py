@@ -319,6 +319,13 @@ class GroundQwen(nn.Module):
         head.load_state_dict(sd)
         self._region_head = head.to(dev).eval()
         self._region_layer = L
+        # a DEV-calibrated router carries its own entity threshold (τ_e);
+        # GROUND_ABOX_TAU still overrides it for sweeps
+        cal = blob.get("calibration")
+        if cal and "tau_e" in cal and not os.environ.get("GROUND_ABOX_TAU"):
+            self.cfg.abox_tau_e = float(cal["tau_e"])
+            print(f"[abox] tau_e={self.cfg.abox_tau_e:.2f} from router calibration "
+                  f"(layer {L}, DEV F1 {cal.get('dev_presence_f1_at_tau', float('nan')):.3f})", flush=True)
         for p_ in self._region_head.parameters():
             p_.requires_grad_(False)
 
