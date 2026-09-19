@@ -777,3 +777,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   frozen config is then re-written once for ALL seeds (no mixing); POPE seed 0 re-runs.
   GPU co-tenancy (user's other projects on cards 5/6/8) stalled seeds 2 and 3 (OOM skips);
   both re-queued; seeds 2–4 wait for a card under 14 GB.
+- 06:30 **Final fusion rule (supersedes the 04:35 entry)**: refit on presence_dev ∪ presence_dev_adv
+  (n=1200; `GXDEV_gx23_claim_fusion_adv_s0`): LM-only .928/.922; fused λ=1 .931/.927,
+  (a,b,c)=(0.535,0.875,0.077) — evidence weight halves once adversarial negatives are in the
+  fit. Frozen for ALL seeds: `GROUND_FUSION=0.535,0.875,0.077 GROUND_CLAIM=0,1,0.5
+  GROUND_POES_ETA=0 GROUND_SCRD=0.3,2,1`, router v2.3, grounding_v23, claim path on
+  existence questions only (v4.2.2). Seed-0 runs made under the interim rule (POPE, A-OKVQA,
+  partial AMBER-d/captions) moved to `E19/_superseded_fusion_randneg/` (not edited) and
+  re-run; MMHal seed 0 re-run after its interim run finishes. Co-tenant jobs stopped by the
+  user 05:45 → seeds 2, 4 training from 05:47/05:49; seed 3 starts when seed 1 saves.
