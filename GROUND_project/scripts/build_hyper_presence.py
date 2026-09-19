@@ -21,14 +21,14 @@ z = zipfile.ZipFile(data / "coco" / "annotations_trainval2014.zip")
 ann = json.load(z.open([x for x in z.namelist() if "instances_train2014" in x][0]))
 super_of = {c["id"]: c["supercategory"] for c in ann["categories"]}
 imgs = {im["id"]: im for im in ann["images"]}
-dev_ids = [json.loads(l)["image_id"] for l in open(data / "grounding" / "coco_dev_regions.jsonl")]
+dev_ids = [json.loads(l)["image_id"] for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "coco_dev_regions.jsonl")]
 dev = set(dev_ids)
 present = {}
 for a in ann["annotations"]:
     if a["image_id"] in dev and not a.get("iscrowd", 0):
         present.setdefault(a["image_id"], set()).add(super_of[a["category_id"]])
 rng = random.Random(7); n = 0
-with open(data / "grounding" / "dev_presence_hyper.jsonl", "w") as f:
+with open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "dev_presence_hyper.jsonl", "w") as f:
     for i in sorted(dev):
         pres = [h for h in HYPER if h in present.get(i, set())]
         absn = [h for h in HYPER if h not in present.get(i, set())]
