@@ -16,12 +16,14 @@ from ground.eval.datasets import load_benchmark
 from ground.modules.scrd import claim_score
 
 ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--n", type=int, default=600)
-ap.add_argument("--out", default=None); ap.add_argument("--device", default="cuda:0"); args = ap.parse_args()
+ap.add_argument("--out", default=None); ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--benchmarks", default="presence_dev", help="comma-separated DEV sets; the fit uses their union")
+args = ap.parse_args()
 t0 = time.time()
 model = GroundEval(os.environ["GROUND_CKPT"] + "/" + args.ckpt, device=args.device); gm = model.gm
 assert gm._region_head is not None and gm._claims is not None
 gm.cfg.claim_alpha = 0.0          # collect UNshifted margins
-recs = load_benchmark("presence_dev", n=args.n, seed=0)
+recs = [r for b in args.benchmarks.split(",") for r in load_benchmark(b, n=args.n, seed=0)]
 yes_ids, no_ids = gm._yes_ids, gm._no_ids
 rows = []
 from transformers import LogitsProcessor

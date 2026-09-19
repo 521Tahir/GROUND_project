@@ -233,3 +233,12 @@ the gap affects no within-study comparison.
   COCO categories (`scripts/diag/tbox_visual_check.py`), i.e. the hierarchy lift had
   nothing correct to act on. Any test-set counterpart would be built from COCO-val and
   registered separately.
+
+## 2026-09-19 — additive DEV benchmark `presence_dev_adv` (POPE-style adversarial negatives)
+- Added `presence_dev_adv`: same held-out COCO-TRAIN DEV images as `presence_dev`, positives
+  identical, negatives = the 3 absent categories most co-occurring (TRAIN-split counts) with
+  the present objects, mirroring POPE-adversarial. Motivation, recorded before the change:
+  the claim-fusion rule was fitted only on random/popular-style negatives; seed-0 official
+  POPE showed F1 random 91.9 / popular 86.8 / adversarial 86.0, i.e. the rule over-trusts
+  lens evidence for plausible-but-absent objects. DEV only; no test file, metric, prompt or
+  parser changed; `claim_fusion.py --benchmarks` fits on the union of DEV sets.
