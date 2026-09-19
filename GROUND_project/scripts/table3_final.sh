@@ -8,9 +8,9 @@ python scripts/verify_results.py > $OUT/verify.txt 2>&1; echo "verify exit=$? ($
 CUDA_VISIBLE_DEVICES="" python scripts/manuscript_tables.py > reports/manuscript_tables.txt 2>/dev/null
 CUDA_VISIBLE_DEVICES="" python scripts/render_results.py > /dev/null 2>&1 || true
 BASE="qwen2_5_vl_7b vcd opera spin mrmkg kg_rag posthoc_verifier"
-expof(){ case $1 in pope|captions|amber_d|amber_g|mmhal) echo E03;; *) echo E04;; esac; }
+expof(){ case "$1:$2" in pope:vcd|pope:posthoc_verifier) echo E04;; pope:*|captions:*|amber_d:*|amber_g:*|mmhal:*) echo E03;; *) echo E04;; esac; }
 for b in pope aokvqa okvqa gqa scienceqa mmmu muslr; do for m in $BASE; do
-  CUDA_VISIBLE_DEVICES="" python scripts/analyze.py --exp E19 --exp-a E19 --exp-b $(expof $b) --method-a ground_gx23 --method-b $m --benchmarks $b --out $OUT/${b}__vs_${m}.json > $OUT/${b}__vs_${m}.log 2>&1 || echo "analyze failed: $b vs $m (see $OUT/${b}__vs_${m}.log)"
+  CUDA_VISIBLE_DEVICES="" python scripts/analyze.py --exp E19 --exp-a E19 --exp-b $(expof $b $m) --method-a ground_gx23 --method-b $m --benchmarks $b --out $OUT/${b}__vs_${m}.json > $OUT/${b}__vs_${m}.log 2>&1 || echo "analyze failed: $b vs $m (see $OUT/${b}__vs_${m}.log)"
 done; done
 # seed-level statistics for the non-harness benchmarks (captions, AMBER, MMHal, certify, calibration)
 CUDA_VISIBLE_DEVICES="" python - <<'PY' > $OUT/seed_level_generative.md
