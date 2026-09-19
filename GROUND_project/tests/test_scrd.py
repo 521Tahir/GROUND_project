@@ -29,7 +29,14 @@ def test_claim_parser_and_score():
     names = ["animal", "canine", "x", "dog", "vehicle", "car", "y", "z", "image", "there"]
     cp = ClaimParser(_Matcher(names), names, stoplist=set())
     assert cp.is_yesno("Is there a dog in the image?")
+    assert cp.is_yesno("Is there a dog in the image? Answer the question using a single word or phrase.")
+    assert cp.is_yesno("Are there any dogs in the picture?")
+    assert cp.is_yesno("Does the image contain a car?")
+    assert cp.is_yesno("Is a dog visible?")
     assert not cp.is_yesno("Describe the image.")
+    # v4.2.2: general yes/no questions are not existence claims
+    assert not cp.is_yesno("Is the dog wearing a collar?")
+    assert not cp.is_yesno("Is the car red?")
     assert cp.concepts("Is there a dog in the image?") == [3]
     # v4.1.8: the harness instruction suffix must not supply the claimed concept
     assert cp.concepts("Is there a dog in the image? Answer with a single car or z.") == [3]

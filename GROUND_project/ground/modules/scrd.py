@@ -34,6 +34,12 @@ from transformers import LogitsProcessor
 from .abox import ImageABox, entity_conflicts
 
 _YESNO = re.compile(r"^\s*(is|are|does|do|can|could|was|were)\b", re.I)
+# v4.2.2: the claim path is defined for EXISTENCE claims q = ∃e: C(e) (§6′). Only
+# questions of the existence form trigger it ("Is there a/an/any X …", "Are there
+# (any) Xs …", "Does the image contain/show (a) X", "Is/Are X present/visible");
+# other yes/no questions ("Is the man wearing a hat?") are answered by the LM.
+_EXIST = re.compile(r"^\s*((is|are)\s+there\b|does\s+(the|this)\s+(image|picture|photo)\s+(contain|show|include|have)\b|"
+                    r"(is|are)\s+.+\b(present|visible|in\s+(the|this)\s+(image|picture|photo))\s*\?)", re.I)
 
 
 class ClaimParser:
@@ -45,7 +51,9 @@ class ClaimParser:
         self.physical = physical                         # bool [N] or None
 
     def is_yesno(self, question: str) -> bool:
-        return bool(_YESNO.match(question))
+        """True only for existence-form yes/no questions (v4.2.2)."""
+        q = question.split("?", 1)[0] + "?" if "?" in question else question
+        return bool(_YESNO.match(q)) and bool(_EXIST.match(q))
 
     def concepts(self, question: str) -> List[int]:
         """Concepts of the existence claim. Only the question sentence (up to

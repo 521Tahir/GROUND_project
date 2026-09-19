@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.1
+**Version:** 4.2.2
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,14 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.2 (2026-09-19) — Claim path fires on existence questions only
+- §6′ defines the claim path for existence claims q = ∃e: C(e); the parser had been
+  triggering on any yes/no question containing a physical noun. DEV (gqa_dev, n=500,
+  gx23_s0): fusion on .748 vs off .752 — the rule slightly hurts general yes/no questions
+  ("Is the man wearing a hat?"), where the queried predicate is not existence. The trigger is
+  now the existence template ("Is/Are there …", "Does the image contain/show …", "Is … present/
+  visible/in the image"); everything else is answered by the LM alone. No effect on POPE/
+  AMBER-existence prompts, which all match the template.
 ### 4.2.1 (2026-09-18) — T-Box v2.3: correct hierarchy for the visual vocabulary (E01)
 - Finding (`scripts/diag/tbox_visual_check.py`, external gold = COCO supercategories): the
   deployed v2.2 T-Box entailed the correct category for 31.7% of COCO objects (dog ⋢
