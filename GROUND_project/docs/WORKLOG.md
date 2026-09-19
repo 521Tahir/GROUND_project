@@ -762,3 +762,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   phase B = captions, AMBER-g, MMHal after the S-CRD DEV cells choose `frozen_v23_B.env`.
   DEV check queued: fusion on/off on gqa_dev (decides whether the claim rule stays on for
   non-presence yes/no questions in Table IV). SPIN 5-seed runs queued at P2.
+- 04:35 **Frozen inference config (Table III–V, all seeds)**: `GROUND_GROUNDING_DIR=grounding_v23`,
+  router v2.3 (zero-shot lens, τ_e from calibration), fusion λ=1 (a,b,c)=(0.580,1.675,0.136),
+  `GROUND_CLAIM=0,1,0.5`, POES off at inference (`GROUND_POES_ETA=0`; inert on claims, harmful
+  on captions), S-CRD (τ,γ_v,γ_O)=(0.3,2,1). DEV basis (gx23_s0, captions dev n=200, POES off):
+  τ=0.5 .335/.169, τ=0.3 .325/.170 (backbone .385/.193); v2.2 sweep also preferred τ=0.3.
+  γ_v=4 cell still running as a hedge: if it wins clearly, every seed's phase B is re-run under
+  it (no mixed configs). Table IV claim-fusion setting pending the gqa_dev on/off pair.
