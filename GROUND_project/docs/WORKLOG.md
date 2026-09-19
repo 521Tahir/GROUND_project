@@ -721,3 +721,23 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (η×0): .295/.151 vs η×1 .345/.170 — steering HURTS open generation at seed 0 (n=200);
   AGCA λ∈{0,1,2} presence .945/.945/.943 (inert). v2.3 gate gets POES-off caption cells
   (real, shuffled) and a τ=0.3 S-CRD cell to decide the frozen inference config.
+
+## Session 2026-09-19 (/goal: backbone-matched comparison, best on all metrics)
+- Phase 0: tree clean apart from the intentional deletions; queue 8 running / 2 pending; GPUs
+  5–8 ours at ~37 GB each (two evals per card), GPU 9 foreign.
+- ADR-006 (503d161): Table III block A = methods on Qwen2.5-VL-7B (VCD, OPERA, SPIN,
+  MR-MKG, KG/Ontology-RAG, post-hoc verifier, GROUND — all wrap `VLM("qwen2_5_vl_7b")`),
+  same benchmark files, harness, seeds; block B = other backbones, reference only.
+- Previous-code dump (`~/GROUND_project_complete_code.txt`, June 2026 v1) reviewed: its only
+  measured gains came from visual-evidence terms (evidence-grounded CRD +1.5 POPE-adv;
+  stacked +3.0 F1); ontology prior inert; clean-vs-noised contrast = VCD, which hurts CHAIR
+  here (37.6 vs 33.4) → not ported. Consistent with GROUND-X's ABox evidence being the
+  active ingredient and the ontology acting through lift/conflicts/certification.
+- v2.3 gate, first cells (seed 0, DEV): presence real .943/.941 vs consistently shuffled
+  .930/.924 (backbone .923/.916) → real > shuffled +1.3/+1.7. AIS real: targeted (unrelated
+  Δ=0), evidence-level Δ −0.22 / +0.18 on the removed / new parent, answer-level tiny (fusion
+  weights evidence 1.68 on v2.3). Hyper, certify, CHAIR-dev pending.
+- Queued (P2, after the gate): frozen-config caption cells on gx23_s0 with POES off —
+  S-CRD (0.5,4,1), (0.5,8,1), (0.7,4,1), (0.3,4,1), plus presence with POES off.
+- Matched-block deficits (v3.5, 5 seeds): POPE-rand −1.5 vs KG-RAG; CHAIR −16.3/−4.6 vs
+  OPERA; AMBER −0.8 vs MR-MKG. Leads: POPE-adv, MMHal. POPE-pop tie.
