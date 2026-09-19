@@ -769,3 +769,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   τ=0.5 .335/.169, τ=0.3 .325/.170 (backbone .385/.193); v2.2 sweep also preferred τ=0.3.
   γ_v=4 cell still running as a hedge: if it wins clearly, every seed's phase B is re-run under
   it (no mixed configs). Table IV claim-fusion setting pending the gqa_dev on/off pair.
+- 05:25 First official seed-0 cell (E19, POPE n=1000): F1 rand 91.9 / pop 86.8 / adv 86.0
+  (v3.5 5-seed 88.5/86.9/87.7). Random +3.4 over the best matched baseline, adversarial −1.7:
+  the fusion rule only ever saw random/popular-style DEV negatives. Added `presence_dev_adv`
+  (POPE-adversarial recipe on COCO-TRAIN DEV images, HARNESS_CHANGELOG) and refit the rule
+  on the union (`GXfuse23adv`). Fusion-dependent seed-0 cells held until the refit lands; the
+  frozen config is then re-written once for ALL seeds (no mixing); POPE seed 0 re-runs.
+  GPU co-tenancy (user's other projects on cards 5/6/8) stalled seeds 2 and 3 (OOM skips);
+  both re-queued; seeds 2–4 wait for a card under 14 GB.
