@@ -46,6 +46,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     # as an ablation: it routed at random (DEFICIT_ANALYSIS D7), so its cells
     # measure added capacity, not the mechanism.
     ("GROUND (ours, LAR v3.5)", "ground_lar2"),
+    ("GROUND-X v2.3 (ours)", "ground_gx23"),
     ("GROUND v2 random-router (abl.)", "ground_no_lora"),
 ]
 
