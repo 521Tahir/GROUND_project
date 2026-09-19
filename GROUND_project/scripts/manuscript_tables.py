@@ -36,7 +36,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("Qwen2.5-VL-7B [2]", "qwen2_5_vl_7b"),
     ("VCD [16]", "vcd"),
     ("OPERA [17]", "opera"),
-    ("SPIN [18]", None),   # not faithfully reproducible on Qwen2.5-VL (official impl: LLaVA/Qwen-VL-Chat only)
+    ("SPIN [18]", "spin"),   # paper's Qwen2.5-VL settings (App. Tables 12/13), runs queued 2026-09-19
     ("MR-MKG [12]", "mrmkg"),
     ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),

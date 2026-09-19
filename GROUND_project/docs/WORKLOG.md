@@ -741,3 +741,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   S-CRD (0.5,4,1), (0.5,8,1), (0.7,4,1), (0.3,4,1), plus presence with POES off.
 - Matched-block deficits (v3.5, 5 seeds): POPE-rand −1.5 vs KG-RAG; CHAIR −16.3/−4.6 vs
   OPERA; AMBER −0.8 vs MR-MKG. Leads: POPE-adv, MMHal. POPE-pop tie.
+- 02:05 Comparison paper = SPIN (Sarkar et al., arXiv:2505.16411v2; our row [18]). Same
+  problem (object hallucination in LVLMs), training-free head suppression; reports
+  Qwen2.5-VL-7B in App. Tables 12/13 (CHAIR greedy 500 COCO-val: base 34.8/7.9/F1 75.7 →
+  SPIN 28.6/7.0/74.0; multi-turn POPE base 81.6/77.8 → 83.0/79.8; MMMU 49.9 = 49.9).
+  Numbers are not transferable across harnesses (their CHAIR_i 7.9 vs our backbone 16.8:
+  different prompt/length/protocol), so SPIN is RE-RUN in our harness at its paper settings
+  (8dd97cb): POPE n=1000, CHAIR n=500, AMBER d/g, MMHal, 5 seeds (E03, P1). Fills the
+  Table III TBD row. Their LLaVA/MiniGPT-4/Shikra/Qwen-VL rows are other backbones →
+  block B / generality only; MME and GPT-4o-judged captions are outside our suite.
