@@ -786,3 +786,15 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   partial AMBER-d/captions) moved to `E19/_superseded_fusion_randneg/` (not edited) and
   re-run; MMHal seed 0 re-run after its interim run finishes. Co-tenant jobs stopped by the
   user 05:45 → seeds 2, 4 training from 05:47/05:49; seed 3 starts when seed 1 saves.
+
+### 2026-09-19 23:55 — Table IV final; POPE 5-seed statistics
+- **Table IV complete (5 seeds)**: GROUND-X within 0.33 pp of the backbone on all six sets
+  (reasoning preserved; only MMMU +0.33 nominally p=.03, not surviving Holm). Loses to MR-MKG
+  on OK-VQA −3.8, GQA −3.5, ScienceQA −5.4, MuSLR −7.1 (knowledge retrieval; architectural
+  limitation, reported). `docs/TABLE4_ANALYSIS.md` (48c80ce).
+- **POPE 5-seed, pooled accuracy** (`reports/analysis_gx23/pope__vs_*.json`): GROUND-X
+  89.12±0.55 vs backbone 87.58 (+1.54, CI [+1.06,+2.06], p<1e-4), VCD 88.46 (+0.66,
+  [+0.12,+1.20], p=.010), OPERA 87.96 (+1.16), MR-MKG 88.40 (+0.72, p=.005), KG-RAG 87.42
+  (+1.70), post-hoc 87.58 (+1.54). Per-split F1 in the rendered table.
+- Remaining for Table III/V: AMBER-d s3 (~00:30), captions s4 (~03:00); SPIN row (22 cells)
+  behind them (~04:00). Finalisation driver `scripts/table3_final.sh` ready (24a9624).
