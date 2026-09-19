@@ -750,3 +750,15 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (8dd97cb): POPE n=1000, CHAIR n=500, AMBER d/g, MMHal, 5 seeds (E03, P1). Fills the
   Table III TBD row. Their LLaVA/MiniGPT-4/Shikra/Qwen-VL rows are other backbones →
   block B / generality only; MME and GPT-4o-judged captions are outside our suite.
+- 02:00 **v2.3 gate (seed 0, DEV, consistent control)**: presence real .943/.941 vs shuffled
+  .930/.924 (backbone .923/.916) → PASS (a). Hyper: real .927/.899, shuffled .925/.895,
+  backbone .928/.896 → the corrected hierarchy adds nothing on category claims (LM already
+  strong; fusion weights evidence 1.68) — reported as is. AIS: targeted (unrelated Δ=0),
+  evidence-level −0.22/+0.18, answer-level +0.008. Certify/CHAIR-dev cells re-queued at the
+  frozen config. Decision: scale on v2.3 now (user: Tables III–V today): stage-1 seeds 1–4
+  (100k) running → stage-2 seeds 1–4 (`seeds23_chain.sh`) → per-seed fan-out
+  (`evals23_fanout.sh`, exp E19, key `ground_gx23`): phase A = POPE, AMBER-d, Table IV ×6,
+  certify, concept-F1, calibration ×3 (frozen: fusion λ=1 (0.580,1.675,0.136), POES off);
+  phase B = captions, AMBER-g, MMHal after the S-CRD DEV cells choose `frozen_v23_B.env`.
+  DEV check queued: fusion on/off on gqa_dev (decides whether the claim rule stays on for
+  non-presence yes/no questions in Table IV). SPIN 5-seed runs queued at P2.
