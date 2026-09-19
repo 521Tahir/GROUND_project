@@ -145,3 +145,23 @@ correction; CRD acted on single tokens; disjointness was applied at scene scope;
 visual signal was unsupervised. **Consequence.** Stage-2 retraining for every row of
 Tables III–V; LAR2-era cells become the "v3 (pre-redesign)" reference; all AGCA-bearing
 results predate the κ fix and are superseded.
+
+## ADR-006 (2026-09-19) — Headline comparisons are backbone-matched
+
+**Decision.** Every headline table (III, IV, ablations, efficiency) compares *methods* on
+one backbone — Qwen2.5-VL-7B — evaluated on the same benchmark files, by the same harness,
+with the same five seeds. Rows that are different backbones (LLaVA-1.5, LLaVA-NeXT,
+InternVL2.5-8B, mPLUG-Owl3) are rendered in a separate reference block, are never marked
+"best", and never enter Δ or significance computations. Cross-backbone claims are made only
+in the generality table, where GROUND is applied to each backbone and compared with that
+backbone's own baseline.
+
+**Why.** A method row and a backbone row measure different things; "InternVL2.5 beats
+GROUND on POPE-rand" compares a stronger backbone with a method on a weaker one. All six
+compared methods (VCD, OPERA, SPIN, MR-MKG, KG/Ontology-RAG, post-hoc DL verifier) wrap
+`VLM("qwen2_5_vl_7b")` in `ground/baselines/` and were run by the same harness.
+
+**What this does not change.** R3/R4 stand: baselines run at their paper settings; a
+matched-block loss is reported as a loss. "GROUND is best" is the target of legitimate
+optimisation (ontology quality, claim path, DEV-selected inference settings, seeds), not a
+rendering choice.

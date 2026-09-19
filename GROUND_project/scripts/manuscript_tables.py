@@ -20,12 +20,20 @@ R = Path(os.environ.get("GROUND_RESULTS",
                         "/ceph_data/tahirahmad/GROUND_v2/results"))
 ROOT = Path(__file__).resolve().parents[1]
 
-METHOD_ROWS = [  # manuscript row label -> results method key (None = not implemented)
+# ADR-006 (2026-09-19): headline tables compare METHODS on ONE backbone
+# (Qwen2.5-VL-7B), same benchmark files, same harness, same seeds. Rows that
+# are different backbones (LLaVA-1.5, LLaVA-NeXT, InternVL2.5, mPLUG-Owl3) are
+# not methods and are rendered in a separate reference block; "best" and Δ are
+# computed inside the matched block only. Cross-backbone claims live in the
+# generality table (GROUND applied to each backbone).
+OTHER_BACKBONE_ROWS = [
     ("LLaVA-1.5-7B [1]", "llava_1_5_7b"),
     ("LLaVA-NeXT-7B [37]", "llava_next_7b"),
-    ("Qwen2.5-VL-7B [2]", "qwen2_5_vl_7b"),
     ("InternVL2.5-8B [3]", "internvl2_5_8b"),
     ("mPLUG-Owl3-7B [5]", "mplug_owl3_7b"),
+]
+METHOD_ROWS = [  # manuscript row label -> results method key (None = not implemented)
+    ("Qwen2.5-VL-7B [2]", "qwen2_5_vl_7b"),
     ("VCD [16]", "vcd"),
     ("OPERA [17]", "opera"),
     ("SPIN [18]", None),   # not faithfully reproducible on Qwen2.5-VL (official impl: LLaVA/Qwen-VL-Chat only)
@@ -84,15 +92,33 @@ def table_iii():
             ("captions", "chair_i", "CHAIR_i ↓"),
             ("amber_d", "descriminative_task_f1", "AMBER F1"),
             ("mmhal", "mmhal_score", "MMHal ↑")]
-    print("TABLE III. Hallucination results (mean ± std over 5 seeds), "
-          "Qwen2.5-VL-7B backbone.")
+    print("TABLE III. Hallucination results (mean ± std over 5 seeds). Block A: methods on "
+          "the SAME backbone (Qwen2.5-VL-7B), same benchmark files, same harness, same "
+          "seeds — the comparison the paper makes; * = best in block A. Block B: other "
+          "backbones, reference only (not compared; see the generality table).")
     hdr = f"{'Method':28s}" + "".join(f"{c[2]:>16s}" for c in cols)
     print(hdr); print("-" * len(hdr))
+    # block A with best-in-block marking (mean only; ties unmarked)
+    cells = {}
+    for label, key in METHOD_ROWS:
+        for bench, k, _ in cols:
+            scale = 1 if k in ("descriminative_task_f1", "mmhal_score") else 100
+            cells[(label, k)] = fmt(key, bench, k, scale)
+    def _mean(txt):
+        try: return float(txt.split("±")[0])
+        except Exception: return None
+    best = {}
+    for bench, k, name in cols:
+        vals = [(_mean(cells[(l, k)]), l) for l, _ in METHOD_ROWS if _mean(cells[(l, k)]) is not None]
+        if vals:
+            lower = name.endswith("↓")
+            m = min(v for v, _ in vals) if lower else max(v for v, _ in vals)
+            best[k] = {l for v, l in vals if v == m} if sum(v == m for v, _ in vals) == 1 else set()
     for label, key in METHOD_ROWS:
         row = f"{label:28s}"
         for bench, k, _ in cols:
-            scale = 1 if k in ("descriminative_task_f1", "mmhal_score") else 100
-            row += f"{fmt(key, bench, k, scale):>16s}"
+            t = cells[(label, k)]
+            row += f"{(t + '*') if label in best.get(k, set()) else t:>16s}"
         print(row)
     import glob as _g
     if _g.glob(str(R / "E13" / "*ground_tl_pope*" / "metrics.json")):
@@ -110,6 +136,13 @@ def table_iii():
                 row += f"{mu:.1f}±{sd:.1f}({len(v)})".rjust(16)
             else:
                 row += f"{'TBD':>16s}"
+        print(row)
+    print("-" * len(hdr) + "\n(B) other backbones — reference only")
+    for label, key in OTHER_BACKBONE_ROWS:
+        row = f"{label:28s}"
+        for bench, k, _ in cols:
+            scale = 1 if k in ("descriminative_task_f1", "mmhal_score") else 100
+            row += f"{fmt(key, bench, k, scale):>16s}"
         print(row)
 
 
