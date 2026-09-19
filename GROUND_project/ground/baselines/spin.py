@@ -6,9 +6,15 @@ Mechanism (official repo YUECHE77/SPIN, README defaults):
   layer by their attention mass on IMAGE tokens; keep the top
   `routed_heads` fraction intact and scale the remaining heads' outputs
   by `small_num_mask`. Applied to all language layers.
-  Qwen-family settings (the repo's Qwen-VL-Chat configuration — its
-  LLaVA settings over-suppress Qwen into immediate EOS, observed):
-    layers 0-20, routed_heads=0.7, small_num_mask=0.08 for all tasks.
+  Settings = the paper's Qwen2.5-VL (7B) configuration (Sarkar et al.,
+  arXiv:2505.16411v2, Appendix Tables 12/13; adopted 2026-09-19 — the
+  earlier Qwen-VL-Chat defaults, layers 0-20 / routed 0.7 / mask 0.08,
+  over-suppressed Qwen2.5-VL):
+    CHAIR, MMHal, MMMU: layers 1-16, r = 0.02 heads suppressed (routed 0.98),
+                        alpha = 0.0
+    POPE:               layers 1-20, r = 0.02, alpha = 0.001
+  Env overrides: GROUND_SPIN_LAYERS (int, default 16), GROUND_SPIN_ROUTED
+  (default 0.98), GROUND_SPIN_SMALL (default 0.0).
 
 Realized as a custom attention function (registered in transformers'
 ALL_ATTENTION_FUNCTIONS) active only on tagged language-model attention
@@ -134,16 +140,18 @@ class SpinQwen:
         # vision tower stays on its own efficient SDPA path
         if hasattr(self.model.model, "visual"):
             self.model.model.visual.config._attn_implementation = "sdpa"
+        import os as _os
+        n_layers = int(_os.environ.get("GROUND_SPIN_LAYERS", 16))   # paper: 1-16 (CHAIR), 1-20 (POPE)
         for li, layer in enumerate(lm.layers):
-            layer.self_attn._spin = li < 20     # official Qwen range 0-20
+            layer.self_attn._spin = li < n_layers
         self.image_token_id = int(getattr(self.model.config,
                                           "image_token_id", 151655))
 
     def generate(self, image, prompt: str, max_new_tokens: int = 32,
                  logits_processor=None) -> str:
         import os as _os
-        _CTX["routed"] = float(_os.environ.get("GROUND_SPIN_ROUTED", 0.7))
-        _CTX["small"] = float(_os.environ.get("GROUND_SPIN_SMALL", 0.08))
+        _CTX["routed"] = float(_os.environ.get("GROUND_SPIN_ROUTED", 0.98))   # r = 0.02
+        _CTX["small"] = float(_os.environ.get("GROUND_SPIN_SMALL", 0.0))      # alpha = 0.0
         from qwen_vl_utils import process_vision_info
         msgs = [{"role": "user", "content": [
             {"type": "image", "image": image},
