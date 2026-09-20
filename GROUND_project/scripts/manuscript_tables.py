@@ -207,9 +207,10 @@ def _calib_cell(key, metric):
 
 
 def table_v():
+    GROUND_KEYS = ("ground_no_lora", "ground_lar2", "ground_gx23")
     cols = [("captions", "ocr_in", "OCR-in ↑", 100),
             ("captions", "ocr_held", "OCR-held ↑", 100),
-            ("certify", "ccr", "CCR ↑", 100),
+            ("certify", "ccr_assertion", "CCR_assert ↑", 100),   # ADR-005 §7: assertion-level
             ("captions", "ovc_in", "OVC ↓", 1)]
     print("TABLE V. Ontology consistency, certification, calibration. "
           "ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token "
@@ -221,14 +222,17 @@ def table_v():
     for label, key in METHOD_ROWS:
         row = f"{label:28s}"
         for bench, k, _, sc in cols:
-            if k == "ccr" and key not in ("ground_no_lora", "ground_lar2"):
+            if k == "ccr_assertion" and key not in GROUND_KEYS:
                 row += f"{'n/a':>13s}"     # baselines: no projection to certify
+            elif k == "ccr_assertion":
+                c = fmt(key, bench, k, sc)
+                row += f"{(c if c != 'TBD' else fmt(key, bench, 'ccr', sc)):>13s}"  # legacy certify: generation CCR
             else:
                 row += f"{fmt(key, bench, k, sc):>13s}"
         row += f"{_calib_cell(key, 'ece'):>15s}"
         row += f"{_calib_cell(key, 'brier'):>15s}"
         cf = (fmt(key, "conceptf1", "concept_f1", 100)
-              if key in ("ground_no_lora", "ground_lar2") else "n/a")
+              if key in GROUND_KEYS else "n/a")
         row += f"{cf:>15s}"
         print(row)
 
