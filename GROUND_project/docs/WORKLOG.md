@@ -823,3 +823,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   SPIN row reads TBD until re-run. Sanity check `SPINchk2` (routed=1.0 must equal the
   backbone on POPE n=100; 20-caption smoke) queued; full SPIN row (Tables III, IV, V
   calibration: 70 cells) re-queued only if it passes.
+- 05:35 SPINchk2 PASSED: routed=1.0 reproduces the backbone exactly on POPE n=100
+  (acc .800, F1 .667/.947/.774 identical); 20-caption smoke readable (2.4 objects/caption).
+  Full SPIN row re-queued at the paper's per-task settings: yes/no tasks (POPE, AMBER-d)
+  layers 1–20 α=0.001; generative/QA (CHAIR, AMBER-g, MMHal, Table IV, calibration) layers
+  1–16 α=0 — 70 cells, E03/E04/CAL, ≈ 8–9 h at one heavy cell per card.
