@@ -242,3 +242,10 @@ the gap affects no within-study comparison.
   POPE showed F1 random 91.9 / popular 86.8 / adversarial 86.0, i.e. the rule over-trusts
   lens evidence for plausible-but-absent objects. DEV only; no test file, metric, prompt or
   parser changed; `claim_fusion.py --benchmarks` fits on the union of DEV sets.
+
+## 2026-09-20 — verify_results: DEV diagnostics and derived aggregates are WARN, not R1 errors
+- `scripts/verify_results.py` treats JSON under `GXDEV/<diag>/` directories that have no
+  `metrics.json` (outputs of `scripts/diag/*`: claim-fusion fits, AIS, ABox smoke, T-Box
+  visual checks) and `results/analysis/*.json` (aggregates recomputed from manifested runs)
+  as warnings. They never feed a table; every table cell still needs metrics + manifest.
+  Change made after seeing GROUND scores but it alters no metric, split, prompt or parser.

@@ -58,6 +58,14 @@ def check_provenance():
         W(f"no results JSON found under {RESULTS} -- nothing to verify yet")
     for p in jsons:
         if not (p.parent / "run_manifest.json").exists():
+            # DEV diagnostics (GXDEV/<diag>/*.json written by scripts/diag/*) and
+            # derived aggregates (analysis/*.json computed from manifested runs)
+            # never reach a table: they are WARN-level, not R1 violations.
+            # Every table cell still requires metrics.json + run_manifest.json.
+            if "GXDEV" in p.parts and not (p.parent / "metrics.json").exists():
+                W(f"DEV diagnostic without manifest (not citable): {p}"); continue
+            if p.parent.name == "analysis":
+                W(f"derived aggregate without manifest (recomputable): {p}"); continue
             E(f"R1 violation: {p} has no run_manifest.json -- untraceable number")
     return jsons
 
