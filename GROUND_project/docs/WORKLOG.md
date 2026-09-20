@@ -812,3 +812,14 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (layers 1–20, α=0.001) because the CHAIR settings gave a near-chance "no" bias (acc 51.7)
   on a yes/no task; the CHAIR-setting AMBER-d runs are relocated (not edited) to
   `E03/_superseded_spin_chairsettings/`. Final `scripts/table3_final.sh` run when SPIN lands.
+
+### 2026-09-20 05:30 — SPIN baseline row retired: attention port was non-causal
+- SPIN cells at paper settings produced POPE F1 74.4/74.0/72.9, CHAIR_s 3.1 / CHAIR_i 37.3,
+  0.06 objects per caption; captions read "You are ```python ```python …". Root cause: for a
+  custom attention name transformers passes no mask on an unpadded sequence (the callee is
+  expected to be causal); the port's SDPA prefill path ran without `is_causal`, so prefill
+  attended to the future. Fix 3c4c701 builds the explicit causal mask. All 23 SPIN result
+  dirs moved to `E03/_superseded_spin_broken_attn/` (README inside, never cited); Table III
+  SPIN row reads TBD until re-run. Sanity check `SPINchk2` (routed=1.0 must equal the
+  backbone on POPE n=100; 20-caption smoke) queued; full SPIN row (Tables III, IV, V
+  calibration: 70 cells) re-queued only if it passes.
