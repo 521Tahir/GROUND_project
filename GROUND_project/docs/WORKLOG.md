@@ -798,3 +798,17 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (+1.70), post-hoc 87.58 (+1.54). Per-split F1 in the rendered table.
 - Remaining for Table III/V: AMBER-d s3 (~00:30), captions s4 (~03:00); SPIN row (22 cells)
   behind them (~04:00). Finalisation driver `scripts/table3_final.sh` ready (24a9624).
+
+### 2026-09-20 01:45 — Tables III, IV, V: GROUND rows final (5 seeds)
+- All 65 GROUND-X cells (E19) + 15 calibration runs landed. Table III GROUND-X: POPE-rand
+  89.4±1.7 / pop 88.2±1.1 / adv 87.7±2.3, CHAIR 32.4±2.6 / 16.6±1.1, AMBER 88.9±0.5, MMHal
+  4.0±0.1. Leads (matched block): POPE-pop (+1.1 vs MR-MKG), POPE-adv (+0.1 vs VCD, tie),
+  AMBER (+0.7 vs MR-MKG), MMHal (+0.2 vs KG-RAG); pooled POPE accuracy beats every baseline
+  with CIs > 0. Losses: CHAIR vs OPERA (+14.8 / +4.3, decisive), POPE-rand vs KG-RAG (−0.6,
+  inside std). Table V: OCR-in 43.7 (backbone 30.9), CCR_assertion 1.9%, OVC 1.1, ECE .071.
+  `docs/TABLE3_FINAL_ANALYSIS.md`, `docs/TABLE4_ANALYSIS.md`.
+- Table V renderer now shows assertion-level CCR (ADR-005) with legacy fallback (d179fd2).
+- SPIN baseline: 6/25 cells landed; AMBER-d cells re-queued at the paper's POPE-task settings
+  (layers 1–20, α=0.001) because the CHAIR settings gave a near-chance "no" bias (acc 51.7)
+  on a yes/no task; the CHAIR-setting AMBER-d runs are relocated (not edited) to
+  `E03/_superseded_spin_chairsettings/`. Final `scripts/table3_final.sh` run when SPIN lands.
