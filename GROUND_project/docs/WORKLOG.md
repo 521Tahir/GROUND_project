@@ -828,3 +828,6 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   Full SPIN row re-queued at the paper's per-task settings: yes/no tasks (POPE, AMBER-d)
   layers 1–20 α=0.001; generative/QA (CHAIR, AMBER-g, MMHal, Table IV, calibration) layers
   1–16 α=0 — 70 cells, E03/E04/CAL, ≈ 8–9 h at one heavy cell per card.
+- 07:25 SPIN row progress: T3 7/25, T4 6/30, CAL 0/15 (calibrate.py now accepts spin, 88a5d50).
+  GPU 5 taken by a foreign job (ycyoon, 17.5 GB) → SPIN (heavy, needs an empty card) runs on
+  three cards; row ETA ≈ 19:00. GROUND rows of Tables III–V are final and verified (0 errors).
