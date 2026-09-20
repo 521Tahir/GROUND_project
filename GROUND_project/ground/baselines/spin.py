@@ -48,6 +48,17 @@ def _spin_eager(module, query, key, value, attention_mask,
         # gating needs).
         am4 = attention_mask[:, :, :, :K] if attention_mask is not None \
             else None
+        if am4 is None:
+            # 2026-09-20 fix: for a custom attention name transformers passes
+            # NO mask for an unpadded sequence (it expects the callee to be
+            # causal). SDPA without is_causal then attends to the future during
+            # prefill — this produced degenerate generations ("You are ```python"
+            # captions, POPE F1 ~74). Build the explicit causal additive mask.
+            neg = torch.finfo(query.dtype).min
+            causal = torch.ones(Tq, K, dtype=torch.bool, device=query.device).tril(
+                diagonal=K - Tq)
+            am4 = torch.zeros(1, 1, Tq, K, dtype=query.dtype, device=query.device)
+            am4 = am4.masked_fill(~causal, neg)
         # chunk over query rows: with a float mask SDPA can fall back to
         # the math backend and materialize [B,H,Tq,K] in its softmax
         # (27 GB at T≈11k, observed). 1024-row chunks keep it exact and
