@@ -158,6 +158,21 @@ class SpinQwen:
         self.image_token_id = int(getattr(self.model.config,
                                           "image_token_id", 151655))
 
+    def arm(self, inputs):
+        """Enable SPIN gating for a plain forward pass on `inputs` (used by
+        ground/eval/calibrate.py, which reads first-token logits); pair with
+        disarm()."""
+        import os as _os
+        _CTX["routed"] = float(_os.environ.get("GROUND_SPIN_ROUTED", 0.98))
+        _CTX["small"] = float(_os.environ.get("GROUND_SPIN_SMALL", 0.0))
+        _CTX["img_mask"] = (inputs["input_ids"][0]
+                            == self.image_token_id).to(self.device)
+        _CTX["on"] = True
+
+    def disarm(self):
+        _CTX["on"] = False
+        _CTX["img_mask"] = None
+
     def generate(self, image, prompt: str, max_new_tokens: int = 32,
                  logits_processor=None) -> str:
         import os as _os

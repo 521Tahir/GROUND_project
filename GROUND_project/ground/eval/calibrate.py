@@ -91,6 +91,12 @@ def run_mc(model, tok, records, is_ground):
             if is_ground:
                 model.gm.clear_context()
                 out = model.gm.forward(**inputs)
+            elif hasattr(model, "arm"):
+                model.arm(inputs)
+                try:
+                    out = model.model(**inputs)
+                finally:
+                    model.disarm()
             else:
                 out = model.model(**inputs)
         q = option_probs(out.logits[0, -1], tok, len(r["options"]))
@@ -158,9 +164,16 @@ def main():
         from ..models.wrapper import VLM
         model = VLM(args.model, device=args.device)
         method = args.method_name or args.model
+    elif args.model == "spin":
+        # 2026-09-20 additive: SPIN only re-weights attention heads, so its
+        # first-token option distribution is well defined (VCD/OPERA alter
+        # decoding itself and have no single first-token distribution).
+        from ..baselines.spin import SpinQwen
+        model = SpinQwen(device=args.device)
+        method = args.method_name or "spin"
     else:
         raise SystemExit("calibrate: qwen-family inputs only "
-                         "(qwen2_5_vl_7b or ground:<ckpt>)")
+                         "(qwen2_5_vl_7b, spin, or ground:<ckpt>)")
 
     if args.concepts:
         if not is_ground:

@@ -249,3 +249,10 @@ the gap affects no within-study comparison.
   visual checks) and `results/analysis/*.json` (aggregates recomputed from manifested runs)
   as warnings. They never feed a table; every table cell still needs metrics + manifest.
   Change made after seeing GROUND scores but it alters no metric, split, prompt or parser.
+
+## 2026-09-20 — calibrate.py accepts `--model spin` (additive)
+- SPIN only re-weights attention heads, so its first-token option distribution (ECE/Brier,
+  Table V) is well defined; loader added, gating armed around the forward pass. VCD and
+  OPERA modify decoding itself and have no single first-token distribution (their ECE/Brier
+  cells stay n/a by construction — caption updated). No metric, split, prompt or parser
+  changed; all existing calibration numbers unaffected.
