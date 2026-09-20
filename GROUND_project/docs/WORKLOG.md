@@ -831,3 +831,14 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - 07:25 SPIN row progress: T3 7/25, T4 6/30, CAL 0/15 (calibrate.py now accepts spin, 88a5d50).
   GPU 5 taken by a foreign job (ycyoon, 17.5 GB) → SPIN (heavy, needs an empty card) runs on
   three cards; row ETA ≈ 19:00. GROUND rows of Tables III–V are final and verified (0 errors).
+
+### 2026-09-20 13:05 — Tables III, IV, V COMPLETE (all rows, 5 seeds, backbone-matched)
+- SPIN row (verified port, paper per-task settings): POPE 86.9/85.7/86.4, CHAIR 23.6/14.7,
+  AMBER 86.7, MMHal 3.2; Table IV 88.5/61.8/58.8/88.1/52.7/59.0; Table V OCR-in 47.2, ECE .072.
+- Final matched-block standing of GROUND-X: leads POPE-pop (+1.1 vs MR-MKG), POPE-adv (+0.1 vs
+  VCD, tie), AMBER F1 (+0.7 vs MR-MKG), MMHal (+0.2 vs KG-RAG); pooled POPE accuracy beats
+  every baseline with CIs > 0. Losses: CHAIR_s/CHAIR_i (OPERA 17.6/12.3, SPIN 23.6/14.7,
+  post-hoc, KG-RAG all ahead), POPE-rand (KG-RAG +0.6, inside std). Table IV: = backbone;
+  MR-MKG leads knowledge sets. verify_results: 0 errors. Docs: TABLE3_FINAL_ANALYSIS.md,
+  TABLE4_ANALYSIS.md; RESULTS.md re-rendered; `scripts/table3_final.sh` numeric sections in
+  `reports/analysis_gx23/`.

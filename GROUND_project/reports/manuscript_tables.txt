@@ -52,7 +52,7 @@ Method                          POPE-rand F1     POPE-pop F1     POPE-adv F1    
 Qwen2.5-VL-7B [2]                87.0±1.4(5)     85.8±1.5(5)     86.3±2.8(5)     33.4±2.1(5)     16.8±0.7(5)     87.4±0.5(5)      3.8±0.0(5)
 VCD [16]                         87.9±2.3(5)     86.7±3.0(5)     87.6±2.7(5)     37.6±2.1(5)     18.5±0.7(5)     87.3±0.4(5)      3.8±0.1(5)
 OPERA [17]                       87.7±1.4(5)     86.0±1.7(5)     86.9±2.4(5)    17.6±1.6(5)*    12.3±1.0(5)*     85.2±0.8(5)      3.2±0.0(5)
-SPIN [18]                                TBD             TBD             TBD             TBD             TBD     69.7±0.0(1)             TBD
+SPIN [18]                        86.9±1.5(5)     85.7±1.5(5)     86.4±2.7(5)     23.6±1.7(5)     14.7±0.3(5)     86.7±0.6(5)      3.2±0.0(5)
 MR-MKG [12]                      88.8±0.8(5)     87.1±1.3(5)     86.8±2.5(5)     33.0±2.0(5)     16.5±1.0(5)     88.2±0.3(5)      2.8±0.5(5)
 KG/Ontology-RAG [13]            90.0±2.0(5)*     85.4±1.3(5)     85.6±1.3(5)     29.3±2.3(5)     14.9±1.1(5)     84.2±0.5(5)      3.9±0.0(5)
 Post-hoc DL verifier [14]        87.0±1.4(5)     85.8±1.5(5)     86.3±2.8(5)     28.3±2.4(5)     15.2±0.9(5)     87.4±0.5(5)      3.8±0.1(5)
@@ -74,7 +74,7 @@ Method                               A-OKVQA          OK-VQA             GQA   S
 Qwen2.5-VL-7B [2]                88.5±0.3(5)     71.7±2.7(5)     60.2±1.4(5)     88.2±1.4(5)     52.7±0.0(5)     58.9±0.4(5)
 VCD [16]                         86.6±0.4(5)     64.7±2.6(5)     58.4±0.8(5)     86.6±1.2(5)     49.8±1.7(5)     53.9±3.0(5)
 OPERA [17]                       83.6±0.5(5)     61.5±2.3(5)     59.7±1.5(5)     84.3±1.7(5)     49.9±0.0(5)     55.5±0.5(5)
-SPIN [18]                                TBD             TBD             TBD             TBD             TBD             TBD
+SPIN [18]                        88.5±0.3(5)     61.8±3.1(5)     58.8±1.0(5)     88.1±1.4(5)     52.7±0.0(5)     59.0±0.4(5)
 MR-MKG [12]                      88.3±0.4(5)     75.3±2.0(5)     63.5±0.6(5)     93.7±0.7(5)     54.2±0.2(5)     65.9±3.0(5)
 KG/Ontology-RAG [13]             82.8±0.4(5)     48.5±1.7(5)     50.8±1.1(5)     85.9±1.6(5)     46.3±0.0(5)     62.7±0.3(5)
 Post-hoc DL verifier [14]        88.5±0.3(5)     71.7±2.7(5)     60.2±1.4(5)     88.2±1.4(5)     52.7±0.0(5)     58.9±0.4(5)
@@ -85,13 +85,13 @@ GROUND-TL (2-stage) †            87.6±0.5(5)     75.1±1.3(5)     63.5±0.8(5
   † task-LoRA→modules variant; +QA, −1.8 POPE-adv (see docs/DEFICIT_ANALYSIS.md)
 
 ====================================================================================================
-TABLE V. Ontology consistency, certification, calibration. ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); Concept-F1 vs COCO gold objects (router methods only).
+TABLE V. Ontology consistency, certification, calibration. ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG, whose decoding or retrieval defines no single first-token distribution; CCR_assert = assertion-level certified rate (ADR-005), defined for GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).
 Method                           OCR-in ↑   OCR-held ↑ CCR_assert ↑        OVC ↓          ECE ↓        Brier ↓   Concept-F1 ↑
 -----------------------------------------------------------------------------------------------------------------------------
 Qwen2.5-VL-7B [2]             30.9±1.7(5)  99.3±0.3(5)          n/a   1.6±0.1(5) 0.074±0.010(5) 0.310±0.015(5)            n/a
 VCD [16]                      29.7±3.6(5)  99.4±0.4(5)          n/a   1.5±0.1(5)            TBD            TBD            n/a
 OPERA [17]                    56.2±1.8(5)  99.7±0.3(5)          n/a   1.0±0.1(5)            TBD            TBD            n/a
-SPIN [18]                             TBD          TBD          n/a          TBD            TBD            TBD            n/a
+SPIN [18]                     47.2±1.6(5)  99.4±0.4(5)          n/a   1.1±0.1(5) 0.072±0.010(5) 0.309±0.015(5)            n/a
 MR-MKG [12]                   35.0±2.6(5)  99.4±0.5(5)          n/a   1.3±0.1(5)            TBD            TBD            n/a
 KG/Ontology-RAG [13]          35.5±1.9(5)  99.6±0.3(5)          n/a   1.4±0.1(5)            TBD            TBD            n/a
 Post-hoc DL verifier [14]     92.6±0.5(5)  99.4±0.3(5)          n/a   0.1±0.0(5)            TBD            TBD            n/a

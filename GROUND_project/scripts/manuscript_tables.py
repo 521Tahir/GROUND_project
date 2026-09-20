@@ -214,8 +214,10 @@ def table_v():
             ("captions", "ovc_in", "OVC ↓", 1)]
     print("TABLE V. Ontology consistency, certification, calibration. "
           "ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token "
-          "letter distributions (n=500 each); Concept-F1 vs COCO gold "
-          "objects (router methods only).")
+          "letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG, "
+          "whose decoding or retrieval defines no single first-token distribution; "
+          "CCR_assert = assertion-level certified rate (ADR-005), defined for "
+          "GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).")
     hdr = (f"{'Method':28s}" + "".join(f"{c[2]:>13s}" for c in cols)
            + f"{'ECE ↓':>15s}{'Brier ↓':>15s}{'Concept-F1 ↑':>15s}")
     print(hdr); print("-" * len(hdr))
