@@ -194,7 +194,8 @@ def main():
                 "model_source": args.model, "benchmark": bench,
                 "n": metrics["n"], "seed": args.seed,
                 "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
-                "started": datetime.now(timezone.utc).isoformat()}
+                "started": datetime.now(timezone.utc).isoformat(),
+                "ground_env": {k_: v_ for k_, v_ in os.environ.items() if k_.startswith("GROUND_")}}
     blob = json.dumps({"manifest": manifest, "metrics": metrics}, indent=1)
     (out_dir / "metrics.json").write_text(blob)
     (out_dir / "run_manifest.json").write_text(json.dumps(manifest, indent=1))
