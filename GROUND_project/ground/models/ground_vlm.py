@@ -93,6 +93,18 @@ from ..ontology.store import TBox
 QWEN_IMAGE_TOKEN_ID = 151655
 
 
+def infer_visual_grid(thw, n_vis: int):
+    """(gh, gw) of the visual-token grid: Qwen2.5-VL from image_grid_thw
+    (2×2 spatial merge); otherwise a square grid from the token count
+    (LLaVA-1.5: 576 → 24×24). None if the count is not a square ≥ 16."""
+    if thw is not None:
+        return int(thw[1]) // 2, int(thw[2]) // 2
+    r = int(round(n_vis ** 0.5))
+    if r * r != n_vis or r < 4:
+        return None
+    return r, r
+
+
 def image_token_id_of(backbone) -> int:
     """The id marking visual positions in input_ids, read from the model's
     own config (Qwen: image_token_id; LLaVA-family: image_token_index)."""
@@ -365,10 +377,10 @@ class GroundQwen(nn.Module):
         if vm is None or hs is None or hs.dim() != 3 \
                 or vm.shape[1] != hs.shape[1] or not bool(vm[0].any()):
             return None
-        thw = self._ctx.get("grid_thw")
-        if thw is None:
+        g = infer_visual_grid(self._ctx.get("grid_thw"), int(vm[0].sum()))
+        if g is None:
             return None
-        gh, gw = int(thw[1]) // 2, int(thw[2]) // 2
+        gh, gw = g
         with torch.no_grad():
             hv = self._final_norm(hs[0][vm[0]]).float()
             if hv.shape[0] != gh * gw:

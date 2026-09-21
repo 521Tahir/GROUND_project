@@ -26,10 +26,12 @@ from ground.train.region_router import RegionHead, MERGE
 
 ap = argparse.ArgumentParser(); ap.add_argument("--layer", type=int, default=27)
 ap.add_argument("--n-dev", type=int, default=600); ap.add_argument("--out", required=True)
-ap.add_argument("--device", default="cuda:0"); args = ap.parse_args(); t0 = time.time()
+ap.add_argument("--device", default="cuda:0"); ap.add_argument("--backbone", default="qwen2_5_vl_7b")
+args = ap.parse_args(); t0 = time.time()
 data = Path(os.environ["GROUND_DATA"])
 tb = TBox.load(os.environ.get("GROUND_TBOX", os.environ["GROUND_CKPT"] + "/geometry_s0/tbox_train_pruned.json")); names = tb.concepts
-vlm = VLM("qwen2_5_vl_7b", device=args.device); model, proc, tok = vlm.model, vlm.processor, vlm.tok
+vlm = VLM(args.backbone, device=args.device); model, proc, tok = vlm.model, vlm.processor, vlm.tok
+IS_QWEN = args.backbone.startswith("qwen")
 dev = args.device; anchor = lexical_anchor(model.get_output_embeddings().weight, tok, names).to(dev)
 img_tok = image_token_id_of(model)
 def find(paths):
@@ -53,10 +55,15 @@ rows = []   # (top8 z, max z, gold)
 with torch.no_grad():
     for k, iid in enumerate(imgs):
         img = Image.open(io.BytesIO(zf.read(f"train2014/{by[iid][0]['file']}"))).convert("RGB")
-        msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": "Describe the image."}]}]
-        text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-        ims, _ = process_vision_info(msgs)
-        inp = proc(text=[text], images=ims, padding=True, return_tensors="pt").to(dev)
+        if IS_QWEN:
+            msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": "Describe the image."}]}]
+            text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            ims, _ = process_vision_info(msgs)
+            inp = proc(text=[text], images=ims, padding=True, return_tensors="pt").to(dev)
+        else:   # llava-family: processor takes the image directly
+            msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "Describe the image."}]}]
+            text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            inp = proc(images=img, text=text, return_tensors="pt").to(dev)
         model(**inp); vm = inp["input_ids"][0] == img_tok
         hv = norm(cap["hs"][0][vm]).float(); lg = hv @ anchor.T
         z = (lg - lg.mean(-1, keepdim=True)) / (lg.std(-1, keepdim=True) + 1e-6)
@@ -83,7 +90,7 @@ for t in torch.linspace(0.05, 0.95, 91):
     pred = pmax >= t; tp = float((pred & (y == 1)).sum()); fp = float((pred & (y == 0)).sum()); fn = float((~pred & (y == 1)).sum())
     f1 = 2 * tp / max(2 * tp + fp + fn, 1)
     if f1 > best[0]: best = (f1, float(t))
-res = {"zero_shot": True, "layer": args.layer, "n_dev_images": len(imgs), "n_queries": len(rows),
+res = {"zero_shot": True, "backbone": args.backbone, "layer": args.layer, "n_dev_images": len(imgs), "n_queries": len(rows),
        "auc_top8": auc(s8), "auc_max": auc(smax), "a": a_, "z0": z0_, "tau_e": best[1], "dev_presence_f1_at_tau": best[0],
        "calib_nll": float(loss)}
 print(json.dumps(res, indent=1), flush=True)

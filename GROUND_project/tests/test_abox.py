@@ -67,3 +67,11 @@ def test_empty_image():
     probs = torch.full((6, N), 0.01); null = torch.ones(6)
     ab = build_abox(probs, null, 2, 3, ANC, DISJ)
     assert ab.entities == [] and ab.local == [] and ab.evidence.numel() == 0
+
+
+def test_infer_visual_grid_qwen_and_square_backbones():
+    from ground.models.ground_vlm import infer_visual_grid
+    assert infer_visual_grid([1, 34, 46], 17 * 23) == (17, 23)      # Qwen: thw with 2x2 merge
+    assert infer_visual_grid(None, 576) == (24, 24)                  # LLaVA-1.5
+    assert infer_visual_grid(None, 577) is None                      # not a square
+    assert infer_visual_grid(None, 9) is None                        # too small
