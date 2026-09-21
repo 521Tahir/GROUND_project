@@ -340,10 +340,10 @@ def table_ix():
     CK = Path(os.environ.get("GROUND_CKPT",
                              "/ceph_data/tahirahmad/GROUND_v2/checkpoints"))
     for v in ("cov25", "cov50", "cov75", "cor10", "cor20"):
-        f = CK / f"e09_{v}_s0" / "stage1_metrics.json"
+        f = CK / f"e09v23_{v}_s0" / "stage1_metrics.json"   # v2.3 (2026-09-21)
         fid = (f"{json.loads(f.read_text())['fidelity_final']:.3f}"
                if f.exists() else "TBD")
-        m = f"ground_e09_{v}"
+        m = f"ground_e09v23_{v}"
         row = (f"{v:16s}{fid:>10s}"
                f"{fmt(m, 'captions', 'ocr_in'):>13s}"
                f"{fmt(m, 'captions', 'ocr_held'):>13s}"
