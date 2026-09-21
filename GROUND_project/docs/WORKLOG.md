@@ -896,3 +896,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (71dfaab). `added_params` had counted the frozen backbone (8.3 B); fixed to modules only;
   the first profile relocated (`E11/_superseded_paramcount/`) and re-run. Attribution
   profiles queued: S-CRD off; S-CRD off + AGCA λ=0. Table XI now has GROUND-X rows.
+- 13:10 Throughput fix (00faf65): GROUND eval wrapper now calls `torch.cuda.empty_cache()`
+  after each generation; native-resolution AMBER inputs had let the allocator reserve ~41 GB,
+  serialising the queue to one cell per card. Memory only, outputs unchanged; new cells
+  co-place two per card. LLaVA lens: L28 AUC .936, L24 .921 (L16/L20 pending).
