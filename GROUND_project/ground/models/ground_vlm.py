@@ -1042,5 +1042,11 @@ class GroundEval:
                                     return_tensors="pt").to(self.device)
         self.gm._ctx["prompt"] = prompt          # v4.0 claim parsing
         out = self.gm.generate(max_new_tokens=max_new_tokens, **inputs)
+        # 2026-09-21: return reserved-but-free blocks to the driver after each
+        # image (native-resolution AMBER inputs let the caching allocator grow
+        # to ~41 GB, which serialised the queue to one cell per card). Memory
+        # only; no effect on outputs.
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         new = out[0, inputs["input_ids"].shape[1]:]
         return self.tok.decode(new, skip_special_tokens=True).strip()
