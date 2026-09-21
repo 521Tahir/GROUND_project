@@ -951,3 +951,16 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   captions at 150/200. CRD+OMP-hooks-off differs on 200/200 captions (S-CRD entity scope
   reads the assertions) → those hooks are needed for captions; only the zero-step gradient
   and (level 2) the upstream layers are dead computation.
+- 19:45 Queued fast-path profile repeats r2/r3 (baselines have 3 repeats each).
+- 20:05 Fast path level 2 verified on captions too (200/200 identical; `reports/stats/e11/
+  fastpath2_vs_full_*.json`). Default stays at level 1 until the level-2 profile lands (idle
+  card needed; stage-1 trainings now hold the cards), then both flip together with the
+  Table XI deployed row. CRD off changes 200/200 captions (bucketed CRD is live in captions).
+- 20:05 E08 stage-1 (seed 1): single_space and fixed_curvature reach fidelity .9596 = the
+  reference geometry_v23_s1 exactly — expected, not a bug: fidelity (METHODOLOGY §7) is a
+  box-only measure (containment / emptiness / translated containment) and the box parameters
+  receive identical gradients; these two variants separate only downstream (cone energy in
+  OMP, certificate). box_only: fid .784 (roles .035 — no cones/roles trained) → gate FAILED.
+  v1_product_disj: loss inf at step 0 → NaN from step 400, fidelity 0 → gate FAILED (the v1
+  product-form disjointness is numerically dead at d=128, overflow here vs underflow in fp16;
+  the R6 finding reproduced as a table row). Gate failures are reported, not retried.

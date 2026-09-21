@@ -1,0 +1,58 @@
+{
+ "a": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_full_dev_captions_n200_s0",
+ "b": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_nocrd_dev_captions_n200_s0",
+ "common": 200,
+ "differing": 200,
+ "examples": [
+  {
+   "id": 10265,
+   "a": "This image captures a moment during a tennis match at what appears to be a US Open tournament, given the \"US OPEN\" and \"A U.S. EVENT\" text visible in the background. The court surface is blue, typical",
+   "b": "This image captures a moment during a professional tennis match at the US Open, as indicated by the signage on the wall in the background. The setting is an indoor hard court with a green playing surf"
+  },
+  {
+   "id": 103486,
+   "a": "The image shows a formal ceremony taking place indoors, likely within a government or military building. The background features a wooden wall adorned with a circular emblem featuring heraldic symbols",
+   "b": "The image shows a formal ceremony taking place indoors, likely within an official or governmental setting. The background features a wooden wall with a circular emblem that includes a crest and text, "
+  },
+  {
+   "id": 104389,
+   "a": "The image shows someone's fingers typing lightly onto what appears to be part of a keyboard, likely from a laptop or a similar device. The fingers are positioned above the keys, suggesting they might ",
+   "b": "The image shows a close-up of a person's hand interacting with a pink laptop keyboard. The fingers appear to be pressing keys, suggesting that the individual is typing or using the laptop. The keyboar"
+  },
+  {
+   "id": 109730,
+   "a": "This image shows the storefront of a clock and watch repair shop. The display window showcases a variety of clocks, both analog and digital, arranged neatly on wooden stands. The prominent features in",
+   "b": "This image shows the interior of a clock and watch repair shop, as indicated by the text \"WATCH REPAIR\" and \"BATTERIES\" displayed on the glass window. The display features an assortment of clocks and "
+  },
+  {
+   "id": 110136,
+   "a": "The image shows a moment during what appears to be a competitive singles match, likely at a prestigious tournament given the \"AEGON Championships\" branding visible behind. The focal\u70b9is a male tennis p",
+   "b": "The image shows a tennis player on a grass court, seemingly in the midst of an intense moment during a match. The player is wearing a blue and white outfit with black socks and white shoes. They are o"
+  },
+  {
+   "id": 113436,
+   "a": "The image shows an indoor scene, likely within someone's home, featuring three individuals. The setting appears to be a cozy, lived-in space with furniture and decor suggesting casual use.\n\n1. **Foreg",
+   "b": "The image shows two men in a living room setting, engaged in what appears to be a casual activity. The man on the left is seated on a wooden bench, holding a microphone and singing or speaking into it"
+  },
+  {
+   "id": 117639,
+   "a": "This image captures motion, as indicated by the blurred background and the slightly blurred vehicles. The main focus appears to be on a silver SUV driving through what looks like the middle lane of a ",
+   "b": "This image captures a dynamic street scene with motion blur, indicating movement and speed. The main focus is on a silver SUV driving on the road, slightly angled to the right as it moves forward. The"
+  },
+  {
+   "id": 124739,
+   "a": "This image captures a bustling urban street scene, likely taken during daytime given the sunlight and shadows. The street appears moderately busy with vehicles, including cars, bicycles, and what seem",
+   "b": "This image captures a street scene on a sunny day, likely in an urban area. The road is lined with trees and buildings, creating a mix of greenery and architecture. There are several vehicles on the r"
+  },
+  {
+   "id": 128121,
+   "a": "The image shows an unusual arrangement of bathroom fixtures, specifically toilets and sinks, placed side by side in what appears to be either storage, display, or testing purposes. Here's the detailed",
+   "b": "The image shows two toilets placed side by side on a tiled floor, with a trash can positioned between them. The toilets appear to be standard white ceramic models, and the one on the right has its lid"
+  },
+  {
+   "id": 128299,
+   "a": "This image shows an open-concept living space, likely within an apartment or home. The room features beige walls and light-colored flooring, creating an airy and neutral aesthetic. \n\nIn the foreground",
+   "b": "This image shows the interior of a home, specifically a living room and kitchen area. The living room is carpeted with beige-colored flooring, and there's a brown leather armchair placed near a small "
+  }
+ ]
+}
