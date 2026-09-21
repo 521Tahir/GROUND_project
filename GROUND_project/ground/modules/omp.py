@@ -159,6 +159,26 @@ class OMP(nn.Module):
         z = hyp.expmap0(self.w_h(h32), c1)
         return x, z, c1
 
+    def forward_identity(self, h: torch.Tensor):
+        """η = 0 inference fast path (2026-09-21, METHODOLOGY 4.2.3): with the
+        steering step exactly zero the pullback correction is identically zero
+        (corr = −0·‖h‖·dirn), so h_out ≡ h and the corrected point is P(h). Skip
+        the autograd pass through P and E_O and return exactly what forward()
+        returns for η = 0 — same ids/weights/route_p/x_corr/z_corr. Never used
+        in training or when η ≠ 0 (guarded by the wrapper)."""
+        h32 = h.float()
+        ids, w = self.router(h32)
+        route_p = getattr(self.router, "last_route_p", None)
+        with torch.no_grad():
+            x_t, z_t, _ = self.project(h32, ids)
+        zero = torch.zeros((), device=h.device)
+        aux = {"ids": ids, "weights": w, "x_corr": x_t, "z_corr": z_t,
+               "gate_mean": zero, "energy": zero, "pullback_norm": zero}
+        if route_p is not None:
+            aux["route_p"] = route_p
+            aux["route_p_mean"] = route_p.detach().mean()
+        return h, aux
+
     def _forward_pullback(self, h, h32, ids, w, route_p, vg_disagree=None):
         """v4.0 POES — Pullback Ontological Energy Steering (METHODOLOGY §4′):
 

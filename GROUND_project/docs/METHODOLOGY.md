@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.2
+**Version:** 4.2.3
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,25 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.3 (2026-09-21) — η = 0 identity fast path (inference engineering, no semantic change)
+- The deployed v2.3 configuration runs POES with η×0 (`GROUND_POES_ETA=0`, ADR-005 §2 +
+  4.2.x): at every OMP layer the pullback step −η‖h‖·g/‖g‖ is identically zero, yet the
+  autograd pass through P and E_O was still executed for each of the 8 hooked layers at
+  every decode step. E11 attribution (WORKLOG 2026-09-21): full 120 ms/token, S-CRD off
+  114, S-CRD+AGCA off 113, CRD off 116, backbone 25 — the pullback gradient is the cost.
+- `OMP.forward_identity` (guarded by the wrapper: eval mode, steer = pullback, exp(log η)
+  == 0) returns h unchanged and the projection P(h) with the same routed ids/weights/
+  route_p; the visual gate g_vis (multiplies a zero step) is skipped. Assertion
+  confirmation, CRD prefix concepts, certificate pairs and the evidence lens are
+  unchanged. `tests/test_omp_fastpath.py` asserts bitwise-equal hidden states and equal
+  routing/corrected points against the full forward at η = 0.
+- Rollout: opt-in (`GROUND_OMP_FASTPATH=1`) until DEV presence/captions predictions are
+  verified identical to the full path (GXDEV `ground_gx23_full_dev` vs `ground_gx23_fast_dev`);
+  becomes the default only then, with the E11 profile of the deployed path re-measured.
+- Loader fix found during the same audit: the AGCA signature load sat inside the
+  POES-η≠1 branch, so evaluations with `GROUND_POES_ETA=1` (the POES-on ablation) ran AGCA
+  on randomly initialised signatures. All deployed v2.3 cells used η×0 and are unaffected;
+  the three POES-on POPE cells were relocated and re-run.
 ### 4.2.2 (2026-09-19) — Claim path fires on existence questions only
 - §6′ defines the claim path for existence claims q = ∃e: C(e); the parser had been
   triggering on any yes/no question containing a physical noun. DEV (gqa_dev, n=500,

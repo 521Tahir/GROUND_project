@@ -491,6 +491,30 @@ class GroundQwen(nn.Module):
             # proximal step, no assertion confirmation at this layer
             return output
         try:
+            if getattr(self, "_omp_fastpath", False) and not self.training:
+                # η = 0 identity fast path (METHODOLOGY 4.2.3): no pullback
+                # gradient, no visual gate (both multiply a zero step); routing,
+                # projection and assertion confirmation below are unchanged.
+                h_out, aux = self.omp.forward_identity(hs)
+                self._ctx["last_top1"] = aux["ids"][..., -1, 0]
+                if self.cfg.anchor_router and is_last:
+                    rp = aux.get("route_p")
+                    routed = rp is None or float(rp[0, -1]) > 0.5
+                    self._ctx["pending_assert"] = (
+                        int(aux["ids"][0, -1, 0]), routed,
+                        aux["x_corr"][0, -1].detach().float().cpu()
+                        if self._ctx.get("capture_cert") else None)
+                elif not self.cfg.anchor_router:
+                    if self.crd is not None:
+                        self._push_prefix_concept(int(aux["ids"][0, -1, 0]))
+                    if is_last and self._ctx.get("capture_cert"):
+                        self._ctx.setdefault("cert_pairs", []).append(
+                            (aux["x_corr"][0, -1].detach().float().cpu(),
+                             int(aux["ids"][0, -1, 0])))
+                self._ctx["last_gate"] = 0.0
+                self._ctx["last_x"] = aux["x_corr"][..., -1, :]
+                self._ctx["omp_ok"] = self._ctx.get("omp_ok", 0) + 1
+                return output
             vg = self._vg_disagreement(hs) \
                 if getattr(self.omp, "caoc_mode", "conf") == "vgdis" else None
             # v4.0 POES visual gate g_vis (Eq. 12′): tokens whose routed concept
@@ -983,11 +1007,24 @@ class GroundEval:
         if cfg.use_agca and "agca" in blob:
             self.gm.agca.load_state_dict(blob["agca"])
             self.gm.vis_router.load_state_dict(blob["vis_router"])
+            if "signatures" in blob and getattr(self.gm, "signatures", None) is not None:
+                # 2026-09-21: this load had been left inside the POES-η block
+                # below, so checkpoints evaluated with GROUND_POES_ETA=1 (the
+                # POES-on ablation) ran AGCA on randomly initialised signatures.
+                # Every deployed v2.3 cell used η×0 and was unaffected; the
+                # POES-on cells were relocated and re-run.
+                self.gm.signatures.load_state_dict(blob["signatures"])
         if getattr(self, "_poes_eta_mult", 1.0) != 1.0 and self.gm.omp is not None:
             with torch.no_grad():
                 self.gm.omp.log_eta.add_(torch.log(torch.tensor(self._poes_eta_mult)))
             print(f"[eval] POES eta x{self._poes_eta_mult}", flush=True)
-            self.gm.signatures.load_state_dict(blob["signatures"])
+        # η = 0 identity fast path (opt-in while being verified: GROUND_OMP_FASTPATH=1)
+        self.gm._omp_fastpath = (
+            _env.get("GROUND_OMP_FASTPATH", "0") == "1" and self.gm.omp is not None
+            and getattr(self.gm.omp, "steer", "writeback") == "pullback"
+            and float(self.gm.omp.log_eta.exp()) == 0.0)
+        if self.gm._omp_fastpath:
+            print("[eval] OMP eta=0 identity fast path ON", flush=True)
         if load_mode == "random":
             self.gm._randomize_geometry()      # after ALL module loads (see method docstring)
         if cfg.use_lora:

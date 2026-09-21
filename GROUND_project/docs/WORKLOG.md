@@ -918,3 +918,14 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   the OMP hook body and keeps the module; captions harness gets the R6 empty-generation guard
   (HARNESS_CHANGELOG; no existing cell affected). CRD-only profile landed: 116 ms/tok (full
   120) → CRD is not the cost; the CRD+OMP profile and both DEV checks re-queued.
+- 16:40 **Cost root cause**: deployed config = POES pullback with η×0, and each of the 8 OMP
+  hooks still ran the autograd pullback gradient per decode step (CRD off: 116 vs 120 ms/tok
+  → CRD is not the cost). Added `OMP.forward_identity` (η=0 ⇒ h unchanged, P(h) kept; test
+  `tests/test_omp_fastpath.py` asserts equality with the full forward), METHODOLOGY 4.2.3,
+  opt-in via `GROUND_OMP_FASTPATH=1`. Queued: DEV presence/captions with the fast path
+  (`ground_gx23_fast_dev`) to diff against `ground_gx23_full_dev`, and the E11 profile
+  (`ground_gx23_fastpath`). Becomes default only if predictions are identical.
+- 16:40 Loader audit: AGCA signatures were loaded only inside the POES-η≠1 branch → the
+  POES-on ablation (η×1) ran with random signatures. Fixed (loaded with AGCA); the three
+  E21 POES-on POPE cells relocated (`E21/_superseded_signatures_unloaded/`) and re-queued.
+  Deployed v2.3 cells (η×0) unaffected.
