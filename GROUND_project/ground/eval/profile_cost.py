@@ -131,7 +131,10 @@ def main():
     wall = sum(walls)
     # method-added trainable params (GROUND modules; 0 for pure decoders)
     gm = getattr(model, "gm", None)
-    added_params = (sum(p.numel() for p in gm.parameters())
+    # 2026-09-21 fix: gm registers the frozen backbone as a submodule, so
+    # gm.parameters() counted the whole 7B model; count GROUND modules only.
+    added_params = (sum(p.numel() for n, p in gm.named_parameters()
+                        if not n.startswith("backbone."))
                     if gm is not None else 0)
     metrics = {
         "added_params": added_params,

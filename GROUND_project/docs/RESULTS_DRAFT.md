@@ -59,9 +59,15 @@ answer-level effect is small (ΔP(yes) ≈ +0.01) because the DEV-optimal fusion
 confident language prior. The ontology therefore steers decisions at the margin, not against
 the model's certainty.
 
-*Cost.* GROUND-X is single-pass: one prefill hook, one fused first-token step for existence
-questions, and a top-20 gather per decoding step for captions. It does not double decoding
-cost as VCD (two passes) and OPERA (beam search with rollback) do.
+*Cost (Table XI, measured).* GROUND-X is single-pass, but its current implementation is not
+cheap: on the E11 protocol (batch 1, 20 COCO images, 256 new tokens, idle A6000) prefill is
+437 ms vs 197 ms for the backbone and decoding runs at 122.6 ms/token vs 25.1 (VCD 50.0,
+post-hoc verifier 36.4), i.e. 4.9× the backbone per generated token, with peak memory 17.0 GB
+vs 15.6. The per-step cost comes from the span-level S-CRD scan (a Python loop over the
+top-20 candidate tokens with ABox look-ups) and the two AGCA layers; an attribution run with
+S-CRD off, and with S-CRD and AGCA off, isolates the two. This contradicts the earlier
+"cheaper than contrastive decoding" framing and is reported as measured; a vectorised S-CRD
+is an engineering follow-up, not a claim of this paper.
 
 ## 7 Limitations
 

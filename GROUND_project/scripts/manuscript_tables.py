@@ -403,8 +403,12 @@ def table_xi():
            f"{'tokens/s':>10s}{'peak GB':>9s}{'rel. wall':>10s}")
     print(hdr); print("-" * len(hdr))
     rows = [("Qwen2.5-VL-7B (backbone)", "qwen2_5_vl_7b"),
-            ("VCD", "vcd"), ("Post-hoc DL verifier", "posthoc_verifier"),
-            ("GROUND v2 rand-router", "ground_no_lora")]
+            ("VCD", "vcd"), ("OPERA", "opera"), ("SPIN", "spin"),
+            ("Post-hoc DL verifier", "posthoc_verifier"),
+            ("GROUND-X v2.3 (ours)", "ground_gx23"),
+            ("  GROUND-X, S-CRD off", "ground_gx23_noscrd"),
+            ("  GROUND-X, S-CRD + AGCA off", "ground_gx23_noscrd_noagca"),
+            ("GROUND v2 rand-router (legacy)", "ground_no_lora")]
     def cost_cells(m, key):
         # E11 repeats are labelled <method>_r1/_r2/_r3 (three independent
         # measurements per method) — aggregate them with any bare-name run
