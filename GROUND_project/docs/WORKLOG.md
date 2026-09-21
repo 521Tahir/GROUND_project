@@ -964,3 +964,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   v1_product_disj: loss inf at step 0 → NaN from step 400, fidelity 0 → gate FAILED (the v1
   product-form disjointness is numerically dead at d=128, overflow here vs underflow in fp16;
   the R6 finding reproduced as a table row). Gate failures are reported, not retried.
+- 20:40 E08 cone_only s1: fidelity .314 (sub .025, roles .984) → gate FAILED. Note for the
+  table caption: the fidelity gate (§7) is a box-containment measure, so a geometry that
+  trains no boxes cannot pass it — the cone-only row reports the gate outcome, not a
+  downstream number, and the text must say why. v1_product_disj s0 also diverged (NaN).
