@@ -1,0 +1,7 @@
+{
+ "a": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_full_dev_captions_n200_s0",
+ "b": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_fast_dev_captions_n200_s0",
+ "common": 200,
+ "differing": 0,
+ "examples": []
+}

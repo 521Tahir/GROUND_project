@@ -1,0 +1,7 @@
+{
+ "a": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_full_dev_presence_dev_n600_s0",
+ "b": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_nocrdomp_dev_presence_dev_n600_s0",
+ "common": 600,
+ "differing": 0,
+ "examples": []
+}

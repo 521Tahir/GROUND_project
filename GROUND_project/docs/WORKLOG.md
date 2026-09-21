@@ -944,3 +944,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   layer only); DEV presence/captions + profile queued (`ground_gx23_fast2_dev`,
   `ground_gx23_fastpath2`). LLaVA lens sweep: L16 .753, L20 .882, L24 .921, **L28 .936** →
   chain launched the 5 LLaVA stage-2 trainings (`LLgx23s0` running).
+- 19:30 **Fast path level 1 verified and made default**: DEV presence 600/600 and captions
+  200/200 predictions identical to the full path (`reports/stats/e11/`); cost 63 ms/tok,
+  prefill 399 (was 120/443). Table XI GROUND-X row now = deployed (fast) path; the old
+  measurement is kept as "pre-4.2.3 path". Level 2 identical on presence (600/600),
+  captions at 150/200. CRD+OMP-hooks-off differs on 200/200 captions (S-CRD entity scope
+  reads the assertions) → those hooks are needed for captions; only the zero-step gradient
+  and (level 2) the upstream layers are dead computation.

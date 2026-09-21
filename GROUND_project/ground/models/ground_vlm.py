@@ -1023,8 +1023,10 @@ class GroundEval:
             with torch.no_grad():
                 self.gm.omp.log_eta.add_(torch.log(torch.tensor(self._poes_eta_mult)))
             print(f"[eval] POES eta x{self._poes_eta_mult}", flush=True)
-        # η = 0 identity fast path (opt-in while being verified: GROUND_OMP_FASTPATH=1)
-        _fp = int(_env.get("GROUND_OMP_FASTPATH", "0") or 0)
+        # η = 0 identity fast path (METHODOLOGY 4.2.3); GROUND_OMP_FASTPATH=0 restores the old path
+        # default 1 since 2026-09-21 (DEV presence 600/600 and captions 200/200
+        # predictions identical to the full path; reports/stats/e11/). 0 = old path.
+        _fp = int(_env.get("GROUND_OMP_FASTPATH", "1") or 0)
         self.gm._omp_fastpath = _fp if (
             _fp > 0 and self.gm.omp is not None
             and getattr(self.gm.omp, "steer", "writeback") == "pullback"

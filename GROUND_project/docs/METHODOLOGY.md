@@ -475,9 +475,11 @@ shuffled-ontology control, which must fail it.
   `last_top1` / `last_x` / `last_gate`, which the final hooked layer overwrites before any
   reader runs (the assertion handoff `pending_assert` is written at the final layer only),
   so they are skipped entirely; only the final layer routes/projects. Verified the same way.
-- Rollout: opt-in (`GROUND_OMP_FASTPATH=1`) until DEV presence/captions predictions are
-  verified identical to the full path (GXDEV `ground_gx23_full_dev` vs `ground_gx23_fast_dev`);
-  becomes the default only then, with the E11 profile of the deployed path re-measured.
+- Rollout: level 1 verified 2026-09-21 — DEV presence 600/600 and captions 200/200
+  predictions identical to the full path (`reports/stats/e11/fastpath1_vs_full_*.json`)
+  — and made the default (`GROUND_OMP_FASTPATH=0` restores the old path). Measured
+  cost 63 ms/token, prefill 399 ms (old path 120 / 443; backbone 25 / 197). Level 2
+  verified on presence (600/600); captions pending.
 - Loader fix found during the same audit: the AGCA signature load sat inside the
   POES-η≠1 branch, so evaluations with `GROUND_POES_ETA=1` (the POES-on ablation) ran AGCA
   on randomly initialised signatures. All deployed v2.3 cells used η×0 and are unaffected;
