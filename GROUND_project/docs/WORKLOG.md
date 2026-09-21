@@ -854,3 +854,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - Plan after these: E12 ontology-scale (stage-1 only), E08 geometry ablations, E06 backbone
   generality (needs per-backbone lens layer + stage-2; largest remaining item), figures,
   Results/Discussion/Limitations text, REPRODUCE.md.
+- 00:40 Launched: E12 scale bench; E08 stage-1 variants ×3 seeds on v2.3c; E09 subsets built
+  (`ontology_v23c/e09/`, cov25/50/75, cor10/20) + stage-1 ×3 seeds; LLaVA-1.5 GROUND-X
+  groundwork (visual-grid inference without grid_thw, `lens_calibrate --backbone`) + lens
+  layer sweep L16/20/24/28 on DEV. Renderers for Tables VIII/IX repointed to *v23 names.
+  Queue: 3 shuffled-control trainings + 66 cells.

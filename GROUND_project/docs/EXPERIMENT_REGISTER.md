@@ -38,7 +38,7 @@ is not done.
 | E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal (Table III) | Table III | 12×5 | P0 | DONE 2026-09-20 (all rows 5 seeds incl. SPIN on the verified port; docs/TABLE3_FINAL_ANALYSIS.md) | E02,E01b | | |
 | E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | DONE 2026-09-20 (Table IV, 5 seeds, all rows; docs/TABLE4_ANALYSIS.md) | E02,E01b | | |
 | E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | DONE 2026-09-20 (Table V, GROUND rows + SPIN; ECE/Brier n/a by construction for decoding-modifying baselines) | E02,E01b | E05C_*, R3*/certify | OCR/OVC DONE (GROUND wins: OCR_in 37.4 vs 30.9, OVC −19%). CCR: 0.00 at m=0.05 after 3 remediation rounds (Phase-4 closed); step-pass trajectory 0→0→0.004→0.010 across scale-bound→LayerNorm→membership-hinge documents the channel exists but per-step membership does not reach certifiable levels at this architecture/budget — reported honestly per R4. ECE/Brier/Concept-F1 not yet run |
-| E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
+| E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | **ACTIVE** 2026-09-21: GROUND-X port to LLaVA-1.5 (grid inference, lens --backbone; layer sweep L16/20/24/28 queued); existing ground_llava rows = v3.5-era reference; InternVL2.5 after LLaVA (separate env, high risk) | E03 | | |
 
 | E17 | GROUND-X data: COCO-train region labels, grounding dev split (5k), dev queries/captions | — | data | P0 | DONE | — | | ADR-005 |
 | E18 | Region-concept router + entity ABox; DEV AUC gate | Table XV′ | 1×3 | P0 | DONE (zero-shot lens L27, DEV AUC .952; trained .956 within noise → lens deployed) | E17 | | ADR-005 §1 |
@@ -53,8 +53,8 @@ is not done.
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
 | **E07** | **Component grid (2³) + LoRA-only + shuffled-ontology + random-graph controls** | Table VII, Fig. 8 | 11×5 | **P0** | ROUND-2 | E03 | e07_* (75 control evals) | Round-1 controls COMPLETE (5 seeds): shuffled AND random ontologies match real GROUND on every metric (e.g. GQA 61.4/61.3/61.4; OCR_in 37.4/37.4/37.9) and CCR=0.00 — Round-1 gains are ARCHITECTURAL, semantic channel never formed (router unsupervised, one-point grounding). Round-2 (--align, METHODOLOGY 2.0.9) training in flight: router CE + all-position grounding; validity test = retrained shuffled control + CCR>0 |
-| E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | BLOCKED_BY_TABLE_III | E01b | | |
-| E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
+| E08 | Geometry ablation: box-only, cone-only, single-space, Gaussian, fixed-curvature, product-form ℓ⊥ | Table VIII | 7×5 | P0 | RUNNING 2026-09-21: 5 variants × 3 seeds stage-1 on v2.3c (e08v23_*); stage-2 + POPE-adv/GQA per variant after | E01b | | |
+| E09 | Ontology coverage sweep (10–100%) + axiom corruption (5/10/20%) | Table IX, Fig. 4 | 8×5 | P0 | RUNNING 2026-09-21: cov25/50/75, cor10/20 T-Boxes built from v2.3c; stage-1 × 3 seeds queued (e09v23_*) | E03 | | |
 | E10 | Hyperparameter sweeps: λ, β₀, β-schedule, k, m, r, dims | Table X, Fig. 5 | ~30×3 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
 
 > **E07 is the paper's load-bearing experiment.** The shuffled- and random-ontology rows hold
@@ -68,13 +68,13 @@ is not done.
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
 | E11 | Cost profile: prefill, decode ms/tok, tokens/s, peak mem, TFLOPs, vs VCD/OPERA/post-hoc | Table XI | 9×3 | P0 | RUNNING (E11gx23 queued; baselines done) | E03 | | |
-| E12 | Ontology-scale sweep 1k–100k; dense vs sparse-gather vs rank-r; κ approx. error | Table XII, Fig. 6 | 5×3 | P0 | BLOCKED_BY_TABLE_III | E01b | | |
+| E12 | Ontology-scale sweep 1k–100k; dense vs sparse-gather vs rank-r; κ approx. error | Table XII, Fig. 6 | 5×3 | P0 | RUNNING 2026-09-21 (E12scale queued) | E01b | | |
 
 ## Phase 5 — Analysis
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| E13 | Bootstrap + Holm–Bonferroni + Cohen's d; Δ arithmetic check | Table XIII | analysis | P0 | BLOCKED_BY_TABLE_III | E03–E05 | | |
+| E13 | Bootstrap + Holm–Bonferroni + Cohen's d; Δ arithmetic check | Table XIII | analysis | P0 | DONE for Tables III/IV (reports/analysis_gx23); extend to VI–IX as they land | E03–E05 | | |
 | E14 | MuSLR accuracy by reasoning depth | Table XIV | from E04 | P1 | BLOCKED_BY_TABLE_III | E04 | | |
 | E15 | Router quality: learned / oracle / random; headroom | Table XV | 3×5 | P1 | BLOCKED_BY_TABLE_III | E03 | | |
 | E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | BLOCKED_BY_TABLE_III | E03 | | |
