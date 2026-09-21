@@ -977,3 +977,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - 22:10 **E07 POPE final (5 seeds paired, 5,000 examples)**: real 89.1 vs consistently
   shuffled 87.5 → Δ +1.6 pp, bootstrap CI [+1.1, +2.1], Holm p < 1e-4, d = 1.77
   (`reports/stats/e07/real_vs_shuffled_pope_5seeds.json`).
+- 23:15 LLaVA-1.5 GROUND-X seed 0: lens L28 (AUC .936), stage-2 done, claim fusion refit on
+  DEV (presence_dev ∪ presence_dev_adv, n=1200, λ=1 as deployed): LM-only acc .869 / F1 .852 →
+  fused .888 / .882 (evidence-only .833); fit (a,b,c) = (0.713, 1.516, 0.004) frozen for all
+  LLaVA cells (`frozen_llava.env`). Table VI cells submitted for seed 0 (POPE, CHAIR, GQA, MMMU);
+  seeds 1–3 training, seed 4 queued.
