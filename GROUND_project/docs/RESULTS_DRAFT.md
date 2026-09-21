@@ -1,0 +1,76 @@
+# Results, Discussion, Limitations — draft against the final numbers (Tables III–V)
+
+All numbers below are copied from `reports/manuscript_tables.txt` (rendered from results JSON;
+R1) and `reports/analysis_gx23/` (statistics). Five seeds per cell; every compared method runs
+on Qwen2.5-VL-7B on the same benchmark files under the same frozen harness (ADR-006).
+
+## 5.1 Hallucination (Table III)
+
+GROUND-X is the strongest method in the matched block on four of seven columns. On POPE it
+reaches F1 89.4 / 88.2 / 87.7 (random / popular / adversarial); the popular split is a clear
+lead (+1.1 over MR-MKG, +2.4 over the backbone) and the adversarial split ties VCD (87.7 vs
+87.6). Pooled POPE accuracy, 89.12 ± 0.55, exceeds every baseline with example-level paired
+bootstrap 95% CIs excluding zero (backbone +1.54 [+1.06, +2.06]; VCD +0.66 [+0.12, +1.20];
+OPERA +1.16; SPIN +1.58; MR-MKG +0.72; KG/Ontology-RAG +1.70), all significant after
+Holm–Bonferroni. On AMBER (discriminative) GROUND-X reaches F1 88.9 ± 0.5 (existence F1 96.2,
+precision 100 on four of five seeds), +0.7 over MR-MKG and +1.5 over the backbone; on MMHal it
+scores 4.0 ± 0.1, the best in the block.
+
+GROUND-X does not win on captions. CHAIR_s / CHAIR_i are 32.4 / 16.6 against the backbone's
+33.4 / 16.8: a one-point improvement in sentence-level hallucination and no change at the
+instance level. OPERA (17.6 / 12.3), SPIN (23.6 / 14.7), the post-hoc verifier (28.3 / 15.2)
+and KG-RAG (29.3 / 14.9) are all better on this metric. On POPE-random KG/Ontology-RAG (90.0 ±
+2.0) is 0.6 above GROUND-X (89.4 ± 1.7), inside one seed-level standard deviation of both.
+
+## 5.2 Reasoning (Table IV)
+
+GROUND-X is within 0.33 pp of the backbone on all six reasoning sets (A-OKVQA 88.4, OK-VQA
+71.6, GQA 60.1, ScienceQA-IMG 88.2, MMMU 53.0, MuSLR 58.8); no difference to the backbone
+survives correction. Every other hallucination method in the block pays for its gains with
+reasoning: VCD −1.8 to −7.0 pp, OPERA −0.5 to −10.2, KG/Ontology-RAG −2.3 to −23.2, SPIN −9.8
+on OK-VQA. MR-MKG, a knowledge-retrieval method with a task-adapted checkpoint, leads the
+knowledge-heavy sets (OK-VQA 75.3, GQA 63.5, ScienceQA 93.7, MuSLR 65.9); GROUND-X adds no
+external knowledge and does not close that gap.
+
+## 5.3 Consistency, certification, calibration (Table V)
+
+Ontology consistency of generated captions rises from 30.9 (backbone) to 43.7 OCR-in, with
+OCR-held at 99.1 and object-violation count 1.1 (backbone 1.6). Assertion-level certification
+(Proposition 1, local exact certificate, margin 0.05) is 1.9 ± 0.6% of asserted concepts; the
+consistently shuffled ontology certifies 0.2% at seed 0 and the random-geometry control is
+reported in Table VII. Calibration is unchanged (ECE 0.071 vs 0.074; Brier 0.310 vs 0.310).
+
+## 6 Discussion
+
+*Where the gain comes from.* The measured gains are on existence claims (POPE, AMBER
+existence, MMHal) and are produced by the image ABox: a zero-shot lexical lens on layer 27
+labels visual cells with ontology concepts, the T-Box lifts and constrains those labels, and a
+DEV-fitted logistic rule fuses the resulting evidence with the LM's own yes/no margin
+(Eq. 23′). The consistently shuffled control (geometry and axioms permuted with one map)
+loses 1.3 pp presence accuracy and 1.5 pp CHAIR on DEV and certifies almost nothing, so the
+hierarchy is load-bearing where it acts; the pooled cell evidence, which is ontology-blind,
+carries the rest of the gain over the backbone. Steering (POES) and axiom-gated attention
+(AGCA) are inert at inference on the claim path and steering hurts captions; both are switched
+off in the deployed configuration and reported as such.
+
+*Causal control.* Editing a single axiom (`zebra ⊑ animal → vehicle`) moves the evidence for
+the dependent claims by −0.22 / +0.18 and leaves 160 unrelated claims at exactly 0.000; the
+answer-level effect is small (ΔP(yes) ≈ +0.01) because the DEV-optimal fusion trusts a
+confident language prior. The ontology therefore steers decisions at the margin, not against
+the model's certainty.
+
+*Cost.* GROUND-X is single-pass: one prefill hook, one fused first-token step for existence
+questions, and a top-20 gather per decoding step for captions. It does not double decoding
+cost as VCD (two passes) and OPERA (beam search with rollback) do.
+
+## 7 Limitations
+
+1. Captions: GROUND-X does not compete with decoding-time caption methods on CHAIR; the span
+   brake removes about one sentence-level hallucination in thirty.
+2. Category-level claims: on a hypernym DEV set (animal, vehicle, food, …) the corrected
+   hierarchy adds nothing measurable; the language model already answers those.
+3. Knowledge: reasoning is preserved but not improved; retrieval methods lead knowledge sets.
+4. Certification is exact but rare (1.9% of assertions at margin 0.05); most asserted
+   concepts do not realise their full closure in the learned geometry.
+5. The comparison is on one backbone; the LLaVA-1.5 and InternVL2.5 rows of the generality
+   table are in progress (E06).
