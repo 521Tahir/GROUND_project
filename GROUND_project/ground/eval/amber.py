@@ -202,6 +202,7 @@ def _finalize(args, method, bench, run_id, out_dir, inf_path, n, t0):
         "max_new_tokens": MAX_NEW[args.task],
         "scorer": "official AMBER inference.py (spaCy en_core_web_lg, sim 0.8)",
         "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
+        "ground_env": {k_: v_ for k_, v_ in os.environ.items() if k_.startswith("GROUND_")},
         "wall_s": time.time() - t0,
         "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
         "rescored": bool(getattr(args, "rescore", False)),

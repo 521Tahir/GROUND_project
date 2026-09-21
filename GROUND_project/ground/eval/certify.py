@@ -108,6 +108,7 @@ def main():
         "model_source": args.model, "benchmark": "certify",
         "n": len(ann), "seed": args.seed, "margin": args.margin,
         "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
+        "ground_env": {k_: v_ for k_, v_ in os.environ.items() if k_.startswith("GROUND_")},
         "wall_s": time.time() - t0,
         "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
     }

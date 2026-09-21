@@ -269,6 +269,7 @@ def _judge_and_write(args, records, out_dir, run_id, method, t0):
                           "comparisons only, not comparable to published "
                           "MMHal numbers"),
         "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
+        "ground_env": {k_: v_ for k_, v_ in os.environ.items() if k_.startswith("GROUND_")},
         "wall_s": time.time() - t0,
         "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
     }

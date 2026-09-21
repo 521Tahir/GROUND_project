@@ -256,3 +256,9 @@ the gap affects no within-study comparison.
   OPERA modify decoding itself and have no single first-token distribution (their ECE/Brier
   cells stay n/a by construction — caption updated). No metric, split, prompt or parser
   changed; all existing calibration numbers unaffected.
+
+## 2026-09-21 — run manifests record the GROUND_* environment (additive provenance)
+- Every evaluation manifest now carries `ground_env` (all `GROUND_*` variables at launch), so a
+  control's configuration (e.g. `GROUND_ONTOLOGY_MODE`, fusion/S-CRD settings) is provable
+  from the artifact. Motivated by random-geometry control cells that were bit-identical to
+  the real runs. No metric, split, prompt or parser changed.

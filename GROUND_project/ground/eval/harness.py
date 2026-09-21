@@ -188,6 +188,7 @@ def main():
         "max_new_tokens": args.max_new_tokens,
         "git": git_state(Path(__file__).resolve().parents[2]),
         "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(),
+        "ground_env": {k_: v_ for k_, v_ in os.environ.items() if k_.startswith("GROUND_")},
         "wall_s": time.time() - t0,
         "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?"),
     }
