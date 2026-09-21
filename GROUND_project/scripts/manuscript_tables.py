@@ -399,15 +399,18 @@ def table_x():
 def table_xi():
     print("TABLE XI. Computational cost (batch 1, 20 COCO images, 256 new "
           "tokens, idle A6000).")
-    hdr = (f"{'Method':26s}{'prefill ms':>12s}{'ms/token':>10s}"
+    hdr = (f"{'Method':34s}{'prefill ms':>12s}{'ms/token':>10s}"
            f"{'tokens/s':>10s}{'peak GB':>9s}{'rel. wall':>10s}")
     print(hdr); print("-" * len(hdr))
     rows = [("Qwen2.5-VL-7B (backbone)", "qwen2_5_vl_7b"),
             ("VCD", "vcd"), ("OPERA", "opera"), ("SPIN", "spin"),
             ("Post-hoc DL verifier", "posthoc_verifier"),
             ("GROUND-X v2.3 (ours)", "ground_gx23"),
+            ("  GROUND-X, eta=0 fast path", "ground_gx23_fastpath"),
             ("  GROUND-X, S-CRD off", "ground_gx23_noscrd"),
             ("  GROUND-X, S-CRD + AGCA off", "ground_gx23_noscrd_noagca"),
+            ("  GROUND-X, CRD off", "ground_gx23_nocrd"),
+            ("  GROUND-X, CRD + OMP hooks off", "ground_gx23_nocrd_noomp"),
             ("GROUND v2 rand-router (legacy)", "ground_no_lora")]
     def cost_cells(m, key):
         # E11 repeats are labelled <method>_r1/_r2/_r3 (three independent
@@ -437,9 +440,9 @@ def table_xi():
         pk = cost_cells(m, "peak_mem_gb")
         wl = data[m]
         if not wl:
-            print(f"{label:26s}{'TBD':>12s}"); continue
+            print(f"{label:34s}{'TBD':>12s}"); continue
         rel = st.mean(wl) / base_wall if base_wall else float("nan")
-        print(f"{label:26s}{st.mean(pf):12.0f}{st.mean(dm):10.1f}"
+        print(f"{label:34s}{st.mean(pf):12.0f}{st.mean(dm):10.1f}"
               f"{st.mean(ts):10.1f}{st.mean(pk):9.1f}{rel:10.2f}×")
 
 
