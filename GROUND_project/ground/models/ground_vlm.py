@@ -486,6 +486,10 @@ class GroundQwen(nn.Module):
         hs = output[0] if isinstance(output, tuple) else output
         if hs is None or hs.dim() != 3:
             return output
+        if getattr(self, "_omp_hook_disabled", False):
+            # diagnostic switch (GROUND_EVAL_DISABLE=omp): no routing, no
+            # proximal step, no assertion confirmation at this layer
+            return output
         try:
             vg = self._vg_disagreement(hs) \
                 if getattr(self.omp, "caoc_mode", "conf") == "vgdis" else None
@@ -911,7 +915,10 @@ class GroundEval:
                   f"{sorted(disable)}", flush=True)
         _env = os.environ
         cfg = GroundConfig(
-            use_omp=not train_cfg.get("no_omp", False) and "omp" not in disable,
+            # "omp" in disable keeps the module (its router anchor feeds the
+            # evidence lens / ABox) and skips the per-layer OMP hook instead —
+            # see _omp_hook (2026-09-21: dropping the module crashed the lens)
+            use_omp=not train_cfg.get("no_omp", False),
             use_agca=not train_cfg.get("no_agca", False)
                      and "agca" not in disable,
             use_crd=not train_cfg.get("no_crd", False) and "crd" not in disable,
@@ -964,6 +971,7 @@ class GroundEval:
         load_mode = cfg.ontology_mode; cfg.geometry_baked = True
         self.gm = GroundQwen(base.model, base.tok, tbox, manifold, cfg)
         cfg.ontology_mode = load_mode
+        self.gm._omp_hook_disabled = "omp" in disable
         if cfg.use_omp and "omp" in blob:
             if "x_norm.weight" not in blob["omp"]:
                 # pre-2.0.11 checkpoint: reproduce its exact behavior by

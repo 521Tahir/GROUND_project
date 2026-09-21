@@ -909,3 +909,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   d=1.8, 4 seeds paired); GQA / MMMU Δ≈0 (control leaves non-hallucination tasks alone, as
   designed). Final stats at 5 seeds after `C7sp4` lands. `analyze.py` handles only
   accuracy-keyed benchmarks; AMBER/CHAIR control deltas will be reported seed-level.
+- 15:35 Queued full-config DEV reference cells (`DXfullpres`, `DXfullcap`, method
+  `ground_gx23_full_dev`) so the CRD/OMP switch checks compare predictions like-for-like
+  (older DEV runs predate `ground_env` manifests; identical outputs = switch is inert).
+- 16:05 `GROUND_EVAL_DISABLE=omp` had removed the OMP module, whose router anchor feeds the
+  evidence lens → every generation crashed; the captions DEV cell was scored as CHAIR 0.0 on
+  200 empty strings (relocated, `_superseded_omp_switch_broken/`). Fixes: the switch now skips
+  the OMP hook body and keeps the module; captions harness gets the R6 empty-generation guard
+  (HARNESS_CHANGELOG; no existing cell affected). CRD-only profile landed: 116 ms/tok (full
+  120) → CRD is not the cost; the CRD+OMP profile and both DEV checks re-queued.

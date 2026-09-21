@@ -109,6 +109,19 @@ def main():
                                      max_new_tokens=args.max_new_tokens)
             except Exception:
                 cap = ""
+                # 2026-09-21 (HARNESS_CHANGELOG): same R6 guard as harness.py —
+                # a run of empty captions must never be scored (CHAIR 0.0 would
+                # read as a perfect result).
+                n_fail = getattr(main, "_n_gen_fail", 0) + 1
+                main._n_gen_fail = n_fail
+                if n_fail <= 3:
+                    import traceback
+                    print(f"[generation FAILED, example {i}] "
+                          f"{traceback.format_exc()[-500:]}", flush=True)
+                if n_fail == 50:
+                    raise SystemExit(
+                        "50 generation failures — refusing to score a run "
+                        "of empty captions (R6)")
             captions.append(cap)
             golds.append(a["gold_objects"])
             f.write(json.dumps({"image_id": a["image_id"],

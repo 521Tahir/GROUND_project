@@ -262,3 +262,11 @@ the gap affects no within-study comparison.
   control's configuration (e.g. `GROUND_ONTOLOGY_MODE`, fusion/S-CRD settings) is provable
   from the artifact. Motivated by random-geometry control cells that were bit-identical to
   the real runs. No metric, split, prompt or parser changed.
+
+## 2026-09-21 — captions harness: R6 empty-generation guard (all methods)
+`ground/eval/captions.py` now aborts after 50 generation failures exactly as `harness.py`
+does, instead of scoring empty captions (CHAIR 0.0 / OCR 1.0 read as a perfect result).
+Discovered on a GROUND diagnostic cell (`GROUND_EVAL_DISABLE=crd,omp`) that crashed on every
+image and was scored as CHAIR 0.0; that cell is relocated (`GXDEV/_superseded_omp_switch_broken/`).
+Audit: no existing E-series caption cell has zero objects per caption, so no table number
+changes. Discovered after seeing GROUND's scores; affects no reported cell.
