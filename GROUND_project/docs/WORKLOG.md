@@ -900,3 +900,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   after each generation; native-resolution AMBER inputs had let the allocator reserve ~41 GB,
   serialising the queue to one cell per card. Memory only, outputs unchanged; new cells
   co-place two per card. LLaVA lens: L28 AUC .936, L24 .921 (L16/L20 pending).
+- 14:35 E11 attribution: full 120 ms/tok, S-CRD off 114, S-CRD+AGCA off 113 (backbone 25) →
+  the ~88 ms/tok remainder is per-step OMP routing/projection (8 layers, computed even with
+  η=0) and/or bucketed CRD. Queued: profiles with `GROUND_EVAL_DISABLE=crd` and `crd,omp`;
+  DEV presence/captions with the same switches to see whether they change outputs.
