@@ -117,7 +117,7 @@ GROUND-X v2.3 (full, deployed)              89.1±0.6(5)  87.7±2.3(5)  88.9±0.
   POES steering on (eta x1)                 89.0±0.7(2)  86.8±1.1(2)          TBD          TBD          TBD          TBD          TBD
   AGCA off (lambda=0)                       89.2±0.9(2)  87.5±3.7(2)          TBD          TBD          TBD          TBD          TBD
   w/o S-CRD (captions)                              TBD          TBD          TBD          TBD          TBD          TBD          TBD
-shuffled ontology, consistent (v4.2.0)      87.3±1.6(3)  85.3±4.4(3)          TBD          TBD  60.3±0.0(1)  52.7±0.3(3)   0.1±0.0(2)
+shuffled ontology, consistent (v4.2.0)      87.3±1.6(3)  85.3±4.4(3)  87.4±0.4(2)          TBD  59.1±1.6(2)  52.7±0.3(3)   0.0±0.0(4)
 random geometry (structure destroyed)               TBD          TBD          TBD          TBD          TBD          TBD          TBD
 -------------------------------------------------------------------------------------------------------------------------------------
 (legacy v2/v3.5 rows, reference only: OMP/AGCA/CRD grid, geometry-only controls)
