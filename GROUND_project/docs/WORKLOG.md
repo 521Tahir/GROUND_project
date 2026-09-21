@@ -882,3 +882,6 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - 09:15 RNDchk2 PASSED (max|Δ| centres 3.07 vs saved). 12 no-op random cells relocated to
   `E07/_superseded_random_noop/` (README, never cited); random control re-queued at P2/back
   (POPE, certify, AMBER-d, MMHal × 5 seeds, key ground_gx23_random). Queue: 80 pending.
+- 10:40 Interim Table VII rendered (7402ba9): no-fusion −2.2 pp POPE acc (2 seeds); POES on /
+  AGCA off inert; consistent-shuffled −1.8 pp POPE acc, CCR_assert 0.1% vs 1.9%, GQA/MMMU
+  unchanged. Queued (P2): no-S-CRD caption ablation seeds 0–2; shuffled CHAIR seeds 0–4.

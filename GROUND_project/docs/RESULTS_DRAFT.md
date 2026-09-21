@@ -81,3 +81,14 @@ At |C| = 1k the dense N×N compatibility takes 102.8 ms and 7.4 GB per AGCA call
 memory from 10k concepts upward; sparse top-m gathering costs 40–48 ms and 3.9–4.0 GB at every
 size; the rank-64 signature factorisation used by GROUND-X costs 0.14–0.28 ms and under 0.1 GB
 from 1k to 100k concepts, i.e. the kernel is effectively independent of ontology size.
+
+## 5.5 Ablations and ontology controls (Table VII, interim — seeds landed so far)
+
+Removing the fused claim rule drops POPE accuracy from 89.1 to 86.9 and adversarial F1 from
+87.7 to 83.8 (two seeds); switching pullback steering on (89.0) or axiom-gated attention off
+(89.2) changes nothing, confirming that at inference the claim path is the active component.
+The consistently shuffled ontology (geometry and axioms permuted with one map, retrained under
+the same recipe) scores 87.3 POPE accuracy / 85.3 adversarial F1 (three seeds) and certifies
+0.1% of assertions against 1.9% for the real ontology, while reasoning (GQA 60.3, MMMU 52.7)
+is unchanged — the hierarchy is load-bearing where it acts and nowhere else. Caption cells
+(no-S-CRD ablation, shuffled CHAIR) and the corrected random-geometry control are running.
