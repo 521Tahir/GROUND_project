@@ -471,6 +471,10 @@ shuffled-ontology control, which must fail it.
   confirmation, CRD prefix concepts, certificate pairs and the evidence lens are
   unchanged. `tests/test_omp_fastpath.py` asserts bitwise-equal hidden states and equal
   routing/corrected points against the full forward at η = 0.
+- Level 2 (`GROUND_OMP_FASTPATH=2`): at η = 0 the seven upstream OMP hooks only write
+  `last_top1` / `last_x` / `last_gate`, which the final hooked layer overwrites before any
+  reader runs (the assertion handoff `pending_assert` is written at the final layer only),
+  so they are skipped entirely; only the final layer routes/projects. Verified the same way.
 - Rollout: opt-in (`GROUND_OMP_FASTPATH=1`) until DEV presence/captions predictions are
   verified identical to the full path (GXDEV `ground_gx23_full_dev` vs `ground_gx23_fast_dev`);
   becomes the default only then, with the E11 profile of the deployed path re-measured.

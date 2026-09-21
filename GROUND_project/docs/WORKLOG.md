@@ -937,3 +937,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   CRD+OMP hooks off — existence answers are decided by claim fusion alone. Captions diff
   pending (S-CRD entity scope reads OMP assertions). LLaVA lens: L16 .753, L24 .921, L28 .936
   (L20 pending; chain picks the max).
+- 18:05 Fast path level 1 landed: 63 ms/tok (prefill 399) vs 120 full, presence predictions
+  identical (0/600). Hooks-off floor is 29 → the rest is the seven upstream OMP hooks, whose
+  side-effects are write-only at η=0 (audited: no reader of last_top1/last_x/last_gate;
+  pending_assert is final-layer only). Added level 2 (`GROUND_OMP_FASTPATH=2`: final OMP
+  layer only); DEV presence/captions + profile queued (`ground_gx23_fast2_dev`,
+  `ground_gx23_fastpath2`). LLaVA lens sweep: L16 .753, L20 .882, L24 .921, **L28 .936** →
+  chain launched the 5 LLaVA stage-2 trainings (`LLgx23s0` running).

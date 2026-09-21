@@ -491,10 +491,15 @@ class GroundQwen(nn.Module):
             # proximal step, no assertion confirmation at this layer
             return output
         try:
-            if getattr(self, "_omp_fastpath", False) and not self.training:
+            if getattr(self, "_omp_fastpath", 0) and not self.training:
                 # η = 0 identity fast path (METHODOLOGY 4.2.3): no pullback
                 # gradient, no visual gate (both multiply a zero step); routing,
                 # projection and assertion confirmation below are unchanged.
+                # Level 2: the seven upstream hooks only write last_top1/last_x/
+                # last_gate, which the final layer overwrites before anything
+                # reads them (pending_assert is final-layer only) — skip them.
+                if self._omp_fastpath >= 2 and not is_last:
+                    return output
                 h_out, aux = self.omp.forward_identity(hs)
                 self._ctx["last_top1"] = aux["ids"][..., -1, 0]
                 if self.cfg.anchor_router and is_last:
@@ -1019,12 +1024,14 @@ class GroundEval:
                 self.gm.omp.log_eta.add_(torch.log(torch.tensor(self._poes_eta_mult)))
             print(f"[eval] POES eta x{self._poes_eta_mult}", flush=True)
         # η = 0 identity fast path (opt-in while being verified: GROUND_OMP_FASTPATH=1)
-        self.gm._omp_fastpath = (
-            _env.get("GROUND_OMP_FASTPATH", "0") == "1" and self.gm.omp is not None
+        _fp = int(_env.get("GROUND_OMP_FASTPATH", "0") or 0)
+        self.gm._omp_fastpath = _fp if (
+            _fp > 0 and self.gm.omp is not None
             and getattr(self.gm.omp, "steer", "writeback") == "pullback"
-            and float(self.gm.omp.log_eta.exp()) == 0.0)
+            and float(self.gm.omp.log_eta.exp()) == 0.0) else 0
         if self.gm._omp_fastpath:
-            print("[eval] OMP eta=0 identity fast path ON", flush=True)
+            print(f"[eval] OMP eta=0 identity fast path ON (level {self.gm._omp_fastpath})",
+                  flush=True)
         if load_mode == "random":
             self.gm._randomize_geometry()      # after ALL module loads (see method docstring)
         if cfg.use_lora:
