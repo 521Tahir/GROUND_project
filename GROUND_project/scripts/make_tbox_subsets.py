@@ -20,7 +20,8 @@ from ground.ontology.store import TBox  # noqa: E402
 
 DATA = Path(os.environ.get("GROUND_DATA",
                            "/ceph_data/tahirahmad/GROUND_v2/data"))
-OUT = DATA / "ontology" / "e09"
+SRC = Path(os.environ.get("GROUND_TBOX_DIR", str(DATA / "ontology")))   # v2.3: $GROUND_DATA/ontology_v23c
+OUT = SRC / "e09"
 
 
 def subset(tb: TBox, p: float, rng: random.Random) -> TBox:
@@ -51,7 +52,7 @@ def corrupt(tb: TBox, q: float, rng: random.Random) -> TBox:
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    tb = TBox.load(str(DATA / "ontology" / "tbox_train.json"))
+    tb = TBox.load(str(SRC / "tbox_train.json"))
     rng = random.Random(0)
     made = []
     for p in (0.25, 0.50, 0.75):

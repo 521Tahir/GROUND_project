@@ -304,15 +304,16 @@ def table_viii():
            f"{'MuSLR':>12s}{'OCR-held ↑':>12s}{'fidelity ↑':>11s}"
            f"{'gate':>6s}")
     print(hdr); print("-" * len(hdr))
-    rows = [("full (deployed)", "geometry", "ground_no_lora"),
-            ("box only", "e08_box_only", "ground_e08_box_only"),
-            ("cone only", "e08_cone_only", "ground_e08_cone_only"),
-            ("single space (no cones)", "e08_single_space",
-             "ground_e08_single_space"),
-            ("fixed curvature", "e08_fixed_curvature",
-             "ground_e08_fixed_curvature"),
-            ("v1 product-form l_disj", "e08_v1_product_disj",
-             "ground_e08_v1_product_disj")]
+    # v2.3 (2026-09-21): stage-1 variants on the v2.3c T-Box, prefix e08v23_*
+    rows = [("full (deployed, v2.3)", "geometry_v23", "ground_gx23"),
+            ("box only", "e08v23_box_only", "ground_e08v23_box_only"),
+            ("cone only", "e08v23_cone_only", "ground_e08v23_cone_only"),
+            ("single space (no cones)", "e08v23_single_space",
+             "ground_e08v23_single_space"),
+            ("fixed curvature", "e08v23_fixed_curvature",
+             "ground_e08v23_fixed_curvature"),
+            ("v1 product-form l_disj", "e08v23_v1_product_disj",
+             "ground_e08v23_v1_product_disj")]
     for label, pref, m in rows:
         fids, gates = [], []
         for f in sorted(g.glob(str(CK / f"{pref}_s*" /
