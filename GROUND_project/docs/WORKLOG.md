@@ -867,3 +867,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   certify, MMHal, GQA, MMMU under the frozen GROUND-X config; seed 0 submitted, 1–4 on
   checkpoint arrival) and `release_sh4.sh` (seed-4 shuffled training onto the first freed card).
   Trainings sh1–3 at step ~680/740, 0 OOM skips.
+- 06:20 Queue reordered: random-geometry control AMBER-d/MMHal/certify cells (heavy, least
+  informative — identical to real on the claim path by construction: POPE s0 .888 = real, AMBER-d
+  s0 88.5 = real) demoted to P3/back; LLaVA lens sweep, E11 cost profile, shuffled-control cells,
+  POPE ablations, then E08/E09 stage-1 moved to the front. Shuffled seed-4 training in progress.
