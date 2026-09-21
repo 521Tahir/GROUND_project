@@ -863,3 +863,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   dense OOM ≥10k; sparse top-m 40–48 ms / 3.9 GB. Random-geometry control POPE s0 = 0.888 =
   real (geometry-dependent modules carry no POPE gain; the consistently shuffled control is the
   decisive one). Shuffled trainings sh1–3 clean at step 100+.
+- 03:20 Armed: `shuffled_fanout.sh` (per-seed E07 shuffled-control cells: POPE, AMBER-d,
+  certify, MMHal, GQA, MMMU under the frozen GROUND-X config; seed 0 submitted, 1–4 on
+  checkpoint arrival) and `release_sh4.sh` (seed-4 shuffled training onto the first freed card).
+  Trainings sh1–3 at step ~680/740, 0 OOM skips.
