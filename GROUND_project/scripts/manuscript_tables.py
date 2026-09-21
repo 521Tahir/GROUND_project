@@ -270,28 +270,44 @@ def table_vi():
 
 
 def table_vii():
-    # (label, key, OMP, AGCA, CRD) — ✓/✗ per manuscript layout
-    rows = [("GROUND v2 rand-router (full)", "ground_no_lora", "V", "V", "V"),
-            ("w/o OMP", "ground_no_omp", "x", "V", "V"),
-            ("w/o AGCA", "ground_no_agca", "V", "x", "V"),
-            ("w/o CRD", "ground_no_crd", "V", "V", "x"),
-            ("+ LoRA", "ground", "V", "V", "V"),
-            ("+ router supervision (R2)", "ground_r2", "V", "V", "V"),
-            ("shuffled ontology (control)", "ground_shuffled", "V", "V", "V"),
-            ("random ontology (control)", "ground_random", "V", "V", "V")]
-    cols = [("pope", "f1_adversarial", "POPE-adv F1", 100),
-            ("captions", "chair_s", "CHAIR_s ↓", 100),
-            ("gqa", "accuracy", "GQA", 100),
-            ("captions", "ocr_held", "OCR-held ↑", 100)]
-    print("TABLE VII. Component ablation + controls (5 seeds).")
-    hdr = (f"{'Configuration':30s}{'OMP':>5s}{'AGCA':>6s}{'CRD':>5s}"
-           + "".join(f"{c[2]:>14s}" for c in cols))
+    """Table VII (2026-09-21): GROUND-X v2.3 inference-time ablations (seeds 0-2, E21)
+    and ontology controls (5 seeds, E07). Controls share the frozen inference config;
+    only the ontology differs. Legacy v2 rows are a labelled reference block."""
+    rows = [("GROUND-X v2.3 (full, deployed)", "E19", "ground_gx23"),
+            ("  w/o claim fusion (LM-only yes/no)", "E21", "ground_gx23_nofusion"),
+            ("  POES steering on (eta x1)", "E21", "ground_gx23_poeson"),
+            ("  AGCA off (lambda=0)", "E21", "ground_gx23_agcaoff"),
+            ("  w/o S-CRD (captions)", "E21", "ground_gx23_noscrd"),
+            ("shuffled ontology, consistent (v4.2.0)", "E07", "ground_gx23_shuffled"),
+            ("random geometry (structure destroyed)", "E07", "ground_gx23_random")]
+    cols = [("pope", "accuracy", "POPE acc", 100), ("pope", "f1_adversarial", "POPE-adv F1", 100),
+            ("amber_d", "descriminative_task_f1", "AMBER F1", 1), ("captions", "chair_s", "CHAIR_s ↓", 100),
+            ("gqa", "accuracy", "GQA", 100), ("mmmu", "accuracy", "MMMU", 100),
+            ("certify", "ccr_assertion", "CCR_assert", 100)]
+    import glob as _g, json as _j, statistics as _st
+    def cell(exp, key, bench, k, sc):
+        v = []
+        for f in _g.glob(str(R / exp / f"{exp}_{key}_{bench}_*" / "metrics.json")):
+            m = _j.loads(Path(f).read_text())
+            if k in m["metrics"]: v.append(m["metrics"][k] * sc)
+        if not v: return "TBD"
+        sd = _st.stdev(v) if len(v) > 1 else 0.0
+        return f"{_st.mean(v):.1f}±{sd:.1f}({len(v)})"
+    print("TABLE VII. GROUND-X v2.3: inference-time component ablations (seeds 0-2) and "
+          "ontology controls (5 seeds); same frozen inference config, backbone and harness; "
+          "ablations toggle one component each.")
+    hdr = f"{'Configuration':42s}" + "".join(f"{c[2]:>13s}" for c in cols)
     print(hdr); print("-" * len(hdr))
-    for label, key, o, a, c in rows:
-        row = f"{label:30s}{o:>5s}{a:>6s}{c:>5s}"
-        for bench, k, _, sc in cols:
-            row += f"{fmt(key, bench, k, sc):>14s}"
-        print(row)
+    for label, exp, key in rows:
+        print(f"{label:42s}" + "".join(f"{cell(exp, key, b, k, sc):>13s}" for b, k, _, sc in cols))
+    print("-" * len(hdr) + "\n(legacy v2/v3.5 rows, reference only: OMP/AGCA/CRD grid, geometry-only controls)")
+    legacy = [("GROUND v2 rand-router (full)", "ground_no_lora"), ("w/o OMP", "ground_no_omp"),
+              ("w/o AGCA", "ground_no_agca"), ("w/o CRD", "ground_no_crd"), ("+ LoRA", "ground"),
+              ("shuffled (geometry only, pre-v4.2.0)", "ground_shuffled"), ("random (pre-v4.2.0)", "ground_random")]
+    lcols = [("pope", "f1_adversarial", "POPE-adv F1", 100), ("captions", "chair_s", "CHAIR_s ↓", 100),
+             ("gqa", "accuracy", "GQA", 100), ("captions", "ocr_held", "OCR-held ↑", 100)]
+    for label, key in legacy:
+        print(f"{label:42s}" + "".join(f"{fmt(key, b, k, sc):>13s}" for b, k, _, sc in lcols))
 
 
 def table_viii():

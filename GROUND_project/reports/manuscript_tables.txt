@@ -109,17 +109,25 @@ Qwen2.5-VL-7B   base         86.3±2.8(5)   33.4±2.1(5)   60.2±1.4(5)   52.7±
 Qwen2.5-VL-7B   + GROUND     87.6±2.3(5)   34.4±2.8(5)   61.4±0.8(5)   53.0±0.8(5)   99.3±0.5(5)   +0.36
 
 ====================================================================================================
-TABLE VII. Component ablation + controls (5 seeds).
-Configuration                   OMP  AGCA  CRD   POPE-adv F1     CHAIR_s ↓           GQA    OCR-held ↑
-------------------------------------------------------------------------------------------------------
-GROUND v2 rand-router (full)      V     V    V   87.6±2.3(5)   34.4±2.8(5)   61.4±0.8(5)   99.3±0.5(5)
-w/o OMP                           x     V    V   86.2±3.1(5)   34.9±1.0(5)   60.1±1.2(5)   99.3±0.4(5)
-w/o AGCA                          V     x    V   88.1±2.0(5)   33.9±1.8(5)   61.1±0.9(5)   99.5±0.5(5)
-w/o CRD                           V     V    x   87.8±2.6(5)   34.1±1.4(5)   61.0±0.7(5)   99.3±0.5(5)
-+ LoRA                            V     V    V   84.7±1.9(5)   36.1±2.9(5)   50.5±4.2(5)   99.5±0.3(5)
-+ router supervision (R2)         V     V    V   87.8±1.9(5)   33.5±2.5(5)   60.3±1.2(5)   99.5±0.2(5)
-shuffled ontology (control)       V     V    V   87.5±2.6(5)   34.5±2.7(5)   61.3±1.0(5)   99.0±0.4(5)
-random ontology (control)         V     V    V   87.4±2.5(5)   35.2±3.3(5)   61.4±0.9(5)   99.2±0.4(5)
+TABLE VII. GROUND-X v2.3: inference-time component ablations (seeds 0-2) and ontology controls (5 seeds); same frozen inference config, backbone and harness; ablations toggle one component each.
+Configuration                                  POPE acc  POPE-adv F1     AMBER F1    CHAIR_s ↓          GQA         MMMU   CCR_assert
+-------------------------------------------------------------------------------------------------------------------------------------
+GROUND-X v2.3 (full, deployed)              89.1±0.6(5)  87.7±2.3(5)  88.9±0.5(5)  32.4±2.6(5)  60.1±1.1(5)  53.0±0.3(5)   1.9±0.6(5)
+  w/o claim fusion (LM-only yes/no)         86.9±0.6(2)  83.8±2.0(2)          TBD          TBD          TBD          TBD          TBD
+  POES steering on (eta x1)                 89.0±0.7(2)  86.8±1.1(2)          TBD          TBD          TBD          TBD          TBD
+  AGCA off (lambda=0)                       89.2±0.9(2)  87.5±3.7(2)          TBD          TBD          TBD          TBD          TBD
+  w/o S-CRD (captions)                              TBD          TBD          TBD          TBD          TBD          TBD          TBD
+shuffled ontology, consistent (v4.2.0)      87.3±1.6(3)  85.3±4.4(3)          TBD          TBD  60.3±0.0(1)  52.7±0.3(3)   0.1±0.0(2)
+random geometry (structure destroyed)               TBD          TBD          TBD          TBD          TBD          TBD          TBD
+-------------------------------------------------------------------------------------------------------------------------------------
+(legacy v2/v3.5 rows, reference only: OMP/AGCA/CRD grid, geometry-only controls)
+GROUND v2 rand-router (full)                87.6±2.3(5)  34.4±2.8(5)  61.4±0.8(5)  99.3±0.5(5)
+w/o OMP                                     86.2±3.1(5)  34.9±1.0(5)  60.1±1.2(5)  99.3±0.4(5)
+w/o AGCA                                    88.1±2.0(5)  33.9±1.8(5)  61.1±0.9(5)  99.5±0.5(5)
+w/o CRD                                     87.8±2.6(5)  34.1±1.4(5)  61.0±0.7(5)  99.3±0.5(5)
++ LoRA                                      84.7±1.9(5)  36.1±2.9(5)  50.5±4.2(5)  99.5±0.3(5)
+shuffled (geometry only, pre-v4.2.0)        87.5±2.6(5)  34.5±2.7(5)  61.3±1.0(5)  99.0±0.4(5)
+random (pre-v4.2.0)                         87.4±2.5(5)  35.2±3.3(5)  61.4±0.9(5)  99.2±0.4(5)
 
 ====================================================================================================
 TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + downstream (seed 0, stage-2 retrained per variant).
