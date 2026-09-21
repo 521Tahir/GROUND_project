@@ -904,3 +904,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   the ~88 ms/tok remainder is per-step OMP routing/projection (8 layers, computed even with
   η=0) and/or bucketed CRD. Queued: profiles with `GROUND_EVAL_DISABLE=crd` and `crd,omp`;
   DEV presence/captions with the same switches to see whether they change outputs.
+- 15:20 E07 interim (partial seeds, `reports/stats/e07/interim_real_vs_shuffled_seeds_partial.json`):
+  POPE real vs consistently-shuffled Δ≈+2 pp, paired-bootstrap CI clear of zero (Holm p≈0,
+  d=1.8, 4 seeds paired); GQA / MMMU Δ≈0 (control leaves non-hallucination tasks alone, as
+  designed). Final stats at 5 seeds after `C7sp4` lands. `analyze.py` handles only
+  accuracy-keyed benchmarks; AMBER/CHAIR control deltas will be reported seed-level.
