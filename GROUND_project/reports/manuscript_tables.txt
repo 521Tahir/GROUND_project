@@ -125,22 +125,22 @@ random ontology (control)         V     V    V   87.4±2.5(5)   35.2±3.3(5)   6
 TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + downstream (seed 0, stage-2 retrained per variant).
 Geometric variant         POPE-adv F1         GQA       MuSLR  OCR-held ↑ fidelity ↑  gate
 ------------------------------------------------------------------------------------------
-full (deployed)           87.6±2.3(5) 61.4±0.8(5) 59.0±1.2(5) 99.3±0.5(5)   0.966(5)  True
-box only                  86.5±0.0(1) 60.0±0.0(1) 60.1±0.0(1) 99.2±0.0(1)   0.796(3) False
-cone only                 85.7±0.0(1) 58.5±0.0(1) 59.3±0.0(1) 99.8±0.0(1)   0.326(3) False
-single space (no cones)   86.1±0.0(1) 60.5±0.0(1) 60.7±0.0(1) 98.6±0.0(1)   0.966(3)  True
-fixed curvature           86.1±0.0(1) 60.2±0.0(1) 60.3±0.0(1) 99.0±0.0(1)   0.966(3)  True
-v1 product-form l_disj            TBD         TBD         TBD         TBD   0.000(3) False
+full (deployed, v2.3)     87.7±2.3(5) 60.1±1.1(5) 58.8±0.3(5) 99.1±0.8(5)   0.957(5)  True
+box only                          TBD         TBD         TBD         TBD        TBD   TBD
+cone only                         TBD         TBD         TBD         TBD        TBD   TBD
+single space (no cones)           TBD         TBD         TBD         TBD        TBD   TBD
+fixed curvature                   TBD         TBD         TBD         TBD        TBD   TBD
+v1 product-form l_disj            TBD         TBD         TBD         TBD        TBD   TBD
 
 ====================================================================================================
 TABLE IX. Ontology coverage / corruption (stage-1 fidelity + downstream, seed 0).
 T-Box variant     fidelity       OCR-in     OCR-held   POPE-adv F1          GQA         MMMU
 --------------------------------------------------------------------------------------------
-cov25                1.000  32.6±0.0(1)  99.4±0.0(1)   86.5±0.0(1)  60.3±0.0(1)  52.4±0.0(1)
-cov50                0.997  31.6±0.0(1)  98.8±0.0(1)   87.3±0.0(1)  60.8±0.0(1)  53.1±0.0(1)
-cov75                0.984  35.0±0.0(1)  99.2±0.0(1)   87.3±0.0(1)  60.5±0.0(1)  52.3±0.0(1)
-cor10                0.963  38.8±0.0(1)  99.2±0.0(1)   86.5±0.0(1)  60.7±0.0(1)  53.2±0.0(1)
-cor20                0.962  36.8±0.0(1)  99.0±0.0(1)   86.5±0.0(1)  60.5±0.0(1)  52.5±0.0(1)
+cov25                  TBD          TBD          TBD           TBD          TBD          TBD
+cov50                  TBD          TBD          TBD           TBD          TBD          TBD
+cov75                  TBD          TBD          TBD           TBD          TBD          TBD
+cor10                  TBD          TBD          TBD           TBD          TBD          TBD
+cor20                  TBD          TBD          TBD           TBD          TBD          TBD
 full (100%/0%)       0.966  37.4±1.7(5)  99.3±0.5(5)   87.6±2.3(5)  61.4±0.8(5)  53.0±0.8(5)
 
 ====================================================================================================
