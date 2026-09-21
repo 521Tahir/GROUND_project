@@ -299,9 +299,16 @@ class GroundQwen(nn.Module):
             self.tbox = self.tbox.relabel(inv.tolist())      # old id a → new id inv[a]
             self._shuffle_perm = perm
         elif self.cfg.ontology_mode == "random":
-            with torch.no_grad():
-                self.manifold.cen.normal_(0, 0.5)
-                self.manifold.u.normal_(0, 0.01)
+            self._randomize_geometry()
+
+    def _randomize_geometry(self):
+        """E07 random control: destroy the geometry, keep parameters. The loader
+        calls this again AFTER module state loads, because the OMP/AGCA state
+        dicts embed the manifold and would restore the trained centres
+        (observed 2026-09-21: random == real bit-for-bit)."""
+        with torch.no_grad():
+            self.manifold.cen.normal_(0, 0.5)
+            self.manifold.u.normal_(0, 0.01)
 
     def _decoder_layers(self):
         m = self.backbone
@@ -973,6 +980,8 @@ class GroundEval:
                 self.gm.omp.log_eta.add_(torch.log(torch.tensor(self._poes_eta_mult)))
             print(f"[eval] POES eta x{self._poes_eta_mult}", flush=True)
             self.gm.signatures.load_state_dict(blob["signatures"])
+        if load_mode == "random":
+            self.gm._randomize_geometry()      # after ALL module loads (see method docstring)
         if cfg.use_lora:
             from peft import PeftModel
             self.gm.backbone = PeftModel.from_pretrained(
