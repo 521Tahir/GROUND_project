@@ -74,3 +74,10 @@ cost as VCD (two passes) and OPERA (beam search with rollback) do.
    concepts do not realise their full closure in the learned geometry.
 5. The comparison is on one backbone; the LLaVA-1.5 and InternVL2.5 rows of the generality
    table are in progress (E06).
+
+## 5.4 Scaling of the compatibility kernel (Table XII)
+
+At |C| = 1k the dense N×N compatibility takes 102.8 ms and 7.4 GB per AGCA call and is out of
+memory from 10k concepts upward; sparse top-m gathering costs 40–48 ms and 3.9–4.0 GB at every
+size; the rank-64 signature factorisation used by GROUND-X costs 0.14–0.28 ms and under 0.1 GB
+from 1k to 100k concepts, i.e. the kernel is effectively independent of ontology size.

@@ -859,3 +859,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   groundwork (visual-grid inference without grid_thw, `lens_calibrate --backbone`) + lens
   layer sweep L16/20/24/28 on DEV. Renderers for Tables VIII/IX repointed to *v23 names.
   Queue: 3 shuffled-control trainings + 66 cells.
+- 01:15 Table XII (E12) complete: rank-64 kernel 0.14–0.28 ms / ≤0.1 GB at 1k–100k concepts;
+  dense OOM ≥10k; sparse top-m 40–48 ms / 3.9 GB. Random-geometry control POPE s0 = 0.888 =
+  real (geometry-dependent modules carry no POPE gain; the consistently shuffled control is the
+  decisive one). Shuffled trainings sh1–3 clean at step 100+.
