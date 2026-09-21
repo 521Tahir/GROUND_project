@@ -885,3 +885,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - 10:40 Interim Table VII rendered (7402ba9): no-fusion −2.2 pp POPE acc (2 seeds); POES on /
   AGCA off inert; consistent-shuffled −1.8 pp POPE acc, CCR_assert 0.1% vs 1.9%, GQA/MMMU
   unchanged. Queued (P2): no-S-CRD caption ablation seeds 0–2; shuffled CHAIR seeds 0–4.
+- 11:05 Armed `llava_chain.sh` (best lens layer by DEV AUC → 5 LLaVA stage-2 trainings →
+  fusion refit on llava_gx23_s0 → Table VI cells: POPE, CHAIR, GQA, MMMU) and
+  `e08e09_chain.sh` (per variant: stage-1 gate → stage-2 seed 0 → POPE/GQA/certify + MuSLR/
+  MMMU/captions at P2; gate failures reported, not retried). Table VII renderer rewritten for
+  the v2.3 ablations/controls (7402ba9); legacy rows kept as a reference block.
