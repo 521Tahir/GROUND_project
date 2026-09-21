@@ -968,3 +968,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   table caption: the fidelity gate (§7) is a box-containment measure, so a geometry that
   trains no boxes cannot pass it — the cone-only row reports the gate outcome, not a
   downstream number, and the text must say why. v1_product_disj s0 also diverged (NaN).
+- 22:10 All 30 E08/E09 stage-1 geometries landed. Gates: full/single_space/fixed_curvature
+  .957 (3 seeds each, identical by construction — box-only fidelity), cov25/50/75 .999/.992/
+  .979, cor10/20 .960/.957 pass; box_only .784, cone_only .310, v1_product_disj 0.000 FAIL
+  (3/3 seeds each). Seven stage-2 retrains queued by the chain (S2e08v23_*, S2e09v23_*)
+  behind the LLaVA trainings (s0–s2 running). Table IX "full" row re-pointed at geometry_v23
+  + ground_gx23 (was the legacy geometry_s0 / ground_no_lora pairing; render-only fix).
+- 22:10 **E07 POPE final (5 seeds paired, 5,000 examples)**: real 89.1 vs consistently
+  shuffled 87.5 → Δ +1.6 pp, bootstrap CI [+1.1, +2.1], Holm p < 1e-4, d = 1.77
+  (`reports/stats/e07/real_vs_shuffled_pope_5seeds.json`).

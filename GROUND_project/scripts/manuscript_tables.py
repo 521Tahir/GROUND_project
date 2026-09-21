@@ -372,15 +372,17 @@ def table_ix():
                f"{fmt(m, 'gqa', 'accuracy'):>13s}"
                f"{fmt(m, 'mmmu', 'accuracy'):>13s}")
         print(row)
-    f0 = CK / "geometry_s0" / "stage1_metrics.json"
+    # full row = the deployed v2.3 geometry + GROUND-X v2.3 (same keys as
+    # Table VIII); the legacy geometry_s0 / ground_no_lora pairing was stale
+    f0 = CK / "geometry_v23_s0" / "stage1_metrics.json"
     fid0 = (f"{json.loads(f0.read_text())['fidelity_final']:.3f}"
             if f0.exists() else "TBD")
     print(f"{'full (100%/0%)':16s}{fid0:>10s}"
-          f"{fmt('ground_no_lora', 'captions', 'ocr_in'):>13s}"
-          f"{fmt('ground_no_lora', 'captions', 'ocr_held'):>13s}"
-          f"{fmt('ground_no_lora', 'pope', 'f1_adversarial'):>14s}"
-          f"{fmt('ground_no_lora', 'gqa', 'accuracy'):>13s}"
-          f"{fmt('ground_no_lora', 'mmmu', 'accuracy'):>13s}")
+          f"{fmt('ground_gx23', 'captions', 'ocr_in'):>13s}"
+          f"{fmt('ground_gx23', 'captions', 'ocr_held'):>13s}"
+          f"{fmt('ground_gx23', 'pope', 'f1_adversarial'):>14s}"
+          f"{fmt('ground_gx23', 'gqa', 'accuracy'):>13s}"
+          f"{fmt('ground_gx23', 'mmmu', 'accuracy'):>13s}")
 
 
 def table_x():
