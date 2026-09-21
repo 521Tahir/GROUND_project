@@ -338,11 +338,16 @@ def table_viii():
             fids.append(j["fidelity_final"]); gates.append(j["gate_passed"])
         fid = (f"{st.mean(fids):.3f}({len(fids)})" if fids else "TBD")
         gate = str(all(gates)) if gates else "TBD"
+        # a variant whose stage-1 geometry fails the fidelity gate gets no
+        # stage-2 (hard gate, CLAUDE.md §3); its downstream cells read "gate"
+        def cell(bench, key):
+            v = fmt(m, bench, key)
+            return "gate" if (v == "TBD" and gates and not all(gates)) else v
         print(f"{label:24s}"
-              f"{fmt(m, 'pope', 'f1_adversarial'):>13s}"
-              f"{fmt(m, 'gqa', 'accuracy'):>12s}"
-              f"{fmt(m, 'muslr', 'accuracy'):>12s}"
-              f"{fmt(m, 'captions', 'ocr_held'):>12s}"
+              f"{cell('pope', 'f1_adversarial'):>13s}"
+              f"{cell('gqa', 'accuracy'):>12s}"
+              f"{cell('muslr', 'accuracy'):>12s}"
+              f"{cell('captions', 'ocr_held'):>12s}"
               f"{fid:>11s}{gate:>6s}")
 
 

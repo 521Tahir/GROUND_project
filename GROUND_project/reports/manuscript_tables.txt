@@ -134,17 +134,17 @@ TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + downstream (seed 
 Geometric variant         POPE-adv F1         GQA       MuSLR  OCR-held ↑ fidelity ↑  gate
 ------------------------------------------------------------------------------------------
 full (deployed, v2.3)     87.7±2.3(5) 60.1±1.1(5) 58.8±0.3(5) 99.1±0.8(5)   0.957(5)  True
-box only                          TBD         TBD         TBD         TBD        TBD   TBD
+box only                         gate        gate        gate        gate   0.784(1) False
 cone only                         TBD         TBD         TBD         TBD        TBD   TBD
 single space (no cones)           TBD         TBD         TBD         TBD   0.960(1)  True
 fixed curvature                   TBD         TBD         TBD         TBD   0.960(1)  True
-v1 product-form l_disj            TBD         TBD         TBD         TBD        TBD   TBD
+v1 product-form l_disj           gate        gate        gate        gate   0.000(1) False
 
 ====================================================================================================
 TABLE IX. Ontology coverage / corruption (stage-1 fidelity + downstream, seed 0).
 T-Box variant     fidelity       OCR-in     OCR-held   POPE-adv F1          GQA         MMMU
 --------------------------------------------------------------------------------------------
-cov25                  TBD          TBD          TBD           TBD          TBD          TBD
+cov25                0.999          TBD          TBD           TBD          TBD          TBD
 cov50                  TBD          TBD          TBD           TBD          TBD          TBD
 cov75                  TBD          TBD          TBD           TBD          TBD          TBD
 cor10                  TBD          TBD          TBD           TBD          TBD          TBD
