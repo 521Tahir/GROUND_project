@@ -931,3 +931,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   Deployed v2.3 cells (η×0) unaffected.
 - 16:55 Table XI had OPERA/SPIN cost rows TBD: profiler gained both loaders (additive,
   HARNESS_CHANGELOG); 3 repeats each queued at P2 (heavy: empty card).
+- 17:35 E11 attribution closed: CRD off 116 ms/tok; CRD + OMP hooks off **29 ms/tok**
+  (prefill 329; backbone 25/197) → the 8 per-step OMP hooks are the whole overhead. DEV
+  presence (n=600, seed 0): predictions identical (0/600 differ) with CRD off and with
+  CRD+OMP hooks off — existence answers are decided by claim fusion alone. Captions diff
+  pending (S-CRD entity scope reads OMP assertions). LLaVA lens: L16 .753, L24 .921, L28 .936
+  (L20 pending; chain picks the max).
