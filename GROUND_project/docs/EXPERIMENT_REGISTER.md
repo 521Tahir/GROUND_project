@@ -35,16 +35,16 @@ is not done.
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal | Table III | 12×5 | P0 | **ACTIVE** (GROUND-X rows pending gate) | E02,E01b | | |
-| E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | BLOCKED_BY_TABLE_III | E02,E01b | | |
-| E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | PARTIAL | E02,E01b | E05C_*, R3*/certify | OCR/OVC DONE (GROUND wins: OCR_in 37.4 vs 30.9, OVC −19%). CCR: 0.00 at m=0.05 after 3 remediation rounds (Phase-4 closed); step-pass trajectory 0→0→0.004→0.010 across scale-bound→LayerNorm→membership-hinge documents the channel exists but per-step membership does not reach certifiable levels at this architecture/budget — reported honestly per R4. ECE/Brier/Concept-F1 not yet run |
+| E03 | Hallucination suite: POPE×3, CHAIR, AMBER, MMHal (Table III) | Table III | 12×5 | P0 | DONE 2026-09-20 (all rows 5 seeds incl. SPIN on the verified port; docs/TABLE3_FINAL_ANALYSIS.md) | E02,E01b | | |
+| E04 | Reasoning suite: A-OKVQA, OK-VQA, GQA, ScienceQA, MMMU, MuSLR | Table IV | 12×5 | P0 | DONE 2026-09-20 (Table IV, 5 seeds, all rows; docs/TABLE4_ANALYSIS.md) | E02,E01b | | |
+| E05 | Consistency + certification + calibration: OCR-in/held, CCR, OVC, ECE, Brier, Concept-F1 | Table V | 12×5 | P0 | DONE 2026-09-20 (Table V, GROUND rows + SPIN; ECE/Brier n/a by construction for decoding-modifying baselines) | E02,E01b | E05C_*, R3*/certify | OCR/OVC DONE (GROUND wins: OCR_in 37.4 vs 30.9, OVC −19%). CCR: 0.00 at m=0.05 after 3 remediation rounds (Phase-4 closed); step-pass trajectory 0→0→0.004→0.010 across scale-bound→LayerNorm→membership-hinge documents the channel exists but per-step membership does not reach certifiable levels at this architecture/budget — reported honestly per R4. ECE/Brier/Concept-F1 not yet run |
 | E06 | Backbone generality: LLaVA-1.5-7B / Qwen2.5-VL-7B / InternVL2.5-8B, base vs +GROUND | Table VI | 6×5 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
 
 | E17 | GROUND-X data: COCO-train region labels, grounding dev split (5k), dev queries/captions | — | data | P0 | DONE | — | | ADR-005 |
 | E18 | Region-concept router + entity ABox; DEV AUC gate | Table XV′ | 1×3 | P0 | DONE (zero-shot lens L27, DEV AUC .952; trained .956 within noise → lens deployed) | E17 | | ADR-005 §1 |
 | E19 | GROUND-X v2.3 five-seed headline runs (Tables III–V) + seed-0 real vs consistently-shuffled gate | III–V | 5 seeds × 13 cells | P0 | DONE 2026-09-20 13:00 (all 65 GROUND cells + 15 calibration runs; SPIN baseline row complete on the verified port, 70 cells). Table III: leads POPE-pop/adv, AMBER, MMHal; loses CHAIR to OPERA, POPE-rand to KG-RAG by 0.6. Table IV: = backbone within .33 pp; MR-MKG leads knowledge sets. docs/TABLE3_FINAL_ANALYSIS.md, TABLE4_ANALYSIS.md. Earlier gate state: RUNNING on T-Box v2.3 (gx23_s0 / gx23_shuffled_s0, consistent control v4.2.0; stage-1 fid .954) after the v2.2 gate (a) failure was traced to the control and to a broken hierarchy (32% correct visual hypernyms; v2.3: 34/39). Earlier v2.2 state:  (gx22_s0 / gx22_shuffled_s0; seeds 3–4 training, 0–2 to retrain under the frozen recipe). DEV so far: CHAIR-dev real .345/.170, shuffled .345/.160, backbone .385/.193; presence fused claim rule re-evaluating after the v4.1.8 parser fix (deployed claim concept was wrong in every prior run); sweeps B (S-CRD) and C (η, τ_e, λ) queued | E18 | | ADR-005 §2–3 |
 | E20 | AIS causal axiom-intervention + local certificate w/ reasoner check; gates (c)(e) | Table XVIII | analysis | P0 | RUNNING: certify DEV real ccr_assertion .031 vs shuffled .000 (reasoner check 0 disagreements on v2.2); AIS re-running after v4.1.8 fix, now with continuous ΔP(yes) | E19 | | ADR-005 |
-| E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | BLOCKED_BY_TABLE_III | E20 | | after gate |
+| E21 | GROUND-X 5-seed headline (III–V), controls, ablations, cost | III–VII, XI | ~60 | P0 | **ACTIVE** 2026-09-21: consistently-shuffled control 5 seeds (gx23_shuffled_s1-3 training, s4 queued), random-geometry control 5 seeds (E07 cells queued), inference-time ablations seeds 0-2 (no-fusion / POES-on / AGCA-off / no-S-CRD), cost profile (E11gx23) | E20 | | after gate |
 
 | E22 | Official-protocol harness pass: OK-VQA val split, MuSLR test split, MMHal official judge; all methods re-run on changed benchmarks | III–IV | ~120 | P1 | BLOCKED_BY_TABLE_III | E21 | | Suggestion §13; R3 |
 
@@ -67,7 +67,7 @@ is not done.
 
 | ID | Experiment | Fills | Runs | Pri | State | Deps | Run IDs | Finding |
 |---|---|---|---|---|---|---|---|---|
-| E11 | Cost profile: prefill, decode ms/tok, tokens/s, peak mem, TFLOPs, vs VCD/OPERA/post-hoc | Table XI | 9×3 | P0 | BLOCKED_BY_TABLE_III | E03 | | |
+| E11 | Cost profile: prefill, decode ms/tok, tokens/s, peak mem, TFLOPs, vs VCD/OPERA/post-hoc | Table XI | 9×3 | P0 | RUNNING (E11gx23 queued; baselines done) | E03 | | |
 | E12 | Ontology-scale sweep 1k–100k; dense vs sparse-gather vs rank-r; κ approx. error | Table XII, Fig. 6 | 5×3 | P0 | BLOCKED_BY_TABLE_III | E01b | | |
 
 ## Phase 5 — Analysis

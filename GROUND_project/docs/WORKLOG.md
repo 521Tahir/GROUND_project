@@ -842,3 +842,15 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   MR-MKG leads knowledge sets. verify_results: 0 errors. Docs: TABLE3_FINAL_ANALYSIS.md,
   TABLE4_ANALYSIS.md; RESULTS.md re-rendered; `scripts/table3_final.sh` numeric sections in
   `reports/analysis_gx23/`.
+
+## Session 2026-09-21 (/goal: remaining tables — controls, ablations, cost, generality)
+- Phase 0: queue empty, GPUs 5–8 free (9 foreign). Tables III–V closed (E03/E04/E05 DONE).
+- E07 controls: consistently-shuffled ontology (v4.2.0) seeds 1–3 training (gx23_shuffled_s1-3),
+  seed 4 held for the first freed card; random-geometry control via `GROUND_ONTOLOGY_MODE=random`
+  at load (new loader override) on gx23_s0-4: POPE, AMBER-d, certify, MMHal queued (E07).
+- E21 ablations (inference-time, seeds 0–2, exp E21): no fusion (LM-only claims), POES on
+  (η×1), AGCA off (λ=0) on POPE; no-fusion on AMBER-d. CHAIR-based cells (no S-CRD, controls)
+  follow when cards free (7 h each). E11 cost profile for ground_gx23 queued.
+- Plan after these: E12 ontology-scale (stage-1 only), E08 geometry ablations, E06 backbone
+  generality (needs per-backbone lens layer + stage-2; largest remaining item), figures,
+  Results/Discussion/Limitations text, REPRODUCE.md.

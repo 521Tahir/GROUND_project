@@ -898,7 +898,9 @@ class GroundEval:
             use_crd=not train_cfg.get("no_crd", False) and "crd" not in disable,
             use_lora=not train_cfg.get("no_lora", False)
                      and "lora" not in disable,
-            ontology_mode=train_cfg.get("ontology_mode", "real"),
+            # E07: GROUND_ONTOLOGY_MODE=random destroys the geometry at load
+            # (structure gone, parameters kept) on a real-trained checkpoint
+            ontology_mode=_env.get("GROUND_ONTOLOGY_MODE", train_cfg.get("ontology_mode", "real")),
             shuffle_seed=train_cfg.get("seed", 0),
             # E10 inference-time sweep overrides (dev-set selection only)
             lam=float(_env.get("GROUND_EVAL_LAMBDA", GroundConfig.lam)),
