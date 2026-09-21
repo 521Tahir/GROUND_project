@@ -890,3 +890,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   `e08e09_chain.sh` (per variant: stage-1 gate → stage-2 seed 0 → POPE/GQA/certify + MuSLR/
   MMMU/captions at P2; gate failures reported, not retried). Table VII renderer rewritten for
   the v2.3 ablations/controls (7402ba9); legacy rows kept as a reference block.
+- 12:05 **E11 cost (measured)**: GROUND-X prefill 437 ms vs backbone 197; decode 122.6 ms/token
+  vs 25.1 (VCD 50.0, post-hoc 36.4) → 4.9× per token; peak 17.0 GB vs 15.6. The
+  "cheaper than contrastive decoding" framing in the draft was wrong and is corrected
+  (71dfaab). `added_params` had counted the frozen backbone (8.3 B); fixed to modules only;
+  the first profile relocated (`E11/_superseded_paramcount/`) and re-run. Attribution
+  profiles queued: S-CRD off; S-CRD off + AGCA λ=0. Table XI now has GROUND-X rows.
