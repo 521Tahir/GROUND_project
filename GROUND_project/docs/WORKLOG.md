@@ -871,3 +871,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   informative — identical to real on the claim path by construction: POPE s0 .888 = real, AMBER-d
   s0 88.5 = real) demoted to P3/back; LLaVA lens sweep, E11 cost profile, shuffled-control cells,
   POPE ablations, then E08/E09 stage-1 moved to the front. Shuffled seed-4 training in progress.
+- 08:45 Random-geometry control was a no-op: `RNDchk` showed cfg_mode=random yet manifold
+  centres bit-identical to the saved state — the OMP/AGCA state dicts embed the manifold and
+  `load_state_dict` restored the trained centres after `_apply_ontology_mode`. Fix 5c6c3e4:
+  `_randomize_geometry()` re-applied after all module loads; `RNDchk2` queued. The 11 landed
+  random cells (identical to real) will be relocated as superseded and re-run. Manifests now
+  record `ground_env` (f6c593c) so such configurations are provable from artifacts.
+  Shuffled control so far: POPE s2 .888 vs real .898 (F1 pop −2.8, rand −0.9, adv −0.6);
+  MMMU ≈ real. No-fusion ablation POPE s1: .873 vs real .885.
