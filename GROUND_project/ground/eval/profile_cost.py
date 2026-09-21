@@ -92,6 +92,14 @@ def main():
         from ..baselines.posthoc import PosthocVerifierQwen
         model = PosthocVerifierQwen(device=args.device)
         method = args.method_name or "posthoc_verifier"
+    elif args.model == "opera":      # 2026-09-21 additive: Table XI rows
+        from ..baselines.opera import OperaQwen
+        model = OperaQwen(device=args.device)
+        method = args.method_name or "opera"
+    elif args.model == "spin":
+        from ..baselines.spin import SpinQwen
+        model = SpinQwen(device=args.device)
+        method = args.method_name or "spin"
     elif args.model.startswith("ground:"):
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)

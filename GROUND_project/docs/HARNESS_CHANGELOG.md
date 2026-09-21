@@ -270,3 +270,9 @@ Discovered on a GROUND diagnostic cell (`GROUND_EVAL_DISABLE=crd,omp`) that cras
 image and was scored as CHAIR 0.0; that cell is relocated (`GXDEV/_superseded_omp_switch_broken/`).
 Audit: no existing E-series caption cell has zero objects per caption, so no table number
 changes. Discovered after seeing GROUND's scores; affects no reported cell.
+
+## 2026-09-21 — profile_cost: OPERA and SPIN loaders (additive)
+`ground/eval/profile_cost.py` gains `--model opera` and `--model spin` (same classes and
+settings as the E03 caption cells: OPERA paper beam settings; SPIN layers 1-16, alpha 0.0).
+Measurement protocol unchanged (batch 1, 20 COCO images, 256 new tokens, idle card, 3
+repeats). Fills the two TBD rows of Table XI; no existing number changes.

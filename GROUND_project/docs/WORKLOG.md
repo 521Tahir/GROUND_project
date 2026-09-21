@@ -929,3 +929,5 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   POES-on ablation (η×1) ran with random signatures. Fixed (loaded with AGCA); the three
   E21 POES-on POPE cells relocated (`E21/_superseded_signatures_unloaded/`) and re-queued.
   Deployed v2.3 cells (η×0) unaffected.
+- 16:55 Table XI had OPERA/SPIN cost rows TBD: profiler gained both loaders (additive,
+  HARNESS_CHANGELOG); 3 repeats each queued at P2 (heavy: empty card).
