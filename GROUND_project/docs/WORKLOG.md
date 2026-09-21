@@ -879,3 +879,6 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   record `ground_env` (f6c593c) so such configurations are provable from artifacts.
   Shuffled control so far: POPE s2 .888 vs real .898 (F1 pop −2.8, rand −0.9, adv −0.6);
   MMMU ≈ real. No-fusion ablation POPE s1: .873 vs real .885.
+- 09:15 RNDchk2 PASSED (max|Δ| centres 3.07 vs saved). 12 no-op random cells relocated to
+  `E07/_superseded_random_noop/` (README, never cited); random control re-queued at P2/back
+  (POPE, certify, AMBER-d, MMHal × 5 seeds, key ground_gx23_random). Queue: 80 pending.
