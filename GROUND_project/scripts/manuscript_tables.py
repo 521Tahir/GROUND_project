@@ -51,7 +51,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
 ]
 
 
-def cells(method, bench, key):
+def cells(method, bench, key, seed=None):
     # "ground"-labelled runs whose model_source is an e07_no_lora checkpoint
     # ARE the deployed no-LoRA config (provenance in run manifest) — count
     # them for ground_no_lora rather than re-running finished evals.
@@ -70,14 +70,16 @@ def cells(method, bench, key):
                 and "e07_no_lora" in str(man.get("model_source", "")))
             if not ok or key not in m["metrics"]:
                 continue
+            if seed is not None and man["seed"] != seed:
+                continue
             vals.setdefault(man["seed"], m["metrics"][key])
     return list(vals.values())
 
 
-def fmt(method, bench, key, scale=100, best=None):
+def fmt(method, bench, key, scale=100, best=None, seed=None):
     if method is None:
         return "TBD"
-    v = cells(method, bench, key)
+    v = cells(method, bench, key, seed=seed)
     if not v:
         return "TBD"
     mu = st.mean(v) * scale
@@ -328,7 +330,10 @@ def table_viii():
            f"{'gate':>6s}")
     print(hdr); print("-" * len(hdr))
     # v2.3 (2026-09-21): stage-1 variants on the v2.3c T-Box, prefix e08v23_*
-    rows = [("full (deployed, v2.3)", "geometry_v23", "ground_gx23"),
+    # variants are retrained and evaluated at seed 0; the full row is shown at seed 0
+    # (paired comparison) and, for reference, as the 5-seed mean of Tables III/IV
+    rows = [("full (v2.3, seed 0)", "geometry_v23", "ground_gx23", 0),
+            ("full (v2.3, 5-seed mean)", "geometry_v23", "ground_gx23", None),
             ("box only", "e08v23_box_only", "ground_e08v23_box_only"),
             ("cone only", "e08v23_cone_only", "ground_e08v23_cone_only"),
             ("single space (no cones)", "e08v23_single_space",
@@ -337,7 +342,8 @@ def table_viii():
              "ground_e08v23_fixed_curvature"),
             ("v1 product-form l_disj", "e08v23_v1_product_disj",
              "ground_e08v23_v1_product_disj")]
-    for label, pref, m in rows:
+    for row in rows:
+        label, pref, m = row[:3]; sd = row[3] if len(row) > 3 else 0
         fids, gates = [], []
         for f in sorted(g.glob(str(CK / f"{pref}_s*" /
                                    "stage1_metrics.json"))):
@@ -348,7 +354,7 @@ def table_viii():
         # a variant whose stage-1 geometry fails the fidelity gate gets no
         # stage-2 (hard gate, CLAUDE.md §3); its downstream cells read "gate"
         def cell(bench, key):
-            v = fmt(m, bench, key)
+            v = fmt(m, bench, key, seed=sd)
             return "gate" if (v == "TBD" and gates and not all(gates)) else v
         print(f"{label:24s}"
               f"{cell('pope', 'f1_adversarial'):>13s}"
@@ -384,12 +390,13 @@ def table_ix():
     f0 = CK / "geometry_v23_s0" / "stage1_metrics.json"
     fid0 = (f"{json.loads(f0.read_text())['fidelity_final']:.3f}"
             if f0.exists() else "TBD")
-    print(f"{'full (100%/0%)':16s}{fid0:>10s}"
-          f"{fmt('ground_gx23', 'captions', 'ocr_in'):>13s}"
-          f"{fmt('ground_gx23', 'captions', 'ocr_held'):>13s}"
-          f"{fmt('ground_gx23', 'pope', 'f1_adversarial'):>14s}"
-          f"{fmt('ground_gx23', 'gqa', 'accuracy'):>13s}"
-          f"{fmt('ground_gx23', 'mmmu', 'accuracy'):>13s}")
+    for lab, sd in (("full, seed 0", 0), ("full, 5-seed", None)):
+        print(f"{lab:16s}{fid0:>10s}"
+              f"{fmt('ground_gx23', 'captions', 'ocr_in', seed=sd):>13s}"
+              f"{fmt('ground_gx23', 'captions', 'ocr_held', seed=sd):>13s}"
+              f"{fmt('ground_gx23', 'pope', 'f1_adversarial', seed=sd):>14s}"
+              f"{fmt('ground_gx23', 'gqa', 'accuracy', seed=sd):>13s}"
+              f"{fmt('ground_gx23', 'mmmu', 'accuracy', seed=sd):>13s}")
 
 
 def table_x():

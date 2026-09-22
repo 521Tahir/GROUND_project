@@ -1039,3 +1039,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   T-Box coverage) POPE-adv F1 82.9 / GQA 57.9 vs full 87.7 / 60.1 (5-seed means; seed-0 full
   values logged above). Shuffled CHAIR s0–s4, no-S-CRD s1–s2 and the first random-control
   cell are running; 4 Ont-code processes remain on the cards; retrains still parked.
+- 10:45 Correction to 10:35: paired at seed 0, single_space = full on POPE (adv F1 85.6 =
+  85.6; acc .889 vs .888) — the cone factor is inert for existence QA, as its identical
+  box-only fidelity already implied; cov25 s0 82.9 vs full s0 85.6 (−2.7 adv F1). Tables
+  VIII/IX now print the full row at seed 0 (paired with the variants) and the 5-seed mean.

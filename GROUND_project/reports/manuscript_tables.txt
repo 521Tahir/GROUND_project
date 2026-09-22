@@ -139,7 +139,8 @@ random (pre-v4.2.0)                         87.4±2.5(5)  35.2±3.3(5)  61.4±0.
 TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + downstream (seed 0, stage-2 retrained per variant).
 Geometric variant         POPE-adv F1         GQA       MuSLR  OCR-held ↑ fidelity ↑  gate
 ------------------------------------------------------------------------------------------
-full (deployed, v2.3)     87.7±2.3(5) 60.1±1.1(5) 58.8±0.3(5) 99.1±0.8(5)   0.957(5)  True
+full (v2.3, seed 0)       85.6±0.0(1) 58.1±0.0(1) 59.0±0.0(1)100.0±0.0(1)   0.957(5)  True
+full (v2.3, 5-seed mean)  87.7±2.3(5) 60.1±1.1(5) 58.8±0.3(5) 99.1±0.8(5)   0.957(5)  True
 box only                         gate        gate        gate        gate   0.784(3) False
 cone only                        gate        gate        gate        gate   0.310(3) False
 single space (no cones)   85.6±0.0(1) 57.9±0.0(1)         TBD         TBD   0.957(3)  True
@@ -155,7 +156,8 @@ cov50                0.992          TBD          TBD           TBD          TBD 
 cov75                0.979          TBD          TBD           TBD          TBD          TBD
 cor10                0.960          TBD          TBD           TBD          TBD          TBD
 cor20                0.957          TBD          TBD           TBD          TBD          TBD
-full (100%/0%)       0.954  43.7±1.9(5)  99.1±0.8(5)   87.7±2.3(5)  60.1±1.1(5)  53.0±0.3(5)
+full, seed 0         0.954  43.4±0.0(1) 100.0±0.0(1)   85.6±0.0(1)  58.1±0.0(1)  53.4±0.0(1)
+full, 5-seed         0.954  43.7±1.9(5)  99.1±0.8(5)   87.7±2.3(5)  60.1±1.1(5)  53.0±0.3(5)
 
 ====================================================================================================
 TABLE X. Hyperparameter sweeps (gqa_dev n=500 / captions n=200, 3 seeds; deployed value marked *).
