@@ -173,20 +173,21 @@ TABLE X. Hyperparameter sweeps (gqa_dev n=500 / captions n=200, 3 seeds; deploye
 
 ====================================================================================================
 TABLE XI. Computational cost (batch 1, 20 COCO images, 256 new tokens, idle A6000).
-Method                                          prefill ms  ms/token  tokens/s  peak GB rel. wall
--------------------------------------------------------------------------------------------------
-Qwen2.5-VL-7B (backbone)                               197      25.1      38.2     15.6      1.00×
-VCD                                                    466      50.0      19.1     15.8      2.09×
-OPERA                                                  TBD
-SPIN                                                   TBD
-Post-hoc DL verifier                                   194      36.4      26.4     15.6      1.00×
-GROUND-X v2.3 (ours)                                   399      62.8      15.4     17.0      2.59×
-  GROUND-X, pre-4.2.3 path (zero step computed)         443     120.5       8.1     17.0      4.90×
-  GROUND-X, S-CRD off                                  461     114.4       8.6     17.0      4.44×
-  GROUND-X, S-CRD + AGCA off                           459     113.2       8.6     17.0      4.61×
-  GROUND-X, CRD off                                    457     116.0       8.5     17.0      4.78×
-  GROUND-X, CRD + OMP hooks off                        329      29.4      32.2     17.0      1.25×
-GROUND v2 rand-router (legacy)                         334      67.9      14.4     17.0      2.82×
+Method                                                prefill ms  ms/token  tokens/s  peak GB rel. wall
+-------------------------------------------------------------------------------------------------------
+Qwen2.5-VL-7B (backbone)                                     197      25.1      38.2     15.6      1.00×
+VCD                                                          466      50.0      19.1     15.8      2.09×
+OPERA                                                        TBD
+SPIN                                                         TBD
+Post-hoc DL verifier                                         194      36.4      26.4     15.6      1.00×
+GROUND-X v2.3 (ours)                                         339      37.7      25.4     17.0      1.57×
+  GROUND-X, 4.2.3 level 1 (all 8 OMP layers routed)          399      62.7      15.4     17.0      2.58×
+  GROUND-X, pre-4.2.3 path (zero step computed)              443     120.5       8.1     17.0      4.90×
+  GROUND-X, S-CRD off                                        461     114.4       8.6     17.0      4.44×
+  GROUND-X, S-CRD + AGCA off                                 459     113.2       8.6     17.0      4.61×
+  GROUND-X, CRD off                                          457     116.0       8.5     17.0      4.78×
+  GROUND-X, CRD + OMP hooks off                              329      29.4      32.2     17.0      1.25×
+GROUND v2 rand-router (legacy)                               334      67.9      14.4     17.0      2.82×
 
 ====================================================================================================
 TABLE XII. AGCA scaling with ontology size (ms per call / peak GB).

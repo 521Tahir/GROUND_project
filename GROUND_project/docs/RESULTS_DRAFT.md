@@ -61,20 +61,20 @@ the model's certainty.
 
 *Cost (Table XI, measured).* GROUND-X is single-pass. On the E11 protocol (batch 1, 20 COCO
 images, 256 new tokens, idle A6000) the deployed inference path (METHODOLOGY 4.2.3) has a
-prefill of 399 ms vs 197 ms for the backbone and decodes at 62.8 ms/token vs 25.1 (VCD 50.0,
-post-hoc verifier 36.4), i.e. 2.5× the backbone per generated token and 2.6× in wall-clock
-per image, with peak memory 17.0 GB vs 15.6. Attribution (same protocol): with the CRD and
+prefill of 339 ms vs 197 ms for the backbone and decodes at 37.7 ms/token vs 25.1 (VCD 50.0,
+post-hoc verifier 36.4), i.e. 1.5× the backbone per generated token and 1.6× in wall-clock
+per image, with peak memory 17.0 GB vs 15.6 — cheaper per token than VCD and on par with the
+post-hoc verifier. Attribution (same protocol): with the CRD and
 all OMP hooks disabled the model decodes at 29.4 ms/token (1.25× wall-clock), so essentially
 the whole overhead is the per-step ontology routing/projection at the final OMP layer plus the
 span-level S-CRD scan (S-CRD off: −6 ms/token) and bucketed CRD (−4 ms/token); the two AGCA
 layers are negligible. An earlier implementation computed the POES pullback gradient at every
-OMP layer even though the deployed steering step is zero (120.5 ms/token, 4.9×; kept as a row
-of Table XI); removing that dead computation changes no output (DEV presence 600/600 and
+OMP layer even though the deployed steering step is zero (120.5 ms/token, 4.9×), and routed
+all eight OMP layers although only the final layer's routing is read (62.7 ms/token, 2.6×);
+both are kept as rows of Table XI. Removing that dead computation changes no output (DEV presence 600/600 and
 captions 200/200 predictions identical, `reports/stats/e11/`), so every accuracy cell in
-Tables III–VII stands. GROUND-X is therefore not cheaper than VCD per token; it is cheaper
-than OPERA-style beam search and the post-hoc verifier's extra pass in wall-clock terms only
-where Table XI says so. Further reductions (skipping the seven upstream OMP layers whose
-per-token side-effects are overwritten, vectorising S-CRD) are engineering follow-ups.
+Tables III–VII stands. The remaining overhead over the CRD-and-hooks-off floor (29.4 ms/token) is the
+final-layer routing plus the S-CRD scan; vectorising S-CRD is an engineering follow-up.
 
 ## 7 Limitations
 

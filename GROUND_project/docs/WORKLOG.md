@@ -988,3 +988,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (3 seeds) — still inert. RESULTS_DRAFT §5.5 rewritten from these rows
   (`reports/stats/e07/real_vs_shuffled_acc_benchmarks.json`). Pending for the table: no-S-CRD
   captions, shuffled CHAIR (5), random-geometry control (12 cells, P3).
+- 00:55 **Fast path level 2 default** (METHODOLOGY 4.2.3): profile 37.7 ms/token, prefill
+  339 ms, 1.57× backbone wall-clock (level 1: 62.7 / 399 / 2.58×, repeats r2/r3 agree; old
+  path 120.5 / 443 / 4.90×). Outputs identical on DEV (presence 600/600, captions 200/200).
+  Table XI deployed row = level 2; level 1 and old path kept as rows; Results cost paragraph
+  updated; level-2 repeats r2/r3 queued. LLaVA: seeds 0–2 trained, s3 done, s4 training;
+  Table VI cells submitted for seeds 0–3. E08/E09: first two stage-2 retrains running.
