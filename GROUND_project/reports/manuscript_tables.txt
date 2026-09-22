@@ -180,7 +180,7 @@ VCD                                                          466      50.0      
 OPERA                                                        TBD
 SPIN                                                         TBD
 Post-hoc DL verifier                                         194      36.4      26.4     15.6      1.00×
-GROUND-X v2.3 (ours)                                         339      37.7      25.4     17.0      1.57×
+GROUND-X v2.3 (ours)                                         338      37.9      25.2     17.0      1.58×
   GROUND-X, 4.2.3 level 1 (all 8 OMP layers routed)          399      62.7      15.4     17.0      2.58×
   GROUND-X, pre-4.2.3 path (zero step computed)              443     120.5       8.1     17.0      4.90×
   GROUND-X, S-CRD off                                        461     114.4       8.6     17.0      4.44×

@@ -1005,3 +1005,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   relocated (`E06/_superseded_scrd_on_qa/`); all LLaVA POPE/GQA/MMMU cells re-queued under A
   (`frozen_llava_A.env`); captions stay under B. Chain stopped; a follower submits seed-4
   cells with the right envs when its training lands.
+- 04:50 ABox cache: DEV presence 600/600 identical (captions diff running). Level-2 repeats
+  under final code: 38/339, 38/337, 38/338 ms/tok / prefill; pre-cache profile relocated
+  (`E11/_superseded_prevectorised_scrd/`). LLaVA captions s1 landed; E08 single_space
+  stage-2 landed (cells queued); 2/7 retrains done.
