@@ -1054,3 +1054,4 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   claim path (lexical lens + T-Box logic + fusion), not from the compiled geometry, which
   the certificate alone needs — consistent with POES/AGCA (the geometry-using modules)
   being inert on POPE. Must be stated this way in Results/Discussion (R4).
+- 13:35 GPUs 5–8 clear of foreign tenants; the five stage-2 retrains released to the queue (start as cards empty).
