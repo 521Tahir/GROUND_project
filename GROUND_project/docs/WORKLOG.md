@@ -1043,3 +1043,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   85.6; acc .889 vs .888) — the cone factor is inert for existence QA, as its identical
   box-only fidelity already implied; cov25 s0 82.9 vs full s0 85.6 (−2.7 adv F1). Tables
   VIII/IX now print the full row at seed 0 (paired with the variants) and the 5-seed mean.
+- 11:35 **Table XI complete**: OPERA 66.1 ms/tok / prefill 852 / 1.47× wall (3 repeats,
+  identical to ±1), SPIN 28.9 / 201 / 1.03×; GROUND-X deployed 37.9 / 338 / 1.58×. Table VII
+  ablations complete: w/o S-CRD CHAIR_s 33.9 vs 32.4 (3 seeds). Random-geometry control
+  cells started landing (certify s1: CCR 0.0). Results §5.4/§5.5 updated from these rows.

@@ -78,9 +78,10 @@ the model's certainty.
 *Cost (Table XI, measured).* GROUND-X is single-pass. On the E11 protocol (batch 1, 20 COCO
 images, 256 new tokens, idle A6000) the deployed inference path (METHODOLOGY 4.2.3) has a
 prefill of 338 ms vs 197 ms for the backbone and decodes at 37.9 ms/token vs 25.1 (VCD 50.0,
-post-hoc verifier 36.4), i.e. 1.5× the backbone per generated token and 1.6× in wall-clock
-per image, with peak memory 17.0 GB vs 15.6 — cheaper per token than VCD and on par with the
-post-hoc verifier. Attribution (same protocol): with the CRD and
+OPERA 66.1, SPIN 28.9, post-hoc verifier 36.4), i.e. 1.5× the backbone per generated token
+and 1.6× in wall-clock per image (VCD 2.1×, OPERA 1.5× — its beam search stops earlier —
+SPIN 1.0×), with peak memory 17.0 GB vs 15.6 — cheaper per token than VCD and OPERA, on par
+with the post-hoc verifier, and dearer than SPIN, whose head suppression is nearly free. Attribution (same protocol): with the CRD and
 all OMP hooks disabled the model decodes at 29.4 ms/token (1.25× wall-clock), so essentially
 the whole overhead is the per-step ontology routing/projection at the final OMP layer plus the
 span-level S-CRD scan (S-CRD off: −6 ms/token) and bucketed CRD (−4 ms/token); the two AGCA
@@ -130,5 +131,7 @@ adversarial F1 from 87.7 to 85.7 (three seeds), and AMBER F1 from 88.9 to 87.2 �
 POPE/AMBER margin over the shuffled control is the claim path. Switching pullback steering on
 (89.3 / 88.0) or axiom-gated attention off (89.1 / 87.0) changes nothing beyond seed noise;
 at inference the claim path is the active component and the two steering modules are inert
-on these benchmarks (their cost is now correspondingly small, §5.4). The span-level
-S-CRD ablation and the shuffled-ontology CHAIR cells are queued behind the E08/E09 retrains.
+on these benchmarks (their cost is now correspondingly small, §5.4). Removing the span-level
+S-CRD raises CHAIR_s from 32.4 to 33.9 (three seeds), so the caption-side brake carries a
+small but consistent share of the CHAIR result. The shuffled-ontology CHAIR cells and the
+random-geometry control are running.
