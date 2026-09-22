@@ -982,3 +982,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   fused .888 / .882 (evidence-only .833); fit (a,b,c) = (0.713, 1.516, 0.004) frozen for all
   LLaVA cells (`frozen_llava.env`). Table VI cells submitted for seed 0 (POPE, CHAIR, GQA, MMMU);
   seeds 1–3 training, seed 4 queued.
+- 00:20 Table VII controls at 5 seeds (POPE/AMBER/GQA/MMMU/CCR): shuffled 87.5 POPE acc vs
+  real 89.1 (Δ +1.6, CI [+1.1,+2.1], Holm p<1e-4, d 1.77); AMBER 87.3 vs 88.9; CCR 0.0% vs
+  1.9%; GQA/MMMU unchanged (CIs straddle 0). POES-on re-runs (signatures fixed) 89.3/88.0
+  (3 seeds) — still inert. RESULTS_DRAFT §5.5 rewritten from these rows
+  (`reports/stats/e07/real_vs_shuffled_acc_benchmarks.json`). Pending for the table: no-S-CRD
+  captions, shuffled CHAIR (5), random-geometry control (12 cells, P3).

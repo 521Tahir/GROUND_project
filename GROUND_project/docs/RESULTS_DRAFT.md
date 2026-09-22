@@ -95,13 +95,24 @@ memory from 10k concepts upward; sparse top-m gathering costs 40–48 ms and 3.9
 size; the rank-64 signature factorisation used by GROUND-X costs 0.14–0.28 ms and under 0.1 GB
 from 1k to 100k concepts, i.e. the kernel is effectively independent of ontology size.
 
-## 5.5 Ablations and ontology controls (Table VII, interim — seeds landed so far)
+## 5.5 Ablations and ontology controls (Table VII; controls at 5 seeds, ablations at 3)
 
-Removing the fused claim rule drops POPE accuracy from 89.1 to 86.9 and adversarial F1 from
-87.7 to 83.8 (two seeds); switching pullback steering on (89.0) or axiom-gated attention off
-(89.2) changes nothing, confirming that at inference the claim path is the active component.
-The consistently shuffled ontology (geometry and axioms permuted with one map, retrained under
-the same recipe) scores 87.3 POPE accuracy / 85.3 adversarial F1 (three seeds) and certifies
-0.1% of assertions against 1.9% for the real ontology, while reasoning (GQA 60.3, MMMU 52.7)
-is unchanged — the hierarchy is load-bearing where it acts and nowhere else. Caption cells
-(no-S-CRD ablation, shuffled CHAIR) and the corrected random-geometry control are running.
+*Controls.* The consistently shuffled ontology (geometry rows and axioms permuted with one
+map, retrained under the same recipe, same frozen inference configuration) scores 87.5 ± 1.1
+POPE accuracy against 89.1 ± 0.6 for the real ontology: a paired bootstrap over the five
+matched seeds (5,000 questions) gives Δ = +1.6 pp, 95% CI [+1.1, +2.1], Holm-adjusted
+p < 10⁻⁴, Cohen's d = 1.77. AMBER discriminative F1 moves the same way (87.3 ± 0.4 vs
+88.9 ± 0.5), and the certificate collapses: 0.0% of assertions certify under the shuffled
+T-Box against 1.9% under the real one, because no emitted concept sits in a box that is
+consistent with its permuted axioms. GQA (60.2 vs 60.1, CI [−0.4, +0.1]) and MMMU (52.7 vs
+53.0, CI [−0.1, +0.4]) are unchanged, so the hierarchy is load-bearing exactly where it acts
+(existence claims and their certification) and nowhere else. The random-geometry control
+(structure destroyed at load) is queued and will be reported in the same row block.
+
+*Ablations.* Removing the fused claim rule drops POPE accuracy from 89.1 to 87.5 and
+adversarial F1 from 87.7 to 85.7 (three seeds), and AMBER F1 from 88.9 to 87.2 — the whole
+POPE/AMBER margin over the shuffled control is the claim path. Switching pullback steering on
+(89.3 / 88.0) or axiom-gated attention off (89.1 / 87.0) changes nothing beyond seed noise;
+at inference the claim path is the active component and the two steering modules are inert
+on these benchmarks (their cost is now correspondingly small, §5.4). The span-level
+S-CRD ablation and the shuffled-ontology CHAIR cells are queued behind the E08/E09 retrains.
