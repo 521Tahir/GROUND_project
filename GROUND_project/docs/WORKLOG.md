@@ -1034,3 +1034,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (Δ −0.5, CI [−0.9, −0.1], Holm p .99); MMMU 35.8 vs 36.1 (ns). Reported as measured in
   RESULTS_DRAFT §5.6 (`reports/stats/e06/llava_groundx_vs_base.json`). `analyze.py` now
   accepts comma-separated exp dirs and keeps one run per seed (analysis code; additive).
+- 10:35 Table VI complete (LLaVA 20/20). First E08/E09 downstream cells (seed 0, stage-2
+  retrained per variant): single_space (no cones) POPE-adv F1 85.6 / GQA 57.9; cov25 (25%
+  T-Box coverage) POPE-adv F1 82.9 / GQA 57.9 vs full 87.7 / 60.1 (5-seed means; seed-0 full
+  values logged above). Shuffled CHAIR s0–s4, no-S-CRD s1–s2 and the first random-control
+  cell are running; 4 Ont-code processes remain on the cards; retrains still parked.
