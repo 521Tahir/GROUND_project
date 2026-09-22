@@ -1047,3 +1047,10 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   identical to ±1), SPIN 28.9 / 201 / 1.03×; GROUND-X deployed 37.9 / 338 / 1.58×. Table VII
   ablations complete: w/o S-CRD CHAIR_s 33.9 vs 32.4 (3 seeds). Random-geometry control
   cells started landing (certify s1: CCR 0.0). Results §5.4/§5.5 updated from these rows.
+- 12:35 Shuffled control complete: CHAIR_s 33.3 vs 32.4 (5 seeds). Random-geometry control
+  (geometry destroyed at load on the REAL checkpoint; symbolic T-Box kept): POPE acc 89.1
+  (2 seeds) = full 89.1, adv F1 87.0 vs 87.7; CCR 0.0. Interim reading, to be confirmed at 5
+  seeds: the POPE margin over the consistently-shuffled control comes from the symbolic
+  claim path (lexical lens + T-Box logic + fusion), not from the compiled geometry, which
+  the certificate alone needs — consistent with POES/AGCA (the geometry-using modules)
+  being inert on POPE. Must be stated this way in Results/Discussion (R4).
