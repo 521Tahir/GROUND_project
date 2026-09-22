@@ -1009,3 +1009,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   under final code: 38/339, 38/337, 38/338 ms/tok / prefill; pre-cache profile relocated
   (`E11/_superseded_prevectorised_scrd/`). LLaVA captions s1 landed; E08 single_space
   stage-2 landed (cells queued); 2/7 retrains done.
+- 05:30 Table VI re-pointed at the v2.3 keys (legacy v2 rows kept as a reference block).
+  LLaVA-1.5 + GROUND-X seed 0 (config A), paired with the base on the same seed: POPE acc
+  .858 → .865, adv F1 .783 → .807, random F1 .897 → .936; captions s1–s3 CHAIR_s 48.2/49.4/
+  47.8 vs base 49.1±1.3. Remaining LLaVA cells (POPE s1–4, GQA/MMMU s0–4, captions s0/s4)
+  queued under the right configs. (The S-CRD-on POPE s0 run, relocated, is identical on all
+  splits — S-CRD never touches the first yes/no token — but the protocol is config A.)
