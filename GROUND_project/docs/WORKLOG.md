@@ -1019,3 +1019,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (`reports/stats/e11/aboxcache_vs_full_*.json`). Two stage-2 retrains (E08 fixed_curvature,
   E09 cov50) aborted on the R6 OOM-cascade guard at steps ~2.8k/3.2k with no queue
   co-placement on their cards (daemon log) — external memory pressure; re-queued (P1).
+- 06:00 **Capacity**: four `tahir_Ont-code` processes (the user's other project, 20–26 GB
+  each) hold GPUs 5–8 since ~04:00 — they caused the two retrain OOMs and, while they run,
+  no stage-2 training (needs <14 GB used) and no cost profile (needs an idle card) can
+  start; evals run one per card. Not touched (not this project's jobs); user notified.
+  Remaining trainings (5 E08/E09 retrains) and profiles (OPERA/SPIN) resume when cards free.
