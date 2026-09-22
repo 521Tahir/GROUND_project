@@ -61,7 +61,7 @@ the model's certainty.
 
 *Cost (Table XI, measured).* GROUND-X is single-pass. On the E11 protocol (batch 1, 20 COCO
 images, 256 new tokens, idle A6000) the deployed inference path (METHODOLOGY 4.2.3) has a
-prefill of 339 ms vs 197 ms for the backbone and decodes at 37.7 ms/token vs 25.1 (VCD 50.0,
+prefill of 338 ms vs 197 ms for the backbone and decodes at 37.9 ms/token vs 25.1 (VCD 50.0,
 post-hoc verifier 36.4), i.e. 1.5× the backbone per generated token and 1.6× in wall-clock
 per image, with peak memory 17.0 GB vs 15.6 — cheaper per token than VCD and on par with the
 post-hoc verifier. Attribution (same protocol): with the CRD and
