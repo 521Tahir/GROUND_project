@@ -59,14 +59,27 @@ class ImageABox:
         lifted = float(self.evidence[i]) if (i is not None and self.evidence is not None) else None
         pooled = None
         if self.cell_probs is not None and 0 <= cid < self.cell_probs.shape[1]:
-            col = self.cell_probs[:, cid].float()
-            pooled = float(col.topk(min(self.pool_k, col.numel())).values.mean())
+            # 2026-09-22: the top-k-mean of every column is computed ONCE per
+            # image (one batched topk) and read back as Python floats. Same
+            # quantity as the per-call column topk it replaces; the S-CRD scan
+            # queried it ~29k times per decode step on LLaVA (42 s/step).
+            pooled = self._pooled_all()[cid]
         # v4.1.6: the lift adds hierarchy knowledge but must never LOWER the
         # calibrated cell evidence (entity means under-estimate: claim AUC
         # 0.944 pooled vs 0.900 lifted on the same router)
         if lifted is None and pooled is None:
             return default
         return max(v for v in (lifted, pooled) if v is not None)
+
+    def _pooled_all(self) -> List[float]:
+        """top-k-mean cell posterior for every concept, cached per image."""
+        cache = getattr(self, "_pooled_cache", None)
+        if cache is None:
+            cp = self.cell_probs
+            k = min(self.pool_k, cp.shape[0])
+            cache = cp.float().topk(k, dim=0).values.mean(0).tolist()
+            self._pooled_cache = cache
+        return cache
 
     def entity_evidence(self, cid: int, k: int) -> float:
         e = self.entities[k]

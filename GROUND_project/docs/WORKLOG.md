@@ -994,3 +994,14 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   Table XI deployed row = level 2; level 1 and old path kept as rows; Results cost paragraph
   updated; level-2 repeats r2/r3 queued. LLaVA: seeds 0–2 trained, s3 done, s4 training;
   Table VI cells submitted for seeds 0–3. E08/E09: first two stage-2 retrains running.
+- 03:50 **LLaVA GROUND cells 60× slower than plain LLaVA** (13 s/POPE question). cProfile:
+  `SpanCRD` → `ImageABox.e_hat` called ~29k×/step (LLaVA tokenizer first-token buckets are
+  huge), each a separate column top-k on GPU → 42 s/step. Fix: per-image cached batched
+  top-k (identical values, exact on 2,000 concepts; DEV diff cells queued `DXaboxpres`/
+  `DXaboxcap`). Level-2 profile repeats re-queued under the new code (r1–r3; the earlier
+  bare-name profile will be relocated once they land so one row mixes no code versions).
+- 03:50 **Protocol fix**: the LLaVA chain had applied config B (S-CRD) to QA cells; Qwen QA
+  cells use config A (no S-CRD). LLaVA POPE s0 (acc .865, S-CRD on) and the partial GQA s0
+  relocated (`E06/_superseded_scrd_on_qa/`); all LLaVA POPE/GQA/MMMU cells re-queued under A
+  (`frozen_llava_A.env`); captions stay under B. Chain stopped; a follower submits seed-4
+  cells with the right envs when its training lands.

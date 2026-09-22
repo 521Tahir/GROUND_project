@@ -482,6 +482,11 @@ shuffled-ontology control, which must fail it.
   verified the same way (presence 600/600, captions 200/200 identical;
   `reports/stats/e11/fastpath2_vs_full_*.json`) and made the default on 2026-09-22:
   38 ms/token, prefill 339 ms. `GROUND_OMP_FASTPATH=1` / `=0` select the earlier paths.
+- 2026-09-22, same section (engineering, no semantic change): `ImageABox.e_hat` reads the
+  top-k-mean cell evidence from a per-image cache (one batched top-k over all concepts)
+  instead of a per-call column top-k; values are identical (checked exact on 2,000
+  concepts; DEV prediction diff `ground_gx23_abox_dev` vs `ground_gx23_full_dev`). On
+  LLaVA-1.5 the S-CRD scan had queried it ~29k times per decode step (42 s/step).
 - Loader fix found during the same audit: the AGCA signature load sat inside the
   POES-η≠1 branch, so evaluations with `GROUND_POES_ETA=1` (the POES-on ablation) ran AGCA
   on randomly initialised signatures. All deployed v2.3 cells used η×0 and are unaffected;
