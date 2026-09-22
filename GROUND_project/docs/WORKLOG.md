@@ -1024,3 +1024,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   no stage-2 training (needs <14 GB used) and no cost profile (needs an idle card) can
   start; evals run one per card. Not touched (not this project's jobs); user notified.
   Remaining trainings (5 E08/E09 retrains) and profiles (OPERA/SPIN) resume when cards free.
+- 07:30 Third retrain OOM (E09 cov75, step ~330: a card looked free at launch, an Ont-code
+  process then joined). All five remaining stage-2 retrains parked in `queue/hold_stage2/`
+  (fixed_curvature, cov50, cov75 to resubmit; cor10, cor20 pending jsons moved) until GPUs
+  5–8 carry no other-project processes; evals keep flowing. Partial cov75 checkpoint dir
+  removed (no modules written).
