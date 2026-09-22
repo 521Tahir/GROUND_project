@@ -1015,3 +1015,7 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   47.8 vs base 49.1±1.3. Remaining LLaVA cells (POPE s1–4, GQA/MMMU s0–4, captions s0/s4)
   queued under the right configs. (The S-CRD-on POPE s0 run, relocated, is identical on all
   splits — S-CRD never touches the first yes/no token — but the protocol is config A.)
+- 05:55 ABox cache verified: DEV captions 200/200 and presence 600/600 identical
+  (`reports/stats/e11/aboxcache_vs_full_*.json`). Two stage-2 retrains (E08 fixed_curvature,
+  E09 cov50) aborted on the R6 OOM-cascade guard at steps ~2.8k/3.2k with no queue
+  co-placement on their cards (daemon log) — external memory pressure; re-queued (P1).
