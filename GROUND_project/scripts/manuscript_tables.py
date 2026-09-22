@@ -246,15 +246,22 @@ def table_vi():
             ("gqa", "accuracy", "GQA", 100),
             ("mmmu", "accuracy", "MMMU", 100),
             ("captions", "ocr_held", "OCR-held ↑", 100)]
-    hdr = (f"{'Backbone':16s}{'Variant':10s}"
+    hdr = (f"{'Backbone':16s}{'Variant':12s}"
            + "".join(f"{c[2]:>14s}" for c in cols) + f"{'Δ avg':>8s}")
     print(hdr); print("-" * len(hdr))
-    pairs = [("LLaVA-1.5-7B", "llava_1_5_7b", "ground_llava"),
-             ("Qwen2.5-VL-7B", "qwen2_5_vl_7b", "ground_no_lora")]
-    for bb, base, grd in pairs:
+    # 2026-09-22: "+ GROUND" = GROUND-X v2.3 on each backbone (E06 ground_llava_gx23,
+    # E19 ground_gx23); the v2 rows (random-router era) are a labelled reference block.
+    pairs = [("LLaVA-1.5-7B", "llava_1_5_7b", "ground_llava_gx23", "+ GROUND-X"),
+             ("Qwen2.5-VL-7B", "qwen2_5_vl_7b", "ground_gx23", "+ GROUND-X"),
+             ("(legacy v2)", None, None, None),
+             ("LLaVA-1.5-7B", "llava_1_5_7b", "ground_llava", "+ GROUND v2"),
+             ("Qwen2.5-VL-7B", "qwen2_5_vl_7b", "ground_no_lora", "+ GROUND v2")]
+    for bb, base, grd, vlabel in pairs:
+        if base is None:
+            print("-" * len(hdr) + "\n(legacy v2 random-router rows, reference only)"); continue
         deltas = []
-        for variant, key in (("base", base), ("+ GROUND", grd)):
-            row = f"{bb:16s}{variant:10s}"
+        for variant, key in (("base", base), (vlabel, grd)):
+            row = f"{bb:16s}{variant:12s}"
             for bench, k, _, sc in cols:
                 row += f"{fmt(key, bench, k, sc):>14s}"
             if variant == "base":
