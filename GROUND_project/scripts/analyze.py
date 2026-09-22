@@ -85,11 +85,18 @@ def check_delta(delta: float, mean_a: float, mean_b: float):
 def load_runs(exp: str, model: str, benchmark: str):
     """All (metrics, per-example) runs for a (model, benchmark) in an exp."""
     out = []
-    for d in sorted((RESULTS / exp).glob(f"{exp}_{model}_{benchmark}_*")):
+    # 2026-09-22: a comma-separated list of exp dirs is accepted (a method's five
+    # seeds may live in several experiment dirs, e.g. E02 + E03 for a backbone)
+    dirs = []
+    for e in exp.split(","):
+        dirs += sorted((RESULTS / e).glob(f"{e}_{model}_{benchmark}_*"))
+    for d in dirs:
         mp = d / "metrics.json"
-        if not mp.exists():
+        if not mp.exists() or "_superseded" in str(d):
             continue
         m = json.loads(mp.read_text())
+        if any(r["seed"] == m["manifest"]["seed"] for r in out):
+            continue            # one run per seed (first dir wins), as the renderer does
         out.append({"dir": d, "metrics": m["metrics"],
                     "seed": m["manifest"]["seed"]})
     return out

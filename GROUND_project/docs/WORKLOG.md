@@ -1029,3 +1029,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (fixed_curvature, cov50, cov75 to resubmit; cor10, cor20 pending jsons moved) until GPUs
   5–8 carry no other-project processes; evals keep flowing. Partial cov75 checkpoint dir
   removed (no modules written).
+- 10:05 Table VI LLaVA-1.5 rows at 5 seeds (captions s4 running): +GROUND-X POPE-adv F1 82.7
+  vs 81.9, acc +0.4 pp (paired CI [−0.4, +1.3], ns); CHAIR 48.8 vs 49.1 (4); GQA 58.5 vs 59.0
+  (Δ −0.5, CI [−0.9, −0.1], Holm p .99); MMMU 35.8 vs 36.1 (ns). Reported as measured in
+  RESULTS_DRAFT §5.6 (`reports/stats/e06/llava_groundx_vs_base.json`). `analyze.py` now
+  accepts comma-separated exp dirs and keeps one run per seed (analysis code; additive).

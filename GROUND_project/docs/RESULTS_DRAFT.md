@@ -40,6 +40,22 @@ OCR-held at 99.1 and object-violation count 1.1 (backbone 1.6). Assertion-level 
 consistently shuffled ontology certifies 0.2% at seed 0 and the random-geometry control is
 reported in Table VII. Calibration is unchanged (ECE 0.071 vs 0.074; Brier 0.310 vs 0.310).
 
+## 5.6 Backbone generality (Table VI; 5 seeds per cell)
+
+GROUND-X is applied to LLaVA-1.5-7B with the same recipe (zero-shot lens at the DEV-selected
+layer 28, AUC .936; claim fusion refitted on DEV, LM-only .869 → fused .888) and the same
+frozen inference configuration per task. On Qwen2.5-VL-7B the additions move every
+hallucination metric in the right direction (POPE-adv F1 86.3 → 87.7, CHAIR_s 33.4 → 32.4)
+with reasoning unchanged (GQA 60.2 → 60.1, MMMU 52.7 → 53.0). On LLaVA-1.5 the effect is
+small: POPE-adv F1 81.9 → 82.7 and POPE accuracy +0.4 pp, but the paired bootstrap over the
+five matched seeds (5,000 questions) does not separate it from zero (95% CI [−0.4, +1.3]);
+CHAIR_s 49.1 → 48.8 (four seeds; the fifth is running); GQA 59.0 → 58.5, a −0.5 pp change
+whose CI [−0.9, −0.1] excludes zero before but not after Holm correction; MMMU 36.1 → 35.8
+(CI [−1.3, +2.6]). We report this as measured: the mechanism transfers, but its margin on
+LLaVA-1.5 is within seed noise on every metric, consistent with a weaker lens (AUC .936 vs
+.95 on Qwen) and a language prior that the DEV-optimal fusion trusts more (a = 0.71 vs 0.54).
+
+
 ## 6 Discussion
 
 *Where the gain comes from.* The measured gains are on existence claims (POPE, AMBER
