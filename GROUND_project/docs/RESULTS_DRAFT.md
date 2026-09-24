@@ -123,8 +123,19 @@ p < 10⁻⁴, Cohen's d = 1.77. AMBER discriminative F1 moves the same way (87.3
 T-Box against 1.9% under the real one, because no emitted concept sits in a box that is
 consistent with its permuted axioms. GQA (60.2 vs 60.1, CI [−0.4, +0.1]) and MMMU (52.7 vs
 53.0, CI [−0.1, +0.4]) are unchanged, so the hierarchy is load-bearing exactly where it acts
-(existence claims and their certification) and nowhere else. The random-geometry control
-(structure destroyed at load) is queued and will be reported in the same row block.
+(existence claims and their certification) and nowhere else.
+
+The random-geometry control separates the two things the ontology contributes. It destroys
+the compiled geometry at load time on the *real* checkpoint (boxes and cones re-randomised;
+the symbolic T-Box, the lexical lens and the fitted fusion untouched). On POPE its predictions
+are identical to the full model's on every question (5 seeds, 5,000 questions, 0 differing;
+accuracy 89.1 vs 89.1), AMBER F1 is 88.7 vs 88.9, and certification again collapses to 0.0%.
+So the existence-QA margin over the shuffled control is carried entirely by the symbolic
+path — lexical evidence lens, T-Box logic in the ABox, claim fusion — and the compiled
+geometry is what the certificate, and only the certificate, needs. We state this plainly:
+the mixed-curvature geometry is the certification substrate, not the source of the
+hallucination gains, which is also why the two geometry-reading steering modules (POES, AGCA)
+are inert on these benchmarks.
 
 *Ablations.* Removing the fused claim rule drops POPE accuracy from 89.1 to 87.5 and
 adversarial F1 from 87.7 to 85.7 (three seeds), and AMBER F1 from 88.9 to 87.2 — the whole

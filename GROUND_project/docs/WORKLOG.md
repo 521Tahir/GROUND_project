@@ -1063,3 +1063,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (AMBER s4 OOM'd 09-23 10:49 under a foreign tenant). Restarted the daemon; submitted the
   30 downstream cells (POPE/GQA/certify P1, MuSLR/MMMU/captions P2; same frozen envs as the
   chain used); re-queued C7Rad4.
+- 01:45 **Random-geometry control at 5 seeds**: POPE predictions identical to the full model
+  (0/1000 differ on seed 0; Δ = 0.0000 over 5,000 paired questions), AMBER 88.7 vs 88.9 (4),
+  CCR 0.0 vs 1.9. Combined with the shuffled control (−1.6 pp POPE, CCR 0.0): the QA gains
+  come from the symbolic path (lens + T-Box logic + fusion); the compiled geometry is the
+  certification substrate only. Written into RESULTS_DRAFT §5.5 as measured (R4);
+  `reports/stats/e07/real_vs_random_*.json`. 10 downstream cells running on 4 cards.

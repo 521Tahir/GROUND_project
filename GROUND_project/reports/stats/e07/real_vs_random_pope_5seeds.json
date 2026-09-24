@@ -1,0 +1,27 @@
+{
+ "exp": "E07",
+ "a": "ground_gx23",
+ "b": "ground_gx23_random",
+ "results": {
+  "pope": {
+   "mean_a": 0.8912000000000001,
+   "sd_a": 0.005540758070878032,
+   "n_seeds_a": 5,
+   "mean_b": 0.8912000000000001,
+   "sd_b": 0.005540758070878032,
+   "n_seeds_b": 5,
+   "delta_seed": 0.0,
+   "bootstrap": {
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p_raw": 1.0,
+    "n_examples": 5000,
+    "p_holm": 1.0
+   },
+   "cohens_d": 0.0
+  }
+ }
+}

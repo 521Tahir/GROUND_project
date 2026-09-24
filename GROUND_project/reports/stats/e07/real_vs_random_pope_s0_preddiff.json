@@ -1,0 +1,7 @@
+{
+ "a": "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+ "b": "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s0",
+ "common": 1000,
+ "differing": 0,
+ "examples": []
+}
