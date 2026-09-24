@@ -72,15 +72,16 @@ otherwise.
 
 *Coverage and corruption (Table IX).* Ontology coverage is load-bearing: with 25%, 50% and
 75% of the T-Box, POPE-adv F1 at seed 0 is 82.9, 81.4 and 85.1 against 85.6 for the full
-T-Box, in-vocabulary consistency (OCR-in) drops from 43.4 to 33.8 at 25% coverage, and
+T-Box, in-vocabulary consistency (OCR-in) drops from 43.4 to 33.8 / 32.2 / 39.6, and
 certification collapses (0.0%, 0.1%, 1.8% vs 1.9%); GQA and MMMU move by at most 0.5 pp.
 Axiom corruption (10% / 20% of axioms rewritten) leaves POPE-adv F1 at 86.0 / 85.8 and
-reasoning unchanged, but *raises* the certification rate to 4.5% and 12.5%. This is the
+reasoning unchanged, raises OCR-in to 44.4 / 46.2 (the corrupted axioms are the ones being
+satisfied) and lowers held-out consistency to 98.6 / 97.8, and *raises* the certification
+rate to 4.5% and 12.5%. This is the
 expected and important property of the certificate: it certifies consistency with the
 T-Box it is given, so a corrupted T-Box hands out more certificates, not fewer. Certification
 rate is therefore meaningful only together with the ontology-quality audit (§5.1 of the
-ontology section), and we report it as such. The remaining OCR columns for four variants are
-being filled from the caption cells now running.
+ontology section), and we report it as such.
 
 ## 6 Discussion
 

@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-24T05:08:54.199629+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## CAL
 
@@ -322,7 +322,7 @@ _rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### amber_d
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
-| ground_gx23_random | action_accuracy=7562.50±309.56 | 4 | 3000 | — |
+| ground_gx23_random | action_accuracy=7462.00±349.81 | 5 | 3000 | — |
 | ground_gx23_shuffled | action_accuracy=7394.00±321.76 | 5 | 3000 | — |
 
 ### aokvqa
@@ -406,6 +406,7 @@ _rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_e08_cone_only | chair_s=36.20±0.00 | 1 | 500 | chair_i=19.0±0.0; ocr_in=75.2±0.0; ovc_in=34.4±0.0; ocr_held=99.8±0.0 |
 | ground_e08_fixed_curvature | chair_s=31.00±0.00 | 1 | 500 | chair_i=15.1±0.0; ocr_in=41.2±0.0; ovc_in=119.2±0.0; ocr_held=99.0±0.0 |
 | ground_e08_single_space | chair_s=35.20±0.00 | 1 | 500 | chair_i=17.6±0.0; ocr_in=38.4±0.0; ovc_in=123.0±0.0; ocr_held=98.6±0.0 |
+| ground_e08v23_fixed_curvature | chair_s=34.40±0.00 | 1 | 500 | chair_i=17.4±0.0; ocr_in=43.2±0.0; ovc_in=112.0±0.0; ocr_held=99.6±0.0 |
 | ground_e08v23_single_space | chair_s=34.60±0.00 | 1 | 500 | chair_i=17.2±0.0; ocr_in=43.2±0.0; ovc_in=111.6±0.0; ocr_held=99.4±0.0 |
 
 ### certify
@@ -427,6 +428,7 @@ _rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### mmmu
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
+| ground_e08v23_fixed_curvature | accuracy=52.89±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
 | ground_e08v23_single_space | accuracy=52.77±0.00 | 1 | 847 | parse_fail_rate=1.1±0.0 |
 
 ### muslr
@@ -459,12 +461,17 @@ _rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_e09_cov25 | chair_s=32.80±0.00 | 1 | 500 | chair_i=16.5±0.0; ocr_in=32.6±0.0; ovc_in=150.2±0.0; ocr_held=99.4±0.0 |
 | ground_e09_cov50 | chair_s=34.20±0.00 | 1 | 500 | chair_i=16.9±0.0; ocr_in=31.6±0.0; ovc_in=156.0±0.0; ocr_held=98.8±0.0 |
 | ground_e09_cov75 | chair_s=34.40±0.00 | 1 | 500 | chair_i=16.9±0.0; ocr_in=35.0±0.0; ovc_in=135.8±0.0; ocr_held=99.2±0.0 |
+| ground_e09v23_cor10 | chair_s=32.80±0.00 | 1 | 500 | chair_i=17.2±0.0; ocr_in=44.4±0.0; ovc_in=104.6±0.0; ocr_held=98.6±0.0 |
+| ground_e09v23_cor20 | chair_s=31.20±0.00 | 1 | 500 | chair_i=18.4±0.0; ocr_in=46.2±0.0; ovc_in=106.2±0.0; ocr_held=97.8±0.0 |
 | ground_e09v23_cov25 | chair_s=31.40±0.00 | 1 | 500 | chair_i=15.7±0.0; ocr_in=33.8±0.0; ovc_in=154.8±0.0; ocr_held=99.4±0.0 |
+| ground_e09v23_cov50 | chair_s=31.60±0.00 | 1 | 500 | chair_i=15.3±0.0; ocr_in=32.2±0.0; ovc_in=148.0±0.0; ocr_held=98.6±0.0 |
+| ground_e09v23_cov75 | chair_s=32.80±0.00 | 1 | 500 | chair_i=16.6±0.0; ocr_in=39.6±0.0; ovc_in=133.2±0.0; ocr_held=99.2±0.0 |
 
 ### certify
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
 | ground_e09v23_cor10 | ccr=0.00±0.00 | 1 | 200 | — |
+| ground_e09v23_cor20 | ccr=0.00±0.00 | 1 | 200 | — |
 | ground_e09v23_cov25 | ccr=0.00±0.00 | 1 | 200 | — |
 | ground_e09v23_cov50 | ccr=0.00±0.00 | 1 | 200 | — |
 | ground_e09v23_cov75 | ccr=0.00±0.00 | 1 | 200 | — |
@@ -477,6 +484,7 @@ _rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_e09_cov25 | accuracy=60.30±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_e09_cov50 | accuracy=60.80±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_e09_cov75 | accuracy=60.50±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_e09v23_cor10 | accuracy=57.70±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_e09v23_cor20 | accuracy=57.70±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_e09v23_cov25 | accuracy=57.90±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_e09v23_cov50 | accuracy=57.60±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
@@ -490,12 +498,20 @@ _rendered 2026-09-24T02:14:32.768214+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_e09_cov25 | accuracy=52.42±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
 | ground_e09_cov50 | accuracy=53.13±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
 | ground_e09_cov75 | accuracy=52.30±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
+| ground_e09v23_cor10 | accuracy=53.01±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
+| ground_e09v23_cor20 | accuracy=52.66±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
 | ground_e09v23_cov25 | accuracy=52.66±0.00 | 1 | 847 | parse_fail_rate=1.1±0.0 |
+| ground_e09v23_cov50 | accuracy=52.77±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
+| ground_e09v23_cov75 | accuracy=53.01±0.00 | 1 | 847 | parse_fail_rate=0.9±0.0 |
 
 ### muslr
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
+| ground_e09v23_cor10 | accuracy=58.90±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_e09v23_cor20 | accuracy=59.10±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_e09v23_cov25 | accuracy=58.90±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_e09v23_cov50 | accuracy=59.10±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_e09v23_cov75 | accuracy=58.90±0.00 | 1 | 1000 | parse_fail_rate=0.0±0.0 |
 
 ### pope
 | model | primary (mean±std) | seeds | n/run | extras |

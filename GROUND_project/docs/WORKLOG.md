@@ -1077,3 +1077,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   but CCR 4.5%/12.5% — the certificate certifies consistency with the given T-Box, so
   corruption inflates it; written as a soundness caveat (RESULTS_DRAFT §5.7). Caption cells
   for 4 variants + random AMBER s4 still running.
+- 05:10 **All queued experiments landed** (queue empty; 42/42 E08/E09 cells, 20/20 random
+  control). Final pass: 17 tables rendered; `verify_results.py` 0 errors; RESULTS.md 603
+  cells; Figs 4–10 regenerated; Results §5.7 completed with the OCR columns (cov50/75 OCR-in
+  32.2/39.6; cor10/20 44.4/46.2, OCR-held 98.6/97.8); register E08/E09 DONE.
+  Remaining TBD cells in Tables VI–XII are the ablation rows' out-of-scope columns (each
+  ablation toggles one component on the benchmark it acts on) and the random control's
+  CHAIR/GQA/MMMU, which were never planned (the control targets existence QA and
+  certification) — captions will say so.
