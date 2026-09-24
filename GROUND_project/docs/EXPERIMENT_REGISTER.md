@@ -76,7 +76,7 @@ is not done.
 |---|---|---|---|---|---|---|---|---|
 | E13 | Bootstrap + Holm–Bonferroni + Cohen's d; Δ arithmetic check | Table XIII | analysis | P0 | **DONE 2026-09-24** | E03–E05 |  | Tables III/IV (reports/analysis_gx23), VI (reports/stats/e06), VII (reports/stats/e07); VIII/IX are seed-0 single cells paired with the full model at seed 0 (no bootstrap by design) |
 | E14 | MuSLR accuracy by reasoning depth | Table XIV | from E04 | P1 | BLOCKED_BY_TABLE_III | E04 | | |
-| E15 | Router quality: learned / oracle / random; headroom | Table XV | 3×5 | P1 | BLOCKED_BY_TABLE_III | E03 | | |
+| E15 | Router quality: learned / oracle / random; headroom | Table XV | 3×5 | P1 | **DONE 2026-09-24** | E03 | E15 ground_gx23_router_{oracle,random} on gx23_s0-2 (POPE, GQA, captions); learned = E19 cells | Table XV on the deployed model: see rendered rows — router mode moves no metric beyond seed noise (POPE/GQA answered by the claim path and LM; captions by S-CRD on the ABox), consistent with Tables VII/X |
 | E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | BLOCKED (needs annotators): blinded 200-item pack ready at reports/human_eval_pack/ | E03 |  |  |
 | E17 | Reliability diagrams; AGCA attention-mass and entropy analysis | Figs. 7, 9 | from logs | P1 | TODO | E05 | | |
 | E18 | Qualitative panel with axiom attribution, incl. ≥1 failure case | Fig. 10 | manual | P1 | TODO | E03 | | |

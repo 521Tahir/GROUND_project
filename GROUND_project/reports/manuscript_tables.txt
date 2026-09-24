@@ -253,8 +253,8 @@ TABLE XV. Router quality (POPE-adv F1 / GQA acc / CHAIR_s; GROUND-X v2.3, seeds 
 Router                        POPE-adv F1         GQA   CHAIR_s ↓
 -----------------------------------------------------------------
 learned (deployed)            86.9±2.8(3) 59.8±1.5(3) 32.7±2.5(3)
-oracle concepts                       TBD         TBD         TBD
-random concepts                       TBD         TBD         TBD
+oracle concepts               86.9±2.8(3) 59.7±1.6(3) 32.7±2.5(3)
+random concepts               87.1±2.7(3) 59.8±1.7(3) 32.5±1.3(3)
 -----------------------------------------------------------------
 (legacy v2 random-router checkpoint rows, reference only)
 learned (v2)                  87.7±3.2(3) 61.7±1.0(3) 34.1±0.6(3)

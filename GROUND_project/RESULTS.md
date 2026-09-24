@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-24T10:53:24.623667+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-24T14:15:29.499399+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## CAL
 
@@ -739,6 +739,8 @@ _rendered 2026-09-24T10:53:24.623667+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### captions
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
+| ground_gx23_router_oracle | chair_s=32.73±2.53 | 3 | 500 | chair_i=17.0±1.1; ocr_in=43.7±0.3; ovc_in=106.5±5.2; ocr_held=99.6±0.5 |
+| ground_gx23_router_random | chair_s=32.53±1.29 | 3 | 500 | chair_i=16.3±0.6; ocr_in=30.9±1.7; ovc_in=157.5±1.4; ocr_held=99.5±0.5 |
 | ground_lar | chair_s=34.87±1.27 | 3 | 500 | chair_i=17.7±0.1; ocr_in=39.1±2.9; ovc_in=125.5±19.1; ocr_held=99.5±0.1 |
 | ground_lar2 | chair_s=33.88±1.97 | 5 | 500 | chair_i=16.9±0.8; ocr_in=32.3±1.4; ovc_in=148.0±4.7; ocr_held=99.4±0.3 |
 | ground_lar3 | chair_s=32.80±0.00 | 1 | 500 | chair_i=15.9±0.0; ocr_in=31.8±0.0; ovc_in=148.2±0.0; ocr_held=99.4±0.0 |
@@ -767,6 +769,8 @@ _rendered 2026-09-24T10:53:24.623667+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### gqa
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
+| ground_gx23_router_oracle | accuracy=59.73±1.63 | 3 | 1000 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_router_random | accuracy=59.80±1.74 | 3 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_lar | accuracy=60.07±0.87 | 3 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_lar2 | accuracy=60.38±0.58 | 5 | 1000 | parse_fail_rate=0.0±0.0 |
 | ground_lar2_shuffled | accuracy=60.35±0.64 | 2 | 1000 | parse_fail_rate=0.0±0.0 |
@@ -808,6 +812,8 @@ _rendered 2026-09-24T10:53:24.623667+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 ### pope
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
+| ground_gx23_router_oracle | accuracy=89.03±0.68 | 3 | 1000 | f1_adversarial=86.9±2.8; f1_popular=87.7±1.0; f1_random=89.8±2.3; parse_fail_rate=0.0±0.0 |
+| ground_gx23_router_random | accuracy=89.13±0.71 | 3 | 1000 | f1_adversarial=87.1±2.7; f1_popular=87.7±1.3; f1_random=89.9±2.4; parse_fail_rate=0.0±0.0 |
 | ground_lar | accuracy=88.47±0.93 | 3 | 1000 | f1_adversarial=86.9±2.9; f1_popular=86.4±1.6; f1_random=88.4±1.9; parse_fail_rate=0.0±0.0 |
 | ground_lar2 | accuracy=88.64±0.46 | 5 | 1000 | f1_adversarial=87.7±1.6; f1_popular=86.9±0.9; f1_random=88.5±2.1; parse_fail_rate=0.0±0.0 |
 | ground_lar2_shuffled | accuracy=88.00±0.14 | 2 | 1000 | f1_adversarial=86.6±1.1; f1_popular=87.3±0.9; f1_random=87.5±2.0; parse_fail_rate=0.0±0.0 |
