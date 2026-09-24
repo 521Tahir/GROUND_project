@@ -1096,3 +1096,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   sync. Open for the write-up: Table VII ablation rows deliberately cover only the benchmark
   each component acts on (caption); the random control has no CHAIR/GQA/MMMU cells by design.
   InternVL2.5 generality not run (separate environment) — stated as such in Table VI.
+- 10:50 **Queue empty — every planned experiment landed.** Table X (E10 DEV sweeps on
+  gx23_s0–2, 42 cells) rendered; verify 0 errors; RESULTS.md regenerated; register E10 DONE.
+  No P0 experiment remains TODO/RUNNING. Next: manuscript assembly from
+  `reports/manuscript_tables.txt` + `docs/RESULTS_DRAFT.md`; InternVL2.5 generality stays
+  "not run" unless a separate environment is provisioned.

@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-24T05:08:54.199629+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-24T10:53:24.623667+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## CAL
 
@@ -536,10 +536,24 @@ _rendered 2026-09-24T05:08:54.199629+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_b02.0 | chair_s=33.00±0.00 | 1 | 200 | chair_i=15.8±0.0; ocr_in=36.5±0.0; ovc_in=130.5±0.0; ocr_held=99.0±0.0 |
 | ground_b04.0 | chair_s=35.00±0.00 | 1 | 200 | chair_i=17.3±0.0; ocr_in=38.0±0.0; ovc_in=127.5±0.0; ocr_held=99.0±0.0 |
 | ground_b08.0 | chair_s=33.50±0.00 | 1 | 200 | chair_i=16.1±0.0; ocr_in=37.5±0.0; ovc_in=126.0±0.0; ocr_held=99.0±0.0 |
+| ground_gx23_b01.0_dev | chair_s=32.83±2.02 | 3 | 200 | chair_i=16.8±0.1; ocr_in=40.7±0.8; ovc_in=108.2±1.3; ocr_held=98.3±0.3 |
+| ground_gx23_b02.0_dev | chair_s=33.67±1.76 | 3 | 200 | chair_i=17.3±0.1; ocr_in=41.3±0.6; ovc_in=106.3±2.0; ocr_held=98.5±0.5 |
+| ground_gx23_b04.0_dev | chair_s=33.33±2.84 | 3 | 200 | chair_i=17.2±0.3; ocr_in=40.8±0.8; ovc_in=106.3±2.8; ocr_held=98.7±0.6 |
+| ground_gx23_b08.0_dev | chair_s=33.00±2.78 | 3 | 200 | chair_i=17.0±0.3; ocr_in=40.8±0.8; ovc_in=106.2±2.9; ocr_held=98.7±0.3 |
 
 ### gqa_dev
 | model | primary (mean±std) | seeds | n/run | extras |
 |---|---|---|---|---|
+| ground_gx23_k1 | accuracy=76.33±1.10 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_k16 | accuracy=76.00±1.44 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_k32 | accuracy=76.07±1.17 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_k4 | accuracy=76.13±1.45 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_k8 | accuracy=76.13±1.45 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_lam0.0 | accuracy=76.07±1.17 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_lam0.25 | accuracy=76.07±0.99 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_lam0.5 | accuracy=76.13±1.45 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_lam1.0 | accuracy=76.07±1.33 | 3 | 500 | parse_fail_rate=0.0±0.0 |
+| ground_gx23_lam2.0 | accuracy=76.13±1.10 | 3 | 500 | parse_fail_rate=0.0±0.0 |
 | ground_k16 | accuracy=78.20±0.00 | 1 | 500 | parse_fail_rate=0.0±0.0 |
 | ground_k32 | accuracy=78.40±0.00 | 1 | 500 | parse_fail_rate=0.0±0.0 |
 | ground_k4 | accuracy=78.40±0.00 | 1 | 500 | parse_fail_rate=0.0±0.0 |

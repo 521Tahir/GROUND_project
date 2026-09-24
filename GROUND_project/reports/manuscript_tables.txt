@@ -163,17 +163,17 @@ full, 5-seed         0.954  43.7±1.9(5)  99.1±0.8(5)   87.7±2.3(5)  60.1±1.1
 TABLE X. Inference-time hyperparameter sweeps on DEV (gqa_dev n=500 / captions dev n=200; GROUND-X v2.3, seeds 0-2; deployed value marked *). Never tuned on test.
   [GROUND-X v2.3 (gx23_s0-2)]
   λ (AGCA gate) — GQA-dev accuracy:
-    λ=0.0             TBD
-    λ=0.25            TBD
-    λ=0.5             TBD *
-    λ=1.0             TBD
-    λ=2.0             TBD
+    λ=0.0     76.1±1.2(3)
+    λ=0.25    76.1±1.0(3)
+    λ=0.5     76.1±1.4(3) *
+    λ=1.0     76.1±1.3(3)
+    λ=2.0     76.1±1.1(3)
   router top-k — GQA-dev accuracy:
-    k=1                TBD
-    k=4                TBD
-    k=8                TBD *
-    k=16               TBD
-    k=32               TBD
+    k=1        76.3±1.1(3)
+    k=4        76.1±1.4(3)
+    k=8        76.1±1.4(3) *
+    k=16       76.0±1.4(3)
+    k=32       76.1±1.2(3)
   CRD β₀ — OCR-in / OVC (captions dev n=200):
     β₀=1.0            TBD         TBD
     β₀=2.0            TBD         TBD
