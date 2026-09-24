@@ -1085,3 +1085,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   ablation toggles one component on the benchmark it acts on) and the random control's
   CHAIR/GQA/MMMU, which were never planned (the control targets existence QA and
   certification) — captions will say so.
+- 05:25 Table X had been a v2-era DEV sweep on e07_no_lora_s0 (legacy). Queued the E10
+  inference-time sweeps on the deployed gx23_s0–2 (DEV only: λ ×5 and top-k ×5 on gqa_dev
+  n=500; β₀ ×4 on captions dev n=200; 42 cells, P2). Renderer: Table X = v2.3 block + legacy
+  reference block; Table V prints n/a (not TBD) for ECE/Brier where the caption already says
+  the method has no first-token letter distribution (post-hoc added to that list).

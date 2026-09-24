@@ -216,7 +216,7 @@ def table_v():
             ("captions", "ovc_in", "OVC ↓", 1)]
     print("TABLE V. Ontology consistency, certification, calibration. "
           "ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token "
-          "letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG, "
+          "letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG/post-hoc, "
           "whose decoding or retrieval defines no single first-token distribution; "
           "CCR_assert = assertion-level certified rate (ADR-005), defined for "
           "GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).")
@@ -233,8 +233,11 @@ def table_v():
                 row += f"{(c if c != 'TBD' else fmt(key, bench, 'ccr', sc)):>13s}"  # legacy certify: generation CCR
             else:
                 row += f"{fmt(key, bench, k, sc):>13s}"
-        row += f"{_calib_cell(key, 'ece'):>15s}"
-        row += f"{_calib_cell(key, 'brier'):>15s}"
+        if key in ("vcd", "opera", "mrmkg", "kg_rag", "posthoc_verifier"):
+            row += f"{'n/a':>15s}{'n/a':>15s}"      # no first-token letter distribution (caption)
+        else:
+            row += f"{_calib_cell(key, 'ece'):>15s}"
+            row += f"{_calib_cell(key, 'brier'):>15s}"
         cf = (fmt(key, "conceptf1", "concept_f1", 100)
               if key in GROUND_KEYS else "n/a")
         row += f"{cf:>15s}"
@@ -403,21 +406,28 @@ def table_ix():
 
 
 def table_x():
-    print("TABLE X. Hyperparameter sweeps (gqa_dev n=500 / captions n=200, "
-          "3 seeds; deployed value marked *).")
-    print("  λ (ontology gate) — GQA-dev accuracy:")
-    for v in ("0.0", "0.25", "0.5", "1.0", "2.0"):
-        star = " *" if v == "0.5" else ""
-        print(f"    λ={v:5s}{fmt(f'ground_lam{v}', 'gqa_dev', 'accuracy'):>14s}{star}")
-    print("  router top-k — GQA-dev accuracy:")
-    for v in ("1", "4", "8", "16", "32"):
-        star = " *" if v == "8" else ""
-        print(f"    k={v:6s}{fmt(f'ground_k{v}', 'gqa_dev', 'accuracy'):>14s}{star}")
-    print("  CRD β₀ — OCR-in / OVC (captions n=200):")
-    for v in ("1.0", "2.0", "4.0", "8.0"):
-        star = " *" if v == "4.0" else ""
-        print(f"    β₀={v:5s}{fmt(f'ground_b0{v}', 'captions', 'ocr_in'):>13s}"
-              f"{fmt(f'ground_b0{v}', 'captions', 'ovc_in', 1):>12s}{star}")
+    # 2026-09-24: sweeps on the deployed GROUND-X v2.3 checkpoints (gx23_s0-2, DEV only,
+    # exp E10, keys ground_gx23_*); the earlier v2-era sweep (e07_no_lora_s0, keys
+    # ground_*) is shown as a reference block while any v2.3 cell is still TBD.
+    print("TABLE X. Inference-time hyperparameter sweeps on DEV (gqa_dev n=500 / captions "
+          "dev n=200; GROUND-X v2.3, seeds 0-2; deployed value marked *). Never tuned on test.")
+    def block(prefix, label):
+        print(f"  [{label}]")
+        print("  λ (AGCA gate) — GQA-dev accuracy:")
+        for v in ("0.0", "0.25", "0.5", "1.0", "2.0"):
+            star = " *" if v == "0.5" else ""
+            print(f"    λ={v:5s}{fmt(f'{prefix}lam{v}', 'gqa_dev', 'accuracy'):>14s}{star}")
+        print("  router top-k — GQA-dev accuracy:")
+        for v in ("1", "4", "8", "16", "32"):
+            star = " *" if v == "8" else ""
+            print(f"    k={v:6s}{fmt(f'{prefix}k{v}', 'gqa_dev', 'accuracy'):>14s}{star}")
+        print("  CRD β₀ — OCR-in / OVC (captions dev n=200):")
+        for v in ("1.0", "2.0", "4.0", "8.0"):
+            star = " *" if v == "4.0" else ""
+            print(f"    β₀={v:5s}{fmt(f'{prefix}b0{v}', 'captions', 'ocr_in'):>13s}"
+                  f"{fmt(f'{prefix}b0{v}', 'captions', 'ovc_in', 1):>12s}{star}")
+    block("ground_gx23_", "GROUND-X v2.3 (gx23_s0-2)")
+    block("ground_", "legacy v2 random-router sweep (e07_no_lora_s0), reference only")
 
 
 def table_xi():
