@@ -1090,3 +1090,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   n=500; β₀ ×4 on captions dev n=200; 42 cells, P2). Renderer: Table X = v2.3 block + legacy
   reference block; Table V prints n/a (not TBD) for ECE/Brier where the caption already says
   the method has no first-token letter distribution (post-hoc added to that list).
+- 05:30 State at end of the experiment sweep: Tables III, IV, V, VI, VII, VIII, IX, XI, XII
+  complete from JSON (17 tables rendered); Table X (DEV sweeps on the deployed checkpoints)
+  landing (42 cells queued). verify 0 errors; RESULTS.md, Figs 4–10, REPRODUCE, register in
+  sync. Open for the write-up: Table VII ablation rows deliberately cover only the benchmark
+  each component acts on (caption); the random control has no CHAIR/GQA/MMMU cells by design.
+  InternVL2.5 generality not run (separate environment) — stated as such in Table VI.
