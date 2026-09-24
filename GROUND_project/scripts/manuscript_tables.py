@@ -326,7 +326,7 @@ def table_viii():
     print("TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + "
           "downstream (seed 0, stage-2 retrained per variant).")
     hdr = (f"{'Geometric variant':24s}{'POPE-adv F1':>13s}{'GQA':>12s}"
-           f"{'MuSLR':>12s}{'OCR-held ↑':>12s}{'fidelity ↑':>11s}"
+           f"{'MuSLR':>12s}{'OCR-held ↑':>12s}{'CCR_assert':>12s}{'fidelity ↑':>11s}"
            f"{'gate':>6s}")
     print(hdr); print("-" * len(hdr))
     # v2.3 (2026-09-21): stage-1 variants on the v2.3c T-Box, prefix e08v23_*
@@ -361,6 +361,7 @@ def table_viii():
               f"{cell('gqa', 'accuracy'):>12s}"
               f"{cell('muslr', 'accuracy'):>12s}"
               f"{cell('captions', 'ocr_held'):>12s}"
+              f"{cell('certify', 'ccr_assertion'):>12s}"
               f"{fid:>11s}{gate:>6s}")
 
 
@@ -369,7 +370,7 @@ def table_ix():
           "downstream, seed 0).")
     hdr = (f"{'T-Box variant':16s}{'fidelity':>10s}{'OCR-in':>13s}"
            f"{'OCR-held':>13s}{'POPE-adv F1':>14s}{'GQA':>13s}"
-           f"{'MMMU':>13s}")
+           f"{'MMMU':>13s}{'CCR_assert':>12s}")
     print(hdr); print("-" * len(hdr))
     CK = Path(os.environ.get("GROUND_CKPT",
                              "/ceph_data/tahirahmad/GROUND_v2/checkpoints"))
@@ -383,7 +384,8 @@ def table_ix():
                f"{fmt(m, 'captions', 'ocr_held'):>13s}"
                f"{fmt(m, 'pope', 'f1_adversarial'):>14s}"
                f"{fmt(m, 'gqa', 'accuracy'):>13s}"
-               f"{fmt(m, 'mmmu', 'accuracy'):>13s}")
+               f"{fmt(m, 'mmmu', 'accuracy'):>13s}"
+               f"{fmt(m, 'certify', 'ccr_assertion'):>12s}")
         print(row)
     # full row = the deployed v2.3 geometry + GROUND-X v2.3 (same keys as
     # Table VIII); the legacy geometry_s0 / ground_no_lora pairing was stale
@@ -396,7 +398,8 @@ def table_ix():
               f"{fmt('ground_gx23', 'captions', 'ocr_held', seed=sd):>13s}"
               f"{fmt('ground_gx23', 'pope', 'f1_adversarial', seed=sd):>14s}"
               f"{fmt('ground_gx23', 'gqa', 'accuracy', seed=sd):>13s}"
-              f"{fmt('ground_gx23', 'mmmu', 'accuracy', seed=sd):>13s}")
+              f"{fmt('ground_gx23', 'mmmu', 'accuracy', seed=sd):>13s}"
+              f"{fmt('ground_gx23', 'certify', 'ccr_assertion', seed=sd):>12s}")
 
 
 def table_x():

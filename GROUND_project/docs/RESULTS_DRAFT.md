@@ -56,6 +56,32 @@ LLaVA-1.5 is within seed noise on every metric, consistent with a weaker lens (A
 .95 on Qwen) and a language prior that the DEV-optimal fusion trusts more (a = 0.71 vs 0.54).
 
 
+## 5.7 Geometry and ontology variants (Tables VIII–IX; stage-1 at 3 seeds, downstream at seed 0, stage-2 retrained per variant)
+
+*Geometry (Table VIII).* Three of the five geometric variants cannot pass the fidelity gate
+on any seed and therefore receive no stage 2: boxes alone (0.784; roles untrained), cones
+alone (0.310; the gate measures box containment, which cones do not model), and the v1
+product-form disjointness loss, which overflows to NaN at the first step in d = 128 (fidelity
+0.000) — the defect that motivated rule R6 reproduced as a table row. The two variants that
+pass (single space, no cones; fixed curvature) reach the same fidelity as the full geometry
+(0.957 on every seed, because fidelity is a box-only measure) and, once retrained, the same
+downstream numbers as the full model at the same seed: POPE-adv F1 85.6 / 85.9 vs 85.6, GQA
+57.9 / 57.7 vs 58.1, MuSLR 59.2 / 59.2 vs 59.0, certification 1.8% / 1.9% vs 1.9%. Neither
+cones nor learned curvature contribute to the reported results; we say so rather than claim
+otherwise.
+
+*Coverage and corruption (Table IX).* Ontology coverage is load-bearing: with 25%, 50% and
+75% of the T-Box, POPE-adv F1 at seed 0 is 82.9, 81.4 and 85.1 against 85.6 for the full
+T-Box, in-vocabulary consistency (OCR-in) drops from 43.4 to 33.8 at 25% coverage, and
+certification collapses (0.0%, 0.1%, 1.8% vs 1.9%); GQA and MMMU move by at most 0.5 pp.
+Axiom corruption (10% / 20% of axioms rewritten) leaves POPE-adv F1 at 86.0 / 85.8 and
+reasoning unchanged, but *raises* the certification rate to 4.5% and 12.5%. This is the
+expected and important property of the certificate: it certifies consistency with the
+T-Box it is given, so a corrupted T-Box hands out more certificates, not fewer. Certification
+rate is therefore meaningful only together with the ontology-quality audit (§5.1 of the
+ontology section), and we report it as such. The remaining OCR columns for four variants are
+being filled from the caption cells now running.
+
 ## 6 Discussion
 
 *Where the gain comes from.* The measured gains are on existence claims (POPE, AMBER

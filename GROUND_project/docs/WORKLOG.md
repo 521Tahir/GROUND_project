@@ -1069,3 +1069,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   come from the symbolic path (lens + T-Box logic + fusion); the compiled geometry is the
   certification substrate only. Written into RESULTS_DRAFT §5.5 as measured (R4);
   `reports/stats/e07/real_vs_random_*.json`. 10 downstream cells running on 4 cards.
+- 03:15 Tables VIII/IX (seed 0, paired with the full model at seed 0; CCR column added):
+  single_space / fixed_curvature = full on every downstream metric (POPE-adv 85.6/85.9 vs
+  85.6; CCR 1.8/1.9 vs 1.9) → cones and learned curvature inert; box_only/cone_only/v1 fail
+  the gate on all seeds. Coverage cov25/50/75: POPE-adv 82.9/81.4/85.1, OCR-in 33.8 at cov25,
+  CCR 0.0/0.1/1.8 → coverage load-bearing. Corruption cor10/cor20: POPE-adv 86.0/85.8 (≈full)
+  but CCR 4.5%/12.5% — the certificate certifies consistency with the given T-Box, so
+  corruption inflates it; written as a soundness caveat (RESULTS_DRAFT §5.7). Caption cells
+  for 4 variants + random AMBER s4 still running.

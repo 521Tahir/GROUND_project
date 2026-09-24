@@ -137,27 +137,27 @@ random (pre-v4.2.0)                         87.4±2.5(5)  35.2±3.3(5)  61.4±0.
 
 ====================================================================================================
 TABLE VIII. Geometry ablation: stage-1 fidelity (multi-seed) + downstream (seed 0, stage-2 retrained per variant).
-Geometric variant         POPE-adv F1         GQA       MuSLR  OCR-held ↑ fidelity ↑  gate
-------------------------------------------------------------------------------------------
-full (v2.3, seed 0)       85.6±0.0(1) 58.1±0.0(1) 59.0±0.0(1)100.0±0.0(1)   0.957(5)  True
-full (v2.3, 5-seed mean)  87.7±2.3(5) 60.1±1.1(5) 58.8±0.3(5) 99.1±0.8(5)   0.957(5)  True
-box only                         gate        gate        gate        gate   0.784(3) False
-cone only                        gate        gate        gate        gate   0.310(3) False
-single space (no cones)   85.6±0.0(1) 57.9±0.0(1) 59.2±0.0(1) 99.4±0.0(1)   0.957(3)  True
-fixed curvature                   TBD         TBD         TBD         TBD   0.957(3)  True
-v1 product-form l_disj           gate        gate        gate        gate   0.000(3) False
+Geometric variant         POPE-adv F1         GQA       MuSLR  OCR-held ↑  CCR_assert fidelity ↑  gate
+------------------------------------------------------------------------------------------------------
+full (v2.3, seed 0)       85.6±0.0(1) 58.1±0.0(1) 59.0±0.0(1)100.0±0.0(1)  1.9±0.0(1)   0.957(5)  True
+full (v2.3, 5-seed mean)  87.7±2.3(5) 60.1±1.1(5) 58.8±0.3(5) 99.1±0.8(5)  1.9±0.6(5)   0.957(5)  True
+box only                         gate        gate        gate        gate        gate   0.784(3) False
+cone only                        gate        gate        gate        gate        gate   0.310(3) False
+single space (no cones)   85.6±0.0(1) 57.9±0.0(1) 59.2±0.0(1) 99.4±0.0(1)  1.8±0.0(1)   0.957(3)  True
+fixed curvature           85.9±0.0(1) 57.7±0.0(1) 59.2±0.0(1)         TBD  1.9±0.0(1)   0.957(3)  True
+v1 product-form l_disj           gate        gate        gate        gate        gate   0.000(3) False
 
 ====================================================================================================
 TABLE IX. Ontology coverage / corruption (stage-1 fidelity + downstream, seed 0).
-T-Box variant     fidelity       OCR-in     OCR-held   POPE-adv F1          GQA         MMMU
---------------------------------------------------------------------------------------------
-cov25                0.999  33.8±0.0(1)  99.4±0.0(1)   82.9±0.0(1)  57.9±0.0(1)  52.7±0.0(1)
-cov50                0.992          TBD          TBD           TBD          TBD          TBD
-cov75                0.979          TBD          TBD           TBD          TBD          TBD
-cor10                0.960          TBD          TBD           TBD          TBD          TBD
-cor20                0.957          TBD          TBD           TBD          TBD          TBD
-full, seed 0         0.954  43.4±0.0(1) 100.0±0.0(1)   85.6±0.0(1)  58.1±0.0(1)  53.4±0.0(1)
-full, 5-seed         0.954  43.7±1.9(5)  99.1±0.8(5)   87.7±2.3(5)  60.1±1.1(5)  53.0±0.3(5)
+T-Box variant     fidelity       OCR-in     OCR-held   POPE-adv F1          GQA         MMMU  CCR_assert
+--------------------------------------------------------------------------------------------------------
+cov25                0.999  33.8±0.0(1)  99.4±0.0(1)   82.9±0.0(1)  57.9±0.0(1)  52.7±0.0(1)  0.0±0.0(1)
+cov50                0.992          TBD          TBD   81.4±0.0(1)  57.6±0.0(1)  52.8±0.0(1)  0.1±0.0(1)
+cov75                0.979          TBD          TBD   85.1±0.0(1)  57.9±0.0(1)  53.0±0.0(1)  1.8±0.0(1)
+cor10                0.960          TBD          TBD   86.0±0.0(1)  57.7±0.0(1)  53.0±0.0(1)  4.5±0.0(1)
+cor20                0.957          TBD          TBD   85.8±0.0(1)  57.7±0.0(1)  52.7±0.0(1) 12.5±0.0(1)
+full, seed 0         0.954  43.4±0.0(1) 100.0±0.0(1)   85.6±0.0(1)  58.1±0.0(1)  53.4±0.0(1)  1.9±0.0(1)
+full, 5-seed         0.954  43.7±1.9(5)  99.1±0.8(5)   87.7±2.3(5)  60.1±1.1(5)  53.0±0.3(5)  1.9±0.6(5)
 
 ====================================================================================================
 TABLE X. Hyperparameter sweeps (gqa_dev n=500 / captions n=200, 3 seeds; deployed value marked *).
