@@ -1115,3 +1115,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - 11:35 The 18 E15 router-mode cells on gx23 all aborted on the R6 guard: the E15 `_Shim`
   replacing `omp.router` exposed no `anchor` (the evidence lens reads `router.anchor`;
   AGCA reads `last_route_p`). Shim now forwards both from the real router; cells re-queued.
+- 14:15 **Table XV on the deployed model** (3 seeds): learned / oracle / random router →
+  POPE-adv 86.9 / 86.9 / 87.1, GQA 59.8 / 59.7 / 59.8, CHAIR_s 32.7 / 32.7 / 32.5 — router
+  mode is inert at inference (claim path and S-CRD do not read it). Written into §5.5.
+  Queue empty; register: every P0 experiment DONE; E16 blocked on annotators; E18/E19 manual
+  or optional; InternVL2.5 not run. Memory files updated (project_ground, ground-working-rules).

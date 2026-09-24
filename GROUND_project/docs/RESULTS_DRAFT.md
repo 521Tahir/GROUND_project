@@ -173,7 +173,12 @@ adversarial F1 from 87.7 to 85.7 (three seeds), and AMBER F1 from 88.9 to 87.2 �
 POPE/AMBER margin over the shuffled control is the claim path. Switching pullback steering on
 (89.3 / 88.0) or axiom-gated attention off (89.1 / 87.0) changes nothing beyond seed noise;
 at inference the claim path is the active component and the two steering modules are inert
-on these benchmarks (their cost is now correspondingly small, §5.4). Removing the span-level
+on these benchmarks (their cost is now correspondingly small, §5.4). The router-quality
+probe (Table XV) says the same thing from the other side: feeding the OMP router gold
+concepts or random concepts at inference changes POPE-adv F1 (86.9 / 86.9 / 87.1), GQA
+(59.8 / 59.7 / 59.8) and CHAIR_s (32.7 / 32.7 / 32.5) by less than seed noise, because
+existence answers are decided by the lens-based claim path and captions by S-CRD over the
+image ABox, neither of which reads the router. Removing the span-level
 S-CRD raises CHAIR_s from 32.4 to 33.9 (three seeds), so the caption-side brake carries a
 small but consistent share of the CHAIR result. The shuffled-ontology CHAIR cells and the
 random-geometry control are running.
