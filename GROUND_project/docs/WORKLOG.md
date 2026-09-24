@@ -1055,3 +1055,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   the certificate alone needs — consistent with POES/AGCA (the geometry-using modules)
   being inert on POPE. Must be stated this way in Results/Discussion (R4).
 - 13:35 GPUs 5–8 clear of foreign tenants; the five stage-2 retrains released to the queue (start as cards empty).
+
+## Session 2026-09-24 (/goal continued: E08/E09 downstream, controls, final tables)
+- 01:35 Found on resume: queue daemon and the E08/E09 chain had died with the previous session
+  (2026-09-22 ~14:00). All 7 stage-2 retrains had finished; no downstream cells were submitted
+  for fixed_curvature / cov50 / cov75 / cor10 / cor20; GPUs 5–8 idle. Random control 19/20
+  (AMBER s4 OOM'd 09-23 10:49 under a foreign tenant). Restarted the daemon; submitted the
+  30 downstream cells (POPE/GQA/certify P1, MuSLR/MMMU/captions P2; same frozen envs as the
+  chain used); re-queued C7Rad4.
