@@ -1101,3 +1101,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   No P0 experiment remains TODO/RUNNING. Next: manuscript assembly from
   `reports/manuscript_tables.txt` + `docs/RESULTS_DRAFT.md`; InternVL2.5 generality stays
   "not run" unless a separate environment is provisioned.
+- 10:55 Table X final (β₀ rows needed the `_dev` method key the captions harness writes for
+  --split dev): λ 76.1 at every value, top-k 76.0–76.3, β₀ OCR-in 40.7–41.3 / OVC 1.1 /
+  CHAIR_s 32.8–33.7 (3 seeds each) — all three inference-time knobs flat within seed noise.
+  Register E10 text corrected to the measured result (an earlier draft line claimed a β₀
+  effect before the cells were read; removed).

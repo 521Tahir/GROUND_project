@@ -421,11 +421,16 @@ def table_x():
         for v in ("1", "4", "8", "16", "32"):
             star = " *" if v == "8" else ""
             print(f"    k={v:6s}{fmt(f'{prefix}k{v}', 'gqa_dev', 'accuracy'):>14s}{star}")
-        print("  CRD β₀ — OCR-in / OVC (captions dev n=200):")
+        print("  CRD β₀ — OCR-in / OVC / CHAIR_s (captions dev n=200):")
+        # v2.3 cells ran with --split dev: the captions harness records the method
+        # as <name>_dev and the dir as <name>_dev_captions_*
+        suf = "_dev" if prefix == "ground_gx23_" else ""
         for v in ("1.0", "2.0", "4.0", "8.0"):
             star = " *" if v == "4.0" else ""
-            print(f"    β₀={v:5s}{fmt(f'{prefix}b0{v}', 'captions', 'ocr_in'):>13s}"
-                  f"{fmt(f'{prefix}b0{v}', 'captions', 'ovc_in', 1):>12s}{star}")
+            k = f"{prefix}b0{v}{suf}"
+            print(f"    β₀={v:5s}{fmt(k, 'captions', 'ocr_in'):>13s}"
+                  f"{fmt(k, 'captions', 'ovc_in', 1):>12s}"
+                  f"{fmt(k, 'captions', 'chair_s'):>13s}{star}")
     block("ground_gx23_", "GROUND-X v2.3 (gx23_s0-2)")
     block("ground_", "legacy v2 random-router sweep (e07_no_lora_s0), reference only")
 
