@@ -62,9 +62,13 @@ LLaVA-1.5 is within seed noise on every metric, consistent with a weaker lens (A
 existence, MMHal) and are produced by the image ABox: a zero-shot lexical lens on layer 27
 labels visual cells with ontology concepts, the T-Box lifts and constrains those labels, and a
 DEV-fitted logistic rule fuses the resulting evidence with the LM's own yes/no margin
-(Eq. 23′). The consistently shuffled control (geometry and axioms permuted with one map)
-loses 1.3 pp presence accuracy and 1.5 pp CHAIR on DEV and certifies almost nothing, so the
-hierarchy is load-bearing where it acts; the pooled cell evidence, which is ontology-blind,
+(Eq. 23′). Two controls separate the ontology's two contributions (Table VII, 5 seeds).
+The consistently shuffled control (geometry and axioms permuted with one map, retrained)
+loses 1.6 pp POPE accuracy (CI [1.1, 2.1]), 1.6 AMBER F1 and 0.9 CHAIR_s, and certifies
+nothing: the T-Box logic is load-bearing where it acts. The random-geometry control (boxes and
+cones destroyed at load, logic kept) reproduces the full model's POPE answers question for
+question and also certifies nothing: the compiled geometry is the certification substrate and
+contributes no QA accuracy of its own. The pooled cell evidence, which is ontology-blind,
 carries the rest of the gain over the backbone. Steering (POES) and axiom-gated attention
 (AGCA) are inert at inference on the claim path and steering hurts captions; both are switched
 off in the deployed configuration and reported as such.
