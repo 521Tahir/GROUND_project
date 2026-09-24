@@ -159,7 +159,7 @@ The random-geometry control separates the two things the ontology contributes. I
 the compiled geometry at load time on the *real* checkpoint (boxes and cones re-randomised;
 the symbolic T-Box, the lexical lens and the fitted fusion untouched). On POPE its predictions
 are identical to the full model's on every question (5 seeds, 5,000 questions, 0 differing;
-accuracy 89.1 vs 89.1), AMBER F1 is 88.7 vs 88.9, and certification again collapses to 0.0%.
+accuracy 89.1 vs 89.1), AMBER F1 is 88.8 vs 88.9 (5 seeds), and certification again collapses to 0.0%.
 So the existence-QA margin over the shuffled control is carried entirely by the symbolic
 path — lexical evidence lens, T-Box logic in the ABox, claim fusion — and the compiled
 geometry is what the certificate, and only the certificate, needs. We state this plainly:
