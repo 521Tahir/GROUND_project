@@ -1112,3 +1112,6 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   captions) with the v2-era rows as a reference block. Register: E00/E13/E17/E20 DONE
   (AIS numbers from GXDEV_ground_gx23_s0_fused_ais_zebra_s0), E16 BLOCKED on annotators
   (pack ready), E18 (qualitative panel) and E19-crossdomain (P2) remain TODO.
+- 11:35 The 18 E15 router-mode cells on gx23 all aborted on the R6 guard: the E15 `_Shim`
+  replacing `omp.router` exposed no `anchor` (the evidence lens reads `router.anchor`;
+  AGCA reads `last_route_p`). Shim now forwards both from the real router; cells re-queued.

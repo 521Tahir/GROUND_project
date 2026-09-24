@@ -1057,6 +1057,17 @@ class GroundEval:
             outer = self
 
             class _Shim(torch.nn.Module):
+                # 2026-09-24: the evidence lens and AGCA read router.anchor /
+                # router.last_route_p — forward them from the real router
+                # (the shim only rewrites the routed ids)
+                @property
+                def anchor(self):
+                    return real_router.anchor
+
+                @property
+                def last_route_p(self):
+                    return getattr(real_router, "last_route_p", None)
+
                 def forward(self, h):
                     ids, w = real_router(h)
                     if mode == "random":
