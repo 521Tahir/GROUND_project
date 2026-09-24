@@ -46,11 +46,16 @@ def main():
             for model in sorted(runs[exp][bench]):
                 rs = runs[exp][bench][model]
                 # primary metric: accuracy where present, else chair_s
+                # 2026-09-24: metrics may hold nested dicts (profiles, diag
+                # JSON); the primary metric is the first NUMERIC key
+                num = [k for k, v in sorted(rs[0]["metrics"].items())
+                       if isinstance(v, (int, float)) and not isinstance(v, bool)]
                 pkey = "accuracy" if "accuracy" in rs[0]["metrics"] else \
                     "chair_s" if "chair_s" in rs[0]["metrics"] else \
-                    sorted(rs[0]["metrics"])[0]
+                    (num[0] if num else None)
                 accs = [r["metrics"][pkey] for r in rs
-                        if pkey in r["metrics"]]
+                        if pkey in r["metrics"]
+                        and isinstance(r["metrics"][pkey], (int, float))] if pkey else []
                 mu, sd, k = stats(accs)
                 extras = []
                 for key in ("f1_adversarial", "f1_popular", "f1_random",
