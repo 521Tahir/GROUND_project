@@ -517,16 +517,29 @@ def table_xiv():
 
 
 def table_xv():
-    print("TABLE XV. Router quality (POPE-adv F1 / GQA acc, 3 seeds).")
-    hdr = f"{'Router':22s}{'POPE-adv F1':>14s}{'GQA':>12s}"
+    # 2026-09-24: router-quality modes on the deployed GROUND-X v2.3 checkpoints
+    # (gx23_s0-2; learned = the deployed E19 cells, oracle/random = GROUND_ROUTER_MODE
+    # at inference, exp E15). The v2-era rows (e07_no_lora) are a reference block.
+    print("TABLE XV. Router quality (POPE-adv F1 / GQA acc / CHAIR_s; GROUND-X v2.3, seeds 0-2; "
+          "oracle = gold concepts fed to the router, random = random concepts).")
+    hdr = f"{'Router':28s}{'POPE-adv F1':>13s}{'GQA':>12s}{'CHAIR_s ↓':>12s}"
     print(hdr); print("-" * len(hdr))
-    for label, m in [("learned (deployed)", "ground_router_learned"),
-                     ("oracle concepts", "ground_router_oracle"),
-                     ("random concepts", "ground_router_random")]:
-        print(f"{label:22s}"
-              f"{fmt(m, 'pope', 'f1_adversarial'):>14s}"
-              f"{fmt(m, 'gqa', 'accuracy'):>12s}")
-
+    def seeds012(m, b, k):
+        v = [x for sd in (0, 1, 2) for x in cells(m, b, k, seed=sd)]
+        if not v: return "TBD"
+        sdv = st.stdev(v) * 100 if len(v) > 1 else 0.0
+        return f"{st.mean(v)*100:.1f}±{sdv:.1f}({len(v)})"
+    for label, m in [("learned (deployed)", "ground_gx23"),
+                     ("oracle concepts", "ground_gx23_router_oracle"),
+                     ("random concepts", "ground_gx23_router_random")]:
+        print(f"{label:28s}{seeds012(m, 'pope', 'f1_adversarial'):>13s}"
+              f"{seeds012(m, 'gqa', 'accuracy'):>12s}{seeds012(m, 'captions', 'chair_s'):>12s}")
+    print("-" * len(hdr) + "\n(legacy v2 random-router checkpoint rows, reference only)")
+    for label, m in [("learned (v2)", "ground_router_learned"),
+                     ("oracle concepts (v2)", "ground_router_oracle"),
+                     ("random concepts (v2)", "ground_router_random")]:
+        print(f"{label:28s}{fmt(m, 'pope', 'f1_adversarial'):>13s}"
+              f"{fmt(m, 'gqa', 'accuracy'):>12s}{fmt(m, 'captions', 'chair_s'):>12s}")
 
 def table_xiii():
     print("TABLE XIII. GROUND vs Qwen2.5-VL-7B backbone (paired bootstrap "

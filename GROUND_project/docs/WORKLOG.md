@@ -1106,3 +1106,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   CHAIR_s 32.8–33.7 (3 seeds each) — all three inference-time knobs flat within seed noise.
   Register E10 text corrected to the measured result (an earlier draft line claimed a β₀
   effect before the cells were read; removed).
+- 11:20 Tables XIV/XV were still on legacy keys: Table XIV (MuSLR by depth) now reads the
+  GROUND-X v2.3 MuSLR cells (E19, 5 seeds); Table XV rewritten as a v2.3 block (learned =
+  deployed cells; oracle/random router modes on gx23_s0–2 queued: 18 cells, POPE/GQA/
+  captions) with the v2-era rows as a reference block. Register: E00/E13/E17/E20 DONE
+  (AIS numbers from GXDEV_ground_gx23_s0_fused_ais_zebra_s0), E16 BLOCKED on annotators
+  (pack ready), E18 (qualitative panel) and E19-crossdomain (P2) remain TODO.
