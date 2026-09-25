@@ -1153,3 +1153,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   SLAKE backbone 53.0, best = OPERA 54.4. GROUND-X with its GENERAL T-Box (5 seeds):
   VQA-RAD 55.3±0.5, SLAKE 52.4±0.2 — slightly BELOW the backbone (out-of-domain ontology +
   COCO-fitted fusion hurts). Medical-T-Box rows wait on stage 2 (5 seeds, ~5 h).
+- 09:30 Medical fusion fit (DEV n=840, λ=1): LM-only acc .777 / F1 .822; fused acc .777 / F1 .804;
+  evidence-only .763; weights (a, b, c) = (1.092, 0.378, −0.205) → the DEV-optimal rule leans
+  on the LM; expect GROUND-med ≈ backbone. One eval (VQA-RAD s1) hit EOFError: the chain saw
+  gxmed_s1/ground_modules.pt mid-write. Relocated/re-queued; chain now also requires the
+  stage-2 queue job to be DONE before submitting evals.

@@ -46,7 +46,8 @@ done_s=""
 while true; do
   for s in 0 1 2 3 4; do
     case " $done_s " in *" $s "*) continue;; esac
-    if [ -f $GROUND_CKPT/gxmed_s$s/ground_modules.pt ]; then
+    # the trainer's queue job must be DONE (a present file can still be mid-write: EOFError 09-25)
+    if [ -f $GROUND_CKPT/gxmed_s$s/ground_modules.pt ] && ls $Q/done/XDs2med${s}_* >/dev/null 2>&1; then
       for b in vqa_rad slake; do sub XDg${b}$s "$A python -m ground.eval.harness --model ground:$GROUND_CKPT/gxmed_s$s --method-name ground_med --benchmark $b --seed $s --exp E23" $s P1; done
       done_s="$done_s $s"; log "GROUND evals submitted for seed $s"
     elif ls $Q/failed/XDs2med${s}_* >/dev/null 2>&1; then done_s="$done_s $s"; log "seed $s stage-2 FAILED — needs diagnosis"; fi
