@@ -1137,3 +1137,13 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   layer sweep, stage 2 on the general mixture — no in-domain training, DEV fusion refit);
   results exp E23. Baselines greedy on full test sets → seed 0 only. Extra row: deployed
   GROUND-X with its general T-Box on the medical tests (isolates the domain ontology).
+- 06:15 Medical lens DEV AUC came out 0.50 / 0.63 / 0.57 (L20/24/27) vs 0.95 on COCO.
+  Cause: the first DEV split used SLAKE detection labels as positives and same-body-site labels
+  as negatives, but SLAKE detections are not exhaustive — 16% of negatives were organs labelled
+  on ≥25% of same-site images (e.g. liver on abdominal CT). Chain stopped before the fusion fit.
+  DEV rebuilt from SLAKE train/val human-answered existence questions (795) + clean VQA-RAD
+  rows (45): 840 true-labelled queries, 37 concepts. Old DEV and lens outputs set aside
+  (`grounding_med/_superseded_detlabels/`, `checkpoints/_superseded_medlens_detlabels/`).
+  Stage 2 unaffected (does not read the lens). Also: the claim path fires on 159/1,061 SLAKE
+  test questions (15%); the rest are answered by the LM as the backbone answers them, which
+  bounds GROUND's possible margin on Table XVII.

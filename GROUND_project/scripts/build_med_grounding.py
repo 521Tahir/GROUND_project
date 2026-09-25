@@ -32,30 +32,32 @@ def norm(s):
 
 
 rows = []
-# -- SLAKE train + validation ----------------------------------------------------
-meta = {}
+# -- SLAKE train + validation: human-answered existence questions ------------------
+# 2026-09-25 v2: the first version used detection labels as positives and labels from
+# other images of the same body site as negatives. SLAKE detections are not exhaustive
+# (an abdominal CT labelled "small bowel" usually also shows the liver), so those
+# negatives were often present and the lens DEV AUC read 0.50–0.63. Rows now come from
+# SLAKE's own yes/no existence questions: true labels, the test's question type.
+pats = [r"^does the (?:picture|image) contain (?:a |an |any )?(.+?)\??$",
+        r"^(?:is|are) there (?:a |an |any )?(.+?)(?: in (?:the|this) (?:picture|image).*)?\??$",
+        r"^is (?:a |an |the )?(.+?) (?:present|visible|included|shown) in (?:the|this) (?:picture|image)\??$"]
+n_slake = 0
 for split in ("train", "validation"):
     for r in json.load(open(M / "slake" / f"{split}.json")):
-        meta.setdefault(r["img_name"].split("/")[0], (r["img_name"], r.get("location", "")))
+        if r.get("q_lang") != "en" or norm(r["answer"]) not in ("yes", "no"):
+            continue
+        q = norm(r["question"]); hit = None
+        for p_ in pats:
+            m = re.match(p_, q)
+            if m:
+                hit = m.group(1).strip(); break
+        if not hit or hit not in c2i:
+            continue
+        rows.append({"image_id": f"slake/{r['img_name'].split('/')[0]}",
+                     "path": str(M / "slake" / "imgs" / r["img_name"]), "cid": c2i[hit],
+                     "concept": hit, "gold": int(norm(r["answer"]) == "yes"), "src": "slake_q"})
+        n_slake += 1
 labels = {}
-for im, (name, loc) in meta.items():
-    p = M / "slake" / "imgs" / im / "detection.json"
-    if p.exists():
-        labs = {norm(k) for o in json.load(open(p)) for k in o}
-        labs = {l for l in labs if l in c2i}
-        if labs:
-            labels[im] = (name, loc, labs)
-by_loc = collections.defaultdict(set)
-for im, (_, loc, labs) in labels.items():
-    by_loc[loc] |= labs
-for im, (name, loc, labs) in sorted(labels.items()):
-    path = str(M / "slake" / "imgs" / name)
-    pos = sorted(labs)
-    pool = sorted(by_loc[loc] - labs) or sorted(set(c for v in by_loc.values() for c in v) - labs)
-    neg = rng.sample(pool, min(len(pos), len(pool)))
-    for c, g in [(c, 1) for c in pos] + [(c, 0) for c in neg]:
-        rows.append({"image_id": f"slake/{im}", "path": path, "cid": c2i[c],
-                     "concept": c, "gold": g, "src": "slake"})
 
 # -- VQA-RAD train, images absent from test ----------------------------------------
 import pandas as pd
@@ -87,7 +89,7 @@ rng.shuffle(rows)
 with open(out / "dev_presence.jsonl", "w") as f:
     for r in rows:
         f.write(json.dumps(r) + "\n")
-s = {"n": len(rows), "pos": sum(r["gold"] for r in rows), "slake_images": len(labels),
+s = {"n": len(rows), "pos": sum(r["gold"] for r in rows), "slake_question_rows": n_slake,
      "vqa_rad_rows": n_rad, "concepts": len({r["cid"] for r in rows})}
 json.dump(s, open(out / "build_summary.json", "w"), indent=1)
 print(json.dumps(s, indent=1))
