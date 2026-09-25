@@ -1147,3 +1147,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   Stage 2 unaffected (does not read the lens). Also: the claim path fires on 159/1,061 SLAKE
   test questions (15%); the rest are answered by the LM as the backbone answers them, which
   bounds GROUND's possible margin on Table XVII.
+- 06:40 Lens on true-labelled DEV: L20 .563, L24 .794, L27 .765 → L24 (vs .952 on COCO; the
+  lexical lens transfers to radiology only partly). Baselines landed (seed 0, full test):
+  VQA-RAD backbone 56.3 (closed 76.9 / open 30.5), best = post-hoc 56.3 (identical outputs);
+  SLAKE backbone 53.0, best = OPERA 54.4. GROUND-X with its GENERAL T-Box (5 seeds):
+  VQA-RAD 55.3±0.5, SLAKE 52.4±0.2 — slightly BELOW the backbone (out-of-domain ontology +
+  COCO-fitted fusion hurts). Medical-T-Box rows wait on stage 2 (5 seeds, ~5 h).
