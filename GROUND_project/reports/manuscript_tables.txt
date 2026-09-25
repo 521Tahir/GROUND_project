@@ -265,5 +265,15 @@ random concepts (v2)          87.7±3.2(3) 61.5±1.1(3) 32.9±1.2(3)
 TABLE XVI. Human evaluation — blinded 200-item pack ready at reports/human_eval_pack/; awaits annotators.
 
 ====================================================================================================
-TABLE XVII. Cross-domain transfer — optional (P2).
+TABLE XVII. Cross-domain transfer with a domain ontology (accuracy %; same backbone Qwen2.5-VL-7B for every row; closed / open accuracy in brackets). Medical T-Box built from SLAKE's released KG + train-split labels (UMLS requires a licence and is not used).
+Domain / dataset        Ontology                Backbone                 Best baseline                GROUND      Δ
+-------------------------------------------------------------------------------------------------------------------
+VQA-RAD (radiology)     medical T-Box                TBD                           TBD                   TBD    TBD
+   closed/open: 
+  GROUND-X, general T-Box                                                                                TBD
+SLAKE (medical VQA)     medical T-Box                TBD                           TBD                   TBD    TBD
+   closed/open: 
+  GROUND-X, general T-Box                                                                                TBD
+ScienceQA (diagrams)    general T-Box               88.2                   MR-MKG 93.7           88.2±1.4(5)   -5.4
+Δ = GROUND − strongest same-backbone method (backbone or baseline).
 

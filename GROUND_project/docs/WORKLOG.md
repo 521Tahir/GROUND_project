@@ -1120,3 +1120,20 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   mode is inert at inference (claim path and S-CRD do not read it). Written into §5.5.
   Queue empty; register: every P0 experiment DONE; E16 blocked on annotators; E18/E19 manual
   or optional; InternVL2.5 not run. Memory files updated (project_ground, ground-working-rules).
+
+## Session 2026-09-25 (Table XVII — cross-domain transfer, user request)
+- Data: VQA-RAD (HF flaviagiammarino/vqa-rad; test 451) and SLAKE (HF BoKelvin/SLAKE; English
+  test 1,061) in $GROUND_DATA/medvqa. VQA-RAD has 202/203 test images in train → every
+  VQA-RAD train row on a test image is excluded from ontology mining and DEV. SLAKE splits are
+  image-disjoint. UMLS needs a licence → the "UMLS subset" column is replaced by a medical
+  T-Box compiled from SLAKE's released KG + train detection labels + VQA-RAD train phrases
+  (`scripts/build_med_tbox.py`; 480 concepts, 494 ⊑, 5,559 ⊥, 409 role axioms; validates clean).
+- DEV: `scripts/build_med_grounding.py` → grounding_med/dev_presence.jsonl (2,685 queries,
+  569 images, 63 concepts) for the lens calibration and fusion fit only.
+- Harness (additive, HARNESS_CHANGELOG 2026-09-25): `vqa_rad`, `slake` loaders; accgrp_closed
+  /open; path-based DEV images; `GROUND_BASELINE_TBOX` gives the post-hoc verifier and
+  KG-RAG the same medical T-Box.
+- Protocol: identical GROUND-X recipe (stage-1 100k steps + gate, zero-shot lens with DEV
+  layer sweep, stage 2 on the general mixture — no in-domain training, DEV fusion refit);
+  results exp E23. Baselines greedy on full test sets → seed 0 only. Extra row: deployed
+  GROUND-X with its general T-Box on the medical tests (isolates the domain ontology).

@@ -44,6 +44,7 @@ def score_records(records, preds):
     per, split_stats = [], defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0,
                                                 "tn": 0})
     n_parse_fail = 0
+    groups = defaultdict(list)
     for r, p in zip(records, preds):
         k = r["kind"]
         if k == "yesno":
@@ -70,8 +71,13 @@ def score_records(records, preds):
         else:
             correct = A.score_open_relaxed(p, r["gold"])
         per.append(correct)
+        if "group" in r:                       # 2026-09-25 additive (Table XVII)
+            groups[r["group"]].append(correct)
     metrics = {"accuracy": sum(per) / max(len(per), 1), "n": len(per),
                "parse_fail_rate": n_parse_fail / max(len(per), 1)}
+    for g, v in groups.items():
+        metrics[f"accgrp_{g}"] = sum(v) / max(len(v), 1)
+        metrics[f"n_{g}"] = len(v)
     for tag, st in split_stats.items():
         prec = st["tp"] / max(st["tp"] + st["fp"], 1)
         rec = st["tp"] / max(st["tp"] + st["fn"], 1)
@@ -116,7 +122,8 @@ def main():
         method = args.method_name or "opera"
     elif args.model == "kg_rag":
         from ..baselines.kgrag import KgRagQwen
-        model = KgRagQwen(device=args.device)
+        _tb = os.environ.get("GROUND_BASELINE_TBOX")     # 2026-09-25: domain T-Box (Table XVII)
+        model = KgRagQwen(device=args.device, **({"tbox_path": _tb} if _tb else {}))
         method = args.method_name or "kg_rag"
     elif args.model.startswith("mrmkg:"):
         from ..baselines.mrmkg import MrMkgQwen

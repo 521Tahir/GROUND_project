@@ -25,7 +25,8 @@ class PosthocVerifierQwen:
         from ..eval.extractor import ConsistencyChecker
         from ..ontology.store import TBox
         self.base = VLM("qwen2_5_vl_7b", device=device)
-        tb = TBox.load(str(DATA / "ontology" / "tbox_train.json"))
+        import os as _os   # 2026-09-25: GROUND_BASELINE_TBOX swaps in a domain T-Box (Table XVII)
+        tb = TBox.load(_os.environ.get("GROUND_BASELINE_TBOX", str(DATA / "ontology" / "tbox_train.json")))
         self.checker = ConsistencyChecker(tb)
 
     def _redact(self, text: str) -> str:

@@ -276,3 +276,16 @@ changes. Discovered after seeing GROUND's scores; affects no reported cell.
 settings as the E03 caption cells: OPERA paper beam settings; SPIN layers 1-16, alpha 0.0).
 Measurement protocol unchanged (batch 1, 20 COCO images, 256 new tokens, idle card, 3
 repeats). Fills the two TBD rows of Table XI; no existing number changes.
+
+## 2026-09-25 — Table XVII cross-domain benchmarks (additive, all methods)
+New benchmarks `vqa_rad` (full test split, 451 questions) and `slake` (English test split,
+1,061). Prompt: question + " Answer the question using a single word or phrase." (the
+POPE/GQA convention). Closed yes/no answers → yes/no parser; every other answer → strict
+normalized exact match (GQA protocol). Records carry `group` ∈ {closed, open};
+`score_records` adds `accgrp_<group>` / `n_<group>` for records that have a group — no
+existing benchmark sets one, so no existing metric changes. `presence_dev` and
+`scripts/diag/lens_calibrate.py` accept rows with an image `path` (grounding_med DEV split).
+Written before any GROUND or baseline number on these benchmarks existed.
+Baselines that consult an ontology (post-hoc DL verifier, KG/Ontology-RAG) read
+`GROUND_BASELINE_TBOX` when set; Table XVII sets it to the same medical T-Box GROUND uses,
+so every ontology-using method sees the same domain knowledge. Unset → unchanged behaviour.

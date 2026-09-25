@@ -565,10 +565,55 @@ def table_xiii():
                   f"{pf(bo['p_holm']):>9s}{r['cohens_d']:7.2f}")
 
 
+def table_xvii():
+    """Table XVII (2026-09-25): cross-domain transfer. Medical rows: VQA-RAD / SLAKE
+    test (exp E23), GROUND-X with a medical T-Box (SLAKE KG + train labels; UMLS not
+    licensed) vs the same-backbone baselines, which get the same T-Box where they use
+    one. ScienceQA row: general T-Box, the Table IV cells. Baselines are deterministic
+    (greedy, full test set) → one seed; GROUND = mean over its training seeds."""
+    BASE = [("Qwen2.5-VL-7B", "qwen2_5_vl_7b"), ("VCD", "vcd"), ("OPERA", "opera"),
+            ("SPIN", "spin"), ("MR-MKG", "mrmkg"), ("KG/Ontology-RAG", "kg_rag"),
+            ("Post-hoc DL verifier", "posthoc_verifier")]
+    print("TABLE XVII. Cross-domain transfer with a domain ontology (accuracy %; same backbone "
+          "Qwen2.5-VL-7B for every row; closed / open accuracy in brackets). Medical T-Box built "
+          "from SLAKE's released KG + train-split labels (UMLS requires a licence and is not used).")
+    hdr = (f"{'Domain / dataset':24s}{'Ontology':18s}{'Backbone':>14s}"
+           f"{'Best baseline':>30s}{'GROUND':>22s}{'Δ':>7s}")
+    print(hdr); print("-" * len(hdr))
+    def mean(m, b, k="accuracy"):
+        v = cells(m, b, k)
+        return (st.mean(v) * 100, st.stdev(v) * 100 if len(v) > 1 else 0.0, len(v)) if v else None
+    def grp(m, b):
+        c, o = mean(m, b, "accgrp_closed"), mean(m, b, "accgrp_open")
+        return f" [{c[0]:.1f}/{o[0]:.1f}]" if c and o else ""
+    rows = [("VQA-RAD (radiology)", "vqa_rad", "medical T-Box", "ground_med"),
+            ("SLAKE (medical VQA)", "slake", "medical T-Box", "ground_med"),
+            ("ScienceQA (diagrams)", "scienceqa", "general T-Box", "ground_gx23")]
+    for label, b, onto, gkey in rows:
+        bb = mean("qwen2_5_vl_7b", b)
+        cand = [(mean(k, b), n) for n, k in BASE[1:]]
+        cand = [(r, n) for r, n in cand if r]
+        best = max(cand, key=lambda x: x[0][0]) if cand else None
+        g = mean(gkey, b)
+        bbs = f"{bb[0]:.1f}" if bb else "TBD"
+        bests = f"{best[1]} {best[0][0]:.1f}" if best else "TBD"
+        gs = f"{g[0]:.1f}±{g[1]:.1f}({g[2]})" if g else "TBD"
+        ref = max([x for x in (bb[0] if bb else None, best[0][0] if best else None) if x is not None], default=None)
+        d = f"{g[0]-ref:+.1f}" if g and ref is not None else "TBD"
+        print(f"{label:24s}{onto:18s}{bbs:>14s}{bests:>30s}{gs:>22s}{d:>7s}")
+        if b != "scienceqa":
+            extra = "   closed/open: " + "  ".join(
+                f"{n}{grp(k, b)}" for n, k in [("backbone", "qwen2_5_vl_7b")] + [(n, k) for n, k in BASE[1:]] + [("GROUND", gkey)] if grp(k, b))
+            print(extra)
+            gen = mean("ground_gx23_generaltbox", b)
+            print(f"{'  GROUND-X, general T-Box':42s}{'':>14s}{'':>30s}"
+                  f"{(f'{gen[0]:.1f}±{gen[1]:.1f}({gen[2]})' if gen else 'TBD'):>22s}")
+    print("Δ = GROUND − strongest same-backbone method (backbone or baseline).")
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
-    "XVII": "Cross-domain transfer — optional (P2).",
 }
 
 
@@ -627,6 +672,8 @@ def main():
             table_xiv()
         elif t == "XV":
             table_xv()
+        elif t == "XVII":
+            table_xvii()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()

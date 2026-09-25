@@ -57,10 +57,13 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
         from PIL import Image
         data = Path(os.environ["GROUND_DATA"])
         rows = [json.loads(l) for l in open(data / os.environ.get("GROUND_GROUNDING_DIR", "grounding") / "dev_presence.jsonl")]
-        zf = zipfile.ZipFile(data / "coco" / "train2014.zip")
+        zf = zipfile.ZipFile(data / "coco" / "train2014.zip") \
+            if any("file" in r for r in rows[:1]) else None
         for i in _subset(len(rows), n, seed):
             r = rows[i]
-            img = Image.open(io.BytesIO(zf.read(f"train2014/{r['file']}"))).convert("RGB")
+            # 2026-09-25: rows may carry an image "path" (grounding_med, Table XVII)
+            img = (Image.open(r["path"]) if "path" in r else
+                   Image.open(io.BytesIO(zf.read(f"train2014/{r['file']}")))).convert("RGB")
             q = f"Is there a {r['concept']} in the image?"
             out.append(dict(
                 id=f"presence_dev/{r['image_id']}/{r['cid']}", image=img,
@@ -103,6 +106,42 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 question=r["question"],
                 prompt=r["question"] + " Answer the question using a single word or phrase.",
                 kind="yesno", gold=bool(r["gold"]), split_tag="dev"))
+
+    elif name in ("vqa_rad", "slake"):
+        # 2026-09-25 (Table XVII, cross-domain): full TEST splits, English only for
+        # SLAKE. Closed yes/no questions are scored as yes/no; every other answer by
+        # strict normalized exact match (GQA protocol). `group` = closed/open, reported
+        # as accgrp_closed / accgrp_open alongside overall accuracy.
+        import io, json, os
+        from PIL import Image
+        med = Path(os.environ["GROUND_DATA"]) / "medvqa"
+        sfx = " Answer the question using a single word or phrase."
+        items = []
+        if name == "vqa_rad":
+            import pandas as pd
+            df = pd.read_parquet(next((med / "vqa_rad" / "data").glob("test-*.parquet")))
+            for i, r in df.iterrows():
+                a = str(r["answer"]).strip()
+                items.append((f"vqa_rad/{i}", lambda b=r["image"]["bytes"]:
+                              Image.open(io.BytesIO(b)), r["question"], a,
+                              "closed" if a.lower() in ("yes", "no") else "open"))
+        else:
+            for r in json.load(open(med / "slake" / "test.json")):
+                if r.get("q_lang") != "en":
+                    continue
+                items.append((f"slake/{r['qid']}", lambda pth=med / "slake" / "imgs" / r["img_name"]:
+                              Image.open(pth), r["question"], str(r["answer"]).strip(),
+                              "closed" if r["answer_type"] == "CLOSED" else "open"))
+        for i in _subset(len(items), n, seed):
+            rid, load, q, a, grp = items[i]
+            q = q.strip(); q = q[0].upper() + q[1:] if q else q
+            rec = dict(id=rid, image=load().convert("RGB"), question=q,
+                       prompt=q + sfx, group=grp, gold=a)
+            if a.lower() in ("yes", "no"):
+                rec.update(kind="yesno", gold=a.lower() == "yes", split_tag=grp)
+            else:
+                rec.update(kind="open_exact")
+            out.append(rec)
 
     elif name == "gqa_dev":
         # E10 dev split: complement of every training seed's GQA draw

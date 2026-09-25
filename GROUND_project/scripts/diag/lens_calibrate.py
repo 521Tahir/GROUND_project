@@ -54,7 +54,9 @@ from qwen_vl_utils import process_vision_info
 rows = []   # (top8 z, max z, gold)
 with torch.no_grad():
     for k, iid in enumerate(imgs):
-        img = Image.open(io.BytesIO(zf.read(f"train2014/{by[iid][0]['file']}"))).convert("RGB")
+        q0 = by[iid][0]   # 2026-09-25: grounding_med rows carry an image "path"
+        img = (Image.open(q0["path"]) if "path" in q0 else
+               Image.open(io.BytesIO(zf.read(f"train2014/{q0['file']}")))).convert("RGB")
         if IS_QWEN:
             msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": "Describe the image."}]}]
             text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
