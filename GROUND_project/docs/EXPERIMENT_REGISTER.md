@@ -80,7 +80,7 @@ is not done.
 | E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | BLOCKED (needs annotators): blinded 200-item pack ready at reports/human_eval_pack/ | E03 |  |  |
 | E17 | Reliability diagrams; AGCA attention-mass and entropy analysis | Figs. 7, 9 | from logs | P1 | TODO | E05 | | |
 | E18 | Qualitative panel with axiom attribution, incl. ≥1 failure case | Fig. 10 | manual | P1 | TODO | E03 | | |
-| E19 | Cross-domain transfer: VQA-RAD, SLAKE, UMLS subset | Table XVII | 3×5 | P2 | **RUNNING 2026-09-25** (results exp E23): medical T-Box built (480 concepts; SLAKE KG + train labels + VQA-RAD train phrases on non-test images; UMLS not licensed); DEV split grounding_med (2,685 queries, no test image); stage-1 ×5, lens sweep L20/24/27, stage-2 ×5, fusion refit, GROUND evals chained (scripts/xdomain_chain.sh); 6 same-backbone baselines + GROUND-X general-T-Box ablation queued | E06 | E23 ground_med s0–4; baselines seed 0 (deterministic, full test); ground_gx23_generaltbox s0–4 |  |
+| E19 | Cross-domain transfer: VQA-RAD, SLAKE, UMLS subset | Table XVII | 3×5 | P2 | **DONE 2026-09-25** (results exp E23; medical T-Box from SLAKE KG — UMLS not licensed) | E06 | E23 ground_med s0–4; baselines seed 0 (deterministic, full test); ground_gx23_generaltbox s0–4 | Table XVII: null transfer — GROUND-med VQA-RAD 55.6±0.1 vs backbone 56.3 (Δ −0.7 ns), SLAKE 52.9±0.1 vs 53.0 / OPERA 54.4 (ns); general T-Box 55.3 / 52.4; ScienceQA 88.2 vs MR-MKG 93.7. Bottlenecks: claim path covers 15% of SLAKE test, lens DEV AUC .79 (COCO .95), fusion no DEV gain |
 
 ---
 

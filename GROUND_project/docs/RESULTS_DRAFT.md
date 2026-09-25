@@ -95,10 +95,11 @@ its training split, so all training rows on those images were excluded). Every r
 Qwen2.5-VL-7B backbone; the ontology-using baselines receive the same medical T-Box.
 
 *Result.* GROUND-X does not transfer its hallucination gains to these datasets. On the full
-test sets it scores 55.6 on VQA-RAD and 52.9 on SLAKE (seed means), against 56.3 / 53.0 for
+test sets it scores 55.6 ± 0.1 on VQA-RAD and 52.9 ± 0.1 on SLAKE (5 seeds), against 56.3 / 53.0 for
 the backbone (paired Δ −0.7, CI [−1.8, +0.4]; +0.1, CI [−0.6, +0.8]) and 54.4 for OPERA, the
 strongest baseline on SLAKE (Δ −1.3, CI [−3.0, +0.4]); none of these differences is
-significant. The domain ontology helps relative to the general one (55.3 / 52.4 with the
+significant (paired bootstrap on the seed-0 run, since the greedy baselines are deterministic
+and run once on the full test sets). The domain ontology helps relative to the general one (55.3 / 52.4 with the
 WordNet-based T-Box, which is slightly below the backbone), but only back to parity. On
 ScienceQA with the general T-Box GROUND equals the backbone (88.2) and trails MR-MKG (93.7).
 

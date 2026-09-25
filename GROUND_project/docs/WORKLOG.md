@@ -1163,3 +1163,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   GROUND 55.3 / 52.4. Negative transfer result written into RESULTS_DRAFT §5.8 with the three
   measured bottlenecks (claim path covers 15% of SLAKE test; lens DEV AUC .79; fusion no DEV
   gain). Seed 4 still training; stats in reports/stats/e23/.
+- 10:55 **Table XVII complete** (5 seeds GROUND, seed-0 deterministic baselines): VQA-RAD
+  55.6±0.1 vs backbone 56.3; SLAKE 52.9±0.1 vs OPERA 54.4; no significant difference; general
+  T-Box 55.3 / 52.4. verify 0 errors; RESULTS.md 639 cells; register E19-crossdomain DONE.
+  Open option (not started, needs the user's call): train the region head on SLAKE train masks
+  — GROUND would then use in-domain supervision the zero-shot baselines lack.

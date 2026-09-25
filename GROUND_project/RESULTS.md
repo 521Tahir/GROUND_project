@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-24T14:15:29.499399+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-25T10:53:57.385309+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## CAL
 
@@ -917,6 +917,32 @@ _rendered 2026-09-24T14:15:29.499399+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_gx23_agcaoff | accuracy=89.10±0.66 | 3 | 1000 | f1_adversarial=87.0±2.7; f1_popular=87.7±0.9; f1_random=89.9±2.4; parse_fail_rate=0.0±0.0 |
 | ground_gx23_nofusion | accuracy=87.53±1.17 | 3 | 1000 | f1_adversarial=85.7±3.5; f1_popular=85.2±0.9; f1_random=87.2±0.9; parse_fail_rate=0.0±0.0 |
 | ground_gx23_poeson | accuracy=89.27±0.68 | 3 | 1000 | f1_adversarial=88.0±2.3; f1_popular=87.7±1.3; f1_random=89.4±2.7; parse_fail_rate=0.0±0.0 |
+
+## E23
+
+### slake
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_gx23_generaltbox | accuracy=52.38±0.15 | 5 | 1061 | parse_fail_rate=0.0±0.0 |
+| ground_med | accuracy=52.93±0.13 | 5 | 1061 | parse_fail_rate=0.0±0.0 |
+| kg_rag | accuracy=50.80±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
+| opera | accuracy=54.38±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
+| posthoc_verifier | accuracy=52.97±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
+| qwen2_5_vl_7b | accuracy=52.97±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
+| spin | accuracy=51.93±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
+| vcd | accuracy=53.44±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
+
+### vqa_rad
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_gx23_generaltbox | accuracy=55.25±0.45 | 5 | 451 | parse_fail_rate=0.0±0.0 |
+| ground_med | accuracy=55.57±0.12 | 5 | 451 | parse_fail_rate=0.0±0.0 |
+| kg_rag | accuracy=49.89±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
+| opera | accuracy=55.21±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
+| posthoc_verifier | accuracy=56.32±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
+| qwen2_5_vl_7b | accuracy=56.32±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
+| spin | accuracy=55.21±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
+| vcd | accuracy=54.10±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
 
 ## GXDEV
 
