@@ -83,6 +83,35 @@ T-Box it is given, so a corrupted T-Box hands out more certificates, not fewer. 
 rate is therefore meaningful only together with the ontology-quality audit (§5.1 of the
 ontology section), and we report it as such.
 
+## 5.8 Cross-domain transfer (Table XVII; medical VQA)
+
+*Setup.* GROUND-X is moved to radiology VQA with the same recipe and a domain ontology: a
+480-concept medical T-Box compiled from SLAKE's released knowledge graph and training-split
+labels (UMLS requires a licence and is not used), stage 2 on the unchanged general training
+mixture (no medical training data), and a DEV-only refit of the lens layer and the 3-parameter
+claim fusion on 840 human-labelled existence questions from SLAKE train/validation and
+VQA-RAD train images absent from its test split (202 of 203 VQA-RAD test images also occur in
+its training split, so all training rows on those images were excluded). Every row uses the
+Qwen2.5-VL-7B backbone; the ontology-using baselines receive the same medical T-Box.
+
+*Result.* GROUND-X does not transfer its hallucination gains to these datasets. On the full
+test sets it scores 55.6 on VQA-RAD and 52.9 on SLAKE (seed means), against 56.3 / 53.0 for
+the backbone (paired Δ −0.7, CI [−1.8, +0.4]; +0.1, CI [−0.6, +0.8]) and 54.4 for OPERA, the
+strongest baseline on SLAKE (Δ −1.3, CI [−3.0, +0.4]); none of these differences is
+significant. The domain ontology helps relative to the general one (55.3 / 52.4 with the
+WordNet-based T-Box, which is slightly below the backbone), but only back to parity. On
+ScienceQA with the general T-Box GROUND equals the backbone (88.2) and trails MR-MKG (93.7).
+
+*Why.* Three measured bottlenecks explain the null result. (i) The claim path acts only on
+existence questions, which are 15% of SLAKE's test set (159 of 1,061); the rest are answered
+by the language model exactly as the backbone answers them. (ii) The training-free lexical
+lens separates present from absent findings far less well in radiology (DEV AUC 0.79 at the
+best layer, vs 0.95 on COCO). (iii) With that weaker evidence the DEV-optimal fusion leans on
+the language model (weights 1.09 on the LM margin vs 0.38 on the evidence) and does not
+improve DEV accuracy (77.7% with or without fusion). The mechanism therefore needs in-domain
+visual evidence to help in radiology; we report the transfer as a negative result rather than
+tune on the test sets.
+
 ## 6 Discussion
 
 *Where the gain comes from.* The measured gains are on existence claims (POPE, AMBER

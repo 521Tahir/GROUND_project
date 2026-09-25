@@ -268,11 +268,11 @@ TABLE XVI. Human evaluation — blinded 200-item pack ready at reports/human_eva
 TABLE XVII. Cross-domain transfer with a domain ontology (accuracy %; same backbone Qwen2.5-VL-7B for every row; closed / open accuracy in brackets). Medical T-Box built from SLAKE's released KG + train-split labels (UMLS requires a licence and is not used).
 Domain / dataset        Ontology                Backbone                 Best baseline                GROUND      Δ
 -------------------------------------------------------------------------------------------------------------------
-VQA-RAD (radiology)     medical T-Box               56.3     Post-hoc DL verifier 56.3                   TBD    TBD
-   closed/open: backbone [76.9/30.5]  VCD [74.5/28.5]  OPERA [75.3/30.0]  SPIN [77.7/27.0]  KG/Ontology-RAG [70.5/24.0]  Post-hoc DL verifier [76.9/30.5]
+VQA-RAD (radiology)     medical T-Box               56.3     Post-hoc DL verifier 56.3           55.6±0.1(4)   -0.7
+   closed/open: backbone [76.9/30.5]  VCD [74.5/28.5]  OPERA [75.3/30.0]  SPIN [77.7/27.0]  KG/Ontology-RAG [70.5/24.0]  Post-hoc DL verifier [76.9/30.5]  GROUND [75.6/30.5]
   GROUND-X, general T-Box                                                                        55.3±0.5(5)
-SLAKE (medical VQA)     medical T-Box               53.0                    OPERA 54.4                   TBD    TBD
-   closed/open: backbone [73.6/39.7]  VCD [72.8/40.9]  OPERA [74.0/41.7]  SPIN [73.8/37.8]  KG/Ontology-RAG [71.6/37.4]  Post-hoc DL verifier [73.6/39.7]
+SLAKE (medical VQA)     medical T-Box               53.0                    OPERA 54.4           52.9±0.1(4)   -1.5
+   closed/open: backbone [73.6/39.7]  VCD [72.8/40.9]  OPERA [74.0/41.7]  SPIN [73.8/37.8]  KG/Ontology-RAG [71.6/37.4]  Post-hoc DL verifier [73.6/39.7]  GROUND [73.2/39.8]
   GROUND-X, general T-Box                                                                        52.4±0.2(5)
 ScienceQA (diagrams)    general T-Box               88.2                   MR-MKG 93.7           88.2±1.4(5)   -5.4
 Δ = GROUND − strongest same-backbone method (backbone or baseline).

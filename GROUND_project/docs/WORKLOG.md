@@ -1158,3 +1158,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   on the LM; expect GROUND-med ≈ backbone. One eval (VQA-RAD s1) hit EOFError: the chain saw
   gxmed_s1/ground_modules.pt mid-write. Relocated/re-queued; chain now also requires the
   stage-2 queue job to be DONE before submitting evals.
+- 09:45 Table XVII interim (GROUND-med seeds 0–3): VQA-RAD 55.6±0.1 vs backbone 56.3 (Δ −0.7,
+  CI [−1.8,+0.4]); SLAKE 52.9±0.1 vs 53.0 (+0.1 ns) and OPERA 54.4 (−1.3 ns); general-T-Box
+  GROUND 55.3 / 52.4. Negative transfer result written into RESULTS_DRAFT §5.8 with the three
+  measured bottlenecks (claim path covers 15% of SLAKE test; lens DEV AUC .79; fusion no DEV
+  gain). Seed 4 still training; stats in reports/stats/e23/.
