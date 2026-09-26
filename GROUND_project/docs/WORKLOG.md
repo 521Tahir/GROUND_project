@@ -1204,3 +1204,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   only Tahir can choose: (a) report as is (recommended); (b) extend the method to answer
   attribute/organ questions from the ABox (new method component, new DEV protocol, re-run);
   (c) drop Table XVII from the paper (it is marked optional/P2 in the manuscript).
+- 05:10 Round D (user asked to keep improving Table XVII): (1) head v2 — dense per-cell mask
+  loss + split-half DEV (early-stop on SLAKE-val half A; fusion on half B + VQA-RAD), grid
+  L20/24/27 × cell-loss on/off; (2) METHODOLOGY 4.2.4 abnormality claims (T-Box reasoning over
+  ⊑ abnormality + located_in), the backbone's weakest SLAKE category (Abnormality 77/150);
+  `scripts/diag/abn_fusion.py` fits their fusion on half B with leave-one-out accuracy.

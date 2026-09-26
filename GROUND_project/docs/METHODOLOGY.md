@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.3
+**Version:** 4.2.4
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,22 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.4 (2026-09-26) — Abnormality claims; medical evidence head (Table XVII)
+- **Abnormality claims.** The claim path (§6′) is extended from existence claims q = ∃e: C(e)
+  to abnormality claims q = ∃e: Abnormality(e) ⊓ ∃located_in.R ("Is the liver healthy?",
+  "Does the lung look abnormal?", "Does this image look abnormal?"). Evidence is obtained by
+  reasoning over the T-Box: s(R) = max ê(C) over C ⊑* abnormality with C ⊑ ∃located_in.t and
+  t ⊑* R or R ⊑* t (all abnormality concepts when R is the whole image); "yes" evidence is s
+  for abnormal-polarity questions and 1 − s for normal/healthy-polarity ones. Fused with the LM
+  margin by a separate 3-parameter rule (GROUND_FUSION_ABN) fitted on DEV; unset → off, so every
+  COCO configuration is unchanged. Abnormality claims take precedence over the existence parse.
+  Existence templates also accept "Does the X appear/exist …".
+- **Trained evidence head (medical transfer only).** The method's RegionHead can be trained on
+  in-domain supervision and initialised at the calibrated lens; for Table XVII it is trained on
+  SLAKE train masks (dense per-cell targets: covered cells positive, uncovered cells negative for
+  the annotated organ) + human yes/no answers + cross-location negatives, early-stopped on half A
+  of the SLAKE-validation images; fusion weights are fitted on half B + clean VQA-RAD rows. The
+  test splits are never read. Reported with a disclosure: the baselines are zero-shot.
 ### 4.2.3 (2026-09-21) — η = 0 identity fast path (inference engineering, no semantic change)
 - The deployed v2.3 configuration runs POES with η×0 (`GROUND_POES_ETA=0`, ADR-005 §2 +
   4.2.x): at every OMP layer the pullback step −η‖h‖·g/‖g‖ is identically zero, yet the

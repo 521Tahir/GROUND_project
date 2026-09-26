@@ -160,6 +160,7 @@ class GroundConfig:
     claim_s0: float = 0.5            # Eq. 23 decision point
     claim_dead: float = 0.0          # v4.1.5 dead zone |s − s₀| < δ → LM answers alone
     claim_fusion: tuple = ()         # v4.1.7 (a, b, c): P(yes)=σ(a·m + b·ê + c); empty = off
+    claim_fusion_abn: tuple = ()     # v4.2.4 abnormality claims (a, b, c); empty = off
 
 
 class GroundQwen(nn.Module):
@@ -271,6 +272,16 @@ class GroundQwen(nn.Module):
             if self._final_norm is None:
                 self._final_norm = self._locate_final_norm()
             self._yes_ids, self._no_ids = self._yesno_ids(tokenizer)
+            # v4.2.4 abnormality claims: concepts ⊑* "abnormality" and their located_in targets
+            self._abn = {"desc": set(), "loc": {}, "anc": self._anc}
+            ai = tbox.c2i.get("abnormality")
+            if ai is not None:
+                self._abn["desc"] = {c for c, a in self._anc.items() if ai in a}
+                if "located_in" in tbox.roles:
+                    ri = tbox.roles.index("located_in")
+                    for c, r, d in tbox.role_ax:
+                        if r == ri and c in self._abn["desc"]:
+                            self._abn["loc"].setdefault(c, set()).add(d)
 
         self._hooks = []
         self._install()
@@ -800,7 +811,8 @@ class GroundQwen(nn.Module):
                                      skip_ids=list(self._yes_ids) + list(self._no_ids))
                 procs.append(self._scrd)
             prompt = self._ctx.get("prompt")
-            if self.cfg.claim_fusion and prompt and self._claims.is_yesno(prompt):
+            _abn_first = bool(self.cfg.claim_fusion_abn and prompt and self._claims.abn_claim(prompt))
+            if self.cfg.claim_fusion and prompt and self._claims.is_yesno(prompt) and not _abn_first:
                 cids = self._claims.concepts(prompt)
                 if cids:
                     gm = self; a_, b_, c_ = self.cfg.claim_fusion
@@ -823,6 +835,24 @@ class GroundQwen(nn.Module):
                                 gm._ctx["claim_p"] = p_; gm._ctx["claim_m"] = s_.inner.m
                             return out
                     procs.insert(0, _LazyFused())        # reads the raw LM margin (fit-time semantics)
+            elif _abn_first:
+                pol, regs = self._claims.abn_claim(prompt)
+                gm = self; a_, b_, c_ = self.cfg.claim_fusion_abn
+                class _LazyFusedAbn(LogitsProcessor):
+                    def __init__(s_): s_.inner = None
+                    def __call__(s_, ids, scores):
+                        if s_.inner is None:
+                            from ..modules.scrd import abn_score, FusedYesNo
+                            sc = abn_score(gm._ctx.get("abox"), gm._abn, regs)
+                            if sc is None:
+                                s_.inner = lambda i, x: x              # no candidate → LM alone
+                            else:
+                                e = sc if pol > 0 else 1.0 - sc        # evidence for "yes"
+                                s_.inner = FusedYesNo(gm._yes_ids, gm._no_ids, e, a_, b_, c_)
+                            gm._ctx["claim_evidence"] = sc; gm._ctx["claim_kind"] = ("abn", pol)
+                        return s_.inner(ids, scores)
+                _LazyFusedAbn.__name__ = "_LazyFused"          # ordered first, like the existence rule
+                procs.insert(0, _LazyFusedAbn())
             elif self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):
                 cids = self._claims.concepts(prompt)
                 if cids:
@@ -889,6 +919,8 @@ def _abox_cfg(env: dict, train_cfg: dict) -> dict:
         out["abox_tau_e"] = float(env["GROUND_ABOX_TAU"])
     if env.get("GROUND_FUSION"):
         out["claim_fusion"] = tuple(float(x) for x in env["GROUND_FUSION"].split(","))
+    if env.get("GROUND_FUSION_ABN"):
+        out["claim_fusion_abn"] = tuple(float(x) for x in env["GROUND_FUSION_ABN"].split(","))
     elif train_cfg.get("claim_fusion"):
         out["claim_fusion"] = tuple(float(x) for x in train_cfg["claim_fusion"])
     return out

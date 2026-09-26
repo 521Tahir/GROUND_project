@@ -33,13 +33,28 @@ from transformers import LogitsProcessor
 
 from .abox import ImageABox, entity_conflicts
 
-_YESNO = re.compile(r"^\s*(is|are|does|do|can|could|was|were)\b", re.I)
 # v4.2.2: the claim path is defined for EXISTENCE claims q = ∃e: C(e) (§6′). Only
 # questions of the existence form trigger it ("Is there a/an/any X …", "Are there
 # (any) Xs …", "Does the image contain/show (a) X", "Is/Are X present/visible");
 # other yes/no questions ("Is the man wearing a hat?") are answered by the LM.
 _EXIST = re.compile(r"^\s*((is|are)\s+there\b|does\s+(the|this)\s+(image|picture|photo)\s+(contain|show|include|have)\b|"
-                    r"(is|are)\s+.+\b(present|visible|in\s+(the|this)\s+(image|picture|photo))\s*\?)", re.I)
+                    r"(is|are)\s+.+\b(present|visible|in\s+(the|this)\s+(image|picture|photo))\s*\?|"
+                    # v4.2.4: "Does the liver appear/exist (in this picture)?"
+                    r"(does|do)\s+(the\s+)?.+\s+(appear|exist)\b)", re.I)
+_YESNO = re.compile(r"^\s*(is|are|does|do|can|could|was|were)\b", re.I)
+
+# v4.2.4 abnormality claims (METHODOLOGY 4.2.4): q = ∃e: Abnormality(e) ⊓ ∃located_in.R, answered
+# from the ABox through the T-Box (subsumption under "abnormality" + located_in role axioms).
+# polarity +1: "yes" asserts an abnormality; −1: "yes" asserts normality.
+_ABN = [
+    (+1, re.compile(r"^\s*(?:is|are) (?:the )?(?P<r>.+?) abnormal\s*\??$", re.I)),
+    (+1, re.compile(r"^\s*(?:does|do) (?:the )?(?P<r>.+?) look abnormal\s*\??$", re.I)),
+    (+1, re.compile(r"^\s*(?:is|are) there (?:any )?abnormalit(?:y|ies) in (?:the )?(?:patient'?s )?(?P<r>.+?)\s*\??$", re.I)),
+    (+1, re.compile(r"^\s*(?:is|are) there (?:any )?(?P<r>)abnormalit(?:y|ies)\s*\??$", re.I)),
+    (-1, re.compile(r"^\s*(?:is|are) (?:the )?(?P<r>.+?) (?:healthy|normal(?: appearing)?)\s*\??$", re.I)),
+    (-1, re.compile(r"^\s*(?:does|do) (?:the )?(?P<r>.+?) look (?:normal|healthy)\s*\??$", re.I)),
+]
+_WHOLE = re.compile(r"^(?:this|the) (?:image|picture|photo)$", re.I)
 
 
 class ClaimParser:
@@ -54,6 +69,23 @@ class ClaimParser:
         """True only for existence-form yes/no questions (v4.2.2)."""
         q = question.split("?", 1)[0] + "?" if "?" in question else question
         return bool(_YESNO.match(q)) and bool(_EXIST.match(q))
+
+    def abn_claim(self, question: str):
+        """v4.2.4: (polarity, region concept ids) for an abnormality claim, else None.
+        Region [] = the whole image. Only the question sentence is parsed."""
+        from ..eval.extractor import _norm_words
+        q = question.split("?", 1)[0].strip()
+        for pol, pat in _ABN:
+            m = pat.match(q + "?")
+            if not m:
+                continue
+            reg = (m.group("r") or "").strip()
+            if not reg or _WHOLE.match(reg):
+                return pol, []
+            cids = [cid for _, _, cid in self.matcher.find(_norm_words(reg))
+                    if self.physical is None or bool(self.physical[cid])]
+            return (pol, cids) if cids else None
+        return None
 
     def concepts(self, question: str) -> List[int]:
         """Concepts of the existence claim. Only the question sentence (up to
@@ -86,6 +118,28 @@ def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
     else:
         e_o = 0.0
     return e_hat - lam * e_o
+
+
+def abn_score(ab: Optional[ImageABox], abn: dict, regions: List[int]) -> Optional[float]:
+    """v4.2.4: evidence that an abnormality located in `regions` (any, if empty) is present:
+        s = max { ê(C) : C ⊑* abnormality, C ⊑ ∃located_in.t, t ⊑* R or R ⊑* t, R asked }.
+    `abn` = {"desc": set of concept ids ⊑* abnormality, "loc": C -> set of located_in targets,
+    "anc": concept -> ancestor ids}. None when there is no ABox or no candidate concept."""
+    if ab is None or ab.evidence is None or not abn.get("desc"):
+        return None
+    if regions:
+        want = set(regions)
+        # location t matches an asked region R if t = R, t ⊑* R (a part/subtype of R) or R ⊑* t
+        # (R is a more specific region inside t: "left lung" vs findings located in "lung")
+        up = set().union(*[abn["anc"].get(r, set()) for r in want])
+        cands = [c for c in abn["desc"]
+                 if any(t in want or (want & abn["anc"].get(t, set())) or t in up
+                        for t in abn["loc"].get(c, ()))]
+    else:
+        cands = list(abn["desc"])
+    if not cands:
+        return None
+    return max(ab.e_hat(c, 0.0) for c in cands)
 
 
 class YesNoShift(LogitsProcessor):

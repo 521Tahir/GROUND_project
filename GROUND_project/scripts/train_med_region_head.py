@@ -38,6 +38,11 @@ ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--wd", type=float, default=1e-2)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--cell-weight", type=float, default=0.0,
+                help="v2 (2026-09-26): weight of the dense per-cell mask loss (0 = image-level only)")
+ap.add_argument("--dev-half", default="all", choices=["all", "A"],
+                help="v2: early-stop on half A of the English SLAKE-val images only; half B + VQA-RAD "
+                     "rows are left for the fusion fit (written to <out>/dev_split.json)")
 args = ap.parse_args()
 torch.manual_seed(args.seed); np.random.seed(args.seed)
 t0 = time.time()
@@ -105,7 +110,14 @@ for img, c, g in qa_rows("train"):
 # DEV keeps only validation images that are NOT training images, so early stopping and τ_e
 # are measured on images the head never saw.
 dev = [r for r in qa_rows("validation") if r[0] not in train_meta]
+import hashlib as _hl
+_half = lambda img: int(_hl.md5(img.split("/")[0].encode()).hexdigest(), 16) % 2   # 0 = A, 1 = B
+dev_B_imgs = sorted({r[0].split("/")[0] for r in dev if _half(r[0]) == 1})
+if args.dev_half == "A":
+    dev = [r for r in dev if _half(r[0]) == 0]
 rad = [json.loads(l) for l in open(D / "grounding_med" / "dev_presence.jsonl") if '"vqa_rad"' in l]
+if args.dev_half == "A":
+    rad = []                       # VQA-RAD rows are reserved for the fusion fit
 print(f"[labels] train images {len(labels)}, labelled pairs {sum(len(v) for v in labels.values())} "
       f"(pos {sum(sum(v.values()) for v in labels.values())}); dev SLAKE-val {len(dev)} + VQA-RAD {len(rad)}", flush=True)
 
@@ -128,10 +140,12 @@ def feats(path):
     inp = proc(text=[text], images=ims, padding=True, return_tensors="pt").to(args.device)
     model(**inp)
     vm = inp["input_ids"][0] == img_tok
+    thw = inp["image_grid_thw"][0]
+    GRID[str(path)] = (int(thw[1]) // 2, int(thw[2]) // 2)
     return fnorm(cap["hs"][0][vm]).float().half().cpu()        # [T, H]
 
 
-F = {}
+F = {}; GRID = {}
 paths = {img: S / "imgs" / img for img in labels}
 paths.update({img: S / "imgs" / img for img, _, _ in dev})
 paths.update({r["path"]: Path(r["path"]) for r in rad})
@@ -140,6 +154,33 @@ for k, (img, p) in enumerate(paths.items()):
     if k % 100 == 0:
         print(f"  features {k}/{len(paths)} {time.time()-t0:.0f}s", flush=True)
 hook.remove(); del model; torch.cuda.empty_cache()
+
+# ---------------------------------------------------------------- v2 dense cell targets
+# For an organ annotated in the image's mask, cells covered >= 50% are positives and cells with
+# no coverage are negatives (the mask of an annotated organ is complete for that organ);
+# partially covered cells are ignored. Cross-location concepts are negative at every cell.
+CELL = {}
+if args.cell_weight > 0:
+    inv = {}
+    for v, n in mask_lab.items():
+        if n in c2i:
+            inv.setdefault(c2i[n], []).append(v)
+    for img in labels:
+        gh, gw = GRID[str(S / "imgs" / img)]
+        m = np.array(Image.open(S / "imgs" / img.split("/")[0] / "mask.png"))
+        m = m[..., 0] if m.ndim == 3 else m
+        cids, cols = [], []
+        for c, g in labels[img].items():
+            if g == 1 and c in inv:
+                cov = np.array(Image.fromarray((np.isin(m, inv[c]) * 255).astype(np.uint8))
+                               .resize((gw, gh), Image.BOX), dtype=np.float32) / 255.0
+                t = np.full(cov.shape, -1.0, dtype=np.float32); t[cov >= 0.5] = 1.0; t[cov == 0] = 0.0
+                cids.append(c); cols.append(t.reshape(-1))
+            elif g == 0:
+                cids.append(c); cols.append(np.zeros(gh * gw, dtype=np.float32))
+        if cids and F[img].shape[0] == gh * gw:
+            CELL[img] = (cids, torch.tensor(np.stack(cols, 1)))
+    print(f"[cells] dense targets for {len(CELL)} images", flush=True)
 
 # ---------------------------------------------------------------- head (init = lens)
 lens = torch.load(args.lens, map_location="cpu"); cal = lens["calibration"]
@@ -187,6 +228,12 @@ for ep in range(args.epochs):
             continue
         cids = list(lab); y = torch.tensor([lab[c] for c in cids], dtype=torch.float32, device=args.device)
         loss = torch.nn.functional.binary_cross_entropy_with_logits(img_logit(F[img], cids), y)
+        if args.cell_weight > 0 and img in CELL:
+            cc, tt = CELL[img]; tt = tt.to(args.device)
+            lg, _ = head(F[img].to(args.device).float(), anchor)
+            z = lg[:, cc]; keep = tt >= 0
+            if keep.any():
+                loss = loss + args.cell_weight * torch.nn.functional.binary_cross_entropy_with_logits(z[keep], tt[keep])
         opt.zero_grad(); loss.backward(); opt.step(); tot += float(loss)
     a, _, _ = dev_eval()
     if a > best[0]:
@@ -204,10 +251,12 @@ for t in np.linspace(0.05, 0.95, 91):
 bf = (float(bf[0]), float(bf[1])); a = float(a)   # plain floats: the loader uses safe torch.load
 res = {"trained": True, "layer": args.layer, "rank": args.rank, "auc_top8": a, "lens_auc_top8": base_auc,
        "best_epoch": best[2], "tau_e": bf[1], "dev_presence_f1_at_tau": bf[0], "a": cal["a"], "z0": cal["z0"],
-       "n_train_images": len(labels), "n_dev": len(y), "seed": args.seed}
+       "n_train_images": len(labels), "n_dev": len(y), "seed": args.seed,
+       "cell_weight": args.cell_weight, "dev_half": args.dev_half}
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
 torch.save({"heads": {f"{args.layer}.{k}": v.cpu() for k, v in head.state_dict().items()}, "layers": [args.layer],
             "rank": args.rank, "best_layer": args.layer, "dev": {args.layer: {"top8": a}}, "calibration": res,
             "geometry": os.environ["GROUND_TBOX"]}, out / "region_router.pt")
 json.dump({"best_layer": args.layer, "calibration": res}, open(out / "dev_metrics.json", "w"), indent=1)
+json.dump({"fusion_half_B_slake_val_images": dev_B_imgs}, open(out / "dev_split.json", "w"), indent=1)
 print(json.dumps(res, indent=1)); print(f"[done] {time.time()-t0:.0f}s", flush=True)

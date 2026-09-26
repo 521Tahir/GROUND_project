@@ -116,7 +116,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
         from PIL import Image
         med = Path(os.environ["GROUND_DATA"]) / "medvqa"
         sfx = " Answer the question using a single word or phrase."
-        items = []
+        items = []; IMGNAME = {}
         if name == "vqa_rad":
             import pandas as pd
             df = pd.read_parquet(next((med / "vqa_rad" / "data").glob("test-*.parquet")))
@@ -131,6 +131,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
             for r in json.load(open(med / "slake" / f"{split}.json")):
                 if r.get("q_lang") != "en":
                     continue
+                IMGNAME[f"{name}/{r['qid']}"] = r["img_name"]
                 items.append((f"{name}/{r['qid']}", lambda pth=med / "slake" / "imgs" / r["img_name"]:
                               Image.open(pth), r["question"], str(r["answer"]).strip(),
                               "closed" if r["answer_type"] == "CLOSED" else "open"))
@@ -138,7 +139,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
             rid, load, q, a, grp = items[i]
             q = q.strip(); q = q[0].upper() + q[1:] if q else q
             rec = dict(id=rid, image=load().convert("RGB"), question=q,
-                       prompt=q + sfx, group=grp, gold=a)
+                       prompt=q + sfx, group=grp, gold=a, image_name=IMGNAME.get(rid, ""))
             if a.lower() in ("yes", "no"):
                 rec.update(kind="yesno", gold=a.lower() == "yes", split_tag=grp)
             else:
