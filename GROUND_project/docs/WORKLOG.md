@@ -1220,3 +1220,11 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   .818 → fused .853, evidence-only .859. Fits: existence (0.820, 3.625, −2.336), abnormality
   (0.613, 3.597, −0.833). Deployed config (`gxmed_xfit_config_A.env`): full-train head v2 L24
   + both fusion rules; 10 test cells queued (`ground_med_x`, 5 seeds).
+- 05:45 First cross-fitted test run: SLAKE 52.2–52.4, VQA-RAD 54.1–54.8 (both below backbone).
+  Diagnosis (no selection): abnormality claims WORK on SLAKE test (58 vs 51 right of 70), but
+  existence claims answered "yes" 36/150 times vs gold 70 → −13. Cause = my bug: the existence
+  fusion was fitted on raw evidence (λ=0) but deployed with GROUND_CLAIM λ=1 (conflict-penalised
+  evidence). Merge script now fits on the inference-time feature and picks λ by out-of-fold CV
+  (λ=0: .878; 0.5: .804; 1.0: .802) → deployed λ=0. Mismatched cells relocated
+  (E23/_superseded_lambda_mismatch/); SLAKE re-running. VQA-RAD: claim path hurts there (different
+  image source); whether to enable it is decided on the 45 clean VQA-RAD DEV rows (job XDradgate).

@@ -17,8 +17,10 @@ for kind, fname, cols in (("existence", "claim_fusion.json", ("m", "e")), ("abno
             rows += json.load(open(p))["rows"]
     if not rows:
         out[kind] = {"n": 0}; continue
-    X = torch.tensor([[r[c] for c in cols] for r in rows], dtype=torch.float32)
     y = torch.tensor([float(r["gold"]) for r in rows])
+    # 2026-09-26 fix: at inference the existence evidence is ê − λ·E_O (GROUND_CLAIM λ); the fit
+    # must use the SAME feature. λ is chosen by CV accuracy on the out-of-fold rows (DEV).
+    lams = (0.0, 0.5, 1.0) if kind == "existence" else (0.0,)
 
     def fit(Xtr, ytr):
         w = torch.zeros(X.shape[1], requires_grad=True); c = torch.zeros(1, requires_grad=True)
@@ -30,15 +32,21 @@ for kind, fname, cols in (("existence", "claim_fusion.json", ("m", "e")), ("abno
         opt.step(closure); return w.detach(), c.detach()
 
     n = len(rows); g = torch.Generator().manual_seed(0); perm = torch.randperm(n, generator=g)
-    pred = torch.zeros(n, dtype=torch.bool)
-    for f in range(10):
-        te = perm[f::10]; tr = torch.tensor([i for i in perm.tolist() if i not in set(te.tolist())])
-        w, c = fit(X[tr], y[tr]); pred[te] = (X[te] @ w + c) > 0
-    w, c = fit(X, y)
     acc = lambda p: float((p == y.bool()).float().mean())
-    out[kind] = {"n": n, "n_pos": int(y.sum()), "lm_only_acc": acc(X[:, 0] > 0),
-                 "evidence_only_acc": acc(X[:, 1] > 0.5), "fused_cv10_acc": acc(pred),
-                 "full_fit": [float(w[0]), float(w[1]), float(c[0])]}
+    res = {}
+    for lam in lams:
+        X = torch.tensor([[r["m"], r["e"] - lam * r.get("conflict", 0.0)] for r in rows], dtype=torch.float32)
+        pred = torch.zeros(n, dtype=torch.bool)
+        for f in range(10):
+            te = perm[f::10]; tr = torch.tensor([i for i in perm.tolist() if i not in set(te.tolist())])
+            w, c = fit(X[tr], y[tr]); pred[te] = (X[te] @ w + c) > 0
+        w, c = fit(X, y)
+        res[lam] = {"fused_cv10_acc": acc(pred), "full_fit": [float(w[0]), float(w[1]), float(c[0])],
+                    "evidence_only_acc": acc(X[:, 1] > 0.5)}
+    best = max(res, key=lambda l: res[l]["fused_cv10_acc"])
+    out[kind] = {"n": n, "n_pos": int(y.sum()), "lm_only_acc": acc(torch.tensor([r["m"] > 0 for r in rows])),
+                 "by_lambda": {str(l): v for l, v in res.items()}, "chosen_lambda": best,
+                 "fused_cv10_acc": res[best]["fused_cv10_acc"], "full_fit": res[best]["full_fit"]}
 Path("reports/stats/e23").mkdir(parents=True, exist_ok=True)
 json.dump(out, open("reports/stats/e23/oof_fusion.json", "w"), indent=1)
 print(json.dumps(out, indent=1))
