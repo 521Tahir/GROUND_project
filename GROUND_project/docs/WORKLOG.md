@@ -1194,3 +1194,13 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   LM-only acc .735 / F1 .767 → fused .790 / .789; evidence-only .772; fit (0.753, 0.260, −0.249).
   AGCA λ on slake_dev: 0.5 → 54.32, 0 → 54.23 (backbone 54.04) → keep 0.5. Queued 10 test
   cells (`ground_med_th`, 5 seeds × VQA-RAD/SLAKE) with this DEV-selected config.
+- 04:40 Trained-head test cells (5 seeds): VQA-RAD 55.6±0.4 (Δ vs backbone −0.9, CI [−2.2,+0.2]),
+  SLAKE 52.9±0.1 (Δ 0.0). Three Phase-4 rounds exhausted on the Table XVII deficit; written to
+  DEFICIT_ANALYSIS.md and RESULTS_DRAFT §5.8; table shows the trained-head row with a
+  supervision disclosure. verify 0 errors.
+## BLOCKED
+- Table XVII "GROUND best": not achievable legitimately with the current method — the claim path
+  covers ≤15% of the medical test questions and OPERA's lead is on open Organ questions. Options
+  only Tahir can choose: (a) report as is (recommended); (b) extend the method to answer
+  attribute/organ questions from the ABox (new method component, new DEV protocol, re-run);
+  (c) drop Table XVII from the paper (it is marked optional/P2 in the manuscript).

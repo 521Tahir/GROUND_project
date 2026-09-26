@@ -322,3 +322,38 @@ stoplist, assertion confirmation) and C (LAR itself; entity-scoped CRD; AssertCo
 exhausted on the routing deficit. Remaining deficits are method-level and are documented
 here per Phase-4 exit (b); the manuscript's contribution is reframed around single-pass
 cost (Table XI), calibration/consistency, and the honest negative result on certification.
+
+## Table XVII — cross-domain medical VQA (2026-09-26): three rounds, deficit remains
+
+**Deficit.** GROUND-X with a medical T-Box: VQA-RAD 55.6 vs backbone 56.3; SLAKE 52.9 vs
+backbone 53.0 and OPERA 54.4 (best baseline). No difference is significant.
+
+**Round A — bugs (prediction diffs vs the backbone, seed 0).** GROUND answers differently on
+only 13/451 VQA-RAD and 20/1,061 SLAKE questions. Two causes: (i) the claim path flips correct
+"yes" answers to "no" on existence questions (weak radiology evidence: lens DEV AUC 0.79 vs
+0.95 on COCO); (ii) AGCA (λ = 0.5) alters ~11 non-existence answers per seed, net ≈ 0. No
+parsing, prompt or truncation fault found; the backbone and GROUND share the harness exactly.
+
+**Round B — hyperparameters (DEV only).** AGCA λ on `slake_dev` (SLAKE validation, 1,053 Qs,
+image-disjoint from test): 0.5 → 54.32, 0 → 54.23, backbone 54.04 → deployed value kept. The
+fusion weights are refit on DEV each round; λ, top-k, β₀ are flat on COCO DEV (Table X).
+
+**Round C — method.** Trained the method's own RegionHead as the evidence source, initialised
+at the lens, on SLAKE TRAIN supervision (mask positives, human yes/no, cross-location
+negatives; `scripts/train_med_region_head.py`), early-stopped on held-out English SLAKE-val
+existence questions + clean VQA-RAD rows. Held-out AUC 0.704 → 0.908; fusion refit on the
+same held-out rows: LM-only 0.735 → fused 0.790. On TEST (5 seeds) the configuration does not
+move: SLAKE 52.9–53.0, VQA-RAD 55.2–56.1. Its claim-path flips are a coin toss on SLAKE (6
+right vs 7 for the backbone on the 13 changed answers) and all wrong on VQA-RAD (different image
+source; the head is SLAKE-trained). The held-out gain was optimistic: the same 162 rows chose
+the head's epoch and fitted the fusion.
+
+**Why the deficit is structural.** The claim path covers existence questions only — 15% of
+SLAKE test (159/1,061) and fewer on VQA-RAD; every other answer is the backbone's. OPERA's lead
+on SLAKE comes from Organ questions (167 vs 144 of 253 correct), which the claim path does not
+address. Even perfect existence evidence could add at most the 40 existence questions the
+backbone misses; realised evidence is far from that on test.
+
+**Not done, deliberately.** No test-set selection of any setting; no change to scoring or
+splits; no dropping of the question types GROUND cannot help with. The table reports GROUND
+below the backbone and OPERA, with the reasons above.

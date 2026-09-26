@@ -109,9 +109,15 @@ by the language model exactly as the backbone answers them. (ii) The training-fr
 lens separates present from absent findings far less well in radiology (DEV AUC 0.79 at the
 best layer, vs 0.95 on COCO). (iii) With that weaker evidence the DEV-optimal fusion leans on
 the language model (weights 1.09 on the LM margin vs 0.38 on the evidence) and does not
-improve DEV accuracy (77.7% with or without fusion). The mechanism therefore needs in-domain
-visual evidence to help in radiology; we report the transfer as a negative result rather than
-tune on the test sets.
+improve DEV accuracy (77.7% with or without fusion). We then gave the ABox in-domain visual
+evidence: the method's own region head, trained on SLAKE training-split masks and yes/no
+answers and early-stopped on held-out validation questions (held-out AUC 0.70 → 0.91; fused
+DEV accuracy 0.735 → 0.790). On the test sets this changes nothing (VQA-RAD 55.6 ± 0.4, SLAKE
+52.9 ± 0.1; paired Δ vs the backbone −0.9, CI [−2.2, +0.2], and 0.0): its flipped existence
+answers are right about as often as the backbone's on SLAKE and wrong on VQA-RAD, whose images
+come from a different source, and the held-out gain was optimistic because the same 162
+validation rows chose the head's epoch and fitted the fusion. We report the transfer as a
+negative result (docs/DEFICIT_ANALYSIS.md) rather than select anything on the test sets.
 
 ## 6 Discussion
 

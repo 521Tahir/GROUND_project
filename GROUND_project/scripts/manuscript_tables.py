@@ -605,10 +605,14 @@ def table_xvii():
             extra = "   closed/open: " + "  ".join(
                 f"{n}{grp(k, b)}" for n, k in [("backbone", "qwen2_5_vl_7b")] + [(n, k) for n, k in BASE[1:]] + [("GROUND", gkey)] if grp(k, b))
             print(extra)
+            th = mean("ground_med_th", b)
+            print(f"{'  GROUND-X, medical T-Box + trained head †':42s}{'':>14s}{'':>30s}"
+                  f"{(f'{th[0]:.1f}±{th[1]:.1f}({th[2]})' if th else 'TBD'):>22s}")
             gen = mean("ground_gx23_generaltbox", b)
             print(f"{'  GROUND-X, general T-Box':42s}{'':>14s}{'':>30s}"
                   f"{(f'{gen[0]:.1f}±{gen[1]:.1f}({gen[2]})' if gen else 'TBD'):>22s}")
-    print("Δ = GROUND − strongest same-backbone method (backbone or baseline).")
+    print("Δ = GROUND − strongest same-backbone method (backbone or baseline). † evidence head trained on "
+          "SLAKE train annotations (baselines are zero-shot).")
 
 
 STUBS = {
