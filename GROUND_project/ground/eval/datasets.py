@@ -107,7 +107,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 prompt=r["question"] + " Answer the question using a single word or phrase.",
                 kind="yesno", gold=bool(r["gold"]), split_tag="dev"))
 
-    elif name in ("vqa_rad", "slake", "slake_dev", "slake_trainq"):
+    elif name in ("vqa_rad", "vqa_rad_dev", "slake", "slake_dev", "slake_trainq"):
         # 2026-09-25 (Table XVII, cross-domain): full TEST splits, English only for
         # SLAKE. Closed yes/no questions are scored as yes/no; every other answer by
         # strict normalized exact match (GQA protocol). `group` = closed/open, reported
@@ -117,12 +117,17 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
         med = Path(os.environ["GROUND_DATA"]) / "medvqa"
         sfx = " Answer the question using a single word or phrase."
         items = []; IMGNAME = {}
-        if name == "vqa_rad":
-            import pandas as pd
+        if name in ("vqa_rad", "vqa_rad_dev"):
+            import pandas as pd, hashlib
             df = pd.read_parquet(next((med / "vqa_rad" / "data").glob("test-*.parquet")))
+            if name == "vqa_rad_dev":
+                # 2026-09-26: VQA-RAD TRAIN rows on images absent from the test split (734), DEV only
+                test_h = set(df.image.map(lambda b: hashlib.md5(b["bytes"]).hexdigest()))
+                df = pd.read_parquet(next((med / "vqa_rad" / "data").glob("train-*.parquet")))
+                df = df[~df.image.map(lambda b: hashlib.md5(b["bytes"]).hexdigest()).isin(test_h)]
             for i, r in df.iterrows():
                 a = str(r["answer"]).strip()
-                items.append((f"vqa_rad/{i}", lambda b=r["image"]["bytes"]:
+                items.append((f"{name}/{i}", lambda b=r["image"]["bytes"]:
                               Image.open(io.BytesIO(b)), r["question"], a,
                               "closed" if a.lower() in ("yes", "no") else "open"))
         else:

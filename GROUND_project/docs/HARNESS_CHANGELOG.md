@@ -291,3 +291,4 @@ Baselines that consult an ontology (post-hoc DL verifier, KG/Ontology-RAG) read
 so every ontology-using method sees the same domain knowledge. Unset → unchanged behaviour.
 - slake_dev (2026-09-26): SLAKE validation split (English), DEV-only benchmark for medical inference-time selections; same prompt/scoring as slake.
 - slake_trainq (2026-09-26): SLAKE TRAIN questions (English) for cross-fitted out-of-fold DEV fits only; never a reported benchmark.
+- vqa_rad_dev (2026-09-26): VQA-RAD TRAIN rows on images absent from its test split (734), DEV only; vqa_rad record ids unchanged.

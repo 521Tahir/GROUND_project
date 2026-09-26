@@ -1228,3 +1228,12 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   (λ=0: .878; 0.5: .804; 1.0: .802) → deployed λ=0. Mismatched cells relocated
   (E23/_superseded_lambda_mismatch/); SLAKE re-running. VQA-RAD: claim path hurts there (different
   image source); whether to enable it is decided on the 45 clean VQA-RAD DEV rows (job XDradgate).
+- 05:50 VQA-RAD gate (DEV, 45 clean rows on non-test images, full head, deployed existence fit):
+  LM 33/45 right, fused 28/45 → claim path OFF for VQA-RAD (SLAKE-trained evidence does not
+  transfer to VQA-RAD's image source). No VQA-RAD DEV rows exist for abnormality claims, so they
+  are off too. VQA-RAD cells re-queued with claims off (`gxmed_xfit_config_A_vqarad.env`).
+- 06:05 **Table XVII after round D (GROUND-X 4.2.4, cross-fitted, 5 seeds):** SLAKE 54.5±0.1 vs
+  backbone 53.0 (Δ +1.5, CI [+0.5,+2.6], Holm p .008) and OPERA 54.4 (+0.1 ns) → highest in the
+  table, statistically tied with OPERA. VQA-RAD (claims off by DEV gate) 55.7±0.3 vs backbone 56.3
+  (−0.4 ns), OPERA 55.2 (+0.7 ns). Remaining VQA-RAD difference = AGCA on open answers; AGCA λ
+  now decided on vqa_rad_dev (734 train rows on non-test images). verify 0 errors.

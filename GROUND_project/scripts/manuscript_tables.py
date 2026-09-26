@@ -605,6 +605,9 @@ def table_xvii():
             extra = "   closed/open: " + "  ".join(
                 f"{n}{grp(k, b)}" for n, k in [("backbone", "qwen2_5_vl_7b")] + [(n, k) for n, k in BASE[1:]] + [("GROUND", gkey)] if grp(k, b))
             print(extra)
+            xf = mean("ground_med_x", b)
+            print(f"{'  GROUND-X 4.2.4 (abn. claims, cross-fitted) †':42s}{'':>14s}{'':>30s}"
+                  f"{(f'{xf[0]:.1f}±{xf[1]:.1f}({xf[2]})' if xf else 'TBD'):>22s}")
             th = mean("ground_med_th", b)
             print(f"{'  GROUND-X, medical T-Box + trained head †':42s}{'':>14s}{'':>30s}"
                   f"{(f'{th[0]:.1f}±{th[1]:.1f}({th[2]})' if th else 'TBD'):>22s}")
