@@ -107,7 +107,7 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 prompt=r["question"] + " Answer the question using a single word or phrase.",
                 kind="yesno", gold=bool(r["gold"]), split_tag="dev"))
 
-    elif name in ("vqa_rad", "slake", "slake_dev"):
+    elif name in ("vqa_rad", "slake", "slake_dev", "slake_trainq"):
         # 2026-09-25 (Table XVII, cross-domain): full TEST splits, English only for
         # SLAKE. Closed yes/no questions are scored as yes/no; every other answer by
         # strict normalized exact match (GQA protocol). `group` = closed/open, reported
@@ -127,7 +127,8 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                               "closed" if a.lower() in ("yes", "no") else "open"))
         else:
             # slake_dev = SLAKE VALIDATION split (image-disjoint from test), DEV-only (2026-09-26)
-            split = "validation" if name == "slake_dev" else "test"
+            # slake_trainq = SLAKE TRAIN questions, used only for cross-fitted (out-of-fold) DEV fits
+            split = {"slake_dev": "validation", "slake_trainq": "train"}.get(name, "test")
             for r in json.load(open(med / "slake" / f"{split}.json")):
                 if r.get("q_lang") != "en":
                     continue

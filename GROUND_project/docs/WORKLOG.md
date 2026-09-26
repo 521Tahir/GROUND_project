@@ -1209,3 +1209,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   L20/24/27 × cell-loss on/off; (2) METHODOLOGY 4.2.4 abnormality claims (T-Box reasoning over
   ⊑ abnormality + located_in), the backbone's weakest SLAKE category (Abnormality 77/150);
   `scripts/diag/abn_fusion.py` fits their fusion on half B with leave-one-out accuracy.
+- 05:20 Split-half fits on clean half B are too small to use: existence (102 rows) fused .725 vs
+  LM .735 with evidence weight ≈ 0; abnormality only 14 rows (LOO .57 vs LM .79). Half-A AUCs of
+  the head v2 grid (.972–.986 on ~60 rows) did not hold on half B. Switched to cross-fitting:
+  5 folds over SLAKE TRAIN images, a head per fold, out-of-fold scoring of the fold's existence
+  / abnormality questions, pooled fit with 10-fold CV accuracy (`scripts/xfit_chain.sh`,
+  `scripts/diag/merge_oof_fusion.py`). Test untouched.

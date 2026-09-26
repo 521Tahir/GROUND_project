@@ -40,6 +40,8 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--device", default="cuda:0")
 ap.add_argument("--cell-weight", type=float, default=0.0,
                 help="v2 (2026-09-26): weight of the dense per-cell mask loss (0 = image-level only)")
+ap.add_argument("--fold", type=int, default=-1, help="v3 cross-fitting: hold out train fold k (md5 % nfolds)")
+ap.add_argument("--nfolds", type=int, default=5)
 ap.add_argument("--dev-half", default="all", choices=["all", "A"],
                 help="v2: early-stop on half A of the English SLAKE-val images only; half B + VQA-RAD "
                      "rows are left for the fusion fit (written to <out>/dev_split.json)")
@@ -106,6 +108,11 @@ for img, loc in train_meta.items():
 for img, c, g in qa_rows("train"):
     if img in labels:
         labels[img][c] = g                                      # human answer wins
+import hashlib as _hl0
+_fold = lambda img: int(_hl0.md5(img.split("/")[0].encode()).hexdigest(), 16) % args.nfolds
+oof_imgs = sorted(img.split("/")[0] for img in labels if args.fold >= 0 and _fold(img) == args.fold)
+if args.fold >= 0:
+    labels = {img: v for img, v in labels.items() if _fold(img) != args.fold}   # held-out fold
 # 2026-09-26: SLAKE reuses images across train/validation (130 shared across languages) —
 # DEV keeps only validation images that are NOT training images, so early stopping and τ_e
 # are measured on images the head never saw.
@@ -258,5 +265,6 @@ torch.save({"heads": {f"{args.layer}.{k}": v.cpu() for k, v in head.state_dict()
             "rank": args.rank, "best_layer": args.layer, "dev": {args.layer: {"top8": a}}, "calibration": res,
             "geometry": os.environ["GROUND_TBOX"]}, out / "region_router.pt")
 json.dump({"best_layer": args.layer, "calibration": res}, open(out / "dev_metrics.json", "w"), indent=1)
-json.dump({"fusion_half_B_slake_val_images": dev_B_imgs}, open(out / "dev_split.json", "w"), indent=1)
+json.dump({"fusion_half_B_slake_val_images": dev_B_imgs, "oof_images": oof_imgs, "fold": args.fold},
+          open(out / "dev_split.json", "w"), indent=1)
 print(json.dumps(res, indent=1)); print(f"[done] {time.time()-t0:.0f}s", flush=True)

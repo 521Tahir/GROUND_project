@@ -19,10 +19,11 @@ from transformers import LogitsProcessor
 
 ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--split", required=True)
 ap.add_argument("--out", required=True); ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--bench", default="slake_dev"); ap.add_argument("--split-key", default="fusion_half_B_slake_val_images")
 args = ap.parse_args(); t0 = time.time()
-keep = set(json.load(open(args.split))["fusion_half_B_slake_val_images"])
+keep = set(json.load(open(args.split))[args.split_key])
 model = GroundEval(os.environ["GROUND_CKPT"] + "/" + args.ckpt, device=args.device); gm = model.gm
-recs = [r for r in load_benchmark("slake_dev") if r["kind"] == "yesno"
+recs = [r for r in load_benchmark(args.bench) if r["kind"] == "yesno"
         and r["image_name"].split("/")[0] in keep and gm._claims.abn_claim(r["question"])]
 print(f"[dev] abnormality-claim questions on half-B images: {len(recs)}", flush=True)
 yes_ids, no_ids = gm._yes_ids, gm._no_ids

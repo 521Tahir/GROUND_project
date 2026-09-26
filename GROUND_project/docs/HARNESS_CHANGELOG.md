@@ -290,3 +290,4 @@ Baselines that consult an ontology (post-hoc DL verifier, KG/Ontology-RAG) read
 `GROUND_BASELINE_TBOX` when set; Table XVII sets it to the same medical T-Box GROUND uses,
 so every ontology-using method sees the same domain knowledge. Unset → unchanged behaviour.
 - slake_dev (2026-09-26): SLAKE validation split (English), DEV-only benchmark for medical inference-time selections; same prompt/scoring as slake.
+- slake_trainq (2026-09-26): SLAKE TRAIN questions (English) for cross-fitted out-of-fold DEV fits only; never a reported benchmark.
