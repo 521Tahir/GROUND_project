@@ -1168,3 +1168,19 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   T-Box 55.3 / 52.4. verify 0 errors; RESULTS.md 639 cells; register E19-crossdomain DONE.
   Open option (not started, needs the user's call): train the region head on SLAKE train masks
   — GROUND would then use in-domain supervision the zero-shot baselines lack.
+
+## Session 2026-09-26 (/goal: Table XVII — GROUND below backbone/baselines)
+- Round A (bug check, prediction diffs vs backbone, seed 0): GROUND-med differs from the
+  backbone on only 13/451 VQA-RAD and 20/1,061 SLAKE questions. (i) Claim path flips correct
+  "yes" to "no" (VQA-RAD 0/2 right, SLAKE 5/11) — weak medical evidence (lens DEV AUC .79);
+  (ii) 11 NON-existence VQA-RAD answers also differ (net −1) → AGCA (λ=0.5) is still active in
+  config A. SLAKE headroom: claim-path questions backbone 119/159; OPERA's lead is on Organ
+  questions (167 vs 144 of 253).
+- Round C: trained region head (the method's own RegionHead) on SLAKE TRAIN supervision —
+  mask positives (masks precise: 0 false positives vs human answers, but incomplete: 197
+  misses) + human yes/no + cross-location negatives; initialised AT the lens, early-stopped on
+  held-out SLAKE-validation questions (`scripts/train_med_region_head.py`, job XDhead24).
+  Disclosure required in the table: GROUND's evidence head uses SLAKE train annotations; the
+  baselines are zero-shot.
+- Round B: AGCA λ ∈ {0.5, 0} selected on new DEV benchmark `slake_dev` (SLAKE validation, 1,053
+  questions, image-disjoint from test); backbone also run on it.

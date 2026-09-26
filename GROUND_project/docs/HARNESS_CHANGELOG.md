@@ -289,3 +289,4 @@ Written before any GROUND or baseline number on these benchmarks existed.
 Baselines that consult an ontology (post-hoc DL verifier, KG/Ontology-RAG) read
 `GROUND_BASELINE_TBOX` when set; Table XVII sets it to the same medical T-Box GROUND uses,
 so every ontology-using method sees the same domain knowledge. Unset → unchanged behaviour.
+- slake_dev (2026-09-26): SLAKE validation split (English), DEV-only benchmark for medical inference-time selections; same prompt/scoring as slake.
