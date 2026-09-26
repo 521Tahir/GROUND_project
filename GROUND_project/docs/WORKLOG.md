@@ -1215,3 +1215,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   5 folds over SLAKE TRAIN images, a head per fold, out-of-fold scoring of the fold's existence
   / abnormality questions, pooled fit with 10-fold CV accuracy (`scripts/xfit_chain.sh`,
   `scripts/diag/merge_oof_fusion.py`). Test untouched.
+- 05:30 Cross-fitted out-of-fold DEV (1,018 SLAKE-train rows, each scored by a head that never saw
+  its image): existence LM .792 → fused .878 (10-fold CV), evidence-only .858; abnormality LM
+  .818 → fused .853, evidence-only .859. Fits: existence (0.820, 3.625, −2.336), abnormality
+  (0.613, 3.597, −0.833). Deployed config (`gxmed_xfit_config_A.env`): full-train head v2 L24
+  + both fusion rules; 10 test cells queued (`ground_med_x`, 5 seeds).
