@@ -1184,3 +1184,13 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   baselines are zero-shot.
 - Round B: AGCA λ ∈ {0.5, 0} selected on new DEV benchmark `slake_dev` (SLAKE validation, 1,053
   questions, image-disjoint from test); backbone also run on it.
+- 04:15 Trained medical head: held-out DEV AUC 0.704 (lens init) → 0.908 (best epoch 43),
+  τ_e 0.21. Leak check: across ALL languages SLAKE shares 130 train/validation images, but the
+  ENGLISH splits are image-disjoint (train∩val = train∩test = val∩test = 0), and the head uses
+  English train images only → its DEV was clean. My first fusion split (grounding_med_val)
+  filtered by all-language validation images and pulled in 99 English TRAIN rows → rebuilt from
+  English-validation images only (162 rows); the fusion job built on it was pulled before running.
+- 04:25 Trained-head fusion refit on held-out DEV (162 SLAKE-val + VQA-RAD rows, λ=1):
+  LM-only acc .735 / F1 .767 → fused .790 / .789; evidence-only .772; fit (0.753, 0.260, −0.249).
+  AGCA λ on slake_dev: 0.5 → 54.32, 0 → 54.23 (backbone 54.04) → keep 0.5. Queued 10 test
+  cells (`ground_med_th`, 5 seeds × VQA-RAD/SLAKE) with this DEV-selected config.

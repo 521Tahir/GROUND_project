@@ -101,7 +101,10 @@ for img, loc in train_meta.items():
 for img, c, g in qa_rows("train"):
     if img in labels:
         labels[img][c] = g                                      # human answer wins
-dev = qa_rows("validation")
+# 2026-09-26: SLAKE reuses images across train/validation (130 shared across languages) —
+# DEV keeps only validation images that are NOT training images, so early stopping and τ_e
+# are measured on images the head never saw.
+dev = [r for r in qa_rows("validation") if r[0] not in train_meta]
 rad = [json.loads(l) for l in open(D / "grounding_med" / "dev_presence.jsonl") if '"vqa_rad"' in l]
 print(f"[labels] train images {len(labels)}, labelled pairs {sum(len(v) for v in labels.values())} "
       f"(pos {sum(sum(v.values()) for v in labels.values())}); dev SLAKE-val {len(dev)} + VQA-RAD {len(rad)}", flush=True)
@@ -198,6 +201,7 @@ for t in np.linspace(0.05, 0.95, 91):
     f1 = 2 * tp / max(2 * tp + fp + fn, 1)
     if f1 > bf[0]:
         bf = (f1, float(t))
+bf = (float(bf[0]), float(bf[1])); a = float(a)   # plain floats: the loader uses safe torch.load
 res = {"trained": True, "layer": args.layer, "rank": args.rank, "auc_top8": a, "lens_auc_top8": base_auc,
        "best_epoch": best[2], "tau_e": bf[1], "dev_presence_f1_at_tau": bf[0], "a": cal["a"], "z0": cal["z0"],
        "n_train_images": len(labels), "n_dev": len(y), "seed": args.seed}
