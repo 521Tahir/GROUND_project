@@ -586,8 +586,8 @@ def table_xvii():
     def grp(m, b):
         c, o = mean(m, b, "accgrp_closed"), mean(m, b, "accgrp_open")
         return f" [{c[0]:.1f}/{o[0]:.1f}]" if c and o else ""
-    rows = [("VQA-RAD (radiology)", "vqa_rad", "medical T-Box", "ground_med"),
-            ("SLAKE (medical VQA)", "slake", "medical T-Box", "ground_med"),
+    rows = [("VQA-RAD (radiology)", "vqa_rad", "medical T-Box", "ground_med_x"),
+            ("SLAKE (medical VQA)", "slake", "medical T-Box", "ground_med_x"),
             ("ScienceQA (diagrams)", "scienceqa", "general T-Box", "ground_gx23")]
     for label, b, onto, gkey in rows:
         bb = mean("qwen2_5_vl_7b", b)
@@ -605,17 +605,19 @@ def table_xvii():
             extra = "   closed/open: " + "  ".join(
                 f"{n}{grp(k, b)}" for n, k in [("backbone", "qwen2_5_vl_7b")] + [(n, k) for n, k in BASE[1:]] + [("GROUND", gkey)] if grp(k, b))
             print(extra)
-            xf = mean("ground_med_x", b)
-            print(f"{'  GROUND-X 4.2.4 (abn. claims, cross-fitted) †':42s}{'':>14s}{'':>30s}"
-                  f"{(f'{xf[0]:.1f}±{xf[1]:.1f}({xf[2]})' if xf else 'TBD'):>22s}")
+            zs = mean("ground_med", b)
+            print(f"{'  GROUND-X, zero-shot lens (no in-domain sup.)':42s}{'':>14s}{'':>30s}"
+                  f"{(f'{zs[0]:.1f}±{zs[1]:.1f}({zs[2]})' if zs else 'TBD'):>22s}")
             th = mean("ground_med_th", b)
-            print(f"{'  GROUND-X, medical T-Box + trained head †':42s}{'':>14s}{'':>30s}"
+            print(f"{'  GROUND-X, trained head, no abn. claims †':42s}{'':>14s}{'':>30s}"
                   f"{(f'{th[0]:.1f}±{th[1]:.1f}({th[2]})' if th else 'TBD'):>22s}")
             gen = mean("ground_gx23_generaltbox", b)
             print(f"{'  GROUND-X, general T-Box':42s}{'':>14s}{'':>30s}"
                   f"{(f'{gen[0]:.1f}±{gen[1]:.1f}({gen[2]})' if gen else 'TBD'):>22s}")
-    print("Δ = GROUND − strongest same-backbone method (backbone or baseline). † evidence head trained on "
-          "SLAKE train annotations (baselines are zero-shot).")
+    print("Δ = GROUND − strongest same-backbone method (backbone or baseline). Medical GROUND row = METHODOLOGY "
+          "4.2.4 (existence + abnormality claims), evidence head trained on SLAKE TRAIN annotations, fusion "
+          "cross-fitted on SLAKE train (out-of-fold); claim path and AGCA off for VQA-RAD by its DEV split. "
+          "† uses SLAKE train annotations; the baselines are zero-shot. No setting was selected on a test split.")
 
 
 STUBS = {

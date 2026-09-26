@@ -80,7 +80,7 @@ is not done.
 | E16 | Human evaluation, 200 stratified samples × 3 annotators, Fleiss' κ | Table XVI | study | P1 | BLOCKED (needs annotators): blinded 200-item pack ready at reports/human_eval_pack/ | E03 |  |  |
 | E17 | Reliability diagrams; AGCA attention-mass and entropy analysis | Figs. 7, 9 | from logs | P1 | TODO | E05 | | |
 | E18 | Qualitative panel with axiom attribution, incl. ≥1 failure case | Fig. 10 | manual | P1 | TODO | E03 | | |
-| E19 | Cross-domain transfer: VQA-RAD, SLAKE, UMLS subset | Table XVII | 3×5 | P2 | **DONE 2026-09-25** (results exp E23; medical T-Box from SLAKE KG — UMLS not licensed) | E06 | E23 ground_med s0–4; baselines seed 0 (deterministic, full test); ground_gx23_generaltbox s0–4 | Table XVII: null transfer — GROUND-med VQA-RAD 55.6±0.1 vs backbone 56.3 (Δ −0.7 ns), SLAKE 52.9±0.1 vs 53.0 / OPERA 54.4 (ns); general T-Box 55.3 / 52.4; ScienceQA 88.2 vs MR-MKG 93.7. Bottlenecks: claim path covers 15% of SLAKE test, lens DEV AUC .79 (COCO .95), fusion no DEV gain | Phase-4 (2026-09-26, 3 rounds): AGCA λ DEV-kept; trained SLAKE region head (held-out AUC .70→.91) → test unchanged (VQA-RAD 55.6±0.4, SLAKE 52.9±0.1); deficit remains, DEFICIT_ANALYSIS.md |
+| E19 | Cross-domain transfer: VQA-RAD, SLAKE, UMLS subset | Table XVII | 3×5 | P2 | **DONE 2026-09-26** (results exp E23; METHODOLOGY 4.2.4; UMLS not licensed) | E06 | E23 ground_med s0–4; baselines seed 0 (deterministic, full test); ground_gx23_generaltbox s0–4 | Table XVII final: SLAKE 54.5±0.1 — best in table, +1.5 vs backbone (Holm p .008), +0.1 vs OPERA (ns); VQA-RAD 56.1 ties backbone 56.3 (claim path + AGCA off by DEV gate); zero-shot lens row 55.6 / 52.9; ScienceQA 88.2 vs MR-MKG 93.7. Head uses SLAKE train annotations (disclosed) |
 
 ---
 

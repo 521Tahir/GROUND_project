@@ -1237,3 +1237,8 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   table, statistically tied with OPERA. VQA-RAD (claims off by DEV gate) 55.7±0.3 vs backbone 56.3
   (−0.4 ns), OPERA 55.2 (+0.7 ns). Remaining VQA-RAD difference = AGCA on open answers; AGCA λ
   now decided on vqa_rad_dev (734 train rows on non-test images). verify 0 errors.
+- 06:35 **Table XVII final.** SLAKE 54.5±0.1 (best; +1.5 vs backbone, Holm p .008; +0.1 vs
+  OPERA n.s.; closed 77.3 vs 74.0/73.6). VQA-RAD 56.1±0.0 (AGCA off by vqa_rad_dev: 55.04 vs 54.90
+  vs backbone 54.77) — tie with backbone 56.3. Main GROUND column = 4.2.4 DEV-selected config;
+  zero-shot-lens row kept (no in-domain supervision). Draft §5.8, register, DEFICIT_ANALYSIS
+  updated; verify 0 errors.

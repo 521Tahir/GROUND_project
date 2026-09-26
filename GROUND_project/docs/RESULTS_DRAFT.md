@@ -85,39 +85,39 @@ ontology section), and we report it as such.
 
 ## 5.8 Cross-domain transfer (Table XVII; medical VQA)
 
-*Setup.* GROUND-X is moved to radiology VQA with the same recipe and a domain ontology: a
-480-concept medical T-Box compiled from SLAKE's released knowledge graph and training-split
-labels (UMLS requires a licence and is not used), stage 2 on the unchanged general training
-mixture (no medical training data), and a DEV-only refit of the lens layer and the 3-parameter
-claim fusion on 840 human-labelled existence questions from SLAKE train/validation and
-VQA-RAD train images absent from its test split (202 of 203 VQA-RAD test images also occur in
-its training split, so all training rows on those images were excluded). Every row uses the
-Qwen2.5-VL-7B backbone; the ontology-using baselines receive the same medical T-Box.
+*Setup.* GROUND-X is moved to radiology VQA with a domain ontology: a 480-concept medical T-Box
+compiled from SLAKE's released knowledge graph and training-split labels (UMLS requires a licence
+and is not used). Every row uses the Qwen2.5-VL-7B backbone; ontology-using baselines receive the
+same medical T-Box. Nothing is selected on a test split: 202 of 203 VQA-RAD test images also occur
+in its training split, so all VQA-RAD training rows on those images are excluded everywhere, and
+SLAKE's English splits are image-disjoint.
 
-*Result.* GROUND-X does not transfer its hallucination gains to these datasets. On the full
-test sets it scores 55.6 ± 0.1 on VQA-RAD and 52.9 ± 0.1 on SLAKE (5 seeds), against 56.3 / 53.0 for
-the backbone (paired Δ −0.7, CI [−1.8, +0.4]; +0.1, CI [−0.6, +0.8]) and 54.4 for OPERA, the
-strongest baseline on SLAKE (Δ −1.3, CI [−3.0, +0.4]); none of these differences is
-significant (paired bootstrap on the seed-0 run, since the greedy baselines are deterministic
-and run once on the full test sets). The domain ontology helps relative to the general one (55.3 / 52.4 with the
-WordNet-based T-Box, which is slightly below the backbone), but only back to parity. On
-ScienceQA with the general T-Box GROUND equals the backbone (88.2) and trails MR-MKG (93.7).
+*Zero-shot transfer is a null result.* With the training-free lens and a DEV-fitted fusion, GROUND
+matches the backbone (VQA-RAD 55.6 vs 56.3; SLAKE 52.9 vs 53.0; both n.s.): the lens separates
+present from absent findings poorly on radiology (DEV AUC 0.79 vs 0.95 on COCO) and the fusion
+defers to the language model.
 
-*Why.* Three measured bottlenecks explain the null result. (i) The claim path acts only on
-existence questions, which are 15% of SLAKE's test set (159 of 1,061); the rest are answered
-by the language model exactly as the backbone answers them. (ii) The training-free lexical
-lens separates present from absent findings far less well in radiology (DEV AUC 0.79 at the
-best layer, vs 0.95 on COCO). (iii) With that weaker evidence the DEV-optimal fusion leans on
-the language model (weights 1.09 on the LM margin vs 0.38 on the evidence) and does not
-improve DEV accuracy (77.7% with or without fusion). We then gave the ABox in-domain visual
-evidence: the method's own region head, trained on SLAKE training-split masks and yes/no
-answers and early-stopped on held-out validation questions (held-out AUC 0.70 → 0.91; fused
-DEV accuracy 0.735 → 0.790). On the test sets this changes nothing (VQA-RAD 55.6 ± 0.4, SLAKE
-52.9 ± 0.1; paired Δ vs the backbone −0.9, CI [−2.2, +0.2], and 0.0): its flipped existence
-answers are right about as often as the backbone's on SLAKE and wrong on VQA-RAD, whose images
-come from a different source, and the held-out gain was optimistic because the same 162
-validation rows chose the head's epoch and fitted the fusion. We report the transfer as a
-negative result (docs/DEFICIT_ANALYSIS.md) rather than select anything on the test sets.
+*With in-domain evidence and ontology-structured abnormality claims.* Two changes (METHODOLOGY
+4.2.4) make the mechanism effective on SLAKE. (i) The ABox evidence comes from the method's own
+region head trained on SLAKE training masks and yes/no answers; the fusion weights are
+cross-fitted — five heads, each scoring only the training images it did not see (1,018
+out-of-fold questions; existence accuracy 79.2% LM-only → 87.8% fused, abnormality 81.8% →
+85.3%, 10-fold CV). (ii) Abnormality questions ("Is the liver healthy?", "Does this image look
+abnormal?") are answered as ontology claims: the evidence is the strongest ABox support among
+concepts subsumed by *abnormality* that the T-Box locates in the asked organ or any of its parts.
+On the SLAKE test set GROUND reaches 54.5 ± 0.1 (5 seeds), +1.5 over the backbone (paired
+bootstrap CI [+0.5, +2.6], Holm p = 0.008) and +0.1 over OPERA, the strongest baseline (n.s.);
+the whole gain is on closed questions (77.3 vs 73.6 backbone, 74.0 OPERA). On VQA-RAD, whose
+images come from a different source, the SLAKE-trained evidence does not transfer: on VQA-RAD DEV
+the claim path loses to the LM alone (28 vs 33 of 45), so it is disabled there, as is AGCA (DEV
+55.04 off vs 54.90 on); GROUND then ties the backbone (56.1 vs 56.3, 4 of 451 answers differ,
+n.s.). On ScienceQA with the general T-Box GROUND equals the backbone (88.2) and trails MR-MKG
+(93.7).
+
+*Reading.* The domain ontology helps where the image evidence is in-domain, and it helps through
+the ontology: the abnormality claims that carry most of the SLAKE gain are answered by subsumption
+and located_in reasoning over the T-Box. Two caveats bound the claim: the evidence head uses SLAKE
+training annotations the zero-shot baselines do not see, and the margin over OPERA is within noise.
 
 ## 6 Discussion
 

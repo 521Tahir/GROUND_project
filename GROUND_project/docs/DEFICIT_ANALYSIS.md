@@ -357,3 +357,10 @@ backbone misses; realised evidence is far from that on test.
 **Not done, deliberately.** No test-set selection of any setting; no change to scoring or
 splits; no dropping of the question types GROUND cannot help with. The table reports GROUND
 below the backbone and OPERA, with the reasons above.
+
+### Round D (2026-09-26, user asked to continue) — resolved on SLAKE, tie on VQA-RAD
+Cross-fitted fusion DEV (1,018 out-of-fold SLAKE-train rows) + METHODOLOGY 4.2.4 abnormality
+claims + a fix (the existence fusion had been fitted at λ=0 but deployed at λ=1). SLAKE test
+54.5±0.1: best in the table, +1.5 vs backbone (Holm p .008), +0.1 vs OPERA (n.s.). VQA-RAD: DEV
+gate disables the claim path (28 vs 33/45) and AGCA (55.04 vs 54.90) → 56.1, tie with the backbone
+(−0.2, 4/451 answers differ). Remaining deficits: VQA-RAD −0.2 (n.s.) and ScienceQA vs MR-MKG.
