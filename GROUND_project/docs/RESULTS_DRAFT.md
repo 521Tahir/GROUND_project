@@ -119,6 +119,22 @@ the ontology: the abnormality claims that carry most of the SLAKE gain are answe
 and located_in reasoning over the T-Box. Two caveats bound the claim: the evidence head uses SLAKE
 training annotations the zero-shot baselines do not see, and the margin over OPERA is within noise.
 
+## 5.9 Error analysis of the claim path (Table XIX; seed 0)
+
+Every test question on which the deployed configuration fires a claim was re-run with the
+frozen configuration and instrumented (LM margin m, claim evidence e, fused P(yes), the image
+ABox and the axioms used); the re-run reproduces the stored predictions on 100% of questions.
+On POPE the claim path covers 96.6% of the questions (966/1,000). Against the backbone on the
+same questions it fixes 31 answers and breaks 7 (net +24, which is exactly the 2.4-point
+accuracy difference between the two seed-0 runs); 98 questions are wrong under both. Of the 7
+broken answers, 5 are evidence false alarms (an absent object with evidence ≥ 0.5), 1 is an
+evidence miss and 1 a fusion error (evidence on the right side, fused answer wrong), so the
+residual errors are dominated by the image evidence, not by the ontology or the fusion rule. On
+SLAKE the claim path covers 20.7% of the questions (220/1,061: 150 existence, 70 abnormality);
+it fixes 25 and breaks 8 (net +17; existence +10, abnormality +7); the broken answers are 5
+evidence misses and 3 false alarms, with no fusion error. The 98 (POPE) and 35 (SLAKE) questions
+that both systems get wrong bound what better evidence could add.
+
 ## 6 Discussion
 
 *Where the gain comes from.* The measured gains are on existence claims (POPE, AMBER

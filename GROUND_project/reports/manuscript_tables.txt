@@ -281,3 +281,13 @@ SLAKE (medical VQA)     medical T-Box               53.0                    OPER
 ScienceQA (diagrams)    general T-Box               88.2                   MR-MKG 93.7           88.2±1.4(5)   -5.4
 Δ = GROUND − strongest same-backbone method (backbone or baseline). Medical GROUND row = METHODOLOGY 4.2.4 (existence + abnormality claims), evidence head trained on SLAKE TRAIN annotations, fusion cross-fitted on SLAKE train (out-of-fold); claim path and AGCA off for VQA-RAD by its DEV split. † uses SLAKE train annotations; the baselines are zero-shot. No setting was selected on a test split.
 
+====================================================================================================
+TABLE XIX. Claim-path error analysis (seed 0; outcome vs the backbone on the same questions). Broken answers split by cause: evidence miss (gold yes, e < 0.5), evidence false alarm (gold no, e >= 0.5), fusion error (evidence on the right side, fused answer wrong).
+Benchmark      claims/Qs  cover  fixed  broken   net  both✗  agree |  ev.miss  ev.FA  fusion
+--------------------------------------------------------------------------------------------
+pope          966/1000    96.6%     31       7   +24     98 100.0% |        1      5       1
+  existence                         31       7   +24     98
+slake         220/1061    20.7%     25       8   +17     35 100.0% |        5      3       0
+  existence                         15       5   +10     26
+  abnormality                       10       3    +7      9
+
