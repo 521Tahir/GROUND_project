@@ -135,6 +135,40 @@ it fixes 25 and breaks 8 (net +17; existence +10, abnormality +7); the broken an
 evidence misses and 3 false alarms, with no fusion error. The 98 (POPE) and 35 (SLAKE) questions
 that both systems get wrong bound what better evidence could add.
 
+## 5.10 Qualitative analysis (Fig. 10; reports/qualitative_cases.md)
+
+Cases were drawn by a rule fixed in advance (scripts/make_qualitative.py): for POPE and SLAKE, two
+questions per outcome — fixed, broken, both wrong — sampled with seed 0 from the instrumented
+re-run; for captions, two images per direction where one system's caption contains a CHAIR object
+absent from the annotations and the other's does not. Each panel shows the image ABox (entity
+boxes, concepts, posteriors), the fusion inputs and the ontology facts the decision used.
+
+*How GROUND fixes answers.* On POPE the fixed cases are existence questions where the backbone
+says "no" and the ABox holds strong evidence for the queried concept (skis: e = 0.96 overrides an
+LM margin of −1.62; fused P(yes) = 0.51). On SLAKE the abnormality claims show the ontology at
+work: "Are there abnormalities in this image?" is answered "yes" (backbone: "no") because *lung
+cancer* ⊑ tumor ⊑ abnormality is evidenced in the image (ê = 1.0), and "Does the lung look
+healthy?" is answered "yes" (backbone: "no") because none of the 23 abnormality concepts the T-Box
+locates in the lung has evidence (strongest: pneumonia, ê = 0.15).
+
+*How it fails.* The POPE failures are evidence false alarms: a backpack (e = 0.91) and a bench
+(e = 0.58) are asserted where none exists — the same category that accounts for 5 of the 7 broken
+POPE answers in Table XIX. The panels also expose noise in the zero-shot ABox: entities typed with
+non-object concepts ("a", "yellow", "length") appear and enter disjointness conflicts. On SLAKE,
+"Is the lung healthy?" (gold: no) is answered "yes" because the detector found no entity and the
+generic findings that could be present (nodule, mass, effusion, infiltrate) carry no located_in
+axiom in the medical T-Box, so the claim cannot see them — an ontology-coverage gap with a direct
+fix. The ABox localisation is coarse even when the answer is right: in the "lung looks healthy"
+case, "liver" boxes are placed over lung and spine regions. The both-wrong cases are those where
+the language prior is strong and the evidence agrees with it (a laptop missed with LM margin
+−3.87) or where the evidence itself is wrong (a trachea asserted with ê = 0.96).
+
+*Captions.* All four caption cases drawn by the rule turn out to be CHAIR lexical matches rather
+than object hallucinations ("teal and orange accents", "a large orange carrot", "ball boys", "an
+orange-colored serving tray"): at the level of individual captions, the differences between GROUND
+and the backbone that CHAIR registers are dominated by its word matching, consistent with the small
+CHAIR effect of the span-level brake in Table III.
+
 ## 6 Discussion
 
 *Where the gain comes from.* The measured gains are on existence claims (POPE, AMBER

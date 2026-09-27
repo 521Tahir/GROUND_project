@@ -141,7 +141,14 @@ if args.captions:
             ev = {o: (round(float(ab.e_hat(c2i[o], 0.0)), 3) if ab and o in c2i else None) for o in objs}
             ents = [{"concept": gm.tbox.concepts[e.concept], "prob": float(e.prob), "bbox": list(e.bbox)} for e in (ab.entities if ab else [])]
             src = "backbone" if oc == "fixed" else "GROUND"
+            import re as _re
+            srccap = (Bc if oc == "fixed" else Gc)[iid]["caption"].replace("\n", " ")
+            ctx = []
+            for o in objs:                    # where CHAIR matched the word (colour/lexical artifacts show here)
+                m_ = _re.search(r"\b" + _re.escape(o.split()[-1]) + r"s?\b", srccap, _re.I)
+                ctx.append(f"'…{srccap[max(0, m_.start() - 35): m_.end() + 25]}…'" if m_ else f"'{o}': match not located")
             lines = [f"objects in the {src} caption but not in the image: {', '.join(objs)}",
+                     "CHAIR match in context: " + " | ".join(ctx),
                      "ABox evidence: " + ", ".join(f"ê({o})={v}" for o, v in ev.items()),
                      f"gold objects: {', '.join(sorted(Gc[iid]['gold_objects']))}", "",
                      "backbone: " + Bc[iid]["caption"][:220].replace("\n", " "), "",

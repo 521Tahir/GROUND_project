@@ -1252,3 +1252,9 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
 - `scripts/analysis_instrumented.py` re-runs GROUND on every claim-path test question with the
   frozen config and records m, e, P(yes), ABox entities and the axioms used; `scripts/
   make_qualitative.py` renders Fig. 10 + reports/qualitative_cases.md; Table XIX in the renderer.
+- 03:50 E18 done: 16 qualitative panels (POPE, SLAKE, captions) + reports/qualitative_cases.md,
+  Results §5.10. Findings: SLAKE wins come from abnormality claims through ⊑/located_in; POPE
+  failures are evidence false alarms; zero-shot ABox holds junk entities ("a", "yellow");
+  medical T-Box lacks located_in for generic findings (nodule, mass, effusion, infiltrate) — a
+  concrete ontology fix, not applied (would need a re-run); all 4 caption cases are CHAIR lexical
+  artifacts ("orange accents"). E24 done (Table XIX). E16 human eval remains BLOCKED (annotators).
