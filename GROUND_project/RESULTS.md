@@ -1,5 +1,5 @@
 # GROUND — Results (generated; do not edit)
-_rendered 2026-09-25T10:53:57.385309+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
+_rendered 2026-09-27T03:46:55.447789+00:00 from /ceph_data/tahirahmad/GROUND_v2/results_
 
 ## CAL
 
@@ -925,6 +925,8 @@ _rendered 2026-09-25T10:53:57.385309+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 |---|---|---|---|---|
 | ground_gx23_generaltbox | accuracy=52.38±0.15 | 5 | 1061 | parse_fail_rate=0.0±0.0 |
 | ground_med | accuracy=52.93±0.13 | 5 | 1061 | parse_fail_rate=0.0±0.0 |
+| ground_med_th | accuracy=52.89±0.12 | 5 | 1061 | parse_fail_rate=0.0±0.0 |
+| ground_med_x | accuracy=54.48±0.07 | 5 | 1061 | parse_fail_rate=0.0±0.0 |
 | kg_rag | accuracy=50.80±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
 | opera | accuracy=54.38±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
 | posthoc_verifier | accuracy=52.97±0.00 | 1 | 1061 | parse_fail_rate=0.0±0.0 |
@@ -937,12 +939,26 @@ _rendered 2026-09-25T10:53:57.385309+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 |---|---|---|---|---|
 | ground_gx23_generaltbox | accuracy=55.25±0.45 | 5 | 451 | parse_fail_rate=0.0±0.0 |
 | ground_med | accuracy=55.57±0.12 | 5 | 451 | parse_fail_rate=0.0±0.0 |
+| ground_med_th | accuracy=55.61±0.36 | 5 | 451 | parse_fail_rate=0.0±0.0 |
+| ground_med_x | accuracy=56.10±0.00 | 5 | 451 | parse_fail_rate=0.0±0.0 |
 | kg_rag | accuracy=49.89±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
 | opera | accuracy=55.21±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
 | posthoc_verifier | accuracy=56.32±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
 | qwen2_5_vl_7b | accuracy=56.32±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
 | spin | accuracy=55.21±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
 | vcd | accuracy=54.10±0.00 | 1 | 451 | parse_fail_rate=0.0±0.0 |
+
+## E24
+
+### pope
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| analysis_gx23_pope | agree_with_stored=100.00±0.00 | 1 | 1000 | — |
+
+### slake
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| analysis_gxmed_slake | agree_with_stored=100.00±0.00 | 1 | 1061 | — |
 
 ## GXDEV
 
@@ -1075,6 +1091,20 @@ _rendered 2026-09-25T10:53:57.385309+00:00 from /ceph_data/tahirahmad/GROUND_v2/
 | ground_gx23_s0_fused_dev | accuracy=92.67±0.00 | 1 | 600 | parse_fail_rate=0.0±0.0 |
 | ground_gx23_shuffled_s0_fused_dev | accuracy=92.50±0.00 | 1 | 600 | parse_fail_rate=0.0±0.0 |
 | qwen_dev | accuracy=92.83±0.00 | 1 | 600 | parse_fail_rate=0.0±0.0 |
+
+### slake_dev
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_med_lam0.0_dev | accuracy=54.23±0.00 | 1 | 1053 | parse_fail_rate=0.0±0.0 |
+| ground_med_lam0.5_dev | accuracy=54.32±0.00 | 1 | 1053 | parse_fail_rate=0.0±0.0 |
+| qwen2_5_vl_7b_dev | accuracy=54.04±0.00 | 1 | 1053 | parse_fail_rate=0.0±0.0 |
+
+### vqa_rad_dev
+| model | primary (mean±std) | seeds | n/run | extras |
+|---|---|---|---|---|
+| ground_med_x_lam0.0_dev | accuracy=55.04±0.00 | 1 | 734 | parse_fail_rate=0.0±0.0 |
+| ground_med_x_lam0.5_dev | accuracy=54.90±0.00 | 1 | 734 | parse_fail_rate=0.0±0.0 |
+| qwen2_5_vl_7b_dev | accuracy=54.77±0.00 | 1 | 734 | parse_fail_rate=0.0±0.0 |
 
 ## R2
 
