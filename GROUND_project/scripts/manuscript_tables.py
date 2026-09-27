@@ -542,27 +542,33 @@ def table_xv():
               f"{fmt(m, 'gqa', 'accuracy'):>12s}{fmt(m, 'captions', 'chair_s'):>12s}")
 
 def table_xiii():
-    print("TABLE XIII. GROUND vs Qwen2.5-VL-7B backbone (paired bootstrap "
-          "10k, example-level, matched seeds, Holm–Bonferroni).")
-    files = sorted(glob.glob(str(R / "analysis" / "table13_*.json")))
-    if not files:
-        print("TBD — run scripts/analyze.py"); return
+    # 2026-09-27: deployed GROUND-X v2.3 vs the backbone (reports/analysis_gx23, one paired-bootstrap
+    # file per benchmark); Holm–Bonferroni applied JOINTLY across the benchmarks here (the per-file
+    # "p_holm" covers one hypothesis each). The legacy v2 table (analysis/table13_*) is retired.
+    print("TABLE XIII. GROUND-X v2.3 vs Qwen2.5-VL-7B backbone (paired bootstrap 10k, example-level, "
+          "matched seeds; Holm–Bonferroni across the 7 benchmarks; seed-level Cohen's d).")
+    bench = ["pope", "gqa", "scienceqa", "mmmu", "aokvqa", "okvqa", "muslr"]
+    rows = []
+    for b in bench:
+        f = ROOT / "reports" / "analysis_gx23" / f"{b}__vs_qwen2_5_vl_7b.json"
+        if f.exists():
+            r = json.loads(f.read_text())["results"].get(b, {})
+            if "bootstrap" in r:
+                rows.append((b, r))
+    if not rows:
+        print("TBD — run scripts/table3_final.sh"); return
+    ps = sorted(((r["bootstrap"]["p_raw"], b) for b, r in rows))
+    m = len(ps); holm = {}; run = 0.0
+    for i, (p_, b) in enumerate(ps):
+        run = max(run, min(1.0, (m - i) * p_)); holm[b] = run
     hdr = (f"{'Benchmark':12s}{'GROUND':>10s}{'backbone':>10s}{'Δ':>8s}"
            f"{'95% CI':>17s}{'p (raw)':>9s}{'p (Holm)':>9s}{'d':>7s}")
     print(hdr); print("-" * len(hdr))
-
-    def pf(p):
-        return "<1e-4" if p < 1e-4 else f"{p:.4f}"
-    for f in files:
-        j = json.loads(Path(f).read_text())
-        for b, r in j["results"].items():
-            if "bootstrap" not in r:
-                print(f"{b:12s}{'MISSING RUNS':>12s}"); continue
-            bo = r["bootstrap"]
-            ci = f"[{100*bo['ci95'][0]:+.2f},{100*bo['ci95'][1]:+.2f}]"
-            print(f"{b:12s}{100*r['mean_a']:9.2f} {100*r['mean_b']:9.2f} "
-                  f"{100*bo['delta']:+7.2f}{ci:>17s}{pf(bo['p_raw']):>9s}"
-                  f"{pf(bo['p_holm']):>9s}{r['cohens_d']:7.2f}")
+    pf = lambda p: "<1e-4" if p < 1e-4 else f"{p:.4f}"
+    for b, r in rows:
+        bo = r["bootstrap"]; ci = f"[{100*bo['ci95'][0]:+.2f},{100*bo['ci95'][1]:+.2f}]"
+        print(f"{b:12s}{100*r['mean_a']:9.2f} {100*r['mean_b']:9.2f} {100*bo['delta']:+7.2f}{ci:>17s}"
+              f"{pf(bo['p_raw']):>9s}{pf(holm[b]):>9s}{r['cohens_d']:7.2f}")
 
 
 def table_xvii():

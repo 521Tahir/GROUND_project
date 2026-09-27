@@ -226,15 +226,16 @@ TABLE XII. AGCA scaling with ontology size (ms per call / peak GB).
    100000               OOM     43.80ms/ 3.1GB      0.25ms/ 0.1GB
 
 ====================================================================================================
-TABLE XIII. GROUND vs Qwen2.5-VL-7B backbone (paired bootstrap 10k, example-level, matched seeds, Holm–Bonferroni).
+TABLE XIII. GROUND-X v2.3 vs Qwen2.5-VL-7B backbone (paired bootstrap 10k, example-level, matched seeds; Holm–Bonferroni across the 7 benchmarks; seed-level Cohen's d).
 Benchmark       GROUND  backbone       Δ           95% CI  p (raw) p (Holm)      d
 ----------------------------------------------------------------------------------
-pope            88.72     87.58   +1.14    [+0.80,+1.50]    <1e-4    <1e-4   1.45
-gqa             61.38     60.22   +1.16    [+0.42,+1.90]   0.0016   0.0080   1.04
-scienceqa       88.64     88.16   +0.48    [+0.02,+0.96]   0.0239   0.0956   0.37
-mmmu            52.99     52.66   +0.35    [-0.60,+1.31]   0.2481   0.7443   0.57
-aokvqa          87.86     88.50   -0.64    [-1.12,-0.16]   0.9967   1.0000  -2.06
-okvqa           70.66     71.65   -0.99    [-1.89,-0.10]   0.9858   1.0000  -0.41
+pope            89.12     87.58   +1.54    [+1.06,+2.06]    <1e-4    <1e-4   2.21
+gqa             60.06     60.22   -0.16    [-0.40,+0.08]   0.9216   1.0000  -0.13
+scienceqa       88.24     88.16   +0.08    [-0.02,+0.20]   0.0998   0.4990   0.06
+mmmu            52.99     52.66   +0.30    [+0.00,+0.60]   0.0300   0.1800   1.66
+aokvqa          88.44     88.50   -0.06    [-0.14,+0.00]   1.0000   1.0000  -0.19
+okvqa           71.56     71.65   -0.09    [-0.31,+0.12]   0.8212   1.0000  -0.03
+muslr           58.82     58.88   -0.06    [-0.28,+0.16]   0.7443   1.0000  -0.18
 
 ====================================================================================================
 TABLE XIV. MuSLR accuracy by reasoning depth (MR-MKG: external system, not reproduced).
