@@ -1242,3 +1242,13 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   vs backbone 54.77) — tie with backbone 56.3. Main GROUND column = 4.2.4 DEV-selected config;
   zero-shot-lens row kept (no in-domain supervision). Draft §5.8, register, DEFICIT_ANALYSIS
   updated; verify 0 errors.
+
+## Session 2026-09-27 (/goal: qualitative analysis + remaining top-tier experiments)
+- Plan (mandatory for a top-tier submission, beyond the finished tables): (1) E18 qualitative panel
+  with ontology attribution incl. failure cases — examples chosen by a fixed seeded rule, not by
+  hand; (2) E24 quantitative error analysis of the claim path (Table XIX); (3) E16 human
+  evaluation stays BLOCKED — it needs real annotators and cannot be simulated. InternVL2.5 and
+  larger backbones: not run (separate env / 48 GB cards) — listed in Limitations.
+- `scripts/analysis_instrumented.py` re-runs GROUND on every claim-path test question with the
+  frozen config and records m, e, P(yes), ABox entities and the axioms used; `scripts/
+  make_qualitative.py` renders Fig. 10 + reports/qualitative_cases.md; Table XIX in the renderer.

@@ -850,7 +850,10 @@ class GroundQwen(nn.Module):
                                 e = sc if pol > 0 else 1.0 - sc        # evidence for "yes"
                                 s_.inner = FusedYesNo(gm._yes_ids, gm._no_ids, e, a_, b_, c_)
                             gm._ctx["claim_evidence"] = sc; gm._ctx["claim_kind"] = ("abn", pol)
-                        return s_.inner(ids, scores)
+                        out = s_.inner(ids, scores)
+                        if getattr(s_.inner, "p", None) is not None:        # recorded for analysis only
+                            gm._ctx["claim_p"] = s_.inner.p; gm._ctx["claim_m"] = s_.inner.m
+                        return out
                 _LazyFusedAbn.__name__ = "_LazyFused"          # ordered first, like the existence rule
                 procs.insert(0, _LazyFusedAbn())
             elif self.cfg.claim_alpha > 0 and prompt and self._claims.is_yesno(prompt):

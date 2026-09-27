@@ -620,6 +620,49 @@ def table_xvii():
           "† uses SLAKE train annotations; the baselines are zero-shot. No setting was selected on a test split.")
 
 
+def table_xix():
+    """Table XIX (2026-09-27): error analysis of the claim path (E24 instrumented re-runs)."""
+    import collections
+    print("TABLE XIX. Claim-path error analysis (seed 0; outcome vs the backbone on the same questions). "
+          "Broken answers split by cause: evidence miss (gold yes, e < 0.5), evidence false alarm "
+          "(gold no, e >= 0.5), fusion error (evidence on the right side, fused answer wrong).")
+    hdr = (f"{'Benchmark':12s}{'claims/Qs':>12s}{'cover':>7s}{'fixed':>7s}{'broken':>8s}{'net':>6s}"
+           f"{'both✗':>7s}{'agree':>7s} | {'ev.miss':>8s}{'ev.FA':>7s}{'fusion':>8s}")
+    print(hdr); print("-" * len(hdr))
+    for d in sorted(glob.glob(str(R / "E24" / "E24_*_analysis_s0"))):
+        mj = json.loads((Path(d) / "metrics.json").read_text()); m = mj["metrics"]
+        rows = [json.loads(l) for l in open(Path(d) / "rows.jsonl")]
+        br = [r for r in rows if r["outcome"] == "broken"]
+        def ev_yes(r):
+            e = r.get("evidence")
+            if not isinstance(e, (int, float)):
+                return None
+            if r["kind"] == "abnormality":
+                return e >= 0.5            # already polarity-adjusted evidence for "yes"
+            return e >= 0.5
+        cause = collections.Counter()
+        for r in br:
+            gy = bool(r["gold"]) if isinstance(r["gold"], bool) else None
+            ey = ev_yes(r)
+            if gy is None or ey is None:
+                cause["n/a"] += 1
+            elif gy and not ey:
+                cause["miss"] += 1
+            elif (not gy) and ey:
+                cause["fa"] += 1
+            else:
+                cause["fusion"] += 1
+        oc = m["outcomes"]
+        print(f"{mj['manifest']['benchmark']:12s}{m['n_claim']:>5d}/{m['n_questions']:<6d}{100*m['claim_coverage']:6.1f}%"
+              f"{oc.get('fixed', 0):>7d}{oc.get('broken', 0):>8d}{m['net_gain_questions']:>+6d}"
+              f"{oc.get('both_wrong', 0):>7d}{100*m['agree_with_stored']:6.1f}% | "
+              f"{cause['miss']:>8d}{cause['fa']:>7d}{cause['fusion']:>8d}")
+        for k in m.get("by_kind", {}):
+            o = m.get(f"outcomes_{k}", {})
+            print(f"{'  ' + k:24s}{'':7s}{o.get('fixed', 0):>7d}{o.get('broken', 0):>8d}"
+                  f"{o.get('fixed', 0) - o.get('broken', 0):>+6d}{o.get('both_wrong', 0):>7d}")
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -642,7 +685,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
-             "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII"]
+             "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -683,6 +726,8 @@ def main():
             table_xv()
         elif t == "XVII":
             table_xvii()
+        elif t == "XIX":
+            table_xix()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()
