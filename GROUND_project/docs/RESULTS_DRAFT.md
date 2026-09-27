@@ -169,8 +169,17 @@ final-layer routing plus the S-CRD scan; vectorising S-CRD is an engineering fol
 3. Knowledge: reasoning is preserved but not improved; retrieval methods lead knowledge sets.
 4. Certification is exact but rare (1.9% of assertions at margin 0.05); most asserted
    concepts do not realise their full closure in the learned geometry.
-5. The comparison is on one backbone; the LLaVA-1.5 and InternVL2.5 rows of the generality
-   table are in progress (E06).
+5. Backbones: the headline comparison is on Qwen2.5-VL-7B; GROUND-X transfers to LLaVA-1.5-7B
+   (Table VI) but its margin there is within seed noise. InternVL2.5 and larger (≥32B) backbones
+   were not run (separate software stack; 48 GB cards).
+6. Medical transfer (Table XVII): the SLAKE gain relies on an evidence head trained on SLAKE
+   training annotations that the zero-shot baselines do not see, and does not carry to VQA-RAD's
+   different image source, where the claim path is disabled by its DEV split. The medical T-Box is
+   built from SLAKE's released knowledge graph, not UMLS (licence).
+7. Human evaluation (Table XVI) has not been run: the blinded 200-item pack is prepared, but the
+   study needs three independent annotators; no automatic proxy is reported in its place.
+8. The claim path answers only existence and abnormality questions; every other question is
+   answered by the backbone unchanged, which bounds the attainable gain on mixed benchmarks.
 
 ## 5.4 Scaling of the compatibility kernel (Table XII)
 
