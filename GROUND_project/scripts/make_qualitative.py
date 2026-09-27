@@ -51,15 +51,15 @@ def facts(r):
     if r["kind"] == "existence":
         f.append(f"claim: ∃e. {r['concept']}(e)")
         if r.get("ancestors"):
-            f.append(f"{r['concept']} ⊑ " + " ⊑ ".join(r["ancestors"][:3]))
+            f.append(f"{r['concept']} ⊑ {{" + ", ".join(r["ancestors"][:4]) + "}  (T-Box ancestors)")
         for c in r.get("disjoint_conflicts", [])[:2]:
-            f.append(f"Disj({r['concept']}, {c['entity']}) — conflict {c['conflict']:.2f}")
+            f.append(f"Disj({r['concept']}, {c['entity']}) — disjointness-conflict mass {c['conflict']:.2f}")
         f.append(f"ê({r['concept']}) = {r.get('e_hat')}")
     else:
         reg = ", ".join(r.get("regions") or ["whole image"])
         f.append(f"claim: {'∃' if r['polarity'] > 0 else '¬∃'}e. Abnormality(e) ⊓ ∃located_in.({reg})")
         if r.get("best_abnormality"):
-            f.append(f"best: {r['best_abnormality']} ⊑ " + " ⊑ ".join(r.get("best_ancestors", [])[:3]))
+            f.append(f"strongest support: {r['best_abnormality']} ⊑ {{" + ", ".join(r.get("best_ancestors", [])[:4]) + "}")
             if r.get("best_located_in"):
                 f.append(f"{r['best_abnormality']} ⊑ ∃located_in.{r['best_located_in'][0]}")
             f.append(f"ê = {r.get('best_e_hat')} over {r.get('n_candidates')} candidate concepts")
@@ -99,9 +99,13 @@ for a in args.analyses:
         for j, r in enumerate(pick):
             img = image_for(bench, r["id"])
             pv = r.get("p_yes"); mv = r.get("m"); ev = r.get("evidence")
+            if r["kind"] == "abnormality" and isinstance(ev, (int, float)):
+                ey = ev if r["polarity"] > 0 else 1.0 - ev
+                ev_line = f"abnormality evidence s = {ev:.2f} → evidence for 'yes' e = {ey:.2f}"
+            else:
+                ev_line = f"evidence for 'yes' e = {ev:.2f}" if isinstance(ev, (int, float)) else "evidence e = n/a"
             lines = [f"Q: {r['question']}", f"gold: {r['gold']}   backbone: {r['backbone']}   GROUND: {r['ground_stored']}",
-                     f"LM margin m = {mv:.2f}" if mv is not None else "LM margin m = n/a",
-                     f"evidence e = {ev:.2f}" if isinstance(ev, (int, float)) else "evidence e = n/a",
+                     f"LM margin m = {mv:.2f}" if mv is not None else "LM margin m = n/a", ev_line,
                      f"fused P(yes) = {pv:.2f}" if pv is not None else "fused P(yes) = n/a", ""] + facts(r)
             title = f"{bench} — {oc.replace('_', ' ')} ({r['kind']})"
             panel(img, r["entities"], title, lines, f"{bench}_{oc}_{j}.png")

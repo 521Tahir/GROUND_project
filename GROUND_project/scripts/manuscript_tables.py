@@ -638,7 +638,8 @@ def table_xix():
             if not isinstance(e, (int, float)):
                 return None
             if r["kind"] == "abnormality":
-                return e >= 0.5            # already polarity-adjusted evidence for "yes"
+                # stored evidence is the abnormality score s; "yes" evidence is s or 1 − s by polarity
+                return (e if r.get("polarity", 1) > 0 else 1.0 - e) >= 0.5
             return e >= 0.5
         cause = collections.Counter()
         for r in br:
