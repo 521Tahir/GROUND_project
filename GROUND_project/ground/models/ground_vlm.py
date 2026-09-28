@@ -405,8 +405,12 @@ class GroundQwen(nn.Module):
                 return None
             lg, nl = self._region_head(hv, self.omp.router.anchor)
             from ..modules.abox import build_abox
+            # E29 ablation switch (GROUND_ABOX_NOLIFT=1): no hierarchy lift — the ABox keeps
+            # the lens posteriors of the entities' own concepts only (T_I = asserted concepts),
+            # i.e. evidence without T-Box subsumption reasoning. Default off; never deployed.
+            anc = {} if os.environ.get("GROUND_ABOX_NOLIFT") == "1" else self._anc
             self._ctx["abox"] = build_abox(torch.sigmoid(lg), torch.sigmoid(nl), gh, gw,
-                                           self._anc, self._disj_d, tau_e=self.cfg.abox_tau_e)
+                                           anc, self._disj_d, tau_e=self.cfg.abox_tau_e)
         return None
 
     def _install_abox_hook(self, layers):
