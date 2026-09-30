@@ -57,8 +57,8 @@ for k, r in enumerate(recs):
     from ground.modules.abox import entity_conflicts
     if _mode == "entity" and ab is not None and ab.entities:
         # conflict of the entity that carries the evidence (same entity as the score)
-        k = max(ab.entities, key=lambda x: ab.entity_evidence(cids[-1], x.id)).id
-        conf = entity_conflicts(ab, cids[-1], k, gm._disj_d)
+        k_ent = max(ab.entities, key=lambda x: ab.entity_evidence(cids[-1], x.id)).id   # (do not shadow the loop index)
+        conf = entity_conflicts(ab, cids[-1], k_ent, gm._disj_d)
     else:
         conf = (min(entity_conflicts(ab, cids[-1], x.id, gm._disj_d) for x in ab.entities) if (ab is not None and ab.entities) else 0.0)
     rows.append({"m": g.m, "e": e if e is not None else 0.0, "conflict": conf, "gold": int(bool(r["gold"])), "ans": ans})
