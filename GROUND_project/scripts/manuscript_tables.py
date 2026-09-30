@@ -218,11 +218,15 @@ def _calib_cell(key, metric):
 
 def table_v():
     GROUND_KEYS = ("ground_no_lora", "ground_lar2", "ground_gx23")
-    cols = [("captions", "ocr_in", "OCR-in ↑", 100),
-            ("captions", "ocr_held", "OCR-held ↑", 100),
+    cols = [("ocr2", "ocr_in", "OCR-in ↑", 100),          # E44: strict extractor, deployed v23c split
+            ("ocr2", "ocr_held", "OCR-held ↑", 100),
             ("certify", "ccr_assertion", "CCR_assert ↑", 100),   # ADR-005 §7: assertion-level
-            ("captions", "ovc_in", "OVC ↓", 1)]
-    print("TABLE V. Ontology consistency, certification, calibration. "
+            ("ocr2", "ovc_in", "OVC ↓", 1)]
+    print("TABLE V. Ontology consistency, certification, calibration. OCR/OVC: E44 — strict "
+          "assertion extractor (HARNESS_CHANGELOG 2026-09-30) scored on the saved captions against the "
+          "DEPLOYED ontology split (ontology_v23c train_pruned / held); the legacy extractor on the v21 "
+          "split is kept as Table V-legacy in the appendix. OCR-held is saturated for every method — "
+          "see Table XX (activated held-out constraints). "
           "ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token "
           "letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG/post-hoc, "
           "whose decoding or retrieval defines no single first-token distribution; "
@@ -678,6 +682,107 @@ def table_xix():
                   f"{o.get('fixed', 0) - o.get('broken', 0):>+6d}{o.get('both_wrong', 0):>7d}")
 
 
+
+def _agg(method, bench, key, scale=1.0, nd=3, seed=None):
+    v = cells(method, bench, key, seed=seed)
+    if not v:
+        return "TBD"
+    mu = st.mean(v) * scale; sd = (st.stdev(v) * scale if len(v) > 1 else 0.0)
+    out = f"{mu:.{nd}f}±{sd:.{nd}f}({len(v)})"
+    CELL_REGISTRY.setdefault((method, bench, key, seed), {}).setdefault(out, set()).add(_CURRENT_TABLE[0])
+    return out
+
+
+CONTROL_ROWS = [("GROUND-X v2.3 (ours)", "ground_gx23"), ("  shuffled ontology (control)", "ground_gx23_shuffled"),
+                ("  random geometry (control)", "ground_gx23_random"), ("  w/o S-CRD", "ground_gx23_noscrd")]
+
+
+def table_v_legacy():
+    cols = [("captions", "ocr_in", "OCR-in ↑", 100), ("captions", "ocr_held", "OCR-held ↑", 100), ("captions", "ovc_in", "OVC ↓", 1)]
+    print("TABLE V-legacy (appendix). OCR/OVC with the pre-2026-09-30 extractor on the v21 `data/ontology` split, "
+          "as computed at generation time by ground/eval/captions.py (kept for reproducibility; superseded by Table V / E44).")
+    hdr = f"{'Method':28s}" + "".join(f"{c[2]:>13s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in METHOD_ROWS:
+        print(f"{label:28s}" + "".join(f"{fmt(key, b, k, sc):>13s}" for b, k, _, sc in cols))
+
+
+def table_xx():
+    print("TABLE XX. Activated held-out constraints (E36; captions n=500, mean±std over seeds; strict extractor). "
+          "T_held (v23c): 6,321 ⊑ / 1,045 ⊥ / 2,069 role axioms; role axioms are not evaluable from text (0 activated by construction). "
+          "'opportunities' = extracted same-entity/is-a assertions touching a held-out disjointness family; a violation pairs an "
+          "A-descendant with a B-descendant on one entity; 'consistency | eligible' = 1 − violating generations / generations that mention "
+          "a concept under a held-out family. Subsumption: is-a assertions whose subject is under a held-out C ⊑ D; correct = object is an ancestor; "
+          "violating = object closed-disjoint with the held-out parent.")
+    cols = [("disj_eligible_frac", "elig ⊥", 100, 1), ("disj_assertion_opportunities", "opport.", 1, 1), ("disj_violations", "viol ⊥", 1, 1),
+            ("disj_violation_rate_per_opportunity", "viol/opp", 100, 2), ("disj_consistency_given_eligible", "cons|elig", 100, 1),
+            ("disj_axioms_activated", "#⊥ act.", 1, 1), ("sub_activated_isa", "isa ⊑ act.", 1, 1), ("sub_correct_isa", "isa ok", 1, 1),
+            ("sub_violations", "viol ⊑", 1, 1), ("mentions_per_gen", "mentions/gen", 1, 1), ("ocr_in_v23c", "OCR-in", 100, 1), ("ocr_held_v23c", "OCR-held", 100, 1)]
+    hdr = f"{'Method':30s}" + "".join(f"{c[1]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in METHOD_ROWS + CONTROL_ROWS[1:]:
+        print(f"{label:30s}" + "".join(f"{_agg(key, 'heldact', k, sc, nd):>15s}" for k, _, sc, nd in cols))
+
+
+def table_xxi():
+    print("TABLE XXI. Accuracy–hallucination–informativeness trade-off on the saved captions (E42; COCO val n=500, mean±std over seeds). "
+          "Object precision/recall/F1 vs the CHAIR gold objects; length in words; refusal = empty or refusal opening.")
+    cols = [("object_precision", "obj-P ↑", 100, 1), ("object_recall", "obj-R ↑", 100, 1), ("object_f1", "obj-F1 ↑", 100, 1),
+            ("words_per_caption", "words", 1, 1), ("object_mentions_per_caption", "obj/cap", 1, 2), ("correct_objects_per_caption", "correct/cap", 1, 2), ("refusal_rate", "refusal", 100, 1)]
+    hdr = f"{'Method':30s}" + "".join(f"{c[1]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in METHOD_ROWS + CONTROL_ROWS[1:]:
+        print(f"{label:30s}" + "".join(f"{_agg(key, 'tradeoff', k, sc, nd):>15s}" for k, _, sc, nd in cols))
+
+
+def table_xxii():
+    p = R / "E39" / "E39_stats_v2_s0" / "metrics.json"
+    if not p.exists():
+        print("TABLE XXII. (E39 pending)"); return
+    m = json.loads(p.read_text())["metrics"]
+    print(f"TABLE XXII. Statistics v2 (E39): GROUND-X v2.3 vs backbone and vs every block-A baseline on POPE with IMAGE-CLUSTERED paired bootstrap "
+          f"(B={m['B']}, images resampled, matched seeds, pooled n per pair); reasoning benchmarks: example-level paired bootstrap vs backbone with a "
+          f"non-inferiority margin of 1.0 pp (NI = lower CI bound of Δ > −1.0). p_Holm over the whole family of {m['holm_family_size']} tests.")
+    print(f"{'Comparison':34s}{'Δ (pp)':>10s}{'95% CI':>20s}{'p':>9s}{'p_Holm':>9s}{'images':>8s}")
+    for other, r in m["pope"].items():
+        for k in ("accuracy", "f1_random", "f1_popular", "f1_adversarial"):
+            v = r[k]; ph = m["p_holm"].get(f"pope:{other}:{k}", float("nan"))
+            print(f"{'POPE ' + k + ' vs ' + other:34s}{v['delta']*100:>+10.2f}{'[' + f'{v['ci_lo']*100:+.2f}, {v['ci_hi']*100:+.2f}' + ']':>20s}{v['p']:>9.4f}{ph:>9.4f}{v['n_images']:>8d}")
+    for b, v in m["reasoning"].items():
+        ph = m["p_holm"].get(f"reasoning:{b}", float("nan"))
+        print(f"{b + ' vs backbone (NI ' + ('yes' if v['non_inferior_at_1pp'] else 'no') + ')':34s}{v['delta']*100:>+10.2f}{'[' + f'{v['ci_lo']*100:+.2f}, {v['ci_hi']*100:+.2f}' + ']':>20s}{v['p']:>9.4f}{ph:>9.4f}{v['n']:>8d}")
+
+
+def table_xi_b():
+    p = R / "E43" / "E43_efficiency_extras_s0" / "metrics.json"
+    if not p.exists():
+        print("TABLE XI-b. (E43 pending)"); return
+    m = json.loads(p.read_text())["metrics"]
+    print("TABLE XI-b. Trainable parameters and training cost (E43). Backbone 8.29 B frozen. Stage-2 wall-clock per seed on one A6000 "
+          "(cards shared with other jobs at times → upper bound); Stage-1 geometry ≈ 0.43 h per seed.")
+    for k, v in m["trainable_params_stage2"].items():
+        print(f"  trained   {k:14s} {v/1e6:8.2f} M")
+    print(f"  trained   {'TOTAL':14s} {m['trainable_total_M']:8.2f} M")
+    for k, v in m["frozen_or_offline_params"].items():
+        print(f"  not trained in Stage 2: {k}: {v/1e6:.2f} M")
+    s2 = {k: v for k, v in m["stage2_training_wall_h_per_seed"].items() if k.startswith("GX23s") and k[5].isdigit()}
+    print(f"  Stage-2 wall-clock (deployed seeds): " + ", ".join(f"{k.split('_')[0]}={v} h" for k, v in sorted(s2.items())) + f"; Stage-1: {m['stage1_training_wall_h_per_seed']}")
+
+
+def table_ix_b():
+    p = R / "E34" / "E34_ontology_audit_s0" / "metrics.json"
+    if not p.exists():
+        print("TABLE IX-b. (E34 pending)"); return
+    m = json.loads(p.read_text())["metrics"]
+    print("TABLE IX-b. Ontology audit (E34) and clean-reference fidelity (E41). Held-out axioms entailed by the deployed T_train under EL⊥ "
+          "closure (must be 0 for a valid holdout); unsatisfiable concepts after role-filler and subsumption propagation; fidelity of every E09 "
+          "corrupted/reduced geometry against its OWN T-Box and against the CLEAN deployed T-Box (seed 0–2).")
+    print(f"  held-out axioms entailed by T_train: {m['held_entailed_by_train']} of {m['held_n']}")
+    print(f"  unsatisfiable concepts: {m['unsat']}")
+    print(f"  axiom counts: sub {m['counts']['sub']['n']}, disj {m['counts']['disj']['n']}, role {m['counts']['role']['n']} {m['counts']['role']['by_role']}")
+    print(f"  {'variant':12s}{'fid vs own T-Box':>18s}{'fid vs clean T-Box':>20s}")
+    for k, v in sorted(m["e41_clean_reference_fidelity"].items()):
+        own = v.get("fidelity_vs_own_tbox", {}).get("overall"); cl = v["fidelity_vs_clean_tbox"]["overall"]
+        print(f"  {k:12s}{(f'{own:.3f}' if own is not None else '—'):>18s}{cl:>20.3f}")
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -699,8 +804,8 @@ def main():
             real_stdout.flush()
     sys.stdout = Tee()
 
-    order = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
-             "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX"]
+    order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -744,6 +849,18 @@ def main():
             table_xvii()
         elif t == "XIX":
             table_xix()
+        elif t == "V-legacy":
+            table_v_legacy()
+        elif t == "IX-b":
+            table_ix_b()
+        elif t == "XI-b":
+            table_xi_b()
+        elif t == "XX":
+            table_xx()
+        elif t == "XXI":
+            table_xxi()
+        elif t == "XXII":
+            table_xxii()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()

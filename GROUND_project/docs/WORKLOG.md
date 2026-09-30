@@ -1258,3 +1258,37 @@ free (≈06:05/06:40) and run two at a time (~3.5 h each) unless 7/8 free up.
   medical T-Box lacks located_in for generic findings (nodule, mass, effusion, infiltrate) — a
   concrete ontology fix, not applied (would need a re-run); all 4 caption cases are CHAIR lexical
   artifacts ("orange accents"). E24 done (Table XIX). E16 human eval remains BLOCKED (annotators).
+
+## Session 2026-09-30 — reviewer-requested experiments (Phase 6, E26–E44)
+
+Input: `Reviwer suggestion.txt` + `GROUND_Tahir (4).pdf` (draft with legacy/hand-carried numbers).
+Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of session:
+
+- **Landed (CPU, from saved predictions/checkpoints):** E30 fusion label efficiency; E31 cross-table
+  cell audit (582 cells, 0 conflicts; verify_results enforces) + docs/PAPER_RECONCILIATION.md;
+  E34 ontology audit (held-out axioms entailed by T_train: 34/909 ⊑, 1/829 ⊥, 103/2526 roles —
+  excluded from E36; 0 unsat; audit pack of 300 axioms for annotators) + E41 clean-reference
+  fidelity (cov25 geometry: 0.999 vs own T-Box, 0.316 vs clean); E39 statistics v2 (image-clustered
+  bootstrap; POPE Δacc vs backbone +1.54 [0.78, 2.36]; adv-F1 not significant after Holm over 34
+  tests; all reasoning benchmarks non-inferior at 1 pp); E42 caption trade-off (S-CRD costs object
+  recall 68.5→64.0: a loss, reported); E43 params/cost (20.7 M trained); E44 strict OCR extractor
+  (Table V re-pointed; OCR-held = 100.0 for every method).
+- **Harness/extractor finding (HARNESS_CHANGELOG 2026-09-30):** the OCR same-entity rule paired
+  determiners/attribute nouns ("a"+"white", "white"+"plate") — junk violations for every method;
+  strict mode (physical, non-stoplist pairs) added additively; discovered before any score.
+  Also recorded: Table V's OCR had been scored against the v21 `data/ontology` split for every
+  method while the deployed model uses ontology_v23c.
+- **Claim-parser v4.2.5 (E26, NOT yet adopted):** bare-claim rule; DEV diff job P425dev queued
+  (waits for a GPU slot). Adoption → METHODOLOGY bump + re-run of AMBER-d/GQA/SLAKE/VQA-RAD GROUND
+  cells; the withdrawn E25/E29 AMBER/GQA cells are in queue/withdrawn_parserfix.
+- **Code ready, GPU pending:** E32 entity-level certification metrics (certify.py, CRD mention id;
+  unit test of the Dog(e)∧Vehicle(e) case); E37 grounding audit script + oracle-ABox switch
+  (`GROUND_ORACLE_ABOX`, image keys in harness/captions); E33 entity-coherent claim score (DEV job
+  E33dev queued); E38 ASD/AOD baseline ported from the official repo (Qwen2.5-VL supported; direction
+  trained on DEV, not on test — job AODdir queued). SHARP/VLI: no public code.
+- **Running:** E25 fill-ins (re-queued after SIGTERM kills on 09-28), E36 (strict, entailed-excluded),
+  E40 image-overlap audit.
+- **Blocked / waiting:** E35 matched-training controls need free cards (GPUs 5–8 carry the user's
+  `tahir_Ont-code` jobs, 18–24 GB each; our evals co-place, trainings cannot); E16 annotators.
+- New tables in reports/manuscript_tables.txt: V (E44), V-legacy, IX-b (E34/E41), XI-b (E43),
+  XX (E36), XXI (E42), XXII (E39).

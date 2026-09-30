@@ -85,19 +85,34 @@ GROUND-TL (2-stage) †            87.6±0.5(5)     75.1±1.3(5)     63.5±0.8(5
   † task-LoRA→modules variant; +QA, −1.8 POPE-adv (see docs/DEFICIT_ANALYSIS.md)
 
 ====================================================================================================
-TABLE V. Ontology consistency, certification, calibration. ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG/post-hoc, whose decoding or retrieval defines no single first-token distribution; CCR_assert = assertion-level certified rate (ADR-005), defined for GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).
+TABLE V. Ontology consistency, certification, calibration. OCR/OVC: E44 — strict assertion extractor (HARNESS_CHANGELOG 2026-09-30) scored on the saved captions against the DEPLOYED ontology split (ontology_v23c train_pruned / held); the legacy extractor on the v21 split is kept as Table V-legacy in the appendix. OCR-held is saturated for every method — see Table XX (activated held-out constraints). ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG/post-hoc, whose decoding or retrieval defines no single first-token distribution; CCR_assert = assertion-level certified rate (ADR-005), defined for GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).
 Method                           OCR-in ↑   OCR-held ↑ CCR_assert ↑        OVC ↓          ECE ↓        Brier ↓   Concept-F1 ↑
 -----------------------------------------------------------------------------------------------------------------------------
-Qwen2.5-VL-7B [2]             30.9±1.7(5)  99.3±0.3(5)          n/a   1.6±0.1(5) 0.074±0.010(5) 0.310±0.015(5)            n/a
-VCD [16]                      29.7±3.6(5)  99.4±0.4(5)          n/a   1.5±0.1(5)            n/a            n/a            n/a
-OPERA [17]                    56.2±1.8(5)  99.7±0.3(5)          n/a   1.0±0.1(5)            n/a            n/a            n/a
-SPIN [18]                     47.2±1.6(5)  99.4±0.4(5)          n/a   1.1±0.1(5) 0.072±0.010(5) 0.309±0.015(5)            n/a
-MR-MKG [12]                   35.0±2.6(5)  99.4±0.5(5)          n/a   1.3±0.1(5)            n/a            n/a            n/a
-KG/Ontology-RAG [13]          35.5±1.9(5)  99.6±0.3(5)          n/a   1.4±0.1(5)            n/a            n/a            n/a
-Post-hoc DL verifier [14]     92.6±0.5(5)  99.4±0.3(5)          n/a   0.1±0.0(5)            n/a            n/a            n/a
-GROUND (ours, LAR v3.5)       32.3±1.4(5)  99.4±0.3(5)   0.0±0.0(5)   1.5±0.0(5) 0.063±0.009(5) 0.306±0.015(5)    12.3±0.7(5)
-GROUND-X v2.3 (ours)          43.7±1.9(5)  99.1±0.8(5)   1.9±0.6(5)   1.1±0.0(5) 0.071±0.007(5) 0.310±0.015(5)    10.9±0.5(5)
-GROUND v2 random-router (abl.)  37.4±1.7(5)  99.3±0.5(5)   0.0±0.0(5)   1.3±0.0(5) 0.094±0.011(5) 0.318±0.016(5)     0.0±0.0(5)
+Qwen2.5-VL-7B [2]             44.2±1.3(5) 100.0±0.0(5)          n/a   0.9±0.0(5) 0.074±0.010(5) 0.310±0.015(5)            n/a
+VCD [16]                      36.4±3.0(5) 100.0±0.0(5)          n/a   1.2±0.1(5)            n/a            n/a            n/a
+OPERA [17]                    66.0±1.2(5) 100.0±0.0(5)          n/a   0.5±0.0(5)            n/a            n/a            n/a
+SPIN [18]                     57.0±2.8(5) 100.0±0.0(5)          n/a   0.7±0.1(5) 0.072±0.010(5) 0.309±0.015(5)            n/a
+MR-MKG [12]                   47.0±3.8(5) 100.0±0.0(5)          n/a   0.8±0.1(5)            n/a            n/a            n/a
+KG/Ontology-RAG [13]          49.8±1.1(5) 100.0±0.0(5)          n/a   0.7±0.0(5)            n/a            n/a            n/a
+Post-hoc DL verifier [14]     53.4±1.3(5) 100.0±0.0(5)          n/a   0.7±0.0(5)            n/a            n/a            n/a
+GROUND (ours, LAR v3.5)       42.7±1.0(5) 100.0±0.0(5)   0.0±0.0(5)   1.0±0.0(5) 0.063±0.009(5) 0.306±0.015(5)    12.3±0.7(5)
+GROUND-X v2.3 (ours)          68.4±1.8(5) 100.0±0.0(5)   1.9±0.6(5)   0.4±0.0(5) 0.071±0.007(5) 0.310±0.015(5)    10.9±0.5(5)
+GROUND v2 random-router (abl.)  43.0±3.4(5) 100.0±0.0(5)   0.0±0.0(5)   1.0±0.1(5) 0.094±0.011(5) 0.318±0.016(5)     0.0±0.0(5)
+
+====================================================================================================
+TABLE V-legacy (appendix). OCR/OVC with the pre-2026-09-30 extractor on the v21 `data/ontology` split, as computed at generation time by ground/eval/captions.py (kept for reproducibility; superseded by Table V / E44).
+Method                           OCR-in ↑   OCR-held ↑        OVC ↓
+-------------------------------------------------------------------
+Qwen2.5-VL-7B [2]             30.9±1.7(5)  99.3±0.3(5)   1.6±0.1(5)
+VCD [16]                      29.7±3.6(5)  99.4±0.4(5)   1.5±0.1(5)
+OPERA [17]                    56.2±1.8(5)  99.7±0.3(5)   1.0±0.1(5)
+SPIN [18]                     47.2±1.6(5)  99.4±0.4(5)   1.1±0.1(5)
+MR-MKG [12]                   35.0±2.6(5)  99.4±0.5(5)   1.3±0.1(5)
+KG/Ontology-RAG [13]          35.5±1.9(5)  99.6±0.3(5)   1.4±0.1(5)
+Post-hoc DL verifier [14]     92.6±0.5(5)  99.4±0.3(5)   0.1±0.0(5)
+GROUND (ours, LAR v3.5)       32.3±1.4(5)  99.4±0.3(5)   1.5±0.0(5)
+GROUND-X v2.3 (ours)          43.7±1.9(5)  99.1±0.8(5)   1.1±0.0(5)
+GROUND v2 random-router (abl.)  37.4±1.7(5)  99.3±0.5(5)   1.3±0.0(5)
 
 ====================================================================================================
 TABLE VI. Backbone generality (base vs + GROUND, 5 seeds).
@@ -160,6 +175,29 @@ full, seed 0         0.954  43.4±0.0(1) 100.0±0.0(1)   85.6±0.0(1)  58.1±0.0
 full, 5-seed         0.954  43.7±1.9(5)  99.1±0.8(5)   87.7±2.3(5)  60.1±1.1(5)  53.0±0.3(5)  1.9±0.6(5)
 
 ====================================================================================================
+TABLE IX-b. Ontology audit (E34) and clean-reference fidelity (E41). Held-out axioms entailed by the deployed T_train under EL⊥ closure (must be 0 for a valid holdout); unsatisfiable concepts after role-filler and subsumption propagation; fidelity of every E09 corrupted/reduced geometry against its OWN T-Box and against the CLEAN deployed T-Box (seed 0–2).
+  held-out axioms entailed by T_train: {'sub': 34, 'disj': 1, 'role': 103} of {'sub': 909, 'disj': 829, 'role': 2526}
+  unsatisfiable concepts: {'direct_unsat': 0, 'after_role_and_sub_propagation': 0, 'rounds': 1}
+  axiom counts: sub 30146, disj 3302, role 9608 {'hasPart': 7741, 'usedFor': 344, 'atLocation': 1500, 'madeOf': 23, 'hasAttribute': 0}
+  variant       fid vs own T-Box  fid vs clean T-Box
+  cor10_s0                 0.960               0.884
+  cor10_s1                 0.960               0.884
+  cor10_s2                 0.957               0.882
+  cor20_s0                 0.957               0.819
+  cor20_s1                 0.954               0.814
+  cor20_s2                 0.953               0.813
+  cov25_s0                 0.999               0.316
+  cov25_s1                 0.999               0.316
+  cov25_s2                 0.999               0.316
+  cov50_s0                 0.992               0.554
+  cov50_s1                 0.992               0.553
+  cov50_s2                 0.992               0.554
+  cov75_s0                 0.979               0.770
+  cov75_s1                 0.977               0.769
+  cov75_s2                 0.977               0.770
+  full_s0                      —               0.954
+
+====================================================================================================
 TABLE X. Inference-time hyperparameter sweeps on DEV (gqa_dev n=500 / captions dev n=200; GROUND-X v2.3, seeds 0-2; deployed value marked *). Never tuned on test.
   [GROUND-X v2.3 (gx23_s0-2)]
   λ (AGCA gate) — GQA-dev accuracy:
@@ -215,6 +253,19 @@ GROUND-X v2.3 (ours)                                         338      37.9      
   GROUND-X, CRD off                                          457     116.0       8.5     17.0      4.78×
   GROUND-X, CRD + OMP hooks off                              329      29.4      32.2     17.0      1.25×
 GROUND v2 rand-router (legacy)                               334      67.9      14.4     17.0      2.82×
+
+====================================================================================================
+TABLE XI-b. Trainable parameters and training cost (E43). Backbone 8.29 B frozen. Stage-2 wall-clock per seed on one A6000 (cards shared with other jobs at times → upper bound); Stage-1 geometry ≈ 0.43 h per seed.
+  trained   router             2.18 M
+  trained   projection         0.92 M
+  trained   scalars            0.00 M
+  trained   agca              15.42 M
+  trained   vis_router         2.18 M
+  trained   TOTAL             20.70 M
+  not trained in Stage 2: manifold (frozen in Stage 2): 11.55 M
+  not trained in Stage 2: signatures (fitted offline after Stage 2): 3.87 M
+  not trained in Stage 2: write-back matrices w_b,w_g (allocated, no gradient path under steer=pullback): 13.77 M
+  Stage-2 wall-clock (deployed seeds): GX23s0=3.63 h, GX23s1=4.79 h, GX23s2=7.47 h, GX23s3=7.83 h, GX23s4=7.47 h; Stage-1: {'S1v23s3_c42162bfef_s3': 0.43, 'S1v23c2_b83203f4b5_s0': 0.43, 'S1v23s4_aa6332ef74_s4': 0.44, 'S1v23s2_e32c3222e9_s2': 0.43, 'S1v23s1_a5b0e1be08_s1': 0.43}
 
 ====================================================================================================
 TABLE XII. AGCA scaling with ontology size (ms per call / peak GB).
@@ -291,4 +342,78 @@ pope          966/1000    96.6%     31       7   +24     98 100.0% |        1   
 slake         220/1061    20.7%     25       8   +17     35 100.0% |        5      3       0
   existence                         15       5   +10     26
   abnormality                       10       3    +7      9
+
+====================================================================================================
+TABLE XX. Activated held-out constraints (E36; captions n=500, mean±std over seeds; strict extractor). T_held (v23c): 6,321 ⊑ / 1,045 ⊥ / 2,069 role axioms; role axioms are not evaluable from text (0 activated by construction). 'opportunities' = extracted same-entity/is-a assertions touching a held-out disjointness family; a violation pairs an A-descendant with a B-descendant on one entity; 'consistency | eligible' = 1 − violating generations / generations that mention a concept under a held-out family. Subsumption: is-a assertions whose subject is under a held-out C ⊑ D; correct = object is an ancestor; violating = object closed-disjoint with the held-out parent.
+Method                                 elig ⊥        opport.         viol ⊥       viol/opp      cons|elig        #⊥ act.     isa ⊑ act.         isa ok         viol ⊑   mentions/gen         OCR-in       OCR-held
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Qwen2.5-VL-7B [2]                100.0±0.0(5) 2982.2±96.3(5)    42.0±4.8(5)   1.41±0.17(5)    92.6±0.9(5)     4.8±1.5(5)     0.4±0.5(5)     0.0±0.0(5)     0.0±0.0(5)    24.8±0.4(5)    44.2±1.3(5)   100.0±0.0(5)
+VCD [16]                         100.0±0.0(5)3297.2±112.6(5)    41.4±5.7(5)   1.25±0.14(5)    92.2±0.8(5)     6.6±1.8(5)     0.6±0.9(5)     0.0±0.0(5)     0.0±0.0(5)    24.8±0.4(5)    36.4±3.0(5)   100.0±0.0(5)
+OPERA [17]                        97.7±0.5(5) 1662.8±88.5(5)    24.4±5.8(5)   1.48±0.39(5)    95.8±1.1(5)     4.8±1.1(5)     0.2±0.4(5)     0.0±0.0(5)     0.0±0.0(5)    12.3±0.2(5)    66.0±1.2(5)   100.0±0.0(5)
+SPIN [18]                         99.4±0.3(5)2167.6±140.1(5)    30.0±5.5(5)   1.38±0.19(5)    94.4±1.1(5)     3.8±1.5(5)     0.0±0.0(5)     0.0±0.0(5)     0.0±0.0(5)    17.4±0.6(5)    57.0±2.8(5)   100.0±0.0(5)
+MR-MKG [12]                      100.0±0.0(5)2654.8±159.2(5)    37.0±4.2(5)   1.40±0.18(5)    93.4±0.9(5)     5.4±1.1(5)     0.2±0.4(5)     0.0±0.0(5)     0.0±0.0(5)    22.5±0.8(5)    47.0±3.8(5)   100.0±0.0(5)
+KG/Ontology-RAG [13]             100.0±0.0(5) 2488.0±86.6(5)    30.6±4.7(5)   1.23±0.17(5)    94.4±0.8(5)     4.6±1.1(5)     0.0±0.0(5)     0.0±0.0(5)     0.0±0.0(5)    22.0±0.4(5)    49.8±1.1(5)   100.0±0.0(5)
+Post-hoc DL verifier [14]        100.0±0.0(5) 2123.4±22.5(5)    24.8±5.3(5)   1.17±0.26(5)    95.7±0.7(5)     4.0±1.6(5)     0.2±0.4(5)     0.0±0.0(5)     0.0±0.0(5)    20.5±0.3(5)    53.4±1.3(5)   100.0±0.0(5)
+GROUND (ours, LAR v3.5)          100.0±0.0(5)            TBD    53.0±7.4(5)            TBD    90.3±1.1(5)     7.4±2.2(5)     0.4±0.5(5)     0.0±0.0(5)     0.0±0.0(5)    32.7±0.6(5)     5.9±1.4(5)    99.6±0.3(5)
+GROUND-X v2.3 (ours)             100.0±0.0(5)            TBD    39.0±6.8(5)            TBD    93.4±1.0(5)     8.8±1.5(5)     0.2±0.4(5)     0.0±0.0(5)     0.0±0.0(5)    26.6±0.2(5)    21.2±1.3(5)    99.6±0.4(5)
+GROUND v2 random-router (abl.)   100.0±0.0(5)3043.4±119.7(5)    36.0±4.3(5)   1.18±0.14(5)    93.4±0.9(5)     6.0±1.6(5)     0.8±0.8(5)     0.0±0.0(5)     0.0±0.0(5)    24.9±0.7(5)    43.0±3.4(5)   100.0±0.0(5)
+  shuffled ontology (control)    100.0±0.0(5)2782.4±114.0(5)    38.0±4.1(5)   1.37±0.15(5)    93.2±0.9(5)     5.2±0.4(5)     0.2±0.4(5)     0.0±0.0(5)     0.0±0.0(5)    24.4±0.6(5)    45.3±0.8(5)   100.0±0.0(5)
+  random geometry (control)               TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD
+  w/o S-CRD                      100.0±0.0(3)            TBD    54.3±6.5(3)            TBD    90.1±0.7(3)     9.7±2.3(3)     0.3±0.6(3)     0.0±0.0(3)     0.0±0.0(3)    31.0±0.3(3)     8.4±1.2(3)    99.7±0.1(3)
+
+====================================================================================================
+TABLE XXI. Accuracy–hallucination–informativeness trade-off on the saved captions (E42; COCO val n=500, mean±std over seeds). Object precision/recall/F1 vs the CHAIR gold objects; length in words; refusal = empty or refusal opening.
+Method                                obj-P ↑        obj-R ↑       obj-F1 ↑          words        obj/cap    correct/cap        refusal
+---------------------------------------------------------------------------------------------------------------------------------------
+Qwen2.5-VL-7B [2]                 83.2±0.7(5)    68.5±0.6(5)    75.1±0.4(5)   152.7±1.8(5)   2.62±0.12(5)   2.18±0.10(5)     0.0±0.0(5)
+VCD [16]                          81.5±0.7(5)    68.6±0.8(5)    74.5±0.7(5)   152.2±2.2(5)   2.68±0.12(5)   2.18±0.10(5)     0.0±0.0(5)
+OPERA [17]                        87.7±1.0(5)    47.1±1.1(5)    61.3±0.9(5)    80.9±2.3(5)   1.71±0.08(5)   1.50±0.07(5)     0.0±0.0(5)
+SPIN [18]                         85.3±0.3(5)    55.2±1.8(5)    67.0±1.4(5)   115.2±2.8(5)   2.06±0.13(5)   1.76±0.12(5)     0.0±0.0(5)
+MR-MKG [12]                       83.5±1.0(5)    68.2±0.9(5)    75.1±0.9(5)   129.3±4.9(5)   2.60±0.12(5)   2.17±0.11(5)     0.0±0.0(5)
+KG/Ontology-RAG [13]              85.1±1.1(5)    66.2±0.9(5)    74.5±0.9(5)   135.0±1.9(5)   2.48±0.11(5)   2.11±0.09(5)     0.0±0.0(5)
+Post-hoc DL verifier [14]         84.8±0.9(5)    62.0±0.8(5)    71.6±0.6(5)   127.2±1.2(5)   2.33±0.11(5)   1.97±0.10(5)     0.0±0.0(5)
+GROUND (ours, LAR v3.5)           83.1±0.8(5)    68.1±0.9(5)    74.9±0.6(5)   156.7±1.7(5)   2.61±0.13(5)   2.17±0.10(5)     0.0±0.0(5)
+GROUND-X v2.3 (ours)              83.4±1.1(5)    64.0±0.6(5)    72.5±0.7(5)   152.1±1.5(5)   2.44±0.10(5)   2.04±0.09(5)     0.0±0.0(5)
+GROUND v2 random-router (abl.)    83.1±1.0(5)    68.4±0.9(5)    75.1±0.8(5)   155.4±5.2(5)   2.62±0.12(5)   2.18±0.10(5)     0.0±0.0(5)
+  shuffled ontology (control)     83.3±0.8(5)    68.1±1.0(5)    74.9±0.8(5)   152.1±2.0(5)   2.60±0.13(5)   2.17±0.12(5)     0.0±0.0(5)
+  random geometry (control)               TBD            TBD            TBD            TBD            TBD            TBD            TBD
+  w/o S-CRD                       83.3±0.7(3)    68.1±1.1(3)    74.9±0.9(3)   151.7±2.2(3)   2.56±0.11(3)   2.13±0.11(3)     0.0±0.0(3)
+
+====================================================================================================
+TABLE XXII. Statistics v2 (E39): GROUND-X v2.3 vs backbone and vs every block-A baseline on POPE with IMAGE-CLUSTERED paired bootstrap (B=10000, images resampled, matched seeds, pooled n per pair); reasoning benchmarks: example-level paired bootstrap vs backbone with a non-inferiority margin of 1.0 pp (NI = lower CI bound of Δ > −1.0). p_Holm over the whole family of 34 tests.
+Comparison                            Δ (pp)              95% CI        p   p_Holm  images
+POPE accuracy vs qwen2_5_vl_7b         +1.54      [+0.78, +2.36]   0.0000   0.0000     500
+POPE f1_random vs qwen2_5_vl_7b        +2.47      [+1.42, +3.68]   0.0000   0.0000     500
+POPE f1_popular vs qwen2_5_vl_7b       +2.39      [+1.24, +3.62]   0.0000   0.0000     500
+POPE f1_adversarial vs qwen2_5_vl_7b     +1.37      [+0.12, +2.65]   0.0268   0.4556     500
+POPE accuracy vs vcd                   +0.66      [-0.04, +1.39]   0.0726   0.8932     500
+POPE f1_random vs vcd                  +1.50      [+0.48, +2.57]   0.0022   0.0484     500
+POPE f1_popular vs vcd                 +1.44      [+0.23, +2.66]   0.0206   0.3708     500
+POPE f1_adversarial vs vcd             -0.02      [-1.22, +1.22]   1.0000   1.0000     500
+POPE accuracy vs opera                 +1.16      [+0.40, +1.94]   0.0028   0.0588     500
+POPE f1_random vs opera                +1.74      [+0.69, +2.87]   0.0008   0.0192     500
+POPE f1_popular vs opera               +2.19      [+1.05, +3.40]   0.0000   0.0000     500
+POPE f1_adversarial vs opera           +0.83      [-0.40, +2.13]   0.1960   1.0000     500
+POPE accuracy vs spin                  +1.58      [+0.82, +2.38]   0.0000   0.0000     500
+POPE f1_random vs spin                 +2.52      [+1.46, +3.70]   0.0000   0.0000     500
+POPE f1_popular vs spin                +2.51      [+1.32, +3.80]   0.0000   0.0000     500
+POPE f1_adversarial vs spin            +1.28      [+0.06, +2.52]   0.0392   0.5880     500
+POPE accuracy vs mrmkg                 +0.72      [-0.10, +1.57]   0.0954   1.0000     500
+POPE f1_random vs mrmkg                +0.60      [-0.62, +1.81]   0.3462   1.0000     500
+POPE f1_popular vs mrmkg               +1.10      [-0.07, +2.29]   0.0638   0.8932     500
+POPE f1_adversarial vs mrmkg           +0.89      [-0.47, +2.21]   0.1970   1.0000     500
+POPE accuracy vs kg_rag                +1.70      [+0.58, +2.84]   0.0036   0.0720     500
+POPE f1_random vs kg_rag               -0.59      [-2.15, +0.94]   0.4576   1.0000     500
+POPE f1_popular vs kg_rag              +2.73      [+1.06, +4.40]   0.0010   0.0230     500
+POPE f1_adversarial vs kg_rag          +2.15      [+0.44, +3.87]   0.0150   0.2850     500
+POPE accuracy vs posthoc_verifier      +1.54      [+0.79, +2.34]   0.0002   0.0050     500
+POPE f1_random vs posthoc_verifier     +2.47      [+1.42, +3.62]   0.0000   0.0000     500
+POPE f1_popular vs posthoc_verifier     +2.39      [+1.22, +3.62]   0.0000   0.0000     500
+POPE f1_adversarial vs posthoc_verifier     +1.37      [+0.11, +2.67]   0.0310   0.4960     500
+gqa vs backbone (NI yes)               -0.16      [-0.42, +0.08]   0.2264   1.0000    5000
+scienceqa vs backbone (NI yes)         +0.08      [-0.02, +0.20]   0.2066   1.0000    5000
+mmmu vs backbone (NI yes)              +0.33      [+0.00, +0.68]   0.0654   0.8932    4235
+aokvqa vs backbone (NI yes)            -0.06      [-0.14, +0.00]   0.1016   1.0000    5000
+okvqa vs backbone (NI yes)             -0.09      [-0.30, +0.12]   0.3832   1.0000    5000
+muslr vs backbone (NI yes)             -0.06      [-0.28, +0.14]   0.6426   1.0000    5000
 

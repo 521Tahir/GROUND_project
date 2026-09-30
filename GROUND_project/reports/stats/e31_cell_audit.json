@@ -1,5 +1,5 @@
 {
- "n_cells_rendered": 330,
+ "n_cells_rendered": 582,
  "n_keys_in_several_tables": 24,
  "conflicts": {},
  "shared_keys": {
@@ -71,27 +71,27 @@
    "IV",
    "VI"
   ],
-  "qwen2_5_vl_7b | captions | ocr_held | None": [
-   "V",
-   "VI"
-  ],
-  "ground_gx23 | captions | ocr_in | None": [
-   "IX",
-   "V"
-  ],
-  "ground_gx23 | captions | ocr_held | None": [
-   "IX",
-   "V",
-   "VI",
-   "VIII"
-  ],
   "ground_gx23 | certify | ccr_assertion | None": [
    "IX",
    "V",
    "VIII"
   ],
+  "qwen2_5_vl_7b | captions | ocr_held | None": [
+   "V-legacy",
+   "VI"
+  ],
+  "ground_gx23 | captions | ocr_in | None": [
+   "IX",
+   "V-legacy"
+  ],
+  "ground_gx23 | captions | ocr_held | None": [
+   "IX",
+   "V-legacy",
+   "VI",
+   "VIII"
+  ],
   "ground_no_lora | captions | ocr_held | None": [
-   "V",
+   "V-legacy",
    "VI",
    "VII"
   ],
