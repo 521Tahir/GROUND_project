@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.4
+**Version:** 4.2.5
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -459,6 +459,26 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.5 (2026-09-30) — Claim parser: bare-claim rule (E26)
+- **Change (method).** `ClaimParser.concepts` fires the existence claim q = ∃e.C(e) only when the
+  question, after removing the template lead ("is there", "does the image contain", …), a trailing
+  locative/verb ("in the image", "present", "visible", "appear", "exist") and leading determiners,
+  is EXACTLY one physical concept name (singular/plural; after an NP lead, non-adjective noun
+  modifiers such as "stop sign" are allowed and the head is claimed). Numerals ("only one dog"),
+  negation ("no person"), attributes ("the grass green", "a red car") and relations ("a mirror near
+  the lamp") are different claims and are answered by the LM alone. Before 4.2.5 the last matched
+  concept was claimed regardless, so attribute/count/negation/relation questions were scored with
+  object-existence evidence (AMBER-d: 6,214 of 10,077 fired questions were non-bare; GQA: 52/53;
+  SLAKE: 44/89; VQA-RAD: 46/48; POPE and the DEV presence sets: 0 — the rule leaves them unchanged).
+- **Discovered** 2026-09-28 while inspecting which MME questions fired, before any score under the
+  new rule. **DEV evidence (selection data only):** gqa_dev n=500, seed 0, frozen config A —
+  accuracy 0.748 → 0.752, 20 normalised predictions changed, 18 correctness flips
+  (reports/stats/e26/gqa_dev_parser425_diff.json). Adopted as a correctness fix.
+- **Consequence.** Every GROUND cell on AMBER-d, GQA, SLAKE and VQA-RAD (main rows, controls,
+  ablations, Table XVII sub-rows) is re-run (scripts/e26_rerun.sh); the ≤4.2.4 cells are moved to
+  `_superseded_parser_v424/` (scripts/e26_relocate.sh). Baseline cells are untouched.
+- Unit tests: tests/test_scrd.py (bare-claim cases).
+
 ### 4.2.4 + evaluation additions (2026-09-30) — reviewer round (no change to the deployed method)
 - **E32 certification v2 (evaluation).** `ground/eval/certify.py` additionally (i) groups the
   locally certified assertions of one generation by their CRD mention scope (entity id carried with
@@ -478,10 +498,6 @@ shuffled-ontology control, which must fail it.
   the v23c split are entailed by T_train under EL⊥ closure (transitivity / inherited roles); they
   are excluded from the activated-held-out evaluation and the count is reported. The deployed
   model loads `tbox_train_pruned.json` only (tests/test_leakage.py).
-- **Pending — claim-parser v4.2.5 (bare-claim rule).** An existence claim fires only when the
-  question is exactly ∃e.C(e) (template lead + optional locative removed; numerals, negation,
-  attributes and relations make it a different claim answered by the LM alone). Implemented in
-  `ClaimParser.concepts`; awaits the DEV prediction diff before adoption and a version bump.
 
 ### 4.2.4 (2026-09-26) — Abnormality claims; medical evidence head (Table XVII)
 - **Abnormality claims.** The claim path (§6′) is extended from existence claims q = ∃e: C(e)

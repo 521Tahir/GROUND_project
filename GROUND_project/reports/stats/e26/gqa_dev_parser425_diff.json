@@ -1,0 +1,58 @@
+{
+ "a": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_fusion_dev_gqa_dev_n500_s0",
+ "b": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_parser425_dev_gqa_dev_n500_s0",
+ "common": 500,
+ "differing": 91,
+ "examples": [
+  {
+   "id": "gqa_dev/10251",
+   "a": "Yes",
+   "b": "no"
+  },
+  {
+   "id": "gqa_dev/11202",
+   "a": "Yes",
+   "b": "towel"
+  },
+  {
+   "id": "gqa_dev/11300",
+   "a": "Yes, there is a man to the left of the person.",
+   "b": "yes"
+  },
+  {
+   "id": "gqa_dev/11378",
+   "a": "Yes",
+   "b": "yes"
+  },
+  {
+   "id": "gqa_dev/11537",
+   "a": "Yes",
+   "b": "yes"
+  },
+  {
+   "id": "gqa_dev/12296",
+   "a": "Yes",
+   "b": "yes"
+  },
+  {
+   "id": "gqa_dev/13140",
+   "a": "Yes",
+   "b": "yes"
+  },
+  {
+   "id": "gqa_dev/14527",
+   "a": "Yes",
+   "b": "yes"
+  },
+  {
+   "id": "gqa_dev/16063",
+   "a": "Yes",
+   "b": "no"
+  },
+  {
+   "id": "gqa_dev/16303",
+   "a": "Yes",
+   "b": "yes"
+  }
+ ]
+}
