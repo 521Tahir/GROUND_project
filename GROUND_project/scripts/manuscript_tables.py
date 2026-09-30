@@ -40,6 +40,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("MR-MKG [12]", "mrmkg"),
     ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),
+    ("ASD/AOD [7] (DEV-trained direction)", "aod"),   # E38: official code, same backbone, direction fitted on DEV
     # Deployed method = v3.5 LAR (lexically-anchored abstaining router, E15):
     # the only config whose router is measured to work (Concept-F1 12.3 vs
     # 0.0). Relabelled 2026-09-17 once all 5 seeds landed. The v2 row is kept
@@ -303,7 +304,12 @@ def table_vii():
             ("  AGCA off (lambda=0)", "E21", "ground_gx23_agcaoff"),
             ("  w/o S-CRD (captions)", "E21", "ground_gx23_noscrd"),
             ("shuffled ontology, consistent (v4.2.0)", "E07", "ground_gx23_shuffled"),
-            ("random geometry (structure destroyed)", "E07", "ground_gx23_random")]
+            ("random geometry (structure destroyed)", "E07", "ground_gx23_random"),
+            # reviewer §4 matched controls (2026-09-30)
+            ("no T-Box reasoning: lens + fusion only (E29)", "E29", "ground_gx23_notbox"),
+            ("LoRA-only, same data/budget (E35)", "E35", "ground_e35_lora_only"),
+            ("generic learned write-back correction (E35)", "E35", "ground_e35_writeback"),
+            ("oracle ABox: gold COCO boxes (E37, upper bound)", "E37", "ground_gx23_oracle_abox")]
     cols = [("pope", "accuracy", "POPE acc", 100), ("pope", "f1_adversarial", "POPE-adv F1", 100),
             ("amber_d", "descriminative_task_f1", "AMBER F1", 1), ("captions", "chair_s", "CHAIR_s ↓", 100),
             ("gqa", "accuracy", "GQA", 100), ("mmmu", "accuracy", "MMMU", 100),
@@ -802,6 +808,35 @@ def table_xxiii():
         print(f"{bench:24s}{v['n_eval_images']:>10d}{v['exact']:>7d}{v['near_le4']:>6d}{(src[0] if src[1] else '—'):>14s}{cell('overlap'):>30s}{cell('clean'):>30s}")
 
 
+
+def table_xxiv():
+    p = sorted((R / "E37").glob("E37_*_grounding_audit_*/metrics.json")) if (R / "E37").exists() else []
+    if not p:
+        print("TABLE XXIV. (E37 grounding audit pending)"); return
+    m = json.loads(p[0].read_text())["metrics"]
+    print("TABLE XXIV. Direct evaluation of the image ABox and the router (E37; COCO val2014 CHAIR images, seed 0, n=500; deployed lens L27, τ=0.5). "
+          "Detection over the 79 COCO categories with a T-Box concept; entities matched to gold instances at IoU ≥ 0.5; router audited on the backbone's caption (teacher-forced, deepest integrated layer).")
+    d = m["abox_detection"]; e = m["abox_entity_rates"]; r = m["router"]
+    print(f"  ABox detection: P {d['precision']*100:.1f}  R {d['recall']*100:.1f}  F1 {d['f1']*100:.1f}  AUC {d['auc']:.3f}  ECE {d['ece10']:.3f}  ({d['n_category_decisions']} image×category decisions)")
+    print(f"  entities: matched {e['matched_frac']*100:.1f}%  false {e['false_entity_frac']*100:.1f}%  merged {e['merge_frac']*100:.1f}%;  gold instances missed {e['missed_instance_frac']*100:.1f}%  split {e['split_frac']*100:.1f}%  ({m['abox_entities']})")
+    print(f"  hierarchy lift: ancestors of a detected gold category also detected in {m['hierarchy_lift_ancestor_detected']*100:.1f}% of {m['lift_checks']} checks")
+    print(f"  router @ mention tokens ({r['mention_positions']}): top-1 {r['top1_acc']*100:.1f}%  top-8 {r['top8_acc']*100:.1f}%  mean p_t {r['mention_mean_p']:.2f};  non-mention tokens ({r['nonmention_positions']}): mean p_t {r['nonmention_mean_p']:.2f}, routed (p_t>.5) {r['nonmention_routed_frac']*100:.1f}%")
+    print("  oracle-ABox rows: Table VII")
+
+
+def table_xxv():
+    rows = [("GROUND-X v2.3", "ground_gx23_cert2"), ("  shuffled ontology", "ground_gx23_shuffled_cert2"), ("  random geometry", "ground_gx23_random_cert2")]
+    if not any(cells(k, "certify", "e32_entity_consistency_rate") for _, k in rows):
+        print("TABLE XXV. (E32 certification v2 pending)"); return
+    print("TABLE XXV. Certification v2 (E32; captions n=200, 5 seeds). Local certificate (Prop. 1, m=0.05) per assertion; ENTITY-level: the locally certified assertions of one mention scope checked jointly against Disj* (the Dog(e)∧Vehicle(e) case); factual accuracy of certified vs uncertified assertions against COCO gold objects; coverage = certified assertions / concept mentions. Roles are not certified.")
+    cols = [("ccr_assertion", "CCR_assert", 100, 1), ("e32_entity_groups_multi", "multi-ent. groups", 1, 1), ("e32_entity_consistency_rate", "entity-consistent", 100, 1),
+            ("e32_gens_locally_certified_but_entity_inconsistent", "local ok∧entity bad", 1, 1), ("e32_factual_acc_certified", "factual|cert", 100, 1),
+            ("e32_factual_acc_uncertified", "factual|uncert", 100, 1), ("e32_n_checkable_certified", "n cert checkable", 1, 0), ("e32_certificate_coverage_of_mentions", "coverage", 100, 1)]
+    hdr = f"{'Model':26s}" + "".join(f"{c[1]:>20s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in rows:
+        print(f"{label:26s}" + "".join(f"{_agg(key, 'certify', k, sc, nd):>20s}" for k, _, sc, nd in cols))
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -824,7 +859,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
-             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII"]
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -882,6 +917,10 @@ def main():
             table_xxii()
         elif t == "XXIII":
             table_xxiii()
+        elif t == "XXIV":
+            table_xxiv()
+        elif t == "XXV":
+            table_xxv()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()
