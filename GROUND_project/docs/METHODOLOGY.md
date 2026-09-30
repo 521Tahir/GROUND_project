@@ -490,8 +490,9 @@ shuffled-ontology control, which must fail it.
   only) and this is now stated. Proposition 1 remains local: it certifies one projected assertion.
 - **E33 entity-coherent existence score (option, DEV-selected, not deployed).** `claim_mode =
   "entity"` scores s∃(C) = max( max_k [q(C|e_k) − λ·conflict(C,e_k)], pooled(C) − λ·conflict(C,e*) )
-  so that evidence and conflict come from the same entity (reviewer §3); the deployed Eq. 47 stays
-  `claim_mode = "image"` unless the DEV comparison (GXDEV_gx23_claim_fusion_entity_s0) favours it.
+  so that evidence and conflict come from the same entity (reviewer §3). **Outcome (DEV, 1,200
+  presence questions):** fused accuracy 0.9308 at λ=0 — identical to the deployed rule — and 0.9283 at
+  λ ∈ {0.5, 1}; evidence-only 0.833 vs 0.838. Not adopted; Eq. 47 with `claim_mode = "image"` stays.
 - **E37 oracle ABox (diagnostic only).** `GROUND_ORACLE_ABOX=<json>` replaces the lens posteriors
   by gold COCO instance boxes (q = 0.95 inside a box); never used for a table row of the method.
 - **Holdout boundary (E34/E36).** 34 of 909 held-out ⊑, 1 of 829 ⊥ and 103 of 2,526 role axioms of

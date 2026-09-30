@@ -425,3 +425,14 @@ restrictions, and are reported as such.
 12. **Instruction-mixture image overlap.** 11–14% of POPE and caption images and most OK-VQA /
    ScienceQA images also occur (with other questions) in the Stage-2 mixture; subset analysis
    shows the deltas unchanged on clean images, but a stricter image-level split is due.
+
+## 5.19 Entity-coherent existence score (E33; DEV only)
+
+The reviewer's alternative to Eq. 47 — evidence and disjointness conflict taken from the same
+entity, s = max_k[q(C|e_k) − λ·conflict(C,e_k)] with the pooled fallback as its own candidate —
+was fitted and cross-validated on the same 1,200 DEV presence questions as the deployed rule.
+Its conflict term fires on 313 questions instead of 20, but fused accuracy is 0.9308 at λ = 0
+(identical to the deployed rule, whose accuracy is 0.9308 at every λ) and 0.9283 at λ = 0.5 or 1;
+evidence alone is 0.833 vs 0.838. The deployed formulation is kept; the disjointness-conflict
+term is, on this data, nearly inert either way, which is consistent with the random-geometry
+control and with E29.
