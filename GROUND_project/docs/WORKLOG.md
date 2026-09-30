@@ -1292,3 +1292,9 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   `tahir_Ont-code` jobs, 18–24 GB each; our evals co-place, trainings cannot); E16 annotators.
 - New tables in reports/manuscript_tables.txt: V (E44), V-legacy, IX-b (E34/E41), XI-b (E43),
   XX (E36), XXI (E42), XXII (E39).
+- 02:xx–06:xx (cont.) **Parser v4.2.5 adopted** after the DEV diff (gqa_dev .748→.752, 20 changed,
+  18 flips; reports/stats/e26/). 101 + 18 superseded GROUND cells (AMBER-d/GQA/SLAKE/VQA-RAD; main,
+  controls, ablations, Table XVII sub-rows, LLaVA GQA, E08/E09 v23 GQA, E15 router GQA) relocated to
+  `_superseded_parser_v424/`; ~110 re-runs queued (R26*), E29 chain relaunched (NL*), E32 certify
+  (C32*), E37 audit + oracle cells (G37/O37*), E27 cells (X27*), E35 trainings (E35*), E38 chain
+  (AODdir → aod/vti cells). Queue: 167 pending, 8 running; the user's jobs on GPUs 5–8 limit slots.
