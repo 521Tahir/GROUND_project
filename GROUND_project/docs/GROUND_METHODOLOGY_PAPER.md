@@ -846,3 +846,87 @@ removes computation whose result is multiplied by zero.
 
 The quantities fitted on development data (lens calibration, $\tau_e$, fusion parameters,
 $\lambda_c$, inference scales) are listed in §10.
+
+---
+
+## 15. Clarifications added in the revision (reviewer round, 2026-09-30)
+
+### 15.1 What a certificate proves, and what it does not
+
+A local certificate (§8) is a statement about **one projected assertion** $(\tilde x_t, C)$: under
+conditions (1)–(4) the point lies with margin $m$ inside $\mathcal B(C)$, inside every ancestor box
+and outside every box declared disjoint with $C$ or an ancestor. It licenses the three conclusions of
+Proposition 1 for that assertion. It does **not** establish that the *set* of assertions a
+generation makes about one entity is jointly consistent: two assertions $\mathrm{Dog}(e)$ and
+$\mathrm{Vehicle}(e)$ have two different projected points, each of which can satisfy its own
+certificate. Generation-level certification therefore adds a **symbolic** step: the certified
+assertions of one mention scope (the entity $e_t$ of §5.6, delimited by mention-boundary tokens) are
+checked pairwise against $\mathrm{Disj}^*$ under the T-Box; a generation is entity-consistent when no
+scope contains a closed-disjoint pair. We report the local assertion rate, the entity-level rate, the
+number of generations that pass every local certificate but fail the entity check, and — separately
+— the factual accuracy of certified assertions against image annotations, since a visually absent
+object can satisfy every geometric condition. Role axioms are not part of the certificate.
+
+**Assumptions of Proposition 1, stated.** (A1) $\mathcal T$ is EL⊥ with atomic fillers and has
+passed the satisfiability check; (A2) the boxes realise exactly the axioms in the closure of $C$
+(checked locally by (3)–(4), not assumed globally); (A3) the symbolic assertion $a{:}C$ *is* the
+routed concept $C$ whose name the decoder completed (assertion confirmation, §5.6), and the
+individual $a$ is the mention scope; (A4) the projected point used for the check is the one the
+decoder used ($\tilde x_t = P(h'_t)$). Under (A1)–(A4) the proof sketch of §8 goes through; the
+margin gives stability to perturbations of $\tilde x_t$ smaller than $m$, nothing more.
+
+### 15.2 The existence score, and unknown versus false
+
+Eq. (24) mixes the image-level evidence $\hat e(C)$ with the *minimum* conflict over all entities,
+so a conflicting supporting entity can be masked by an unrelated conflict-free one. The revision
+evaluates the entity-coherent alternative
+$$
+s^{\mathrm{ent}}_{\exists}(C) = \max\Big(\max_k\big[q(C\mid e_k) - \lambda_c\,\mathrm{conflict}(C,e_k)\big],\;
+\mathrm{pooled}(C) - \lambda_c\,\mathrm{conflict}(C, e^*)\Big),
+$$
+where $\mathrm{pooled}(C)$ is the top-8-cell fallback of Eq. (22) and $e^*$ is the entity with the
+highest $q(C\mid e_k)$ (conflict 0 without entities), so evidence and conflict always refer to the
+same entity. The choice between (24) and $s^{\mathrm{ent}}_{\exists}$ is made on development data
+only. **Which operations are logical and which are evidential.** Subsumption closure, the
+disjointness oracle, satisfiability, the hierarchy lift's *direction* (evidence for $C$ counts for
+every $D \sqsupseteq^* C$) and the located-in matching of §7.3 are symbolic entailment over the
+T-Box. Cell posteriors, the max/mean aggregations, the conflict mass and the logistic fusion are
+graded evidence. Absence of evidence is *unknown*, not *false*: a concept outside $\mathcal T_I$
+has $\hat e(C) = $ pooled evidence (small, not zero), the claim path never asserts $\neg C(e)$, and
+a "no" answer is a decision of the fused rule, not a refutation.
+
+### 15.3 Roles
+
+Role axioms enter the geometry through a single translation per role (Eq. 4). This realises
+$C \sqsubseteq \exists r.D$ as "the translated box of $C$ lies inside $\mathcal B(D)$", which cannot
+represent two disjoint fillers of the same role for one concept ($C \sqsubseteq \exists r.D$,
+$C \sqsubseteq \exists r.E$, $D \sqcap E \sqsubseteq \bot$); such triples are counted in the
+ontology audit and are the fragment the geometry approximates rather than realises. Role axioms
+are not in the POES energy (Eq. 10 has subsumption and disjointness terms only), not in the
+certificate, and enter inference only through the located-in matching of abnormality claims
+(§7.3). The paper's relational claims are limited to these uses.
+
+### 15.4 The pullback gradient and the routing assumption
+
+In Eq. (11) the routing distribution $r_t$ and the active axiom set $\mathcal A_t$ are computed from
+$h_t$ and then **held fixed**; the gradient is taken with respect to $h_t$ through the projection
+$P$ and the energy only, so it contains no $\nabla_{h_t} r_t$ term. In Stage 2 the step is
+differentiated through (second-order, `create_graph`) so that $\eta_0$, the router delta and the
+projection receive gradients from the task loss; at inference the selected scale is zero and the
+step is the identity.
+
+### 15.5 Satisfiability
+
+The satisfiability test of §2.1 checks declared disjointness among reflexive ancestors. In EL⊥ with
+existential restrictions unsatisfiability also propagates through fillers ($C \sqsubseteq \exists
+r.D$ with $D$ unsatisfiable). The audit computes the fixed point of both propagations on the
+validated T-Box and reports the count; the ontology is used only after this count is zero.
+
+### 15.6 Held-out axioms
+
+A held-out axiom is only informative if $\mathcal T_{\mathrm{train}}$ does not entail it. The audit
+tests every held-out axiom against the EL⊥ closure of $\mathcal T_{\mathrm{train}}$ (transitive
+subsumption, inherited roles, disjointness through ancestors) and excludes the entailed ones from
+the activated-held-out evaluation; the counts are reported. At inference the model loads
+$\mathcal T_{\mathrm{train}}$ only, so closure, the disjointness oracle, the ABox lift and the
+attention signatures never consult $\mathcal T_{\mathrm{held}}$.
