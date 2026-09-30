@@ -65,3 +65,25 @@ Environment: `source scripts/env.sh` (paths on Ceph via the space-free symlink),
     on paired GXDEV runs (`reports/stats/e11/`).
 14. **Table XII — AGCA scaling (E12).** `python -m ground.eval.scale_bench --exp E12` (rank-64
     signatures vs dense κ over ontology sizes; dense OOMs at ≥10k concepts and is reported so).
+
+## Phase 6 — reviewer-requested analyses (2026-09-30)
+
+All CPU analyses read saved predictions / checkpoints only and write one derived run dir each
+(`$GROUND_RESULTS/E3x/...`, with manifest and sha):
+
+- E30 `python scripts/analysis/e30_fusion_label_efficiency.py`
+- E31 `python scripts/manuscript_tables.py` (writes `reports/stats/e31_cell_audit.json`; `verify_results.py` fails on conflicts); `python scripts/analysis/e31_reconcile.py` → `docs/PAPER_RECONCILIATION.md`
+- E34/E41 `python scripts/analysis/e34_ontology_audit.py` (Table IX-b; audit pack in `reports/ontology_audit_pack/`)
+- E36 `python scripts/analysis/e36_activated_heldout.py` (Table XX; strict extractor; train-entailed held axioms excluded)
+- E39 `python scripts/analysis/e39_stats_v2.py` (Table XXII)
+- E40 `python scripts/analysis/e40_image_overlap.py`; E40b `python scripts/analysis/e40b_overlap_subsets.py`
+- E42 `python scripts/analysis/e42_tradeoff.py` (Table XXI); E43 `python scripts/analysis/e43_efficiency_extras.py` (Table XI-b)
+- E44 `python scripts/analysis/e44_ocr_v2.py` (Table V OCR columns)
+
+GPU items:
+- E26 DEV diff: `<config A> python -m ground.eval.harness --model ground:$GROUND_CKPT/gx23_s0 --method-name ground_gx23_parser425_dev --benchmark gqa_dev --n 500 --seed 0 --exp GXDEV`, compared with `GXDEV_ground_gx23_fusion_dev_gqa_dev_n500_s0` by `scripts/diag/cmp_preds.py`; re-runs: `bash scripts/e26_rerun.sh {gqa|amber|med|all}`.
+- E29 `bash scripts/e29_chain.sh` (DEV refit with `GROUND_ABOX_NOLIFT=1`, then POPE/AMBER-d/captions cells with `GROUND_CLAIM=0,0,0.5 GROUND_SCRD=0.3,2,0`).
+- E32 `<config B> python -m ground.eval.certify --model ground:$GROUND_CKPT/gx23_s$s --method-name ground_gx23_cert2 --n 200 --seed $s --exp E32` (+ shuffled / `GROUND_ONTOLOGY_MODE=random`).
+- E33 `<config A minus FUSION> GROUND_CLAIM_MODE=entity python scripts/diag/claim_fusion.py gx23_s0 --n 600 --benchmarks presence_dev,presence_dev_adv --out $GROUND_RESULTS/GXDEV/GXDEV_gx23_claim_fusion_entity_s0`.
+- E37 `python scripts/analysis/build_oracle_abox.py`; `<config A> python scripts/analysis/e37_grounding_audit.py --ckpt $GROUND_CKPT/gx23_s0`; oracle cells: `<config A> GROUND_ORACLE_ABOX=$GROUND_CKPT/oracle_abox_coco_val2014.json python -m ground.eval.harness --model ground:... --method-name ground_gx23_oracle_abox --benchmark pope ... --exp E37`.
+- E38 `python scripts/baselines/train_aod_direction.py --layer 24 --out $GROUND_CKPT/aod_direction_L24` (official AOD code in `$GROUND_CEPH/third_party/AOD`), then `python -m ground.eval.{harness,captions,amber,mmhal} --model aod --method-name aod ... --exp E38`.
