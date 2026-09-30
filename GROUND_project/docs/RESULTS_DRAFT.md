@@ -347,8 +347,15 @@ overlap that a question-level split cannot see: A-OKVQA train (COCO-2017 train) 
 the 2,444 caption images across seeds also appear in some seed's mixture (with different
 questions); OK-VQA (1,633 of 4,017, mostly other questions on the same COCO train2014 image),
 ScienceQA (1,354 of 1,940, images reused across its own train/test questions) and MuSLR (101) are
-affected too; GQA, MMMU and AMBER are essentially clean. E40b rescores GROUND-X and the backbone on
-the overlapping and the clean images separately. [numbers: E40b]
+affected too; GQA, MMMU and AMBER are essentially clean (Table XXIII). E40b rescores GROUND-X and the
+backbone on the overlapping and the clean images separately: the POPE accuracy gain is +1.48 pp
+[+0.97, +2.02] on the 4,316 clean question images and +1.90 [+0.29, +3.65] on the 684 overlapping
+ones, so the overlap does not produce the result; on OK-VQA, ScienceQA, A-OKVQA and GQA the
+deltas are within ±0.2 pp on both subsets, on MuSLR the overlapping subset is slightly negative
+(−0.89 [−1.78, −0.22], n=450) and the clean one flat; the per-image CHAIR_s difference is
++1.26 [−0.72, +3.29] on clean images (positive favours GROUND-X). The GROUND modules never see
+benchmark questions or answers; the overlapping images entered training with other questions.
+The mixture loader will exclude these images in the next revision.
 
 ## 5.17 Trainable parameters and training cost (E43; Table XI-b)
 

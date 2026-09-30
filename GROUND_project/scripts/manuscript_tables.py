@@ -783,6 +783,25 @@ def table_ix_b():
         print(f"  {k:12s}{(f'{own:.3f}' if own is not None else '—'):>18s}{cl:>20.3f}")
 
 
+
+def table_xxiii():
+    p = R / "E40" / "E40_image_overlap_s0" / "metrics.json"; pb = R / "E40" / "E40b_overlap_subsets_s0" / "metrics.json"
+    if not p.exists():
+        print("TABLE XXIII. (E40 pending)"); return
+    m = json.loads(p.read_text())["metrics"]; b = json.loads(pb.read_text())["metrics"] if pb.exists() else {}
+    print("TABLE XXIII (appendix). Image-level overlap between the Stage-2 instruction mixture (5 seeds; sources and unique images: "
+          + ", ".join(f"{k} {v}" for k, v in m["train_sources"].items()) + ") and the evaluation image sets, by perceptual hash "
+          "(dHash-64; exact / Hamming ≤ 4), and the GROUND-X − backbone Δ (pp, example-level paired bootstrap 95% CI) on the overlapping vs clean subsets (E40b).")
+    print(f"{'benchmark':24s}{'eval imgs':>10s}{'exact':>7s}{'near':>6s}{'main source':>14s}{'Δ overlap [CI] (n)':>30s}{'Δ clean [CI] (n)':>30s}")
+    key = {"pope": "pope", "okvqa": "okvqa", "scienceqa": "scienceqa", "muslr": "muslr", "aokvqa": "aokvqa", "gqa": "gqa", "captions_coco_val2014": "captions_chair_s", "mmmu": None, "amber": None}
+    for bench, v in m["overlap"].items():
+        src = max(v["exact_by_source"].items(), key=lambda x: x[1]) if v["exact_by_source"] else ("—", 0)
+        def cell(part):
+            r = b.get(key.get(bench) or "", {}).get(part, {})
+            return f"{r['delta']*100:+.2f} [{r['ci_lo']*100:+.2f},{r['ci_hi']*100:+.2f}] ({r['n']})" if r.get("n") else "—"
+        print(f"{bench:24s}{v['n_eval_images']:>10d}{v['exact']:>7d}{v['near_le4']:>6d}{(src[0] if src[1] else '—'):>14s}{cell('overlap'):>30s}{cell('clean'):>30s}")
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -805,7 +824,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
-             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII"]
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -861,6 +880,8 @@ def main():
             table_xxi()
         elif t == "XXII":
             table_xxii()
+        elif t == "XXIII":
+            table_xxiii()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()
