@@ -459,6 +459,30 @@ shuffled-ontology control, which must fail it.
 
 ## Changelog
 
+### 4.2.4 + evaluation additions (2026-09-30) — reviewer round (no change to the deployed method)
+- **E32 certification v2 (evaluation).** `ground/eval/certify.py` additionally (i) groups the
+  locally certified assertions of one generation by their CRD mention scope (entity id carried with
+  every certificate pair) and checks the ACCUMULATED assertions of each entity symbolically
+  (pairwise Disj* under the T-Box) — the reviewer's Dog(e) ∧ Vehicle(e) case, which two local
+  certificates cannot exclude; (ii) reports factual accuracy of certified vs uncertified assertions
+  against COCO gold objects; (iii) reports certificate coverage of concept mentions. Role axioms
+  are not part of the certificate (§7 checks unary membership, ancestors and closed disjointness
+  only) and this is now stated. Proposition 1 remains local: it certifies one projected assertion.
+- **E33 entity-coherent existence score (option, DEV-selected, not deployed).** `claim_mode =
+  "entity"` scores s∃(C) = max( max_k [q(C|e_k) − λ·conflict(C,e_k)], pooled(C) − λ·conflict(C,e*) )
+  so that evidence and conflict come from the same entity (reviewer §3); the deployed Eq. 47 stays
+  `claim_mode = "image"` unless the DEV comparison (GXDEV_gx23_claim_fusion_entity_s0) favours it.
+- **E37 oracle ABox (diagnostic only).** `GROUND_ORACLE_ABOX=<json>` replaces the lens posteriors
+  by gold COCO instance boxes (q = 0.95 inside a box); never used for a table row of the method.
+- **Holdout boundary (E34/E36).** 34 of 909 held-out ⊑, 1 of 829 ⊥ and 103 of 2,526 role axioms of
+  the v23c split are entailed by T_train under EL⊥ closure (transitivity / inherited roles); they
+  are excluded from the activated-held-out evaluation and the count is reported. The deployed
+  model loads `tbox_train_pruned.json` only (tests/test_leakage.py).
+- **Pending — claim-parser v4.2.5 (bare-claim rule).** An existence claim fires only when the
+  question is exactly ∃e.C(e) (template lead + optional locative removed; numerals, negation,
+  attributes and relations make it a different claim answered by the LM alone). Implemented in
+  `ClaimParser.concepts`; awaits the DEV prediction diff before adoption and a version bump.
+
 ### 4.2.4 (2026-09-26) — Abnormality claims; medical evidence head (Table XVII)
 - **Abnormality claims.** The claim path (§6′) is extended from existence claims q = ∃e: C(e)
   to abnormality claims q = ∃e: Abnormality(e) ⊓ ∃located_in.R ("Is the liver healthy?",

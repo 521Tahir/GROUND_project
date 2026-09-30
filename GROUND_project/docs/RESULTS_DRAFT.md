@@ -277,3 +277,95 @@ image ABox, neither of which reads the router. Removing the span-level
 S-CRD raises CHAIR_s from 32.4 to 33.9 (three seeds), so the caption-side brake carries a
 small but consistent share of the CHAIR result. The shuffled-ontology CHAIR cells and the
 random-geometry control are running.
+
+## 5.11 Canonical reproduction and cross-table consistency (E31; docs/PAPER_RECONCILIATION.md)
+
+Every table in this document is rendered by one program from the run JSON files, and the
+renderer now registers every cell it prints: 582 cells, 24 (method, benchmark, metric) keys that
+appear in more than one table, 0 keys that render differently anywhere; `verify_results.py`
+fails on any such conflict. The discrepancies of the earlier draft (CHAIR_s 24.4 vs 36.4, GQA
+61.4 vs 62.4, OCR-held 99.3 vs 99.0, the Table-9 deltas) were all legacy or hand-carried
+values; the canonical cells are 32.4±2.6 (CHAIR_s), 60.1±1.1 (GQA) and 99.3±0.3 (backbone
+OCR-held, legacy extractor). The post-hoc DL verifier is a generate-then-filter baseline:
+sentences containing a detected disjointness violation are deleted, which is why its CHAIR
+improves while its yes/no answers equal the backbone's.
+
+## 5.12 Consistency re-scored with the strict extractor (E44; Table V)
+
+Inspecting the violations that the ontology-consistency extractor counted showed that most of
+them paired a determiner or an attribute noun with the following noun ("a"+"white",
+"white"+"plate") — not inconsistencies of the caption. A strict mode (both concepts physical
+objects, not stop-listed) was added for all methods and every saved caption run was rescored
+against the deployed ontology split (Table V; the legacy numbers are kept as Table V-legacy).
+Under the strict extractor GROUND-X reaches OCR-in 68.4±1.8 and OVC 0.4 against 44.2±1.3 / 0.9
+for the backbone, 66.0 / 0.5 for OPERA (whose captions are half as long) and 45.3 for the
+shuffled-ontology control; without S-CRD the value is 52.5, so the consistency gain is the
+span-level decoding constraint's. OCR-held is 100.0 and OVC-held 0.000 for every method: the
+held-out axioms are never exercised by any caption (§5.13).
+
+## 5.13 Activated held-out constraints (E36; Table XX)
+
+Table XX replaces the saturated OCR-held with an evaluation restricted to generations that
+exercise a held-out axiom. Held-out axioms that are entailed by T_train under EL⊥ closure
+(34 of 909 subsumptions, 1 of 829 disjointness pairs; E34) are excluded first. The table reports,
+per method, the fraction of captions that mention a concept under a held-out disjointness family,
+the number of extracted assertions that touch such a family, the violations, the violation rate
+per assertion opportunity, consistency conditional on eligibility, and the number of distinct
+held-out axioms ever activated; for subsumption it reports the is-a assertions whose subject lies
+under a held-out C ⊑ D and how many are correct or violating. Role axioms cannot be exercised by
+the assertion extractor and are reported as 0 activated. [numbers: Table XX]
+
+## 5.14 Statistics v2 (E39; Table XXII)
+
+With the bootstrap unit changed from the question to the IMAGE (POPE has several questions per
+image), GROUND-X's POPE accuracy gain over the backbone is +1.54 pp [+0.78, +2.36], p < 1e-4
+after Holm correction over the 34 tests of the family; the per-partition F1 gains are +2.47
+(random) and +2.39 (popular), both significant, and +1.37 (adversarial), which is not significant
+after correction (p_Holm 0.46). Against the closest strong baselines the accuracy gain is
+significant over OPERA, SPIN, KG/Ontology-RAG and the post-hoc verifier, and not significant
+over VCD (+0.66 [−0.04, +1.39]) or MR-MKG (+0.72 [−0.10, +1.57]); on the adversarial partition
+GROUND-X ties VCD (−0.02). For the six reasoning benchmarks the claim is non-inferiority, not
+improvement: with a 1 pp margin the lower CI bound of Δ exceeds −1 pp on all six (GQA −0.16
+[−0.42, +0.08], A-OKVQA −0.06, OK-VQA −0.09, MuSLR −0.06, ScienceQA +0.08, MMMU +0.33
+[0.00, +0.68]); none is a significant improvement. Seed semantics: GROUND seeds change Stage-2
+initialisation/data order and the seeded evaluation subset; frozen greedy baselines vary only
+through the evaluation subset.
+
+## 5.15 Accuracy–hallucination–informativeness trade-off (E42; Table XXI)
+
+S-CRD lowers CHAIR by suppressing object mentions: GROUND-X captions contain 2.44 COCO-object
+mentions vs 2.62 for the backbone at the same length (152 words), so object precision is
+83.4 vs 83.2 but object recall falls from 68.5 to 64.0 and object F1 from 75.1 to 72.5. This
+is a loss and we report it as such; OPERA's lower CHAIR comes with recall 47.1 at half the
+length. No method refuses to caption.
+
+## 5.16 Image-level overlap between the instruction mixture and the benchmarks (E40; appendix table)
+
+Comparing perceptual hashes of the 5 seeds' Stage-2 mixtures with every evaluation image found
+overlap that a question-level split cannot see: A-OKVQA train (COCO-2017 train) and GQA train
+(Visual Genome) contain COCO val2014 images, so 547 of the 4,014 POPE question images and 275 of
+the 2,444 caption images across seeds also appear in some seed's mixture (with different
+questions); OK-VQA (1,633 of 4,017, mostly other questions on the same COCO train2014 image),
+ScienceQA (1,354 of 1,940, images reused across its own train/test questions) and MuSLR (101) are
+affected too; GQA, MMMU and AMBER are essentially clean. E40b rescores GROUND-X and the backbone on
+the overlapping and the clean images separately. [numbers: E40b]
+
+## 5.17 Trainable parameters and training cost (E43; Table XI-b)
+
+GROUND-X trains 20.7 M parameters (router delta 2.18 M, projection 0.92 M, AGCA 15.4 M, visual
+router 2.18 M) on the frozen 8.29 B backbone; the 11.6 M geometry stays frozen in Stage 2 and the
+3.9 M compatibility signatures are fitted offline; 13.8 M write-back matrices are allocated but
+have no gradient path under the deployed pullback steering. Stage 1 takes 0.43 h per seed and
+Stage 2 3.5–7.8 h per seed on one A6000 shared with other jobs.
+
+## 5.18 Ontology audit and clean-reference fidelity (E34/E41; Table IX-b)
+
+The v23c holdout contains axioms that T_train entails (34 ⊑, 1 ⊥, 103 roles) — a transitive or
+inherited consequence of protecting ancestor chains; they are excluded from §5.13 and the split
+procedure will be tightened. No concept is unsatisfiable, also after propagating
+unsatisfiability through role fillers and subsumption. Measured against its own T-Box every
+reduced or corrupted geometry has high fidelity (cov25: 0.999), but against the CLEAN deployed
+T-Box the same geometries realise only 0.316 (cov25), 0.554 (cov50), 0.770 (cov75), 0.884
+(cor10) and 0.816 (cor20) of the true axioms, versus 0.954 for the deployed geometry — which is
+what the corruption experiment measures. A 300-axiom stratified audit pack (100 per axiom type,
+with the CORRECT / TYPICAL / WRONG protocol) is written for annotators.
