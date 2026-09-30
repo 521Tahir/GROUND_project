@@ -292,3 +292,22 @@ so every ontology-using method sees the same domain knowledge. Unset → unchang
 - slake_dev (2026-09-26): SLAKE validation split (English), DEV-only benchmark for medical inference-time selections; same prompt/scoring as slake.
 - slake_trainq (2026-09-26): SLAKE TRAIN questions (English) for cross-fitted out-of-fold DEV fits only; never a reported benchmark.
 - vqa_rad_dev (2026-09-26): VQA-RAD TRAIN rows on images absent from its test split (734), DEV only; vqa_rad record ids unchanged.
+
+## 2026-09-30 — OCR/OVC assertion extractor: `strict` mode (E44), additive
+- **What:** `ConsistencyChecker(tbox, strict=True)` restricts same-entity assertions (adjacent
+  concept mentions typed as one entity) to pairs where both concepts are physical objects
+  (descendants of a physical root, ≥3 chars, not in the mention stoplist); is-a assertions
+  likewise. Default `strict=False` is unchanged, so every existing Table-V run reproduces.
+- **Why:** inspecting the violating pairs of the backbone's captions under the deployed v23c
+  T-Box showed that the top pairs were ("a","white") ×18, ("a","person") ×10, ("a","natural"),
+  ("a","black"), ("natural","habitat") … — a determiner/letter or an attribute noun paired with the
+  following noun and declared disjoint with it. These are not logical inconsistencies of the
+  caption. Under the v21 split used by Table V the same class appears (("white","plate"),
+  ("light","blue"), ("teddy","bear")).
+- **Discovered:** 2026-09-30 while building the reviewer-requested activated-held-out analysis
+  (E36), BEFORE any OCR number under the strict extractor had been computed for any method.
+- **Applied to:** all methods simultaneously, by rescoring every saved caption run (E44); the
+  deployed ontology split (ontology_v23c train_pruned / held) is used, and the fact that Table V
+  had been scored against the earlier `data/ontology` (v21) split for every method is recorded.
+- **Also:** Table V's OCR columns will be re-pointed to E44; the old columns are kept as
+  "legacy extractor, v21 split" in the appendix.

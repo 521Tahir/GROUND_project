@@ -57,7 +57,8 @@ def test_single_token_name_asserts_when_emitted():
     assert gm._ctx["prefix_concepts"] == []
     _step(proc, gm, emitted_tok=22, pending=None)           # model emits "cat"
     assert gm._ctx["prefix_concepts"] == [1]
-    assert gm._ctx["cert_pairs"] == [(X, 1, None)] and gm.crd.noted == [(1, True)]   # v4.0: (x, cid, evidence)
+    # v4.0: (x, cid, evidence); E32 adds the CRD mention id (None for the stub crd)
+    assert gm._ctx["cert_pairs"] == [(X, 1, None, None)] and gm.crd.noted == [(1, True)]
 
 
 def test_wrong_token_never_asserts():

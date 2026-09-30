@@ -51,6 +51,12 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
 ]
 
 
+# E31 (reviewer §1): every rendered cell is registered so the audit at the end can prove that a
+# (method, benchmark, metric) appearing in several tables always renders from the SAME runs/seeds.
+CELL_REGISTRY = {}
+_CURRENT_TABLE = ["?"]
+
+
 def cells(method, bench, key, seed=None):
     # "ground"-labelled runs whose model_source is an e07_no_lora checkpoint
     # ARE the deployed no-LoRA config (provenance in run manifest) — count
@@ -84,7 +90,9 @@ def fmt(method, bench, key, scale=100, best=None, seed=None):
         return "TBD"
     mu = st.mean(v) * scale
     sd = st.stdev(v) * scale if len(v) > 1 else 0.0
-    return f"{mu:.1f}±{sd:.1f}({len(v)})"
+    out = f"{mu:.1f}±{sd:.1f}({len(v)})"
+    CELL_REGISTRY.setdefault((method, bench, key, seed), {}).setdefault(out, set()).add(_CURRENT_TABLE[0])
+    return out
 
 
 def table_iii():
@@ -696,6 +704,7 @@ def main():
     for t in order:
         if a.only and t != a.only:
             continue
+        _CURRENT_TABLE[0] = t
         print("=" * 100)
         if t == "I":
             out = subprocess.run([sys.executable,
@@ -742,6 +751,17 @@ def main():
     out = ROOT / "reports/manuscript_tables.txt"
     out.write_text(buf.getvalue())
     print(f"saved → {out}")
+    # E31 cross-table cell audit: a (method, benchmark, metric, seed-filter) key that renders
+    # differently in two tables is a protocol inconsistency (the reviewer's Table 1 vs 5 case).
+    shared = {k: v for k, v in CELL_REGISTRY.items() if len({t for ts in v.values() for t in ts}) > 1}
+    conflicts = {" | ".join(map(str, k)): {val: sorted(ts) for val, ts in v.items()} for k, v in shared.items() if len(v) > 1}
+    audit = {"n_cells_rendered": len(CELL_REGISTRY), "n_keys_in_several_tables": len(shared), "conflicts": conflicts,
+             "shared_keys": {" | ".join(map(str, k)): sorted({t for ts in v.values() for t in ts}) for k, v in shared.items()}}
+    (ROOT / "reports/stats").mkdir(parents=True, exist_ok=True)
+    (ROOT / "reports/stats/e31_cell_audit.json").write_text(json.dumps(audit, indent=1))
+    print(f"[E31] {len(CELL_REGISTRY)} cells; {len(shared)} keys appear in several tables; conflicts: {len(conflicts)}")
+    for k, v in conflicts.items():
+        print("  CONFLICT", k, v)
 
 
 if __name__ == "__main__":

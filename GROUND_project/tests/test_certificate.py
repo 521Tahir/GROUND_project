@@ -108,3 +108,20 @@ class TestCertificate:
 
     def test_ccr(self):
         assert ccr([True, False, True, True]) == 0.75
+
+
+def test_e32_entity_level_check_catches_dog_vehicle_case():
+    """Reviewer §2: two assertions Dog(e), Vehicle(e) can each pass the LOCAL certificate at their
+    own projected points while their conjunction is inconsistent. The E32 entity-level check
+    (pairwise Disj* over the accumulated assertions of one mention scope) must reject it."""
+    from ground.ontology.store import TBox
+    from ground.ontology.disjoint import DisjointOracle
+    tb = TBox(concepts=["thing", "animal", "vehicle", "dog", "car"], roles=[],
+              sub=[(1, 0), (2, 0), (3, 1), (4, 2)], disj=[(1, 2)], role_ax=[])
+    o = DisjointOracle(tb)
+    def entity_consistent(cids):
+        cs = sorted(set(cids))
+        return not any(o.is_disjoint(a, b) for i, a in enumerate(cs) for b in cs[i + 1:])
+    assert entity_consistent([3, 1])            # dog + animal: entailed, fine
+    assert not entity_consistent([3, 2])        # dog + vehicle: closed-disjoint → inconsistent
+    assert not entity_consistent([3, 4])        # dog + car via ancestors

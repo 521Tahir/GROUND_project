@@ -100,6 +100,7 @@ class BucketedCRD(LogitsProcessor):
         self.boundary_ids: set = set()
         self._in_mention = False
         self._cur_concept: Optional[int] = None
+        self.mention_id: int = 0          # E32: increments at every mention boundary (entity scope id)
 
     def set_scope(self, scope: str, boundary_ids=()):
         assert scope in ("scene", "entity")
@@ -160,6 +161,8 @@ class BucketedCRD(LogitsProcessor):
                 and input_ids.shape[-1] > 0:
             # a boundary token ends the current mention → no constraint
             if int(input_ids[0, -1]) in self.boundary_ids:
+                if self._in_mention:
+                    self.mention_id += 1
                 self._in_mention = False
         v_concept = self._violation_per_concept(device)           # [N]
         if not v_concept.any():

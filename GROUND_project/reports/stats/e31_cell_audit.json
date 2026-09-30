@@ -1,0 +1,115 @@
+{
+ "n_cells_rendered": 330,
+ "n_keys_in_several_tables": 24,
+ "conflicts": {},
+ "shared_keys": {
+  "qwen2_5_vl_7b | pope | f1_adversarial | None": [
+   "III",
+   "VI"
+  ],
+  "qwen2_5_vl_7b | captions | chair_s | None": [
+   "III",
+   "VI"
+  ],
+  "ground_gx23 | pope | f1_adversarial | None": [
+   "III",
+   "IX",
+   "VI",
+   "VIII"
+  ],
+  "ground_gx23 | captions | chair_s | None": [
+   "III",
+   "VI"
+  ],
+  "ground_no_lora | pope | f1_adversarial | None": [
+   "III",
+   "VI",
+   "VII"
+  ],
+  "ground_no_lora | captions | chair_s | None": [
+   "III",
+   "VI",
+   "VII"
+  ],
+  "llava_1_5_7b | pope | f1_adversarial | None": [
+   "III",
+   "VI"
+  ],
+  "llava_1_5_7b | captions | chair_s | None": [
+   "III",
+   "VI"
+  ],
+  "qwen2_5_vl_7b | gqa | accuracy | None": [
+   "IV",
+   "VI"
+  ],
+  "qwen2_5_vl_7b | mmmu | accuracy | None": [
+   "IV",
+   "VI"
+  ],
+  "ground_gx23 | gqa | accuracy | None": [
+   "IV",
+   "IX",
+   "VI",
+   "VIII"
+  ],
+  "ground_gx23 | mmmu | accuracy | None": [
+   "IV",
+   "IX",
+   "VI"
+  ],
+  "ground_gx23 | muslr | accuracy | None": [
+   "IV",
+   "VIII"
+  ],
+  "ground_no_lora | gqa | accuracy | None": [
+   "IV",
+   "VI",
+   "VII"
+  ],
+  "ground_no_lora | mmmu | accuracy | None": [
+   "IV",
+   "VI"
+  ],
+  "qwen2_5_vl_7b | captions | ocr_held | None": [
+   "V",
+   "VI"
+  ],
+  "ground_gx23 | captions | ocr_in | None": [
+   "IX",
+   "V"
+  ],
+  "ground_gx23 | captions | ocr_held | None": [
+   "IX",
+   "V",
+   "VI",
+   "VIII"
+  ],
+  "ground_gx23 | certify | ccr_assertion | None": [
+   "IX",
+   "V",
+   "VIII"
+  ],
+  "ground_no_lora | captions | ocr_held | None": [
+   "V",
+   "VI",
+   "VII"
+  ],
+  "ground_gx23 | pope | f1_adversarial | 0": [
+   "IX",
+   "VIII"
+  ],
+  "ground_gx23 | gqa | accuracy | 0": [
+   "IX",
+   "VIII"
+  ],
+  "ground_gx23 | captions | ocr_held | 0": [
+   "IX",
+   "VIII"
+  ],
+  "ground_gx23 | certify | ccr_assertion | 0": [
+   "IX",
+   "VIII"
+  ]
+ }
+}

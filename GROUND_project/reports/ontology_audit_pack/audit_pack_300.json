@@ -1,0 +1,2209 @@
+{
+ "instructions": "For each axiom answer: CORRECT (holds for every instance) / TYPICAL (usually but not always) / WRONG. Do not consult model outputs.",
+ "sub": [
+  {
+   "axiom": "reserve ⊑ attribute",
+   "ids": [
+    3846,
+    4878
+   ]
+  },
+  {
+   "axiom": "scope ⊑ attribute",
+   "ids": [
+    4831,
+    4878
+   ]
+  },
+  {
+   "axiom": "stomach ⊑ body part",
+   "ids": [
+    512,
+    2486
+   ]
+  },
+  {
+   "axiom": "ornamentation ⊑ attribute",
+   "ids": [
+    2414,
+    4878
+   ]
+  },
+  {
+   "axiom": "echo ⊑ attribute",
+   "ids": [
+    6297,
+    4878
+   ]
+  },
+  {
+   "axiom": "oil slick ⊑ object",
+   "ids": [
+    5236,
+    212
+   ]
+  },
+  {
+   "axiom": "dye ⊑ substance",
+   "ids": [
+    4214,
+    1783
+   ]
+  },
+  {
+   "axiom": "captivity ⊑ attribute",
+   "ids": [
+    2907,
+    4878
+   ]
+  },
+  {
+   "axiom": "gut ⊑ body of water",
+   "ids": [
+    4912,
+    1881
+   ]
+  },
+  {
+   "axiom": "wetland ⊑ object",
+   "ids": [
+    3651,
+    212
+   ]
+  },
+  {
+   "axiom": "silicon ⊑ substance",
+   "ids": [
+    6403,
+    1783
+   ]
+  },
+  {
+   "axiom": "hardwood ⊑ substance",
+   "ids": [
+    1994,
+    1783
+   ]
+  },
+  {
+   "axiom": "recognition ⊑ attribute",
+   "ids": [
+    6288,
+    4878
+   ]
+  },
+  {
+   "axiom": "fist ⊑ body part",
+   "ids": [
+    1372,
+    2486
+   ]
+  },
+  {
+   "axiom": "icicle ⊑ solid",
+   "ids": [
+    2731,
+    4838
+   ]
+  },
+  {
+   "axiom": "cigarette ⊑ substance",
+   "ids": [
+    886,
+    1783
+   ]
+  },
+  {
+   "axiom": "mirror image ⊑ quality",
+   "ids": [
+    4859,
+    6275
+   ]
+  },
+  {
+   "axiom": "nan ling ⊑ geological formation",
+   "ids": [
+    9366,
+    6990
+   ]
+  },
+  {
+   "axiom": "security ⊑ condition",
+   "ids": [
+    2904,
+    4830
+   ]
+  },
+  {
+   "axiom": "quantity ⊑ amount",
+   "ids": [
+    6299,
+    3807
+   ]
+  },
+  {
+   "axiom": "artifact ⊑ whole",
+   "ids": [
+    1948,
+    1989
+   ]
+  },
+  {
+   "axiom": "expression ⊑ quality",
+   "ids": [
+    1508,
+    6275
+   ]
+  },
+  {
+   "axiom": "recession ⊑ condition",
+   "ids": [
+    6356,
+    4830
+   ]
+  },
+  {
+   "axiom": "dika bread ⊑ food",
+   "ids": [
+    9069,
+    70
+   ]
+  },
+  {
+   "axiom": "dehydrated food ⊑ food",
+   "ids": [
+    10372,
+    70
+   ]
+  },
+  {
+   "axiom": "feed ⊑ food",
+   "ids": [
+    1995,
+    70
+   ]
+  },
+  {
+   "axiom": "pewter ⊑ mixture",
+   "ids": [
+    6426,
+    2070
+   ]
+  },
+  {
+   "axiom": "doodad ⊑ stuff",
+   "ids": [
+    8782,
+    784
+   ]
+  },
+  {
+   "axiom": "rage ⊑ condition",
+   "ids": [
+    6320,
+    4830
+   ]
+  },
+  {
+   "axiom": "helix ⊑ curve",
+   "ids": [
+    3830,
+    1008
+   ]
+  },
+  {
+   "axiom": "urals ⊑ geological formation",
+   "ids": [
+    9396,
+    6990
+   ]
+  },
+  {
+   "axiom": "isogonic line ⊑ location",
+   "ids": [
+    9074,
+    2214
+   ]
+  },
+  {
+   "axiom": "feed grain ⊑ feed",
+   "ids": [
+    10422,
+    1995
+   ]
+  },
+  {
+   "axiom": "yorkshire ⊑ geographical area",
+   "ids": [
+    10671,
+    7587
+   ]
+  },
+  {
+   "axiom": "semiminor axis ⊑ axis",
+   "ids": [
+    7721,
+    3865
+   ]
+  },
+  {
+   "axiom": "yogurt ⊑ dairy product",
+   "ids": [
+    1529,
+    10429
+   ]
+  },
+  {
+   "axiom": "kordofan ⊑ district",
+   "ids": [
+    10736,
+    3370
+   ]
+  },
+  {
+   "axiom": "carpet ⊑ natural object",
+   "ids": [
+    234,
+    8778
+   ]
+  },
+  {
+   "axiom": "tea bag ⊑ flavorer",
+   "ids": [
+    2400,
+    13871
+   ]
+  },
+  {
+   "axiom": "peneplain ⊑ plain",
+   "ids": [
+    9369,
+    1106
+   ]
+  },
+  {
+   "axiom": "juniper berries ⊑ flavorer",
+   "ids": [
+    18396,
+    13871
+   ]
+  },
+  {
+   "axiom": "cut of veal ⊑ meat",
+   "ids": [
+    13764,
+    253
+   ]
+  },
+  {
+   "axiom": "handle ⊑ appendage",
+   "ids": [
+    30,
+    4179
+   ]
+  },
+  {
+   "axiom": "soft diet ⊑ diet",
+   "ids": [
+    13685,
+    4256
+   ]
+  },
+  {
+   "axiom": "bermuda triangle ⊑ area",
+   "ids": [
+    10583,
+    246
+   ]
+  },
+  {
+   "axiom": "admiralty islands ⊑ archipelago",
+   "ids": [
+    9192,
+    8795
+   ]
+  },
+  {
+   "axiom": "java ⊑ island",
+   "ids": [
+    7211,
+    656
+   ]
+  },
+  {
+   "axiom": "aleutian islands ⊑ archipelago",
+   "ids": [
+    9176,
+    8795
+   ]
+  },
+  {
+   "axiom": "seat cushion ⊑ padding",
+   "ids": [
+    2014,
+    1138
+   ]
+  },
+  {
+   "axiom": "melting pot ⊑ environment",
+   "ids": [
+    7327,
+    2365
+   ]
+  },
+  {
+   "axiom": "athletic facility ⊑ facility",
+   "ids": [
+    10160,
+    2568
+   ]
+  },
+  {
+   "axiom": "linsey-woolsey ⊑ fabric",
+   "ids": [
+    10240,
+    418
+   ]
+  },
+  {
+   "axiom": "snack food ⊑ dish",
+   "ids": [
+    4921,
+    275
+   ]
+  },
+  {
+   "axiom": "mashriq ⊑ middle east",
+   "ids": [
+    14187,
+    7736
+   ]
+  },
+  {
+   "axiom": "riding boot ⊑ boot",
+   "ids": [
+    2931,
+    240
+   ]
+  },
+  {
+   "axiom": "ravine ⊑ valley",
+   "ids": [
+    2595,
+    899
+   ]
+  },
+  {
+   "axiom": "scallop shell ⊑ covering",
+   "ids": [
+    13026,
+    759
+   ]
+  },
+  {
+   "axiom": "kasha ⊑ hot cereal",
+   "ids": [
+    18297,
+    13801
+   ]
+  },
+  {
+   "axiom": "slingback ⊑ shoe",
+   "ids": [
+    17819,
+    35
+   ]
+  },
+  {
+   "axiom": "chili sauce ⊑ condiment",
+   "ids": [
+    3494,
+    1119
+   ]
+  },
+  {
+   "axiom": "salt flat ⊑ flat",
+   "ids": [
+    10894,
+    1863
+   ]
+  },
+  {
+   "axiom": "eurasia ⊑ continent",
+   "ids": [
+    10835,
+    4976
+   ]
+  },
+  {
+   "axiom": "trunk lid ⊑ lid",
+   "ids": [
+    4037,
+    148
+   ]
+  },
+  {
+   "axiom": "fishplate ⊑ plate",
+   "ids": [
+    13210,
+    32
+   ]
+  },
+  {
+   "axiom": "yellow spot fungus ⊑ fungus",
+   "ids": [
+    16814,
+    3664
+   ]
+  },
+  {
+   "axiom": "capsule ⊑ container",
+   "ids": [
+    5044,
+    134
+   ]
+  },
+  {
+   "axiom": "poulette ⊑ sauce",
+   "ids": [
+    25103,
+    248
+   ]
+  },
+  {
+   "axiom": "stripper well ⊑ oil well",
+   "ids": [
+    17879,
+    7315
+   ]
+  },
+  {
+   "axiom": "lagging ⊑ insulating material",
+   "ids": [
+    16849,
+    5395
+   ]
+  },
+  {
+   "axiom": "outsider art ⊑ art",
+   "ids": [
+    17612,
+    563
+   ]
+  },
+  {
+   "axiom": "cardroom ⊑ room",
+   "ids": [
+    8119,
+    183
+   ]
+  },
+  {
+   "axiom": "radiotherapy equipment ⊑ equipment",
+   "ids": [
+    13403,
+    649
+   ]
+  },
+  {
+   "axiom": "library ⊑ room",
+   "ids": [
+    2000,
+    183
+   ]
+  },
+  {
+   "axiom": "scabbard ⊑ sheath",
+   "ids": [
+    17767,
+    3399
+   ]
+  },
+  {
+   "axiom": "smitane ⊑ sauce",
+   "ids": [
+    25097,
+    248
+   ]
+  },
+  {
+   "axiom": "range animal ⊑ animal",
+   "ids": [
+    12969,
+    137
+   ]
+  },
+  {
+   "axiom": "blogger ⊑ person",
+   "ids": [
+    8877,
+    4
+   ]
+  },
+  {
+   "axiom": "genre painting ⊑ art",
+   "ids": [
+    17358,
+    563
+   ]
+  },
+  {
+   "axiom": "adversary ⊑ person",
+   "ids": [
+    6604,
+    4
+   ]
+  },
+  {
+   "axiom": "shirtsleeve ⊑ sleeve",
+   "ids": [
+    8183,
+    202
+   ]
+  },
+  {
+   "axiom": "goethals ⊑ engineer",
+   "ids": [
+    10085,
+    1600
+   ]
+  },
+  {
+   "axiom": "maldivian ⊑ asian",
+   "ids": [
+    11067,
+    2444
+   ]
+  },
+  {
+   "axiom": "lamaist ⊑ disciple",
+   "ids": [
+    10980,
+    6882
+   ]
+  },
+  {
+   "axiom": "peanut ⊑ pod",
+   "ids": [
+    2061,
+    2375
+   ]
+  },
+  {
+   "axiom": "shortgrass ⊑ grass",
+   "ids": [
+    27782,
+    10
+   ]
+  },
+  {
+   "axiom": "gat ⊑ pistol",
+   "ids": [
+    29220,
+    3375
+   ]
+  },
+  {
+   "axiom": "cabalist ⊑ member",
+   "ids": [
+    14782,
+    2125
+   ]
+  },
+  {
+   "axiom": "chinese gooseberry ⊑ vine",
+   "ids": [
+    23198,
+    959
+   ]
+  },
+  {
+   "axiom": "electric range ⊑ stove",
+   "ids": [
+    4134,
+    313
+   ]
+  },
+  {
+   "axiom": "contact ⊑ representative",
+   "ids": [
+    5221,
+    6686
+   ]
+  },
+  {
+   "axiom": "seneca snakeroot ⊑ milkwort",
+   "ids": [
+    29942,
+    28385
+   ]
+  },
+  {
+   "axiom": "supplier ⊑ businessperson",
+   "ids": [
+    7299,
+    9567
+   ]
+  },
+  {
+   "axiom": "umbrella tent ⊑ tent",
+   "ids": [
+    8200,
+    353
+   ]
+  },
+  {
+   "axiom": "joystick ⊑ control",
+   "ids": [
+    2407,
+    782
+   ]
+  },
+  {
+   "axiom": "singapore ⊑ national capital",
+   "ids": [
+    4701,
+    21860
+   ]
+  },
+  {
+   "axiom": "sergeant major ⊑ sergeant",
+   "ids": [
+    25406,
+    6783
+   ]
+  },
+  {
+   "axiom": "pine bluff ⊑ town",
+   "ids": [
+    22348,
+    894
+   ]
+  },
+  {
+   "axiom": "thornton ⊑ architect",
+   "ids": [
+    12783,
+    6634
+   ]
+  },
+  {
+   "axiom": "spark transmitter ⊑ radio transmitter",
+   "ids": [
+    27403,
+    8522
+   ]
+  },
+  {
+   "axiom": "lamb succory ⊑ herb",
+   "ids": [
+    23061,
+    1112
+   ]
+  }
+ ],
+ "disj": [
+  {
+   "axiom": "body part ⊓ substance ⊑ ⊥",
+   "ids": [
+    2486,
+    1783
+   ]
+  },
+  {
+   "axiom": "sunset ⊓ sunrise ⊑ ⊥",
+   "ids": [
+    893,
+    3367
+   ]
+  },
+  {
+   "axiom": "inlet ⊓ mud puddle ⊑ ⊥",
+   "ids": [
+    2639,
+    3188
+   ]
+  },
+  {
+   "axiom": "ribbon ⊓ stuff ⊑ ⊥",
+   "ids": [
+    398,
+    784
+   ]
+  },
+  {
+   "axiom": "coal ⊓ firewood ⊑ ⊥",
+   "ids": [
+    1860,
+    2210
+   ]
+  },
+  {
+   "axiom": "waterfall ⊓ waterway ⊑ ⊥",
+   "ids": [
+    1461,
+    1523
+   ]
+  },
+  {
+   "axiom": "location ⊓ webbing ⊑ ⊥",
+   "ids": [
+    2214,
+    2857
+   ]
+  },
+  {
+   "axiom": "sea ⊓ mud puddle ⊑ ⊥",
+   "ids": [
+    653,
+    3188
+   ]
+  },
+  {
+   "axiom": "wind ⊓ elements ⊑ ⊥",
+   "ids": [
+    1440,
+    2122
+   ]
+  },
+  {
+   "axiom": "lake ⊓ waterfall ⊑ ⊥",
+   "ids": [
+    447,
+    1461
+   ]
+  },
+  {
+   "axiom": "stuff ⊓ property ⊑ ⊥",
+   "ids": [
+    784,
+    1911
+   ]
+  },
+  {
+   "axiom": "turf ⊓ property ⊑ ⊥",
+   "ids": [
+    930,
+    1911
+   ]
+  },
+  {
+   "axiom": "waterway ⊓ mud puddle ⊑ ⊥",
+   "ids": [
+    1523,
+    3188
+   ]
+  },
+  {
+   "axiom": "growth ⊓ scum ⊑ ⊥",
+   "ids": [
+    1499,
+    3524
+   ]
+  },
+  {
+   "axiom": "stained glass ⊓ turquoise ⊑ ⊥",
+   "ids": [
+    1861,
+    2824
+   ]
+  },
+  {
+   "axiom": "cat's eye ⊓ turquoise ⊑ ⊥",
+   "ids": [
+    2212,
+    2824
+   ]
+  },
+  {
+   "axiom": "cape ⊓ slash ⊑ ⊥",
+   "ids": [
+    1131,
+    2624
+   ]
+  },
+  {
+   "axiom": "image ⊓ ticket ⊑ ⊥",
+   "ids": [
+    462,
+    1758
+   ]
+  },
+  {
+   "axiom": "spine ⊓ cigarette butt ⊑ ⊥",
+   "ids": [
+    1120,
+    2096
+   ]
+  },
+  {
+   "axiom": "styrofoam ⊓ slush ⊑ ⊥",
+   "ids": [
+    2356,
+    3192
+   ]
+  },
+  {
+   "axiom": "stain ⊓ vanity ⊑ ⊥",
+   "ids": [
+    495,
+    987
+   ]
+  },
+  {
+   "axiom": "present ⊓ period ⊑ ⊥",
+   "ids": [
+    1679,
+    3040
+   ]
+  },
+  {
+   "axiom": "good ⊓ evil ⊑ ⊥",
+   "ids": [
+    2118,
+    6318
+   ]
+  },
+  {
+   "axiom": "look ⊓ bad ⊑ ⊥",
+   "ids": [
+    2412,
+    2905
+   ]
+  },
+  {
+   "axiom": "streak ⊓ blemish ⊑ ⊥",
+   "ids": [
+    1121,
+    1628
+   ]
+  },
+  {
+   "axiom": "opening ⊓ pore ⊑ ⊥",
+   "ids": [
+    565,
+    3223
+   ]
+  },
+  {
+   "axiom": "vanity ⊓ bad ⊑ ⊥",
+   "ids": [
+    987,
+    2905
+   ]
+  },
+  {
+   "axiom": "forest ⊓ island ⊑ ⊥",
+   "ids": [
+    321,
+    656
+   ]
+  },
+  {
+   "axiom": "slush ⊓ incense ⊑ ⊥",
+   "ids": [
+    3192,
+    3558
+   ]
+  },
+  {
+   "axiom": "toothpaste ⊓ slush ⊑ ⊥",
+   "ids": [
+    1027,
+    3192
+   ]
+  },
+  {
+   "axiom": "shoulder ⊓ sausage ⊑ ⊥",
+   "ids": [
+    286,
+    607
+   ]
+  },
+  {
+   "axiom": "crystal ⊓ heating element ⊑ ⊥",
+   "ids": [
+    2220,
+    3425
+   ]
+  },
+  {
+   "axiom": "meal ⊓ appetizer ⊑ ⊥",
+   "ids": [
+    667,
+    2330
+   ]
+  },
+  {
+   "axiom": "open ⊓ parking space ⊑ ⊥",
+   "ids": [
+    1077,
+    1294
+   ]
+  },
+  {
+   "axiom": "mass ⊓ sample ⊑ ⊥",
+   "ids": [
+    2741,
+    3024
+   ]
+  },
+  {
+   "axiom": "sheet ⊓ stretch ⊑ ⊥",
+   "ids": [
+    406,
+    3213
+   ]
+  },
+  {
+   "axiom": "valley ⊓ pothole ⊑ ⊥",
+   "ids": [
+    899,
+    2261
+   ]
+  },
+  {
+   "axiom": "tea ⊓ mixer ⊑ ⊥",
+   "ids": [
+    1099,
+    1217
+   ]
+  },
+  {
+   "axiom": "sample ⊓ tangle ⊑ ⊥",
+   "ids": [
+    3024,
+    3221
+   ]
+  },
+  {
+   "axiom": "corner ⊓ roads ⊑ ⊥",
+   "ids": [
+    180,
+    2525
+   ]
+  },
+  {
+   "axiom": "body ⊓ radiator ⊑ ⊥",
+   "ids": [
+    256,
+    835
+   ]
+  },
+  {
+   "axiom": "black pepper ⊓ poppy seed ⊑ ⊥",
+   "ids": [
+    2714,
+    3121
+   ]
+  },
+  {
+   "axiom": "scene ⊓ roads ⊑ ⊥",
+   "ids": [
+    316,
+    2525
+   ]
+  },
+  {
+   "axiom": "fat ⊓ carbohydrate ⊑ ⊥",
+   "ids": [
+    2172,
+    3570
+   ]
+  },
+  {
+   "axiom": "mattress ⊓ seat cushion ⊑ ⊥",
+   "ids": [
+    699,
+    2014
+   ]
+  },
+  {
+   "axiom": "windshield ⊓ shade ⊑ ⊥",
+   "ids": [
+    127,
+    258
+   ]
+  },
+  {
+   "axiom": "grounds ⊓ plot ⊑ ⊥",
+   "ids": [
+    1894,
+    3381
+   ]
+  },
+  {
+   "axiom": "birdhouse ⊓ kennel ⊑ ⊥",
+   "ids": [
+    2268,
+    2667
+   ]
+  },
+  {
+   "axiom": "clearing ⊓ grassland ⊑ ⊥",
+   "ids": [
+    1647,
+    1898
+   ]
+  },
+  {
+   "axiom": "wedding cake ⊓ white cake ⊑ ⊥",
+   "ids": [
+    2052,
+    3262
+   ]
+  },
+  {
+   "axiom": "amusement park ⊓ plot ⊑ ⊥",
+   "ids": [
+    2869,
+    3381
+   ]
+  },
+  {
+   "axiom": "stone ⊓ lumber ⊑ ⊥",
+   "ids": [
+    177,
+    2254
+   ]
+  },
+  {
+   "axiom": "plant ⊓ person ⊑ ⊥",
+   "ids": [
+    91,
+    4
+   ]
+  },
+  {
+   "axiom": "wristband ⊓ tape ⊑ ⊥",
+   "ids": [
+    392,
+    488
+   ]
+  },
+  {
+   "axiom": "birdhouse ⊓ bracer ⊑ ⊥",
+   "ids": [
+    2268,
+    2969
+   ]
+  },
+  {
+   "axiom": "short ⊓ grounds ⊑ ⊥",
+   "ids": [
+    604,
+    1894
+   ]
+  },
+  {
+   "axiom": "guacamole ⊓ catsup ⊑ ⊥",
+   "ids": [
+    2060,
+    2783
+   ]
+  },
+  {
+   "axiom": "grassland ⊓ playing field ⊑ ⊥",
+   "ids": [
+    1898,
+    2740
+   ]
+  },
+  {
+   "axiom": "emblem ⊓ seal ⊑ ⊥",
+   "ids": [
+    466,
+    1481
+   ]
+  },
+  {
+   "axiom": "turret ⊓ bell tower ⊑ ⊥",
+   "ids": [
+    1670,
+    2012
+   ]
+  },
+  {
+   "axiom": "rim ⊓ key ring ⊑ ⊥",
+   "ids": [
+    354,
+    2984
+   ]
+  },
+  {
+   "axiom": "flight ⊓ escalator ⊑ ⊥",
+   "ids": [
+    1542,
+    1658
+   ]
+  },
+  {
+   "axiom": "dock ⊓ compound ⊑ ⊥",
+   "ids": [
+    457,
+    2377
+   ]
+  },
+  {
+   "axiom": "front ⊓ desktop ⊑ ⊥",
+   "ids": [
+    194,
+    1050
+   ]
+  },
+  {
+   "axiom": "cabinet ⊓ chest of drawers ⊑ ⊥",
+   "ids": [
+    118,
+    2930
+   ]
+  },
+  {
+   "axiom": "cage ⊓ compound ⊑ ⊥",
+   "ids": [
+    646,
+    2377
+   ]
+  },
+  {
+   "axiom": "shoreline ⊓ outline ⊑ ⊥",
+   "ids": [
+    634,
+    1143
+   ]
+  },
+  {
+   "axiom": "rod ⊓ handlebar ⊑ ⊥",
+   "ids": [
+    479,
+    648
+   ]
+  },
+  {
+   "axiom": "paving stone ⊓ cornerstone ⊑ ⊥",
+   "ids": [
+    2266,
+    3329
+   ]
+  },
+  {
+   "axiom": "bedspread ⊓ bedroll ⊑ ⊥",
+   "ids": [
+    672,
+    3271
+   ]
+  },
+  {
+   "axiom": "bottom ⊓ rooftop ⊑ ⊥",
+   "ids": [
+    274,
+    1117
+   ]
+  },
+  {
+   "axiom": "knob ⊓ cleat ⊑ ⊥",
+   "ids": [
+    149,
+    597
+   ]
+  },
+  {
+   "axiom": "jack ⊓ softball ⊑ ⊥",
+   "ids": [
+    1879,
+    2459
+   ]
+  },
+  {
+   "axiom": "pony ⊓ cob ⊑ ⊥",
+   "ids": [
+    1377,
+    2633
+   ]
+  },
+  {
+   "axiom": "window box ⊓ cereal box ⊑ ⊥",
+   "ids": [
+    2225,
+    2604
+   ]
+  },
+  {
+   "axiom": "column ⊓ inner tube ⊑ ⊥",
+   "ids": [
+    308,
+    3295
+   ]
+  },
+  {
+   "axiom": "trouser ⊓ kilt ⊑ ⊥",
+   "ids": [
+    824,
+    2456
+   ]
+  },
+  {
+   "axiom": "vest ⊓ weeds ⊑ ⊥",
+   "ids": [
+    252,
+    317
+   ]
+  },
+  {
+   "axiom": "pedal ⊓ shift key ⊑ ⊥",
+   "ids": [
+    678,
+    2196
+   ]
+  },
+  {
+   "axiom": "vest ⊓ diaper ⊑ ⊥",
+   "ids": [
+    252,
+    1820
+   ]
+  },
+  {
+   "axiom": "convertible ⊓ sports car ⊑ ⊥",
+   "ids": [
+    2432,
+    3245
+   ]
+  },
+  {
+   "axiom": "stabilizer ⊓ rotor blade ⊑ ⊥",
+   "ids": [
+    928,
+    3112
+   ]
+  },
+  {
+   "axiom": "beer bottle ⊓ gourd ⊑ ⊥",
+   "ids": [
+    1076,
+    2587
+   ]
+  },
+  {
+   "axiom": "park bench ⊓ pew ⊑ ⊥",
+   "ids": [
+    1419,
+    1547
+   ]
+  },
+  {
+   "axiom": "shutter ⊓ swing ⊑ ⊥",
+   "ids": [
+    558,
+    1492
+   ]
+  },
+  {
+   "axiom": "belt ⊓ blue ⊑ ⊥",
+   "ids": [
+    233,
+    294
+   ]
+  },
+  {
+   "axiom": "tab ⊓ watchband ⊑ ⊥",
+   "ids": [
+    1447,
+    2767
+   ]
+  },
+  {
+   "axiom": "bump ⊓ burn ⊑ ⊥",
+   "ids": [
+    1278,
+    2074
+   ]
+  },
+  {
+   "axiom": "windshield ⊓ sheath ⊑ ⊥",
+   "ids": [
+    127,
+    3399
+   ]
+  },
+  {
+   "axiom": "flower arrangement ⊓ spiral ⊑ ⊥",
+   "ids": [
+    1846,
+    2117
+   ]
+  },
+  {
+   "axiom": "concrete ⊓ shingle ⊑ ⊥",
+   "ids": [
+    291,
+    991
+   ]
+  },
+  {
+   "axiom": "freight train ⊓ subway train ⊑ ⊥",
+   "ids": [
+    2392,
+    2696
+   ]
+  },
+  {
+   "axiom": "lining ⊓ birdhouse ⊑ ⊥",
+   "ids": [
+    1060,
+    2268
+   ]
+  },
+  {
+   "axiom": "antenna ⊓ transformer ⊑ ⊥",
+   "ids": [
+    555,
+    1387
+   ]
+  },
+  {
+   "axiom": "pickle ⊓ green olive ⊑ ⊥",
+   "ids": [
+    711,
+    2294
+   ]
+  },
+  {
+   "axiom": "face mask ⊓ binding ⊑ ⊥",
+   "ids": [
+    983,
+    1405
+   ]
+  },
+  {
+   "axiom": "staff ⊓ walking stick ⊑ ⊥",
+   "ids": [
+    2660,
+    3236
+   ]
+  },
+  {
+   "axiom": "parking space ⊓ arena ⊑ ⊥",
+   "ids": [
+    1294,
+    1437
+   ]
+  },
+  {
+   "axiom": "carafe ⊓ gourd ⊑ ⊥",
+   "ids": [
+    1730,
+    2587
+   ]
+  },
+  {
+   "axiom": "utensil ⊓ grab bar ⊑ ⊥",
+   "ids": [
+    484,
+    2529
+   ]
+  }
+ ],
+ "role": [
+  {
+   "axiom": "sunbeam ⊑ ∃hasPart.sunlight",
+   "ids": [
+    4854,
+    0,
+    396
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃atLocation.outdoors",
+   "ids": [
+    8,
+    2,
+    633
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃hasPart.earth",
+   "ids": [
+    8,
+    0,
+    1347
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃atLocation.painting",
+   "ids": [
+    8,
+    2,
+    335
+   ]
+  },
+  {
+   "axiom": "taxis ⊑ ∃atLocation.city",
+   "ids": [
+    2820,
+    2,
+    341
+   ]
+  },
+  {
+   "axiom": "cloud ⊑ ∃usedFor.rain",
+   "ids": [
+    49,
+    1,
+    795
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃atLocation.planetarium",
+   "ids": [
+    8,
+    2,
+    13374
+   ]
+  },
+  {
+   "axiom": "medicine ⊑ ∃atLocation.cabinet",
+   "ids": [
+    2906,
+    2,
+    118
+   ]
+  },
+  {
+   "axiom": "cloud ⊑ ∃hasPart.sky",
+   "ids": [
+    49,
+    0,
+    8
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃atLocation.planet",
+   "ids": [
+    8,
+    2,
+    3848
+   ]
+  },
+  {
+   "axiom": "storm ⊑ ∃atLocation.america",
+   "ids": [
+    2562,
+    2,
+    3247
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃usedFor.rain",
+   "ids": [
+    8,
+    1,
+    795
+   ]
+  },
+  {
+   "axiom": "sky ⊑ ∃hasPart.rainbow",
+   "ids": [
+    8,
+    0,
+    1261
+   ]
+  },
+  {
+   "axiom": "sunlight ⊑ ∃hasPart.sunbeam",
+   "ids": [
+    396,
+    0,
+    4854
+   ]
+  },
+  {
+   "axiom": "detritus ⊑ ∃atLocation.forest",
+   "ids": [
+    6499,
+    2,
+    321
+   ]
+  },
+  {
+   "axiom": "blood ⊑ ∃atLocation.vein",
+   "ids": [
+    1256,
+    2,
+    1273
+   ]
+  },
+  {
+   "axiom": "eye socket ⊑ ∃hasPart.skull",
+   "ids": [
+    3556,
+    0,
+    970
+   ]
+  },
+  {
+   "axiom": "cigar ⊑ ∃hasPart.filler",
+   "ids": [
+    2119,
+    0,
+    3359
+   ]
+  },
+  {
+   "axiom": "stream ⊑ ∃hasPart.midstream",
+   "ids": [
+    986,
+    0,
+    14418
+   ]
+  },
+  {
+   "axiom": "ointment ⊑ ∃atLocation.jar",
+   "ids": [
+    6363,
+    2,
+    359
+   ]
+  },
+  {
+   "axiom": "dust ⊑ ∃atLocation.desktop",
+   "ids": [
+    993,
+    2,
+    1050
+   ]
+  },
+  {
+   "axiom": "knuckle ⊑ ∃hasPart.finger",
+   "ids": [
+    1188,
+    0,
+    129
+   ]
+  },
+  {
+   "axiom": "withers ⊑ ∃hasPart.sheep",
+   "ids": [
+    6392,
+    0,
+    106
+   ]
+  },
+  {
+   "axiom": "cigarette ⊑ ∃atLocation.hand",
+   "ids": [
+    886,
+    2,
+    13
+   ]
+  },
+  {
+   "axiom": "fingernail ⊑ ∃hasPart.finger",
+   "ids": [
+    539,
+    0,
+    129
+   ]
+  },
+  {
+   "axiom": "buttocks ⊑ ∃hasPart.torso",
+   "ids": [
+    3349,
+    0,
+    887
+   ]
+  },
+  {
+   "axiom": "outer space ⊑ ∃hasPart.interplanetary space",
+   "ids": [
+    6792,
+    0,
+    7002
+   ]
+  },
+  {
+   "axiom": "food ⊑ ∃usedFor.eating",
+   "ids": [
+    70,
+    1,
+    1500
+   ]
+  },
+  {
+   "axiom": "himalayas ⊑ ∃hasPart.india",
+   "ids": [
+    9336,
+    0,
+    3385
+   ]
+  },
+  {
+   "axiom": "flour ⊑ ∃atLocation.cupboard",
+   "ids": [
+    1154,
+    2,
+    609
+   ]
+  },
+  {
+   "axiom": "alps ⊑ ∃hasPart.weisshorn",
+   "ids": [
+    9289,
+    0,
+    18784
+   ]
+  },
+  {
+   "axiom": "stain ⊑ ∃atLocation.rug",
+   "ids": [
+    495,
+    2,
+    278
+   ]
+  },
+  {
+   "axiom": "taconic mountains ⊑ ∃hasPart.connecticut",
+   "ids": [
+    9388,
+    0,
+    7156
+   ]
+  },
+  {
+   "axiom": "fore edge ⊑ ∃hasPart.book",
+   "ids": [
+    8783,
+    0,
+    113
+   ]
+  },
+  {
+   "axiom": "eyelid ⊑ ∃hasPart.eyelash",
+   "ids": [
+    1784,
+    0,
+    1518
+   ]
+  },
+  {
+   "axiom": "history ⊑ ∃hasPart.antiquity",
+   "ids": [
+    4832,
+    0,
+    3539
+   ]
+  },
+  {
+   "axiom": "karakoram ⊑ ∃hasPart.k2",
+   "ids": [
+    9348,
+    0,
+    5693
+   ]
+  },
+  {
+   "axiom": "andes ⊑ ∃hasPart.galan",
+   "ids": [
+    9292,
+    0,
+    18721
+   ]
+  },
+  {
+   "axiom": "natural elevation ⊑ ∃hasPart.slope",
+   "ids": [
+    8812,
+    0,
+    373
+   ]
+  },
+  {
+   "axiom": "andes ⊑ ∃hasPart.illimani",
+   "ids": [
+    9292,
+    0,
+    18731
+   ]
+  },
+  {
+   "axiom": "ticket ⊑ ∃atLocation.movie",
+   "ids": [
+    1758,
+    2,
+    1293
+   ]
+  },
+  {
+   "axiom": "french west indies ⊑ ∃hasPart.west indies",
+   "ids": [
+    9130,
+    0,
+    7209
+   ]
+  },
+  {
+   "axiom": "khyber pass ⊑ ∃hasPart.pakistan",
+   "ids": [
+    9350,
+    0,
+    8432
+   ]
+  },
+  {
+   "axiom": "continental divide ⊑ ∃hasPart.great divide",
+   "ids": [
+    10566,
+    0,
+    10567
+   ]
+  },
+  {
+   "axiom": "hillside ⊑ ∃hasPart.hill",
+   "ids": [
+    433,
+    0,
+    120
+   ]
+  },
+  {
+   "axiom": "water ⊑ ∃atLocation.bottle",
+   "ids": [
+    20,
+    2,
+    58
+   ]
+  },
+  {
+   "axiom": "lake district ⊑ ∃hasPart.cumbria",
+   "ids": [
+    5315,
+    0,
+    10653
+   ]
+  },
+  {
+   "axiom": "staffa ⊑ ∃hasPart.fingal's cave",
+   "ids": [
+    9208,
+    0,
+    9327
+   ]
+  },
+  {
+   "axiom": "black hole ⊑ ∃atLocation.space",
+   "ids": [
+    3623,
+    2,
+    762
+   ]
+  },
+  {
+   "axiom": "middle east ⊑ ∃hasPart.syria",
+   "ids": [
+    7736,
+    0,
+    8437
+   ]
+  },
+  {
+   "axiom": "west indies ⊑ ∃hasPart.french west indies",
+   "ids": [
+    7209,
+    0,
+    9130
+   ]
+  },
+  {
+   "axiom": "northern marianas ⊑ ∃hasPart.saipan",
+   "ids": [
+    10643,
+    0,
+    9182
+   ]
+  },
+  {
+   "axiom": "cape flattery ⊑ ∃hasPart.washington",
+   "ids": [
+    9278,
+    0,
+    4928
+   ]
+  },
+  {
+   "axiom": "foot ⊑ ∃usedFor.standing",
+   "ids": [
+    59,
+    1,
+    1141
+   ]
+  },
+  {
+   "axiom": "appalachia ⊑ ∃hasPart.appalachians",
+   "ids": [
+    10467,
+    0,
+    9295
+   ]
+  },
+  {
+   "axiom": "galatia ⊑ ∃hasPart.asia minor",
+   "ids": [
+    10580,
+    0,
+    7207
+   ]
+  },
+  {
+   "axiom": "northern hemisphere ⊑ ∃hasPart.laurasia",
+   "ids": [
+    14087,
+    0,
+    10858
+   ]
+  },
+  {
+   "axiom": "breed's hill ⊑ ∃hasPart.charlestown",
+   "ids": [
+    10746,
+    0,
+    18667
+   ]
+  },
+  {
+   "axiom": "gaddi ⊑ ∃hasPart.musnud",
+   "ids": [
+    13223,
+    0,
+    29250
+   ]
+  },
+  {
+   "axiom": "windshield ⊑ ∃hasPart.motor vehicle",
+   "ids": [
+    127,
+    0,
+    3487
+   ]
+  },
+  {
+   "axiom": "doorknob ⊑ ∃hasPart.exterior door",
+   "ids": [
+    870,
+    0,
+    7444
+   ]
+  },
+  {
+   "axiom": "europe ⊑ ∃hasPart.austria-hungary",
+   "ids": [
+    4235,
+    0,
+    10644
+   ]
+  },
+  {
+   "axiom": "stand ⊑ ∃hasPart.stadium",
+   "ids": [
+    188,
+    0,
+    776
+   ]
+  },
+  {
+   "axiom": "article ⊑ ∃usedFor.reading",
+   "ids": [
+    2128,
+    1,
+    3345
+   ]
+  },
+  {
+   "axiom": "mentum ⊑ ∃hasPart.orchid",
+   "ids": [
+    12901,
+    0,
+    2320
+   ]
+  },
+  {
+   "axiom": "hubcap ⊑ ∃hasPart.car wheel",
+   "ids": [
+    809,
+    0,
+    2795
+   ]
+  },
+  {
+   "axiom": "europe ⊑ ∃hasPart.frisia",
+   "ids": [
+    4235,
+    0,
+    10710
+   ]
+  },
+  {
+   "axiom": "hobby ⊑ ∃hasPart.rocker",
+   "ids": [
+    6111,
+    0,
+    3453
+   ]
+  },
+  {
+   "axiom": "red snapper ⊑ ∃hasPart.red snapper",
+   "ids": [
+    18364,
+    0,
+    18364
+   ]
+  },
+  {
+   "axiom": "south america ⊑ ∃hasPart.western hemisphere",
+   "ids": [
+    5009,
+    0,
+    7075
+   ]
+  },
+  {
+   "axiom": "american lobster ⊑ ∃hasPart.american lobster",
+   "ids": [
+    18359,
+    0,
+    18359
+   ]
+  },
+  {
+   "axiom": "papua new guinea ⊑ ∃hasPart.port moresby",
+   "ids": [
+    18610,
+    0,
+    25213
+   ]
+  },
+  {
+   "axiom": "wall ⊑ ∃hasPart.building",
+   "ids": [
+    5,
+    0,
+    6
+   ]
+  },
+  {
+   "axiom": "bowl ⊑ ∃hasPart.pipe",
+   "ids": [
+    81,
+    0,
+    241
+   ]
+  },
+  {
+   "axiom": "durban ⊑ ∃hasPart.south africa",
+   "ids": [
+    14294,
+    0,
+    5170
+   ]
+  },
+  {
+   "axiom": "cuba ⊑ ∃hasPart.santiago de cuba",
+   "ids": [
+    4241,
+    0,
+    14163
+   ]
+  },
+  {
+   "axiom": "musical instrument ⊑ ∃atLocation.band",
+   "ids": [
+    3631,
+    2,
+    282
+   ]
+  },
+  {
+   "axiom": "adult body ⊑ ∃hasPart.pubic hair",
+   "ids": [
+    13590,
+    0,
+    18032
+   ]
+  },
+  {
+   "axiom": "seat ⊑ ∃atLocation.theater",
+   "ids": [
+    104,
+    2,
+    2418
+   ]
+  },
+  {
+   "axiom": "reading room ⊑ ∃hasPart.library",
+   "ids": [
+    8174,
+    0,
+    2000
+   ]
+  },
+  {
+   "axiom": "town ⊑ ∃atLocation.countryside",
+   "ids": [
+    894,
+    2,
+    1514
+   ]
+  },
+  {
+   "axiom": "rood screen ⊑ ∃hasPart.church",
+   "ids": [
+    17746,
+    0,
+    720
+   ]
+  },
+  {
+   "axiom": "turkmenistan ⊑ ∃hasPart.ashkhabad",
+   "ids": [
+    18655,
+    0,
+    25271
+   ]
+  },
+  {
+   "axiom": "tomato ⊑ ∃atLocation.farmer's market",
+   "ids": [
+    257,
+    2,
+    4135
+   ]
+  },
+  {
+   "axiom": "garment ⊑ ∃hasPart.armhole",
+   "ids": [
+    1431,
+    0,
+    13056
+   ]
+  },
+  {
+   "axiom": "bird ⊑ ∃atLocation.forest",
+   "ids": [
+    77,
+    2,
+    321
+   ]
+  },
+  {
+   "axiom": "brazil ⊑ ∃hasPart.belo horizonte",
+   "ids": [
+    7468,
+    0,
+    22072
+   ]
+  },
+  {
+   "axiom": "electric typewriter ⊑ ∃hasPart.electric motor",
+   "ids": [
+    27123,
+    0,
+    5754
+   ]
+  },
+  {
+   "axiom": "vertebrate ⊑ ∃hasPart.thorax",
+   "ids": [
+    8096,
+    0,
+    6276
+   ]
+  },
+  {
+   "axiom": "louisiana ⊑ ∃hasPart.south",
+   "ids": [
+    5025,
+    0,
+    2647
+   ]
+  },
+  {
+   "axiom": "car ⊑ ∃hasPart.car window",
+   "ids": [
+    17,
+    0,
+    1639
+   ]
+  },
+  {
+   "axiom": "mallet ⊑ ∃hasPart.percussion instrument",
+   "ids": [
+    3109,
+    0,
+    8165
+   ]
+  },
+  {
+   "axiom": "bird ⊑ ∃atLocation.tree",
+   "ids": [
+    77,
+    2,
+    2
+   ]
+  },
+  {
+   "axiom": "head ⊑ ∃hasPart.pin",
+   "ids": [
+    9,
+    0,
+    954
+   ]
+  },
+  {
+   "axiom": "pachyderm ⊑ ∃hasPart.thick skin",
+   "ids": [
+    26961,
+    0,
+    16951
+   ]
+  },
+  {
+   "axiom": "shenandoah national park ⊑ ∃hasPart.virginia",
+   "ids": [
+    21835,
+    0,
+    6553
+   ]
+  },
+  {
+   "axiom": "nevada ⊑ ∃hasPart.black rock desert",
+   "ids": [
+    22448,
+    0,
+    10756
+   ]
+  },
+  {
+   "axiom": "lens ⊑ ∃atLocation.telescope",
+   "ids": [
+    882,
+    2,
+    2791
+   ]
+  },
+  {
+   "axiom": "texas ⊑ ∃hasPart.mcallen",
+   "ids": [
+    2916,
+    0,
+    22516
+   ]
+  },
+  {
+   "axiom": "kitten ⊑ ∃atLocation.bed",
+   "ids": [
+    1223,
+    2,
+    132
+   ]
+  }
+ ]
+}

@@ -74,7 +74,10 @@ class AssertConfirm(LogitsProcessor):
                             if cur is not None and cur >= 0 and ab.entities:
                                 k = max(ab.entities, key=lambda e: ab.entity_evidence(cur, e.id)).id
                                 ev = max(ev, ab.entity_evidence(cid, k))
-                        gm._ctx.setdefault("cert_pairs", []).append((x, cid, ev))
+                        # E32: the entity scope (CRD mention id) the assertion belongs to, so the
+                        # certificate evaluator can check ACCUMULATED assertions per entity symbolically
+                        mid = getattr(gm.crd, "mention_id", None) if gm.crd is not None else None
+                        gm._ctx.setdefault("cert_pairs", []).append((x, cid, ev, mid))
                 # mismatch (or completed) → drop
             self.pending = keep
         pa = gm._ctx.pop("pending_assert", None)

@@ -144,6 +144,17 @@ def check_harness_consistency():
           f"comparison. Cross-check docs/HARNESS_CHANGELOG.md.")
 
 
+def check_cross_table_cells():
+    """E31: reports/stats/e31_cell_audit.json (written by manuscript_tables.py) must list no
+    (method, benchmark, metric) key that renders differently in two tables."""
+    p = ROOT / "reports/stats/e31_cell_audit.json"
+    if not p.exists():
+        W("E31 cell audit missing — run scripts/manuscript_tables.py"); return
+    a = json.loads(p.read_text())
+    for k, v in a.get("conflicts", {}).items():
+        E(f"cross-table cell conflict: {k} → {v}")
+
+
 def check_manuscript_tbds():
     rm = ROOT / "RESULTS.md"
     if rm.exists():
@@ -164,6 +175,7 @@ if __name__ == "__main__":
     check_stats()
     check_harness_consistency()
     check_manuscript_tbds()
+    check_cross_table_cells()
 
     for w in warns:
         print(f"WARN  {w}")

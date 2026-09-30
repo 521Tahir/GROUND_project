@@ -62,6 +62,29 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     from PIL import Image
+    from .chair import COCO_SYNONYMS
+    from .extractor import ConsistencyChecker
+    from ..ontology.disjoint import DisjointOracle
+    # E32 (reviewer §2): entity-level accumulated consistency of the CERTIFIED assertions and
+    # factual accuracy of certified vs uncertified assertions (COCO gold objects), plus coverage
+    oracle = DisjointOracle(model.gm.tbox); anc = model.gm.tbox.sub_closure(); names = model.gm.tbox.concepts
+    name2coco = {}
+    for obj, syns in COCO_SYNONYMS.items():
+        for w in [obj] + list(syns):
+            name2coco.setdefault(w, obj)
+    strict = ConsistencyChecker(model.gm.tbox, strict=True)
+    def entity_consistent(cids):
+        """all pairwise assertions on one entity are jointly satisfiable: no Disj*(a,b) and no
+        a ⊑* b conflict with a declared-disjoint ancestor (EL⊥ closure via the oracle)."""
+        cs = sorted(set(cids))
+        for i, a in enumerate(cs):
+            for b in cs[i + 1:]:
+                if oracle.is_disjoint(a, b):
+                    return False
+        return True
+    e32 = {"groups": 0, "groups_multi": 0, "groups_inconsistent": 0, "gens_local_ok_entity_bad": 0,
+           "cert_checkable": 0, "cert_factual_ok": 0, "uncert_checkable": 0, "uncert_factual_ok": 0,
+           "mentions": 0, "certified_assertions": 0}
     zf = zipfile.ZipFile(DATA / "coco" / "val2014.zip")
     flags, step_rates, per_assert = [], [], []
     with open(out_dir / "predictions.jsonl", "w") as f:
@@ -86,6 +109,31 @@ def main():
                     ok = False
                 per_step.append(bool(ok))
             certified = bool(per_step) and all(per_step)
+            # E32 accumulated entity-level check on the locally certified assertions
+            groups = {}
+            for pr, ok in zip(pairs, per_step):
+                if not ok:
+                    continue
+                mid = pr[3] if len(pr) > 3 else None
+                groups.setdefault(mid, []).append(int(pr[1]))
+            bad = 0
+            for mid, cids in groups.items():
+                e32["groups"] += 1
+                if len(set(cids)) > 1:
+                    e32["groups_multi"] += 1
+                    if not entity_consistent(cids):
+                        e32["groups_inconsistent"] += 1; bad += 1
+            if certified and bad:
+                e32["gens_local_ok_entity_bad"] += 1
+            gold = set(a.get("gold_objects", []))
+            for pr, ok in zip(pairs, per_step):
+                coco = name2coco.get(names[int(pr[1])])
+                if coco is None:
+                    continue
+                key = "cert" if ok else "uncert"
+                e32[f"{key}_checkable"] += 1; e32[f"{key}_factual_ok"] += int(coco in gold)
+            e32["mentions"] += len(strict.matcher.find(__import__("ground.eval.extractor", fromlist=["_norm_words"])._norm_words(cap)))
+            e32["certified_assertions"] += sum(per_step)
             flags.append(certified)
             step_rates.append(sum(per_step) / max(len(per_step), 1))
             per_assert.append(per_step)
@@ -100,6 +148,16 @@ def main():
 
     metrics = {"ccr": ccr(flags),
                "ccr_assertion": ccr_assertion(per_assert),
+               # E32 additive metrics (HARNESS_CHANGELOG 2026-09-30); roles are NOT part of the certificate
+               "e32_entity_groups": e32["groups"], "e32_entity_groups_multi": e32["groups_multi"],
+               "e32_entity_groups_inconsistent": e32["groups_inconsistent"],
+               "e32_entity_consistency_rate": 1 - e32["groups_inconsistent"] / max(e32["groups_multi"], 1),
+               "e32_gens_locally_certified_but_entity_inconsistent": e32["gens_local_ok_entity_bad"],
+               "e32_factual_acc_certified": e32["cert_factual_ok"] / max(e32["cert_checkable"], 1),
+               "e32_factual_acc_uncertified": e32["uncert_factual_ok"] / max(e32["uncert_checkable"], 1),
+               "e32_n_checkable_certified": e32["cert_checkable"], "e32_n_checkable_uncertified": e32["uncert_checkable"],
+               "e32_certificate_coverage_of_mentions": e32["certified_assertions"] / max(e32["mentions"], 1),
+               "e32_roles_certified": False,
                "n_assertions": sum(len(p) for p in per_assert),
                "mean_step_pass_rate": sum(step_rates) / max(len(step_rates), 1),
                "margin": args.margin, "tau_evidence": args.tau_evidence, "n": len(ann)}

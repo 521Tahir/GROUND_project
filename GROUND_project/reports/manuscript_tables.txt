@@ -119,12 +119,12 @@ TABLE VII. GROUND-X v2.3: inference-time component ablations (seeds 0-2) and ont
 Configuration                                  POPE acc  POPE-adv F1     AMBER F1    CHAIR_s ↓          GQA         MMMU   CCR_assert
 -------------------------------------------------------------------------------------------------------------------------------------
 GROUND-X v2.3 (full, deployed)              89.1±0.6(5)  87.7±2.3(5)  88.9±0.5(5)  32.4±2.6(5)  60.1±1.1(5)  53.0±0.3(5)   1.9±0.6(5)
-  w/o claim fusion (LM-only yes/no)         87.5±1.2(3)  85.7±3.5(3)  87.2±0.5(3)          TBD          TBD          TBD          TBD
-  POES steering on (eta x1)                 89.3±0.7(3)  88.0±2.3(3)          TBD          TBD          TBD          TBD          TBD
-  AGCA off (lambda=0)                       89.1±0.7(3)  87.0±2.7(3)          TBD          TBD          TBD          TBD          TBD
+  w/o claim fusion (LM-only yes/no)         87.5±1.2(3)  85.7±3.5(3)  87.2±0.5(3)  32.7±2.5(3)  58.2±0.0(1)  52.9±0.3(3)   1.7±0.6(3)
+  POES steering on (eta x1)                 89.3±0.7(3)  88.0±2.3(3)          TBD  33.7±2.4(2)          TBD  51.9±0.5(2)   2.8±0.3(2)
+  AGCA off (lambda=0)                       89.1±0.7(3)  87.0±2.7(3)          TBD  30.9±0.1(2)          TBD  52.8±0.1(3)   1.9±0.5(3)
   w/o S-CRD (captions)                              TBD          TBD          TBD  33.9±0.4(3)          TBD          TBD          TBD
 shuffled ontology, consistent (v4.2.0)      87.5±1.1(5)  86.1±3.3(5)  87.3±0.4(5)  33.3±2.3(5)  60.2±1.3(5)  52.7±0.2(5)   0.0±0.0(5)
-random geometry (structure destroyed)       89.1±0.6(5)  87.7±2.3(5)  88.8±0.5(5)          TBD          TBD          TBD   0.0±0.0(5)
+random geometry (structure destroyed)       89.1±0.6(5)  87.7±2.3(5)  88.8±0.5(5)          TBD          TBD  53.0±0.3(4)   0.0±0.0(5)
 -------------------------------------------------------------------------------------------------------------------------------------
 (legacy v2/v3.5 rows, reference only: OMP/AGCA/CRD grid, geometry-only controls)
 GROUND v2 rand-router (full)                87.6±2.3(5)  34.4±2.8(5)  61.4±0.8(5)  99.3±0.5(5)

@@ -69,10 +69,27 @@ def _norm_words(t: str) -> List[str]:
 
 
 class ConsistencyChecker:
-    def __init__(self, tbox: TBox):
+    """OCR/OVC assertion extractor + checker.
+
+    strict=True (2026-09-30, HARNESS_CHANGELOG): a same-entity assertion is taken from two
+    ADJACENT concept mentions only when BOTH concepts are physical objects (descendants of a
+    physical root, ≥3 characters, not in the mention stoplist). The default extractor also
+    pairs determiners/letters ("a"), colours and other attribute nouns ("white", "natural")
+    with the following noun, and those pairs dominate the violation counts of every method
+    ("a white plate" → a ⊓ white ⊑ ⊥). strict=False keeps the historical behaviour so the
+    Table-V runs stay reproducible; new OCR numbers (E44) use strict=True for all methods.
+    """
+
+    def __init__(self, tbox: TBox, strict: bool = False):
         self.tbox = tbox
+        self.strict = strict
         self.matcher = PhraseMatcher(tbox.concepts)
         self.closure = tbox.sub_closure()
+        self._ok = None
+        if strict:
+            from ..modules.evidence import physical_mask
+            from ..modules.router import MENTION_STOPLIST
+            self._ok = physical_mask(tbox, stoplist=MENTION_STOPLIST, claimable_roots=False)
         self.disj: Set[Tuple[int, int]] = set()
         for a, b in tbox.disj_closed():
             self.disj.add((a, b))
@@ -92,6 +109,9 @@ class ConsistencyChecker:
         # same-entity: adjacent concept matches inside one NP-ish window
         words = _norm_words(text)
         hits = self.matcher.find(words)
+        if self._ok is not None:
+            hits = [h for h in hits if bool(self._ok[h[2]])]
+            isa = [(x, y) for x, y in isa if bool(self._ok[x]) and bool(self._ok[y])]
         for (s1, e1, c1), (s2, e2, c2) in zip(hits, hits[1:]):
             if s2 == e1 and c1 != c2:          # directly adjacent compounds
                 same.append((c1, c2))

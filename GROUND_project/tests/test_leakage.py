@@ -60,3 +60,24 @@ class TestHoldout:
         train_pairs = {tuple(x) for x in t["disj"].tolist()}
         assert held_pairs.isdisjoint(train_pairs)
         assert len(held_pairs) > 0 and len(he.sub) > 0
+
+
+def test_held_axioms_absent_from_deployed_tbox():
+    """E36/E34 holdout boundary: the T-Box the deployed checkpoints load (train_cfg['tbox'] →
+    geometry_v23_s0/tbox_train_pruned.json) contains none of the v23c held-out axioms, so no
+    inference-time structure (closure, Disj*, ABox lift, AGCA signatures) can consult T_held."""
+    import os
+    from pathlib import Path
+    from ground.ontology.store import TBox
+    ckpt, data = os.environ.get("GROUND_CKPT"), os.environ.get("GROUND_DATA")
+    tr_p = Path(ckpt or "") / "geometry_v23_s0" / "tbox_train_pruned.json"
+    he_p = Path(data or "") / "ontology_v23c" / "tbox_held.json"
+    if not (tr_p.exists() and he_p.exists()):
+        import pytest
+        pytest.skip("deployed ontology files not mounted")
+    tr, he = TBox.load(tr_p), TBox.load(he_p)
+    assert tr.concepts == he.concepts
+    assert not set(map(tuple, tr.sub)) & set(map(tuple, he.sub))
+    assert not {tuple(sorted(x)) for x in tr.disj} & {tuple(sorted(x)) for x in he.disj}
+    assert not set(map(tuple, tr.role_ax)) & set(map(tuple, he.role_ax))
+    assert "held" not in str(tr_p)
