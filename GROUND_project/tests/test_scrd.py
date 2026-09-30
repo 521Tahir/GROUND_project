@@ -22,7 +22,7 @@ def _abox():
 class _Matcher:
     def __init__(self, names): self.names = names
     def find(self, words):
-        return [(i, i, self.names.index(w)) for i, w in enumerate(words) if w in self.names]
+        return [(i, i + 1, self.names.index(w)) for i, w in enumerate(words) if w in self.names]
 
 
 def test_claim_parser_and_score():
@@ -40,6 +40,21 @@ def test_claim_parser_and_score():
     assert cp.concepts("Is there a dog in the image?") == [3]
     # v4.1.8: the harness instruction suffix must not supply the claimed concept
     assert cp.concepts("Is there a dog in the image? Answer with a single car or z.") == [3]
+    # v4.2.5 bare-claim rule: only "∃e.C(e)" questions are existence claims
+    assert cp.concepts("Are there any dogs in the picture?") == [3]
+    assert cp.concepts("Does the image contain a car?") == [5]
+    assert cp.concepts("Is a dog visible?") == [3]
+    assert cp.concepts("Is there a dog in the imange?") == [3]           # POPE's own typo
+    assert cp.concepts("Does the dog appear in this image?") == [3]
+    assert cp.concepts("Is the dog present in the image?") == [3]
+    assert cp.concepts("Is there only one dog in the image?") == []      # count
+    assert cp.concepts("Is there no dog in this picture?") == []         # negation
+    assert cp.concepts("Is there a x dog in the image?") == []           # attribute / modifier
+    assert cp.concepts("Is there a dog near the car?") == []             # relation
+    assert cp.concepts("Is the car red in this image?") == []            # attribute
+    assert cp.concepts("Are there two dogs?") == []
+    assert cp.concepts("Is there a car dog in the image?") == [3]        # noun compound → head
+    assert cp.concepts("Is the car dog present?") == []                  # subject form: one concept
     ab = _abox()
     s_dog = claim_score(ab, 3, DISJ); s_animal = claim_score(ab, 0, DISJ)
     s_car = claim_score(ab, 5, DISJ)

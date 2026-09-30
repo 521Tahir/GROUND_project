@@ -57,6 +57,28 @@ _ABN = [
 _WHOLE = re.compile(r"^(?:this|the) (?:image|picture|photo)$", re.I)
 
 
+# v4.2.5 bare-claim rule (ClaimParser.concepts): template lead, trailing locative/verb and
+# leading determiners are removed; the rest must be exactly one concept name. "imange" is a
+# misspelling that occurs in POPE's own question files.
+_LEAD_NP = re.compile(r"^(?:(?:is|are) there |(?:does|do) (?:the|this) (?:image|picture|photo) "
+                      r"(?:contain|show|include|have) )")          # an NP follows: "a stop sign"
+_LEAD_SUBJ = re.compile(r"^(?:(?:does|do) (?:the )?|(?:is|are) )")  # "Is the X present", "Does the X appear"
+_LOC = r"(?: (?:in|on) (?:the|this) (?:image|imange|picture|photo|photograph|scene))"
+_TAIL = re.compile(_LOC + r"?(?: (?:present|visible|appear|exist))?" + _LOC + r"?$")
+_DET = {"a", "an", "any", "some", "the"}
+
+
+def _is_adjective(word: str, _cache={}) -> bool:
+    """True if WordNet lists an adjective sense (red, small, two, only, potted ...)."""
+    if word not in _cache:
+        try:
+            from nltk.corpus import wordnet as wn
+            _cache[word] = bool(wn.synsets(word, pos=wn.ADJ))
+        except LookupError:                     # no WordNet data: be conservative
+            _cache[word] = True
+    return _cache[word]
+
+
 class ClaimParser:
     """question → list of (concept id, span) for existence claims."""
 
@@ -88,23 +110,59 @@ class ClaimParser:
         return None
 
     def concepts(self, question: str) -> List[int]:
-        """Concepts of the existence claim. Only the question sentence (up to
-        its '?') is parsed: harness prompts append an instruction suffix
-        ("… using a single word or phrase.") whose words must never become
-        the claimed concept (v4.1.8 fix)."""
+        """Concept of the existence claim, as a 0/1-element list.
+
+        Only the question sentence (up to its '?') is parsed: harness prompts append an
+        instruction suffix whose words must never become the claimed concept (v4.1.8).
+
+        v4.2.5 (bare-claim rule): the question is an existence claim q = ∃e.C(e) only when,
+        after removing the template lead ("is/are there", "does the image contain", ...), a
+        trailing locative/verb ("in the image", "present", "visible", "appear", "exist") and
+        leading determiners (a/an/any/some/the), what remains is EXACTLY one physical concept
+        name (singular or plural) -- after "is there"/"does the image contain", optionally preceded
+        by non-adjective noun modifiers ("a stop sign" claims sign). Anything else -- a numeral ("only one dog"), a negation
+        ("no person"), an attribute ("the grass green", "a red coat"), a relation ("a mirror
+        near the lamp") -- makes it a different claim, which the LM answers alone. Before
+        v4.2.5 the last matched concept was claimed regardless, so attribute, count, negation
+        and relation questions were scored with object-existence evidence.
+        """
         from ..eval.extractor import _norm_words
         if "?" in question:
             question = question.split("?", 1)[0]
-        words = _norm_words(question)
-        out = []
-        for _, _, cid in self.matcher.find(words):
+        s = " ".join(_norm_words(question))
+        np_form = bool(_LEAD_NP.match(s))
+        s = (_LEAD_NP if np_form else _LEAD_SUBJ).sub("", s, count=1)
+        s = _TAIL.sub("", s, count=1).strip()
+        rem = s.split()
+        while rem and rem[0] in _DET:
+            rem = rem[1:]
+        if not rem:
+            return []
+        last = rem[-1]
+        forms = [rem]
+        if last.endswith("es") and len(last) > 3:
+            forms.append(rem[:-1] + [last[:-2]])
+        if last.endswith("s") and len(last) > 2:
+            forms.append(rem[:-1] + [last[:-1]])
+        for words in forms:
+            hits = self.matcher.find(words)
+            # every word must belong to a concept name; the head (last) concept is claimed
+            if not hits or sum(e - b for b, e, _ in hits) != len(words) or hits[-1][1] != len(words):
+                continue
+            if len(hits) > 1:
+                # "Is there a stop sign" (noun compound) is an existence claim about the head;
+                # "Is there a red car / only one dog / two dogs" is not. Modifiers are allowed
+                # only after an NP lead and only when no modifier word is an adjective.
+                if not np_form or any(_is_adjective(w) for b, e, _ in hits[:-1] for w in words[b:e]):
+                    continue
+            st, en, cid = hits[-1]
             nm = self.names[cid]
             if nm in self.stop or nm in ("image", "picture", "photo", "there", "scene"):
-                continue
+                return []
             if self.physical is not None and not bool(self.physical[cid]):
-                continue
-            out.append(cid)
-        return out
+                return []
+            return [cid]
+        return []
 
 
 def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
