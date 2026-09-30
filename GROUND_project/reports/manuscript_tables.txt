@@ -187,6 +187,7 @@ TABLE IX-b. Ontology audit (E34) and clean-reference fidelity (E41). Held-out ax
   held-out axioms entailed by T_train: {'sub': 34, 'disj': 1, 'role': 103} of {'sub': 909, 'disj': 829, 'role': 2526}
   unsatisfiable concepts: {'direct_unsat': 0, 'after_role_and_sub_propagation': 0, 'rounds': 1}
   axiom counts: sub 30146, disj 3302, role 9608 {'hasPart': 7741, 'usedFor': 344, 'atLocation': 1500, 'madeOf': 23, 'hasAttribute': 0}
+  role translation expressivity (E34b): 1518 of 5489 (concept, role) pairs have ≥2 fillers; 230 pairs (1442 triples; {'hasPart': 1225, 'atLocation': 204, 'usedFor': 13}) have DISJOINT fillers, which one translation cannot realise — e.g. wall ⊑ ∃hasPart.doorway ∧ ∃hasPart.hallway, doorway ⊓ hallway ⊑ ⊥
   variant       fid vs own T-Box  fid vs clean T-Box
   cor10_s0                 0.960               0.884
   cor10_s1                 0.960               0.884

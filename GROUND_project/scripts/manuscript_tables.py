@@ -783,6 +783,11 @@ def table_ix_b():
     print(f"  held-out axioms entailed by T_train: {m['held_entailed_by_train']} of {m['held_n']}")
     print(f"  unsatisfiable concepts: {m['unsat']}")
     print(f"  axiom counts: sub {m['counts']['sub']['n']}, disj {m['counts']['disj']['n']}, role {m['counts']['role']['n']} {m['counts']['role']['by_role']}")
+    pr = R / "E34" / "E34_role_expressivity_s0" / "metrics.json"
+    if pr.exists():
+        e = json.loads(pr.read_text())["metrics"]
+        print(f"  role translation expressivity (E34b): {e['pairs_with_2plus_fillers']} of {e['concept_role_pairs']} (concept, role) pairs have ≥2 fillers; "
+              f"{e['pairs_with_disjoint_fillers']} pairs ({e['disjoint_filler_triples']} triples; {e['by_role']}) have DISJOINT fillers, which one translation cannot realise — e.g. {e['examples'][0]}")
     print(f"  {'variant':12s}{'fid vs own T-Box':>18s}{'fid vs clean T-Box':>20s}")
     for k, v in sorted(m["e41_clean_reference_fidelity"].items()):
         own = v.get("fidelity_vs_own_tbox", {}).get("overall"); cl = v["fidelity_vs_clean_tbox"]["overall"]

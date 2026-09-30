@@ -406,7 +406,12 @@ reduced or corrupted geometry has high fidelity (cov25: 0.999), but against the 
 T-Box the same geometries realise only 0.316 (cov25), 0.554 (cov50), 0.770 (cov75), 0.884
 (cor10) and 0.816 (cor20) of the true axioms, versus 0.954 for the deployed geometry — which is
 what the corruption experiment measures. A 300-axiom stratified audit pack (100 per axiom type,
-with the CORRECT / TYPICAL / WRONG protocol) is written for annotators.
+with the CORRECT / TYPICAL / WRONG protocol) is written for annotators. The role translation's
+expressivity limit is quantified (E34b): 1,518 of 5,489 (concept, role) pairs have two or more
+fillers and 230 of them (1,442 triples, almost all hasPart) have closed-disjoint fillers that a
+single translation cannot realise; several of these expose inverted ConceptNet HasA directions
+("leg ⊑ ∃hasPart.table"), i.e. role axioms encode typical associations, not universal
+restrictions, and are reported as such.
 
 9. **Held-out axioms.** The activated evaluation (E36) shows no reduction of held-out
    disjointness violations per assertion; the method's consistency gains are confined to axioms
