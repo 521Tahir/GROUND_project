@@ -77,6 +77,10 @@ def main():
         from ..baselines.mrmkg import MrMkgQwen
         model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
         method = args.method_name or "mrmkg"
+    elif args.model == "vti":      # E38: VTI latent-space steering (port of shengliu66/VTI; DEV-built directions)
+        from ..baselines.vti import VtiQwen
+        model = VtiQwen(device=args.device)
+        method = args.method_name or "vti"
     elif args.model == "aod":      # E38: Activation Steering Decoding (official AOD code, DEV-trained direction)
         from ..baselines.aod import AodQwen
         model = AodQwen(device=args.device)
