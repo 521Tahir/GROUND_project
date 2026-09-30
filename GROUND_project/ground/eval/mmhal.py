@@ -195,6 +195,10 @@ def main():
     elif args.model.startswith("mrmkg:"):
         from ..baselines.mrmkg import MrMkgQwen
         model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
+    elif args.model == "aod":      # E38: Activation Steering Decoding (official AOD code, DEV-trained direction)
+        from ..baselines.aod import AodQwen
+        model = AodQwen(device=args.device)
+        method = args.method_name or "aod"
     elif args.model == "spin":
         from ..baselines.spin import SpinQwen
         model = SpinQwen(device=args.device)

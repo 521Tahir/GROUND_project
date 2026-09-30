@@ -54,14 +54,17 @@ for q in {q["image"]: q for q in amb}.values():
     p = D / "amber" / "images" / q["image"]
     if p.exists(): hs[q["image"]] = dhash(Image.open(p))
 evals["amber"] = hs
-train_hashes = np.array(sorted(train_all)); report = {"train_sources": {k: len(v) for k, v in train.items()}, "overlap": {}}
+train_list = sorted(train_all); train_hashes = np.array(train_list, dtype=np.uint64)
+POP = np.array([bin(i).count("1") for i in range(256)], dtype=np.uint8)
+def popcount(x): return POP[x.view(np.uint8).reshape(-1, 8)].sum(1)
+report = {"train_sources": {k: len(v) for k, v in train.items()}, "overlap": {}}
 for bench, hs in evals.items():
     exact = {i: sorted(train_all[h]) for i, h in hs.items() if h in train_all}
     near = {}
     for i, h in hs.items():
-        if i in exact: continue
-        d = np.array([bin(int(x) ^ h).count("1") for x in train_hashes]) if len(train_hashes) else np.array([])
-        if d.size and d.min() <= 4: near[i] = sorted(train_all[int(train_hashes[int(d.argmin())])])
+        if i in exact or not len(train_hashes): continue
+        d = popcount(train_hashes ^ np.uint64(h)); j = int(d.argmin())
+        if d[j] <= 4: near[i] = sorted(train_all[train_list[j]])
     report["overlap"][bench] = {"n_eval_images": len(hs), "exact": len(exact), "near_le4": len(near),
                                 "exact_by_source": dict(sorted(((s, sum(1 for v in exact.values() if s in v)) for s in train), key=lambda x: -x[1])),
                                 "exact_ids": sorted(exact)[:2000], "near_ids": sorted(near)[:2000]}

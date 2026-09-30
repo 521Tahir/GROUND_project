@@ -166,10 +166,28 @@ class ClaimParser:
 
 
 def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
-                lam: float = 1.0) -> Optional[float]:
-    """Eq. (22); None when there is no ABox (text-only prompt)."""
+                lam: float = 1.0, mode: str = "image") -> Optional[float]:
+    """Existence-claim evidence; None when there is no ABox (text-only prompt).
+
+    mode="image" (deployed, Eq. 47):  s = ê(C) − λ · min_k conflict(C, e_k)
+    mode="entity" (E33, reviewer §3): the evidence and the conflict come from the SAME entity,
+        s = max( max_k [ q(C|e_k) − λ·conflict(C, e_k) ],  pooled(C) − λ·conflict(C, e*) )
+        where pooled(C) is the top-8-cell fallback of ê and e* is the entity with the highest
+        q(C|e_k) (conflict 0 when there is no entity). Selected on DEV only.
+    """
     if ab is None or ab.evidence is None:
         return None
+    if mode == "entity":
+        cands = []
+        best_k = None
+        if ab.entities:
+            qs = [(ab.entity_evidence(cid, e.id), e.id) for e in ab.entities]
+            best_k = max(qs)[1]
+            cands += [q - lam * entity_conflicts(ab, cid, k, disj) for q, k in qs]
+        pooled = ab.e_hat(cid, default=0.0)         # ≥ entity lift; includes the top-8 fallback
+        conf_star = entity_conflicts(ab, cid, best_k, disj) if best_k is not None else 0.0
+        cands.append(pooled - lam * conf_star)
+        return max(cands)
     e_hat = ab.e_hat(cid, default=0.0)
     if ab.entities:
         e_o = min(entity_conflicts(ab, cid, e.id, disj) for e in ab.entities)

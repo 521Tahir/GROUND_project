@@ -46,7 +46,8 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 prompt=r["question"].strip() +
                        " Answer the question using a single word or phrase.",
                 kind="yesno", gold=r["answer"].strip().lower() == "yes",
-                split_tag=r.get("category", "unknown")))   # rand/pop/adv
+                split_tag=r.get("category", "unknown"),    # rand/pop/adv
+                image_source=r.get("image_source")))       # E37/E39: COCO file stem (additive)
 
     elif name == "presence_dev":
         # v4.0 GROUND-X grounding DEV split (ADR-005 §1): POPE-style existence

@@ -129,6 +129,10 @@ def main():
         from ..baselines.mrmkg import MrMkgQwen
         model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
         method = args.method_name or "mrmkg"
+    elif args.model == "aod":      # E38: Activation Steering Decoding (official AOD code, DEV-trained direction)
+        from ..baselines.aod import AodQwen
+        model = AodQwen(device=args.device)
+        method = args.method_name or "aod"
     elif args.model == "spin":
         from ..baselines.spin import SpinQwen
         model = SpinQwen(device=args.device)
@@ -163,6 +167,8 @@ def main():
                     cids = [c for _, _, c in
                             matcher.find(gold_txt.lower().split())]
                     model.set_oracle_concepts(cids)
+                if hasattr(model, "set_image_key"):            # E37 oracle-ABox diagnostics
+                    model.set_image_key(r.get("image_source") or r["id"])
                 p = model.generate(r["image"], r["prompt"],
                                    max_new_tokens=args.max_new_tokens)
             except Exception as e:

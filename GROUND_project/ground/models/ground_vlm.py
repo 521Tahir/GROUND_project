@@ -164,6 +164,7 @@ class GroundConfig:
     claim_dead: float = 0.0          # v4.1.5 dead zone |s − s₀| < δ → LM answers alone
     claim_fusion: tuple = ()         # v4.1.7 (a, b, c): P(yes)=σ(a·m + b·ê + c); empty = off
     claim_fusion_abn: tuple = ()     # v4.2.4 abnormality claims (a, b, c); empty = off
+    claim_mode: str = "image"        # E33: "image" (Eq. 47, deployed) | "entity" (entity-coherent score)
 
 
 class GroundQwen(nn.Module):
@@ -408,6 +409,20 @@ class GroundQwen(nn.Module):
                 return None
             lg, nl = self._region_head(hv, self.omp.router.anchor)
             from ..modules.abox import build_abox
+            ob = self._ctx.get("oracle_boxes")
+            if ob is not None:
+                # E37 oracle ABox (diagnostic, exp E37 only): gold instance boxes replace the lens.
+                # Cells inside a gold box get q=0.95 for the gold concept and null 0.05; other
+                # cells null 0.95. Everything downstream (lift, conflicts, claims) is unchanged.
+                probs = torch.full((gh * gw, self.manifold.n_concepts), 0.02, device=hv.device)
+                null = torch.full((gh * gw,), 0.95, device=hv.device)
+                ys = (torch.arange(gh * gw, device=hv.device) // gw).float() / gh
+                xs = (torch.arange(gh * gw, device=hv.device) % gw).float() / gw
+                for cid, x0, y0, x1, y1 in ob:
+                    inside = (xs + 0.5 / gw >= x0) & (xs + 0.5 / gw <= x1) & (ys + 0.5 / gh >= y0) & (ys + 0.5 / gh <= y1)
+                    probs[inside, int(cid)] = 0.95; null[inside] = 0.05
+                self._ctx["abox"] = build_abox(probs, null, gh, gw, self._anc, self._disj_d, tau_e=0.5, min_cells=1)
+                return None
             # E29 ablation switch (GROUND_ABOX_NOLIFT=1): no hierarchy lift — the ABox keeps
             # the lens posteriors of the entities' own concepts only (T_I = asserted concepts),
             # i.e. evidence without T-Box subsumption reasoning. Default off; never deployed.
@@ -829,7 +844,8 @@ class GroundQwen(nn.Module):
                             if s_.inner is None:
                                 ab = gm._ctx.get("abox")
                                 from ..modules.scrd import claim_score
-                                e = claim_score(ab, cids[-1], gm._disj_d, gm.cfg.claim_lambda)
+                                e = claim_score(ab, cids[-1], gm._disj_d, gm.cfg.claim_lambda,
+                                                mode=getattr(gm.cfg, "claim_mode", "image"))
                                 if e is None:
                                     s_.inner = lambda i, sc: sc         # no ABox → LM alone
                                 else:
@@ -933,6 +949,7 @@ def _abox_cfg(env: dict, train_cfg: dict) -> dict:
         out["claim_fusion_abn"] = tuple(float(x) for x in env["GROUND_FUSION_ABN"].split(","))
     elif train_cfg.get("claim_fusion"):
         out["claim_fusion"] = tuple(float(x) for x in train_cfg["claim_fusion"])
+    out["claim_mode"] = env.get("GROUND_CLAIM_MODE", train_cfg.get("claim_mode", "image"))
     return out
 
 
@@ -1123,6 +1140,17 @@ class GroundEval:
                         w = torch.full_like(w, 1.0 / k)
                     return ids, w
             self.gm.omp.router = _Shim()
+
+    def set_image_key(self, key):
+        """E37: harness-supplied image identity (COCO file stem / image id). With
+        GROUND_ORACLE_ABOX=<json> the gold boxes of that image replace the lens ABox."""
+        self._image_key = key
+        if getattr(self, "_oracle_abox", None) is None and os.environ.get("GROUND_ORACLE_ABOX"):
+            import json as _j
+            self._oracle_abox = _j.load(open(os.environ["GROUND_ORACLE_ABOX"]))
+            print(f"[eval] ORACLE ABox from {os.environ['GROUND_ORACLE_ABOX']} ({len(self._oracle_abox)} images)", flush=True)
+        ob = getattr(self, "_oracle_abox", None)
+        self.gm._ctx["oracle_boxes"] = (ob.get(str(key), []) if ob is not None else None)
 
     def set_oracle_concepts(self, cids):
         import torch as _t

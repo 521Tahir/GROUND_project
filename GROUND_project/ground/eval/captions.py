@@ -77,6 +77,10 @@ def main():
         from ..baselines.mrmkg import MrMkgQwen
         model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
         method = args.method_name or "mrmkg"
+    elif args.model == "aod":      # E38: Activation Steering Decoding (official AOD code, DEV-trained direction)
+        from ..baselines.aod import AodQwen
+        model = AodQwen(device=args.device)
+        method = args.method_name or "aod"
     elif args.model == "spin":
         from ..baselines.spin import SpinQwen
         model = SpinQwen(device=args.device)
@@ -105,6 +109,8 @@ def main():
             img = Image.open(io.BytesIO(
                 zf.read(f"{zdir}/{a['file_name']}"))).convert("RGB")
             try:
+                if hasattr(model, "set_image_key"):            # E37 oracle-ABox diagnostics
+                    model.set_image_key(str(a["image_id"]))
                 cap = model.generate(img, PROMPT,
                                      max_new_tokens=args.max_new_tokens)
             except Exception:

@@ -52,9 +52,15 @@ for k, r in enumerate(recs):
     finally:
         gm.generate = orig
     ab = gm._ctx.get("abox")
-    e = claim_score(ab, cids[-1], gm._disj_d, 0.0) if ab is not None else None
+    _mode = os.environ.get("GROUND_CLAIM_MODE", "image")            # E33: entity-coherent score
+    e = claim_score(ab, cids[-1], gm._disj_d, 0.0, mode=_mode) if ab is not None else None
     from ground.modules.abox import entity_conflicts
-    conf = (min(entity_conflicts(ab, cids[-1], x.id, gm._disj_d) for x in ab.entities) if (ab is not None and ab.entities) else 0.0)
+    if _mode == "entity" and ab is not None and ab.entities:
+        # conflict of the entity that carries the evidence (same entity as the score)
+        k = max(ab.entities, key=lambda x: ab.entity_evidence(cids[-1], x.id)).id
+        conf = entity_conflicts(ab, cids[-1], k, gm._disj_d)
+    else:
+        conf = (min(entity_conflicts(ab, cids[-1], x.id, gm._disj_d) for x in ab.entities) if (ab is not None and ab.entities) else 0.0)
     rows.append({"m": g.m, "e": e if e is not None else 0.0, "conflict": conf, "gold": int(bool(r["gold"])), "ans": ans})
     if k % 100 == 0: print(f"  {k}/{len(recs)} {time.time()-t0:.0f}s", flush=True)
 y = torch.tensor([r["gold"] for r in rows], dtype=torch.float)
