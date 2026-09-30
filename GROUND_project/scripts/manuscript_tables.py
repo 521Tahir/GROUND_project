@@ -708,7 +708,7 @@ def table_v_legacy():
 
 def table_xx():
     print("TABLE XX. Activated held-out constraints (E36; captions n=500, mean±std over seeds; strict extractor). "
-          "T_held (v23c): 6,321 ⊑ / 1,045 ⊥ / 2,069 role axioms; role axioms are not evaluable from text (0 activated by construction). "
+          "T_held (v23c): 909 ⊑ / 829 ⊥ / 2,526 role axioms, of which 34 ⊑ and 1 ⊥ are entailed by T_train and excluded (E34); role axioms are not evaluable from text (0 activated by construction). Descendant closure under T_train ∪ T_held is used, so a held pair A ⊓ B ⊑ ⊥ is exercised by any x ⊑* A, y ⊑* B — unlike the declared-pair OCR-held column of Table V, which therefore saturates. "
           "'opportunities' = extracted same-entity/is-a assertions touching a held-out disjointness family; a violation pairs an "
           "A-descendant with a B-descendant on one entity; 'consistency | eligible' = 1 − violating generations / generations that mention "
           "a concept under a held-out family. Subsumption: is-a assertions whose subject is under a held-out C ⊑ D; correct = object is an ancestor; "

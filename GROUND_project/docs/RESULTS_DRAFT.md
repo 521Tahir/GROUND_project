@@ -313,7 +313,17 @@ the number of extracted assertions that touch such a family, the violations, the
 per assertion opportunity, consistency conditional on eligibility, and the number of distinct
 held-out axioms ever activated; for subsumption it reports the is-a assertions whose subject lies
 under a held-out C ⊑ D and how many are correct or violating. Role axioms cannot be exercised by
-the assertion extractor and are reported as 0 activated. [numbers: Table XX]
+the assertion extractor and are reported as 0 activated. Every method's captions are eligible
+(the held-out families include high-level concepts), and every method violates some held-out
+disjointness: the backbone produces 42.0 violating assertions per 500 captions out of 2,982
+opportunities (1.41% per opportunity), GROUND-X 27.0 out of 1,858 (1.45%), OPERA 24.4 / 1,663
+(1.48%), the post-hoc verifier 24.8 / 2,123 (1.17%), KG/Ontology-RAG 30.6 / 2,488 (1.23%), the
+shuffled control 38.0 / 2,782 (1.37%). GROUND-X's higher consistency conditional on eligibility
+(95.1% vs 92.6% of captions) is therefore a consequence of asserting less (19.9 vs 24.8 concept
+mentions per caption), not of fewer violations per assertion: on axioms it has never seen, the
+method does not generalise, and we say so. The 4–7 distinct held-out axioms activated per method
+and seed also show why the declared-pair OCR-held of Table V is uninformative. Subsumption
+axioms are almost never exercised by is-a assertions in captions (≤ 0.8 per 500).
 
 ## 5.14 Statistics v2 (E39; Table XXII)
 
