@@ -311,3 +311,8 @@ so every ontology-using method sees the same domain knowledge. Unset → unchang
   had been scored against the earlier `data/ontology` (v21) split for every method is recorded.
 - **Also:** Table V's OCR columns will be re-pointed to E44; the old columns are kept as
   "legacy extractor, v21 split" in the appendix.
+
+## 2026-09-30 — E27 loaders (additive): `mme_hal`, `hallusionbench`
+- New benchmarks only; nothing existing changes. MME hallucination subsets (existence, count,
+  position, color; official prompt), HallusionBench image split (VD/VS; yes/no on `gt_answer`);
+  scored with the frozen yes/no scorer (accuracy + per-category F1). Not yet run for any method.

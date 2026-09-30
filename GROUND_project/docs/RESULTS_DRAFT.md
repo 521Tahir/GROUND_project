@@ -210,6 +210,27 @@ captions 200/200 predictions identical, `reports/stats/e11/`), so every accuracy
 Tables III–VII stands. The remaining overhead over the CRD-and-hooks-off floor (29.4 ms/token) is the
 final-layer routing plus the S-CRD scan; vectorising S-CRD is an engineering follow-up.
 
+
+### 6.x What the reviewer-round experiments change (2026-09-30)
+
+Three findings narrow the claims. (i) *Held-out generalisation is not shown.* Under the strict
+extractor the declared-pair OCR-held saturates at 100% for every method, and the activated
+evaluation (Table XX) finds that GROUND-X violates held-out disjointness at the same rate per
+assertion as the backbone (1.45% vs 1.41%); its higher conditional consistency comes from
+asserting fewer objects. The consistency gain GROUND-X does show (OCR-in 68.4 vs 44.2) is on
+axioms available at inference, produced by the span-level decoding constraint. (ii) *Fewer
+hallucinated objects, fewer objects.* S-CRD lowers CHAIR by suppressing mentions (object recall
+68.5 → 64.0, Table XXI); the method trades informativeness for precision. (iii) *The gains come
+from the symbolic path, not from steering.* POES is deployed at zero scale, AGCA and the router
+mode are inert (Tables VII, X, XV), the random-geometry control reproduces the POPE answers, and
+the no-T-Box-reasoning control (E29) isolates how much of the POPE gain the calibrated lens and
+fusion alone provide. The positive results that survive: POPE (+1.54 pp accuracy, image-clustered
+CI [+0.78, +2.36], all partitions' F1 positive, adversarial not significant after Holm),
+POPE-popular/AMBER/MMHal leads in block A, OCR-in/OVC, ScienceQA/MMMU no degradation (all six
+reasoning benchmarks non-inferior at 1 pp), and cost (1.58× the backbone against 2.09× for VCD).
+The image-overlap audit (Table XXIII) shows the POPE gain is unchanged on images that never
+entered the instruction mixture.
+
 ## 7 Limitations
 
 1. Captions: GROUND-X does not compete with decoding-time caption methods on CHAIR; the span
@@ -386,3 +407,16 @@ T-Box the same geometries realise only 0.316 (cov25), 0.554 (cov50), 0.770 (cov7
 (cor10) and 0.816 (cor20) of the true axioms, versus 0.954 for the deployed geometry — which is
 what the corruption experiment measures. A 300-axiom stratified audit pack (100 per axiom type,
 with the CORRECT / TYPICAL / WRONG protocol) is written for annotators.
+
+9. **Held-out axioms.** The activated evaluation (E36) shows no reduction of held-out
+   disjointness violations per assertion; the method's consistency gains are confined to axioms
+   present at inference. 34 ⊑, 1 ⊥ and 103 role axioms of the v23c holdout are entailed by
+   T_train and had to be excluded; the split procedure will be tightened.
+10. **Extractor-defined consistency.** OCR/OVC depend on a lexical assertion extractor. Its
+   previous version counted determiner/attribute compounds as violations; the strict version
+   only sees adjacent object–object compounds and is-a patterns, so it under-counts real
+   violations and cannot see role assertions.
+11. **Informativeness.** S-CRD reduces object recall by 4.5 points (Table XXI).
+12. **Instruction-mixture image overlap.** 11–14% of POPE and caption images and most OK-VQA /
+   ScienceQA images also occur (with other questions) in the Stage-2 mixture; subset analysis
+   shows the deltas unchanged on clean images, but a stricter image-level split is due.

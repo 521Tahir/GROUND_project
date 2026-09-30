@@ -49,6 +49,29 @@ def load_benchmark(name: str, n: Optional[int] = None, seed: int = 0
                 split_tag=r.get("category", "unknown"),    # rand/pop/adv
                 image_source=r.get("image_source")))       # E37/E39: COCO file stem (additive)
 
+    elif name == "mme_hal":
+        # E27 (additive, 2026-09-30): MME hallucination-related subsets (existence / count / position /
+        # color), yes/no; the official prompt already ends with "Please answer yes or no."
+        ds = hf.load_dataset("lmms-lab/MME", split="test")
+        keep = [i for i, c in enumerate(ds["category"]) if c in ("existence", "count", "position", "color")]
+        for i in _subset(len(keep), n, seed):
+            r = ds[keep[i]]
+            out.append(dict(id=f"mme/{r['question_id']}", image=r["image"], question=r["question"],
+                            prompt=r["question"].strip(), kind="yesno",
+                            gold=r["answer"].strip().lower() == "yes", split_tag=r["category"]))
+
+    elif name == "hallusionbench":
+        # E27 (additive): HallusionBench image split (VD + VS), yes/no on gt_answer ("1" = yes)
+        ds = hf.load_dataset("lmms-lab/HallusionBench", split="image")
+        for i in _subset(len(ds), n, seed):
+            r = ds[i]
+            q = r["question"].strip()
+            if not q.lower().endswith(("yes or no", "yes or no.", "?")):
+                q = q + " Answer yes or no."
+            out.append(dict(id=f"hb/{r['category']}/{r['subcategory']}/{r['set_id']}/{r['figure_id']}/{r['question_id']}",
+                            image=r["image"], question=r["question"], prompt=q, kind="yesno",
+                            gold=str(r["gt_answer"]).strip() == "1", split_tag=r["category"]))
+
     elif name == "presence_dev":
         # v4.0 GROUND-X grounding DEV split (ADR-005 §1): POPE-style existence
         # queries on held-out COCO-TRAIN images built by
