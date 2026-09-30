@@ -73,13 +73,21 @@ def disj_star(x, y, P, up):
     ux = up[x] | {x}; uy = up[y] | {y}
     return any(P.get(a, set()) & uy for a in ux)
 
+# E34(a): held-out axioms that are ENTAILED by T_train are not genuinely held out (transitive
+# closure / inherited roles); they are excluded from the activation maps and counted here.
+def _entailed_sub(c, d): return d in up_train.get(c, set())
+def _entailed_disj(a, b): return disj_star(a, b, P_train, up_train)
+held_sub = [(j, (c, d)) for j, (c, d) in enumerate(he.sub) if not _entailed_sub(c, d)]
+held_disj = [(i, (a, b)) for i, (a, b) in enumerate(he.disj) if not _entailed_disj(a, b)]
+n_entailed = {"sub": len(he.sub) - len(held_sub), "disj": len(he.disj) - len(held_disj)}
+print("held axioms entailed by T_train (excluded):", n_entailed, flush=True)
 # held-axiom activation maps
 side = defaultdict(list)          # concept -> [(axiom i, side)]
-for i, (a, b) in enumerate(he.disj):
+for i, (a, b) in held_disj:
     for x in down_full[a] | {a}: side[x].append((i, 0))
     for x in down_full[b] | {b}: side[x].append((i, 1))
 subj = defaultdict(list)          # concept -> [axiom j] for held C ⊑ D with concept ⊑* C
-for j, (c, d) in enumerate(he.sub):
+for j, (c, d) in held_sub:
     for x in down_full[c] | {c}: subj[x].append(j)
 matcher = PhraseMatcher(tr.concepts)
 names = tr.concepts
@@ -133,7 +141,7 @@ def analyse(caps):
             "sub_consistency_given_eligible": 1 - viol_s_gens / max(elig_s, 1), "sub_axioms_activated": len(axioms_s),
             "role_activated": 0, "ocr_in_v23c": o_in["ocr"], "ovc_in_v23c": o_in["ovc"],
             "ocr_held_v23c": o_held["ocr"], "ovc_held_v23c": o_held["ovc"],
-            "n_held_axioms": {"sub": len(he.sub), "disj": len(he.disj), "role": len(he.role_ax)}}
+            "n_held_axioms": {"sub": len(he.sub), "disj": len(he.disj), "role": len(he.role_ax)}, "n_held_entailed_by_train_excluded": n_entailed}
 
 runs = sorted(glob.glob(str(R / "E*" / "*_captions_n500_s*" / "predictions.jsonl")))
 by_method = defaultdict(dict); rows = []
@@ -146,7 +154,7 @@ for p in runs:
     m = analyse(caps); m["source_run"] = p.parent.name
     out = R / "E36" / f"E36_{method}_heldact_n{m['n']}_s{seed}"; out.mkdir(parents=True, exist_ok=True)
     manifest = {"run_id": out.name, "exp": "E36", "model": method, "benchmark": "heldact", "n": m["n"], "seed": seed,
-                "source_run": p.parent.name, "tbox_train": str(TRAIN), "tbox_held": str(HELD), "held_leak_check": leak,
+                "source_run": p.parent.name, "tbox_train": str(TRAIN), "tbox_held": str(HELD), "held_leak_check": leak, "held_entailed_excluded": n_entailed,
                 "git": git_state(Path(os.environ["GROUND_ROOT"])), "started": datetime.fromtimestamp(t0, timezone.utc).isoformat()}
     blob = json.dumps({"manifest": manifest, "metrics": m}, indent=1)
     (out / "metrics.json").write_text(blob); (out / "run_manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -155,7 +163,7 @@ for p in runs:
 keys = ["disj_eligible_frac", "disj_assertion_opportunities", "disj_violations", "disj_violation_rate_per_opportunity", "disj_consistency_given_eligible", "disj_axioms_activated",
         "sub_eligible_frac", "sub_activated_isa", "sub_correct_isa", "sub_violations", "sub_consistency_given_eligible",
         "assertions_per_gen", "mentions_per_gen", "ocr_in_v23c", "ocr_held_v23c"]
-lines = [f"E36 activated held-out constraints (captions n=500; mean±std over seeds; T_held v23c: {len(he.sub)} ⊑ / {len(he.disj)} ⊥ / {len(he.role_ax)} roles; roles: 0 activated by construction)", ""]
+lines = [f"E36 activated held-out constraints (captions n=500; mean±std over seeds; T_held v23c: {len(he.sub)} ⊑ / {len(he.disj)} ⊥ / {len(he.role_ax)} roles, of which entailed by T_train and excluded: {n_entailed}; roles: 0 activated by construction)", ""]
 hdr = f"{'method':34s}" + "".join(f"{k[:18]:>20s}" for k in keys); lines.append(hdr)
 for method in sorted(by_method):
     ms = list(by_method[method].values()); row = f"{method:34s}"
