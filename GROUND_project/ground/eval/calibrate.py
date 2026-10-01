@@ -164,6 +164,10 @@ def main():
         from ..models.wrapper import VLM
         model = VLM(args.model, device=args.device)
         method = args.method_name or args.model
+    elif args.model == "vti":      # E38: representation steering keeps a single first-token distribution → calibratable
+        from ..baselines.vti import VtiQwen
+        model = VtiQwen(device=args.device)
+        method = args.method_name or "vti"
     elif args.model == "spin":
         # 2026-09-20 additive: SPIN only re-weights attention heads, so its
         # first-token option distribution is well defined (VCD/OPERA alter
