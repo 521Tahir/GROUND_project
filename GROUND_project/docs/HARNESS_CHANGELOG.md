@@ -316,3 +316,8 @@ so every ontology-using method sees the same domain knowledge. Unset → unchang
 - New benchmarks only; nothing existing changes. MME hallucination subsets (existence, count,
   position, color; official prompt), HallusionBench image split (VD/VS; yes/no on `gt_answer`);
   scored with the frozen yes/no scorer (accuracy + per-category F1). Not yet run for any method.
+
+## 2026-10-01 — harness: generation exceptions are now logged (additive)
+- The per-record try/except in ground/eval/harness.py counted failures silently; the first three are
+  now printed with the exception type and the first traceback. Scoring is unchanged (empty prediction,
+  R6 abort after 50 failures). Reason: two LLaVA GQA re-runs aborted with 50 failures and no cause.
