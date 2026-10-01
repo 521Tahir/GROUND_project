@@ -452,11 +452,14 @@ CHAIR_s 33.3 without the ontology terms vs 32.4 with them (33.9 without S-CRD al
 about 0.9 points from the lift and the conflict penalty, and the strict-extractor consistency
 gain of §5.12. Replacing the lens ABox by gold COCO instance boxes (oracle ABox, 3 seeds) gives
 POPE accuracy 89.0±0.9 and CHAIR_s 31.1±2.1: better evidence does not raise POPE further, which
-means the remaining POPE errors are not ABox errors, and lowers CHAIR_s by 1.3. A LoRA adapter
-trained on the same 12k mixture with no ontology modules (seed 0, remaining seeds running) reaches
-GQA 62.6 and MMMU 53.5 — above GROUND-X's 60.1 / 53.0 — but POPE accuracy 87.0 and adversarial F1
-81.6, below the backbone: generic adaptation on this data trades hallucination resistance for
-task accuracy, and does not explain the POPE gain.
+means the remaining POPE errors are not ABox errors, and lowers CHAIR_s by 1.3. A LoRA adapter trained on the same 12k mixture with no ontology modules (3 seeds) reaches GQA
+63.8±1.1 and MMMU 53.9±0.4 — above GROUND-X's 60.1 / 53.0 and the backbone's 60.2 / 52.7 — but POPE
+accuracy 87.9±0.8 with adversarial F1 84.4±2.6 (backbone 86.3) and CHAIR_s 34.7: generic adaptation on
+this data buys task accuracy and costs hallucination resistance, so it does not explain the POPE gain.
+Replacing the energy pullback by a learned gated write-back of the same size (the generic correction
+module, 3 seeds) gives POPE 89.4±1.2 / adversarial F1 87.6±3.5, GQA 60.8±1.2, MMMU 52.5±0.3 and CHAIR_s
+32.2 — indistinguishable from the deployed model, as expected when the steering branch is inert at
+inference and the gains come from the symbolic path.
 
 ## 5.21 Certification v2 (E32; Table XXV)
 
