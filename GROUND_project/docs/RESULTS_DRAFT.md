@@ -436,3 +436,34 @@ Its conflict term fires on 313 questions instead of 20, but fused accuracy is 0.
 evidence alone is 0.833 vs 0.838. The deployed formulation is kept; the disjointness-conflict
 term is, on this data, nearly inert either way, which is consistent with the random-geometry
 control and with E29.
+
+## 5.20 Matched controls: no T-Box reasoning, oracle ABox, LoRA-only (E29, E37, E35; Table VII)
+
+The reviewer's visual-lens-only control answers the central causal question directly. With the
+same checkpoints and lens but no hierarchy lift, no disjointness-conflict term in the claim score
+(λ_c = 0) and none in the span penalty (γ_O = 0), and the fusion rule refitted on DEV with the flat
+evidence, POPE accuracy is 89.2±0.6 against 89.1±0.6 for the full model (adversarial F1 88.0 vs
+87.7) and AMBER F1 87.4 vs 87.3. The POPE and AMBER gains over the backbone are therefore produced
+by the calibrated object-presence evidence of the lexical lens fused with the language model's
+belief; the T-Box contributes nothing to them. Its measurable contribution is on open generation:
+CHAIR_s 33.3 without the ontology terms vs 32.4 with them (33.9 without S-CRD altogether), i.e.
+about 0.9 points from the lift and the conflict penalty, and the strict-extractor consistency
+gain of §5.12. Replacing the lens ABox by gold COCO instance boxes (oracle ABox, 3 seeds) gives
+POPE accuracy 89.0±0.9 and CHAIR_s 31.1±2.1: better evidence does not raise POPE further, which
+means the remaining POPE errors are not ABox errors, and lowers CHAIR_s by 1.3. A LoRA adapter
+trained on the same 12k mixture with no ontology modules (seed 0, remaining seeds running) reaches
+GQA 62.6 and MMMU 53.5 — above GROUND-X's 60.1 / 53.0 — but POPE accuracy 87.0 and adversarial F1
+81.6, below the backbone: generic adaptation on this data trades hallucination resistance for
+task accuracy, and does not explain the POPE gain.
+
+## 5.21 Certification v2 (E32; Table XXV)
+
+The local certificate is sound but sparse. On 200 captions per seed, 2.1±0.6% of asserted
+concepts pass the four local conditions at margin 0.05 (shuffled and random geometries: 0.0%),
+which is 0.7% of all concept mentions. Because so few assertions are certified, only 0.2
+mention scopes per 200 captions contain two or more certified assertions, the entity-level check
+finds no inconsistent group, and no certified assertion names a COCO category, so the factual
+accuracy of certified assertions cannot be measured (uncertified assertions: 89.4% factual on the
+checkable ones). The reviewer's Dog(e) ∧ Vehicle(e) failure mode is therefore excluded only
+vacuously; the honest statement is that the certificate currently covers too little of a
+generation to serve as a guarantee about it. Role axioms are not certified.
