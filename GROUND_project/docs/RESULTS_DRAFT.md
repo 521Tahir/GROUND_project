@@ -467,3 +467,20 @@ accuracy of certified assertions cannot be measured (uncertified assertions: 89.
 checkable ones). The reviewer's Dog(e) ∧ Vehicle(e) failure mode is therefore excluded only
 vacuously; the honest statement is that the certificate currently covers too little of a
 generation to serve as a guarantee about it. Role axioms are not certified.
+
+## 5.22 Direct evaluation of the ABox and the router (E37; Table XXIV)
+
+Measured against COCO instance annotations on the 500 CHAIR images, the lexical lens is a good
+ranker and an over-confident detector: AUC 0.959 for image-level category presence, but ECE 0.133,
+and at the deployed entity threshold (τ_e = 0.71) precision 39.6% at recall 81.2%. Entities are cell
+clusters, not boxes; 29% of them carry a COCO-typed concept, and of those 26% have their centre
+inside a gold box of a compatible category, while 17% of gold instances are covered by at least one
+entity centre and 5% by two or more (splits). Hierarchy lifting behaves as designed (ancestors of a
+detected category are themselves detected in 89% of cases) — which also propagates the lens's false
+positives upward. The router, audited on the backbone's own captions at the decoder position that
+emits each lexicon mention, puts the mentioned concept first in 50.8% of cases and in its top-8 in
+81.2% (53.3% / 84.5% at the first token of a mention); its applicability gate is high before mention
+tokens (mean p_t 0.93) but still above 0.5 at 60% of non-mention positions, so abstention is weak.
+Replacing the lens by gold boxes (oracle ABox) does not raise POPE (89.0 vs 89.1 accuracy) and lowers
+CHAIR_s by 1.3, so the remaining POPE errors are not grounding errors, whereas caption hallucination
+is still limited by grounding quality.

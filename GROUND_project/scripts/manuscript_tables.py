@@ -819,14 +819,18 @@ def table_xxiv():
     if not p:
         print("TABLE XXIV. (E37 grounding audit pending)"); return
     m = json.loads(p[0].read_text())["metrics"]
-    print("TABLE XXIV. Direct evaluation of the image ABox and the router (E37; COCO val2014 CHAIR images, seed 0, n=500; deployed lens L27, τ=0.5). "
-          "Detection over the 79 COCO categories with a T-Box concept; entities matched to gold instances at IoU ≥ 0.5; router audited on the backbone's caption (teacher-forced, deepest integrated layer).")
-    d = m["abox_detection"]; e = m["abox_entity_rates"]; r = m["router"]
-    print(f"  ABox detection: P {d['precision']*100:.1f}  R {d['recall']*100:.1f}  F1 {d['f1']*100:.1f}  AUC {d['auc']:.3f}  ECE {d['ece10']:.3f}  ({d['n_category_decisions']} image×category decisions)")
-    print(f"  entities: matched {e['matched_frac']*100:.1f}%  false {e['false_entity_frac']*100:.1f}%  merged {e['merge_frac']*100:.1f}%;  gold instances missed {e['missed_instance_frac']*100:.1f}%  split {e['split_frac']*100:.1f}%  ({m['abox_entities']})")
-    print(f"  hierarchy lift: ancestors of a detected gold category also detected in {m['hierarchy_lift_ancestor_detected']*100:.1f}% of {m['lift_checks']} checks")
-    print(f"  router @ mention tokens ({r['mention_positions']}): top-1 {r['top1_acc']*100:.1f}%  top-8 {r['top8_acc']*100:.1f}%  mean p_t {r['mention_mean_p']:.2f};  non-mention tokens ({r['nonmention_positions']}): mean p_t {r['nonmention_mean_p']:.2f}, routed (p_t>.5) {r['nonmention_routed_frac']*100:.1f}%")
-    print("  oracle-ABox rows: Table VII")
+    print("TABLE XXIV. Direct evaluation of the image ABox and the router (E37; COCO val2014 CHAIR images, seed 0, n=500; deployed lens L27). "
+          "Detection over the 79 COCO categories with a T-Box concept (image-level ê vs instance gold) at τ=0.5 and at the deployed entity threshold τ_e; "
+          "ABox entities are cell clusters, so an entity is credited when its centre lies inside a gold box of a compatible (⊑*) category; "
+          "the router is audited on the backbone's own caption (teacher-forced) at the EMITTING position q−1 of each lexicon mention (the decoder state that produces the mention token; "
+          "same-position scoring is shown for reference). Oracle-ABox rows: Table VII.")
+    d = m["abox_detection"]; t = d["at_deployed_tau_e"]; e = m["abox_entity_rates"]; r = m["router"]; n = m["abox_entities"]
+    print(f"  ABox detection: AUC {d['auc']:.3f}  ECE {d['ece10']:.3f};  τ=0.5: P {d['precision']*100:.1f} R {d['recall']*100:.1f} F1 {d['f1']*100:.1f};  τ_e={t['threshold']:.2f}: P {t['precision']*100:.1f} R {t['recall']*100:.1f} F1 {t['f1']*100:.1f}  ({d['n_category_decisions']} decisions)")
+    print(f"  entities: {n['entities']} on {m['n_images']} images, {e['coco_typed_entity_frac']*100:.1f}% COCO-typed; of those {e['coco_typed_entity_centre_in_gold_frac']*100:.1f}% have their centre in a compatible gold box; "
+          f"gold instances covered by ≥1 entity centre {e['gold_instance_covered_by_centre_frac']*100:.1f}%, by ≥2 (split) {e['gold_instance_split_2plus_entities_frac']*100:.1f}%  (IoU≥0.5 matches: {e['matched_frac_iou50']*100:.1f}% — not a meaningful criterion for cell clusters)")
+    print(f"  hierarchy lift: ancestors of a detected gold category also ≥0.5 in {m['hierarchy_lift_ancestor_detected']*100:.1f}% of {m['lift_checks']} checks")
+    print(f"  router @ q−1 of {r['mention_positions']} mention tokens: top-1 {r['top1_acc']*100:.1f}%  top-8 {r['top8_acc']*100:.1f}%  (first token of a mention: {r['first_top1_acc']*100:.1f}% / {r['first_top8_acc']*100:.1f}%, n={r['first_token_positions']});  same-position: {r['top1_acc_samepos']*100:.1f}% / {r['top8_acc_samepos']*100:.1f}%")
+    print(f"  abstention: mean p_t {r['mention_mean_p']:.2f} before mention tokens vs {r['nonmention_mean_p']:.2f} elsewhere; {r['nonmention_routed_frac']*100:.1f}% of {r['nonmention_positions']} non-mention positions still routed (p_t > .5)")
 
 
 def table_xxv():
