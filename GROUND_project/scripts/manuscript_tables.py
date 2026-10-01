@@ -41,6 +41,7 @@ METHOD_ROWS = [  # manuscript row label -> results method key (None = not implem
     ("KG/Ontology-RAG [13]", "kg_rag"),
     ("Post-hoc DL verifier [14]", "posthoc_verifier"),
     ("ASD/AOD [7] (DEV-trained direction)", "aod"),   # E38: official code, same backbone, direction fitted on DEV
+    ("VTI (latent steering; port, DEV directions)", "vti"),   # E38: port of shengliu66/VTI to Qwen2.5-VL
     # Deployed method = v3.5 LAR (lexically-anchored abstaining router, E15):
     # the only config whose router is measured to work (Concept-F1 12.3 vs
     # 0.0). Relabelled 2026-09-17 once all 5 seeds landed. The v2 row is kept
