@@ -99,32 +99,47 @@ for i, rec in enumerate(ann):
                 for q in range(t, t + hit[0]): mention[q] = hit[1]
                 t += hit[0]
             else: t += 1
-        for q in range(len(ids_all)):
-            if int(ids_all[q]) == gm.image_token_id: continue          # visual positions are not routed text
-            if q in mention:
-                c = mention[q]; k = top[q].tolist()
+        # Causal-decoder semantics: the hidden state at position q−1 is the one that EMITS token q, and
+        # the router/assertion machinery routes "the concept about to be emitted" (AssertConfirm confirms
+        # a routed concept when the NEXT token begins its name). The router is therefore scored at q−1
+        # for a mention starting at q; same-position scoring is kept for reference.
+        TEMPLATE = {"assistant", "user", "system"}
+        for q in range(1, len(ids_all)):
+            if int(ids_all[q]) == gm.image_token_id or int(ids_all[q - 1]) == gm.image_token_id: continue
+            if q in mention and names[mention[q]] not in TEMPLATE:
+                c = mention[q]; k = top[q - 1].tolist(); k_same = top[q].tolist()
                 rt["mention_top1"] += k[0] == c; rt["mention_top8"] += c in k; rt_n["mention"] += 1
-                if rp is not None: rt["mention_p"] += float(rp[q])
-                if len(examples) < 40: examples.append({"tok": model.tok.decode([ids_all[q]]), "mention": names[c], "top1": names[k[0]], "p": float(rp[q]) if rp is not None else None})
-            else:
+                rt["mention_top1_samepos"] += k_same[0] == c; rt["mention_top8_samepos"] += c in k_same
+                if (q - 1) not in mention:                               # first token of the mention
+                    rt["first_top1"] += k[0] == c; rt["first_top8"] += c in k; rt_n["first"] += 1
+                if rp is not None: rt["mention_p"] += float(rp[q - 1])
+                if len(examples) < 40: examples.append({"tok": model.tok.decode([ids_all[q]]), "mention": names[c], "top1_prev": names[k[0]], "top1_same": names[k_same[0]], "p_prev": float(rp[q - 1]) if rp is not None else None})
+            elif q not in mention and (q + 1) not in mention:          # positions that neither are nor emit a mention token
                 rt_n["nonmention"] += 1
                 if rp is not None: rt["nonmention_p"] += float(rp[q]); rt["nonmention_routed"] += float(rp[q]) > 0.5
     if (i + 1) % 50 == 0: print(f"  {i+1}/{len(ann)} ({time.time()-t0:.0f}s)", flush=True)
 h_handle.remove()
-S, L = np.array(scores), np.array(labels); pred = S >= 0.5
+S, L = np.array(scores), np.array(labels)
+def prf(th):
+    pred = S >= th; tp, fp, fn = int((pred & (L == 1)).sum()), int((pred & (L == 0)).sum()), int((~pred & (L == 1)).sum())
+    p_, r_ = tp / max(tp + fp, 1), tp / max(tp + fn, 1); return {"threshold": th, "precision": p_, "recall": r_, "f1": 2 * p_ * r_ / max(p_ + r_, 1e-9)}
+tau_e = float(gm.cfg.abox_tau_e); at_tau = prf(tau_e); pred = S >= 0.5
 tp, fp, fn = int((pred & (L == 1)).sum()), int((pred & (L == 0)).sum()), int((~pred & (L == 1)).sum())
 prec, rec = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
 order = np.argsort(S); ranks = np.empty(len(S)); ranks[order] = np.arange(len(S)); n1, n0 = L.sum(), (L == 0).sum()
 auc = float((ranks[L == 1].sum() - n1 * (n1 - 1) / 2) / max(n1 * n0, 1))
 bins = np.minimum((S * 10).astype(int), 9); ece = float(sum(abs(S[bins == b].mean() - L[bins == b].mean()) * (bins == b).mean() for b in range(10) if (bins == b).any()))
-metrics = {"n_images": len(ann), "abox_detection": {"precision": prec, "recall": rec, "f1": 2*prec*rec/max(prec+rec, 1e-9), "auc": auc, "ece10": ece, "threshold": 0.5, "n_category_decisions": int(len(S))},
+metrics = {"n_images": len(ann), "abox_detection": {"precision": prec, "recall": rec, "f1": 2*prec*rec/max(prec+rec, 1e-9), "auc": auc, "ece10": ece, "threshold": 0.5, "n_category_decisions": int(len(S)), "at_deployed_tau_e": at_tau},
            "abox_entities": dict(ent), "abox_entity_rates": {"matched_frac_iou50": ent["matched_entities"] / max(ent["entities"], 1), "false_entity_frac_iou50": ent["false_entities"] / max(ent["entities"], 1),
            "missed_instance_frac_iou50": ent["missed_instances"] / max(ent["gold_instances"], 1), "split_frac_iou50": ent["split_instances"] / max(ent["gold_instances"], 1), "merge_frac_iou50": ent["merged_entities"] / max(ent["entities"], 1),
            "entity_centre_in_compatible_gold_frac": ent["entities_centre_in_gold"] / max(ent["entities"], 1), "coco_typed_entity_frac": ent["entities_coco_typed"] / max(ent["entities"], 1),
+           "coco_typed_entity_centre_in_gold_frac": ent["entities_centre_in_gold"] / max(ent["entities_coco_typed"], 1),
            "gold_instance_covered_by_centre_frac": ent["gold_covered_by_centre"] / max(ent["gold_instances"], 1), "gold_instance_split_2plus_entities_frac": ent["gold_with_2plus_entities"] / max(ent["gold_instances"], 1),
            "note": "ABox entities are 4-connected cell clusters (>=2 cells), not detections; IoU>=0.5 against instance boxes is reported but the centre-in-box criterion is the meaningful one"},
            "hierarchy_lift_ancestor_detected": lift_ok / max(lift_n, 1), "lift_checks": lift_n,
            "router": {"mention_positions": rt_n["mention"], "top1_acc": rt["mention_top1"] / max(rt_n["mention"], 1), "top8_acc": rt["mention_top8"] / max(rt_n["mention"], 1),
+                      "top1_acc_samepos": rt["mention_top1_samepos"] / max(rt_n["mention"], 1), "top8_acc_samepos": rt["mention_top8_samepos"] / max(rt_n["mention"], 1),
+                      "first_token_positions": rt_n["first"], "first_top1_acc": rt["first_top1"] / max(rt_n["first"], 1), "first_top8_acc": rt["first_top8"] / max(rt_n["first"], 1),
                       "mention_mean_p": rt["mention_p"] / max(rt_n["mention"], 1), "nonmention_positions": rt_n["nonmention"], "nonmention_mean_p": rt["nonmention_p"] / max(rt_n["nonmention"], 1),
                       "nonmention_routed_frac": rt["nonmention_routed"] / max(rt_n["nonmention"], 1), "examples": examples},
            "categories_without_concept": json.load(open(C / "oracle_abox_coco_val2014.meta.json"))}
