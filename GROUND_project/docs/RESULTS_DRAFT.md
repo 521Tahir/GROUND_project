@@ -4,6 +4,8 @@ All numbers below are copied from `reports/manuscript_tables.txt` (rendered from
 R1) and `reports/analysis_gx23/` (statistics). Five seeds per cell; every compared method runs
 on Qwen2.5-VL-7B on the same benchmark files under the same frozen harness (ADR-006).
 
+> **Revision in progress (2026-10-01).** Claim-parser v4.2.5 changed every GROUND cell on AMBER-d, GQA, SLAKE and VQA-RAD. The five-seed main-row values are final (AMBER-d F1 87.4 ± 0.7 = backbone 87.4 ± 0.5; GQA 60.1 unchanged; SLAKE/VQA-RAD unchanged); the control/ablation AMBER cells are still being re-run. AMBER numbers quoted in §5.1, §5.5 and §6 below that differ from Table III/VII in `reports/manuscript_tables.txt` are pre-v4.2.5 and will be rewritten from the tables when the re-runs finish; the tables, not this prose, are authoritative.
+
 ## 5.1 Hallucination (Table III)
 
 GROUND-X is the strongest method in the matched block on four of seven columns. On POPE it
