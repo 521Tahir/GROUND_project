@@ -90,6 +90,7 @@ def is_heavy_eval(job):
     cmd = job.get("cmd") or ""
     return ("--model vcd" in cmd or "--model opera" in cmd
             or "--model spin" in cmd    # eager attn: OOMs co-located
+            or "--model aod" in cmd     # 2026-10-01: dual-stream (batch-2) contrastive decoding, OOMs co-located
             or "profile_cost" in cmd)
 
 
