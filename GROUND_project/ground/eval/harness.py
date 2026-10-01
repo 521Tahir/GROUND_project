@@ -179,6 +179,11 @@ def main():
                 p = ""
                 n_gen_fail = getattr(main, "_n_gen_fail", 0) + 1
                 main._n_gen_fail = n_gen_fail
+                if n_gen_fail <= 3:        # 2026-10-01: surface the cause (was swallowed silently)
+                    import traceback
+                    print(f"[harness] generation failure #{n_gen_fail} on {r.get('id')}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+                    if n_gen_fail == 1:
+                        traceback.print_exc()
                 if n_gen_fail <= 3:
                     import traceback
                     print(f"[generation FAILED, example {i}] "
