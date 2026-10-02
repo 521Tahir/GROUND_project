@@ -502,3 +502,21 @@ GROUND-X reaches 65.2 ± 2.0 against the backbone's 66.4 (VD 48.5 vs 48.9, VS 66
 no gain and a difference within seed noise; SPIN (66.6) and the backbone are the best of the
 block, KG/Ontology-RAG the worst (51.9). Both are null results for the method: the POPE-style
 existence pathway does not transfer to counting, spatial, colour or chart/illusion questions.
+
+## 5.24 Representation-steering baselines under the shared protocol (E38; Tables III–V, XXI)
+
+The reviewer asked for the closest internal-intervention methods on the same backbone. SHARP and
+VLI have no public implementation; we therefore ran Activation Steering Decoding with its official
+code (released as AOD, which supports Qwen2.5-VL-7B) and ported VTI's latent-space steering to the
+backbone. Both are evaluated under the GROUND protocol, i.e. their steering directions are fitted on
+the DEV presence questions / DEV COCO-train images, never on a benchmark's test set (the official
+AOD recipe trains on an 80/20 split of each hallucination benchmark itself). With a DEV-trained
+direction — whose consistency probe reaches 0.925 against a 0.923 majority rate, i.e. the
+direction is weak — ASD/AOD lands below the backbone on all three POPE partitions
+(85.2 / 83.9 / 85.3 F1), is level with it on CHAIR (33.8 / 16.9), AMBER (87.2) and reasoning, and
+takes the best MMHal score of the block (4.1 vs GROUND-X 4.0). VTI matches the backbone on POPE
+(87.3 / 86.4 / 86.5), worsens CHAIR (35.0 / 17.8) and reasoning (OK-VQA 64.8, GQA 58.3, MuSLR 58.2)
+and is the best method on AMBER discriminative F1 (88.5 ± 0.6, ahead of MR-MKG 88.2 and GROUND-X
+87.4). Against these two, GROUND-X leads on every POPE partition, on CHAIR, on strict OCR-in
+(68.4 vs 46.0 / 36.2) and on reasoning preservation, and loses AMBER to VTI and MMHal to AOD by
+0.1. The steering baselines' cost is also higher: AOD runs two full decoding streams.

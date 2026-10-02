@@ -1298,3 +1298,24 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   `_superseded_parser_v424/`; ~110 re-runs queued (R26*), E29 chain relaunched (NL*), E32 certify
   (C32*), E37 audit + oracle cells (G37/O37*), E27 cells (X27*), E35 trainings (E35*), E38 chain
   (AODdir → aod/vti cells). Queue: 167 pending, 8 running; the user's jobs on GPUs 5–8 limit slots.
+
+## Session 2026-10-01/02 — reviewer round: GPU results landed
+
+- **E26 done** (106 re-runs, 119 superseded cells relocated): parser v4.2.5 leaves GQA/SLAKE/VQA-RAD
+  unchanged; AMBER-d F1 87.4 = backbone (was 88.9) — every GROUND configuration sits in 87.2–87.7
+  on AMBER. Results §5.1/§5.5/§6 rewritten from the tables; Table XIII bootstrap regenerated
+  (values unchanged); E39/E40b recomputed.
+- **E29 done:** lens + fusion without T-Box reasoning = full model on POPE (89.2 vs 89.1) and AMBER;
+  T-Box contributes ~0.9 CHAIR_s only. **E35 done:** LoRA-only ↑GQA/MMMU, ↓adv-POPE/AMBER;
+  write-back correction = deployed. **E37 done** (audit v3 after two metric fixes: router scored at
+  the emitting position q−1 → top-1 50.8 / top-8 81.2; lens AUC .959, ECE .133; oracle ABox does
+  not raise POPE). **E32 done:** certification sound but 2.1% of assertions / 0.7% of mentions.
+  **E33 done:** entity-coherent claim score not better on DEV → not adopted. **E38 done:** AOD
+  (official code, DEV direction) below backbone on POPE, best MMHal; VTI port ≈ backbone on POPE,
+  best AMBER, worse CHAIR/reasoning. **E27 done:** MME-hal/HallusionBench null results.
+- Queue operations: GPU 8 hosted a 38 GB POES-on AMBER job that OOM-killed co-located cells → job
+  stopped and re-queued exclusive; AMBER, AOD heavy and MMMU/MuSLR AOD cells marked exclusive via a
+  shell-safe `profile_cost` marker (first marker had parentheses → `/bin/sh` syntax error, fixed);
+  legacy E07 ablation cells that the relocation glob swept up were moved back (verify 0 errors);
+  harness now logs the first generation exceptions (two LLaVA GQA aborts were OOMs).
+- Tables added: XXVI (E27); XXII–XXV updated; 757 rendered cells, 0 cross-table conflicts.
