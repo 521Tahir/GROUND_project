@@ -60,7 +60,7 @@ for i, r in enumerate(ann):
             for k_, li in enumerate(layers_idx):
                 b = gm._ctx["agca_bias"][k_] if k_ < len(gm._ctx["agca_bias"]) else None
                 if b is not None:
-                    for q, c in mentions: maps[f"bias_L{li}_q{q}"] = b[q, vpos].numpy().reshape(g)
+                    for q, c in mentions: maps[f"bias_L{li}_q{q}"] = b.float().cpu()[q, vpos.cpu()].numpy().reshape(g)
     gm.cfg.lam = lam_dep
     with torch.no_grad():   # ABox entities for overlay (prefill via generate of 1 token)
         model.generate(img, "Describe this image in detail.", max_new_tokens=1)

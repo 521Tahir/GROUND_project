@@ -28,6 +28,8 @@ def use():
 def save(fig, name, out="reports/figures/paper"):
     from pathlib import Path
     Path(out).mkdir(parents=True, exist_ok=True)
+    try: fig.set_layout_engine("constrained")
+    except Exception: pass
     for ext in ("pdf", "png"):
         fig.savefig(f"{out}/{name}.{ext}")
     plt.close(fig)

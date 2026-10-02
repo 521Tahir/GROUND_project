@@ -36,7 +36,7 @@ with open(out / "trace.jsonl", "w") as f:
             if coco is not None: checkable += 1; absent += coco not in set(r["gold_objects"]); e["coco_object"] = coco; e["in_gold"] = coco in set(r["gold_objects"])
             dps.append(e["p_before"] - e["p_after"])
         n_ev += len(tr)
-        f.write(json.dumps({"image_id": r["image_id"], "file_name": r["file_name"], "gold_objects": r["gold_objects"], "caption": cap, "events": tr}) + "\n")
+        f.write(json.dumps({"image_id": r["image_id"], "file_name": r["file_name"], "gold_objects": sorted(r["gold_objects"]), "caption": cap, "events": tr}) + "\n")
         if (i + 1) % 10 == 0: print(f"  {i+1}/{len(ann)} events={n_ev} ({time.time()-t0:.0f}s)", flush=True)
 m = {"n_images": len(ann), "n_penalty_events": n_ev, "events_per_caption": n_ev / max(len(ann), 1), "mean_prob_drop": float(np.mean(dps)) if dps else 0.0,
      "median_prob_drop": float(np.median(dps)) if dps else 0.0, "coco_checkable_events": checkable, "frac_penalised_concept_absent_from_gold": absent / max(checkable, 1)}
