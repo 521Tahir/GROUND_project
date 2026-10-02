@@ -629,3 +629,15 @@ lowers CHAIR_s slightly (32.4 vs 33.9), but it also suppresses correct object me
 falls (64.0 vs 68.5, §5.15) and why the caption-level picture is balanced (58 images fixed, 59 broken, §5.10 /
 fig_qual_captions). The precision of the penalty (31% on contested tokens) is the number to improve; it is a
 property of the ABox evidence ê and the lexical lens, not of the decoder.
+
+## 5.32 FLOPs and their attribution (E43b; `reports/complexity_table.md`; `E43/E43_flops_n10_s0`, `E43_flops_nocrd_n10_s0`, `E43_flops_nocrd_noomp_n10_s0`)
+
+Operator-level FLOP counts (torch `FlopCounterMode`, eager attention, batch 1, the E11 COCO probe, 64 new tokens):
+the backbone costs 7,073 GFLOPs for prefill and 15.0 GFLOPs per decoded token; GROUND-X (config A) costs 7,796
+(+10.2%) and 28.6 (+90.6%). Disabling CRD changes nothing (28.6); disabling CRD and OMP together returns to the
+backbone's per-token cost (14.4 GFLOPs) and leaves +8.8% on prefill (the ABox / region router and AGCA
+signatures). **All per-token overhead is therefore the OMP path (concept router + lexical lens at every step)**,
+which is the same component E11 attributes the wall-clock overhead to (37.9 vs 25.1 ms per token, +51%; the
+pre-4.2.3 path was 120 ms). The FLOP overhead (+91%) is larger than the latency overhead (+51%) because the router
+and lens are dense matrix products that run at high utilisation. This is the cost that a cheaper router (e.g.
+scoring only the top-k signature block, or every second token) would reduce; it is reported as measured.

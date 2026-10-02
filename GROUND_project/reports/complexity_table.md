@@ -43,7 +43,7 @@ _one A6000 per job, bf16, batch 4x16 grad-accum, 12,025 samples, 1 epoch; cards 
 |---|---:|---:|
 | Qwen2.5-VL-7B | 7,073.3 | 15.02 |
 | GROUND-X (deployed) | 7,795.9 (+10.22%) | 28.63 (+90.58%) |
-| GROUND-X w/o CRD (GROUND_EVAL_DISABLE=crd) | TBD (queued E43fl_nocrd) | TBD |
-| GROUND-X w/o CRD, w/o OMP (=crd,omp) | TBD (queued E43fl_nocrd_noomp) | TBD |
+| GROUND-X w/o CRD (GROUND_EVAL_DISABLE=crd) | 7,697.5 (+8.83%) | 14.45 (+-3.82%) |
+| GROUND-X w/o CRD, w/o OMP (=crd,omp) | 7,697.5 (+8.83%) | 14.45 (+-3.82%) |
 
 _FlopCounterMode operator counts (matmul + sdpa), batch 1, same COCO probe as E11; prefill = 1-token generation; decode = (N-token − 1-token) / (N−1)_
