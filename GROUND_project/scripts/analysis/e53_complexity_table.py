@@ -39,10 +39,10 @@ out += ["", "## FLOPs (E43_flops: torch FlopCounterMode, batch 1, same COCO prob
 if fl:
     b, g = fl["backbone"], fl["ground_gx23"]
     out += ["| Method | Prefill (GFLOPs) | Decode (GFLOPs / token) |", "|---|---:|---:|", f"| Qwen2.5-VL-7B | {b['prefill_gflops_mean']:,.1f} | {b['decode_gflops_per_token_mean']:,.2f} |",
-            f"| GROUND-X (deployed) | {g['prefill_gflops_mean']:,.1f} (+{fl['overhead_prefill_pct']:.2f}%) | {g['decode_gflops_per_token_mean']:,.2f} (+{fl['overhead_decode_pct']:.2f}%) |"]
+            f"| GROUND-X (deployed) | {g['prefill_gflops_mean']:,.1f} ({fl['overhead_prefill_pct']:+.2f}%) | {g['decode_gflops_per_token_mean']:,.2f} ({fl['overhead_decode_pct']:+.2f}%) |"]
     for tag, lab in (("nocrd", "GROUND-X w/o CRD (GROUND_EVAL_DISABLE=crd)"), ("nocrd_noomp", "GROUND-X w/o CRD, w/o OMP (=crd,omp)")):
-        t = sorted(glob.glob(str(R / "E43" / f"E43_flops_{tag}_n*_s0" / "metrics.json")))
-        if t: tg = load(t[-1])["ground_gx23"]; out.append(f"| {lab} | {tg['prefill_gflops_mean']:,.1f} (+{100*(tg['prefill_gflops_mean']/b['prefill_gflops_mean']-1):.2f}%) | {tg['decode_gflops_per_token_mean']:,.2f} (+{100*(tg['decode_gflops_per_token_mean']/b['decode_gflops_per_token_mean']-1):.2f}%) |")
+        t = sorted(glob.glob(str(R / "E43" / f"E43_flops_{tag}_n[0-9]*_s0" / "metrics.json")))
+        if t: tg = load(t[-1])["ground_gx23"]; out.append(f"| {lab} | {tg['prefill_gflops_mean']:,.1f} ({100*(tg['prefill_gflops_mean']/b['prefill_gflops_mean']-1):+.2f}%) | {tg['decode_gflops_per_token_mean']:,.2f} ({100*(tg['decode_gflops_per_token_mean']/b['decode_gflops_per_token_mean']-1):+.2f}%) |")
         else: out.append(f"| {lab} | TBD (queued E43fl_{tag}) | TBD |")
     out += ["", f"_{fl['note']}_"]
 else: out.append("TBD — E43_flops run pending (queued as E43fl).")
