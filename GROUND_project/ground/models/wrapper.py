@@ -10,6 +10,7 @@ clear error under newer versions so the runner selects the pinned env
 from __future__ import annotations
 
 import glob
+import os
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -83,7 +84,7 @@ class VLM:
             cls = LlavaNextForConditionalGeneration
         from transformers import AutoProcessor
         self.model = cls.from_pretrained(
-            self.model_id, dtype=dtype, attn_implementation="sdpa",
+            self.model_id, dtype=dtype, attn_implementation=os.environ.get("GROUND_ATTN_IMPL", "sdpa"),   # E48: "eager" returns attention weights
             device_map={"": self.device}).eval()
         self.processor = AutoProcessor.from_pretrained(self.model_id,
                                                        use_fast=True)

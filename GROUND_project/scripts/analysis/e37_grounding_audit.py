@@ -42,6 +42,8 @@ def iou(b1, b2):
 scores, labels = [], []; ent = defaultdict(int); lift_ok = lift_n = 0
 trie = build_mention_trie(model.tok, names, stoplist=MENTION_STOPLIST)
 rt = defaultdict(float); rt_n = defaultdict(int); examples = []
+out = R / a.exp / f"{a.exp}_{a.name}_grounding_audit_n{a.n}_s{a.seed}"; out.mkdir(parents=True, exist_ok=True)
+pairs_f = open(out / "router_pairs.jsonl", "w")      # E52: (mentioned concept, routed top-8) per mention token → confusion matrix offline
 last_hs = {}
 layers = gm._decoder_layers(); h_handle = layers[-1].register_forward_hook(lambda m, i, o: last_hs.__setitem__("h", (o[0] if isinstance(o, tuple) else o)))
 for i, rec in enumerate(ann):
@@ -109,6 +111,8 @@ for i, rec in enumerate(ann):
             if q in mention and names[mention[q]] not in TEMPLATE:
                 c = mention[q]; k = top[q - 1].tolist(); k_same = top[q].tolist()
                 rt["mention_top1"] += k[0] == c; rt["mention_top8"] += c in k; rt_n["mention"] += 1
+                rt["mention_top5"] += c in k[:5]
+                pairs_f.write(json.dumps({"mention": int(c), "topk": [int(x) for x in k], "first": (q - 1) not in mention, "p": float(rp[q - 1]) if rp is not None else None}) + "\n")
                 rt["mention_top1_samepos"] += k_same[0] == c; rt["mention_top8_samepos"] += c in k_same
                 if (q - 1) not in mention:                               # first token of the mention
                     rt["first_top1"] += k[0] == c; rt["first_top8"] += c in k; rt_n["first"] += 1
@@ -118,7 +122,7 @@ for i, rec in enumerate(ann):
                 rt_n["nonmention"] += 1
                 if rp is not None: rt["nonmention_p"] += float(rp[q]); rt["nonmention_routed"] += float(rp[q]) > 0.5
     if (i + 1) % 50 == 0: print(f"  {i+1}/{len(ann)} ({time.time()-t0:.0f}s)", flush=True)
-h_handle.remove()
+h_handle.remove(); pairs_f.close()
 S, L = np.array(scores), np.array(labels)
 def prf(th):
     pred = S >= th; tp, fp, fn = int((pred & (L == 1)).sum()), int((pred & (L == 0)).sum()), int((~pred & (L == 1)).sum())
@@ -139,11 +143,10 @@ metrics = {"n_images": len(ann), "abox_detection": {"precision": prec, "recall":
            "hierarchy_lift_ancestor_detected": lift_ok / max(lift_n, 1), "lift_checks": lift_n,
            "router": {"mention_positions": rt_n["mention"], "top1_acc": rt["mention_top1"] / max(rt_n["mention"], 1), "top8_acc": rt["mention_top8"] / max(rt_n["mention"], 1),
                       "top1_acc_samepos": rt["mention_top1_samepos"] / max(rt_n["mention"], 1), "top8_acc_samepos": rt["mention_top8_samepos"] / max(rt_n["mention"], 1),
-                      "first_token_positions": rt_n["first"], "first_top1_acc": rt["first_top1"] / max(rt_n["first"], 1), "first_top8_acc": rt["first_top8"] / max(rt_n["first"], 1),
+                      "top5_acc": rt["mention_top5"] / max(rt_n["mention"], 1), "first_token_positions": rt_n["first"], "first_top1_acc": rt["first_top1"] / max(rt_n["first"], 1), "first_top8_acc": rt["first_top8"] / max(rt_n["first"], 1),
                       "mention_mean_p": rt["mention_p"] / max(rt_n["mention"], 1), "nonmention_positions": rt_n["nonmention"], "nonmention_mean_p": rt["nonmention_p"] / max(rt_n["nonmention"], 1),
                       "nonmention_routed_frac": rt["nonmention_routed"] / max(rt_n["nonmention"], 1), "examples": examples},
            "categories_without_concept": json.load(open(C / "oracle_abox_coco_val2014.meta.json"))}
-out = R / a.exp / f"{a.exp}_{a.name}_grounding_audit_n{len(ann)}_s{a.seed}"; out.mkdir(parents=True, exist_ok=True)
 man = {"run_id": out.name, "exp": a.exp, "model": a.name, "model_source": a.ckpt, "benchmark": "grounding_audit", "n": len(ann), "seed": a.seed,
        "git": git_state(Path(os.environ["GROUND_ROOT"])), "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(), "wall_s": time.time() - t0,
        "ground_env": {k: v for k, v in os.environ.items() if k.startswith("GROUND_")}, "gpu": os.environ.get("CUDA_VISIBLE_DEVICES", "?")}

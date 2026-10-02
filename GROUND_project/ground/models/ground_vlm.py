@@ -693,6 +693,8 @@ class GroundQwen(nn.Module):
                     vb.nonzero().squeeze(-1).unsqueeze(0)] = \
                     bias[0].to(hs.dtype)
                 bias_full[b] = out
+            if os.environ.get("GROUND_AGCA_CAPTURE") == "1":          # E48 (diagnostic): keep the bias map for visualisation
+                self._ctx.setdefault("agca_bias", []).append(bias_full[0].detach().float().cpu())
             new_mask = bias_full.unsqueeze(1)
             if am is not None:
                 new_mask = am + new_mask.to(am.dtype)

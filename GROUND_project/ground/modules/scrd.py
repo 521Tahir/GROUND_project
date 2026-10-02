@@ -25,6 +25,7 @@ is suppressed by the declared-disjointness mass. Both terms read the ABox
 """
 from __future__ import annotations
 
+import os
 import re
 from typing import Dict, List, Optional, Sequence, Set
 
@@ -312,6 +313,15 @@ class SpanCRD(LogitsProcessor):
                 conflict = entity_conflicts(ab, c_best, k, self.disj)
             pen = self.gv * min(max(self.tau - e_hat, 0.0), 1.0) + self.go * conflict
             if pen > 0:
-                scores[0, t] = scores[0, t] - pen
+                if os.environ.get("GROUND_SCRD_TRACE") == "1":          # E49 (diagnostic): record the probability shift
+                    p_before = float(torch.softmax(scores[0].float(), -1)[t])
+                    scores[0, t] = scores[0, t] - pen
+                    p_after = float(torch.softmax(scores[0].float(), -1)[t])
+                    c_rec = int(c_best) if k is not None else int(max(cs.tolist(), key=lambda c: ab.e_hat(int(c), 0.0)))
+                    self.gm._ctx.setdefault("scrd_trace", []).append({"tok": int(t), "concept": c_rec, "p_before": p_before, "p_after": p_after,
+                                                                       "pen": float(pen), "e_hat": float(e_hat), "conflict": float(conflict), "entity": k,
+                                                                       "step": int(input_ids.shape[-1]) if input_ids is not None else -1})
+                else:
+                    scores[0, t] = scores[0, t] - pen
                 self.n_braked += 1
         return scores
