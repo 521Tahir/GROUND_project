@@ -1,0 +1,27 @@
+{
+ "exp": "E19",
+ "a": "ground_gx23",
+ "b": "posthoc_verifier",
+ "results": {
+  "aokvqa": {
+   "mean_a": 0.8844,
+   "sd_a": 0.0033615472627943252,
+   "n_seeds_a": 5,
+   "mean_b": 0.885,
+   "sd_b": 0.0028284271247461922,
+   "n_seeds_b": 5,
+   "delta_seed": -0.0006000000000000449,
+   "bootstrap": {
+    "delta": -0.0006,
+    "ci95": [
+     -0.0014,
+     0.0
+    ],
+    "p_raw": 1.0,
+    "n_examples": 5000,
+    "p_holm": 1.0
+   },
+   "cohens_d": -0.19314683399390944
+  }
+ }
+}

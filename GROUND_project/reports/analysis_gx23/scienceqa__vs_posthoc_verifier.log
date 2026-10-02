@@ -1,0 +1,27 @@
+{
+ "exp": "E19",
+ "a": "ground_gx23",
+ "b": "posthoc_verifier",
+ "results": {
+  "scienceqa": {
+   "mean_a": 0.8824,
+   "sd_a": 0.013667479650615922,
+   "n_seeds_a": 5,
+   "mean_b": 0.8816,
+   "sd_b": 0.01415273825095343,
+   "n_seeds_b": 5,
+   "delta_seed": 0.0007999999999999119,
+   "bootstrap": {
+    "delta": 0.0008,
+    "ci95": [
+     -0.0002,
+     0.002
+    ],
+    "p_raw": 0.0998,
+    "n_examples": 5000,
+    "p_holm": 0.0998
+   },
+   "cohens_d": 0.057503383477322485
+  }
+ }
+}

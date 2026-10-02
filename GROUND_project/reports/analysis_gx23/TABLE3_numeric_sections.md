@@ -11,8 +11,10 @@ SPIN [18]                        86.9±1.5(5)     85.7±1.5(5)     86.4±2.7(5) 
 MR-MKG [12]                      88.8±0.8(5)     87.1±1.3(5)     86.8±2.5(5)     33.0±2.0(5)     16.5±1.0(5)     88.2±0.3(5)      2.8±0.5(5)
 KG/Ontology-RAG [13]            90.0±2.0(5)*     85.4±1.3(5)     85.6±1.3(5)     29.3±2.3(5)     14.9±1.1(5)     84.2±0.5(5)      3.9±0.0(5)
 Post-hoc DL verifier [14]        87.0±1.4(5)     85.8±1.5(5)     86.3±2.8(5)     28.3±2.4(5)     15.2±0.9(5)     87.4±0.5(5)      3.8±0.1(5)
+ASD/AOD [7] (DEV-trained direction)     85.2±2.0(5)     83.9±1.9(5)     85.3±3.3(5)     33.1±2.1(2)     16.9±1.6(2)     86.9±0.7(2)             TBD
+VTI (latent steering; port, DEV directions)     87.3±1.6(5)     86.4±1.4(5)     86.5±2.4(5)     35.0±2.5(5)     17.8±0.8(5)    88.5±0.6(5)*      3.9±0.0(5)
 GROUND (ours, LAR v3.5)          88.5±2.1(5)     86.9±0.9(5)     87.7±1.6(5)     33.9±2.0(5)     16.9±0.8(5)     87.4±0.8(5)      4.1±0.0(5)
-GROUND-X v2.3 (ours)             89.4±1.7(5)    88.2±1.1(5)*     87.7±2.3(5)     32.4±2.6(5)     16.6±1.1(5)    88.9±0.5(5)*      4.0±0.1(5)
+GROUND-X v2.3 (ours)             89.4±1.7(5)    88.2±1.1(5)*     87.7±2.3(5)     32.4±2.6(5)     16.6±1.1(5)     87.4±0.7(5)      4.0±0.1(5)
 GROUND v2 random-router (abl.)     88.8±1.0(5)     87.1±1.3(5)     87.6±2.3(5)     34.4±2.8(5)     16.9±1.0(5)     88.3±0.5(5)      4.1±0.1(5)
 GROUND-TL (2-stage) †            88.2±1.2(5)     87.6±1.3(5)     85.8±2.2(5)     35.2±1.5(5)     17.6±0.4(5)     86.0±0.9(5)      4.0±0.1(5)
 --------------------------------------------------------------------------------------------------------------------------------------------
@@ -34,6 +36,8 @@ SPIN [18]                        88.5±0.3(5)     61.8±3.1(5)     58.8±1.0(5) 
 MR-MKG [12]                      88.3±0.4(5)     75.3±2.0(5)     63.5±0.6(5)     93.7±0.7(5)     54.2±0.2(5)     65.9±3.0(5)
 KG/Ontology-RAG [13]             82.8±0.4(5)     48.5±1.7(5)     50.8±1.1(5)     85.9±1.6(5)     46.3±0.0(5)     62.7±0.3(5)
 Post-hoc DL verifier [14]        88.5±0.3(5)     71.7±2.7(5)     60.2±1.4(5)     88.2±1.4(5)     52.7±0.0(5)     58.9±0.4(5)
+ASD/AOD [7] (DEV-trained direction)     88.1±1.8(5)     71.0±2.7(4)     59.9±1.1(5)     86.9±1.7(5)     53.1±0.0(3)     58.0±1.2(4)
+VTI (latent steering; port, DEV directions)     87.4±0.4(5)     64.8±2.7(5)     58.3±1.2(5)     87.5±0.8(5)     52.4±0.0(5)     58.2±0.3(5)
 GROUND (ours, LAR v3.5)          88.2±0.6(5)     71.0±2.7(5)     60.4±0.6(5)     88.4±1.3(5)     52.2±0.4(5)     59.6±0.4(5)
 GROUND-X v2.3 (ours)             88.4±0.3(5)     71.6±2.9(5)     60.1±1.1(5)     88.2±1.4(5)     53.0±0.3(5)     58.8±0.3(5)
 GROUND v2 random-router (abl.)     87.9±0.3(5)     70.7±2.1(5)     61.4±0.8(5)     88.6±1.2(5)     53.0±0.8(5)     59.0±1.2(5)
@@ -42,19 +46,21 @@ GROUND-TL (2-stage) †            87.6±0.5(5)     75.1±1.3(5)     63.5±0.8(5
 ```
 
 ```
-TABLE V. Ontology consistency, certification, calibration. ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG, whose decoding or retrieval defines no single first-token distribution; CCR_assert = assertion-level certified rate (ADR-005), defined for GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).
+TABLE V. Ontology consistency, certification, calibration. OCR/OVC: E44 — strict assertion extractor (HARNESS_CHANGELOG 2026-09-30) scored on the saved captions against the DEPLOYED ontology split (ontology_v23c train_pruned / held); the legacy extractor on the v21 split is kept as Table V-legacy in the appendix. OCR-held is saturated for every method — see Table XX (activated held-out constraints). ECE/Brier: mean over ScienceQA/A-OKVQA/MMMU first-token letter distributions (n=500 each); n/a for VCD/OPERA/MR-MKG/KG-RAG/post-hoc, whose decoding or retrieval defines no single first-token distribution; CCR_assert = assertion-level certified rate (ADR-005), defined for GROUND rows only; Concept-F1 vs COCO gold objects (router methods only).
 Method                           OCR-in ↑   OCR-held ↑ CCR_assert ↑        OVC ↓          ECE ↓        Brier ↓   Concept-F1 ↑
 -----------------------------------------------------------------------------------------------------------------------------
-Qwen2.5-VL-7B [2]             30.9±1.7(5)  99.3±0.3(5)          n/a   1.6±0.1(5) 0.074±0.010(5) 0.310±0.015(5)            n/a
-VCD [16]                      29.7±3.6(5)  99.4±0.4(5)          n/a   1.5±0.1(5)            TBD            TBD            n/a
-OPERA [17]                    56.2±1.8(5)  99.7±0.3(5)          n/a   1.0±0.1(5)            TBD            TBD            n/a
-SPIN [18]                     47.2±1.6(5)  99.4±0.4(5)          n/a   1.1±0.1(5) 0.072±0.010(5) 0.309±0.015(5)            n/a
-MR-MKG [12]                   35.0±2.6(5)  99.4±0.5(5)          n/a   1.3±0.1(5)            TBD            TBD            n/a
-KG/Ontology-RAG [13]          35.5±1.9(5)  99.6±0.3(5)          n/a   1.4±0.1(5)            TBD            TBD            n/a
-Post-hoc DL verifier [14]     92.6±0.5(5)  99.4±0.3(5)          n/a   0.1±0.0(5)            TBD            TBD            n/a
-GROUND (ours, LAR v3.5)       32.3±1.4(5)  99.4±0.3(5)   0.0±0.0(5)   1.5±0.0(5) 0.063±0.009(5) 0.306±0.015(5)    12.3±0.7(5)
-GROUND-X v2.3 (ours)          43.7±1.9(5)  99.1±0.8(5)   1.9±0.6(5)   1.1±0.0(5) 0.071±0.007(5) 0.310±0.015(5)    10.9±0.5(5)
-GROUND v2 random-router (abl.)  37.4±1.7(5)  99.3±0.5(5)   0.0±0.0(5)   1.3±0.0(5) 0.094±0.011(5) 0.318±0.016(5)     0.0±0.0(5)
+Qwen2.5-VL-7B [2]             44.2±1.3(5) 100.0±0.0(5)          n/a   0.9±0.0(5) 0.074±0.010(5) 0.310±0.015(5)            n/a
+VCD [16]                      36.4±3.0(5) 100.0±0.0(5)          n/a   1.2±0.1(5)            n/a            n/a            n/a
+OPERA [17]                    66.0±1.2(5) 100.0±0.0(5)          n/a   0.5±0.0(5)            n/a            n/a            n/a
+SPIN [18]                     57.0±2.8(5) 100.0±0.0(5)          n/a   0.7±0.1(5) 0.072±0.010(5) 0.309±0.015(5)            n/a
+MR-MKG [12]                   47.0±3.8(5) 100.0±0.0(5)          n/a   0.8±0.1(5)            n/a            n/a            n/a
+KG/Ontology-RAG [13]          49.8±1.1(5) 100.0±0.0(5)          n/a   0.7±0.0(5)            n/a            n/a            n/a
+Post-hoc DL verifier [14]     53.4±1.3(5) 100.0±0.0(5)          n/a   0.7±0.0(5)            n/a            n/a            n/a
+ASD/AOD [7] (DEV-trained direction)  46.0±1.4(2) 100.0±0.0(2)          n/a   0.9±0.0(2)            TBD            TBD            n/a
+VTI (latent steering; port, DEV directions)  36.2±1.4(5) 100.0±0.0(5)          n/a   1.1±0.0(5) 0.066±0.007(5) 0.319±0.014(5)            n/a
+GROUND (ours, LAR v3.5)       42.7±1.0(5) 100.0±0.0(5)   0.0±0.0(5)   1.0±0.0(5) 0.063±0.009(5) 0.306±0.015(5)    12.3±0.7(5)
+GROUND-X v2.3 (ours)          68.4±1.8(5) 100.0±0.0(5)   1.9±0.6(5)   0.4±0.0(5) 0.071±0.007(5) 0.310±0.015(5)    10.9±0.5(5)
+GROUND v2 random-router (abl.)  43.0±3.4(5) 100.0±0.0(5)   0.0±0.0(5)   1.0±0.1(5) 0.094±0.011(5) 0.318±0.016(5)     0.0±0.0(5)
 ```
 
 ## B. GROUND-X vs each matched baseline: seed-level Δ, paired bootstrap 95% CI, Holm–Bonferroni p, Cohen's d
@@ -68,13 +74,13 @@ GROUND v2 random-router (abl.)  37.4±1.7(5)  99.3±0.5(5)   0.0±0.0(5)   1.3±
 | aokvqa | qwen2_5_vl_7b | -0.06 | [-0.14, +0.00] | 1.0000 | 1.0000 | -0.19 | 5/5 |
 | aokvqa | spin | -0.08 | [-0.22, +0.06] | 0.8890 | 0.8890 | -0.25 | 5/5 |
 | aokvqa | vcd | +1.86 | [+1.24, +2.50] | 0.0000 | 0.0000 | 4.97 | 5/5 |
-| gqa | kg_rag | +9.28 | [+8.18, +10.38] | 0.0000 | 0.0000 | 8.37 | 5/5 |
-| gqa | mrmkg | -3.48 | [-4.38, -2.58] | 1.0000 | 1.0000 | -3.77 | 5/5 |
-| gqa | opera | +0.38 | [-0.26, +1.04] | 0.1323 | 0.1323 | 0.28 | 5/5 |
-| gqa | posthoc_verifier | -0.16 | [-0.40, +0.08] | 0.9216 | 0.9216 | -0.13 | 5/5 |
-| gqa | qwen2_5_vl_7b | -0.16 | [-0.40, +0.08] | 0.9216 | 0.9216 | -0.13 | 5/5 |
-| gqa | spin | +1.22 | [+0.80, +1.66] | 0.0000 | 0.0000 | 1.13 | 5/5 |
-| gqa | vcd | +1.64 | [+0.80, +2.46] | 0.0002 | 0.0002 | 1.66 | 5/5 |
+| gqa | kg_rag | +9.30 | [+8.20, +10.40] | 0.0000 | 0.0000 | 8.45 | 5/5 |
+| gqa | mrmkg | -3.46 | [-4.36, -2.56] | 1.0000 | 1.0000 | -3.79 | 5/5 |
+| gqa | opera | +0.40 | [-0.22, +1.04] | 0.1135 | 0.1135 | 0.30 | 5/5 |
+| gqa | posthoc_verifier | -0.14 | [-0.34, +0.06] | 0.9398 | 0.9398 | -0.11 | 5/5 |
+| gqa | qwen2_5_vl_7b | -0.14 | [-0.34, +0.06] | 0.9398 | 0.9398 | -0.11 | 5/5 |
+| gqa | spin | +1.24 | [+0.84, +1.66] | 0.0000 | 0.0000 | 1.15 | 5/5 |
+| gqa | vcd | +1.66 | [+0.84, +2.46] | 0.0002 | 0.0002 | 1.69 | 5/5 |
 | mmmu | kg_rag | +6.71 | [+0.13, +2.19] | 0.0141 | 0.0141 | 33.65 | 5/5 |
 | mmmu | mrmkg | -1.18 | [-1.91, +0.25] | 0.9396 | 0.9396 | -4.61 | 5/5 |
 | mmmu | opera | +3.05 | [-0.50, +1.41] | 0.1807 | 0.1807 | 15.28 | 5/5 |
@@ -115,7 +121,7 @@ GROUND v2 random-router (abl.)  37.4±1.7(5)  99.3±0.5(5)   0.0±0.0(5)   1.3±
 
 | Method | CHAIR_s ↓ | CHAIR_i ↓ | AMBER F1 ↑ | MMHal ↑ | CCR_assertion ↑ |
 |---|---|---|---|---|---|
-| GROUND-X v2.3 | 32.4±2.6 (n=5) | 16.6±1.1 (n=5) | 88.9±0.5 (n=5) | 4.0±0.1 (n=5) | 1.9±0.6 (n=5) |
+| GROUND-X v2.3 | 32.4±2.6 (n=5) | 16.6±1.1 (n=5) | 87.4±0.7 (n=5) | 4.0±0.1 (n=5) | 1.9±0.6 (n=5) |
 | Qwen2.5-VL-7B | 33.4±2.1 (n=5) | 16.8±0.7 (n=5) | 87.4±0.5 (n=5) | 3.8±0.0 (n=5) | TBD |
 | VCD | 37.6±2.1 (n=5) | 18.5±0.7 (n=5) | 87.3±0.4 (n=5) | 3.8±0.1 (n=5) | TBD |
 | OPERA | 17.6±1.6 (n=5) | 12.3±1.0 (n=5) | 85.2±0.8 (n=5) | 3.2±0.0 (n=5) | TBD |

@@ -1,0 +1,27 @@
+{
+ "exp": "E19",
+ "a": "ground_gx23",
+ "b": "opera",
+ "results": {
+  "aokvqa": {
+   "mean_a": 0.8844,
+   "sd_a": 0.0033615472627943252,
+   "n_seeds_a": 5,
+   "mean_b": 0.836,
+   "sd_b": 0.004527692569068712,
+   "n_seeds_b": 5,
+   "delta_seed": 0.0484,
+   "bootstrap": {
+    "delta": 0.0484,
+    "ci95": [
+     0.0408,
+     0.0562
+    ],
+    "p_raw": 0.0,
+    "n_examples": 5000,
+    "p_holm": 0.0
+   },
+   "cohens_d": 12.137990674327552
+  }
+ }
+}
