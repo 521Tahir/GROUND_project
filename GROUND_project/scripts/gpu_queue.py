@@ -193,7 +193,7 @@ class _Adopted:
         # (the harness prints a Traceback on failure; the daemon's own
         # results_dir only holds the launch manifest, so it is no signal)
         tail = sh(f"tail -60 {shlex.quote(str(LOGS / (self.rec['run_id'] + '.log')))}")
-        bad = ("Traceback" in tail) or ("out of memory" in tail.lower()) or ("CUDA out of memory" in tail)
+        bad = ("Traceback" in tail) or ("KeyboardInterrupt" in tail) or ("out of memory" in tail.lower()) or ("CUDA out of memory" in tail)
         return 1 if bad else 0
 
 
