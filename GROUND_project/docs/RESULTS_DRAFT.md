@@ -641,3 +641,12 @@ which is the same component E11 attributes the wall-clock overhead to (37.9 vs 2
 pre-4.2.3 path was 120 ms). The FLOP overhead (+91%) is larger than the latency overhead (+51%) because the router
 and lens are dense matrix products that run at high utilisation. This is the cost that a cheaper router (e.g.
 scoring only the top-k signature block, or every second token) would reduce; it is reported as measured.
+
+## 5.33 Geometry dimension sensitivity (E51; Fig. fig_dims, Table XXVIII; `geometry_v23_d{64,256}_s0`, E51 cells)
+
+Stage 1 retrained at d_E = d_H ∈ {64, 256} on the v23c T-Box with the deployed recipe (100k steps, seed 0) reaches
+the fidelity gate in every case: 95.6% (d=64), 95.4% (d=128, deployed), 95.9% (d=256) after noise pruning, with
+the same per-family profile (⊑ 95.5 / 95.5 / 95.6, ⊥ 100 / 100 / 100, roles 94.7 / 93.5 / 95.2). Stage-1 fidelity
+is therefore flat in the dimension, consistent with §5.25 (the boxes use ~9 active coordinates regardless of d).
+Downstream cells (CCR, POPE-adv F1, CHAIR_s / OCR-in after Stage 2 at each d) are queued behind the Stage-2
+trainings `S2d64` / `S2d256` and are filled in Table XXVIII when they land.

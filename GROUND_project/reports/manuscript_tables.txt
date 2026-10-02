@@ -479,7 +479,7 @@ GROUND-X v2.3 (ours)           92.5±0.0(3)  100.0±0.0(3)   85.7±0.0(3)   85.7
 TABLE XXVII. Inference-time component grid (E50) on the trained GROUND-X checkpoints (3 seeds; full model 5) and the POES-scale DEV sweep (η × trained η₀; GQA-dev n=500, seeds 0–2; selection on DEV only). AGCA off = λ=0.
 POPE-adv F1                    AGCA on        AGCA off
 fusion on                  87.7±2.3(5)     87.0±2.7(3)
-fusion off                 85.7±3.5(3)     86.0±5.0(2)
+fusion off                 85.7±3.5(3)     85.8±3.5(3)
 CHAIR_s / OCR-in                             AGCA on                      AGCA off
 S-CRD on                   32.4±2.6(5) / 43.7±1.9(5)     31.3±0.6(3) / 41.6±1.4(3)
 S-CRD off                  33.9±0.4(3) / 31.7±1.5(3)                     TBD / TBD
@@ -491,9 +491,9 @@ S-CRD off                  33.9±0.4(3) / 31.7±1.5(3)                     TBD /
 TABLE XXVIII. Geometry dimension sensitivity (E51; seed 0; Stage 1 and Stage 2 retrained per d on the v23c T-Box; d=128 is the deployed model).
 d_E = d_H     fidelity  CCR_assert  POPE-adv F1   CHAIR_s    OCR-in
 -------------------------------------------------------------------
-64                 TBD         TBD          TBD       TBD       TBD
+64                95.6         TBD          TBD       TBD       TBD
 128               95.4  1.9±0.0(1)  85.6±0.0(1)31.8±0.0(1)43.4±0.0(1)
-256                TBD         TBD          TBD       TBD       TBD
+256               95.9         TBD          TBD       TBD       TBD
 
 ====================================================================================================
 TABLE XXIX. Mechanistic diagnostics on DEV data (E45–E49, E52; seed-0 checkpoint). Every value is read from the analysis metrics JSON named in brackets.
