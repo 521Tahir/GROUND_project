@@ -1323,3 +1323,26 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   rendered cells, 0 cross-table conflicts, 0 TBD, verify 0 errors, 96 tests green. Open: E16 (human
   eval) and E34(d) (ontology audit pack) — annotators; LaTeX tables to be regenerated from
   reports/manuscript_tables.txt by Tahir.
+
+## Session 2026-10-02 (advisor round, Phase 7 — figures and captures)
+
+- Figure pipeline built (`scripts/figures/*.py`, `make_all.sh`, shared `style.py`); 17 publication figures in
+  `reports/figures/paper` regenerated from JSON: runtime/memory, AGCA scaling, coverage/corruption, geometry
+  variants, forest plot, DEV sweeps (η panel pending), reliability diagrams, boxes, Poincaré cones + cone test,
+  latent PCA/t-SNE/UMAP, POES movement, POPE and caption qualitative panels, component grid, router confusion,
+  attention maps + summary, S-CRD probability shift. `reports/complexity_table.md` (params, training hours, latency,
+  memory, FLOPs). Every number in the new RESULTS sections (§5.25–§5.31) traces to a metrics JSON (E45–E49, E52
+  analysis dirs written by the scripts).
+- Captures landed: E45 latent (876 mentions), E47 POES movement (865), E48 attention (24 images), E49 S-CRD trace
+  (60 captions), E37 audit v4 → E52. Failures fixed and resubmitted: E48 device mismatch, E49 set→JSON, E43 FLOPs
+  sdpa assertion (eager attention).
+- Honest findings written up: cones saturate (ψ=90° for 94.5% of parents; Limitation 13); boxes use ~9/128 coords;
+  GROUND projection does not raise category separability; AGCA bias barely moves attention (L1 0.059); S-CRD
+  contested-token precision 31% (69% of penalised COCO tokens are present objects) — explains recall loss and the
+  balanced caption fix/break count (58/59); router person-attractor (36% of animal/vehicle mentions → person).
+- Running/queued: E50 component-grid "both off" cells (CGnfag* landed, CGnsag* captions running), η DEV sweep (24
+  ET* cells, released after the dims trainings started), E51 dims chain (S1d64/S1d256 training on GPU 5, then
+  S2d*, then D*), E43 FLOPs attribution (nocrd, nocrd_noomp). Queue gotcha: heavy jobs starve while light jobs pend;
+  park light jobs in `hold_eta` to let trainings start.
+- Next: when the η cells land → fig_sweeps η panel + E50 table; when E51 lands → dims table/figure + RESULTS
+  §5.32; when attribution FLOPs land → complexity table rows; final render/verify; LaTeX regeneration by the user.
