@@ -880,9 +880,10 @@ def table_xxvii():
     for lab, on, off in (("S-CRD on", "ground_gx23", "ground_gx23_agcaoff"), ("S-CRD off", "ground_gx23_noscrd", "ground_gx23_noscrd_agcaoff")):
         print(f"{lab:22s}{fmt(on, 'captions', 'chair_s') + ' / ' + fmt(on, 'captions', 'ocr_in'):>30s}{fmt(off, 'captions', 'chair_s') + ' / ' + fmt(off, 'captions', 'ocr_in'):>30s}")
     print("  POES scale η (GQA-dev accuracy):")
-    eta0 = next((m for m in ("ground_gx23_fusion_dev", "ground_gx23_dev") if cells(m, "gqa_dev", "accuracy")), None)
+    eta0 = "ground_gx23_lam0.5"     # the deployed inference config (λ=0.5, k=8, η=0) on GQA-dev at 3 seeds — same cells as the λ/k sweeps
     print(f"    η=0 (deployed) {fmt(eta0, 'gqa_dev', 'accuracy'):>16s}   " + "   ".join(f"η={e} {fmt(f'ground_gx23_eta{e}_dev', 'gqa_dev', 'accuracy')}" for e in ("0.25", "0.5", "1", "2")))
-    print("    POPE-dev adv-F1: " + "   ".join(f"η={e} {fmt(f'ground_gx23_eta{e}_dev', 'pope_dev', 'f1_adversarial')}" for e in ("0.25", "0.5", "1", "2")))
+    print("  POES scale η (presence-dev F1 / accuracy, n=600):")
+    print(f"    η=0 (deployed) {fmt('ground_gx23_full_dev', 'presence_dev', 'f1_dev') + ' / ' + fmt('ground_gx23_full_dev', 'presence_dev', 'acc_dev'):>28s}   " + "   ".join(f"η={e} {fmt(f'ground_gx23_eta{e}_dev', 'presence_dev', 'f1_dev')} / {fmt(f'ground_gx23_eta{e}_dev', 'presence_dev', 'acc_dev')}" for e in ("0.25", "0.5", "1", "2")))
 
 
 def table_xxviii():

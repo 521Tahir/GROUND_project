@@ -140,13 +140,18 @@ def fig_sweeps():
     for ax, (title, pts, bench, key, dep) in zip(axs[:3], panels):
         xs, ys, es = [], [], []
         for lab, tag in pts:
-            v = runs(f"E10/E10_ground_gx23_{tag}_{bench}_*", key) if tag else runs(f"GXDEV/GXDEV_ground_gx23_fusion_dev_{bench}_*", key)
+            v = runs(f"E10/E10_ground_gx23_{tag}_{bench}_*", key) if tag else runs(f"E10/E10_ground_gx23_lam0.5_{bench}_*", key)   # η=0 = deployed config (λ=0.5, k=8), 3 seeds
             if v: xs.append(lab); mu, sd, n = ms(v); ys.append(mu * 100); es.append(sd * 100)
         if len(xs) < 2: ax.text(0.5, 0.5, "η sweep running\n(E50)", ha="center", va="center", transform=ax.transAxes, color=S.MUTED); ax.set_xlabel(title); continue
         x = np.arange(len(xs)); ax.errorbar(x, ys, yerr=es, fmt="-o", color=S.GROUND, ms=4.5, lw=1.4, capsize=2, ecolor=S.INK2, elinewidth=0.6)
         for xi, lab in zip(x, xs):
             if lab == dep: ax.annotate("deployed", (xi, ys[xi]), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=7, color=S.GROUND)
         ax.set_xticks(x); ax.set_xticklabels(xs); ax.set_xlabel(title); ax.set_ylabel("GQA-dev accuracy (%)"); ax.set_ylim(min(ys) - 2.5, max(ys) + 2.5)
+        if title.startswith("POES"):   # second series: presence-dev F1 (n=600), same η grid
+            ps = [(lab, (runs(f"E10/E10_ground_gx23_{tag}_presence_dev_*", "f1_dev") if tag else runs("GXDEV/GXDEV_ground_gx23_full_dev_presence_dev_n600_*", "f1_dev"))) for lab, tag in pts]
+            px = [i for i, (lab, v) in enumerate(ps) if v and lab in xs]; py = [ms(ps[i][1])[0] * 100 for i in px]
+            if len(px) >= 2:
+                ax2 = ax.twinx(); ax2.plot([xs.index(ps[i][0]) for i in px], py, "-s", color=S.BACKBONE, ms=4, lw=1.2); ax2.set_ylabel("presence-dev F1 (%)", color=S.BACKBONE); ax2.tick_params(axis="y", colors=S.BACKBONE); ax2.spines["right"].set_visible(True); ax2.set_ylim(min(py) - 2.5, max(py) + 2.5)
     ax = axs[3]; xs, ocr, ch = [], [], []
     for b in ("1.0", "2.0", "4.0", "8.0"):
         o = runs(f"E10/E10_ground_gx23_b0{b}_dev_captions_*", "ocr_in"); c = runs(f"E10/E10_ground_gx23_b0{b}_dev_captions_*", "chair_s")
