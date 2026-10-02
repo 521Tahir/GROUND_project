@@ -475,3 +475,32 @@ KG/Ontology-RAG [13]           90.4±0.0(1)  100.0±0.0(1)   86.7±0.0(1)   80.0
 Post-hoc DL verifier [14]      92.5±0.0(1)  100.0±0.0(1)   85.7±0.0(1)   85.7±0.0(1)   98.4±0.0(1)   66.4±0.0(1)   48.9±0.0(1)   67.9±0.0(1)
 GROUND-X v2.3 (ours)           92.5±0.0(3)  100.0±0.0(3)   85.7±0.0(3)   85.7±0.0(3)   98.4±0.0(3)   65.2±2.0(3)   48.5±0.6(3)   66.5±2.5(3)
 
+====================================================================================================
+TABLE XXVII. Inference-time component grid (E50) on the trained GROUND-X checkpoints (3 seeds; full model 5) and the POES-scale DEV sweep (η × trained η₀; GQA-dev n=500, seeds 0–2; selection on DEV only). AGCA off = λ=0.
+POPE-adv F1                    AGCA on        AGCA off
+fusion on                  87.7±2.3(5)     87.0±2.7(3)
+fusion off                 85.7±3.5(3)     86.0±5.0(2)
+CHAIR_s / OCR-in                             AGCA on                      AGCA off
+S-CRD on                   32.4±2.6(5) / 43.7±1.9(5)     31.3±0.6(3) / 41.6±1.4(3)
+S-CRD off                  33.9±0.4(3) / 31.7±1.5(3)                     TBD / TBD
+  POES scale η (GQA-dev accuracy):
+    η=0 (deployed)      74.8±0.0(1)   η=0.25 TBD   η=0.5 TBD   η=1 TBD   η=2 TBD
+    POPE-dev adv-F1: η=0.25 TBD   η=0.5 TBD   η=1 TBD   η=2 TBD
+
+====================================================================================================
+TABLE XXVIII. Geometry dimension sensitivity (E51; seed 0; Stage 1 and Stage 2 retrained per d on the v23c T-Box; d=128 is the deployed model).
+d_E = d_H     fidelity  CCR_assert  POPE-adv F1   CHAIR_s    OCR-in
+-------------------------------------------------------------------
+64                 TBD         TBD          TBD       TBD       TBD
+128               95.4  1.9±0.0(1)  85.6±0.0(1)31.8±0.0(1)43.4±0.0(1)
+256                TBD         TBD          TBD       TBD       TBD
+
+====================================================================================================
+TABLE XXIX. Mechanistic diagnostics on DEV data (E45–E49, E52; seed-0 checkpoint). Every value is read from the analysis metrics JSON named in brackets.
+  [E46] exact ⊑ satisfaction 95.5% of 30,146; narrow coords per box median 9/128; cone ψ≥89° for 94.5% of parents (init 2.3%); inside-cone 100% (init 0%)
+  [E45] 10-NN purity (balanced, chance 0.231): backbone h 0.756, GROUND x 0.738; silhouette 0.149 vs 0.132 (876 mentions)
+  [E47] POES trained step (η₀×1; deployed η=0): box energy ↓ for 98.5% of 865 mentions (0.876→0.754); inside-box 33.9%→56.0%; cos 0.9990; rel. step 0.044
+  [E48] AGCA λ=0.5: attention-row L1 change 0.059 (max 0.170); mass on mention boxes 0.112→0.109 (18 pairs); bias mean |b| 0.33 (54 mention×layer pairs, 24 images)
+  [E49] S-CRD: 79,586 penalty applications, 20,104 on contested tokens (p≥0.05); COCO-checkable 324: absent from gold 99 (31%), present 225; mean Δp 0.201 (absent 0.145, present 0.175)
+  [E52] router exact-concept top-1 50.8 / top-5 76.8 / top-8 81.2 (20,074 mention tokens); top-1 by category: person 51, animal 42, vehicle 42, food 58, furniture 33, clothing 43, container 46, plant 52, structure 51, device 30, body part 58, other 56; routed to person-category: animal 36%, vehicle 36%
+

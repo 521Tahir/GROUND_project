@@ -16,6 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+CK = Path(os.environ.get('GROUND_CKPT', '/ceph_data/tahirahmad/GROUND_v2/checkpoints'))
 R = Path(os.environ.get("GROUND_RESULTS",
                         "/ceph_data/tahirahmad/GROUND_v2/results"))
 ROOT = Path(__file__).resolve().parents[1]
@@ -869,6 +870,58 @@ def table_xxvi():
         print(f"{label:28s}" + "".join(f"{fmt(key, b, k, sc):>14s}" for b, k, _, sc in cols))
 
 
+def table_xxvii():
+    print("TABLE XXVII. Inference-time component grid (E50) on the trained GROUND-X checkpoints (3 seeds; full model 5) and the POES-scale "
+          "DEV sweep (η × trained η₀; GQA-dev n=500, seeds 0–2; selection on DEV only). AGCA off = λ=0.")
+    print(f"{'POPE-adv F1':22s}{'AGCA on':>16s}{'AGCA off':>16s}")
+    for lab, on, off in (("fusion on", "ground_gx23", "ground_gx23_agcaoff"), ("fusion off", "ground_gx23_nofusion", "ground_gx23_nofusion_agcaoff")):
+        print(f"{lab:22s}{fmt(on, 'pope', 'f1_adversarial'):>16s}{fmt(off, 'pope', 'f1_adversarial'):>16s}")
+    print(f"{'CHAIR_s / OCR-in':22s}{'AGCA on':>30s}{'AGCA off':>30s}")
+    for lab, on, off in (("S-CRD on", "ground_gx23", "ground_gx23_agcaoff"), ("S-CRD off", "ground_gx23_noscrd", "ground_gx23_noscrd_agcaoff")):
+        print(f"{lab:22s}{fmt(on, 'captions', 'chair_s') + ' / ' + fmt(on, 'captions', 'ocr_in'):>30s}{fmt(off, 'captions', 'chair_s') + ' / ' + fmt(off, 'captions', 'ocr_in'):>30s}")
+    print("  POES scale η (GQA-dev accuracy):")
+    eta0 = next((m for m in ("ground_gx23_fusion_dev", "ground_gx23_dev") if cells(m, "gqa_dev", "accuracy")), None)
+    print(f"    η=0 (deployed) {fmt(eta0, 'gqa_dev', 'accuracy'):>16s}   " + "   ".join(f"η={e} {fmt(f'ground_gx23_eta{e}_dev', 'gqa_dev', 'accuracy')}" for e in ("0.25", "0.5", "1", "2")))
+    print("    POPE-dev adv-F1: " + "   ".join(f"η={e} {fmt(f'ground_gx23_eta{e}_dev', 'pope_dev', 'f1_adversarial')}" for e in ("0.25", "0.5", "1", "2")))
+
+
+def table_xxviii():
+    print("TABLE XXVIII. Geometry dimension sensitivity (E51; seed 0; Stage 1 and Stage 2 retrained per d on the v23c T-Box; d=128 is the deployed model).")
+    hdr = f"{'d_E = d_H':12s}{'fidelity':>10s}{'CCR_assert':>12s}{'POPE-adv F1':>13s}{'CHAIR_s':>10s}{'OCR-in':>10s}"; print(hdr); print("-" * len(hdr))
+    for d in (64, 128, 256):
+        g = CK / ("geometry_v23_s0" if d == 128 else f"geometry_v23_d{d}_s0") / "stage1_metrics.json"
+        fid = f"{json.loads(g.read_text())['fidelity_final']*100:.1f}" if g.exists() else "TBD"
+        m = "ground_gx23" if d == 128 else f"ground_gx23_d{d}"
+        print(f"{d:<12d}{fid:>10s}{fmt(m, 'certify', 'ccr_assertion', seed=0):>12s}{fmt(m, 'pope', 'f1_adversarial', seed=0):>13s}{fmt(m, 'captions', 'chair_s', seed=0):>10s}{fmt(m, 'captions', 'ocr_in', seed=0):>10s}")
+
+
+def table_xxix():
+    print("TABLE XXIX. Mechanistic diagnostics on DEV data (E45–E49, E52; seed-0 checkpoint). Every value is read from the analysis metrics JSON named in brackets.")
+    def J(rel):
+        p = R / rel / "metrics.json"
+        return json.loads(p.read_text())["metrics"] if p.exists() else None
+    m = J("E46/E46_geometry_diagnostics_s0")
+    if m: print(f"  [E46] exact ⊑ satisfaction {100*m['fidelity_sub_exact']:.1f}% of {m['n_sub_axioms']:,}; narrow coords per box median {m['active_coords_per_concept']['median']:.0f}/128; "
+                f"cone ψ≥89° for {100*m['cones']['trained']['psi_ge_89deg_frac']:.1f}% of parents (init {100*m['cones']['init']['psi_ge_89deg_frac']:.1f}%); inside-cone {100*m['cones']['trained']['cone_inside_frac']:.0f}% (init {100*m['cones']['init']['cone_inside_frac']:.0f}%)")
+    m = J("E45/E45_latent_metrics_s0")
+    if m: print(f"  [E45] 10-NN purity (balanced, chance {m['knn10_purity_chance_balanced']:.3f}): backbone h {m['backbone_h']['knn10_purity_balanced']:.3f}, GROUND x {m['ground_x']['knn10_purity_balanced']:.3f}; "
+                f"silhouette {m['backbone_h']['silhouette_cosine_balanced']:.3f} vs {m['ground_x']['silhouette_cosine_balanced']:.3f} ({m['n_mentions']} mentions)")
+    m = next((J(p.relative_to(R).parent.as_posix()) for p in sorted((R / "E47").glob("E47_ground_gx23_poes_movement_n*_s0/metrics.json"))), None)
+    if m: print(f"  [E47] POES trained step (η₀×1; deployed η=0): box energy ↓ for {100*m['frac_energy_decreased']:.1f}% of {m['n_mentions']} mentions ({m['box_energy_before_mean']:.3f}→{m['box_energy_after_mean']:.3f}); "
+                f"inside-box {100*m['inside_box_before']:.1f}%→{100*m['inside_box_after']:.1f}%; cos {m['cos_mean']:.4f}; rel. step {m['rel_step_mean']:.3f}")
+    m = J("E48/E48_attention_stats_s0")
+    if m: print(f"  [E48] AGCA λ={m['lambda_deployed']}: attention-row L1 change {m['attn_l1_change_mean']:.3f} (max {m['attn_l1_change_max']:.3f}); mass on mention boxes {m['mass_on_mention_boxes_lam0_mean']:.3f}→{m['mass_on_mention_boxes_lamdep_mean']:.3f} "
+                f"({m['n_with_abox_entity']} pairs); bias mean |b| {m['bias_mean_abs']:.2f} ({m['n_mention_layer_pairs']} mention×layer pairs, {m['n_images']} images)")
+    m = J("E49/E49_scrd_contested_stats_s0")
+    if m: print(f"  [E49] S-CRD: {m['n_penalty_applications']:,} penalty applications, {m['n_contested']:,} on contested tokens (p≥{m['contested_threshold_p_before']}); COCO-checkable {m['n_contested_coco_checkable']}: "
+                f"absent from gold {m['n_absent_from_gold']} ({100*m['frac_absent_among_checkable']:.0f}%), present {m['n_present_in_gold']}; mean Δp {m['mean_drop_contested']:.3f} (absent {m['mean_drop_absent']:.3f}, present {m['mean_drop_present']:.3f})")
+    m = J("E52/E52_router_confusion_s0")
+    if m:
+        pc = m["per_category"]; print(f"  [E52] router exact-concept top-1 {100*m['top1_acc']:.1f} / top-5 {100*m['top5_acc']:.1f} / top-8 {100*m['top8_acc']:.1f} ({m['n_mention_tokens']:,} mention tokens); "
+                                      f"top-1 by category: " + ", ".join(f"{k} {100*pc[k]['top1']:.0f}" for k in m["categories"] if pc[k]["n"] >= 20)
+                                      + f"; routed to person-category: animal {100*m['confusion_row_norm']['animal']['person']:.0f}%, vehicle {100*m['confusion_row_norm']['vehicle']['person']:.0f}%")
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -891,7 +944,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
-             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI"]
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -955,6 +1008,12 @@ def main():
             table_xxv()
         elif t == "XXVI":
             table_xxvi()
+        elif t == "XXVII":
+            table_xxvii()
+        elif t == "XXVIII":
+            table_xxviii()
+        elif t == "XXIX":
+            table_xxix()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()
