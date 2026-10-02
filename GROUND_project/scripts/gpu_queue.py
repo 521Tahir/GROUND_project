@@ -170,6 +170,7 @@ def launch(job, gpu):
                                 env=env, cwd=ROOT, preexec_fn=os.setsid)
     (QUEUE / "pending" / f"{run_id}.json").unlink(missing_ok=True)
     (QUEUE / "running" / f"{run_id}.json").write_text(json.dumps({**manifest, "pid": proc.pid}, indent=2))
+    job["_launched_at"] = time.time()
     return proc
 
 
@@ -236,6 +237,14 @@ def run(args):
                     return ("P9", 9e18)
             pending = sorted((QUEUE / "pending").glob("*.json"), key=_prio)
             snap = gpu_used_all() if pending else {}
+            # 2026-10-02: a job that launched <180 s ago is still loading its
+            # model and reads only a few GB; reserve its steady-state estimate
+            # so the next pass does not stack a second eval on the same card
+            # (ETg1s1 + ETp1s1 on gpu 7 next to the 17.8 GB tenant).
+            for gpu_, slots_ in active.items():
+                for _, j_ in slots_:
+                    if time.time() - j_.get("_launched_at", 0) < 180:
+                        snap[gpu_] = snap.get(gpu_, 0) + (TRAIN_EST_MB if is_training(j_) else EVAL_EST_MB)
             # 2026-10-02: a foreign tenant whose processes restart every ~hour
             # can read as 0 GB for one poll; placing TWO evals on that card in
             # the same pass then OOMs both when the tenant returns (ETg1s0,
