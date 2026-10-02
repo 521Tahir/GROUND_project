@@ -1346,3 +1346,10 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   park light jobs in `hold_eta` to let trainings start.
 - Next: when the η cells land → fig_sweeps η panel + E50 table; when E51 lands → dims table/figure + RESULTS
   §5.32; when attribution FLOPs land → complexity table rows; final render/verify; LaTeX regeneration by the user.
+
+## BLOCKED (2026-10-02 10:05)
+
+- A foreign tenant (`ycyoon`, plangen venv, 17.8 GB steady) now holds every card 5–9. The daemon's training rule
+  (empty card, <14 GB) cannot place `S2d64` / `S2d256` (Stage-2 peaks 28–37 GB, which would exceed 48 GB next to
+  the tenant), so the E51 chain will wait at Stage 2 until the tenant leaves; `scripts/e51_dims_chain.sh` keeps
+  polling. Light evals still place one per card (17.8 + ~18 GB). Not touching foreign processes (user rule).
