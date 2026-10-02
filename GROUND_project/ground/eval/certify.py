@@ -91,6 +91,8 @@ def main():
         for i, a in enumerate(ann):
             img = Image.open(io.BytesIO(
                 zf.read(f"val2014/{a['file_name']}"))).convert("RGB")
+            if hasattr(model, "set_image_key"):            # E37 oracle-ABox diagnostics (additive)
+                model.set_image_key(str(a["image_id"]))
             model.gm._ctx["capture_cert"] = True
             model.gm._ctx["cert_pairs"] = []
             try:

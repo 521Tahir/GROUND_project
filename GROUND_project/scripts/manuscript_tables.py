@@ -247,8 +247,8 @@ def table_v():
                 row += f"{(c if c != 'TBD' else fmt(key, bench, 'ccr', sc)):>13s}"  # legacy certify: generation CCR
             else:
                 row += f"{fmt(key, bench, k, sc):>13s}"
-        if key in ("vcd", "opera", "mrmkg", "kg_rag", "posthoc_verifier"):
-            row += f"{'n/a':>15s}{'n/a':>15s}"      # no first-token letter distribution (caption)
+        if key in ("vcd", "opera", "mrmkg", "kg_rag", "posthoc_verifier", "aod"):
+            row += f"{'n/a':>15s}{'n/a':>15s}"      # no single first-token distribution (contrastive / retrieval decoding)
         else:
             row += f"{_calib_cell(key, 'ece'):>15s}"
             row += f"{_calib_cell(key, 'brier'):>15s}"
@@ -329,8 +329,12 @@ def table_vii():
           "ablations toggle one component each.")
     hdr = f"{'Configuration':42s}" + "".join(f"{c[2]:>13s}" for c in cols)
     print(hdr); print("-" * len(hdr))
+    NA = {("ground_gx23_noscrd", "pope"): "= full", ("ground_gx23_noscrd", "amber_d"): "= full", ("ground_gx23_noscrd", "gqa"): "= full",
+          ("ground_gx23_noscrd", "mmmu"): "= full", ("ground_gx23_noscrd", "certify"): "= full",          # config A has no S-CRD: QA cells ARE the full row's
+          ("ground_e35_lora_only", "certify"): "n/a",                                                    # no geometry → nothing to certify
+          ("ground_gx23_oracle_abox", "amber_d"): "n/a", ("ground_gx23_oracle_abox", "gqa"): "n/a", ("ground_gx23_oracle_abox", "mmmu"): "n/a"}  # no COCO gold boxes
     for label, exp, key in rows:
-        print(f"{label:42s}" + "".join(f"{cell(exp, key, b, k, sc):>13s}" for b, k, _, sc in cols))
+        print(f"{label:42s}" + "".join(f"{NA.get((key, b), None) or cell(exp, key, b, k, sc):>13s}" for b, k, _, sc in cols))
     print("-" * len(hdr) + "\n(legacy v2/v3.5 rows, reference only: OMP/AGCA/CRD grid, geometry-only controls)")
     legacy = [("GROUND v2 rand-router (full)", "ground_no_lora"), ("w/o OMP", "ground_no_omp"),
               ("w/o AGCA", "ground_no_agca"), ("w/o CRD", "ground_no_crd"), ("+ LoRA", "ground"),
