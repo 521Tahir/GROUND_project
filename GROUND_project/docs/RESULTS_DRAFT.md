@@ -4,19 +4,19 @@ All numbers below are copied from `reports/manuscript_tables.txt` (rendered from
 R1) and `reports/analysis_gx23/` (statistics). Five seeds per cell; every compared method runs
 on Qwen2.5-VL-7B on the same benchmark files under the same frozen harness (ADR-006).
 
-> **Revision in progress (2026-10-01).** Claim-parser v4.2.5 changed every GROUND cell on AMBER-d, GQA, SLAKE and VQA-RAD. The five-seed main-row values are final (AMBER-d F1 87.4 ± 0.7 = backbone 87.4 ± 0.5; GQA 60.1 unchanged; SLAKE/VQA-RAD unchanged); the control/ablation AMBER cells are still being re-run. AMBER numbers quoted in §5.1, §5.5 and §6 below that differ from Table III/VII in `reports/manuscript_tables.txt` are pre-v4.2.5 and will be rewritten from the tables when the re-runs finish; the tables, not this prose, are authoritative.
-
 ## 5.1 Hallucination (Table III)
 
-GROUND-X is the strongest method in the matched block on four of seven columns. On POPE it
+GROUND-X is the strongest method in the matched block on two of seven columns (POPE-popular and MMHal) and ties the best on a third (POPE-adversarial). On POPE it
 reaches F1 89.4 / 88.2 / 87.7 (random / popular / adversarial); the popular split is a clear
 lead (+1.1 over MR-MKG, +2.4 over the backbone) and the adversarial split ties VCD (87.7 vs
 87.6). Pooled POPE accuracy, 89.12 ± 0.55, exceeds every baseline with example-level paired
 bootstrap 95% CIs excluding zero (backbone +1.54 [+1.06, +2.06]; VCD +0.66 [+0.12, +1.20];
 OPERA +1.16; SPIN +1.58; MR-MKG +0.72; KG/Ontology-RAG +1.70), all significant after
-Holm–Bonferroni. On AMBER (discriminative) GROUND-X reaches F1 88.9 ± 0.5 (existence F1 96.2,
-precision 100 on four of five seeds), +0.7 over MR-MKG and +1.5 over the backbone; on MMHal it
-scores 4.0 ± 0.1, the best in the block.
+Holm–Bonferroni. On AMBER (discriminative) GROUND-X reaches F1 87.4 ± 0.7, equal to the backbone's 87.4 ± 0.5 and
+behind MR-MKG (88.2) and the VTI steering baseline (88.5); its existence sub-task is 96.1 vs 95.8
+for the backbone while attribute (81.4 vs 81.7) and relation (68.8 vs 68.9) questions are
+unchanged — those are answered by the language model alone under claim-parser v4.2.5 (§5.11,
+E26). On MMHal it scores 4.0 ± 0.1, the best in the block.
 
 GROUND-X does not win on captions. CHAIR_s / CHAIR_i are 32.4 / 16.6 against the backbone's
 33.4 / 16.8: a one-point improvement in sentence-level hallucination and no change at the
@@ -179,8 +179,8 @@ labels visual cells with ontology concepts, the T-Box lifts and constrains those
 DEV-fitted logistic rule fuses the resulting evidence with the LM's own yes/no margin
 (Eq. 23′). Two controls separate the ontology's two contributions (Table VII, 5 seeds).
 The consistently shuffled control (geometry and axioms permuted with one map, retrained)
-loses 1.6 pp POPE accuracy (CI [1.1, 2.1]), 1.6 AMBER F1 and 0.9 CHAIR_s, and certifies
-nothing: the T-Box logic is load-bearing where it acts. The random-geometry control (boxes and
+loses 1.6 pp POPE accuracy (CI [1.1, 2.1]) and 0.9 CHAIR_s (AMBER 87.2 vs 87.4, within noise), and
+certifies nothing: the T-Box logic is load-bearing where it acts. The random-geometry control (boxes and
 cones destroyed at load, logic kept) reproduces the full model's POPE answers question for
 question and also certifies nothing: the compiled geometry is the certification substrate and
 contributes no QA accuracy of its own. The pooled cell evidence, which is ontology-blind,
@@ -228,7 +228,7 @@ mode are inert (Tables VII, X, XV), the random-geometry control reproduces the P
 the no-T-Box-reasoning control (E29) isolates how much of the POPE gain the calibrated lens and
 fusion alone provide. The positive results that survive: POPE (+1.54 pp accuracy, image-clustered
 CI [+0.78, +2.36], all partitions' F1 positive, adversarial not significant after Holm),
-POPE-popular/AMBER/MMHal leads in block A, OCR-in/OVC, ScienceQA/MMMU no degradation (all six
+POPE-popular/MMHal leads in block A (AMBER is level with the backbone after the parser correction), OCR-in/OVC, ScienceQA/MMMU no degradation (all six
 reasoning benchmarks non-inferior at 1 pp), and cost (1.58× the backbone against 2.09× for VCD).
 The image-overlap audit (Table XXIII) shows the POPE gain is unchanged on images that never
 entered the instruction mixture.
@@ -267,8 +267,8 @@ from 1k to 100k concepts, i.e. the kernel is effectively independent of ontology
 map, retrained under the same recipe, same frozen inference configuration) scores 87.5 ± 1.1
 POPE accuracy against 89.1 ± 0.6 for the real ontology: a paired bootstrap over the five
 matched seeds (5,000 questions) gives Δ = +1.6 pp, 95% CI [+1.1, +2.1], Holm-adjusted
-p < 10⁻⁴, Cohen's d = 1.77. AMBER discriminative F1 moves the same way (87.3 ± 0.4 vs
-88.9 ± 0.5), and the certificate collapses: 0.0% of assertions certify under the shuffled
+p < 10⁻⁴, Cohen's d = 1.77. AMBER discriminative F1 does not separate the two (87.2 ± 0.8 vs
+87.4 ± 0.7), and the certificate collapses: 0.0% of assertions certify under the shuffled
 T-Box against 1.9% under the real one, because no emitted concept sits in a box that is
 consistent with its permuted axioms. GQA (60.2 vs 60.1, CI [−0.4, +0.1]) and MMMU (52.7 vs
 53.0, CI [−0.1, +0.4]) are unchanged, so the hierarchy is load-bearing exactly where it acts
@@ -278,7 +278,7 @@ The random-geometry control separates the two things the ontology contributes. I
 the compiled geometry at load time on the *real* checkpoint (boxes and cones re-randomised;
 the symbolic T-Box, the lexical lens and the fitted fusion untouched). On POPE its predictions
 are identical to the full model's on every question (5 seeds, 5,000 questions, 0 differing;
-accuracy 89.1 vs 89.1), AMBER F1 is 88.8 vs 88.9 (5 seeds), and certification again collapses to 0.0%.
+accuracy 89.1 vs 89.1), AMBER F1 is 87.7 vs 87.4 (5 seeds), and certification again collapses to 0.0%.
 So the existence-QA margin over the shuffled control is carried entirely by the symbolic
 path — lexical evidence lens, T-Box logic in the ABox, claim fusion — and the compiled
 geometry is what the certificate, and only the certificate, needs. We state this plainly:
@@ -287,8 +287,10 @@ hallucination gains, which is also why the two geometry-reading steering modules
 are inert on these benchmarks.
 
 *Ablations.* Removing the fused claim rule drops POPE accuracy from 89.1 to 87.5 and
-adversarial F1 from 87.7 to 85.7 (three seeds), and AMBER F1 from 88.9 to 87.2 — the whole
-POPE/AMBER margin over the shuffled control is the claim path. Switching pullback steering on
+adversarial F1 from 87.7 to 85.7 (three seeds) while AMBER stays at 87.2 — the whole POPE
+margin over the shuffled control is the claim path, and on AMBER no GROUND configuration (full,
+shuffled, random geometry, no fusion, POES on, AGCA off, no T-Box reasoning) moves F1 outside
+87.2–87.7. Switching pullback steering on
 (89.3 / 88.0) or axiom-gated attention off (89.1 / 87.0) changes nothing beyond seed noise;
 at inference the claim path is the active component and the two steering modules are inert
 on these benchmarks (their cost is now correspondingly small, §5.4). The router-quality
