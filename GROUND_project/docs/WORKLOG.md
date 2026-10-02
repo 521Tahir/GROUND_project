@@ -1319,3 +1319,7 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   legacy E07 ablation cells that the relocation glob swept up were moved back (verify 0 errors);
   harness now logs the first generation exceptions (two LLaVA GQA aborts were OOMs).
 - Tables added: XXVI (E27); XXII–XXV updated; 757 rendered cells, 0 cross-table conflicts.
+- 2026-10-02 close: queue drained (0 pending/running); every E26–E44 cell landed; 26 tables, 763
+  rendered cells, 0 cross-table conflicts, 0 TBD, verify 0 errors, 96 tests green. Open: E16 (human
+  eval) and E34(d) (ontology audit pack) — annotators; LaTeX tables to be regenerated from
+  reports/manuscript_tables.txt by Tahir.
