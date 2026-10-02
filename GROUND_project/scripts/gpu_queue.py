@@ -188,17 +188,12 @@ class _Adopted:
                         return None
             except OSError:
                 pass
-        rdir = Path(self.rec.get("results_dir", ""))
-        m = rdir / "metrics.json"
-        if m.exists():
-            return 0
-        # chained trainings write their artefacts elsewhere; accept any file newer than the start
-        try:
-            st = datetime.fromisoformat(self.rec["started_at"]).timestamp()
-            newest = max((f.stat().st_mtime for f in rdir.rglob("*") if f.is_file()), default=0)
-            return 0 if newest > st and (rdir / "run_manifest.json").exists() and newest - st > 60 else 1
-        except Exception:
-            return 1
+        # exit code is unknown for a non-child: judge by the job log tail
+        # (the harness prints a Traceback on failure; the daemon's own
+        # results_dir only holds the launch manifest, so it is no signal)
+        tail = sh(f"tail -60 {shlex.quote(str(LOGS / (self.rec['run_id'] + '.log')))}")
+        bad = ("Traceback" in tail) or ("out of memory" in tail.lower()) or ("CUDA out of memory" in tail)
+        return 1 if bad else 0
 
 
 def run(args):
