@@ -572,24 +572,26 @@ from 33.9% to 56.0%, while leaving the direction of h essentially unchanged (mea
 with a relative step of 0.044 on average, bounded by the 0.05 trust-region cap (p95 = 0.050). This is the mechanism
 the E10/E50 η sweep evaluates downstream; the sweep decides whether the deployed η stays 0.
 
-## 5.28 Inference-time component grid (E50; Fig. fig_components; cells under `E21/`)
+## 5.28 Inference-time component grid (E50; Fig. fig_components, Table XXVII; cells under `E21/`)
 
 Claim fusion × AGCA on POPE and S-CRD × AGCA on captions, evaluated on the same trained checkpoints (3 seeds; the
-full model at 5). Landed so far (the two "both off" cells are queued):
+full model at 5):
 
 | POPE-adv F1 | AGCA on (λ = 0.5) | AGCA off (λ = 0) |
 |---|---:|---:|
-| fusion on | 87.7 (n=5) | 87.0 (n=3) |
-| fusion off | 85.7 (n=3) | pending |
+| fusion on | 87.7 ± 2.3 (n=5) | 87.0 ± 2.7 (n=3) |
+| fusion off | 85.7 ± 3.5 (n=3) | 85.8 ± 3.5 (n=3) |
 
-| captions | AGCA on | AGCA off |
+| captions (CHAIR_s / OCR-in) | AGCA on | AGCA off |
 |---|---|---|
-| S-CRD on | CHAIR_s 32.4 / OCR-in 43.7 (n=5) | 31.3 / 41.6 (n=3) |
-| S-CRD off | 33.9 / 31.7 (n=3) | pending |
+| S-CRD on | 32.4 ± 2.6 / 43.7 ± 1.9 (n=5) | 31.3 ± 0.6 / 41.6 ± 1.4 (n=3) |
+| S-CRD off | 33.9 ± 0.4 / 31.7 ± 1.5 (n=3) | 33.1 ± 1.0 / 30.5 ± 0.8 (n=3) |
 
-Claim fusion carries the POPE gain (−2.0 F1 without it) and S-CRD carries the OCR-in gain (−12.0 points without it);
-switching AGCA off costs 0.7 F1 on POPE and 2.1 OCR-in points but slightly *lowers* CHAIR_s (31.3 vs 32.4). Backbone
-reference: POPE-adv F1 85.6, CHAIR_s 33.4, OCR-in 30.9.
+Claim fusion carries the POPE effect (−2.0 F1 without it, with AGCA on or off), and S-CRD carries the OCR-in effect
+(−12.0 / −11.1 points without it). AGCA's own effect is within noise in every row: +0.7 F1 on POPE with fusion on and
+−0.1 with fusion off; on captions it costs 1.1 CHAIR_s and gains 2.1 OCR-in with S-CRD on, and 0.8 CHAIR_s / 1.2
+OCR-in with S-CRD off. There is no interaction between the components. Backbone reference: POPE-adv F1 85.6,
+CHAIR_s 33.4, OCR-in 30.9, so the "all off" cells sit at the backbone (85.8; 33.1 / 30.5), as they should.
 
 ## 5.29 Router confusion by category (E52; Fig. fig_confusion; `E37/E37_ground_gx23_grounding_audit_n500_s0`, `E52/E52_router_confusion_s0`)
 

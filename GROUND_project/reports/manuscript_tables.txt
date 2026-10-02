@@ -482,10 +482,11 @@ fusion on                  87.7±2.3(5)     87.0±2.7(3)
 fusion off                 85.7±3.5(3)     85.8±3.5(3)
 CHAIR_s / OCR-in                             AGCA on                      AGCA off
 S-CRD on                   32.4±2.6(5) / 43.7±1.9(5)     31.3±0.6(3) / 41.6±1.4(3)
-S-CRD off                  33.9±0.4(3) / 31.7±1.5(3)                     TBD / TBD
+S-CRD off                  33.9±0.4(3) / 31.7±1.5(3)     33.1±1.0(3) / 30.5±0.8(3)
   POES scale η (GQA-dev accuracy):
-    η=0 (deployed)      74.8±0.0(1)   η=0.25 TBD   η=0.5 TBD   η=1 TBD   η=2 TBD
-    POPE-dev adv-F1: η=0.25 TBD   η=0.5 TBD   η=1 TBD   η=2 TBD
+    η=0 (deployed)      74.8±0.0(1)   η=0.25 76.3±1.2(3)   η=0.5 75.2±0.0(1)   η=1 TBD   η=2 76.8±0.0(1)
+  POES scale η (presence-dev F1 / accuracy, n=600):
+    η=0 (deployed)    93.1±0.0(1) / 93.5±0.0(1)   η=0.25 TBD / TBD   η=0.5 93.3±0.0(1) / 93.7±0.0(1)   η=1 TBD / TBD   η=2 TBD / TBD
 
 ====================================================================================================
 TABLE XXVIII. Geometry dimension sensitivity (E51; seed 0; Stage 1 and Stage 2 retrained per d on the v23c T-Box; d=128 is the deployed model).
