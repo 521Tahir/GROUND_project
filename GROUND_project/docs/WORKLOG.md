@@ -1358,3 +1358,9 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   two evals on gpu 5 four times in a row and OOMed them (ETg1s0/ETp1s0/ETg2s0/ETp2s0/ETp0.25s1, all retried);
   (ii) running jobs are re-adopted by pid on restart (`_Adopted`), so bookkeeping survives a restart. The five
   running jobs (CGnsag0–2, ETg0.25s1, ETp0.5s0) were adopted.
+- 15:00 close of the advisor round: η DEV sweep complete (24 cells; η=0 kept, ADR-007); component grid complete
+  (6 cells); FLOPs attribution (OMP = all per-token overhead); E52 confusion; all figures/tables/RESULTS §5.25–5.33
+  committed; verify 0 errors, 96 tests. Daemon restarted three times today (one-launch-per-card, re-adoption,
+  loading reservation, KeyboardInterrupt heuristic) — one daemon (pid 31576) running; queue empty except S2d64 /
+  S2d256 waiting for an empty card. Open: E51 Stage 2 + D64/D256 evals (chain armed; blocked by the foreign tenant),
+  E16 human eval, E34(d) annotators, LaTeX regeneration from reports/manuscript_tables.txt by the user.
