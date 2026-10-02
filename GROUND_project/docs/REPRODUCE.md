@@ -87,3 +87,25 @@ GPU items:
 - E33 `<config A minus FUSION> GROUND_CLAIM_MODE=entity python scripts/diag/claim_fusion.py gx23_s0 --n 600 --benchmarks presence_dev,presence_dev_adv --out $GROUND_RESULTS/GXDEV/GXDEV_gx23_claim_fusion_entity_s0`.
 - E37 `python scripts/analysis/build_oracle_abox.py`; `<config A> python scripts/analysis/e37_grounding_audit.py --ckpt $GROUND_CKPT/gx23_s0`; oracle cells: `<config A> GROUND_ORACLE_ABOX=$GROUND_CKPT/oracle_abox_coco_val2014.json python -m ground.eval.harness --model ground:... --method-name ground_gx23_oracle_abox --benchmark pope ... --exp E37`.
 - E38 `python scripts/baselines/train_aod_direction.py --layer 24 --out $GROUND_CKPT/aod_direction_L24` (official AOD code in `$GROUND_CEPH/third_party/AOD`), then `python -m ground.eval.{harness,captions,amber,mmhal} --model aod --method-name aod ... --exp E38`.
+
+## Phase 7 — advisor-round figures and captures (2026-10-02)
+
+All publication figures are regenerated from JSON by `scripts/figures/make_all.sh` (CPU; writes
+`reports/figures/paper/*.pdf|png`, shared style in `scripts/figures/style.py`). Figures that read a capture run
+need that run first (one GPU each, deployed config A unless stated):
+
+| Figure | Script | Inputs (run dir under `$GROUND_RESULTS`) |
+|---|---|---|
+| fig_runtime, fig_scaling, fig_coverage, fig_geometry, fig_forest, fig_sweeps, fig_reliability | `fig_results.py` | E11, E12, E34/E41, E08/E09, E39, E10 (+E10 `eta*_dev` cells from E50), CAL |
+| fig_boxes, fig_poincare (+ `E46/E46_geometry_diagnostics_s0`) | `fig_geometry_viz.py` | `$GROUND_CKPT/geometry_v23_s0` |
+| fig_latent (+ `E45/E45_latent_metrics_s0`) | `fig_latent.py` | `scripts/analysis/e45_latent_states.py --ckpt $GROUND_CKPT/gx23_s0` → `E45/E45_ground_gx23_latent_n400_s0` |
+| fig_poes | `fig_poes.py` | `GROUND_POES_ETA=1 GROUND_OMP_FASTPATH=0 scripts/analysis/e47_poes_movement.py` → `E47/…poes_movement_n200_s0` |
+| fig_attention | `fig_attention.py` | `GROUND_ATTN_IMPL=eager GROUND_AGCA_CAPTURE=1 scripts/analysis/e48_attention_maps.py` → `E48/…attention_s0` |
+| fig_scrd | `fig_scrd.py` | config B + `GROUND_SCRD_TRACE=1 scripts/analysis/e49_scrd_trace.py` → `E49/…` |
+| fig_confusion | `fig_confusion.py` | `scripts/analysis/e37_grounding_audit.py` (v4) → `E37/…grounding_audit_n500_s0/router_pairs.jsonl` |
+| fig_qual_pope, fig_qual_captions | `fig_qualitative.py` | E24 rows, E19/E03 caption predictions, COCO val2014 zip, HF `lmms-lab/POPE` cache |
+| fig_components | `fig_components.py` | E21 inference-ablation cells (`ground_gx23_{agcaoff,nofusion,nofusion_agcaoff,noscrd,noscrd_agcaoff}`) |
+| reports/complexity_table.md | `scripts/analysis/e53_complexity_table.py` | E43, E11, `GROUND_ATTN_IMPL=eager scripts/analysis/e43_flops.py` → `E43/E43_flops_n10_s0` |
+
+E51 (dimension sensitivity): `scripts/e51_dims_chain.sh` trains Stage 1 at d ∈ {64, 256} (`--d`, v23c T-Box, 100k
+steps), runs the deployed Stage-2 recipe, then seed-0 certify / POPE / captions as `ground_gx23_d{64,256}`, exp E51.

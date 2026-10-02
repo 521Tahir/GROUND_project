@@ -1,5 +1,5 @@
 """E43b — FLOPs per generated token and per prefill, backbone vs GROUND-X (deployed config A), counted with
-torch.utils.flop_counter.FlopCounterMode on the same 20-image COCO probe as E11 (batch 1). FLOPs are analytic
+torch.utils.flop_counter.FlopCounterMode on the same 20-image COCO probe as E11 (batch 1). Run with GROUND_ATTN_IMPL=eager: the sdpa counter asserts on grouped-query shapes. FLOPs are analytic
 (matmul/attention operator counts), so one pass is exact; no repeats needed.
   python scripts/analysis/e43_flops.py --ckpt $GROUND_CKPT/gx23_s0 --n 10
 """
