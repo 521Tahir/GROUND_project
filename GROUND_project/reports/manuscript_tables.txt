@@ -238,7 +238,7 @@ TABLE X. Inference-time hyperparameter sweeps on DEV (gqa_dev n=500 / captions d
     λ=1.0     78.0±0.0(1)
     λ=2.0     78.0±0.0(1)
   router top-k — GQA-dev accuracy:
-    k=1                TBD
+    k=1        — (not run)
     k=4        78.4±0.0(1)
     k=8        78.0±0.0(1) *
     k=16       78.2±0.0(1)

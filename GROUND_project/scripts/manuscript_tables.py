@@ -443,7 +443,10 @@ def table_x():
         print("  router top-k — GQA-dev accuracy:")
         for v in ("1", "4", "8", "16", "32"):
             star = " *" if v == "8" else ""
-            print(f"    k={v:6s}{fmt(f'{prefix}k{v}', 'gqa_dev', 'accuracy'):>14s}{star}")
+            c = fmt(f'{prefix}k{v}', 'gqa_dev', 'accuracy')
+            if c == "TBD" and prefix == "ground_":
+                c = "— (not run)"                      # legacy reference sweep: k=1 was never part of it
+            print(f"    k={v:6s}{c:>14s}{star}")
         print("  CRD β₀ — OCR-in / OVC / CHAIR_s (captions dev n=200):")
         # v2.3 cells ran with --split dev: the captions harness records the method
         # as <name>_dev and the dir as <name>_dev_captions_*
