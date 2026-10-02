@@ -590,3 +590,15 @@ full model at 5). Landed so far (the two "both off" cells are queued):
 Claim fusion carries the POPE gain (−2.0 F1 without it) and S-CRD carries the OCR-in gain (−12.0 points without it);
 switching AGCA off costs 0.7 F1 on POPE and 2.1 OCR-in points but slightly *lowers* CHAIR_s (31.3 vs 32.4). Backbone
 reference: POPE-adv F1 85.6, CHAIR_s 33.4, OCR-in 30.9.
+
+## 5.29 Router confusion by category (E52; Fig. fig_confusion; `E37/E37_ground_gx23_grounding_audit_n500_s0`, `E52/E52_router_confusion_s0`)
+
+Audit v4 scores the router at the emitting position q−1 on 20,074 mention tokens in 500 DEV captions: exact-concept
+top-1 50.8%, top-5 76.8%, top-8 (the deployed k) 81.2%; on first tokens of a mention 53.3% / 84.5% (top-1 / top-8).
+Collapsing concepts to coarse T-Box categories exposes a **person attractor**: 36% of animal and 36% of vehicle
+mentions, 29% of furniture and 24% of clothing / container mentions are routed top-1 to a *person*-category concept,
+while person mentions themselves are routed within their category 71% of the time. Within-category routing is
+weakest for `device` (34%; 41% to `other`) and `furniture` (37%), strongest for `structure` (61%), `food` (67%) and
+`person` (71%). Top-8 exact accuracy is 65–92% across categories (furniture 65%, device 68%, body part 92%). The
+person attractor is consistent with the instruction mixture (598 of 876 category mentions in E45 are `person`) and
+is the most direct lever on the router's weak top-1 (Limitation 9 / E37).

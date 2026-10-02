@@ -31,7 +31,7 @@ for i in range(len(keep)):
     for j in range(len(keep)):
         if Mn[i, j] >= 0.02: ax.text(j, i, f"{100*Mn[i, j]:.0f}", ha="center", va="center", fontsize=7, color="white" if Mn[i, j] > 0.55 else S.INK)
 ax.set_xticks(range(len(keep))); ax.set_xticklabels(labs_k, rotation=35, ha="right"); ax.set_yticks(range(len(keep))); ax.set_yticklabels([f"{k} (n={acc[k][3]})" for k in labs_k])
-ax.set_xlabel("category of the top-1 routed concept"); ax.set_ylabel("category of the mentioned concept"); ax.set_title("Router confusion at q−1 (row %, categories with ≥20 mentions)", fontsize=9); ax.grid(False); ax.tick_params(length=0)
+ax.set_xlabel("category of the top-1 routed concept"); ax.set_ylabel("category of the mentioned concept"); ax.set_title("Router confusion at q−1 (row %)", fontsize=9); ax.grid(False); ax.tick_params(length=0)
 for sp in ax.spines.values(): sp.set_visible(False)
 cb = fig.colorbar(im, ax=ax, shrink=0.75, pad=0.02); cb.set_label("row-normalised share", fontsize=7.5); cb.ax.tick_params(labelsize=7)
 ax = axs[1]; y = np.arange(len(keep))[::-1]; w = 0.26
@@ -42,3 +42,15 @@ ax.set_yticks(y); ax.set_yticklabels(labs_k); ax.set_xlabel("exact-concept routi
 tot = [sum(acc[k][i] for k in labs) for i in range(4)]
 fig.suptitle(f"Concept router diagnostics (E52 / E37 audit v4; {tot[3]:,} mention tokens on 500 DEV captions): top-1 {100*tot[0]/tot[3]:.1f}%, top-5 {100*tot[1]/tot[3]:.1f}%, top-8 {100*tot[2]/tot[3]:.1f}% exact-concept accuracy overall", x=0.01, ha="left", fontsize=8.5, fontweight="bold")
 print(S.save(fig, "fig_confusion"))
+# E52 metrics JSON (R1): per-category exact accuracies and the row-normalised confusion
+import hashlib, time
+from datetime import datetime, timezone
+from ground.eval.harness import git_state
+t0 = time.time(); out = R / "E52" / "E52_router_confusion_s0"; out.mkdir(parents=True, exist_ok=True)
+metrics = {"source_audit": d, "n_mention_tokens": tot[3], "top1_acc": tot[0] / tot[3], "top5_acc": tot[1] / tot[3], "top8_acc": tot[2] / tot[3], "categories": labs,
+           "per_category": {k: {"n": acc[k][3], "top1": acc[k][0] / max(acc[k][3], 1), "top5": acc[k][1] / max(acc[k][3], 1), "top8": acc[k][2] / max(acc[k][3], 1)} for k in labs},
+           "confusion_row_norm": {a: {b: float(M[i, j] / max(M[i].sum(), 1)) for j, b in enumerate(labs)} for i, a in enumerate(labs)},
+           "confusion_counts": {a: {b: int(M[i, j]) for j, b in enumerate(labs)} for i, a in enumerate(labs)}}
+man = {"run_id": out.name, "exp": "E52", "model": "analysis_router_confusion", "benchmark": "router", "seed": 0, "n": tot[3], "git": git_state(Path(os.environ["GROUND_ROOT"])), "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(), "wall_s": time.time() - t0}
+js = json.dumps({"manifest": man, "metrics": metrics}, indent=1); (out / "metrics.json").write_text(js); (out / "run_manifest.json").write_text(json.dumps(man, indent=1)); (out / "metrics.sha").write_text(hashlib.sha256(js.encode()).hexdigest()[:16])
+print(json.dumps({k: metrics["per_category"][k] for k in labs}, indent=0)); print({a: {b: round(v, 2) for b, v in r.items() if v >= 0.1} for a, r in metrics["confusion_row_norm"].items()})
