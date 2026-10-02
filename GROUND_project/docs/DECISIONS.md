@@ -165,3 +165,15 @@ compared methods (VCD, OPERA, SPIN, MR-MKG, KG/Ontology-RAG, post-hoc DL verifie
 matched-block loss is reported as a loss. "GROUND is best" is the target of legitimate
 optimisation (ontology quality, claim path, DEV-selected inference settings, seeds), not a
 rendering choice.
+
+## ADR-007 (2026-10-02) — POES scale stays η = 0 after the E50 DEV sweep
+
+Context: E50 swept the POES scale η ∈ {0, 0.25, 0.5, 1, 2} × trained η₀ on the deployed checkpoints (seeds 0–2),
+DEV only (GQA-dev n=500, presence-dev n=600; Table XXVII, fig_sweeps).
+Evidence: GQA-dev is flat (76.1 ± 1.4 at η=0 vs 76.3 / 75.9 / 75.9 / 76.1); presence-dev F1 rises from 93.1
+(η=0, one seed) to 93.3 / 93.4 / 93.5 / 93.8 (3 seeds; sd 0.2–0.4), i.e. ≤ +0.7 F1 against a single-seed
+reference. The test-side POES-on cells already in Table VII (`ground_gx23_poeson`, 3 seeds) show POPE-adv F1
+88.0 vs 87.7 and CHAIR_s 34.3 vs 32.4 / OCR-in 42.7 vs 43.7, i.e. a caption cost. With η > 0 the identity fast
+path is off, so every token runs the full OMP step (E43b: +91% FLOPs per token; E11 pre-fast-path 120 ms/token).
+Decision: keep η = 0 (identity) in the deployed configuration; report the sweep as a sensitivity result, not as a
+re-tuning. Re-opening this would require re-running the headline tables at the new η under R3/R5.

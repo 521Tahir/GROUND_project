@@ -593,6 +593,12 @@ Claim fusion carries the POPE effect (−2.0 F1 without it, with AGCA on or off)
 OCR-in with S-CRD off. There is no interaction between the components. Backbone reference: POPE-adv F1 85.6,
 CHAIR_s 33.4, OCR-in 30.9, so the "all off" cells sit at the backbone (85.8; 33.1 / 30.5), as they should.
 
+**POES scale (η DEV sweep, Table XXVII, fig_sweeps).** On the deployed checkpoints (seeds 0–2) GQA-dev accuracy is
+flat in η (76.1 ± 1.4 at η = 0; 76.3 / 75.9 / 75.9 / 76.1 at η = 0.25 / 0.5 / 1 / 2) and presence-dev F1 rises by at
+most 0.7 points (93.1 at η = 0, one seed; 93.3 / 93.4 / 93.5 / 93.8 at 3 seeds, sd ≤ 0.4). Together with the
+test-side POES-on cells of Table VII (POPE-adv F1 88.0 vs 87.7, CHAIR_s 34.3 vs 32.4) and the per-token cost of the
+full OMP path (§5.32), the deployed η = 0 is kept (ADR-007). The E47 capture shows what the step does when enabled.
+
 ## 5.29 Router confusion by category (E52; Fig. fig_confusion; `E37/E37_ground_gx23_grounding_audit_n500_s0`, `E52/E52_router_confusion_s0`)
 
 Audit v4 scores the router at the emitting position q−1 on 20,074 mention tokens in 500 DEV captions: exact-concept

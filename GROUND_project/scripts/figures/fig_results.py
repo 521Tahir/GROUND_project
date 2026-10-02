@@ -136,7 +136,7 @@ def fig_sweeps():
     panels = [("λ (AGCA bias)", [("0.0", "lam0.0"), ("0.25", "lam0.25"), ("0.5", "lam0.5"), ("1.0", "lam1.0"), ("2.0", "lam2.0")], "gqa_dev", "accuracy", "0.5"),
               ("router top-k", [("1", "k1"), ("4", "k4"), ("8", "k8"), ("16", "k16"), ("32", "k32")], "gqa_dev", "accuracy", "8"),
               ("POES scale η (×trained η₀)", [("0", None), ("0.25", "eta0.25_dev"), ("0.5", "eta0.5_dev"), ("1", "eta1_dev"), ("2", "eta2_dev")], "gqa_dev", "accuracy", "0")]
-    fig, axs = plt.subplots(1, 4, figsize=(11, 2.8))
+    fig, axs = plt.subplots(1, 5, figsize=(13, 2.8))
     for ax, (title, pts, bench, key, dep) in zip(axs[:3], panels):
         xs, ys, es = [], [], []
         for lab, tag in pts:
@@ -147,11 +147,12 @@ def fig_sweeps():
         for xi, lab in zip(x, xs):
             if lab == dep: ax.annotate("deployed", (xi, ys[xi]), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=7, color=S.GROUND)
         ax.set_xticks(x); ax.set_xticklabels(xs); ax.set_xlabel(title); ax.set_ylabel("GQA-dev accuracy (%)"); ax.set_ylim(min(ys) - 2.5, max(ys) + 2.5)
-        if title.startswith("POES"):   # second series: presence-dev F1 (n=600), same η grid
+        if title.startswith("POES"):   # separate panel (no dual axis): presence-dev F1 (n=600) on the same η grid
             ps = [(lab, (runs(f"E10/E10_ground_gx23_{tag}_presence_dev_*", "f1_dev") if tag else runs("GXDEV/GXDEV_ground_gx23_full_dev_presence_dev_n600_*", "f1_dev"))) for lab, tag in pts]
-            px = [i for i, (lab, v) in enumerate(ps) if v and lab in xs]; py = [ms(ps[i][1])[0] * 100 for i in px]
-            if len(px) >= 2:
-                ax2 = ax.twinx(); ax2.plot([xs.index(ps[i][0]) for i in px], py, "-s", color=S.BACKBONE, ms=4, lw=1.2); ax2.set_ylabel("presence-dev F1 (%)", color=S.BACKBONE); ax2.tick_params(axis="y", colors=S.BACKBONE); ax2.spines["right"].set_visible(True); ax2.set_ylim(min(py) - 2.5, max(py) + 2.5)
+            px = [i for i, (lab, v) in enumerate(ps) if v]; py = [ms(ps[i][1])[0] * 100 for i in px]; pe = [ms(ps[i][1])[1] * 100 for i in px]
+            ax5 = axs[4]; ax5.errorbar(range(len(px)), py, yerr=pe, fmt="-s", color=S.GROUND, ms=4.5, lw=1.4, capsize=2, ecolor=S.INK2, elinewidth=0.6)
+            ax5.set_xticks(range(len(px))); ax5.set_xticklabels([ps[i][0] for i in px]); ax5.set_xlabel(title); ax5.set_ylabel("presence-dev F1 (%)"); ax5.set_ylim(min(py) - 2.5, max(py) + 2.5)
+            ax5.annotate("deployed\n(1 seed)", (0, py[0]), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=7, color=S.GROUND)
     ax = axs[3]; xs, ocr, ch = [], [], []
     for b in ("1.0", "2.0", "4.0", "8.0"):
         o = runs(f"E10/E10_ground_gx23_b0{b}_dev_captions_*", "ocr_in"); c = runs(f"E10/E10_ground_gx23_b0{b}_dev_captions_*", "chair_s")
