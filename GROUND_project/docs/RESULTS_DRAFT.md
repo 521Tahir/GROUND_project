@@ -254,6 +254,12 @@ entered the instruction mixture.
 8. The claim path answers only existence and abnormality questions; every other question is
    answered by the backbone unchanged, which bounds the attainable gain on mixed benchmarks.
 
+13. **Saturated entailment cones.** The learned curvatures are small enough that the cone half-aperture clamps to 90°
+    for 94.5% of parent concepts (E46), so the hyperbolic cone constraint is satisfied as a half-space test. Hierarchy
+    is enforced by the Euclidean boxes (95.5% exact ⊑ satisfaction); the cones contribute no measurable downstream
+    effect (E08 single-space = full product). A curvature floor or a norm regulariser would be needed for the cones to
+    carry information, and that is left for future work rather than changed post hoc.
+
 ## 5.4 Scaling of the compatibility kernel (Table XII)
 
 At |C| = 1k the dense N×N compatibility takes 102.8 ms and 7.4 GB per AGCA call and is out of
@@ -520,3 +526,67 @@ and is the best method on AMBER discriminative F1 (88.5 ± 0.6, ahead of MR-MKG 
 87.4). Against these two, GROUND-X leads on every POPE partition, on CHAIR, on strict OCR-in
 (68.4 vs 46.0 / 36.2) and on reasoning preservation, and loses AMBER to VTI and MMHal to AOD by
 0.1. The steering baselines' cost is also higher: AOD runs two full decoding streams.
+
+## 5.25 Geometry visualisation and diagnostics (E46; Fig. fig_boxes, fig_poincare; `E46/E46_geometry_diagnostics_s0`)
+
+Figures `fig_boxes` and `fig_poincare` are drawn from the deployed Stage-1 geometry (`geometry_v23_s0`). The box
+panels show direct T-Box axioms in the two coordinates that the drawn family actually uses, with an exact
+containment / disjointness check in all 128 coordinates next to each axiom. Two properties of the trained geometry
+are worth stating because they bound what the visualisations can show:
+
+- **The boxes are effectively low-dimensional.** With the offset threshold 0.4, a concept box is narrow in 9 of 128
+  coordinates at the median (mean 14.7, p90 25); 7 coordinates are narrow for more than half of all concepts and 59 for
+  more than 5%. In the remaining coordinates the boxes span the full range, so containment and disjointness are
+  decided in a handful of coordinates. 95.5% of the 30,146 training ⊑ axioms are exactly satisfied (Table VIII).
+- **The entailment cones are saturated.** After training the learned per-subtree curvatures lie in [0.026, 0.945]
+  (median 0.41) and ‖u‖ averages 0.63, so the half-aperture ψ(u_D) = asin(K(1−c‖u‖²)/(√c‖u‖)) clamps to 90° for 94.5%
+  of parent concepts (median 89.97°). The cone test Ξ(u_D,u_C) ≤ ψ(u_D) is therefore satisfied for 100% of training
+  ⊑ axioms (0% at initialisation, where ψ has median 60.6°), but as a half-space test rather than a narrow cone.
+  This is consistent with E08 (Table VIII): the cone-only variant fails the fidelity gate and removing the cones
+  (single-space) leaves downstream numbers unchanged. The hyperbolic factor is retained in the deployed model for
+  the hierarchy-distance features it provides to the router, not for the cone constraint. (Limitation 13.)
+
+## 5.26 Latent-state visualisation (E45; Fig. fig_latent; `E45/E45_ground_gx23_latent_n400_s0`, `E45/E45_latent_metrics_s0`)
+
+At the emitting position of 876 category mentions in teacher-forced gold captions on 400 DEV COCO images, the
+backbone last-layer state h (3,584-d) and GROUND's projected box coordinate x = Π(h) (128-d) are embedded with PCA,
+t-SNE and UMAP (balanced to ≤120 mentions per category; 398 points). Cluster quality is measured in the original
+spaces, not in the 2-D embeddings:
+
+| representation | silhouette (cosine, balanced) | 10-NN purity (balanced; chance 0.231) | silhouette (all) | 10-NN purity (all; chance 0.495) |
+|---|---:|---:|---:|---:|
+| backbone h | 0.149 | 0.756 | 0.275 | 0.831 |
+| GROUND x = Π(h) | 0.132 | 0.738 | 0.276 | 0.815 |
+
+The projection does **not** make the categories more separable than they already are in the backbone: `person` forms
+its own cluster in both spaces and the four object categories overlap in both. This is the expected outcome of a
+projection trained for box membership of the *mentioned concept* rather than for category clustering, and it is
+reported as measured (R4).
+
+## 5.27 POES hidden-state movement (E47; Fig. fig_poes; `E47/E47_ground_gx23_poes_movement_n200_s0`)
+
+The deployed configuration uses η = 0 (identity). To show what the trained step does, the capture runs it at the
+trained scale (η₀×1) on 865 category mentions in DEV captions. One step lowers the box energy of x against the
+mentioned concept's box for 98.5% of mentions (mean 0.876 → 0.754) and raises the share of states inside that box
+from 33.9% to 56.0%, while leaving the direction of h essentially unchanged (mean cos(h,h′) = 0.9990; 95% ≥ 0.9987)
+with a relative step of 0.044 on average, bounded by the 0.05 trust-region cap (p95 = 0.050). This is the mechanism
+the E10/E50 η sweep evaluates downstream; the sweep decides whether the deployed η stays 0.
+
+## 5.28 Inference-time component grid (E50; Fig. fig_components; cells under `E21/`)
+
+Claim fusion × AGCA on POPE and S-CRD × AGCA on captions, evaluated on the same trained checkpoints (3 seeds; the
+full model at 5). Landed so far (the two "both off" cells are queued):
+
+| POPE-adv F1 | AGCA on (λ = 0.5) | AGCA off (λ = 0) |
+|---|---:|---:|
+| fusion on | 87.7 (n=5) | 87.0 (n=3) |
+| fusion off | 85.7 (n=3) | pending |
+
+| captions | AGCA on | AGCA off |
+|---|---|---|
+| S-CRD on | CHAIR_s 32.4 / OCR-in 43.7 (n=5) | 31.3 / 41.6 (n=3) |
+| S-CRD off | 33.9 / 31.7 (n=3) | pending |
+
+Claim fusion carries the POPE gain (−2.0 F1 without it) and S-CRD carries the OCR-in gain (−12.0 points without it);
+switching AGCA off costs 0.7 F1 on POPE and 2.1 OCR-in points but slightly *lowers* CHAIR_s (31.3 vs 32.4). Backbone
+reference: POPE-adv F1 85.6, CHAIR_s 33.4, OCR-in 30.9.

@@ -139,3 +139,30 @@ if __name__ == "__main__":
         try: print(fn())
         except Exception as e:
             import traceback; traceback.print_exc(); print(fn.__name__, "FAILED:", repr(e))
+
+
+def write_metrics():
+    """E46 quantitative diagnostics → $GROUND_RESULTS/E46/E46_geometry_diagnostics_s0/metrics.json (R1)."""
+    import hashlib, time, math
+    from datetime import datetime, timezone
+    from ground.eval.harness import git_state
+    t0 = time.time(); R = Path(os.environ["GROUND_RESULTS"]); out = R / "E46" / "E46_geometry_diagnostics_s0"; out.mkdir(parents=True, exist_ok=True)
+    off = M.off.detach(); act = (off < 0.4).sum(1).float(); colfrac = (off < 0.4).float().mean(0)
+    all_sub = torch.tensor(tb.sub); res = {}
+    for tag, m in (("init", M0), ("trained", M)):
+        h, t = all_sub[:, 0], all_sub[:, 1]
+        with torch.no_grad():
+            c_t = m.curvature(t).float(); u_t = hyp.project_ball(m.u[t].float(), c_t); u_h = hyp.project_ball(m.u[h].float(), m.curvature(h).float())
+            same = (m.subtree_of[h] == m.subtree_of[t]).unsqueeze(-1); u_h = torch.where(same, u_h, hyp.transfer_curvature(u_h, m.curvature(h).float(), c_t))
+            psi = hyp.half_aperture(u_t, c_t, K=m.cone_k).reshape(-1); xi = hyp.cone_angle(u_t, u_h, c_t).reshape(-1)
+        res[tag] = {"cone_inside_frac": float((xi <= psi).float().mean()), "psi_ge_89deg_frac": float((psi >= math.radians(89)).float().mean()), "psi_median_deg": math.degrees(float(psi.median())),
+                    "u_norm_mean": float(m.u.detach().norm(dim=1).mean()), "curvature_min": float(torch.nn.functional.softplus(m.gamma).min()), "curvature_median": float(torch.nn.functional.softplus(m.gamma).median()), "curvature_max": float(torch.nn.functional.softplus(m.gamma).max())}
+    metrics = {"n_sub_axioms": int(len(all_sub)), "fidelity_sub_exact": fid_sub, "box_offset_max": float(off.max()),
+               "active_coords_per_concept": {"threshold_offset_lt": 0.4, "mean": float(act.mean()), "median": float(act.median()), "p90": float(act.quantile(0.9)), "max": float(act.max())},
+               "coords_used_by_gt50pct_concepts": int((colfrac > 0.5).sum()), "coords_used_by_gt5pct_concepts": int((colfrac > 0.05).sum()), "cones": res, "d": int(geo["d"]), "cone_k": float(M.cone_k)}
+    man = {"run_id": out.name, "exp": "E46", "model": "analysis_geometry_diagnostics", "benchmark": "geometry", "seed": int(geo.get("seed", 0)), "n": int(len(all_sub)), "geometry": str(G / "geometry.pt"), "git": git_state(Path(os.environ["GROUND_ROOT"])), "started": datetime.fromtimestamp(t0, timezone.utc).isoformat(), "wall_s": time.time() - t0}
+    js = json.dumps({"manifest": man, "metrics": metrics}, indent=1); (out / "metrics.json").write_text(js); (out / "run_manifest.json").write_text(json.dumps(man, indent=1)); (out / "metrics.sha").write_text(hashlib.sha256(js.encode()).hexdigest()[:16])
+    print(json.dumps(metrics, indent=1))
+
+if __name__ == "__main__":
+    write_metrics()
