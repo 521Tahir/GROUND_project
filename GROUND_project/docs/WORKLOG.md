@@ -1353,3 +1353,8 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   (empty card, <14 GB) cannot place `S2d64` / `S2d256` (Stage-2 peaks 28–37 GB, which would exceed 48 GB next to
   the tenant), so the E51 chain will wait at Stage 2 until the tenant leaves; `scripts/e51_dims_chain.sh` keeps
   polling. Light evals still place one per card (17.8 + ~18 GB). Not touching foreign processes (user rule).
+- 11:25 queue daemon patched and restarted (old pid 6783 → new): (i) at most one launch per card per scheduling
+  pass — the foreign tenant's processes restart periodically and a card can read ~0 GB for one poll, which placed
+  two evals on gpu 5 four times in a row and OOMed them (ETg1s0/ETp1s0/ETg2s0/ETp2s0/ETp0.25s1, all retried);
+  (ii) running jobs are re-adopted by pid on restart (`_Adopted`), so bookkeeping survives a restart. The five
+  running jobs (CGnsag0–2, ETg0.25s1, ETp0.5s0) were adopted.

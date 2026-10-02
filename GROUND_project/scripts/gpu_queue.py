@@ -173,8 +173,47 @@ def launch(job, gpu):
     return proc
 
 
+class _Adopted:
+    """A job launched by a previous daemon instance (running/*.json has its pid).
+    Not our child, so there is no exit code: poll() returns None while the pid
+    is alive, then 0 if the run wrote metrics.json after it started, else 1.
+    2026-10-02: lets the daemon restart without orphaning the queue bookkeeping."""
+    def __init__(self, rec):
+        self.pid, self.rec = int(rec["pid"]), rec
+    def poll(self):
+        if os.path.exists(f"/proc/{self.pid}"):
+            try:
+                with open(f"/proc/{self.pid}/status") as f:
+                    if "zombie" not in f.read().lower():
+                        return None
+            except OSError:
+                pass
+        rdir = Path(self.rec.get("results_dir", ""))
+        m = rdir / "metrics.json"
+        if m.exists():
+            return 0
+        # chained trainings write their artefacts elsewhere; accept any file newer than the start
+        try:
+            st = datetime.fromisoformat(self.rec["started_at"]).timestamp()
+            newest = max((f.stat().st_mtime for f in rdir.rglob("*") if f.is_file()), default=0)
+            return 0 if newest > st and (rdir / "run_manifest.json").exists() and newest - st > 60 else 1
+        except Exception:
+            return 1
+
+
 def run(args):
     active = {}   # gpu -> list of (proc, job); up to 2 evals or 1 training
+    for pf in sorted((QUEUE / "running").glob("*.json")):     # re-adopt survivors of a restart
+        try:
+            rec = json.loads(pf.read_text())
+            if "pid" in rec and os.path.exists(f"/proc/{rec['pid']}"):
+                active.setdefault(int(rec["gpu"]), []).append((_Adopted(rec), rec))
+                print(f"[gpu {rec['gpu']}] adopted {rec['run_id']} (pid {rec['pid']})")
+            else:
+                print(f"[gpu {rec.get('gpu')}] stale running entry {rec.get('run_id')} -> finishing by artefacts")
+                _finish(rec.get("gpu"), rec, _Adopted(dict(rec, pid=0)).poll() if "pid" in rec else 1)
+        except Exception as e:
+            print(f"adopt failed for {pf.name}: {e!r}")
     try:
         while True:
             # reap
@@ -202,6 +241,12 @@ def run(args):
                     return ("P9", 9e18)
             pending = sorted((QUEUE / "pending").glob("*.json"), key=_prio)
             snap = gpu_used_all() if pending else {}
+            # 2026-10-02: a foreign tenant whose processes restart every ~hour
+            # can read as 0 GB for one poll; placing TWO evals on that card in
+            # the same pass then OOMs both when the tenant returns (ETg1s0,
+            # ETp1s0, ETg2s0, ETp2s0 on gpu 5). At most one launch per card
+            # per pass; the next pass re-reads real usage.
+            launched_this_pass = set()
             for pf in list(pending):
                 if not pf.exists():
                     continue
@@ -212,8 +257,10 @@ def run(args):
                 placed = False
                 for gpu in GPUS:
                     slots = active.setdefault(gpu, [])
+                    if gpu in launched_this_pass:
+                        continue
                     if gpu_fits(snap.get(gpu, 10**9), job, slots):
-                        slots.append((launch(job, gpu), job))
+                        slots.append((launch(job, gpu), job)); launched_this_pass.add(gpu)
                         snap[gpu] = snap.get(gpu, 0) + (
                             TRAIN_EST_MB if is_training(job) else EVAL_EST_MB)
                         placed = True
