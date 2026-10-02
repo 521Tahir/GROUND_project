@@ -602,3 +602,30 @@ weakest for `device` (34%; 41% to `other`) and `furniture` (37%), strongest for 
 `person` (71%). Top-8 exact accuracy is 65–92% across categories (furniture 65%, device 68%, body part 92%). The
 person attractor is consistent with the instruction mixture (598 of 876 category mentions in E45 are `person`) and
 is the most direct lever on the router's weak top-1 (Limitation 9 / E37).
+
+## 5.30 AGCA attention maps (E48; Fig. fig_attention, fig_attention_stats; `E48/E48_ground_gx23_attention_s0`, `E48/E48_attention_stats_s0`)
+
+Head-averaged attention from the emitting position of a probe-concept mention to the visual tokens at the AGCA
+layers (25, 26), with the ontology bias off (λ = 0) and at the deployed λ = 0.5, on 24 DEV images (54 mention × layer
+pairs; eager attention, teacher-forced captions). The bias is dense (84% of visual cells have |b| > 0.1, mean |b|
+0.33, mean per-map maximum 3.3) but **its effect on the attention rows is small**: the mean L1 change of the visual
+attention row is 0.059 (rows sum to ≤ 1; max 0.17), the largest single-cell change averages 0.005, and the attention
+mass on the mentioned concept's ABox boxes moves from 0.112 to 0.109 (Δ = −0.003 over the 18 pairs that have an
+entity). The maps therefore look identical with and without the bias, which is the mechanistic counterpart of the
+E10 λ sweep (flat) and the E50 grid (AGCA off costs 0.7 POPE-adv F1 and 2.1 OCR-in points). AGCA's measurable
+contribution is small and is reported as such.
+
+## 5.31 Decoder probability shift under S-CRD (E49; Fig. fig_scrd; `E49/E49_ground_gx23_scrd_trace_n60_s0`, `E49/E49_scrd_contested_stats_s0`)
+
+With config B on 60 DEV captions the span penalty is applied 79,586 times (every braked vocabulary token at every
+step, 1,326 per caption); 20,104 applications hit tokens that were in contention (p_before ≥ 0.05), and the penalty
+lowers their probability by 0.20 on average (median 0.11). Of the 324 contested tokens whose concept maps to a COCO
+category, **99 (31%) name an object absent from the gold annotation and 225 (69%) name an object that is present**;
+the drop is similar for both (0.15 vs 0.18). The most-penalised present objects are `laptop`, `keyboard`,
+`skateboard`, `banana`, `player`; the most-penalised absent ones are `orange` (21, mostly the colour read as the
+fruit, with disjointness conflict mass ≈ 12 against colour entities), `heron`, `seat`, `bowl`. This is the
+mechanism behind the caption trade-off in Tables V / XXI: S-CRD raises OCR-in (43.7 vs 31.7 without it, E50) and
+lowers CHAIR_s slightly (32.4 vs 33.9), but it also suppresses correct object mentions, which is why object recall
+falls (64.0 vs 68.5, §5.15) and why the caption-level picture is balanced (58 images fixed, 59 broken, §5.10 /
+fig_qual_captions). The precision of the penalty (31% on contested tokens) is the number to improve; it is a
+property of the ABox evidence ê and the lexical lens, not of the decoder.
