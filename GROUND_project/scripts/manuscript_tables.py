@@ -847,6 +847,21 @@ def table_xxv():
         print(f"{label:26s}" + "".join(f"{_agg(key, 'certify', k, sc, nd):>20s}" for k, _, sc, nd in cols))
 
 
+
+def table_xxvi():
+    rows = [("Qwen2.5-VL-7B [2]", "qwen2_5_vl_7b"), ("VCD [16]", "vcd"), ("OPERA [17]", "opera"), ("SPIN [18]", "spin"),
+            ("KG/Ontology-RAG [13]", "kg_rag"), ("Post-hoc DL verifier [14]", "posthoc_verifier"), ("GROUND-X v2.3 (ours)", "ground_gx23")]
+    print("TABLE XXVI. Additional hallucination benchmarks (E27): MME hallucination subsets (existence / count / position / color; n=240, official prompt) "
+          "and HallusionBench image split (VD / VS; n=951; yes/no on gt_answer). Accuracy and per-category F1; GROUND-X at 3 seeds (checkpoints), "
+          "deterministic baselines at seed 0 on the full sets. Claim-parser v4.2.5: only bare existence questions reach the claim path.")
+    cols = [("mme_hal", "accuracy", "MME acc", 100), ("mme_hal", "f1_existence", "exist. F1", 100), ("mme_hal", "f1_count", "count F1", 100),
+            ("mme_hal", "f1_position", "position F1", 100), ("mme_hal", "f1_color", "color F1", 100),
+            ("hallusionbench", "accuracy", "HB acc", 100), ("hallusionbench", "f1_VD", "HB-VD F1", 100), ("hallusionbench", "f1_VS", "HB-VS F1", 100)]
+    hdr = f"{'Method':28s}" + "".join(f"{c[2]:>14s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in rows:
+        print(f"{label:28s}" + "".join(f"{fmt(key, b, k, sc):>14s}" for b, k, _, sc in cols))
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -869,7 +884,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
-             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV"]
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -931,6 +946,8 @@ def main():
             table_xxiv()
         elif t == "XXV":
             table_xxv()
+        elif t == "XXVI":
+            table_xxvi()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()

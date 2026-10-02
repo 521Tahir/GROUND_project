@@ -56,7 +56,7 @@ SPIN [18]                        86.9±1.5(5)     85.7±1.5(5)     86.4±2.7(5) 
 MR-MKG [12]                      88.8±0.8(5)     87.1±1.3(5)     86.8±2.5(5)     33.0±2.0(5)     16.5±1.0(5)     88.2±0.3(5)      2.8±0.5(5)
 KG/Ontology-RAG [13]            90.0±2.0(5)*     85.4±1.3(5)     85.6±1.3(5)     29.3±2.3(5)     14.9±1.1(5)     84.2±0.5(5)      3.9±0.0(5)
 Post-hoc DL verifier [14]        87.0±1.4(5)     85.8±1.5(5)     86.3±2.8(5)     28.3±2.4(5)     15.2±0.9(5)     87.4±0.5(5)      3.8±0.1(5)
-ASD/AOD [7] (DEV-trained direction)     85.2±2.0(5)     83.9±1.9(5)     85.3±3.3(5)     33.1±2.1(2)     16.9±1.6(2)     86.9±0.7(2)             TBD
+ASD/AOD [7] (DEV-trained direction)     85.2±2.0(5)     83.9±1.9(5)     85.3±3.3(5)     33.8±1.7(5)     16.9±1.0(5)     87.3±0.7(4)      4.1±0.0(5)
 VTI (latent steering; port, DEV directions)     87.3±1.6(5)     86.4±1.4(5)     86.5±2.4(5)     35.0±2.5(5)     17.8±0.8(5)    88.5±0.6(5)*      3.9±0.0(5)
 GROUND (ours, LAR v3.5)          88.5±2.1(5)     86.9±0.9(5)     87.7±1.6(5)     33.9±2.0(5)     16.9±0.8(5)     87.4±0.8(5)      4.1±0.0(5)
 GROUND-X v2.3 (ours)             89.4±1.7(5)    88.2±1.1(5)*     87.7±2.3(5)     32.4±2.6(5)     16.6±1.1(5)     87.4±0.7(5)      4.0±0.1(5)
@@ -80,7 +80,7 @@ SPIN [18]                        88.5±0.3(5)     61.8±3.1(5)     58.8±1.0(5) 
 MR-MKG [12]                      88.3±0.4(5)     75.3±2.0(5)     63.5±0.6(5)     93.7±0.7(5)     54.2±0.2(5)     65.9±3.0(5)
 KG/Ontology-RAG [13]             82.8±0.4(5)     48.5±1.7(5)     50.8±1.1(5)     85.9±1.6(5)     46.3±0.0(5)     62.7±0.3(5)
 Post-hoc DL verifier [14]        88.5±0.3(5)     71.7±2.7(5)     60.2±1.4(5)     88.2±1.4(5)     52.7±0.0(5)     58.9±0.4(5)
-ASD/AOD [7] (DEV-trained direction)     88.1±1.8(5)     71.0±2.7(4)     59.9±1.1(5)     86.9±1.7(5)     53.1±0.0(3)     58.0±1.2(4)
+ASD/AOD [7] (DEV-trained direction)     88.1±1.8(5)     71.0±2.7(4)     59.9±1.1(5)     86.9±1.7(5)     53.1±0.0(5)     58.0±1.2(4)
 VTI (latent steering; port, DEV directions)     87.4±0.4(5)     64.8±2.7(5)     58.3±1.2(5)     87.5±0.8(5)     52.4±0.0(5)     58.2±0.3(5)
 GROUND (ours, LAR v3.5)          88.2±0.6(5)     71.0±2.7(5)     60.4±0.6(5)     88.4±1.3(5)     52.2±0.4(5)     59.6±0.4(5)
 GROUND-X v2.3 (ours)             88.4±0.3(5)     71.6±2.9(5)     60.1±1.1(5)     88.2±1.4(5)     53.0±0.3(5)     58.8±0.3(5)
@@ -116,7 +116,7 @@ SPIN [18]                     47.2±1.6(5)  99.4±0.4(5)   1.1±0.1(5)
 MR-MKG [12]                   35.0±2.6(5)  99.4±0.5(5)   1.3±0.1(5)
 KG/Ontology-RAG [13]          35.5±1.9(5)  99.6±0.3(5)   1.4±0.1(5)
 Post-hoc DL verifier [14]     92.6±0.5(5)  99.4±0.3(5)   0.1±0.0(5)
-ASD/AOD [7] (DEV-trained direction)  32.5±0.7(2)  99.8±0.0(2)   1.5±0.1(2)
+ASD/AOD [7] (DEV-trained direction)  31.4±1.9(5)  99.7±0.2(5)   1.6±0.1(5)
 VTI (latent steering; port, DEV directions)  24.6±2.1(5)  99.4±0.3(5)   1.8±0.1(5)
 GROUND (ours, LAR v3.5)       32.3±1.4(5)  99.4±0.3(5)   1.5±0.0(5)
 GROUND-X v2.3 (ours)          43.7±1.9(5)  99.1±0.8(5)   1.1±0.0(5)
@@ -294,7 +294,7 @@ TABLE XIII. GROUND-X v2.3 vs Qwen2.5-VL-7B backbone (paired bootstrap 10k, examp
 Benchmark       GROUND  backbone       Δ           95% CI  p (raw) p (Holm)      d
 ----------------------------------------------------------------------------------
 pope            89.12     87.58   +1.54    [+1.06,+2.06]    <1e-4    <1e-4   2.21
-gqa             60.06     60.22   -0.16    [-0.40,+0.08]   0.9216   1.0000  -0.13
+gqa             60.08     60.22   -0.14    [-0.34,+0.06]   0.9398   1.0000  -0.11
 scienceqa       88.24     88.16   +0.08    [-0.02,+0.20]   0.0998   0.4990   0.06
 mmmu            52.99     52.66   +0.30    [+0.00,+0.60]   0.0300   0.1800   1.66
 aokvqa          88.44     88.50   -0.06    [-0.14,+0.00]   1.0000   1.0000  -0.19
@@ -427,7 +427,7 @@ POPE accuracy vs posthoc_verifier      +1.54      [+0.79, +2.34]   0.0002   0.00
 POPE f1_random vs posthoc_verifier     +2.47      [+1.42, +3.62]   0.0000   0.0000     500
 POPE f1_popular vs posthoc_verifier     +2.39      [+1.22, +3.62]   0.0000   0.0000     500
 POPE f1_adversarial vs posthoc_verifier     +1.37      [+0.11, +2.67]   0.0310   0.4960     500
-gqa vs backbone (NI yes)               -0.16      [-0.42, +0.08]   0.2264   1.0000    5000
+gqa vs backbone (NI yes)               -0.14      [-0.34, +0.06]   0.1892   1.0000    5000
 scienceqa vs backbone (NI yes)         +0.08      [-0.02, +0.20]   0.2066   1.0000    5000
 mmmu vs backbone (NI yes)              +0.33      [+0.00, +0.68]   0.0654   0.8932    4235
 aokvqa vs backbone (NI yes)            -0.06      [-0.14, +0.00]   0.1016   1.0000    5000
@@ -438,7 +438,7 @@ muslr vs backbone (NI yes)             -0.06      [-0.28, +0.14]   0.6426   1.00
 TABLE XXIII (appendix). Image-level overlap between the Stage-2 instruction mixture (5 seeds; sources and unique images: aokvqa 10382, gqa 13813, scienceqa 2766, okvqa 6126, muslr 25) and the evaluation image sets, by perceptual hash (dHash-64; exact / Hamming ≤ 4), and the GROUND-X − backbone Δ (pp, example-level paired bootstrap 95% CI) on the overlapping vs clean subsets (E40b).
 benchmark                eval imgs  exact  near   main source            Δ overlap [CI] (n)              Δ clean [CI] (n)
 pope                          4014    547   113        aokvqa     +1.90 [+0.29,+3.65] (684)    +1.48 [+0.97,+2.02] (4316)
-gqa                           4258      0    24             —                             —    -0.16 [-0.40,+0.08] (5000)
+gqa                           4258      0    24             —                             —    -0.14 [-0.34,+0.06] (5000)
 scienceqa                     1940   1354   227     scienceqa    +0.11 [-0.03,+0.29] (3499)    +0.00 [+0.00,+0.00] (1501)
 mmmu                           847      1    16     scienceqa                             —                             —
 aokvqa                        1145     43    22           gqa     +0.00 [+0.00,+0.00] (196)    -0.06 [-0.15,+0.00] (4804)
@@ -463,5 +463,15 @@ GROUND-X v2.3                       2.1±0.6(5)          0.2±0.4(5)        100.
   shuffled ontology                 0.0±0.0(5)          0.0±0.0(5)        100.0±0.0(5)          0.0±0.0(5)        13.3±29.8(5)         88.1±1.5(5)              1±1(5)          0.0±0.0(5)
   random geometry                   0.0±0.0(5)          0.0±0.0(5)        100.0±0.0(5)          0.0±0.0(5)          0.0±0.0(5)         89.4±2.0(5)              0±0(5)          0.0±0.0(5)
 
-saved → /home/tahirahmad/GROUND_project/reports/manuscript_tables.txt
-[E31] 706 cells; 24 keys appear in several tables; conflicts: 0
+====================================================================================================
+TABLE XXVI. Additional hallucination benchmarks (E27): MME hallucination subsets (existence / count / position / color; n=240, official prompt) and HallusionBench image split (VD / VS; n=951; yes/no on gt_answer). Accuracy and per-category F1; GROUND-X at 3 seeds (checkpoints), deterministic baselines at seed 0 on the full sets. Claim-parser v4.2.5: only bare existence questions reach the claim path.
+Method                             MME acc     exist. F1      count F1   position F1      color F1        HB acc      HB-VD F1      HB-VS F1
+--------------------------------------------------------------------------------------------------------------------------------------------
+Qwen2.5-VL-7B [2]              92.5±0.0(1)  100.0±0.0(1)   85.7±0.0(1)   85.7±0.0(1)   98.4±0.0(1)   66.4±0.0(1)   48.9±0.0(1)   67.9±0.0(1)
+VCD [16]                       91.2±0.0(1)  100.0±0.0(1)   86.2±0.0(1)   83.9±0.0(1)   96.8±0.0(1)           TBD           TBD           TBD
+OPERA [17]                     91.7±0.0(1)   98.3±0.0(1)   85.7±0.0(1)   85.7±0.0(1)   96.8±0.0(1)           TBD           TBD           TBD
+SPIN [18]                      92.1±0.0(1)  100.0±0.0(1)   84.4±0.0(1)   85.7±0.0(1)   98.4±0.0(1)   66.6±0.0(1)   49.1±0.0(1)   67.2±0.0(1)
+KG/Ontology-RAG [13]           90.4±0.0(1)  100.0±0.0(1)   86.7±0.0(1)   80.0±0.0(1)   93.3±0.0(1)   51.9±0.0(1)   45.4±0.0(1)   60.7±0.0(1)
+Post-hoc DL verifier [14]      92.5±0.0(1)  100.0±0.0(1)   85.7±0.0(1)   85.7±0.0(1)   98.4±0.0(1)   66.4±0.0(1)   48.9±0.0(1)   67.9±0.0(1)
+GROUND-X v2.3 (ours)           92.5±0.0(3)  100.0±0.0(3)   85.7±0.0(3)   85.7±0.0(3)   98.4±0.0(3)   65.2±2.0(3)   48.5±0.6(3)   66.5±2.5(3)
+

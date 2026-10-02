@@ -491,3 +491,14 @@ tokens (mean p_t 0.93) but still above 0.5 at 60% of non-mention positions, so a
 Replacing the lens by gold boxes (oracle ABox) does not raise POPE (89.0 vs 89.1 accuracy) and lowers
 CHAIR_s by 1.3, so the remaining POPE errors are not grounding errors, whereas caption hallucination
 is still limited by grounding quality.
+
+## 5.23 Additional hallucination benchmarks (E27; Table XXVI)
+
+On the MME hallucination subsets (existence, count, position, colour; 240 questions) GROUND-X scores
+92.5, identical to the backbone, with existence F1 100 for both; count, position and colour
+questions are not bare existence claims, so under claim-parser v4.2.5 they never reach the claim
+path and the model answers exactly as the backbone does. On HallusionBench (951 image questions)
+GROUND-X reaches 65.2 ± 2.0 against the backbone's 66.4 (VD 48.5 vs 48.9, VS 66.5 vs 67.9), i.e.
+no gain and a difference within seed noise; SPIN (66.6) and the backbone are the best of the
+block, KG/Ontology-RAG the worst (51.9). Both are null results for the method: the POPE-style
+existence pathway does not transfer to counting, spatial, colour or chart/illusion questions.
