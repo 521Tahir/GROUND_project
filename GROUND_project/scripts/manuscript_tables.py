@@ -928,8 +928,8 @@ def table_xxx():
           "legacy summed-conflict cells (v4.2.5, `ground_gx23`). Same checkpoints, seeds, benchmark files and harness; only the conflict "
           "computation differs. Cells are TBD until the E54 runs land.")
     cols = [("pope", "f1_adversarial", "POPE-adv F1", 100), ("pope", "accuracy", "POPE acc", 100), ("captions", "chair_s", "CHAIR_s ↓", 100), ("captions", "chair_i", "CHAIR_i ↓", 100),
-            ("captions", "ocr_in", "OCR-in ↑", 100), ("captions", "ovc_in", "OVC ↓", 1), ("amber_d", "f1", "AMBER-d F1", 100), ("amber_g", "chair", "AMBER-g CHAIR ↓", 100),
-            ("mmhal", "score", "MMHal ↑", 1), ("certify", "ccr_assertion", "CCR_assert", 100)]
+            ("captions", "ocr_in", "OCR-in ↑", 100), ("captions", "ovc_in", "OVC ↓", 1), ("amber_d", "descriminative_task_f1", "AMBER-d F1", 100), ("amber_g", "generative_task_chair", "AMBER-g CHAIR ↓", 100),
+            ("mmhal", "mmhal_score", "MMHal ↑", 1), ("certify", "ccr_assertion", "CCR_assert", 100)]
     hdr = f"{'Method':34s}" + "".join(f"{c[2]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
     for label, key in (("GROUND-X v2.3 (legacy conflict sum)", "ground_gx23"), ("GROUND-X v2.3 (Eq. 7 max, v4.2.6)", "ground_gx23c")):
         print(f"{label:34s}" + "".join(f"{fmt(key, b, k, sc):>15s}" for b, k, _, sc in cols))

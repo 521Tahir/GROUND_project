@@ -350,8 +350,8 @@ ScienceQA (diagrams)    general T-Box               88.2                   MR-MK
 TABLE XIX. Claim-path error analysis (seed 0; outcome vs the backbone on the same questions). Broken answers split by cause: evidence miss (gold yes, e < 0.5), evidence false alarm (gold no, e >= 0.5), fusion error (evidence on the right side, fused answer wrong).
 Benchmark      claims/Qs  cover  fixed  broken   net  both✗  agree |  ev.miss  ev.FA  fusion
 --------------------------------------------------------------------------------------------
-pope          966/1000    96.6%     31       7   +24     98 100.0% |        1      5       1
-  existence                         31       7   +24     98
+pope          961/1000    96.1%     32       6   +26     97  99.8% |        0      5       1
+  existence                         32       6   +26     97
 slake         220/1061    20.7%     25       8   +17     35 100.0% |        5      3       0
   existence                         15       5   +10     26
   abnormality                       10       3    +7      9
@@ -492,9 +492,9 @@ S-CRD off                  33.9±0.4(3) / 31.7±1.5(3)     33.1±1.0(3) / 30.5±
 TABLE XXVIII. Geometry dimension sensitivity (E51; seed 0; Stage 1 and Stage 2 retrained per d on the v23c T-Box; d=128 is the deployed model).
 d_E = d_H     fidelity  CCR_assert  POPE-adv F1   CHAIR_s    OCR-in
 -------------------------------------------------------------------
-64                95.6         TBD          TBD       TBD       TBD
+64                95.6  2.0±0.0(1)  85.9±0.0(1)32.4±0.0(1)45.6±0.0(1)
 128               95.4  1.9±0.0(1)  85.6±0.0(1)31.8±0.0(1)43.4±0.0(1)
-256               95.9         TBD          TBD       TBD       TBD
+256               95.9  2.7±0.0(1)  85.6±0.0(1)33.4±0.0(1)43.4±0.0(1)
 
 ====================================================================================================
 TABLE XXIX. Mechanistic diagnostics on DEV data (E45–E49, E52; seed-0 checkpoint). Every value is read from the analysis metrics JSON named in brackets.
@@ -502,6 +502,13 @@ TABLE XXIX. Mechanistic diagnostics on DEV data (E45–E49, E52; seed-0 checkpoi
   [E45] 10-NN purity (balanced, chance 0.231): backbone h 0.756, GROUND x 0.738; silhouette 0.149 vs 0.132 (876 mentions)
   [E47] POES trained step (η₀×1; deployed η=0): box energy ↓ for 98.5% of 865 mentions (0.876→0.754); inside-box 33.9%→56.0%; cos 0.9990; rel. step 0.044
   [E48] AGCA λ=0.5: attention-row L1 change 0.059 (max 0.170); mass on mention boxes 0.112→0.109 (18 pairs); bias mean |b| 0.33 (54 mention×layer pairs, 24 images)
-  [E49] S-CRD: 79,586 penalty applications, 20,104 on contested tokens (p≥0.05); COCO-checkable 324: absent from gold 99 (31%), present 225; mean Δp 0.201 (absent 0.145, present 0.175)
+  [E49] S-CRD: 77,695 penalty applications, 14,892 on contested tokens (p≥0.05); COCO-checkable 293: absent from gold 66 (23%), present 227; mean Δp 0.099 (absent 0.077, present 0.091)
   [E52] router exact-concept top-1 50.8 / top-5 76.8 / top-8 81.2 (20,074 mention tokens); top-1 by category: person 51, animal 42, vehicle 42, food 58, furniture 33, clothing 43, container 46, plant 52, structure 51, device 30, body part 58, other 56; routed to person-category: animal 36%, vehicle 36%
+
+====================================================================================================
+TABLE XXX. G06 corrected-runtime re-evaluation (E54, METHODOLOGY 4.2.6: entity-scoped conflict = bounded Eq. 7 maximum) vs the legacy summed-conflict cells (v4.2.5, `ground_gx23`). Same checkpoints, seeds, benchmark files and harness; only the conflict computation differs. Cells are TBD until the E54 runs land.
+Method                                POPE-adv F1       POPE acc      CHAIR_s ↓      CHAIR_i ↓       OCR-in ↑          OVC ↓     AMBER-d F1AMBER-g CHAIR ↓        MMHal ↑     CCR_assert
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+GROUND-X v2.3 (legacy conflict sum)    87.7±2.3(5)    89.1±0.6(5)    32.4±2.6(5)    16.6±1.1(5)    43.7±1.9(5)     1.1±0.0(5) 8742.0±71.6(5)  686.0±76.7(5)     4.0±0.1(5)     1.9±0.6(5)
+GROUND-X v2.3 (Eq. 7 max, v4.2.6)             TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD
 
