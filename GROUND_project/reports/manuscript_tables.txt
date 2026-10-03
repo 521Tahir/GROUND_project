@@ -509,6 +509,6 @@ TABLE XXIX. Mechanistic diagnostics on DEV data (E45–E49, E52; seed-0 checkpoi
 TABLE XXX. G06 corrected-runtime re-evaluation (E54, METHODOLOGY 4.2.6: entity-scoped conflict = bounded Eq. 7 maximum) vs the legacy summed-conflict cells (v4.2.5, `ground_gx23`). Same checkpoints, seeds, benchmark files and harness; only the conflict computation differs. Cells are TBD until the E54 runs land.
 Method                                POPE-adv F1       POPE acc      CHAIR_s ↓      CHAIR_i ↓       OCR-in ↑          OVC ↓     AMBER-d F1AMBER-g CHAIR ↓        MMHal ↑     CCR_assert
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-GROUND-X v2.3 (legacy conflict sum)    87.7±2.3(5)    89.1±0.6(5)    32.4±2.6(5)    16.6±1.1(5)    43.7±1.9(5)     1.1±0.0(5) 8742.0±71.6(5)  686.0±76.7(5)     4.0±0.1(5)     1.9±0.6(5)
+GROUND-X v2.3 (legacy conflict sum)    87.7±2.3(5)    89.1±0.6(5)    32.4±2.6(5)    16.6±1.1(5)    43.7±1.9(5)     1.1±0.0(5)    87.4±0.7(5)     6.9±0.8(5)     4.0±0.1(5)     1.9±0.6(5)
 GROUND-X v2.3 (Eq. 7 max, v4.2.6)             TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD            TBD
 
