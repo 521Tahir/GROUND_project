@@ -189,3 +189,19 @@ consumed the conflict feature (claim fusion) before any test re-run, and report 
 Addendum (2026-10-03 08:40): the corrected conflict is ≤ 1, so the deployed γ_O = 1 (selected on DEV with the summed
 score) no longer produces the S-CRD effect (DEV seed 1: OCR-in 29.5 vs 40.0). γ_O is re-selected on DEV only
 (G06g4/8/16, 3 seeds, same criterion as §IV-F); E54 cells are reported at γ_O = 1 and at the DEV-selected value.
+
+Addendum (2026-10-03 10:40) — DEV re-selection result (G06g*, captions DEV n=200, seeds 0–2, criterion of §IV-F:
+OCR-in / OVC / CHAIR on DEV):
+
+| config | CHAIR_s | CHAIR_i | OCR-in | OVC |
+|---|---:|---:|---:|---:|
+| legacy sum, γ_O=1 (v4.2.5 deployed) | 33.3 ± 2.8 | 17.2 | 40.8 ± 0.8 | 1.06 |
+| Eq. 7 max, γ_O=1 | 34.2 ± 1.9 | 16.4 | 32.5 ± 2.6 | 1.31 |
+| Eq. 7 max, γ_O=4 | 35.0 ± 1.3 | 17.1 | 42.5 ± 4.3 | 1.08 |
+| Eq. 7 max, γ_O=8 | 29.2 ± 3.9 (2 seeds) | 15.8 | 50.0 ± 2.8 | 0.83 |
+| Eq. 7 max, γ_O=16 | 31.8 ± 2.0 | 18.8 | 48.7 ± 2.8 | 0.90 |
+
+γ_O = 8 is selected (best on all three DEV criteria). Frozen corrected-method envs: `$GROUND_CKPT/gx23c_frozen_config_A.env`
+(unchanged from A) and `gx23c_frozen_config_B.env` (= A + GROUND_SCRD=0.3,2,8). Test cells: `ground_gx23c` (γ_O=1,
+deployed-weights corrected run) and `ground_gx23c8` (DEV re-selected), both reported in Table XXX. Test data were not
+used for the selection.
