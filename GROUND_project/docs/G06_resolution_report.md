@@ -84,8 +84,8 @@ Provenance of the original figures: both were generated from the current checkpo
   is the one stated in the paper (OCR-in / OVC / CHAIR on DEV), test data untouched. E54 captions / AMBER-g / MMHal
   currently run with γ_O = 1 (the faithful "deployed weights" corrected run); if DEV selects a different γ_O those
   cells are re-run at the selected value and both are reported.
-- DEV γ_O re-selection (G06g4/8/16, 3 seeds): γ_O = 8 selected (CHAIR_s 29.2, OCR-in 50.0, OVC 0.83 vs legacy 33.3 /
-  40.8 / 1.06 and Eq. 7 γ_O=1: 34.2 / 32.5 / 1.31) — ADR-008 addendum. Corrected config B frozen as
+- DEV γ_O re-selection (G06g4/8/16, 3 seeds): γ_O = 8 selected (CHAIR_s 31.8, OCR-in 48.5, OVC 0.88 vs legacy 33.3 /
+  40.8 / 1.06 and Eq. 7 γ_O=1: 34.2 / 32.5 / 1.31; γ_O = 16: 31.8 / 48.7 / 0.90) — ADR-008 addendum. Corrected config B frozen as
   `gx23c_frozen_config_B.env` (GROUND_SCRD=0.3,2,8).
 - `E54`: `ground_gx23c` (γ_O=1; POPE, captions, AMBER-d/g, MMHal, certify × 5 seeds) and `ground_gx23c8` (γ_O=8;
   captions, AMBER-g, MMHal × 5 seeds) running. First seed-0 cells: POPE-adv F1 86.0 (legacy 85.6; 4/1000 answers

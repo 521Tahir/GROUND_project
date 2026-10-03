@@ -484,7 +484,7 @@ shuffled-ontology control, which must fail it.
   DEV diff: G06 report (docs/G06_resolution_report.md).
 - **Re-calibration (DEV only).** With conflict ≤ 1 the DEV-selected γ_O = 1 (chosen for the summed score) no longer
   produces the S-CRD effect; γ_O was re-selected on captions DEV (seeds 0–2, criterion §IV-F / ADR-008 addendum):
-  γ_O = 8 (OCR-in 50.0, OVC 0.83, CHAIR_s 29.2 vs legacy 40.8 / 1.06 / 33.3). Deployed corrected config B =
+  γ_O = 8 (OCR-in 48.5, OVC 0.88, CHAIR_s 31.8 vs legacy 40.8 / 1.06 / 33.3; γ_O = 16 ties). Deployed corrected config B =
   GROUND_SCRD=0.3,2,8 (`gx23c_frozen_config_B.env`); method names `ground_gx23c` (γ_O=1) and `ground_gx23c8`.
 - **Tests.** tests/test_conflict.py (12 cases incl. the runtime → trace → annotation path).
 

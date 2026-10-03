@@ -198,10 +198,10 @@ OCR-in / OVC / CHAIR on DEV):
 | legacy sum, γ_O=1 (v4.2.5 deployed) | 33.3 ± 2.8 | 17.2 | 40.8 ± 0.8 | 1.06 |
 | Eq. 7 max, γ_O=1 | 34.2 ± 1.9 | 16.4 | 32.5 ± 2.6 | 1.31 |
 | Eq. 7 max, γ_O=4 | 35.0 ± 1.3 | 17.1 | 42.5 ± 4.3 | 1.08 |
-| Eq. 7 max, γ_O=8 | 29.2 ± 3.9 (2 seeds) | 15.8 | 50.0 ± 2.8 | 0.83 |
+| Eq. 7 max, γ_O=8 | 31.8 ± 5.3 | 16.5 | 48.5 ± 3.3 | 0.88 |
 | Eq. 7 max, γ_O=16 | 31.8 ± 2.0 | 18.8 | 48.7 ± 2.8 | 0.90 |
 
-γ_O = 8 is selected (best on all three DEV criteria). Frozen corrected-method envs: `$GROUND_CKPT/gx23c_frozen_config_A.env`
+γ_O = 8 is selected (γ_O = 8 and 16 tie on OCR-in/CHAIR_s; γ_O = 8 has the lower OVC and CHAIR_i; both far above γ_O ≤ 4). Frozen corrected-method envs: `$GROUND_CKPT/gx23c_frozen_config_A.env`
 (unchanged from A) and `gx23c_frozen_config_B.env` (= A + GROUND_SCRD=0.3,2,8). Test cells: `ground_gx23c` (γ_O=1,
 deployed-weights corrected run) and `ground_gx23c8` (DEV re-selected), both reported in Table XXX. Test data were not
 used for the selection.
