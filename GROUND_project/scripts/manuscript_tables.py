@@ -931,8 +931,9 @@ def table_xxx():
             ("captions", "ocr_in", "OCR-in ↑", 100), ("captions", "ovc_in", "OVC ↓", 1), ("amber_d", "descriminative_task_f1", "AMBER-d F1", 1), ("amber_g", "generative_task_chair", "AMBER-g CHAIR ↓", 1),
             ("mmhal", "mmhal_score", "MMHal ↑", 1), ("certify", "ccr_assertion", "CCR_assert", 100)]
     hdr = f"{'Method':34s}" + "".join(f"{c[2]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
+    cfgA = {"pope", "amber_d", "certify"}      # config-A benchmarks do not use S-CRD: the γ_O=8 row shares the ground_gx23c cells
     for label, key in (("GROUND-X v2.3 (legacy conflict sum)", "ground_gx23"), ("GROUND-X v2.3 (Eq. 7 max, γ_O=1)", "ground_gx23c"), ("GROUND-X v2.3 (Eq. 7 max, γ_O=8 DEV-sel.)", "ground_gx23c8")):
-        print(f"{label:34s}" + "".join(f"{fmt(key, b, k, sc):>15s}" for b, k, _, sc in cols))
+        print(f"{label:34s}" + "".join(f"{fmt('ground_gx23c' if (key == 'ground_gx23c8' and b in cfgA) else key, b, k, sc):>15s}" for b, k, _, sc in cols))
 
 
 STUBS = {
