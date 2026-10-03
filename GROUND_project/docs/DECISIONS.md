@@ -177,3 +177,11 @@ reference. The test-side POES-on cells already in Table VII (`ground_gx23_poeson
 path is off, so every token runs the full OMP step (E43b: +91% FLOPs per token; E11 pre-fast-path 120 ms/token).
 Decision: keep η = 0 (identity) in the deployed configuration; report the sweep as a sensitivity result, not as a
 re-tuning. Re-opening this would require re-running the headline tables at the new η under R3/R5.
+
+## ADR-008 (2026-10-03) — Conflict score corrected to the bounded entity-scoped maximum (G06)
+
+Context: the paper's Eq. (7) defines conflict_t(C,e) as a maximum in [0,1]; the runtime summed thresholded
+disjoint evidence over hierarchy-lifted labels (unbounded; Figures 3/7 showed 3.96–23). Decision: implement
+Eq. (7) exactly (METHODOLOGY 4.2.6), keep the legacy sum only behind GROUND_CONFLICT_REDUCE=sum for provenance,
+label corrected-runtime results `ground_gx23c`, never overwrite v4.2.5 cells, re-fit DEV-only parameters that
+consumed the conflict feature (claim fusion) before any test re-run, and report both configurations.

@@ -32,7 +32,7 @@ from typing import Dict, List, Optional, Sequence, Set
 import torch
 from transformers import LogitsProcessor
 
-from .abox import ImageABox, entity_conflicts
+from .abox import ImageABox, entity_conflicts, entity_conflict_detail, conflict_reduce_mode
 
 # v4.2.2: the claim path is defined for EXISTENCE claims q = ∃e: C(e) (§6′). Only
 # questions of the existence form trigger it ("Is there a/an/any X …", "Are there
@@ -166,15 +166,13 @@ class ClaimParser:
         return []
 
 
-def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
-                lam: float = 1.0, mode: str = "image") -> Optional[float]:
-    """Existence-claim evidence; None when there is no ABox (text-only prompt).
-
-    mode="image" (deployed, Eq. 47):  s = ê(C) − λ · min_k conflict(C, e_k)
-    mode="entity" (E33, reviewer §3): the evidence and the conflict come from the SAME entity,
-        s = max( max_k [ q(C|e_k) − λ·conflict(C, e_k) ],  pooled(C) − λ·conflict(C, e*) )
-        where pooled(C) is the top-8-cell fallback of ê and e* is the entity with the highest
-        q(C|e_k) (conflict 0 when there is no entity). Selected on DEV only.
+def claim_score_detail(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
+                       lam: float = 1.0, mode: str = "image") -> Optional[dict]:
+    """Existence-claim evidence with provenance (v4.2.6). Returns None when there is no ABox.
+    Fields: score, e_hat, raw_conflict (Eq. 7, in [0,1]), claim_lambda (λ_c), weighted_conflict (= λ_c·raw),
+    entity_id and conflicting_concept of the conflict term, mode.
+    mode="image" (deployed):  s = ê(C) − λ_c · min_k conflict(C, e_k)
+    mode="entity" (E33):       s = max( max_k [q(C|e_k) − λ_c·conflict(C, e_k)], pooled(C) − λ_c·conflict(C, e*) )
     """
     if ab is None or ab.evidence is None:
         return None
@@ -184,17 +182,33 @@ def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
         if ab.entities:
             qs = [(ab.entity_evidence(cid, e.id), e.id) for e in ab.entities]
             best_k = max(qs)[1]
-            cands += [q - lam * entity_conflicts(ab, cid, k, disj) for q, k in qs]
+            cands += [(q - lam * entity_conflicts(ab, cid, k, disj), k) for q, k in qs]
         pooled = ab.e_hat(cid, default=0.0)         # ≥ entity lift; includes the top-8 fallback
         conf_star = entity_conflicts(ab, cid, best_k, disj) if best_k is not None else 0.0
-        cands.append(pooled - lam * conf_star)
-        return max(cands)
+        cands.append((pooled - lam * conf_star, best_k))
+        sc, k_star = max(cands)
+        det = entity_conflict_detail(ab, cid, k_star, disj) if k_star is not None else None
+        raw = (det.legacy_mass if conflict_reduce_mode() == "sum" else det.raw) if det else 0.0
+        return {"score": sc, "e_hat": pooled, "raw_conflict": raw, "claim_lambda": lam, "weighted_conflict": lam * raw,
+                "entity_id": k_star, "conflicting_concept": det.concept if det else None, "conflict_source": det.source if det else None,
+                "legacy_conflict_mass": det.legacy_mass if det else 0.0, "mode": mode, "reduce": conflict_reduce_mode()}
     e_hat = ab.e_hat(cid, default=0.0)
     if ab.entities:
-        e_o = min(entity_conflicts(ab, cid, e.id, disj) for e in ab.entities)
+        vals = [(entity_conflicts(ab, cid, e.id, disj), e.id) for e in ab.entities]
+        e_o, k_star = min(vals)
+        det = entity_conflict_detail(ab, cid, k_star, disj)
     else:
-        e_o = 0.0
-    return e_hat - lam * e_o
+        e_o, k_star, det = 0.0, None, None
+    return {"score": e_hat - lam * e_o, "e_hat": e_hat, "raw_conflict": e_o, "claim_lambda": lam, "weighted_conflict": lam * e_o,
+            "entity_id": k_star, "conflicting_concept": det.concept if det else None, "conflict_source": det.source if det else None,
+            "legacy_conflict_mass": det.legacy_mass if det else 0.0, "mode": mode, "reduce": conflict_reduce_mode()}
+
+
+def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
+                lam: float = 1.0, mode: str = "image") -> Optional[float]:
+    """Existence-claim evidence; None when there is no ABox (text-only prompt). See claim_score_detail."""
+    d = claim_score_detail(ab, cid, disj, lam=lam, mode=mode)
+    return None if d is None else d["score"]
 
 
 def abn_score(ab: Optional[ImageABox], abn: dict, regions: List[int]) -> Optional[float]:
@@ -304,23 +318,33 @@ class SpanCRD(LogitsProcessor):
             if cs is None or t in self.skip:
                 continue
             # best-supported concept starting with this token
+            det = None
             if k is None:
                 e_hat = max(ab.e_hat(int(c), 0.0) for c in cs.tolist())
                 conflict = 0.0
+                c_best = int(max(cs.tolist(), key=lambda c: ab.e_hat(int(c), 0.0)))
             else:
                 vals = [(ab.entity_evidence(int(c), k), int(c)) for c in cs.tolist()]
                 e_hat, c_best = max(vals)
-                conflict = entity_conflicts(ab, c_best, k, self.disj)
-            pen = self.gv * min(max(self.tau - e_hat, 0.0), 1.0) + self.go * conflict
+                det = entity_conflict_detail(ab, c_best, k, self.disj)
+                conflict = det.legacy_mass if conflict_reduce_mode() == "sum" else det.raw   # Eq. 7 raw conflict (v4.2.6)
+            vis_pen = self.gv * min(max(self.tau - e_hat, 0.0), 1.0)
+            conf_pen = self.go * conflict
+            pen = vis_pen + conf_pen                                        # Eq. 13 d_t(C, e) for this candidate
             if pen > 0:
                 if os.environ.get("GROUND_SCRD_TRACE") == "1":          # E49 (diagnostic): record the probability shift
                     p_before = float(torch.softmax(scores[0].float(), -1)[t])
                     scores[0, t] = scores[0, t] - pen
                     p_after = float(torch.softmax(scores[0].float(), -1)[t])
-                    c_rec = int(c_best) if k is not None else int(max(cs.tolist(), key=lambda c: ab.e_hat(int(c), 0.0)))
-                    self.gm._ctx.setdefault("scrd_trace", []).append({"tok": int(t), "concept": c_rec, "p_before": p_before, "p_after": p_after,
-                                                                       "pen": float(pen), "e_hat": float(e_hat), "conflict": float(conflict), "entity": k,
-                                                                       "step": int(input_ids.shape[-1]) if input_ids is not None else -1})
+                    self.gm._ctx.setdefault("scrd_trace", []).append({
+                        "tok": int(t), "candidate_concept": int(c_best), "concept": int(c_best), "entity_id": k, "entity": k,
+                        "p_before": p_before, "p_after": p_after,
+                        "e_hat": float(e_hat), "visual_penalty": float(vis_pen),
+                        "raw_conflict": float(conflict), "conflict_weight": float(self.go), "weighted_conflict_penalty": float(conf_pen),
+                        "total_decoding_penalty": float(pen), "pen": float(pen),
+                        "conflicting_concept": (det.concept if det else None), "conflict_source": (det.source if det else None),
+                        "legacy_conflict_mass": float(det.legacy_mass) if det else 0.0, "conflict_reduce": conflict_reduce_mode(),
+                        "step": int(input_ids.shape[-1]) if input_ids is not None else -1})
                 else:
                     scores[0, t] = scores[0, t] - pen
                 self.n_braked += 1

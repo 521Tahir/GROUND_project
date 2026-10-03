@@ -74,6 +74,9 @@ class AssertConfirm(LogitsProcessor):
                             if cur is not None and cur >= 0 and ab.entities:
                                 k = max(ab.entities, key=lambda e: ab.entity_evidence(cur, e.id)).id
                                 ev = max(ev, ab.entity_evidence(cid, k))
+                                # v4.2.6 (Eq. 7, S_t): a completed, entity-linked positive assertion C(e_k)
+                                # enters the entity's assertion history, read by later conflict queries
+                                ab.asserted.setdefault(k, set()).add(int(cid))
                         # E32: the entity scope (CRD mention id) the assertion belongs to, so the
                         # certificate evaluator can check ACCUMULATED assertions per entity symbolically
                         mid = getattr(gm.crd, "mention_id", None) if gm.crd is not None else None
@@ -845,9 +848,11 @@ class GroundQwen(nn.Module):
                         def __call__(s_, ids, scores):
                             if s_.inner is None:
                                 ab = gm._ctx.get("abox")
-                                from ..modules.scrd import claim_score
-                                e = claim_score(ab, cids[-1], gm._disj_d, gm.cfg.claim_lambda,
-                                                mode=getattr(gm.cfg, "claim_mode", "image"))
+                                from ..modules.scrd import claim_score_detail
+                                _cd = claim_score_detail(ab, cids[-1], gm._disj_d, gm.cfg.claim_lambda,
+                                                         mode=getattr(gm.cfg, "claim_mode", "image"))
+                                e = None if _cd is None else _cd["score"]
+                                gm._ctx["claim_detail"] = _cd                  # v4.2.6: raw conflict, λ_c, weighted term, entity, concept
                                 if e is None:
                                     s_.inner = lambda i, sc: sc         # no ABox → LM alone
                                 else:

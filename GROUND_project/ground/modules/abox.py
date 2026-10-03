@@ -46,6 +46,7 @@ class ImageABox:
     evidence: Optional[torch.Tensor] = None         # [K_local] = max_k q(c|e_k)
     cell_probs: Optional[torch.Tensor] = None       # [T, N] fp16 router posteriors
     pool_k: int = 8
+    asserted: Dict[int, Set[int]] = field(default_factory=dict)   # S_t at entity level: entity id -> completed, entity-linked positive assertions (v4.2.6)
 
     # -- queries -------------------------------------------------------
     def concepts(self) -> Set[int]:
@@ -183,18 +184,65 @@ def build_abox(probs: torch.Tensor, null_prob: torch.Tensor, gh: int, gw: int,
     return ab
 
 
-def entity_conflicts(ab: ImageABox, cid: int, k: int, disj: Dict[int, Set[int]],
-                     min_q: float = 0.2) -> float:
-    """Ontology energy of asserting C(e_k) given what e_k already is: the
-    evidence mass of concepts declared disjoint with C on that entity.
-    Posterior mass below `min_q` is the router's background floor, not
-    evidence, and is ignored."""
+@dataclass
+class ConflictDetail:
+    """Eq. (7) of the paper (METHODOLOGY v4.2.6 Eq. 23): entity-scoped conflict of asserting C on e_k.
+        v_t(D, e) = max( q(D|e)·1[q(D|e) ≥ τ_dj],  1[D(e) ∈ S_t] ),   conflict_t(C, e) = max_{D: Disj(C,D)} v_t(D, e)
+    raw ∈ [0, 1] (0 for an empty maximum). `legacy_mass` is the pre-v4.2.6 SUM of the same evidence terms
+    (unbounded; it double-counted hierarchy-lifted ancestor labels) and is kept only for provenance."""
+    raw: float
+    concept: Optional[int]          # the maximising disjoint concept D (None when the maximum is empty)
+    source: Optional[str]           # "evidence" (q ≥ τ_dj) | "assertion" (D(e) ∈ S_t) | None
+    n_terms: int                    # number of disjoint concepts that contributed a non-zero term
+    legacy_mass: float              # Σ q(D|e)·1[q ≥ τ_dj] over the same D (v≤4.2.5 behaviour)
+
+
+def conflict_reduce_mode() -> str:
+    """'max' (Eq. 7, default since v4.2.6) or 'sum' (legacy v≤4.2.5, provenance runs only)."""
+    import os
+    m = os.environ.get("GROUND_CONFLICT_REDUCE", "max").strip().lower()
+    if m not in ("max", "sum"):
+        raise ValueError(f"GROUND_CONFLICT_REDUCE must be 'max' or 'sum', got {m!r}")
+    return m
+
+
+def entity_conflict_detail(ab: ImageABox, cid: int, k: int, disj: Dict[int, Set[int]],
+                           min_q: float = 0.2, asserted: Optional[Dict[int, Set[int]]] = None) -> ConflictDetail:
+    """Entity-scoped conflict of asserting C(e_k) (Eq. 7): the MAXIMUM over concepts D declared disjoint with C
+    of the thresholded evidence q(D|e_k) or 1 when D(e_k) is already a completed, entity-linked positive assertion
+    (S_t). Evidence and assertion history refer to the same entity e_k only. Non-finite evidence raises."""
     e = ab.entities[k]
-    if e.q is None:
-        return 0.0
-    tot = 0.0
     members = disj.get(cid, set())               # set (dict) or oracle membership view
-    for d, i in ab.pos.items():
-        if d != cid and float(e.q[i]) >= min_q and d in members:
-            tot += float(e.q[i])
-    return tot
+    best, best_c, best_src, n, mass = 0.0, None, None, 0, 0.0
+    if e.q is not None:
+        if not bool(torch.isfinite(e.q).all()):
+            raise ValueError(f"non-finite entity evidence for entity {k}")
+        for d, i in ab.pos.items():
+            if d == cid or d not in members:
+                continue
+            q = float(e.q[i])
+            if not (0.0 <= q <= 1.0 + 1e-6):
+                raise ValueError(f"entity evidence out of [0,1]: q({d}|e{k})={q}")
+            if q >= min_q:
+                n += 1; mass += q
+                if q > best:
+                    best, best_c, best_src = q, d, "evidence"
+    hist = (asserted if asserted is not None else getattr(ab, "asserted", {})).get(k, ())
+    for d in hist:
+        if d != cid and d in members:
+            n += 1
+            if 1.0 > best or best_src is None:
+                best, best_c, best_src = 1.0, d, "assertion"
+            break
+    return ConflictDetail(raw=min(best, 1.0), concept=best_c, source=best_src, n_terms=n, legacy_mass=mass)
+
+
+def entity_conflicts(ab: ImageABox, cid: int, k: int, disj: Dict[int, Set[int]],
+                     min_q: float = 0.2, reduce: Optional[str] = None) -> float:
+    """Raw conflict_t(C, e_k) ∈ [0, 1] (Eq. 7, reduce='max', default). reduce='sum' reproduces the legacy
+    v≤4.2.5 evidence-mass sum (unbounded) for provenance runs only (GROUND_CONFLICT_REDUCE=sum)."""
+    if ab.entities[k].q is None and not getattr(ab, "asserted", {}).get(k):
+        return 0.0
+    d = entity_conflict_detail(ab, cid, k, disj, min_q=min_q)
+    mode = reduce or conflict_reduce_mode()
+    return d.legacy_mass if mode == "sum" else d.raw

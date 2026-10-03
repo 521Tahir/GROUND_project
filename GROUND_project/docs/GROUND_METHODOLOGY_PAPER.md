@@ -498,9 +498,9 @@ The lift can raise calibrated cell evidence but never lower it. The pooled term 
 concepts outside $\mathcal{T}_I$. All downstream products are indexed by $\mathcal{T}_I$, of
 size $10^2$–$10^3$, never by the full vocabulary.
 
-**Disjointness conflict** of asserting $C$ on entity $e_k$:
+**Disjointness conflict** of asserting $C$ on entity $e_k$ (v4.2.6; the maximum avoids counting the same evidence once per inherited ancestor label, and $S_t$ is the set of completed, entity-linked positive assertions of $e_k$; the empty maximum is $0$):
 $$
-\mathrm{conflict}(C, e_k) = \sum_{D \in \mathcal{T}_I,\; \mathrm{Disj}^*(C,D)} q(D\mid e_k)\,\mathbb{1}[q(D\mid e_k)\ge 0.2]. \tag{23}
+\mathrm{conflict}_t(C, e_k) = \max_{D:\,\mathrm{Disj}^*(C,D)} \max\!\big( q(D\mid e_k)\,\mathbb{1}[q(D\mid e_k)\ge \tau_{dj}],\; \mathbb{1}[D(e_k)\in S_t] \big) \in [0,1], \tag{23}
 $$
 The threshold ignores the router's background floor.
 

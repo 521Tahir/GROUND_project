@@ -37,10 +37,16 @@ def draw_pope(ax_img, ax_txt, r, ds, tag):
     ax_txt.axis("off"); anc = ", ".join(r["ancestors"][:3]) if r.get("ancestors") else "–"
     lines = [("gold", "yes" if r["gold"] else "no", S.INK), ("backbone", r["backbone"].lower() + (" ✓" if ok_b else " ✗"), S.BACKBONE), ("GROUND-X", r["ground_rerun"].lower() + (" ✓" if ok_g else " ✗"), S.GROUND),
              ("claim", f"∃e. {q}(e)", S.INK2), ("T-Box", f"{q} ⊑ {anc}", S.INK2), ("evidence ê", f"{r['e_hat']:.2f}  (LM margin m = {r['m']:+.2f})", S.INK2), ("fused P(yes)", f"{r['p_yes']:.2f}", S.INK2)]
-    if r.get("disjoint_conflicts"): c = r["disjoint_conflicts"][0]; lines.append(("conflict", f"{q} ⊓ {c['entity']} ⊑ ⊥ mass {c['conflict']:.2f}", S.DIV_NEG))
+    if r.get("disjoint_conflicts"):
+        c = max(r["disjoint_conflicts"], key=lambda z: z.get("raw_conflict", z["conflict"]))
+        if "raw_conflict" in c:     # v4.2.6 records: Eq. (7) raw conflict ∈ [0,1] with the maximising disjoint concept
+            lines.append(("conflict", f"{q} ⊓ {c['conflicting_concept']} ⊑ ⊥ on e{c['entity_id']} ({c['entity']}): raw {c['raw_conflict']:.2f}", S.DIV_NEG))
+            if r.get("claim_lambda") is not None: lines.append(("λ_c·conflict", f"{r['claim_lambda']:.2f} × {r['claim_raw_conflict']:.2f} = {r['claim_weighted_conflict']:.2f} (min over entities, Eq. 14)", S.DIV_NEG))
+        else:                       # legacy (v≤4.2.5) records: summed evidence mass, NOT Eq. (7)
+            lines.append(("conflict", f"{q} ⊓ {c['entity']} ⊑ ⊥ LEGACY summed mass {c['conflict']:.2f}", S.DIV_NEG))
     for k, (lab, val, colr) in enumerate(lines):
-        ax_txt.text(0.0, 1.0 - 0.125 * k, f"{lab}:", fontsize=6.4, color=S.INK2, va="top", transform=ax_txt.transAxes)
-        ax_txt.text(0.36, 1.0 - 0.125 * k, textwrap.shorten(val, 46), fontsize=6.4, color=colr, va="top", transform=ax_txt.transAxes, fontweight="bold" if lab in ("backbone", "GROUND-X") else "normal")
+        ax_txt.text(0.0, 1.0 - 0.115 * k, f"{lab}:", fontsize=6.4, color=S.INK2, va="top", transform=ax_txt.transAxes)
+        ax_txt.text(0.30, 1.0 - 0.115 * k, textwrap.shorten(val, 52), fontsize=6.4, color=colr, va="top", transform=ax_txt.transAxes, fontweight="bold" if lab in ("backbone", "GROUND-X") else "normal")
 
 def fig_qual_pope():
     rows, ds = pope_rows()

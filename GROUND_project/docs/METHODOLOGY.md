@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.5
+**Version:** 4.2.6
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -299,7 +299,11 @@ concepts only, hubs excluded) and scored on the ABox:
     s(q)   = ê(C) − λ · min_k conflict(C, e_k)                                 (Eq. 22)
     l'_yes = l_yes + α (s − s₀),   l'_no = l_no − α (s − s₀)   at the first token   (Eq. 23)
 
-`conflict(C, e_k)` = posterior mass (≥ 0.2) of concepts declared disjoint with C on e_k.
+`conflict(C, e_k)` (v4.2.6, paper Eq. 7) = max over concepts D declared disjoint with C of
+v_t(D, e_k) = max( q(D|e_k)·1[q(D|e_k) ≥ τ_dj = 0.2], 1[D(e_k) ∈ S_t] ), with S_t the completed,
+entity-linked positive assertions of e_k so far; the empty maximum is 0, so conflict ∈ [0, 1].
+(v≤4.2.5 summed the thresholded masses over all disjoint D — including hierarchy-lifted ancestor
+labels of the same evidence — and was unbounded; reproducible with GROUND_CONFLICT_REDUCE=sum.)
 `ê(C)` is the ABox evidence of §1′: max of the entity lift and the pooled cell posterior
 (v4.1.6) — the T-Box lift may raise calibrated cell evidence but never lower it.
 
@@ -321,6 +325,10 @@ concept name, with e_t the entity in scope (highest posterior for the last conce
 asserted in the open mention span; none if the span is empty):
 
     penalty(C) = γ_v (τ − ê(C, e_t))⁺  +  γ_O · conflict(C, e_t)                (Eq. 24)
+
+`conflict` is the bounded Eq. 22 maximum (v4.2.6); γ_O·conflict is the weighted term and may exceed 1,
+the raw score may not. Diagnostic records (GROUND_SCRD_TRACE) carry raw_conflict, conflict_weight,
+weighted_conflict_penalty, visual_penalty and total_decoding_penalty separately.
 
 The v3.6 brake (Eq. 21) is the special case with image-level ê and γ_O = 0 and is
 retired. `ground/modules/scrd.py`; α, λ, s₀, τ, γ_v, γ_O from DEV.
@@ -458,6 +466,24 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.2.6 (2026-10-03) — Entity-scoped conflict is a bounded maximum (G06; paper Eq. 7)
+- **Change (method).** `entity_conflicts` (ground/modules/abox.py) computed Σ_D q(D|e)·1[q ≥ 0.2] over
+  all concepts D disjoint with C. Because q is hierarchy-lifted (Eq. 6), the same evidence was counted
+  once per inherited ancestor label (tree → plant → organism …), giving values up to 19–23 in the E24/E49
+  diagnostics. The paper's Eq. (7) and the intended definition are the maximum
+  conflict_t(C,e) = max_{D: Disj(C,D)} max(q(D|e)·1[q ≥ τ_dj], 1[D(e) ∈ S_t]) ∈ [0, 1]. Implemented as
+  `entity_conflict_detail` (raw, maximising D, source, legacy mass); `entity_conflicts` returns the raw
+  maximum by default. The assertion-history term S_t is now tracked per ABox entity
+  (`ImageABox.asserted`, written by `AssertConfirm` for completed, entity-linked assertions).
+- **Consumers.** S-CRD Eq. 24 (`SpanCRD`), claim scores Eq. 22 (`claim_score`, both modes), the E24
+  analysis rows and the E49 trace. `GROUND_CONFLICT_REDUCE=sum` reproduces v≤4.2.5 for provenance only.
+- **Effect on results.** Changes generation under config B (S-CRD) and, where every entity carries disjoint
+  mass, the claim score under config A. All previously reported cells were produced with the summed
+  conflict (labelled v4.2.5 / `ground_gx23`); corrected-runtime cells are labelled `ground_gx23c`.
+  DEV diff: G06 report (docs/G06_resolution_report.md).
+- **Tests.** tests/test_conflict.py (12 cases incl. the runtime → trace → annotation path).
+
 
 ### 4.2.5 (2026-09-30) — Claim parser: bare-claim rule (E26)
 - **Change (method).** `ClaimParser.concepts` fires the existence claim q = ∃e.C(e) only when the

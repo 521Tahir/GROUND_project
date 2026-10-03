@@ -28,13 +28,15 @@ from ground.eval.datasets import load_benchmark
 from ground.eval import answers as A
 from ground.eval.harness import git_state
 from ground.modules.scrd import abn_score, claim_score
-from ground.modules.abox import entity_conflicts
+from ground.modules.abox import entity_conflicts, entity_conflict_detail
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", required=True); ap.add_argument("--bench", required=True)
 ap.add_argument("--ground-run", required=True); ap.add_argument("--backbone-run", required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--exp", default="E24"); ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--outcome-from", default="stored", choices=["stored", "rerun"],
+                help="outcome labels from the stored GROUND run (legacy) or from the live re-run answer (v4.2.6 figures)")
 args = ap.parse_args(); t0 = time.time()
 R = Path(os.environ["GROUND_RESULTS"])
 
@@ -89,9 +91,18 @@ for i, r in enumerate(recs):
         c = gm._claims.concepts(q)[-1]
         row["concept"] = names[c]; row["ancestors"] = chain(c)
         row["e_hat"] = round(float(ab.e_hat(c, 0.0)), 3) if ab else None
+        # v4.2.6 (G06): per-entity Eq. (7) raw conflict (∈[0,1]) with the maximising disjoint concept, the legacy
+        # summed mass (provenance only) and the claim-fusion contribution λ_c·conflict actually used (claim_detail)
+        cd = gm._ctx.get("claim_detail") or {}
+        row["claim_lambda"] = cd.get("claim_lambda"); row["claim_raw_conflict"] = cd.get("raw_conflict")
+        row["claim_weighted_conflict"] = cd.get("weighted_conflict"); row["claim_conflict_entity"] = cd.get("entity_id")
+        row["conflict_reduce"] = cd.get("reduce")
+        dets = [(e, entity_conflict_detail(ab, c, e.id, gm._disj_d)) for e in (ab.entities if ab else [])]
         row["disjoint_conflicts"] = [
-            {"entity": names[e.concept], "conflict": round(float(entity_conflicts(ab, c, e.id, gm._disj_d)), 3)}
-            for e in (ab.entities if ab else []) if entity_conflicts(ab, c, e.id, gm._disj_d) > 0]
+            {"entity": names[e.concept], "entity_id": e.id, "raw_conflict": round(d.raw, 3), "conflict": round(d.raw, 3),
+             "conflicting_concept": names[d.concept] if d.concept is not None else None, "source": d.source,
+             "legacy_conflict_mass": round(d.legacy_mass, 3), "n_terms": d.n_terms}
+            for e, d in dets if d.raw > 0]
     else:
         pol, regs = gm._claims.abn_claim(q)
         row["polarity"] = pol; row["regions"] = [names[x] for x in regs]
@@ -107,7 +118,8 @@ for i, r in enumerate(recs):
                 row["best_abnormality"] = names[best]; row["best_e_hat"] = round(float(ab.e_hat(best, 0.0)), 3)
                 row["best_located_in"] = sorted(names[t] for t in gm._abn["loc"].get(best, ()))
                 row["best_ancestors"] = chain(best); row["n_candidates"] = len(cands)
-    g_ok, b_ok = correct(G[r["id"]]["prediction"], r["gold"]), correct(B[r["id"]]["prediction"], r["gold"])
+    g_pred = ans if args.outcome_from == "rerun" else G[r["id"]]["prediction"]
+    g_ok, b_ok = correct(g_pred, r["gold"]), correct(B[r["id"]]["prediction"], r["gold"])
     row["outcome"] = {(True, True): "both_right", (True, False): "fixed",
                       (False, True): "broken", (False, False): "both_wrong"}[(g_ok, b_ok)]
     rows.append(row)
