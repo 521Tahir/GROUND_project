@@ -20,7 +20,8 @@ R = Path(os.environ["GROUND_RESULTS"]); D = Path(os.environ["GROUND_DATA"])
 os.environ.setdefault("HF_DATASETS_OFFLINE", "1"); os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 def pope_rows():
-    rows = [json.loads(l) for l in open(R / "E24" / "E24_gx23_pope_analysis_s0" / "rows.jsonl")]
+    d = R / "E24" / os.environ.get("E24_RUN", "E24_gx23c_pope_analysis_s0")      # v4.2.6 corrected-runtime records (G06)
+    rows = [json.loads(l) for l in open(d / "rows.jsonl")]; globals()["E24_DIR"] = d
     import datasets as hf; ds = hf.load_dataset("lmms-lab/POPE", split="test")
     return rows, ds
 
@@ -36,17 +37,17 @@ def draw_pope(ax_img, ax_txt, r, ds, tag):
     ax_img.set_title(f"{tag} · “{q}?”", fontsize=7.8, loc="left", pad=3)
     ax_txt.axis("off"); anc = ", ".join(r["ancestors"][:3]) if r.get("ancestors") else "–"
     lines = [("gold", "yes" if r["gold"] else "no", S.INK), ("backbone", r["backbone"].lower() + (" ✓" if ok_b else " ✗"), S.BACKBONE), ("GROUND-X", r["ground_rerun"].lower() + (" ✓" if ok_g else " ✗"), S.GROUND),
-             ("claim", f"∃e. {q}(e)", S.INK2), ("T-Box", f"{q} ⊑ {anc}", S.INK2), ("evidence ê", f"{r['e_hat']:.2f}  (LM margin m = {r['m']:+.2f})", S.INK2), ("fused P(yes)", f"{r['p_yes']:.2f}", S.INK2)]
+             ("claim", f"∃e. {q}(e)", S.INK2), ("T-Box", f"{q} ⊑ {anc}", S.INK2), ("evidence ê", f"{r['e_hat']:.2f}  (LM margin m = {r['m']:+.2f})", S.INK2), ("P(yes)", f"{r['p_yes']:.2f}", S.INK2)]
     if r.get("disjoint_conflicts"):
         c = max(r["disjoint_conflicts"], key=lambda z: z.get("raw_conflict", z["conflict"]))
         if "raw_conflict" in c:     # v4.2.6 records: Eq. (7) raw conflict ∈ [0,1] with the maximising disjoint concept
             lines.append(("conflict", f"{q} ⊓ {c['conflicting_concept']} ⊑ ⊥ on e{c['entity_id']} ({c['entity']}): raw {c['raw_conflict']:.2f}", S.DIV_NEG))
-            if r.get("claim_lambda") is not None: lines.append(("λ_c·conflict", f"{r['claim_lambda']:.2f} × {r['claim_raw_conflict']:.2f} = {r['claim_weighted_conflict']:.2f} (min over entities, Eq. 14)", S.DIV_NEG))
+            if r.get("claim_lambda") is not None: lines.append(("claim term", f"λ_c·min_k conflict = {r['claim_lambda']:.1f}×{r['claim_raw_conflict']:.2f} = {r['claim_weighted_conflict']:.2f}", S.DIV_NEG))
         else:                       # legacy (v≤4.2.5) records: summed evidence mass, NOT Eq. (7)
             lines.append(("conflict", f"{q} ⊓ {c['entity']} ⊑ ⊥ LEGACY summed mass {c['conflict']:.2f}", S.DIV_NEG))
     for k, (lab, val, colr) in enumerate(lines):
         ax_txt.text(0.0, 1.0 - 0.115 * k, f"{lab}:", fontsize=6.4, color=S.INK2, va="top", transform=ax_txt.transAxes)
-        ax_txt.text(0.30, 1.0 - 0.115 * k, textwrap.shorten(val, 52), fontsize=6.4, color=colr, va="top", transform=ax_txt.transAxes, fontweight="bold" if lab in ("backbone", "GROUND-X") else "normal")
+        ax_txt.text(0.34, 1.0 - 0.115 * k, textwrap.shorten(val, 50), fontsize=6.4, color=colr, va="top", transform=ax_txt.transAxes, fontweight="bold" if lab in ("backbone", "GROUND-X") else "normal")
 
 def fig_qual_pope():
     rows, ds = pope_rows()
@@ -56,8 +57,8 @@ def fig_qual_pope():
     for k, (r, tag) in enumerate(picks):
         rr, cc = (k // 4) * 2, k % 4; draw_pope(fig.add_subplot(gs[rr, cc]), fig.add_subplot(gs[rr + 1, cc]), r, ds, tag)
     n = {o: len(v) for o, v in by.items()}; n["both_right"] = len(rows) - sum(n.values())
-    fig.suptitle(f"POPE qualitative cases (E24, seed 0, n={len(rows)}): GROUND-X corrects the backbone on {n['fixed']} questions, breaks {n['broken']}, both wrong on {n['both_wrong']}, both right on {n['both_right']}. "
-                 "Boxes: ABox entities of the queried concept (blue) and of disjoint conflicting entities (red).", x=0.01, ha="left", fontsize=8, fontweight="bold")
+    fig.suptitle(f"POPE qualitative cases ({E24_DIR.name}, seed 0, n={len(rows)}): GROUND-X corrects the backbone on {n['fixed']} questions, breaks {n['broken']}, both wrong on {n['both_wrong']}, both right on {n['both_right']}.\n"
+                 "Boxes: ABox entities of the queried concept (blue) and of disjoint conflicting entities (red). conflict = Eq. (7) raw score ∈ [0, 1] on the named entity (maximising disjoint concept D); λ_c·min_k conflict is the claim-fusion term (Eq. 14).", x=0.01, ha="left", fontsize=7.8, fontweight="bold")
     return S.save(fig, "fig_qual_pope")
 
 def fig_qual_captions():

@@ -13,9 +13,8 @@ def annotate_event(e):
     """Figure-3 annotation of one S-CRD trace record. Raw conflict is Eq. (7) (∈ [0,1]); the decoding penalty is
     Eq. (13): γ_v·[τ−ê]_+ + γ_O·conflict. Records from the legacy (v≤4.2.5, summed) runtime carry only `conflict`/`pen`."""
     if "raw_conflict" in e:
-        return (f"p {e['p_before']:.2f} → {e['p_after']:.2f}; ê={e['e_hat']:.2f}; raw conflict {e['raw_conflict']:.2f}"
-                f" (D = {e.get('conflicting_concept_name', e.get('conflicting_concept', '–'))}); γ_O·conflict = {e['weighted_conflict_penalty']:.2f};"
-                f" total penalty {e['total_decoding_penalty']:.2f}")
+        return (f"p {e['p_before']:.2f} → {e['p_after']:.2f}; ê={e['e_hat']:.2f}; raw conflict {e['raw_conflict']:.2f} (D = {e.get('conflicting_concept_name', e.get('conflicting_concept', '–'))})\n"
+                f"   γ_O·conflict = {e['weighted_conflict_penalty']:.2f}; total penalty {e['total_decoding_penalty']:.2f}")
     return f"p {e['p_before']:.2f} → {e['p_after']:.2f}; penalty {e['pen']:.2f}; ê={e.get('e_hat', float('nan')):.2f}; LEGACY summed conflict mass {e['conflict']:.2f}"
 def main(run_glob=os.environ.get("E49_RUN", "E49_ground_gx23*_scrd_trace_n*_s0")):
     global d, m, ev_all, ev
@@ -24,7 +23,7 @@ def main(run_glob=os.environ.get("E49_RUN", "E49_ground_gx23*_scrd_trace_n*_s0")
     TH = 0.05   # the span penalty is applied to every braked vocabulary token at every step; the figure keeps the tokens that were actually in contention
     ev = [e for e in ev_all if e["p_before"] >= TH]
     pb = np.array([e["p_before"] for e in ev]); pa = np.array([e["p_after"] for e in ev]); ing = np.array([e.get("in_gold") for e in ev], dtype=object)
-    fig, axs = plt.subplots(1, 3, figsize=(11, 3.3), gridspec_kw={"width_ratios": [1, 1, 1.3]})
+    fig, axs = plt.subplots(1, 3, figsize=(12, 3.5), gridspec_kw={"width_ratios": [1, 1, 1.5]})
     ax = axs[0]; ax.plot([0, 1], [0, 1], color=S.MUTED, lw=0.8, ls="--")
     for flag, lab, colr, zo in ((None, "not a COCO object (uncheckable)", S.MUTED, 1), (True, "COCO object present in gold", S.SEQ[4], 2), (False, "COCO object absent from gold (hallucination)", S.DIV_NEG, 3)):
         mk = np.array([x is flag for x in ing]); ax.scatter(pb[mk], pa[mk], s=12 if flag is not None else 5, color=colr, alpha=0.75 if flag is not None else 0.35, linewidths=0, label=f"{lab} (n={mk.sum()})", zorder=zo)
@@ -38,9 +37,10 @@ def main(run_glob=os.environ.get("E49_RUN", "E49_ground_gx23*_scrd_trace_n*_s0")
     ex = sorted([e for e in ev if e.get("in_gold") is False], key=lambda e: -(e["p_before"] - e["p_after"]))[:7]
     for k, e in enumerate(ex):
         ax.text(0, 0.95 - 0.135 * k, f"“{e['token_str'].strip()}” → {e['concept_name']}  (COCO {e['image_id']})", fontsize=7.2, va="top", transform=ax.transAxes, color=S.INK)
-        ax.text(0, 0.95 - 0.135 * k - 0.055, annotate_event(e), fontsize=6.6, va="top", transform=ax.transAxes, color=S.INK2)
+        ax.text(0, 0.95 - 0.135 * k - 0.05, annotate_event(e), fontsize=6.4, linespacing=1.2, va="top", transform=ax.transAxes, color=S.INK2)
     abs_c = sum(1 for e in ev if e.get("in_gold") is False); chk = sum(1 for e in ev if e.get("in_gold") is not None)
-    fig.suptitle(f"S-CRD probability shift (E49; {m['n_images']} DEV captions, {m['n_penalty_events']:,} penalty applications, {len(ev):,} on tokens with p_before ≥ {TH}; of the {chk} COCO-checkable contested tokens {100*abs_c/max(chk,1):.0f}% name an object absent from the gold annotation)", x=0.01, ha="left", fontsize=8.2, fontweight="bold")
+    fig.suptitle(f"S-CRD probability shift ({d.name}; METHODOLOGY v4.2.6, conflict = Eq. 7 raw maximum ∈ [0,1]). {m['n_images']} DEV captions, {m['n_penalty_events']:,} penalty applications,\n"
+                 f"{len(ev):,} on tokens with p_before ≥ {TH}; of the {chk} COCO-checkable contested tokens {100*abs_c/max(chk,1):.0f}% name an object absent from the gold annotation. Penalty = γ_v·[τ−ê]_+ + γ_O·conflict (Eq. 13).", x=0.01, ha="left", fontsize=8.2, fontweight="bold")
     print(S.save(fig, "fig_scrd"))
     import hashlib, time
     from datetime import datetime, timezone

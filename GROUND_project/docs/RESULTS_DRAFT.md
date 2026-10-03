@@ -139,6 +139,12 @@ that both systems get wrong bound what better evidence could add.
 
 ## 5.10 Qualitative analysis (Fig. 10; reports/qualitative_cases.md)
 
+> G06 (2026-10-03): the POPE panels are regenerated from the corrected-runtime analysis `E24/E24_gx23c_pope_analysis_s0`
+> (961 bare existence claims under the v4.2.5 parser; outcomes from the live re-run): corrected 32, broken 6, both wrong 97,
+> both right 826. Displayed conflicts are Eq. (7) raw scores in [0, 1]; the legacy "conflict mass" values were summed
+> evidence (up to 19.2) and are superseded. Only 2 of 961 answers differ between the legacy and corrected runtime.
+
+
 Cases were drawn by a rule fixed in advance (scripts/make_qualitative.py): for POPE and SLAKE, two
 questions per outcome — fixed, broken, both wrong — sampled with seed 0 from the instrumented
 re-run; for captions, two images per direction where one system's caption contains a CHAIR object
@@ -623,20 +629,22 @@ entity). The maps therefore look identical with and without the bias, which is t
 E10 λ sweep (flat) and the E50 grid (AGCA off costs 0.7 POPE-adv F1 and 2.1 OCR-in points). AGCA's measurable
 contribution is small and is reported as such.
 
-## 5.31 Decoder probability shift under S-CRD (E49; Fig. fig_scrd; `E49/E49_ground_gx23_scrd_trace_n60_s0`, `E49/E49_scrd_contested_stats_s0`)
+## 5.31 Decoder probability shift under S-CRD (E49; Fig. fig_scrd; `E49/E49_ground_gx23c_scrd_trace_n60_s0`, `E49/E49_scrd_contested_stats_s0`; METHODOLOGY v4.2.6)
 
-With config B on 60 DEV captions the span penalty is applied 79,586 times (every braked vocabulary token at every
-step, 1,326 per caption); 20,104 applications hit tokens that were in contention (p_before ≥ 0.05), and the penalty
-lowers their probability by 0.20 on average (median 0.11). Of the 324 contested tokens whose concept maps to a COCO
-category, **99 (31%) name an object absent from the gold annotation and 225 (69%) name an object that is present**;
-the drop is similar for both (0.15 vs 0.18). The most-penalised present objects are `laptop`, `keyboard`,
-`skateboard`, `banana`, `player`; the most-penalised absent ones are `orange` (21, mostly the colour read as the
-fruit, with disjointness conflict mass ≈ 12 against colour entities), `heron`, `seat`, `bowl`. This is the
-mechanism behind the caption trade-off in Tables V / XXI: S-CRD raises OCR-in (43.7 vs 31.7 without it, E50) and
-lowers CHAIR_s slightly (32.4 vs 33.9), but it also suppresses correct object mentions, which is why object recall
-falls (64.0 vs 68.5, §5.15) and why the caption-level picture is balanced (58 images fixed, 59 broken, §5.10 /
-fig_qual_captions). The precision of the penalty (31% on contested tokens) is the number to improve; it is a
-property of the ABox evidence ê and the lexical lens, not of the decoder.
+G06 (2026-10-03): the runtime conflict score was found to be a sum over hierarchy-lifted disjoint labels rather
+than the bounded maximum of Eq. (7); it was corrected (METHODOLOGY 4.2.6, ADR-008) and this analysis was re-run on
+the corrected runtime. The legacy trace is kept under `E49/_superseded_conflict_sum_v425/` and must not be quoted.
+
+With config B on 60 DEV captions the span penalty is applied 77,695 times (every braked vocabulary token at every
+step); 14,892 applications hit tokens that were in contention (p_before ≥ 0.05), and the penalty lowers their
+probability by 0.099 on average (median 0.072). Every raw conflict score lies in [0, 1] (max 0.99997; 0 of 77,695
+out of range), the weighted term equals γ_O × raw for every record and the total penalty equals the visual term
+plus the weighted conflict term (|Δ| ≤ 10⁻⁶). Of the 293 contested tokens whose concept maps to a COCO category,
+**66 (23%) name an object absent from the gold annotation and 227 (77%) name an object that is present**. The
+largest drops among absent objects come from conflicts such as orange ⊓ art, heron ⊓ flower, vase ⊓ television
+on the same entity (raw conflict 0.66–1.00, γ_O = 1). With the bounded conflict the penalty on hallucinated
+tokens is weaker than under the legacy sum (mean drop 0.10 vs 0.20) and its precision on contested tokens is
+lower (23% vs 31%); the effect of this on CHAIR / OCR-in is measured by the E54 re-evaluation (§5.34).
 
 ## 5.32 FLOPs and their attribution (E43b; `reports/complexity_table.md`; `E43/E43_flops_n10_s0`, `E43_flops_nocrd_n10_s0`, `E43_flops_nocrd_noomp_n10_s0`)
 
@@ -658,3 +666,14 @@ the same per-family profile (⊑ 95.5 / 95.5 / 95.6, ⊥ 100 / 100 / 100, roles 
 is therefore flat in the dimension, consistent with §5.25 (the boxes use ~9 active coordinates regardless of d).
 Downstream cells (CCR, POPE-adv F1, CHAIR_s / OCR-in after Stage 2 at each d) are queued behind the Stage-2
 trainings `S2d64` / `S2d256` and are filled in Table XXVIII when they land.
+
+## 5.34 Corrected-runtime re-evaluation (E54; method `ground_gx23c`; METHODOLOGY v4.2.6)
+
+The G06 correction changes generation under config B (S-CRD conflict penalties are now ≤ γ_O) and, where every
+entity carries disjoint mass, the claim score under config A. On DEV the change flips 3 of 600 presence-dev
+answers (F1 93.1 → 93.3) and the claim-fusion re-fit under the corrected feature gives the same DEV accuracy at
+λ_c = 1 (94.33% vs 94.33%; λ_c = 0: 94.50% vs 94.00%), so the deployed fusion coefficients are retained. All
+previously reported `ground_gx23` cells were produced with the summed conflict and are **stale for captions,
+AMBER-g, MMHal, OCR/OVC and the certificate**; the E54 cells (POPE, captions, AMBER-d/g, MMHal, certify; 5 seeds)
+replace them in the manuscript when they land (Table XXX). Until then the affected manuscript cells are withdrawn
+pending recomputation.

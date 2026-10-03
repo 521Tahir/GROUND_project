@@ -1,0 +1,23 @@
+{
+ "a": "/ceph_data/tahirahmad/GROUND_v2/results/GXDEV/GXDEV_ground_gx23_full_dev_presence_dev_n600_s0",
+ "b": "/ceph_data/tahirahmad/GROUND_v2/results/G06/G06_ground_gx23c_full_dev_presence_dev_n600_s0",
+ "common": 600,
+ "differing": 3,
+ "examples": [
+  {
+   "id": "presence_dev/166525/1771",
+   "a": "no",
+   "b": "Yes"
+  },
+  {
+   "id": "presence_dev/259067/1771",
+   "a": "no",
+   "b": "Yes"
+  },
+  {
+   "id": "presence_dev/566214/168",
+   "a": "no",
+   "b": "Yes"
+  }
+ ]
+}
