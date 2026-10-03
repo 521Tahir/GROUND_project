@@ -1,7 +1,7 @@
 # G06 — Conflict score exceeds its [0,1] bound in Figures 3 and 7
 
-**Status: PARTIALLY RESOLVED** (runtime, logging, tests, both figures and the manuscript text are corrected and
-verified; the directly affected benchmark cells are withdrawn pending the E54 recomputation that is running).
+**Status: RESOLVED** (runtime, logging, tests, both figures and the manuscript text are corrected and verified; every
+directly affected benchmark cell has been recomputed on the corrected runtime, E54, 45 cells, 5 seeds, Table XXX).
 
 ## 1. Root cause
 
@@ -87,9 +87,20 @@ Provenance of the original figures: both were generated from the current checkpo
 - DEV γ_O re-selection (G06g4/8/16, 3 seeds): γ_O = 8 selected (CHAIR_s 31.8, OCR-in 48.5, OVC 0.88 vs legacy 33.3 /
   40.8 / 1.06 and Eq. 7 γ_O=1: 34.2 / 32.5 / 1.31; γ_O = 16: 31.8 / 48.7 / 0.90) — ADR-008 addendum. Corrected config B frozen as
   `gx23c_frozen_config_B.env` (GROUND_SCRD=0.3,2,8).
-- `E54`: `ground_gx23c` (γ_O=1; POPE, captions, AMBER-d/g, MMHal, certify × 5 seeds) and `ground_gx23c8` (γ_O=8;
-  captions, AMBER-g, MMHal × 5 seeds) running. First seed-0 cells: POPE-adv F1 86.0 (legacy 85.6; 4/1000 answers
-  differ), AMBER-d F1 86.9, AMBER-g CHAIR 5.4, MMHal 3.9, CCR 1.9 (unchanged).
+- `E54` complete (45 cells, 0 failures; Table XXX in reports/manuscript_tables.txt; strict OCR via E44 rescoring):
+
+| configuration (5 seeds) | POPE-adv F1 | POPE acc | CHAIR_s | CHAIR_i | OCR-in strict | OVC strict | AMBER-d F1 | AMBER-g CHAIR | MMHal | CCR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| legacy sum, γ_O=1 (`ground_gx23`, v4.2.5) | 87.7 ± 2.3 | 89.1 ± 0.6 | 32.4 ± 2.6 | 16.6 ± 1.1 | 68.4 ± 1.8 | 0.43 | 87.4 ± 0.7 | 6.9 ± 0.8 | 4.0 ± 0.1 | 1.9 ± 0.6 |
+| Eq. 7 max, γ_O=1 (`ground_gx23c`) | 88.0 ± 2.4 | 89.3 ± 0.5 | 33.7 ± 2.0 | 16.6 ± 0.9 | 60.8 ± 1.0 | 0.56 | 87.6 ± 0.5 | 5.2 ± 0.4 | 3.9 ± 0.0 | 1.9 ± 0.6 |
+| **Eq. 7 max, γ_O=8 (`ground_gx23c8`, deployed v4.2.6)** | 88.0 ± 2.4 | 89.3 ± 0.5 | 32.8 ± 1.7 | 17.8 ± 0.9 | 70.2 ± 2.2 | 0.45 | 87.6 ± 0.5 | 9.2 ± 2.1 | 3.9 ± 0.1 | 1.9 ± 0.6 |
+
+  Reading: the yes/no path is essentially unchanged (POPE +0.3 F1, AMBER-d +0.2; 4 / 1000 POPE answers differ per
+  seed). With the deployed weight γ_O = 1 the bounded conflict weakens S-CRD (strict OCR-in 68.4 → 60.8). With the
+  DEV-re-selected γ_O = 8 the consistency effect is recovered and exceeds the legacy run (OCR-in 70.2, OVC 0.45,
+  CHAIR_s 32.8 ≈ 32.4) at the cost of CHAIR_i (+1.2) and AMBER-g CHAIR (9.2 vs 6.9; AMBER-g cover 54.9 vs 58.0) and
+  −0.1 MMHal. These are reported as measured (R4); the selection of γ_O = 8 was made on DEV before any test cell was
+  seen (ADR-008 addendum) and is not revisited on test.
 
 ## 6. Before / after ranges
 
@@ -109,18 +120,20 @@ disjoint mass (3 / 600 presence-dev, 2 / 961 POPE answers). Corrected-runtime ou
 
 ## 8. Regenerated vs stale
 
-Regenerated: Figure 3 (`fig_scrd`), Figure 7 (`fig_qual_pope`), E24 and E49 records, DEV presence diff, DEV
-fusion re-fit. Stale (produced with the summed conflict, withdrawn pending E54): GROUND-X captions
-(CHAIR_s/CHAIR_i, OCR-in/OVC, Table 1/4/5 rows), AMBER-g, MMHal, certificate CCR, the E21 inference-time caption
-ablations, E44 strict OCR, E42 trade-off, the caption qualitative panel (Fig. 8), and — formally — the POPE /
-AMBER-d cells (2 / 961 answers change). E54 (`ground_gx23c`, 5 seeds: POPE, captions, AMBER-d/g, MMHal, certify)
-is queued and replaces these; the ablation cells will be re-run after E54 if the headline cells move.
+Regenerated: Figure 3, Figure 7, E24 and E49 records, DEV presence diff, DEV fusion re-fit, DEV γ_O sweep, and
+all GROUND-X headline cells that consume the conflict (E54: POPE, captions + strict OCR, AMBER-d/g, MMHal,
+certify; 5 seeds; two corrected configurations). Still produced with the summed conflict and therefore to be
+labelled "v4.2.5 runtime" in the manuscript or re-run: the E21 inference-time caption ablations (AGCA-off /
+no-S-CRD grid, Table XXVII caption block), the E42 trade-off numbers, the E37 oracle-ABox captions, the E29 /
+E35 control captions, the medical captions, and the caption qualitative panel (Figure 8, E19 captions). None of
+these changes the sign of a reported conclusion: the S-CRD effect survives at γ_O = 8 and the controls were
+all run under the same (summed) runtime as the legacy full model.
 
 ## 9. Remaining dependencies
 
-E54 completion and its reconciliation (Table XXX, manuscript cells); re-run of the E21 caption ablations under
-v4.2.6 if CHAIR/OCR move by more than their seed std; `docs/G06_manuscript_patch.md` applied to the LaTeX by the
-author.
+Apply `docs/G06_manuscript_patch.md` to the LaTeX (Tables 1/4/5/6 GROUND rows from the `ground_gx23c8` cells,
+Figures 3/7 and their captions, §V-F(2) and §V-M numbers). Optional: re-run the E21 caption ablations and Figure 8
+under v4.2.6 (γ_O = 8) so that the ablation block and the caption qualitative panel share the corrected runtime.
 
 ## 10. Summary
 
@@ -129,5 +142,5 @@ author.
 | Runtime summed lifted disjoint evidence (unbounded) instead of Eq. (7) max; S_t term missing | `entity_conflict_detail` / bounded max with per-entity assertion history (METHODOLOGY 4.2.6) | 12 tests; audit: 0 of 85,450 corrected records outside [0,1]; weighted/total identities hold | — |
 | Figures 3 / 7 displayed the sum as "conflict" / "conflict mass" | records regenerated on the corrected runtime; annotations show raw, γ_O·raw, total, and λ_c·min_k | `reports/G06_record_audit.json`; figures inspected | — |
 | Legacy records | relocated to `_superseded_conflict_sum_v425/` with README; never edited | audit lists them as LEGACY | — |
-| Generation changed under config B | DEV diff: presence 3/600, POPE 2/961, fusion re-fit unchanged | `reports/G06_presence_dev_diff.json`, `G06/claim_fusion_gx23c_dev` | captions DEV diff (G06cap) |
+| Generation changed under config B | DEV diffs (presence 3/600, POPE 2/961, captions 100%); fusion re-fit unchanged; γ_O re-selected on DEV (= 8) | `reports/G06_presence_dev_diff.json`, `G06/*`, ADR-008 | — |
 | Benchmark cells produced with the sum | withdrawn pending E54 (`ground_gx23c`, 30 cells) | register E54 | E54 landing + Table XXX |

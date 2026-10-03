@@ -667,13 +667,25 @@ is therefore flat in the dimension, consistent with §5.25 (the boxes use ~9 act
 Downstream cells (CCR, POPE-adv F1, CHAIR_s / OCR-in after Stage 2 at each d) are queued behind the Stage-2
 trainings `S2d64` / `S2d256` and are filled in Table XXVIII when they land.
 
-## 5.34 Corrected-runtime re-evaluation (E54; method `ground_gx23c`; METHODOLOGY v4.2.6)
+## 5.34 Corrected-runtime re-evaluation (E54; METHODOLOGY v4.2.6; Table XXX)
 
-The G06 correction changes generation under config B (S-CRD conflict penalties are now ≤ γ_O) and, where every
-entity carries disjoint mass, the claim score under config A. On DEV the change flips 3 of 600 presence-dev
-answers (F1 93.1 → 93.3) and the claim-fusion re-fit under the corrected feature gives the same DEV accuracy at
-λ_c = 1 (94.33% vs 94.33%; λ_c = 0: 94.50% vs 94.00%), so the deployed fusion coefficients are retained. All
-previously reported `ground_gx23` cells were produced with the summed conflict and are **stale for captions,
-AMBER-g, MMHal, OCR/OVC and the certificate**; the E54 cells (POPE, captions, AMBER-d/g, MMHal, certify; 5 seeds)
-replace them in the manuscript when they land (Table XXX). Until then the affected manuscript cells are withdrawn
-pending recomputation.
+The G06 correction (conflict = bounded Eq. 7 maximum) changes generation under config B and, where every entity
+carries disjoint mass, the claim score under config A. On DEV it flips 3 of 600 presence-dev answers (F1 93.1 →
+93.3); the claim-fusion re-fit under the corrected feature gives the same DEV accuracy at λ_c = 1 (94.33%), so
+the fusion coefficients are retained. Because the raw conflict is now ≤ 1, the DEV-selected S-CRD weight γ_O = 1
+no longer produces the consistency effect (captions DEV OCR-in 32.5 vs 40.8); γ_O was re-selected on DEV
+(γ_O = 8: OCR-in 48.5, OVC 0.88, CHAIR_s 31.8; ADR-008) before any test cell was run. All GROUND-X headline cells
+that consume the conflict were recomputed on the corrected runtime at both weights (5 seeds each):
+
+| configuration | POPE-adv F1 | POPE acc | CHAIR_s | CHAIR_i | OCR-in (strict) | OVC (strict) | AMBER-d F1 | AMBER-g CHAIR | MMHal | CCR_assert |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| legacy summed conflict (v4.2.5, all earlier tables) | 87.7 ± 2.3 | 89.1 ± 0.6 | 32.4 ± 2.6 | 16.6 ± 1.1 | 68.4 ± 1.8 | 0.43 | 87.4 ± 0.7 | 6.9 ± 0.8 | 4.0 ± 0.1 | 1.9 ± 0.6 |
+| Eq. 7, γ_O = 1 | 88.0 ± 2.4 | 89.3 ± 0.5 | 33.7 ± 2.0 | 16.6 ± 0.9 | 60.8 ± 1.0 | 0.56 | 87.6 ± 0.5 | 5.2 ± 0.4 | 3.9 ± 0.0 | 1.9 ± 0.6 |
+| **Eq. 7, γ_O = 8 (deployed v4.2.6)** | 88.0 ± 2.4 | 89.3 ± 0.5 | 32.8 ± 1.7 | 17.8 ± 0.9 | 70.2 ± 2.2 | 0.45 | 87.6 ± 0.5 | 9.2 ± 2.1 | 3.9 ± 0.1 | 1.9 ± 0.6 |
+
+The yes/no path is unchanged within noise (4 of 1000 POPE answers per seed). At γ_O = 8 the ontology-consistency
+effect is recovered and slightly exceeds the legacy run (OCR-in 70.2 vs 68.4; OVC 0.45 vs 0.43; CHAIR_s 32.8 vs
+32.4), while CHAIR_i rises by 1.2 points and AMBER-g CHAIR worsens (9.2 vs 6.9; coverage 54.9 vs 58.0), and MMHal
+drops by 0.1. These cells replace the GROUND-X rows of Tables I, IV, V and VI in the manuscript; the inference-time
+caption ablations (Table XXVII) and the caption qualitative panel were produced under the summed runtime and are
+labelled as such until re-run.

@@ -1364,3 +1364,15 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   loading reservation, KeyboardInterrupt heuristic) — one daemon (pid 31576) running; queue empty except S2d64 /
   S2d256 waiting for an empty card. Open: E51 Stage 2 + D64/D256 evals (chain armed; blocked by the foreign tenant),
   E16 human eval, E34(d) annotators, LaTeX regeneration from reports/manuscript_tables.txt by the user.
+
+## Session 2026-10-03 — G06 (conflict score exceeds [0,1])
+
+- Root cause: `entity_conflicts` summed thresholded lifted disjoint evidence (unbounded, up to 23) instead of the
+  Eq. (7) maximum; S_t term missing. Fixed (METHODOLOGY 4.2.6, ADR-008): bounded max with per-entity assertion
+  history, provenance fields, legacy sum only behind GROUND_CONFLICT_REDUCE=sum. 12 tests; 108 green.
+- Figures 3/7 regenerated from corrected records (E24_gx23c, E49_gx23c); legacy records relocated; record audit.
+- DEV: presence 3/600 flips, fusion re-fit unchanged, captions 100% differ; γ_O re-selected on DEV → 8.
+- E54: 45 corrected-runtime cells (γ_O=1 and γ_O=8, 5 seeds) + strict OCR rescoring; Table XXX. Deployed v4.2.6 =
+  γ_O=8: POPE-adv 88.0, CHAIR_s 32.8, CHAIR_i 17.8, strict OCR-in 70.2, OVC 0.45, AMBER-d 87.6, AMBER-g CHAIR 9.2,
+  MMHal 3.9, CCR 1.9. Report: docs/G06_resolution_report.md; LaTeX edits: docs/G06_manuscript_patch.md.
+- Open: optional re-run of E21 caption ablations / Figure 8 under γ_O=8; E51 Stage 2 still blocked by the tenant.

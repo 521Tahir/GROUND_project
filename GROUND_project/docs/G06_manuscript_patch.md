@@ -25,6 +25,11 @@
 6. **§IV-E / reproducibility** — add one sentence: "An audit of the released diagnostics found that an earlier
    implementation summed lifted disjoint evidence instead of taking the Eq. (7) maximum; all reported figures and
    the tables marked v4.2.6 use the corrected implementation."
-7. **Tables 1, 4, 5, 6 (caption rows, OCR/OVC, CCR, AMBER-g, MMHal) and Figure 8** — replace the `ground_gx23`
-   cells by the E54 `ground_gx23c` cells when they land (reports/manuscript_tables.txt, Table XXX). Until then
-   mark these cells "recomputation in progress".
+7. **Tables 1, 2(unchanged), 4, 5, 6 GROUND rows** — replace the GROUND-X cells by the `ground_gx23c8` cells
+   (deployed v4.2.6; Table XXX in reports/manuscript_tables.txt): POPE F1 random / popular / adversarial
+   89.6 ± 1.7 / 88.3 ± 1.1 / 88.0 ± 2.4, POPE accuracy 89.3 ± 0.5, CHAIR_s 32.8 ± 1.7, CHAIR_i 17.8 ± 0.9,
+   AMBER-d F1 87.6 ± 0.5, MMHal 3.9 ± 0.1, OCR-in (strict) 70.2 ± 2.2, OVC 0.45, CCR 1.9 ± 0.6 (5 seeds each). State in §IV-E that γ_O = 8 was selected on
+   development data for the corrected conflict (ADR-008) and add one sentence in §V-A that the correction leaves
+   the yes/no benchmarks unchanged within noise and trades +1.2 CHAIR_i / +2.3 AMBER-g CHAIR for +1.8 OCR-in.
+8. **Figure 8** (caption qualitative panel) and the inference-time caption ablations of Table 6 were produced under
+   the summed runtime; label them "v4.2.5 runtime" or regenerate them under γ_O = 8.

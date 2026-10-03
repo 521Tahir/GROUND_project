@@ -926,9 +926,9 @@ def table_xxix():
 def table_xxx():
     print("TABLE XXX. G06 corrected-runtime re-evaluation (E54, METHODOLOGY 4.2.6: entity-scoped conflict = bounded Eq. 7 maximum) vs the "
           "legacy summed-conflict cells (v4.2.5, `ground_gx23`). Same checkpoints, seeds, benchmark files and harness; only the conflict "
-          "computation (and, for γ_O=8, the DEV re-selected S-CRD conflict weight; ADR-008) differs. Config-A cells (POPE, AMBER-d, certify) are shared by the two corrected rows. Cells are TBD until the E54 runs land.")
+          "computation (and, for γ_O=8, the DEV re-selected S-CRD conflict weight; ADR-008) differs. Config-A cells (POPE, AMBER-d, certify) are shared by the two corrected rows. OCR-in/OVC: strict extractor (E44 rescoring of the saved captions). γ_O=8 is the deployed corrected configuration (selected on DEV before test evaluation).")
     cols = [("pope", "f1_adversarial", "POPE-adv F1", 100), ("pope", "accuracy", "POPE acc", 100), ("captions", "chair_s", "CHAIR_s ↓", 100), ("captions", "chair_i", "CHAIR_i ↓", 100),
-            ("captions", "ocr_in", "OCR-in ↑", 100), ("captions", "ovc_in", "OVC ↓", 1), ("amber_d", "descriminative_task_f1", "AMBER-d F1", 1), ("amber_g", "generative_task_chair", "AMBER-g CHAIR ↓", 1),
+            ("ocr2", "ocr_in", "OCR-in strict ↑", 100), ("ocr2", "ovc_in", "OVC strict ↓", 1), ("amber_d", "descriminative_task_f1", "AMBER-d F1", 1), ("amber_g", "generative_task_chair", "AMBER-g CHAIR ↓", 1),
             ("mmhal", "mmhal_score", "MMHal ↑", 1), ("certify", "ccr_assertion", "CCR_assert", 100)]
     hdr = f"{'Method':34s}" + "".join(f"{c[2]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
     cfgA = {"pope", "amber_d", "certify"}      # config-A benchmarks do not use S-CRD: the γ_O=8 row shares the ground_gx23c cells
