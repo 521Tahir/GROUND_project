@@ -923,6 +923,18 @@ def table_xxix():
                                       + f"; routed to person-category: animal {100*m['confusion_row_norm']['animal']['person']:.0f}%, vehicle {100*m['confusion_row_norm']['vehicle']['person']:.0f}%")
 
 
+def table_xxx():
+    print("TABLE XXX. G06 corrected-runtime re-evaluation (E54, METHODOLOGY 4.2.6: entity-scoped conflict = bounded Eq. 7 maximum) vs the "
+          "legacy summed-conflict cells (v4.2.5, `ground_gx23`). Same checkpoints, seeds, benchmark files and harness; only the conflict "
+          "computation differs. Cells are TBD until the E54 runs land.")
+    cols = [("pope", "f1_adversarial", "POPE-adv F1", 100), ("pope", "accuracy", "POPE acc", 100), ("captions", "chair_s", "CHAIR_s ↓", 100), ("captions", "chair_i", "CHAIR_i ↓", 100),
+            ("captions", "ocr_in", "OCR-in ↑", 100), ("captions", "ovc_in", "OVC ↓", 1), ("amber_d", "f1", "AMBER-d F1", 100), ("amber_g", "chair", "AMBER-g CHAIR ↓", 100),
+            ("mmhal", "score", "MMHal ↑", 1), ("certify", "ccr_assertion", "CCR_assert", 100)]
+    hdr = f"{'Method':34s}" + "".join(f"{c[2]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in (("GROUND-X v2.3 (legacy conflict sum)", "ground_gx23"), ("GROUND-X v2.3 (Eq. 7 max, v4.2.6)", "ground_gx23c")):
+        print(f"{label:34s}" + "".join(f"{fmt(key, b, k, sc):>15s}" for b, k, _, sc in cols))
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -945,7 +957,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
-             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX"]
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -1015,6 +1027,8 @@ def main():
             table_xxviii()
         elif t == "XXIX":
             table_xxix()
+        elif t == "XXX":
+            table_xxx()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()
