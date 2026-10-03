@@ -76,7 +76,15 @@ Provenance of the original figures: both were generated from the current checkpo
 - `G06/claim_fusion_gx23c_dev`: DEV fusion re-fit with the corrected feature — λ_c = 1: acc 94.33% (legacy fit
   94.33%), λ_c = 0: 94.50% (legacy 94.00%), λ_c = 0.5: 94.33% (legacy 94.50%). Differences ≤ 0.5 pp on 600
   questions; the deployed coefficients (fitted with λ_c = 1) are retained (ADR-008).
-- Running: `G06cap` (captions DEV n=200 × 3 seeds, config B) for the caption-level DEV diff; `E54` (30 cells).
+- `G06cap` (captions DEV n=200, config B, deployed γ_O = 1): seed 1 landed — all 200 captions differ from the legacy
+  run; CHAIR_s 35.5 (legacy 31.0), CHAIR_i 16.8 (17.0), OCR-in 29.5 (40.0), OVC 1.31 (1.04). With the bounded
+  conflict and the deployed weight γ_O = 1 the S-CRD conflict penalty is ≤ 1 logit, so the consistency effect that
+  the summed (≈ 4–20) penalty produced disappears on DEV. γ_O is a DEV-selected hyper-parameter (§IV-F), so it is
+  re-selected on DEV for the corrected method: `G06g{4,8,16}` (seeds 0–2, n=200) are queued; the selection criterion
+  is the one stated in the paper (OCR-in / OVC / CHAIR on DEV), test data untouched. E54 captions / AMBER-g / MMHal
+  currently run with γ_O = 1 (the faithful "deployed weights" corrected run); if DEV selects a different γ_O those
+  cells are re-run at the selected value and both are reported.
+- `E54` (30 cells, `ground_gx23c`): running.
 
 ## 6. Before / after ranges
 

@@ -185,3 +185,7 @@ disjoint evidence over hierarchy-lifted labels (unbounded; Figures 3/7 showed 3.
 Eq. (7) exactly (METHODOLOGY 4.2.6), keep the legacy sum only behind GROUND_CONFLICT_REDUCE=sum for provenance,
 label corrected-runtime results `ground_gx23c`, never overwrite v4.2.5 cells, re-fit DEV-only parameters that
 consumed the conflict feature (claim fusion) before any test re-run, and report both configurations.
+
+Addendum (2026-10-03 08:40): the corrected conflict is ≤ 1, so the deployed γ_O = 1 (selected on DEV with the summed
+score) no longer produces the S-CRD effect (DEV seed 1: OCR-in 29.5 vs 40.0). γ_O is re-selected on DEV only
+(G06g4/8/16, 3 seeds, same criterion as §IV-F); E54 cells are reported at γ_O = 1 and at the DEV-selected value.
