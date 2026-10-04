@@ -1376,3 +1376,15 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   γ_O=8: POPE-adv 88.0, CHAIR_s 32.8, CHAIR_i 17.8, strict OCR-in 70.2, OVC 0.45, AMBER-d 87.6, AMBER-g CHAIR 9.2,
   MMHal 3.9, CCR 1.9. Report: docs/G06_resolution_report.md; LaTeX edits: docs/G06_manuscript_patch.md.
 - Open: optional re-run of E21 caption ablations / Figure 8 under γ_O=8; E51 Stage 2 still blocked by the tenant.
+
+## Session 2026-10-04 — G07 (cross-entity support/conflict in the claim path)
+
+- Finding: deployed claim rule combined pooled evidence with the minimum conflict over all entities (every firing
+  cross-entity: 20/961 POPE, 31/600 presence-dev); Figure 7 printed non-witness conflicts. Paper Eq. (14) (same
+  entity) adopted as deployed rule after a pre-registered DEV comparison (ADR-009; 94.0 vs 94.5 fused acc, within
+  the 0.5 pp margin); METHODOLOGY 4.2.7; `claim_score_detail` records witness/evidence source/same-entity flag/
+  cross-entity conflicts; tests/test_claim_entity.py; 114 tests green.
+- Figure 7 regenerated from `E24_gx23s_pope_analysis_s0` (0 cross-entity uses in 961 rows, audit JSON).
+- E55 (`ground_gx23s`, 16 cells): POPE 91.1/89.5/88.3 F1, acc 90.0; AMBER-d 87.1; MME 92.5; HB 66.3. Table XXX row 4.
+- Queue: daemon restarted once with GROUND_GPUS order 8,9,5,6,7 so an exclusive job lands on an empty card first;
+  two AMBER-d seeds restarted after OOM/slow co-location with the user's Ont-code jobs (not touched).

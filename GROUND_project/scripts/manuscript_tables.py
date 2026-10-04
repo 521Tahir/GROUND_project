@@ -937,6 +937,7 @@ def table_xxx():
         def pick(b):
             if key == "ground_gx23c8" and b in cfgA: return "ground_gx23c"
             if key == "ground_gx23s" and b not in cfgA: return "ground_gx23c8"      # config-B cells unchanged by the claim rule
+            if key == "ground_gx23s" and b == "certify": return "ground_gx23c"       # the certificate does not use the claim path
             return key
         print(f"{label:34s}" + "".join(f"{fmt(pick(b), b, k, sc):>15s}" for b, k, _, sc in cols))
 

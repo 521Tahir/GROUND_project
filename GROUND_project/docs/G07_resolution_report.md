@@ -1,7 +1,7 @@
 # G07 — Cross-entity support/conflict in the existence claim (Figure 7)
 
-**Status: PARTIALLY RESOLVED** (verified, fixed, tested, DEV-selected and documented; the config-A benchmark cells
-under the same-entity rule are being recomputed as E55 and Figure 7 is regenerated when the E24 re-run lands).
+**Status: RESOLVED** (verified, fixed, tested, DEV-selected, documented; Figure 7 regenerated from the same-entity
+records; all config-A benchmark cells recomputed under the same-entity rule, E55, 16 cells, 0 failures).
 
 ## 1. Finding
 
@@ -59,7 +59,15 @@ from one entity with the conflict score of another" was therefore not true of th
 
 ## 3. Regenerated / pending
 
-Regenerated: claim-score provenance, DEV fits, Figure 7 (pending the E24 re-run, G07e24). Pending: E55
-(`ground_gx23s`: POPE × 5, AMBER-d × 5, MME-hal × 3, HallusionBench × 3) replaces the config-A GROUND cells of
-Tables 1, 2(no), 4 and 6; Table XXX row 4. Until they land, the manuscript's POPE / AMBER-d GROUND cells are the
-γ_O = 8 corrected cells with the previous (cross-entity) claim rule and must be labelled as such.
+Regenerated: claim-score provenance, DEV fits, Figure 7 (`E24/E24_gx23s_pope_analysis_s0`), and E55
+(`ground_gx23s`, 5 seeds unless stated; Table XXX row 4; `reports/manuscript_tables.txt`):
+
+| rule | POPE-rand F1 | POPE-pop F1 | POPE-adv F1 | POPE acc | AMBER-d F1 | MME-hal acc (3) | HallusionBench acc (3) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| image rule, Eq. 7 conflict (v4.2.6) | 89.6 ± 1.8 | 88.3 ± 1.1 | 88.0 ± 2.4 | 89.3 ± 0.5 | 87.6 ± 0.5 | — | — |
+| **Eq. 14 same-entity (v4.2.7, deployed)** | 91.1 ± 1.5 | 89.5 ± 1.3 | 88.3 ± 2.2 | 90.0 ± 0.7 | 87.1 ± 0.6 | 92.5 | 66.3 ± 0.1 |
+
+POPE improves on every partition; AMBER-d F1 falls by 0.5 (within one seed std; backbone 87.4); HallusionBench
+returns to the backbone level (66.4). Config-B cells (captions, AMBER-g, MMHal) and the certificate are unchanged
+(`ground_gx23c8` / `ground_gx23c`, Table XXX). Remaining manuscript work: apply items 9–12 of
+`docs/G06_manuscript_patch.md`.

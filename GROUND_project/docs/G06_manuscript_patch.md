@@ -47,6 +47,7 @@
     conflict_t(C, e*) enter Eq. (14). Grey dashed boxes: other entities; their conflicts with C are listed for
     reference and are not used by the score. Rows without an entity witness state that the claim receives no
     entity evidence." Use the regenerated `reports/figures/paper/fig_qual_pope.pdf`.
-12. **Tables 1 / 4 / 6 and §V-A, §V-M** — GROUND POPE, AMBER-d and MME/HallusionBench cells from the E55
-    `ground_gx23s` runs (Table XXX row 4; reports/manuscript_tables.txt) once landed; captions/AMBER-g/MMHal stay
-    `ground_gx23c8`. §V-M outcome counts from `E24_gx23s_pope_analysis_s0`.
+12. **Tables 1 / 4 / 6 and §V-A, §V-M** — GROUND POPE F1 random / popular / adversarial 91.1 ± 1.5 / 89.5 ± 1.3 /
+    88.3 ± 2.2, POPE accuracy 90.0 ± 0.7, AMBER-d F1 87.1 ± 0.6, MME-hal 92.5, HallusionBench 66.3 ± 0.1 (E55,
+    `ground_gx23s`, Table XXX row 4); captions / AMBER-g / MMHal / CCR stay `ground_gx23c8` (item 7). §V-M counts:
+    961 claims, 48 corrected / 15 broken / 81 both wrong / 817 both right (`E24_gx23s_pope_analysis_s0`).

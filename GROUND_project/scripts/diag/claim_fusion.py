@@ -106,3 +106,16 @@ res["wall_s"] = time.time() - t0
 print(json.dumps(res, indent=1), flush=True)
 if args.out:
     Path(args.out).mkdir(parents=True, exist_ok=True); json.dump({"summary": res, "rows": rows}, open(Path(args.out) / "claim_fusion.json", "w"), indent=1)
+
+# provenance (R1): a manifest next to the fit so verify_results.py can trace the numbers
+try:
+    from ground.eval.harness import git_state
+    import datetime as _dt
+    _out = Path(args.out) if args.out else None
+    if _out is not None:
+        _out.mkdir(parents=True, exist_ok=True)
+        (_out / "run_manifest.json").write_text(json.dumps({"run_id": os.environ.get("GROUND_RUN_ID", _out.name), "exp": "claim_fusion_dev", "model": args.ckpt,
+            "benchmark": args.benchmarks, "n": args.n, "seed": 0, "claim_mode": os.environ.get("GROUND_CLAIM_MODE", "image"), "git": git_state(Path(os.environ["GROUND_ROOT"])),
+            "started": _dt.datetime.fromtimestamp(t0, _dt.timezone.utc).isoformat(), "env": {k: v for k, v in os.environ.items() if k.startswith("GROUND_")}}, indent=1))
+except Exception as _e:
+    print("manifest not written:", repr(_e))

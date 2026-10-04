@@ -711,8 +711,10 @@ Test cells under the same-entity rule (`ground_gx23s`, 5 seeds; config-B cells u
 | backbone Qwen2.5-VL-7B | 87.0 ± 1.4 | 85.8 ± 1.5 | 86.3 ± 2.8 | 87.6 ± 0.8 | 92.5 | 66.4 | 87.4 ± 0.5 |
 | image rule, legacy conflict (v4.2.5) | 89.4 ± 1.7 | 88.2 ± 1.1 | 87.7 ± 2.3 | 89.1 ± 0.6 | 92.5 | 65.2 ± 2.0 | 87.4 ± 0.7 |
 | image rule, Eq. 7 conflict (v4.2.6) | 89.6 ± 1.8 | 88.3 ± 1.1 | 88.0 ± 2.4 | 89.3 ± 0.5 | — | — | 87.6 ± 0.5 |
-| **Eq. 14 same-entity (v4.2.7)** | 91.1 ± 1.5 | 89.5 ± 1.3 | 88.3 ± 2.2 | 90.0 ± 0.7 | 92.5 | 66.3 ± 0.1 | TBD (E55 running) |
+| **Eq. 14 same-entity (v4.2.7)** | 91.1 ± 1.5 | 89.5 ± 1.3 | 88.3 ± 2.2 | 90.0 ± 0.7 | 92.5 | 66.3 ± 0.1 | 87.1 ± 0.6 |
 
 The same-entity rule improves every POPE partition over the previous rule (+1.5 / +1.2 / +0.3 F1, +0.7 accuracy)
-and restores HallusionBench to the backbone level; the seed-0 E24 diagnostic now corrects 48 backbone answers and
-breaks 15 (image rule: 32 / 6). MME-hal is identical for every configuration (92.5).
+and restores HallusionBench to the backbone level, while AMBER-d F1 moves from 87.6 to 87.1 (backbone 87.4; within
+one seed std); the seed-0 E24 diagnostic now corrects 48 backbone answers and breaks 15 (image rule: 32 / 6). MME-hal
+is identical for every configuration (92.5). These `ground_gx23s` cells are the deployed v4.2.7 values for the
+manuscript's POPE, AMBER-d, MME and HallusionBench rows.
