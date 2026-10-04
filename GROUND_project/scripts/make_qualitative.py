@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--analyses", nargs="+", default=["E24/E24_gx23c_pope_analysis_s0", "E24/E24_gxmed_slake_analysis_s0"])
+ap.add_argument("--analyses", nargs="+", default=["E24/E24_gx23s_pope_analysis_s0", "E24/E24_gxmed_slake_analysis_s0"])
 ap.add_argument("--k", type=int, default=2)
 ap.add_argument("--captions", action="store_true")
 ap.add_argument("--caption-ground", default="E19/E19_ground_gx23_captions_n500_s0")

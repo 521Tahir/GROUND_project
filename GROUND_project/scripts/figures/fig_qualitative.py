@@ -20,7 +20,7 @@ R = Path(os.environ["GROUND_RESULTS"]); D = Path(os.environ["GROUND_DATA"])
 os.environ.setdefault("HF_DATASETS_OFFLINE", "1"); os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 def pope_rows():
-    d = R / "E24" / os.environ.get("E24_RUN", "E24_gx23c_pope_analysis_s0")      # v4.2.6 corrected-runtime records (G06)
+    d = R / "E24" / os.environ.get("E24_RUN", "E24_gx23s_pope_analysis_s0")      # v4.2.6 corrected-runtime records (G06)
     rows = [json.loads(l) for l in open(d / "rows.jsonl")]; globals()["E24_DIR"] = d
     import datasets as hf; ds = hf.load_dataset("lmms-lab/POPE", split="test")
     return rows, ds

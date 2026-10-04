@@ -55,13 +55,22 @@ def test_image_mode_flags_a_cross_entity_minimum():
 def test_no_entity_witness_pooled_evidence_has_no_conflict_term():
     ab = _abox([[0.0, 0.0, 0.2, 0.95, 0.0]], pooled=[[0, 0, 0, 0, 0.7]] * 8)   # only a tree entity; car evidence from cells
     d = claim_score_detail(ab, 4, DISJ, lam=1.0, mode="image")
-    assert d["evidence_source"] == "pooled" and abs(d["e_hat"] - 0.7) < 1e-3 and d["witness_entity"] == 0
-    assert d["raw_conflict"] > 0.9 and d["same_entity"] is False            # deployed rule: min over the single (tree) entity → flagged cross-entity
+    assert d["evidence_source"] == "pooled" and abs(d["e_hat"] - 0.7) < 1e-3 and d["witness_entity"] is None and d["max_evidence_entity"] == 0
+    assert d["raw_conflict"] > 0.9 and d["same_entity"] is False            # deployed rule: pooled evidence + the (tree) entity's conflict → cross-entity
     s = claim_score_detail(ab, 4, DISJ, lam=1.0, mode="entity_strict")
     assert s["entity_id"] == 0 and abs(s["e_hat"] - 0.0) < 1e-3 and abs(s["score"] - (0.0 - 0.95)) < 1e-3   # strict Eq. 14: evidence and conflict on the tree entity
     ab2 = _abox([], pooled=[[0, 0, 0, 0, 0.7]] * 8)
     assert claim_score_detail(ab2, 4, DISJ, lam=1.0, mode="entity_strict")["score"] == 0.0            # empty-entity case → 0
     d3 = claim_score_detail(ab2, 4, DISJ, lam=1.0, mode="image"); assert d3["raw_conflict"] == 0.0 and d3["witness_entity"] is None
+
+
+def test_strict_mode_selected_entity_carries_both_evidence_and_conflict():
+    # e0: car 0.9 but strongly a tree (0.95 → conflict 0.95); e1: car 0.6, no conflict. Eq. 14 picks e1 (0.6 > 0.9−0.95).
+    ab = _abox([[0.0, 0.0, 0.0, 0.95, 0.9], [0.0, 0.0, 0.0, 0.0, 0.6]])
+    d = claim_score_detail(ab, 4, DISJ, lam=1.0, mode="entity_strict")
+    assert d["max_evidence_entity"] == 0 and d["witness_entity"] == 1 and d["entity_id"] in (None, 1)
+    assert abs(d["score"] - 0.6) < TOL and abs(d["witness_q"] - 0.6) < TOL and d["witness_conflict"] == 0.0 and d["same_entity"] is True
+    assert abs(d["cross_entity_conflicts"][0] - 0.95) < 1e-5                # e0's conflict is recorded, not used
 
 
 def test_figure_annotation_shows_witness_and_same_entity_conflict():

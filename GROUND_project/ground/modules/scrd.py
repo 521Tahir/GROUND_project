@@ -198,32 +198,37 @@ def claim_score_detail(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[in
     i = ab.pos.get(cid); lifted = float(ab.evidence[i]) if (i is not None) else None
     pooled = ab.e_hat(cid, default=0.0)                       # = max(lifted, top-k-cell mean)
     evidence_source = "entity" if (witness is not None and lifted is not None and pooled <= lifted + 1e-9) else "pooled"
-    base = {"claim_lambda": lam, "witness_entity": witness, "witness_q": qs.get(witness, 0.0) if witness is not None else 0.0,
-            "witness_conflict": raw(dets[witness]) if witness is not None else 0.0, "mode": mode, "reduce": red,
-            "cross_entity_conflicts": {int(k): raw(d) for k, d in dets.items() if k != witness and raw(d) > 0}}
-    def pack(score, e_hat, k_used, src):
+    base = {"claim_lambda": lam, "max_evidence_entity": witness, "mode": mode, "reduce": red}
+    def pack(score, e_hat, k_used, src, k_witness):
+        """k_witness: the entity whose evidence the score uses (None for pooled evidence); k_used: the entity whose
+        conflict is subtracted (None when no conflict is used). same_entity ⇔ no conflict used, or both are the
+        same ABox entity. In the entity-coherent modes the two coincide by construction (Eq. 14 picks one k*)."""
         det = dets.get(k_used) if k_used is not None else None
         rc = raw(det) if det else 0.0
+        wq = qs[k_witness] if k_witness is not None else 0.0
+        wc = raw(dets[k_witness]) if k_witness is not None else 0.0
         return {**base, "score": score, "e_hat": e_hat, "raw_conflict": rc, "weighted_conflict": lam * rc,
                 "entity_id": k_used, "conflicting_concept": det.concept if det else None, "conflict_source": det.source if det else None,
                 "legacy_conflict_mass": det.legacy_mass if det else 0.0, "evidence_source": src,
-                "same_entity": (rc == 0.0) or (k_used == witness and src == "entity")}
+                "witness_entity": k_witness, "witness_q": wq, "witness_conflict": wc,
+                "cross_entity_conflicts": {int(k): raw(d) for k, d in dets.items() if k != k_witness and raw(d) > 0},
+                "same_entity": (rc == 0.0) or (k_used == k_witness and src == "entity")}
     if mode == "entity_strict":
         if not ents:
-            return pack(0.0, 0.0, None, "none")
-        sc, k = max((qs[e.id] - lam * raw(dets[e.id]), e.id) for e in ents)
-        return pack(sc, qs[k], k, "entity")
+            return pack(0.0, 0.0, None, "none", None)
+        sc, k = max((qs[e.id] - lam * raw(dets[e.id]), e.id) for e in ents)      # k* realises Eq. 14; evidence and conflict both on k*
+        return pack(sc, qs[k], k, "entity", k)
     if mode == "entity":
         cands = [(qs[e.id] - lam * raw(dets[e.id]), e.id, "entity") for e in ents]
         cands.append((pooled - lam * (raw(dets[witness]) if witness is not None else 0.0), witness, "pooled" if evidence_source == "pooled" else "entity"))
         sc, k, src = max(cands)
-        return pack(sc, qs[k] if (src == "entity" and k is not None) else pooled, k, src)
-    # mode == "image" (deployed)
+        return pack(sc, qs[k] if (src == "entity" and k is not None) else pooled, k, src, k if src == "entity" else None)
+    # mode == "image" (deployed before 4.2.7)
     if ents:
         e_o, k_min = min((raw(dets[e.id]), e.id) for e in ents)
     else:
         e_o, k_min = 0.0, None
-    return pack(pooled - lam * e_o, pooled, k_min if e_o > 0 else None, evidence_source)
+    return pack(pooled - lam * e_o, pooled, k_min if e_o > 0 else None, evidence_source, witness if evidence_source == "entity" else None)
 
 
 def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
