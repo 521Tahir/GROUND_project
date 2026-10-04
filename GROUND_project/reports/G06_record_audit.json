@@ -106,6 +106,37 @@
   },
   {
    "figure": 7,
+   "dir": "/ceph_data/tahirahmad/GROUND_v2/results/E24/E24_gx23s_pope_analysis_s0",
+   "run_id": "E24_gx23s_pope_s0",
+   "git_sha": "2b4a7fdf22688cd4a96e8127b044a2913c0c8200",
+   "dirty": true,
+   "started": "2026-10-04T04:59:06.672204+00:00",
+   "n_rows": 961,
+   "n_conflict_entries": 7755,
+   "fields": [
+    "conflict",
+    "conflicting_concept",
+    "entity",
+    "entity_id",
+    "is_witness",
+    "legacy_conflict_mass",
+    "n_terms",
+    "raw_conflict",
+    "source"
+   ],
+   "definition": "Eq. 7 max (v4.2.6)",
+   "raw_min": 0.201,
+   "raw_max": 1.0,
+   "raw_out_of_range": 0,
+   "legacy_mass_max": 19.182,
+   "sources": {
+    "evidence": 7755,
+    "assertion": 0
+   },
+   "claim_weighted_mismatch": 0
+  },
+  {
+   "figure": 7,
    "dir": "/ceph_data/tahirahmad/GROUND_v2/results/E24/_superseded_conflict_sum_v425/E24_gx23_pope_analysis_s0",
    "run_id": "E24_gx23_pope_s0",
    "git_sha": "48c78e508cb0f8ca4f3a22b01dd51e42aafea785",
@@ -122,6 +153,37 @@
    "conflict_max": 19.182,
    "conflict_gt1": 6750,
    "displayed_as": "'conflict mass' in the original Figure 7 annotations = this summed mass"
+  },
+  {
+   "figure": 7,
+   "dir": "/ceph_data/tahirahmad/GROUND_v2/results/E24/_superseded_witness_field/E24_gx23s_pope_analysis_s0",
+   "run_id": "E24_gx23s_pope_s0",
+   "git_sha": "67cbc8f8f42f38ccdb1391e2f732d486b24f2560",
+   "dirty": true,
+   "started": "2026-10-04T04:30:57.014897+00:00",
+   "n_rows": 961,
+   "n_conflict_entries": 7755,
+   "fields": [
+    "conflict",
+    "conflicting_concept",
+    "entity",
+    "entity_id",
+    "is_witness",
+    "legacy_conflict_mass",
+    "n_terms",
+    "raw_conflict",
+    "source"
+   ],
+   "definition": "Eq. 7 max (v4.2.6)",
+   "raw_min": 0.201,
+   "raw_max": 1.0,
+   "raw_out_of_range": 0,
+   "legacy_mass_max": 19.182,
+   "sources": {
+    "evidence": 7755,
+    "assertion": 0
+   },
+   "claim_weighted_mismatch": 0
   }
  ]
 }

@@ -80,4 +80,4 @@ def test_figure_annotation_shows_witness_and_same_entity_conflict():
            "entities": [{"concept": "car"}, {"concept": "tree"}],
            "disjoint_conflicts": [{"entity": "tree", "entity_id": 1, "raw_conflict": 0.95, "conflicting_concept": "tree", "is_witness": False}]}
     txt = " | ".join(v for _, v, _ in conflict_lines(row))
-    assert "witness e0 (car)" in txt and "same entity" in txt and "different entity" in txt and "not used" in txt
+    assert "e0 (car): q = 0.90" in txt and "on e0: 0.00" in txt and "diff. entity, unused" in txt

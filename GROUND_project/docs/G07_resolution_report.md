@@ -49,7 +49,13 @@ from one entity with the conflict score of another" was therefore not true of th
   its own conflict, and marks other-entity conflicts "not used". Full suite: 113 passed.
 - Figure 7: blue solid box = witness entity, support and conflict read on it only; grey dashed boxes = other
   entities whose conflict is shown for reference and marked "not used"; rows with pooled evidence say so.
-  Regenerated from `E24/E24_gx23s_pope_analysis_s0` (same-entity rule, live re-run outcomes).
+  Regenerated from `E24/E24_gx23s_pope_analysis_s0` (same-entity rule, live re-run outcomes): 961 claims, the
+  conflict term fires 68 times, **0 cross-entity uses** (the entity whose conflict is subtracted equals the entity
+  whose evidence is used in all 961 rows; `reports/G06_record_audit.json`). Outcomes: corrected 48, broken 15, both
+  wrong 81, both right 817 (image rule, same conflict: 32 / 6 / 97 / 826); 25 of 961 answers differ from the image
+  rule. The panels also expose the ABox-quality limitation honestly: the entity that realises Eq. (14) is often a
+  lens entity with a non-object label (e.g. "a", "height", "cream"), which is the known weak point of the
+  lexical lens (Limitations).
 
 ## 3. Regenerated / pending
 
