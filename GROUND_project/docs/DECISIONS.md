@@ -223,3 +223,20 @@ the deployed rule at the best λ_c; otherwise `entity` is adopted under the same
 rule is kept and the paper's Eq. (14) is rewritten to the rule actually deployed. In every case the regenerated
 Figure 7 shows the witness entity, its own conflict, and marks conflicts of other entities as not used. Test data
 are not consulted for the choice.
+
+ADR-009 outcome (2026-10-04 03:55; `G07/claim_fusion_{image,entity,entity_strict}_dev`, 600 presence-dev, 2-fold CV,
+corrected Eq. 7 conflict):
+
+| rule | conflict fired | cross-entity term used | fused acc λ=0 / 0.5 / 1 | evidence-only |
+|---|---:|---:|---|---:|
+| image (deployed v4.1.7–4.2.6) | 31 | 31 of 31 | 94.50 / 94.33 / 94.33 | 90.83 |
+| entity (E33, pooled fallback) | 189 | 136 | 94.33 / 93.67 / 93.67 | 90.67 |
+| entity_strict (paper Eq. 14) | 189 | 0 | 94.00 / 93.50 / 93.50 | 84.00 |
+
+In the deployed rule every firing of the conflict term was cross-entity (pooled evidence combined with the minimum
+conflict over unrelated entities, e.g. banana vs trunk, person vs road in E24). entity_strict is 0.50 pp below the
+deployed rule at the best λ_c — not more than 0.5 pp — so by the pre-registered rule it is **adopted** (v4.2.7,
+method `ground_gx23s`). λ_c = 1 is kept by the 4.1.7 convention (the axiom channel stays open; DEV cost 0.5 pp vs
+λ_c = 0, equal to the deployed rule's own λ_c = 1 cost of 0.17 pp). Fusion coefficients from the strict fit at λ_c = 1:
+GROUND_FUSION=0.7005,0.8221,1.1399; GROUND_CLAIM_MODE=entity_strict (`gx23s_frozen_config_A.env`). Config-B (S-CRD)
+cells are unaffected and remain `ground_gx23c8`. The paper's Eq. (14) now describes the deployed computation verbatim.

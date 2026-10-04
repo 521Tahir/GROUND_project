@@ -926,14 +926,19 @@ def table_xxix():
 def table_xxx():
     print("TABLE XXX. G06 corrected-runtime re-evaluation (E54, METHODOLOGY 4.2.6: entity-scoped conflict = bounded Eq. 7 maximum) vs the "
           "legacy summed-conflict cells (v4.2.5, `ground_gx23`). Same checkpoints, seeds, benchmark files and harness; only the conflict "
-          "computation (and, for γ_O=8, the DEV re-selected S-CRD conflict weight; ADR-008) differs. Config-A cells (POPE, AMBER-d, certify) are shared by the two corrected rows. OCR-in/OVC: strict extractor (E44 rescoring of the saved captions). γ_O=8 is the deployed corrected configuration (selected on DEV before test evaluation).")
+          "computation (and, for γ_O=8, the DEV re-selected S-CRD conflict weight; ADR-008) differs. Config-A cells (POPE, AMBER-d, certify) are shared by the two corrected rows. OCR-in/OVC: strict extractor (E44 rescoring of the saved captions). γ_O=8 is the deployed corrected configuration (selected on DEV before test evaluation). Row 4 (v4.2.7, ADR-009): claim score = paper Eq. 14 (same-entity), config-A cells from `ground_gx23s`, config-B cells shared with row 3.")
     cols = [("pope", "f1_adversarial", "POPE-adv F1", 100), ("pope", "accuracy", "POPE acc", 100), ("captions", "chair_s", "CHAIR_s ↓", 100), ("captions", "chair_i", "CHAIR_i ↓", 100),
             ("ocr2", "ocr_in", "OCR-in strict ↑", 100), ("ocr2", "ovc_in", "OVC strict ↓", 1), ("amber_d", "descriminative_task_f1", "AMBER-d F1", 1), ("amber_g", "generative_task_chair", "AMBER-g CHAIR ↓", 1),
             ("mmhal", "mmhal_score", "MMHal ↑", 1), ("certify", "ccr_assertion", "CCR_assert", 100)]
     hdr = f"{'Method':34s}" + "".join(f"{c[2]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
     cfgA = {"pope", "amber_d", "certify"}      # config-A benchmarks do not use S-CRD: the γ_O=8 row shares the ground_gx23c cells
-    for label, key in (("GROUND-X v2.3 (legacy conflict sum)", "ground_gx23"), ("GROUND-X v2.3 (Eq. 7 max, γ_O=1)", "ground_gx23c"), ("GROUND-X v2.3 (Eq. 7 max, γ_O=8 DEV-sel.)", "ground_gx23c8")):
-        print(f"{label:34s}" + "".join(f"{fmt('ground_gx23c' if (key == 'ground_gx23c8' and b in cfgA) else key, b, k, sc):>15s}" for b, k, _, sc in cols))
+    for label, key in (("GROUND-X v2.3 (legacy conflict sum)", "ground_gx23"), ("GROUND-X v2.3 (Eq. 7 max, γ_O=1)", "ground_gx23c"), ("GROUND-X v2.3 (Eq. 7 max, γ_O=8 DEV-sel.)", "ground_gx23c8"),
+                       ("GROUND-X v2.3 (+ same-entity claim, v4.2.7)", "ground_gx23s")):
+        def pick(b):
+            if key == "ground_gx23c8" and b in cfgA: return "ground_gx23c"
+            if key == "ground_gx23s" and b not in cfgA: return "ground_gx23c8"      # config-B cells unchanged by the claim rule
+            return key
+        print(f"{label:34s}" + "".join(f"{fmt(pick(b), b, k, sc):>15s}" for b, k, _, sc in cols))
 
 
 STUBS = {

@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.6
+**Version:** 4.2.7
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -466,6 +466,19 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.2.7 (2026-10-04) — Existence claim: support and conflict on the same entity (G07; paper Eq. 14)
+- **Change (method).** The deployed claim score (4.1.7 "image" rule) was s = ê(C) − λ_c·min_k conflict(C, e_k):
+  ê could come from the spatially unbound top-k-cell fallback and the minimum ran over all entities, so the
+  subtracted conflict could belong to an entity that was not the witness (in E24 every firing was of this kind).
+  Deployed rule is now paper Eq. 14 verbatim (`claim_mode="entity_strict"`): s∃(C) = max_k [q(C|e_k) −
+  λ_c·conflict(C, e_k)], 0 when the ABox has no entity; evidence and conflict always refer to the same entity.
+  `claim_score_detail` records witness entity, evidence source, the conflict on the witness, a same-entity flag
+  and the (never used) conflicts of other entities. Selection on DEV only, pre-registered (ADR-009).
+- **Consequences.** Config-A claim cells (POPE, AMBER-d, MME/HB, presence-dev, E24) re-run as `ground_gx23s`
+  (E55); captions/AMBER-g/MMHal unchanged (`ground_gx23c8`). Fusion refitted on DEV (strict feature, λ_c = 1).
+- **Tests.** tests/test_claim_entity.py (same-entity vs different-entity; pooled evidence; figure annotation).
+
 
 ### 4.2.6 (2026-10-03) — Entity-scoped conflict is a bounded maximum (G06; paper Eq. 7)
 - **Change (method).** `entity_conflicts` (ground/modules/abox.py) computed Σ_D q(D|e)·1[q ≥ 0.2] over
