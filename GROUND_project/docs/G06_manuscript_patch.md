@@ -33,3 +33,20 @@
    the yes/no benchmarks unchanged within noise and trades +1.2 CHAIR_i / +2.3 AMBER-g CHAIR for +1.8 OCR-in.
 8. **Figure 8** (caption qualitative panel) and the inference-time caption ablations of Table 6 were produced under
    the summed runtime; label them "v4.2.5 runtime" or regenerate them under γ_O = 8.
+
+# G07 — additional patches (same-entity claim, METHODOLOGY 4.2.7)
+
+9. **§III-F, Eq. (14)** — keep the equation; replace the paragraph after it with: "Eq. (14) is evaluated per
+   candidate witness e_k: the evidence q(C|e_k) and the conflict conflict_t(C, e_k) always refer to the same
+   entity, and an image whose ABox contains no entity receives score zero. The spatially unbound cell fallback
+   ê(C) of §III-C is not used in the claim score. (An earlier implementation combined the image-level evidence
+   with the minimum conflict over all entities; it was replaced after the audit of Figure 7, see §IV-E.)"
+10. **§IV-E** — add: "The claim rule of Eq. (14) and its fusion coefficients were selected on development data
+    against the earlier image-level rule (pre-registered margin 0.5 pp; development accuracy 94.0 % vs 94.5 %)."
+11. **Figure 7 caption** — "Blue solid box: the witness entity e* whose evidence q(C|e*) and conflict
+    conflict_t(C, e*) enter Eq. (14). Grey dashed boxes: other entities; their conflicts with C are listed for
+    reference and are not used by the score. Rows without an entity witness state that the claim receives no
+    entity evidence." Use the regenerated `reports/figures/paper/fig_qual_pope.pdf`.
+12. **Tables 1 / 4 / 6 and §V-A, §V-M** — GROUND POPE, AMBER-d and MME/HallusionBench cells from the E55
+    `ground_gx23s` runs (Table XXX row 4; reports/manuscript_tables.txt) once landed; captions/AMBER-g/MMHal stay
+    `ground_gx23c8`. §V-M outcome counts from `E24_gx23s_pope_analysis_s0`.
