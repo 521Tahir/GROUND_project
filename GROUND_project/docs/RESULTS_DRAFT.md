@@ -689,3 +689,30 @@ effect is recovered and slightly exceeds the legacy run (OCR-in 70.2 vs 68.4; OV
 drops by 0.1. These cells replace the GROUND-X rows of Tables I, IV, V and VI in the manuscript; the inference-time
 caption ablations (Table XXVII) and the caption qualitative panel were produced under the summed runtime and are
 labelled as such until re-run.
+
+## 5.35 Same-entity existence claim (G07 / E55; METHODOLOGY v4.2.7; Table XXX row 4)
+
+Figure 7 had shown the conflict of asserting the queried concept on a *different* entity (car ⊓ tree on a tree
+entity) as the claim's conflict. Tracing the deployed claim rule (v4.1.7 "image" mode, s = ê(C) − λ_c·min_k
+conflict(C, e_k)) showed that this was not only a display problem: ê could come from the spatially unbound pooled
+cells (842 of 961 POPE claims have no ABox entity for the queried concept) and the subtracted conflict was the
+minimum over all entities, so every firing of the term combined evidence and conflict from different entities
+(20 of 961 POPE claims; 31 of 600 presence-dev questions). The paper's Eq. (14) — s∃(C) = max_k [q(C|e_k) −
+λ_c conflict_t(C,e_k)], empty-entity case 0 — is same-entity by construction and is now the deployed rule
+(`claim_mode=entity_strict`, ADR-009, selected on DEV with a pre-registered 0.5 pp margin: fused DEV accuracy 94.0%
+vs 94.5% for the image rule; the fusion coefficients were refitted on DEV at λ_c = 1). The implementation records
+the witness entity, its evidence, its conflict and the (unused) conflicts of all other entities; 961/961 E24 rows
+satisfy "conflict entity = evidence entity", with 0 cross-entity uses (`reports/G06_record_audit.json`).
+
+Test cells under the same-entity rule (`ground_gx23s`, 5 seeds; config-B cells unchanged from §5.34):
+
+| rule | POPE-rand F1 | POPE-pop F1 | POPE-adv F1 | POPE acc | MME-hal acc (3) | HallusionBench acc (3) | AMBER-d F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| backbone Qwen2.5-VL-7B | 87.0 ± 1.4 | 85.8 ± 1.5 | 86.3 ± 2.8 | 87.6 ± 0.8 | 92.5 | 66.4 | 87.4 ± 0.5 |
+| image rule, legacy conflict (v4.2.5) | 89.4 ± 1.7 | 88.2 ± 1.1 | 87.7 ± 2.3 | 89.1 ± 0.6 | 92.5 | 65.2 ± 2.0 | 87.4 ± 0.7 |
+| image rule, Eq. 7 conflict (v4.2.6) | 89.6 ± 1.8 | 88.3 ± 1.1 | 88.0 ± 2.4 | 89.3 ± 0.5 | — | — | 87.6 ± 0.5 |
+| **Eq. 14 same-entity (v4.2.7)** | 91.1 ± 1.5 | 89.5 ± 1.3 | 88.3 ± 2.2 | 90.0 ± 0.7 | 92.5 | 66.3 ± 0.1 | TBD (E55 running) |
+
+The same-entity rule improves every POPE partition over the previous rule (+1.5 / +1.2 / +0.3 F1, +0.7 accuracy)
+and restores HallusionBench to the backbone level; the seed-0 E24 diagnostic now corrects 48 backbone answers and
+breaks 15 (image rule: 32 / 6). MME-hal is identical for every configuration (92.5).
