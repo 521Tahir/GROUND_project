@@ -168,40 +168,62 @@ class ClaimParser:
 
 def claim_score_detail(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],
                        lam: float = 1.0, mode: str = "image") -> Optional[dict]:
-    """Existence-claim evidence with provenance (v4.2.6). Returns None when there is no ABox.
-    Fields: score, e_hat, raw_conflict (Eq. 7, in [0,1]), claim_lambda (λ_c), weighted_conflict (= λ_c·raw),
-    entity_id and conflicting_concept of the conflict term, mode.
-    mode="image" (deployed):  s = ê(C) − λ_c · min_k conflict(C, e_k)
-    mode="entity" (E33):       s = max( max_k [q(C|e_k) − λ_c·conflict(C, e_k)], pooled(C) − λ_c·conflict(C, e*) )
+    """Existence-claim evidence with full entity provenance (v4.2.7). Returns None when there is no ABox.
+
+    Witness: e* = argmax_k q(C|e_k) over ABox entities (None when the ABox has no entities). Evidence source is
+    "entity" when the score's evidence is the witness's own q(C|e*), "pooled" when it is the spatially unbound
+    top-k-cell fallback of ê(C) (v4.1.6), which is not an entity witness.
+
+    mode="image"  (v4.1.7 deployed rule, METHODOLOGY Eq. 22): s = ê(C) − λ_c · min_k conflict(C, e_k).
+        The conflict term is the MINIMUM over all entities; it is non-zero only when every entity conflicts, and
+        the entity realising the minimum need not be the witness → `same_entity` records whether it is.
+    mode="entity" (E33): s = max( max_k [q(C|e_k) − λ_c·conflict(C, e_k)], pooled(C) − λ_c·conflict(C, e*) ).
+    mode="entity_strict" (paper Eq. 14, verbatim): s = max_k [q(C|e_k) − λ_c·conflict(C, e_k)]; 0 with no entity.
+        Evidence and conflict always come from the same entity; the pooled fallback is not used.
+    Fields: score, e_hat, raw_conflict (the conflict actually used, Eq. 7), claim_lambda, weighted_conflict,
+    entity_id (entity whose conflict is used), conflicting_concept, conflict_source, witness_entity, witness_q,
+    witness_conflict (Eq. 7 conflict ON the witness), evidence_source, same_entity (no conflict used, or the conflict
+    used is the witness's own AND the evidence is the witness's own q — pooled evidence has no entity, so any conflict
+    combined with it is cross-entity), cross_entity_conflicts ({k: raw} for every other entity — never used by the score),
+    legacy_conflict_mass, mode, reduce.
     """
     if ab is None or ab.evidence is None:
         return None
+    red = conflict_reduce_mode()
+    def raw(det): return det.legacy_mass if red == "sum" else det.raw
+    ents = list(ab.entities)
+    dets = {e.id: entity_conflict_detail(ab, cid, e.id, disj) for e in ents}
+    qs = {e.id: ab.entity_evidence(cid, e.id) for e in ents}
+    witness = max(qs, key=qs.get) if qs else None
+    i = ab.pos.get(cid); lifted = float(ab.evidence[i]) if (i is not None) else None
+    pooled = ab.e_hat(cid, default=0.0)                       # = max(lifted, top-k-cell mean)
+    evidence_source = "entity" if (witness is not None and lifted is not None and pooled <= lifted + 1e-9) else "pooled"
+    base = {"claim_lambda": lam, "witness_entity": witness, "witness_q": qs.get(witness, 0.0) if witness is not None else 0.0,
+            "witness_conflict": raw(dets[witness]) if witness is not None else 0.0, "mode": mode, "reduce": red,
+            "cross_entity_conflicts": {int(k): raw(d) for k, d in dets.items() if k != witness and raw(d) > 0}}
+    def pack(score, e_hat, k_used, src):
+        det = dets.get(k_used) if k_used is not None else None
+        rc = raw(det) if det else 0.0
+        return {**base, "score": score, "e_hat": e_hat, "raw_conflict": rc, "weighted_conflict": lam * rc,
+                "entity_id": k_used, "conflicting_concept": det.concept if det else None, "conflict_source": det.source if det else None,
+                "legacy_conflict_mass": det.legacy_mass if det else 0.0, "evidence_source": src,
+                "same_entity": (rc == 0.0) or (k_used == witness and src == "entity")}
+    if mode == "entity_strict":
+        if not ents:
+            return pack(0.0, 0.0, None, "none")
+        sc, k = max((qs[e.id] - lam * raw(dets[e.id]), e.id) for e in ents)
+        return pack(sc, qs[k], k, "entity")
     if mode == "entity":
-        cands = []
-        best_k = None
-        if ab.entities:
-            qs = [(ab.entity_evidence(cid, e.id), e.id) for e in ab.entities]
-            best_k = max(qs)[1]
-            cands += [(q - lam * entity_conflicts(ab, cid, k, disj), k) for q, k in qs]
-        pooled = ab.e_hat(cid, default=0.0)         # ≥ entity lift; includes the top-8 fallback
-        conf_star = entity_conflicts(ab, cid, best_k, disj) if best_k is not None else 0.0
-        cands.append((pooled - lam * conf_star, best_k))
-        sc, k_star = max(cands)
-        det = entity_conflict_detail(ab, cid, k_star, disj) if k_star is not None else None
-        raw = (det.legacy_mass if conflict_reduce_mode() == "sum" else det.raw) if det else 0.0
-        return {"score": sc, "e_hat": pooled, "raw_conflict": raw, "claim_lambda": lam, "weighted_conflict": lam * raw,
-                "entity_id": k_star, "conflicting_concept": det.concept if det else None, "conflict_source": det.source if det else None,
-                "legacy_conflict_mass": det.legacy_mass if det else 0.0, "mode": mode, "reduce": conflict_reduce_mode()}
-    e_hat = ab.e_hat(cid, default=0.0)
-    if ab.entities:
-        vals = [(entity_conflicts(ab, cid, e.id, disj), e.id) for e in ab.entities]
-        e_o, k_star = min(vals)
-        det = entity_conflict_detail(ab, cid, k_star, disj)
+        cands = [(qs[e.id] - lam * raw(dets[e.id]), e.id, "entity") for e in ents]
+        cands.append((pooled - lam * (raw(dets[witness]) if witness is not None else 0.0), witness, "pooled" if evidence_source == "pooled" else "entity"))
+        sc, k, src = max(cands)
+        return pack(sc, qs[k] if (src == "entity" and k is not None) else pooled, k, src)
+    # mode == "image" (deployed)
+    if ents:
+        e_o, k_min = min((raw(dets[e.id]), e.id) for e in ents)
     else:
-        e_o, k_star, det = 0.0, None, None
-    return {"score": e_hat - lam * e_o, "e_hat": e_hat, "raw_conflict": e_o, "claim_lambda": lam, "weighted_conflict": lam * e_o,
-            "entity_id": k_star, "conflicting_concept": det.concept if det else None, "conflict_source": det.source if det else None,
-            "legacy_conflict_mass": det.legacy_mass if det else 0.0, "mode": mode, "reduce": conflict_reduce_mode()}
+        e_o, k_min = 0.0, None
+    return pack(pooled - lam * e_o, pooled, k_min if e_o > 0 else None, evidence_source)
 
 
 def claim_score(ab: Optional[ImageABox], cid: int, disj: Dict[int, Set[int]],

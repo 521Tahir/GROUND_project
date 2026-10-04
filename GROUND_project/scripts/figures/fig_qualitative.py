@@ -25,26 +25,47 @@ def pope_rows():
     import datasets as hf; ds = hf.load_dataset("lmms-lab/POPE", split="test")
     return rows, ds
 
+def conflict_lines(r):
+    """Figure-7 lines for the claim's evidence/conflict provenance (G07): the witness entity and ITS conflict; conflicts of
+    other entities are shown as 'different entity — not used'. Legacy records (no witness fields) are labelled as such."""
+    q = r["concept"]; out = []
+    if "claim_witness_entity" not in r:
+        if r.get("disjoint_conflicts"):
+            c = max(r["disjoint_conflicts"], key=lambda z: z.get("raw_conflict", z["conflict"]))
+            out.append(("conflict", f"LEGACY record: {q} ⊓ {c['entity']} ⊑ ⊥ mass {c['conflict']:.2f} (entity provenance not recorded)", S.DIV_NEG))
+        return out
+    w = r.get("claim_witness_entity"); ents = r.get("entities", [])
+    src = r.get("claim_evidence_source")
+    if w is None:
+        out.append(("support", "no ABox entity; evidence ê from pooled cells (spatially unbound) — conflict term n/a (0)", S.INK2))
+    else:
+        wname = ents[w]["concept"] if w < len(ents) else "?"
+        out.append(("support", f"witness e{w} ({wname}): q({q}|e{w}) = {r['claim_witness_q']:.2f}" + ("" if src == "entity" else f"; ê from pooled cells {r.get('e_hat', float('nan')):.2f}"), S.GROUND))
+        out.append(("conflict", f"same entity e{w}: conflict({q}, e{w}) = {r['claim_witness_conflict']:.2f}" + (" → λ_c·min_k = %.2f used" % r["claim_weighted_conflict"] if r.get("claim_raw_conflict") else " (λ_c·min_k conflict = 0.00)"), S.DIV_NEG if r.get("claim_witness_conflict") else S.INK2))
+    others = [c for c in r.get("disjoint_conflicts", []) if not c.get("is_witness")]
+    if others:
+        c = max(others, key=lambda z: z["raw_conflict"])
+        out.append(("other", f"different entity e{c['entity_id']} ({c['entity']}): {q} ⊓ {c['conflicting_concept']} = {c['raw_conflict']:.2f} — not used", S.MUTED))
+    if r.get("claim_same_entity") is False:
+        out.append(("note", "deployed min-over-entities term fired from a non-witness entity (cross-entity; see ADR-009)", S.DIV_NEG))
+    return out
+
+
 def draw_pope(ax_img, ax_txt, r, ds, tag):
     img = ds[int(r["id"].split("/")[1])]["image"].convert("RGB"); W, H = img.size; ax_img.imshow(img); ax_img.axis("off")
-    q = r["concept"]; conflicts = {c["entity"] for c in r.get("disjoint_conflicts", [])[:3]}
-    for e in r["entities"]:
-        if e["concept"] == q or e["concept"] in conflicts:
-            x0, y0, x1, y1 = e["bbox"]; colr = S.GROUND if e["concept"] == q else S.DIV_NEG
-            ax_img.add_patch(Rectangle((x0 * W, y0 * H), (x1 - x0) * W, (y1 - y0) * H, fill=False, edgecolor=colr, lw=1.2))
-            ax_img.annotate(f"{e['concept']} {e['prob']:.2f}", (x0 * W, y0 * H), xytext=(1, -1), textcoords="offset points", fontsize=5.8, color="white", va="top", bbox=dict(boxstyle="square,pad=0.12", fc=colr, ec="none"))
+    q = r["concept"]; w = r.get("claim_witness_entity"); conf_ids = {c["entity_id"] for c in r.get("disjoint_conflicts", []) if "entity_id" in c}
+    for k, e in enumerate(r["entities"]):
+        if k == w or e["concept"] == q or k in conf_ids:
+            x0, y0, x1, y1 = e["bbox"]; is_w = (k == w) or (e["concept"] == q and w is None)
+            colr = S.GROUND if is_w else S.MUTED; ls = "-" if is_w else "--"
+            ax_img.add_patch(Rectangle((x0 * W, y0 * H), (x1 - x0) * W, (y1 - y0) * H, fill=False, edgecolor=colr, lw=1.3 if is_w else 0.8, ls=ls))
+            ax_img.annotate(f"e{k} {e['concept']} {e['prob']:.2f}", (x0 * W, y0 * H), xytext=(1, -1), textcoords="offset points", fontsize=5.6, color="white", va="top", bbox=dict(boxstyle="square,pad=0.12", fc=colr, ec="none", alpha=0.9))
     ok_g = (r["ground_rerun"].lower().startswith("y")) == r["gold"]; ok_b = (r["backbone"].lower().startswith("y")) == r["gold"]
     ax_img.set_title(f"{tag} · “{q}?”", fontsize=7.8, loc="left", pad=3)
     ax_txt.axis("off"); anc = ", ".join(r["ancestors"][:3]) if r.get("ancestors") else "–"
     lines = [("gold", "yes" if r["gold"] else "no", S.INK), ("backbone", r["backbone"].lower() + (" ✓" if ok_b else " ✗"), S.BACKBONE), ("GROUND-X", r["ground_rerun"].lower() + (" ✓" if ok_g else " ✗"), S.GROUND),
              ("claim", f"∃e. {q}(e)", S.INK2), ("T-Box", f"{q} ⊑ {anc}", S.INK2), ("evidence ê", f"{r['e_hat']:.2f}  (LM margin m = {r['m']:+.2f})", S.INK2), ("P(yes)", f"{r['p_yes']:.2f}", S.INK2)]
-    if r.get("disjoint_conflicts"):
-        c = max(r["disjoint_conflicts"], key=lambda z: z.get("raw_conflict", z["conflict"]))
-        if "raw_conflict" in c:     # v4.2.6 records: Eq. (7) raw conflict ∈ [0,1] with the maximising disjoint concept
-            lines.append(("conflict", f"{q} ⊓ {c['conflicting_concept']} ⊑ ⊥ on e{c['entity_id']} ({c['entity']}): raw {c['raw_conflict']:.2f}", S.DIV_NEG))
-            if r.get("claim_lambda") is not None: lines.append(("claim term", f"λ_c·min_k conflict = {r['claim_lambda']:.1f}×{r['claim_raw_conflict']:.2f} = {r['claim_weighted_conflict']:.2f}", S.DIV_NEG))
-        else:                       # legacy (v≤4.2.5) records: summed evidence mass, NOT Eq. (7)
-            lines.append(("conflict", f"{q} ⊓ {c['entity']} ⊑ ⊥ LEGACY summed mass {c['conflict']:.2f}", S.DIV_NEG))
+    lines += conflict_lines(r)
     for k, (lab, val, colr) in enumerate(lines):
         ax_txt.text(0.0, 1.0 - 0.115 * k, f"{lab}:", fontsize=6.4, color=S.INK2, va="top", transform=ax_txt.transAxes)
         ax_txt.text(0.34, 1.0 - 0.115 * k, textwrap.shorten(val, 50), fontsize=6.4, color=colr, va="top", transform=ax_txt.transAxes, fontweight="bold" if lab in ("backbone", "GROUND-X") else "normal")
@@ -58,7 +79,7 @@ def fig_qual_pope():
         rr, cc = (k // 4) * 2, k % 4; draw_pope(fig.add_subplot(gs[rr, cc]), fig.add_subplot(gs[rr + 1, cc]), r, ds, tag)
     n = {o: len(v) for o, v in by.items()}; n["both_right"] = len(rows) - sum(n.values())
     fig.suptitle(f"POPE qualitative cases ({E24_DIR.name}, seed 0, n={len(rows)}): GROUND-X corrects the backbone on {n['fixed']} questions, breaks {n['broken']}, both wrong on {n['both_wrong']}, both right on {n['both_right']}.\n"
-                 "Boxes: ABox entities of the queried concept (blue) and of disjoint conflicting entities (red). conflict = Eq. (7) raw score ∈ [0, 1] on the named entity (maximising disjoint concept D); λ_c·min_k conflict is the claim-fusion term (Eq. 14).", x=0.01, ha="left", fontsize=7.8, fontweight="bold")
+                 "Blue solid box: witness entity e* (argmax q(C|e)); support and conflict are read on e* only. Grey dashed boxes: other entities whose conflict with C is shown for reference and NOT used.", x=0.01, ha="left", fontsize=7.8, fontweight="bold")
     return S.save(fig, "fig_qual_pope")
 
 def fig_qual_captions():

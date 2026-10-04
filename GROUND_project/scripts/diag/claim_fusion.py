@@ -14,6 +14,7 @@ sys.path.insert(0, os.environ["GROUND_ROOT"])
 from ground.models.ground_vlm import GroundEval
 from ground.eval.datasets import load_benchmark
 from ground.modules.scrd import claim_score
+from ground.modules.abox import entity_conflicts
 
 ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--n", type=int, default=600)
 ap.add_argument("--out", default=None); ap.add_argument("--device", default="cuda:0")
@@ -52,16 +53,16 @@ for k, r in enumerate(recs):
     finally:
         gm.generate = orig
     ab = gm._ctx.get("abox")
-    _mode = os.environ.get("GROUND_CLAIM_MODE", "image")            # E33: entity-coherent score
-    e = claim_score(ab, cids[-1], gm._disj_d, 0.0, mode=_mode) if ab is not None else None
-    from ground.modules.abox import entity_conflicts
-    if _mode == "entity" and ab is not None and ab.entities:
-        # conflict of the entity that carries the evidence (same entity as the score)
-        k_ent = max(ab.entities, key=lambda x: ab.entity_evidence(cids[-1], x.id)).id   # (do not shadow the loop index)
-        conf = entity_conflicts(ab, cids[-1], k_ent, gm._disj_d)
-    else:
-        conf = (min(entity_conflicts(ab, cids[-1], x.id, gm._disj_d) for x in ab.entities) if (ab is not None and ab.entities) else 0.0)
-    rows.append({"m": g.m, "e": e if e is not None else 0.0, "conflict": conf, "gold": int(bool(r["gold"])), "ans": ans})
+    _mode = os.environ.get("GROUND_CLAIM_MODE", "image")            # image (deployed) | entity (E33) | entity_strict (paper Eq. 14)
+    from ground.modules.scrd import claim_score_detail
+    cd = claim_score_detail(ab, cids[-1], gm._disj_d, 0.0, mode=_mode) if ab is not None else None
+    # evidence and the conflict that the mode would combine with it (λ enters below in the λ grid)
+    e = cd["e_hat"] if cd else None; conf = cd["raw_conflict"] if cd else 0.0
+    if _mode == "image" and cd and cd["witness_entity"] is not None:
+        conf = min(entity_conflicts(ab, cids[-1], x.id, gm._disj_d) for x in ab.entities)
+    if _mode == "entity_strict" and cd:
+        e = cd["e_hat"]; conf = cd["witness_conflict"]           # same entity by construction
+    rows.append({"m": g.m, "e": e if e is not None else 0.0, "conflict": conf, "gold": int(bool(r["gold"])), "ans": ans, "witness": (cd or {}).get("witness_entity"), "evidence_source": (cd or {}).get("evidence_source"), "same_entity": (cd or {}).get("same_entity")})
     if k % 100 == 0: print(f"  {k}/{len(recs)} {time.time()-t0:.0f}s", flush=True)
 y = torch.tensor([r["gold"] for r in rows], dtype=torch.float)
 LAMBDAS = (0.0, 0.5, 1.0)
@@ -79,7 +80,8 @@ def f1(pred, g):
     return 2 * tp / max(2 * tp + fp + fn, 1)
 n = len(rows); idx = torch.randperm(n, generator=torch.Generator().manual_seed(0)); folds = [idx[: n // 2], idx[n // 2:]]
 res = {"n": n, "lm_only": {}, "fused": {}, "evidence_only": {}, "fused_by_lambda": {},
-       "n_with_conflict": int(sum(1 for r in rows if r["conflict"] > 0))}
+       "n_with_conflict": int(sum(1 for r in rows if r["conflict"] > 0)), "mode": os.environ.get("GROUND_CLAIM_MODE", "image"),
+       "n_evidence_from_entity": int(sum(1 for r in rows if r.get("evidence_source") == "entity")), "n_cross_entity_conflict_used": int(sum(1 for r in rows if r["conflict"] > 0 and r.get("same_entity") is False))}
 for l in LAMBDAS:
     Xl = X_by_lam[l]; af = 0.0; ff = 0.0
     for tr, te in ((folds[0], folds[1]), (folds[1], folds[0])):

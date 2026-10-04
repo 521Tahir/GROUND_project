@@ -96,12 +96,16 @@ for i, r in enumerate(recs):
         cd = gm._ctx.get("claim_detail") or {}
         row["claim_lambda"] = cd.get("claim_lambda"); row["claim_raw_conflict"] = cd.get("raw_conflict")
         row["claim_weighted_conflict"] = cd.get("weighted_conflict"); row["claim_conflict_entity"] = cd.get("entity_id")
-        row["conflict_reduce"] = cd.get("reduce")
+        row["conflict_reduce"] = cd.get("reduce"); row["claim_mode"] = cd.get("mode")
+        # v4.2.7 (G07): witness provenance — support and conflict must refer to the same entity
+        row["claim_witness_entity"] = cd.get("witness_entity"); row["claim_witness_q"] = cd.get("witness_q")
+        row["claim_witness_conflict"] = cd.get("witness_conflict"); row["claim_evidence_source"] = cd.get("evidence_source")
+        row["claim_same_entity"] = cd.get("same_entity"); row["claim_cross_entity_conflicts"] = cd.get("cross_entity_conflicts")
         dets = [(e, entity_conflict_detail(ab, c, e.id, gm._disj_d)) for e in (ab.entities if ab else [])]
         row["disjoint_conflicts"] = [
             {"entity": names[e.concept], "entity_id": e.id, "raw_conflict": round(d.raw, 3), "conflict": round(d.raw, 3),
              "conflicting_concept": names[d.concept] if d.concept is not None else None, "source": d.source,
-             "legacy_conflict_mass": round(d.legacy_mass, 3), "n_terms": d.n_terms}
+             "legacy_conflict_mass": round(d.legacy_mass, 3), "n_terms": d.n_terms, "is_witness": e.id == cd.get("witness_entity")}
             for e, d in dets if d.raw > 0]
     else:
         pol, regs = gm._claims.abn_claim(q)
