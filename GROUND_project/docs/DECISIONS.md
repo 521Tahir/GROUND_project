@@ -205,3 +205,21 @@ OCR-in / OVC / CHAIR on DEV):
 (unchanged from A) and `gx23c_frozen_config_B.env` (= A + GROUND_SCRD=0.3,2,8). Test cells: `ground_gx23c` (γ_O=1,
 deployed-weights corrected run) and `ground_gx23c8` (DEV re-selected), both reported in Table XXX. Test data were not
 used for the selection.
+
+## ADR-009 (2026-10-04) — Same-entity support and conflict in the existence claim (G07)
+
+Finding: the deployed claim rule (v4.1.7 "image" mode, METHODOLOGY Eq. 22) is s = ê(C) − λ_c·min_k conflict(C, e_k).
+ê(C) may come from the spatially unbound top-k-cell fallback (in 842 of 961 POPE claims of E24 the queried
+concept has no ABox entity) and the minimum runs over ALL entities, so the term that is subtracted can be the
+conflict of an entity that is not the witness. The paper's Eq. (14), s∃(C) = max_k [q(C|e_k) − λ_c conflict_t(C,e_k)]
+with the empty-entity case 0, is same-entity by construction; and Figure 7 displayed per-entity conflicts of
+non-witness entities (car ⊓ tree on a tree entity) as if they were the claim's conflict term.
+
+Pre-registered decision rule (before any DEV run): the three rules — image (deployed), entity (E33: same entity +
+pooled fallback), entity_strict (Eq. 14 verbatim) — are fitted and 2-fold cross-validated on the 600 presence-dev
+questions with the corrected Eq. 7 conflict (`scripts/diag/claim_fusion.py`, λ_c ∈ {0, 0.5, 1}). The same-entity
+rule `entity_strict` is adopted as the deployed claim rule unless its fused DEV accuracy is more than 0.5 pp below
+the deployed rule at the best λ_c; otherwise `entity` is adopted under the same criterion; otherwise the deployed
+rule is kept and the paper's Eq. (14) is rewritten to the rule actually deployed. In every case the regenerated
+Figure 7 shows the witness entity, its own conflict, and marks conflicts of other entities as not used. Test data
+are not consulted for the choice.
