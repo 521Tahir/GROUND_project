@@ -1,0 +1,55 @@
+# G08 — "Removing claim fusion changes open-caption CHAIR_s" (Table 6)
+
+**Status: PARTIALLY RESOLVED** (the inconsistency is explained and the branch is verified inert on caption prompts
+from the saved predictions; the activation diagnostic and the re-run of the ablation under the current deployed
+configuration are running).
+
+## 1. Is the ablation retrained or inference-only?
+
+Inference-only. The "w/o claim fusion" cells (`E21_ground_gx23_nofusion_*`, seeds 0–2) were produced from the same
+Stage-2 checkpoints as the full model (`gx23_s0..2`) with the deployed inference environment minus the single
+variable `GROUND_FUSION` (the logistic fusion coefficients); `GROUND_CLAIM=0,1,0.5` (α = 0: no additive shift) and
+every other setting (ABox, grounding dir, POES η = 0, S-CRD for captions) were unchanged. Launch commands are in the
+queue records (`ABnofu*`); no training job exists for this variant.
+
+## 2. Why Table 6 shows a large CHAIR_s change
+
+The manuscript's Table 6 compares the full-model row carrying the **stale legacy numbers** (CHAIR_s 24.4, GQA 61.4
+— they belong to an older random-router draft, see the G0x list) with ablation cells from the current runs (CHAIR_s
+32.7 ± 2.5, GQA 59.8 ± 1.5, seeds 0–2). On the current runs, matched seed by seed:
+
+| metric (seeds 0–2) | full | w/o claim fusion | Δ |
+|---|---:|---:|---:|
+| POPE-adv F1 | 86.88 | 85.70 | −1.18 |
+| POPE accuracy | 89.03 | 87.53 | −1.50 |
+| AMBER-d F1 | 87.03 | 87.17 | +0.13 |
+| CHAIR_s | 32.73 | 32.73 | **0.00** |
+| CHAIR_i | 16.98 | 16.98 | **0.00** |
+| GQA accuracy | 59.83 | 59.83 | 0.00 |
+| MMMU accuracy | 52.93 | 52.89 | −0.04 |
+| CCR_assert | 1.70 | 1.70 | 0.00 |
+
+The 500 captions of each seed are **byte-identical** between the two runs (`scripts/diag/cmp_preds.py`: 0 of 500
+differ for seeds 0, 1 and 2), so the claim branch does not touch open-ended captioning; the apparent 24.4 → 32.7
+jump is entirely the stale full-model cell (5-seed current mean 32.4; 3-seed mean 32.7, identical to the ablation).
+On POPE the branch is active: 37 / 42 / 26 parsed yes/no answers flip per seed (the raw-string difference of
+~42 % is capitalisation, "Yes" vs "yes").
+
+## 3. Branch activation on caption prompts
+
+- By construction: the fusion processor is attached only when `ClaimParser.is_yesno(prompt)` and
+  `ClaimParser.concepts(prompt)` both hold (ground/models/ground_vlm.py); the caption prompt
+  "Please describe this image in detail." satisfies neither. `tests/test_claim_branch_prompts.py` asserts this for
+  the caption prompt and six other open-ended instructions, and that bare existence questions do trigger it.
+- Instrumentation: `GroundVLM.claim_stats` now counts, per generate(), yes/no prompts, parsed existence claims,
+  fusion processors attached and fusion probabilities actually computed. `scripts/diag/claim_branch_activation.py`
+  runs 50 caption prompts, 50 presence-dev questions and 50 GQA-dev questions through the deployed model and writes
+  the counts (`G08/claim_branch_activation_gx23s`, running).
+
+## 4. Isolating the branch without changing unrelated settings (current configuration)
+
+The legacy ablation predates G06/G07. Under the deployed v4.2.7 configuration the same single-variable ablation
+(`gx23s_frozen_config_A.env` minus `GROUND_FUSION`, nothing else) is being re-run as `ground_gx23s_nofusion`
+(E56: POPE, GQA, MMMU, AMBER-d × seeds 0–2) together with the missing full-model GQA / MMMU cells under v4.2.7
+(E55). Captions are not re-run: they do not depend on the claim branch (identical outputs above), so the Table 6
+caption cell of this row is "= full" by construction, as the S-CRD row already states.
