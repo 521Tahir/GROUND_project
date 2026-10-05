@@ -813,7 +813,6 @@ class GroundQwen(nn.Module):
         self.set_batch_context(batch["input_ids"])
         return self.backbone(**batch)
 
-    @torch.no_grad()
     @property
     def claim_stats(self):
         """G08 — claim-branch activation counters (diagnostic): generations, yesno_prompts, existence_claims_parsed,
@@ -827,6 +826,7 @@ class GroundQwen(nn.Module):
     def reset_claim_stats(self):
         self._claim_stats = None
 
+    @torch.no_grad()
     def generate(self, max_new_tokens: int = 32, **inputs):
         self.set_batch_context(inputs["input_ids"])
         lp = None
