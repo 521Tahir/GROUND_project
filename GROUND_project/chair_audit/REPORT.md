@@ -75,6 +75,13 @@ Both marginals equal the recomputed seed-0 CHAIR_s exactly; all other seeds are 
   prefixes of each predictions file are in chair_audit.json)
 - Figure 8 regenerated: `reports/figures/paper/fig_qual_captions.pdf`
 
+## Evaluator version
+`ground/eval/chair.py` last changed 2026-09-18 (commit 01d14d9, before every run audited here); the caption harness
+`ground/eval/captions.py` last changed 2026-09-30 (55663ee, a baseline-dispatch addition that does not touch scoring).
+The stored metrics of all 20 runs equal a fresh recomputation with the current scorer, so no evaluator drift exists.
+The OPERA caption cells carry a `*` in the rendered tables: OPERA's beam/retrospection decoding produces shorter
+captions (fewer object mentions), which the paper should state next to its CHAIR values.
+
 ## Supporting checks
 - 20/20 runs: stored CHAIR_s/CHAIR_i == frozen-scorer recomputation (exact).
 - 15/15 backbone↔GROUND pairs: identical id order, identical gold sets, 500 unique ids, sum of transitions = 500,

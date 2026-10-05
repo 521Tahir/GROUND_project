@@ -106,8 +106,8 @@ def fig_qual_captions():
         at.text(0, 0.52, "GROUND-X" + (f"  — hallucinated: {', '.join(sorted(hg))}" if hg else "  — no hallucinated object"), fontsize=6.8, color=S.GROUND, fontweight="bold", va="top", transform=at.transAxes)
         at.text(0, 0.46, textwrap.fill(snippet(g[i]["caption"], hg), 66), fontsize=6.1, color=S.INK, va="top", transform=at.transAxes, linespacing=1.15)
         at.text(0, 0.0, "gold COCO objects: " + ", ".join(sorted(set(g[i]["gold_objects"]))), fontsize=6.0, color=S.INK2, va="bottom", transform=at.transAxes)
-    fig.suptitle(f"Caption qualitative cases ({cap_run.split('/')[-1]} vs backbone; CHAIR object sets, 500 COCO test images, seed 0): GROUND-X removes every backbone-hallucinated object on {len(fixed)} images, "
-                 f"introduces one on {len(broken)}, both hallucinate on {both}, neither on {none}.", x=0.01, ha="left", fontsize=8, fontweight="bold")
+    fig.suptitle(f"Caption qualitative cases ({cap_run.split('/')[-1]} vs backbone; CHAIR object sets, 500 COCO test images, seed 0).\n"
+                 f"GROUND-X removes every backbone-hallucinated object on {len(fixed)} images, introduces one on {len(broken)}, both hallucinate on {both}, neither on {none}.", x=0.01, ha="left", fontsize=8, fontweight="bold")
     return S.save(fig, "fig_qual_captions")
 
 if __name__ == "__main__":
