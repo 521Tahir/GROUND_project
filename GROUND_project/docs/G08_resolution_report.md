@@ -43,8 +43,17 @@ On POPE the branch is active: 37 / 42 / 26 parsed yes/no answers flip per seed (
   the caption prompt and six other open-ended instructions, and that bare existence questions do trigger it.
 - Instrumentation: `GroundVLM.claim_stats` now counts, per generate(), yes/no prompts, parsed existence claims,
   fusion processors attached and fusion probabilities actually computed. `scripts/diag/claim_branch_activation.py`
-  runs 50 caption prompts, 50 presence-dev questions and 50 GQA-dev questions through the deployed model and writes
-  the counts (`G08/claim_branch_activation_gx23s`, running).
+  runs 50 caption prompts, 50 presence-dev questions and 50 GQA-dev questions through the deployed model
+  (`G08/claim_branch_activation_gx23s`):
+
+| prompt family (n = 50) | yes/no prompts | existence claims parsed | fusion attached | fusion fired |
+|---|---:|---:|---:|---:|
+| caption prompt ("Please describe this image in detail.") | 0 | 0 | 0 | 0 |
+| presence-dev yes/no questions | 50 | 50 | 50 | 50 |
+| GQA-dev questions | 6 | 1 | 1 | 1 |
+
+  The branch never activates on caption prompts; on GQA it activates only for the rare bare existence question
+  (1 of 50), which is why GQA moves by 0.00 (legacy pair) when fusion is removed.
 
 ## 4. Isolating the branch without changing unrelated settings (current configuration)
 
