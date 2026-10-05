@@ -62,3 +62,8 @@ The legacy ablation predates G06/G07. Under the deployed v4.2.7 configuration th
 (E56: POPE, GQA, MMMU, AMBER-d × seeds 0–2) together with the missing full-model GQA / MMMU cells under v4.2.7
 (E55). Captions are not re-run: they do not depend on the claim branch (identical outputs above), so the Table 6
 caption cell of this row is "= full" by construction, as the S-CRD row already states.
+
+Isolation check: the LM-only path is byte-identical across environments — the legacy `ground_gx23_nofusion` and the
+v4.2.7 `ground_gx23s_nofusion` POPE runs (seed 0) differ in 0 of 1000 answers (acc 86.5, adv-F1 82.4 in both), i.e.
+removing `GROUND_FUSION` removes exactly the claim branch and nothing else that changed between G06/G07 affects the
+no-fusion path.
