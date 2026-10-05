@@ -881,7 +881,8 @@ class GroundQwen(nn.Module):
                             out = s_.inner(ids, scores)
                             p_ = getattr(s_.inner, "p", None)
                             if p_ is not None:
-                                if "claim_p" not in gm._ctx: gm.claim_stats["fusion_fired"] += 1
+                                if not getattr(s_, "_fired", False):
+                                    s_._fired = True; gm.claim_stats["fusion_fired"] += 1   # G08: once per generation
                                 gm._ctx["claim_p"] = p_; gm._ctx["claim_m"] = s_.inner.m
                             return out
                     procs.insert(0, _LazyFused())        # reads the raw LM margin (fit-time semantics)
