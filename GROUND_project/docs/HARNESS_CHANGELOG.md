@@ -321,3 +321,10 @@ so every ontology-using method sees the same domain knowledge. Unset → unchang
 - The per-record try/except in ground/eval/harness.py counted failures silently; the first three are
   now printed with the exception type and the first traceback. Scoring is unchanged (empty prediction,
   R6 abort after 50 failures). Reason: two LLaVA GQA re-runs aborted with 50 failures and no cause.
+
+## 2026-10-05 — E57 verification-coverage diagnostics in ground/eval/certify.py (additive)
+Per-generation fields `n_assertions, n_linked, eligible, local_pass, symbolic_consistent, joint_pass` and metrics
+`e57_c_ext, e57_c_link, e57_c_elig, e57_p_local, e57_p_joint_given_elig, e57_p_joint_all, e57_counts` were added
+for the manuscript's verification-and-coverage table (C_ext, C_link, C_elig, P_local, P_joint|elig, P_joint,all).
+No existing metric (ccr, ccr_assertion, e32_*) changed; added after the deployed scores were known, purely to
+report coverage. Applies to every method the certificate is run on (GROUND only; baselines have no certificate).

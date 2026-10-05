@@ -87,6 +87,7 @@ def main():
            "mentions": 0, "certified_assertions": 0}
     zf = zipfile.ZipFile(DATA / "coco" / "val2014.zip")
     flags, step_rates, per_assert = [], [], []
+    cov = {"n_resp": 0, "n_ext_nonempty": 0, "n_assert": 0, "n_assert_linked": 0, "n_elig": 0, "n_local_pass": 0, "n_joint": 0, "n_joint_elig": 0, "n_symbolic_fail": 0}
     with open(out_dir / "predictions.jsonl", "w") as f:
         for i, a in enumerate(ann):
             img = Image.open(io.BytesIO(
@@ -111,6 +112,21 @@ def main():
                     ok = False
                 per_step.append(bool(ok))
             certified = bool(per_step) and all(per_step)
+            # E57 (2026-10-05, additive): verification-coverage diagnostics per generation (Eq. 16/17 of the paper).
+            # extracted = completed assertions (cert_pairs); linked = assertion carries an entity scope (mid not None);
+            # eligible c_Y = nonempty AND every assertion linked; joint = eligible AND all local checks pass AND the
+            # accumulated per-entity assertion sets are jointly satisfiable under the T-Box (pairwise oracle on ALL
+            # assertions of each entity, not only the certified ones).
+            n_ext = len(pairs); n_linked = sum(1 for pr in pairs if len(pr) > 3 and pr[3] is not None)
+            eligible = n_ext > 0 and n_linked == n_ext
+            all_groups = {}
+            for pr in pairs:
+                all_groups.setdefault(pr[3] if len(pr) > 3 else None, []).append(int(pr[1]))
+            symbolic_ok = all(entity_consistent(c) for m_, c in all_groups.items() if m_ is not None)
+            joint = bool(eligible and certified and symbolic_ok)
+            cov["n_resp"] += 1; cov["n_ext_nonempty"] += int(n_ext > 0); cov["n_assert"] += n_ext; cov["n_assert_linked"] += n_linked
+            cov["n_elig"] += int(eligible); cov["n_local_pass"] += sum(per_step); cov["n_joint"] += int(joint)
+            cov["n_joint_elig"] += int(joint and eligible); cov["n_symbolic_fail"] += int(not symbolic_ok)
             # E32 accumulated entity-level check on the locally certified assertions
             groups = {}
             for pr, ok in zip(pairs, per_step):
@@ -142,7 +158,9 @@ def main():
             f.write(json.dumps({
                 "image_id": a["image_id"], "caption": cap,
                 "n_steps": len(per_step), "certified": certified,
-                "step_pass_rate": step_rates[-1]},
+                "step_pass_rate": step_rates[-1],
+                "n_assertions": n_ext, "n_linked": n_linked, "eligible": eligible, "local_pass": int(sum(per_step)),
+                "symbolic_consistent": symbolic_ok, "joint_pass": joint},
                 ensure_ascii=False) + "\n")
             if (i + 1) % 25 == 0:
                 print(f"  {i+1}/{len(ann)} ({time.time()-t0:.0f}s) "
@@ -160,6 +178,11 @@ def main():
                "e32_n_checkable_certified": e32["cert_checkable"], "e32_n_checkable_uncertified": e32["uncert_checkable"],
                "e32_certificate_coverage_of_mentions": e32["certified_assertions"] / max(e32["mentions"], 1),
                "e32_roles_certified": False,
+               # E57 verification-coverage diagnostics (additive; see HARNESS_CHANGELOG 2026-10-05)
+               "e57_c_ext": cov["n_ext_nonempty"] / max(cov["n_resp"], 1), "e57_c_link": cov["n_assert_linked"] / max(cov["n_assert"], 1),
+               "e57_c_elig": cov["n_elig"] / max(cov["n_resp"], 1), "e57_p_local": cov["n_local_pass"] / max(cov["n_assert"], 1),
+               "e57_p_joint_given_elig": (cov["n_joint_elig"] / cov["n_elig"]) if cov["n_elig"] else None, "e57_p_joint_all": cov["n_joint"] / max(cov["n_resp"], 1),
+               "e57_counts": cov,
                "n_assertions": sum(len(p) for p in per_assert),
                "mean_step_pass_rate": sum(step_rates) / max(len(step_rates), 1),
                "margin": args.margin, "tau_evidence": args.tau_evidence, "n": len(ann)}
