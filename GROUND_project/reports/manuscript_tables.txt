@@ -516,3 +516,11 @@ GROUND-X v2.3 (Eq. 7 max, γ_O=1)      88.0±2.4(5)    89.3±0.5(5)    33.7±2.0
 GROUND-X v2.3 (Eq. 7 max, γ_O=8 DEV-sel.)    88.0±2.4(5)    89.3±0.5(5)    32.8±1.7(5)    17.8±0.9(5)    70.2±2.2(5)     0.4±0.1(5)    87.6±0.5(5)     9.2±2.1(5)     3.9±0.1(5)     1.9±0.6(5)
 GROUND-X v2.3 (+ same-entity claim, v4.2.7)    88.3±2.2(5)    90.0±0.7(5)    32.8±1.7(5)    17.8±0.9(5)    70.2±2.2(5)     0.4±0.1(5)    87.1±0.6(5)     9.2±2.1(5)     3.9±0.1(5)     1.9±0.6(5)
 
+====================================================================================================
+TABLE XXXI. G08 — claim-fusion ablation isolated under the deployed v4.2.7 configuration (E55/E56; seeds 0–2 unless stated). Inference-only: same checkpoints, same frozen environment, only GROUND_FUSION removed. Captions do not use the claim branch (byte-identical outputs, G08 report), so CHAIR cells are the full-model cells by construction.
+Configuration                                  POPE acc    POPE-adv F1     AMBER-d F1      CHAIR_s ↓            GQA           MMMU
+----------------------------------------------------------------------------------------------------------------------------------
+GROUND-X v2.3 (v4.2.7, deployed)            90.0±0.7(5)    88.3±2.2(5)    87.1±0.6(5)    32.8±1.7(5)    58.2±0.0(1)            TBD
+  w/o claim fusion (LM-only yes/no)         86.5±0.0(1)    82.4±0.0(1)            TBD         = full    58.2±0.0(1)    53.4±0.0(1)
+  (legacy v4.2.5 pair, matched seeds 0–2: POPE-adv 86.9 → 85.7, POPE acc 89.0 → 87.5, CHAIR_s 32.7 → 32.7 (identical captions), GQA 59.8 → 59.8, MMMU 52.9 → 52.9, AMBER-d 87.0 → 87.2; see docs/G08_resolution_report.md)
+

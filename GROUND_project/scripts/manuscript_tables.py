@@ -942,6 +942,22 @@ def table_xxx():
         print(f"{label:34s}" + "".join(f"{fmt(pick(b), b, k, sc):>15s}" for b, k, _, sc in cols))
 
 
+def table_xxxi():
+    print("TABLE XXXI. G08 — claim-fusion ablation isolated under the deployed v4.2.7 configuration (E55/E56; seeds 0–2 unless stated). "
+          "Inference-only: same checkpoints, same frozen environment, only GROUND_FUSION removed. Captions do not use the claim branch "
+          "(byte-identical outputs, G08 report), so CHAIR cells are the full-model cells by construction.")
+    cols = [("pope", "accuracy", "POPE acc", 100), ("pope", "f1_adversarial", "POPE-adv F1", 100), ("amber_d", "descriminative_task_f1", "AMBER-d F1", 1),
+            ("captions", "chair_s", "CHAIR_s ↓", 100), ("gqa", "accuracy", "GQA", 100), ("mmmu", "accuracy", "MMMU", 100)]
+    hdr = f"{'Configuration':40s}" + "".join(f"{c[2]:>15s}" for c in cols); print(hdr); print("-" * len(hdr))
+    for label, key in (("GROUND-X v2.3 (v4.2.7, deployed)", "ground_gx23s"), ("  w/o claim fusion (LM-only yes/no)", "ground_gx23s_nofusion")):
+        cells_ = []
+        for b, k, _, sc in cols:
+            kk = "ground_gx23c8" if b == "captions" else key     # claim branch inert on captions: same cells for both rows
+            cells_.append(("= full" if (b == "captions" and key.endswith("nofusion")) else fmt(kk, b, k, sc)))
+        print(f"{label:40s}" + "".join(f"{c:>15s}" for c in cells_))
+    print("  (legacy v4.2.5 pair, matched seeds 0–2: POPE-adv 86.9 → 85.7, POPE acc 89.0 → 87.5, CHAIR_s 32.7 → 32.7 (identical captions), GQA 59.8 → 59.8, MMMU 52.9 → 52.9, AMBER-d 87.0 → 87.2; see docs/G08_resolution_report.md)")
+
+
 STUBS = {
     "XVI": "Human evaluation — blinded 200-item pack ready at "
            "reports/human_eval_pack/; awaits annotators.",
@@ -964,7 +980,7 @@ def main():
     sys.stdout = Tee()
 
     order = ["I", "II", "III", "IV", "V", "V-legacy", "VI", "VII", "VIII", "IX", "IX-b", "X",
-             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX"]
+             "XI", "XI-b", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX", "XXXI"]
     for t in order:
         if a.only and t != a.only:
             continue
@@ -1036,6 +1052,8 @@ def main():
             table_xxix()
         elif t == "XXX":
             table_xxx()
+        elif t == "XXXI":
+            table_xxxi()
         else:
             print(f"TABLE {t}. {STUBS[t]}")
         print()
