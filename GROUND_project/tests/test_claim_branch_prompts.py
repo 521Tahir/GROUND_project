@@ -3,7 +3,12 @@ existence questions, never on the caption prompt or other open-ended instruction
 import pytest
 from ground.modules.scrd import ClaimParser
 from ground.eval.captions import PROMPT as CAP_PROMPT
-from tests.test_scrd import _Matcher
+
+
+class _Matcher:
+    def __init__(self, names): self.names = names
+    def find(self, words):
+        return [(i, i + 1, self.names.index(w)) for i, w in enumerate(words) if w in self.names]
 
 CONCEPTS = ["dog", "cat", "car", "person", "tree", "chair", "stop sign", "image", "picture"]
 
