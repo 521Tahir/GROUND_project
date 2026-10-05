@@ -139,6 +139,10 @@ that both systems get wrong bound what better evidence could add.
 
 ## 5.10 Qualitative analysis (Fig. 10; reports/qualitative_cases.md)
 
+> G09 (2026-10-05, chair_audit/): the caption panel (Fig. 8) is regenerated from the deployed run `E54_ground_gx23c8_captions_n500_s0`
+> vs the backbone: 70 images corrected, 62 introduced, 88 both, 280 neither (marginals 31.6 % / 30.0 % = the seed-0 CHAIR_s).
+> The legacy counts 58 / 59 / 100 / 283 are seed 0 of `E19_ground_gx23` (31.6 / 31.8). No GROUND run has CHAIR_s near the
+> manuscript's 24.4; five-seed values: backbone 33.4 ± 2.1, legacy 32.4 ± 2.6, deployed 32.8 ± 1.7.
 > G06 (2026-10-03): the POPE panels are regenerated from the corrected-runtime analysis `E24/E24_gx23c_pope_analysis_s0`
 > (961 bare existence claims under the v4.2.5 parser; outcomes from the live re-run): corrected 32, broken 6, both wrong 97,
 > both right 826. Displayed conflicts are Eq. (7) raw scores in [0, 1]; the legacy "conflict mass" values were summed

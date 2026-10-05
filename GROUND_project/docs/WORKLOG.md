@@ -1388,3 +1388,12 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
 - E55 (`ground_gx23s`, 16 cells): POPE 91.1/89.5/88.3 F1, acc 90.0; AMBER-d 87.1; MME 92.5; HB 66.3. Table XXX row 4.
 - Queue: daemon restarted once with GROUND_GPUS order 8,9,5,6,7 so an exclusive job lands on an empty card first;
   two AMBER-d seeds restarted after OOM/slow co-location with the user's Ont-code jobs (not touched).
+
+## Session 2026-10-05 — G08 (claim-fusion ablation) and G09 (CHAIR audit)
+
+- G08: ablation is inference-only (GROUND_FUSION removed, nothing else); captions byte-identical with/without the
+  branch (0/500 differ × 3 seeds); branch activations 0/50 on caption prompts, 50/50 on presence questions, 1/50 on
+  GQA; LM-only path identical across legacy and v4.2.7 environments. E56 re-run under v4.2.7 running (Table XXXI).
+- G09: Table 1/7 CHAIR_s 24.4 has no run behind it (store-wide search); §V-N1 counts are E19 seed 0 (31.6/31.8).
+  chair_audit/ recomputes all 20 runs with the frozen scorer (exact match), verifies pairing and marginals; deployed
+  gx23c8: 32.8 ± 1.7 (CHAIR_i 17.8 ± 0.9); Figure 8 regenerated from gx23c8 seed 0 (70/62/88/280).

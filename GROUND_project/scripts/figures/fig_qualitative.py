@@ -83,7 +83,8 @@ def fig_qual_pope():
     return S.save(fig, "fig_qual_pope")
 
 def fig_qual_captions():
-    g = {json.loads(l)["image_id"]: json.loads(l) for l in open(R / "E19" / "E19_ground_gx23_captions_n500_s0" / "predictions.jsonl")}
+    cap_run = os.environ.get("CAP_RUN", "E54/E54_ground_gx23c8_captions_n500_s0")      # deployed v4.2.6/4.2.7 captions (G06); legacy: E19/E19_ground_gx23_captions_n500_s0
+    g = {json.loads(l)["image_id"]: json.loads(l) for l in open(R / cap_run / "predictions.jsonl")}
     q = {json.loads(l)["image_id"]: json.loads(l) for l in open(R / "E03" / "E03_qwen2_5_vl_7b_captions_n500_s0" / "predictions.jsonl")}
     zf = zipfile.ZipFile(D / "coco" / "val2014.zip"); fixed, broken, both, none = [], [], 0, 0
     for i in sorted(set(g) & set(q)):
@@ -105,7 +106,7 @@ def fig_qual_captions():
         at.text(0, 0.52, "GROUND-X" + (f"  — hallucinated: {', '.join(sorted(hg))}" if hg else "  — no hallucinated object"), fontsize=6.8, color=S.GROUND, fontweight="bold", va="top", transform=at.transAxes)
         at.text(0, 0.46, textwrap.fill(snippet(g[i]["caption"], hg), 66), fontsize=6.1, color=S.INK, va="top", transform=at.transAxes, linespacing=1.15)
         at.text(0, 0.0, "gold COCO objects: " + ", ".join(sorted(set(g[i]["gold_objects"]))), fontsize=6.0, color=S.INK2, va="bottom", transform=at.transAxes)
-    fig.suptitle(f"Caption qualitative cases (CHAIR object sets, 500 COCO test images, seed 0): GROUND-X removes every backbone-hallucinated object on {len(fixed)} images, "
+    fig.suptitle(f"Caption qualitative cases ({cap_run.split('/')[-1]} vs backbone; CHAIR object sets, 500 COCO test images, seed 0): GROUND-X removes every backbone-hallucinated object on {len(fixed)} images, "
                  f"introduces one on {len(broken)}, both hallucinate on {both}, neither on {none}.", x=0.01, ha="left", fontsize=8, fontweight="bold")
     return S.save(fig, "fig_qual_captions")
 
