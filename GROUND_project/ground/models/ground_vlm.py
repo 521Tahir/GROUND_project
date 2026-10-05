@@ -814,6 +814,19 @@ class GroundQwen(nn.Module):
         return self.backbone(**batch)
 
     @torch.no_grad()
+    @property
+    def claim_stats(self):
+        """G08 — claim-branch activation counters (diagnostic): generations, yesno_prompts, existence_claims_parsed,
+        fusion_attached (processor installed), fusion_fired (fused probability computed at the answer position)."""
+        st = getattr(self, "_claim_stats", None)
+        if st is None:
+            st = {"generations": 0, "yesno_prompts": 0, "existence_claims_parsed": 0, "fusion_attached": 0, "fusion_fired": 0}
+            self._claim_stats = st
+        return st
+
+    def reset_claim_stats(self):
+        self._claim_stats = None
+
     def generate(self, max_new_tokens: int = 32, **inputs):
         self.set_batch_context(inputs["input_ids"])
         lp = None
@@ -839,9 +852,15 @@ class GroundQwen(nn.Module):
                 procs.append(self._scrd)
             prompt = self._ctx.get("prompt")
             _abn_first = bool(self.cfg.claim_fusion_abn and prompt and self._claims.abn_claim(prompt))
+            # G08: claim-branch activation accounting (diagnostic; never changes scores). One record per generate().
+            _cs = self.claim_stats; _cs["generations"] += 1
+            _is_yn = bool(prompt and self._claims.is_yesno(prompt)); _cs["yesno_prompts"] += _is_yn
+            _cids_dbg = self._claims.concepts(prompt) if _is_yn else []
+            _cs["existence_claims_parsed"] += bool(_cids_dbg)
             if self.cfg.claim_fusion and prompt and self._claims.is_yesno(prompt) and not _abn_first:
                 cids = self._claims.concepts(prompt)
                 if cids:
+                    _cs["fusion_attached"] += 1
                     gm = self; a_, b_, c_ = self.cfg.claim_fusion
                     class _LazyFused(LogitsProcessor):
                         def __init__(s_): s_.inner = None
@@ -862,6 +881,7 @@ class GroundQwen(nn.Module):
                             out = s_.inner(ids, scores)
                             p_ = getattr(s_.inner, "p", None)
                             if p_ is not None:
+                                if "claim_p" not in gm._ctx: gm.claim_stats["fusion_fired"] += 1
                                 gm._ctx["claim_p"] = p_; gm._ctx["claim_m"] = s_.inner.m
                             return out
                     procs.insert(0, _LazyFused())        # reads the raw LM margin (fit-time semantics)
