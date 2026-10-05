@@ -1397,3 +1397,5 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
 - G09: Table 1/7 CHAIR_s 24.4 has no run behind it (store-wide search); §V-N1 counts are E19 seed 0 (31.6/31.8).
   chair_audit/ recomputes all 20 runs with the frozen scorer (exact match), verifies pairing and marginals; deployed
   gx23c8: 32.8 ± 1.7 (CHAIR_i 17.8 ± 0.9); Figure 8 regenerated from gx23c8 seed 0 (70/62/88/280).
+- 05:10 G08 closed: E56 18/18 (Table XXXI); v4.2.7 pair matched seeds: POPE acc −2.37, adv F1 −1.99, AMBER-d +0.53,
+  CHAIR/GQA/MMMU 0.00; verify 0 errors.

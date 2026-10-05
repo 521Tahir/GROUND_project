@@ -1,8 +1,7 @@
 # G08 — "Removing claim fusion changes open-caption CHAIR_s" (Table 6)
 
-**Status: PARTIALLY RESOLVED** (the inconsistency is explained and the branch is verified inert on caption prompts
-from the saved predictions; the activation diagnostic and the re-run of the ablation under the current deployed
-configuration are running).
+**Status: RESOLVED** (the inconsistency is explained; the branch is verified inert on caption prompts from the saved
+predictions and from activation counters; the ablation is isolated under the deployed configuration, E56, 18 cells).
 
 ## 1. Is the ablation retrained or inference-only?
 
@@ -67,3 +66,19 @@ Isolation check: the LM-only path is byte-identical across environments — the 
 v4.2.7 `ground_gx23s_nofusion` POPE runs (seed 0) differ in 0 of 1000 answers (acc 86.5, adv-F1 82.4 in both), i.e.
 removing `GROUND_FUSION` removes exactly the claim branch and nothing else that changed between G06/G07 affects the
 no-fusion path.
+
+## 5. Result under the deployed v4.2.7 configuration (Table XXXI; `ground_gx23s` vs `ground_gx23s_nofusion`)
+
+| metric | full (5 seeds) | w/o claim fusion (3 seeds) | matched seeds 0–2: full → w/o | Δ |
+|---|---:|---:|---|---:|
+| POPE accuracy | 90.0 ± 0.7 | 87.5 ± 1.2 | 89.90 → 87.53 | −2.37 |
+| POPE-adv F1 | 88.3 ± 2.2 | 85.7 ± 3.5 | 87.69 → 85.70 | −1.99 |
+| AMBER-d F1 | 87.1 ± 0.6 | 87.2 ± 0.5 | 86.67 → 87.20 | +0.53 |
+| CHAIR_s | 32.8 ± 1.7 | = full (identical captions) | — | 0.00 |
+| GQA | 59.8 ± 1.5 (3) | 59.8 ± 1.5 | 59.83 → 59.83 | 0.00 |
+| MMMU | 52.9 ± 0.4 (3) | 52.9 ± 0.4 | 52.93 → 52.93 | 0.00 |
+
+Reading: claim fusion is the component behind the POPE gain (−2.0 to −2.4 points when removed); it is inert on
+captions, GQA and MMMU (identical outputs: the only existence-form GQA question in 50 flips nothing), and it costs
+0.5 F1 on AMBER-d (within one seed std). The Table 6 sentence must therefore attribute the POPE change to the branch
+and must not attribute any CHAIR or GQA change to it.

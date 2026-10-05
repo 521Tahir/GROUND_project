@@ -722,3 +722,15 @@ and restores HallusionBench to the backbone level, while AMBER-d F1 moves from 8
 one seed std); the seed-0 E24 diagnostic now corrects 48 backbone answers and breaks 15 (image rule: 32 / 6). MME-hal
 is identical for every configuration (92.5). These `ground_gx23s` cells are the deployed v4.2.7 values for the
 manuscript's POPE, AMBER-d, MME and HallusionBench rows.
+
+## 5.36 Claim-fusion ablation isolated (G08 / E56; Table XXXI)
+
+The "w/o claim fusion" row of the manuscript's Table 6 was read as changing CHAIR_s from 24.4 to 32.7. The ablation
+is inference-only (same checkpoints, same frozen environment, only the fusion coefficients removed) and the claim
+branch attaches only to bare existence questions: 0 activations on 50 caption prompts, 50 / 50 on presence-dev
+questions, 1 / 50 on GQA-dev (`G08/claim_branch_activation_gx23s`). The captions of the full model and of the ablation
+are byte-identical in every seed (0 of 500 differ), so the CHAIR cell of that row is "= full"; the printed 24.4 was a
+stale full-model cell (chair_audit/). Under the deployed v4.2.7 configuration (`ground_gx23s` vs
+`ground_gx23s_nofusion`, matched seeds 0–2): POPE accuracy 89.9 → 87.5 (−2.4), POPE-adv F1 87.7 → 85.7 (−2.0),
+AMBER-d F1 86.7 → 87.2 (+0.5), CHAIR_s / GQA / MMMU unchanged (identical outputs). The LM-only path is byte-identical
+across the legacy and current environments (0 / 1000 POPE answers differ), so the row isolates exactly the branch.

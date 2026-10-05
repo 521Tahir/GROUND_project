@@ -59,10 +59,13 @@
     and 61.4 GQA are stale legacy cells); the ablation is inference-only (same checkpoints, same frozen environment,
     only the fusion coefficients removed). Captions are byte-identical with and without the claim branch (0 of 500
     differ in each of 3 seeds), so write "= full" in the CHAIR_s column, as the S-CRD row already does, and take the
-    POPE / AMBER-d / GQA / MMMU cells from Table XXXI (`ground_gx23s` vs `ground_gx23s_nofusion`, v4.2.7). Replace the
-    sentence "Removing claim fusion reduces POPE-adversarial F1 from 87.7 to 85.7 and increases CHAIRs from 24.4 to
-    32.7, while GQA decreases from 61.4 to 59.8" with the Table XXXI values and state that the claim branch is inert
-    on open-ended prompts (0 activations on 50 caption prompts; §IV-G).
+    POPE / AMBER-d / GQA / MMMU cells from Table XXXI: w/o claim fusion = POPE acc 87.5 ± 1.2, POPE-adv F1 85.7 ± 3.5,
+    AMBER-d 87.2 ± 0.5, CHAIR_s "= full", GQA 59.8 ± 1.5, MMMU 52.9 ± 0.4 (3 seeds). Replace the sentence "Removing
+    claim fusion reduces POPE-adversarial F1 from 87.7 to 85.7 and increases CHAIRs from 24.4 to 32.7, while GQA
+    decreases from 61.4 to 59.8" with: "Removing claim fusion lowers POPE accuracy by 2.4 points and POPE-adversarial
+    F1 by 2.0 points on matched seeds, leaves AMBER-d within one seed standard deviation (+0.5), and does not change
+    captions, GQA or MMMU: the branch attaches only to bare existence questions (0 activations on caption prompts)."
+
 14. **§IV-G(a)** — add: "Claim fusion, AGCA and S-CRD are disabled at inference on the deployed checkpoints (no
     retraining); POES-off is the deployed setting. The claim branch attaches only to bare existence questions and
     never to caption prompts (activation counts in §V-F)."
