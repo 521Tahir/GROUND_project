@@ -734,3 +734,13 @@ stale full-model cell (chair_audit/). Under the deployed v4.2.7 configuration (`
 `ground_gx23s_nofusion`, matched seeds 0–2): POPE accuracy 89.9 → 87.5 (−2.4), POPE-adv F1 87.7 → 85.7 (−2.0),
 AMBER-d F1 86.7 → 87.2 (+0.5), CHAIR_s / GQA / MMMU unchanged (identical outputs). The LM-only path is byte-identical
 across the legacy and current environments (0 / 1000 POPE answers differ), so the row isolates exactly the branch.
+
+## 5.37 Verification and coverage diagnostics (E57; `E57/E57_verification_coverage_s0`; v4.2.7, 5 seeds × 200 captions)
+
+Nonempty extraction C_ext = 100.0 ± 0.0 (every response carries ≥ 1 completed assertion; 3,972–4,209 per seed),
+assertion linking C_link = 100.0 ± 0.0 (every completed assertion carries a mention scope in the implementation, so
+eligibility is not a filter), response eligibility C_elig = 100.0 ± 0.0, local pass P_local = 1.9 ± 0.6 (44–109
+assertions per seed), eligible joint pass P_joint|elig = 0.0 ± 0.0 and all-response joint pass P_joint,all =
+0.0 ± 0.0: no response has all of its assertions locally certified, so the joint certificate never fires; in addition
+24–45 responses per seed contain a per-scope assertion set that is not jointly satisfiable under the T-Box. Coverage
+is not the bottleneck of the certificate; the local check is (§5.21, Limitation 10).
