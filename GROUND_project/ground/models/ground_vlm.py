@@ -153,6 +153,7 @@ class GroundConfig:
     evidence_gamma: float = 0.0      # logit penalty per unit evidence deficit
     evidence_topk: int = 20
     steer: str = "writeback"         # v4.0 POES: writeback (v2/v3) | pullback
+    poes_train_off: bool = False     # E4 (2026-10-07): train P without the POES step (pullback steer only)
     # v4.0 image ABox + S-CRD (ADR-005 §1, §3); region_router = path to
     # region_router.pt (dev-selected layer inside); all thresholds from DEV
     use_abox: bool = False
@@ -208,6 +209,7 @@ class GroundQwen(nn.Module):
                            router_anchor=anchor,
                            router_rank=cfg.router_rank,
                            steer=cfg.steer).to(dev)
+            self.omp.train_poes_off = bool(cfg.poes_train_off)
         else:
             self.omp = None
         if cfg.use_agca:
@@ -1055,6 +1057,7 @@ class GroundEval:
             router_rank=int(train_cfg.get("router_rank", 64)),
             sig_rank=int(train_cfg.get("sig_rank", 64)),
             steer=str(train_cfg.get("steer", "writeback")),
+            poes_train_off=bool(train_cfg.get("poes_train_off", False)),
             agca_layers=tuple(int(x) for x in str(train_cfg.get(
                 "agca_layers", "10,14,18")).split(",")),
             # v3.4: legacy rows keep scene scope; LAR checkpoints (real

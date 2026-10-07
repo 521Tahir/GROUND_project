@@ -109,6 +109,7 @@ def build(args, device):
                        caoc_mode=args.caoc_mode, soc_kappa_init=args.soc_kappa,
                        anchor_router=args.anchor_router,
                        router_rank=args.router_rank, steer=args.steer,
+                       poes_train_off=bool(getattr(args, "poes_train_off", False)),
                        agca_layers=tuple(int(x) for x in args.agca_layers.split(",")),
                        use_abox=bool(args.region_router), region_router=args.region_router,
                        sig_rank=args.sig_rank)
@@ -156,6 +157,8 @@ def main():
     ap.add_argument("--agca-layers", default="10,14,18",
                     help="v4.0 GROUND-X: place after the region layer (e.g. 25,26) "
                          "so entity-aware AGCA sees the ABox at prefill")
+    ap.add_argument("--poes-train-off", action="store_true",
+                    help="E4 (2026-10-07): train the projection without applying the POES step (pullback only)")
     ap.add_argument("--steer", default="writeback", choices=["writeback", "pullback"],
                     help="v4.0 POES pullback steering vs v2/v3 gated write-back")
     ap.add_argument("--lr", type=float, default=2e-5)

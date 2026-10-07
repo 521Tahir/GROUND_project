@@ -221,6 +221,19 @@ class OMP(nn.Module):
             aux["route_p_mean"] = route_p.detach().mean()
         return h_out, aux
 
+    def _forward_pullback_off(self, h, h32, ids, w, route_p):
+        """E4 train-OFF: identity update with a differentiable projection (membership loss trains P)."""
+        x_t, z_t, c1 = self.project(h32, ids)
+        with torch.no_grad():
+            energy = self._energy(x_t.detach(), z_t.detach(), ids, w.float()).sum()
+        zero = torch.zeros((), device=h.device)
+        aux = {"ids": ids, "weights": w, "x_corr": x_t, "z_corr": z_t,
+               "gate_mean": zero, "energy": energy.detach(), "pullback_norm": zero}
+        if route_p is not None:
+            aux["route_p"] = route_p
+            aux["route_p_mean"] = route_p.detach().mean()
+        return h, aux
+
     def forward(self, h: torch.Tensor, vg_disagree: Optional[torch.Tensor] = None
                 ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
         """h: [B,T,H] → (h_out, aux). aux carries router ids/weights, the
@@ -234,6 +247,11 @@ class OMP(nn.Module):
         ids, w = self.router(h32)
         route_p = getattr(self.router, "last_route_p", None)   # v3.3 LAR gate
         if self.steer == "pullback":
+            if getattr(self, "train_poes_off", False) and self.training:
+                # E4 (NAACL revision, 2026-10-07): POES train-OFF arm — the projection P is trained
+                # (membership hinge on x_corr = P(h)) but NO steering step is applied during training;
+                # log_eta receives no gradient. Inference may still apply a step (GROUND_POES_ETA).
+                return self._forward_pullback_off(h, h32, ids, w, route_p)
             return self._forward_pullback(h, h32, ids, w, route_p, vg_disagree)
         x = self.x_norm(self.w_e(h32)) if self.use_xnorm \
             else self.w_e(h32)
