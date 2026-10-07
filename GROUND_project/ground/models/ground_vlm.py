@@ -1181,7 +1181,22 @@ class GroundEval:
             self._oracle_abox = _j.load(open(os.environ["GROUND_ORACLE_ABOX"]))
             print(f"[eval] ORACLE ABox from {os.environ['GROUND_ORACLE_ABOX']} ({len(self._oracle_abox)} images)", flush=True)
         ob = getattr(self, "_oracle_abox", None)
-        self.gm._ctx["oracle_boxes"] = (ob.get(str(key), []) if ob is not None else None)
+        # E6 (2026-10-07, additive): normalise COCO file stems ("COCO_val2014_000000310196") to the numeric
+        # id used as key in the gold-box file, and record whether the lookup found boxes (diagnostics only).
+        k = str(key); import re as _re
+        mm = _re.search(r"(\d+)(?:\.jpg)?$", k)
+        if ob is not None and k not in ob and mm and str(int(mm.group(1))) in ob:
+            k = str(int(mm.group(1)))
+        boxes = (ob.get(k, []) if ob is not None else None)
+        # GROUND_ORACLE_ABOX_DISABLE=1: read the gold boxes for the concept oracle only; keep the lens ABox
+        self.gm._ctx["oracle_boxes"] = None if os.environ.get("GROUND_ORACLE_ABOX_DISABLE") == "1" else boxes
+        if ob is not None:
+            st_ = self.gm._ctx.setdefault("oracle_key_stats", {"hit": 0, "miss": 0})
+            st_["hit" if k in ob else "miss"] += 1
+        # E6: oracle CONCEPT SUPPORT from the gold boxes (GROUND_ROUTER_MODE=oracle + GROUND_ORACLE_CONCEPTS_FROM_ABOX=1):
+        # the router's routed ids are replaced by the image's gold concept ids (uniform weights).
+        if os.environ.get("GROUND_ORACLE_CONCEPTS_FROM_ABOX") == "1" and hasattr(self, "set_oracle_concepts"):
+            self.set_oracle_concepts(sorted({int(b[0]) for b in (boxes or [])}))
 
     def set_oracle_concepts(self, cids):
         import torch as _t

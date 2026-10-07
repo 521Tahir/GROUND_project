@@ -335,3 +335,10 @@ directories. After the RTDEV `ground_gx23s_gqa_dev` runs (2026-10-06) existed, a
 `ground_gx23s` could render the DEV accuracy (75.1) instead of the test accuracy (60.1). Fixed by requiring
 `manifest.benchmark == bench`. No evaluation code, metric, prompt, split or parser changed; discovered
 during the evidence-map audit (after all scores were known); affects rendering of every method equally.
+
+## 2026-10-07 — diagnostic oracle paths (E6; additive, diagnostic runs only)
+`GroundEval.set_image_key` now maps a COCO file stem to the numeric id used by the gold-box file (the POPE harness
+passes `image_source` = `COCO_val2014_…`; the earlier E37 oracle-ABox POPE runs therefore need re-verification) and
+records hit/miss counts; `GROUND_ORACLE_CONCEPTS_FROM_ABOX=1` lets `GROUND_ROUTER_MODE=oracle` use the image's gold
+concept ids as routing support (the earlier oracle rows derived concepts from the gold ANSWER text, which is empty for
+yes/no benchmarks and never set for captions — those rows were inert). No main-table method is affected.
