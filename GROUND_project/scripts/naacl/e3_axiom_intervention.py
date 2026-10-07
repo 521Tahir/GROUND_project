@@ -36,6 +36,7 @@ swap_logic = ais.swap_logic
 ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--n", type=int, default=40)
 ap.add_argument("--concepts", default="zebra,giraffe,dog,cat,bus,pizza,elephant,boat"); ap.add_argument("--unrelated", default="cup,clock,book,umbrella")
 ap.add_argument("--exp", default="E3"); ap.add_argument("--method-name", default="ground_gx23s"); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--caption-tokens", type=int, default=64)
+ap.add_argument("--captions-only", action="store_true", help="skip yes/no claims (use with the config-B env so S-CRD is active)"); ap.add_argument("--claims-only", action="store_true")
 args = ap.parse_args(); t0 = time.time(); rng = random.Random(args.seed)
 R = Path(os.environ["GROUND_RESULTS"]); data = Path(os.environ["GROUND_DATA"]); G = data / os.environ.get("GROUND_GROUNDING_DIR", "grounding_v23")
 model = GroundEval(os.environ["GROUND_CKPT"] + "/" + args.ckpt, device=args.device); gm = model.gm; tb = gm.tbox; names = tb.concepts; idx = {n: i for i, n in enumerate(names)}
@@ -104,11 +105,13 @@ for cname in args.concepts.split(","):
     groups.append((cname, C, D, tb_rel, tb_irr, noop, items, cimgs))
 # run conditions group by group (restoration checked per group)
 for cname, C, D, tb_rel, tb_irr, noop, items, cimgs in groups:
+    if args.captions_only: items = []
+    if args.claims_only: cimgs = []
     swap_logic(gm, tb); run_claims("T0", items); run_caps("T0", cimgs)
     swap_logic(gm, tb_rel); run_claims("T_rel", items); run_caps("T_rel", cimgs)
     swap_logic(gm, tb_irr); run_claims("T_irr", items); run_caps("T_irr", cimgs)
     if noop: swap_logic(gm, noop[1]); run_claims("T_noop", items)
-    swap_logic(gm, tb); run_claims("T_rest", items)
+    swap_logic(gm, tb); run_claims("T_rest", items); run_caps("T_rest", cimgs)
     print(f"[{cname}] done {time.time()-t0:.0f}s", flush=True)
 swap_logic(gm, tb)
 # ---- aggregate
@@ -129,19 +132,21 @@ for kind in ("dep", "self", "coexist", "unrel"):
         st[cond] = {"n": len(pairs), "flip_rate": flips / len(pairs), "acc_T0": acc0, "acc_cond": acc1, "mean_dP_yes": (sum(dp) / len(dp)) if dp else None, "mean_abs_dP_yes": (sum(abs(x) for x in dp) / len(dp)) if dp else None,
                     "mean_dlogodds_prefusion": (sum(dm) / len(dm)) if dm else None, "mean_abs_dlogodds_prefusion": (sum(abs(x) for x in dm) / len(dm)) if dm else None, "n_with_claim_branch": len(dp)}
     stats[kind] = st
-rest_identical = all(by[k]["T0"]["answer"] == by[k]["T_rest"]["answer"] and by[k]["T0"].get("p_yes_fused") == by[k]["T_rest"].get("p_yes_fused") for k in by if "T_rest" in by[k])
+cb = collections.defaultdict(dict)
+for c in caps: cb[c["image_id"]][c["cond"]] = c
+rest_identical = all(by[k]["T0"]["answer"] == by[k]["T_rest"]["answer"] and by[k]["T0"].get("p_yes_fused") == by[k]["T_rest"].get("p_yes_fused") for k in by if "T_rest" in by[k]) and all(cb[i]["T0"]["caption"] == cb[i]["T_rest"]["caption"] for i in cb if "T_rest" in cb[i]) if (by or cb) else None
 cb = collections.defaultdict(dict)
 for c in caps: cb[c["image_id"]][c["cond"]] = c
 capstats = {}
-for cond in ("T0", "T_rel", "T_irr"):
+for cond in ("T0", "T_rel", "T_irr", "T_rest"):
     cs = [cb[i][cond] for i in cb if cond in cb[i]]
     if cs: capstats[cond] = {"n": len(cs), "dep_mention_rate": sum(c["mentions_dep"] for c in cs) / len(cs), "C_mention_rate": sum(c["mentions_C"] for c in cs) / len(cs),
                              "coexist_mention_rate": (lambda v: sum(v) / len(v) if v else None)([c["mentions_coexist"] for c in cs if c["mentions_coexist"] is not None]),
                              "gold_retention": sum(c["gold_mentioned"] for c in cs) / max(sum(c["gold_total"] for c in cs), 1), "mean_words": sum(len(c["caption"].split()) for c in cs) / len(cs)}
 cap_changed_rel = sum(1 for i in cb if "T_rel" in cb[i] and cb[i]["T0"]["caption"] != cb[i]["T_rel"]["caption"]) / max(len(cb), 1)
 cap_changed_irr = sum(1 for i in cb if "T_irr" in cb[i] and cb[i]["T0"]["caption"] != cb[i]["T_irr"]["caption"]) / max(len(cb), 1)
-n_img = len({r["image_id"] for r in rows})
-run_id = f"{args.exp}_{args.method_name}_axiom_intervention_n{n_img}_s{args.seed}"; out = R / args.exp / run_id; out.mkdir(parents=True, exist_ok=True)
+n_img = len({r["image_id"] for r in rows} | {c["image_id"] for c in caps})
+run_id = f"{args.exp}_{args.method_name}_axiom_intervention{'_captions' if args.captions_only else ('_claims' if args.claims_only else '')}_n{n_img}_s{args.seed}"; out = R / args.exp / run_id; out.mkdir(parents=True, exist_ok=True)
 metrics = {"claims": stats, "restoration_identical": rest_identical, "captions": capstats, "caption_changed_rate_T_rel": cap_changed_rel, "caption_changed_rate_T_irr": cap_changed_irr, "closure_verification": verify,
            "n_images": n_img, "n_claim_rows": len(rows), "intervention": "fixed geometry; symbolic channel swapped (axiom index, closures, disjointness oracle); no recompilation"}
 man = {"run_id": run_id, "exp": args.exp, "model": args.method_name, "model_source": f"ground:{os.environ['GROUND_CKPT']}/{args.ckpt}", "benchmark": "axiom_intervention", "n": n_img, "seed": args.seed,
