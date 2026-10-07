@@ -113,7 +113,9 @@ def gpu_fits(used_mb, job, slots):
         return n_here == 0 and used_mb < 14000
     if is_heavy_eval(job):
         return n_here == 0 and used_mb < 14000
-    return n_here < 2 and used_mb < 24000
+    # 2026-10-07 (revision run): foreign tenants grow mid-run and 7B evals peak ~20 GB; a light job joins a card only if
+    # the card has < 16 GB in use at launch (one light job + ~16 GB tenant at most)
+    return n_here < 2 and used_mb < 16000
 
 
 EVAL_EST_MB, TRAIN_EST_MB = 18000, 42000
