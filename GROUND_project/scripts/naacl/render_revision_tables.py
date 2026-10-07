@@ -74,6 +74,8 @@ emit(5, "Ontology consistency on the saved captions (N = 500 responses per run; 
 # ---- Table 8 (component controls)
 cols8 = [("POPE acc↑", "pope", "accuracy", 100, "↑"), ("POPE-A F1↑", "pope", "f1_adversarial", 100, "↑"), ("AMBER-d F1↑", "amber_d", "descriminative_task_f1", 1, "↑"), ("CHAIR_s↓", "captions", "chair_s", 100, "↓"), ("GQA↑", "gqa", "accuracy", 100, "↑"), ("MMMU↑", "mmmu", "accuracy", 100, "↑")]
 rows8 = [("GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]", dep, None), ("  w/o claim fusion, v4.2.7 (inference-only; captions identical)", lambda b: "ground_gx23c8" if b == "captions" else "ground_gx23s_nofusion", None),
+         ("  evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]", "ground_gx23s_notbox", None),
+         ("  generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]", "ground_e35_writeback_v427", None),
          ("GROUND-X v2.3 legacy runtime (v4.2.5) [5]", "ground_gx23", None), ("  POES steering on (eta×1), v4.2.5 inference-only [3]", "ground_gx23_poeson", None), ("  AGCA off (lambda=0), v4.2.5 inference-only [3]", "ground_gx23_agcaoff", None),
          ("  w/o S-CRD, v4.2.5 inference-only [3]", "ground_gx23_noscrd", None), ("  shuffled ontology (consistent), RETRAINED [5]", "ground_gx23_shuffled", None), ("  random geometry (logic kept), RETRAINED [5]", "ground_gx23_random", None),
          ("  no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]", "ground_gx23_notbox", None), ("  LoRA-only, same data/budget, RETRAINED [3]", "ground_e35_lora_only", None), ("  generic write-back correction, RETRAINED, v4.2.5 claim path [3]", "ground_e35_writeback", None), ("  oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]", "ground_gx23_oracle_abox", None)]
