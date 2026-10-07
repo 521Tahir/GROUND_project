@@ -11,6 +11,13 @@ R = os.environ["GROUND_RESULTS"]; CK = os.environ["GROUND_CKPT"]
 A = f"GROUND_GROUNDING_DIR=grounding_v23 GROUND_ABOX={CK}/region_router_v23/region_router.pt GROUND_FUSION=0.7005,0.8221,1.1399 GROUND_CLAIM=0,1,0.5 GROUND_CLAIM_MODE=entity_strict"
 B = f"GROUND_GROUNDING_DIR=grounding_v23 GROUND_ABOX={CK}/region_router_v23/region_router.pt GROUND_FUSION=0.535,0.875,0.077 GROUND_CLAIM=0,1,0.5 GROUND_SCRD=0.3,2,8"
 def sub(exp, seed, cmd, prio="P0"):
+    # idempotency guard (2026-10-07 incident): never resubmit an evaluation whose results dir already has metrics.json —
+    # the harness would overwrite the finished run (R2)
+    import re
+    m = re.search(r"--method-name (\S+).*--benchmark (\S+)|--method-name (\S+)", cmd)
+    if m:
+        name = m.group(1) or m.group(3); bench = m.group(2) or ("captions" if "eval.captions" in cmd else ("certify" if "eval.certify" in cmd else None))
+        if bench and glob.glob(f"{R}/E4/E4_{name}_{bench}_n*_s{seed}/metrics.json"): print(f"skip (results exist): {name} {bench} s{seed}"); return
     out = subprocess.run([sys.executable, "scripts/gpu_queue.py", "submit", "--config", "configs/e03_ground_train_s0.yaml", "--exp", exp, "--seeds", str(seed), "--priority", prio, "--cmd", cmd], capture_output=True, text=True); print(out.stdout.strip())
 mode = sys.argv[1]
 ckpts = [s for s in (0, 1, 2) if os.path.exists(f"{CK}/e4_poesoff_s{s}/ground_modules.pt")]
