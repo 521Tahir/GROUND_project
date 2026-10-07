@@ -33,6 +33,9 @@ elif mode == "test":
             sub(f"E4p{tag}{s}", s, f"{A} GROUND_POES_ETA={env_eta} python -m ground.eval.harness --model ground:$GROUND_CKPT/e4_poesoff_s{s} --benchmark pope --n 1000 --seed {s} --exp E4 --method-name {name}")
             sub(f"E4c{tag}{s}", s, f": exclusive_card_profile_cost_marker; {B} GROUND_POES_ETA={env_eta} python -m ground.eval.captions --model ground:$GROUND_CKPT/e4_poesoff_s{s} --n 500 --seed {s} --exp E4 --method-name {name}")
             sub(f"E4z{tag}{s}", s, f"{A} GROUND_POES_ETA={env_eta} python -m ground.eval.certify --model ground:$GROUND_CKPT/e4_poesoff_s{s} --method-name {name} --n 200 --seed {s} --exp E4")
+    # POES step statistics (nonzero-step frequency, step norms, energy change) on the train-off checkpoints (E47 protocol)
+    for s in ckpts:
+        sub(f"E4mv{s}", s, f"{A} GROUND_POES_ETA=1 python scripts/analysis/e47_poes_movement.py --ckpt $GROUND_CKPT/e4_poesoff_s{s} --name ground_e4_poesoff --n 200 --seed {s}")
     # train-on / infer-on under v4.2.7 with the E50 DEV-selected scale (eta x1 was the E21 setting): POPE + captions, seeds 0-2
     for s in (0, 1, 2):
         sub(f"E4ton{s}", s, f"{A} GROUND_POES_ETA=1 python -m ground.eval.harness --model ground:$GROUND_CKPT/gx23_s{s} --benchmark pope --n 1000 --seed {s} --exp E4 --method-name ground_gx23s_poeson")
