@@ -30,7 +30,7 @@ elif mode == "test":
     for s in ckpts:
         for tag, env_eta, name in (("off", "0", "ground_e4_poesoff_inferoff"), ("on", eta, f"ground_e4_poesoff_inferon")):
             if env_eta is None: continue
-            sub(f"E4p{tag}{s}", s, f"{A} GROUND_POES_ETA={env_eta} python -m ground.eval.harness --model ground:$GROUND_CKPT/e4_poesoff_s{s} --benchmark pope --n 1000 --seed {s} --exp E4 --method-name {name}")
+            sub(f"E4q{tag}{s}", s, f"{A} GROUND_POES_ETA={env_eta} python -m ground.eval.harness --model ground:$GROUND_CKPT/e4_poesoff_s{s} --benchmark pope --n 1000 --seed {s} --exp E4 --method-name {name}")
             sub(f"E4c{tag}{s}", s, f": exclusive_card_profile_cost_marker; {B} GROUND_POES_ETA={env_eta} python -m ground.eval.captions --model ground:$GROUND_CKPT/e4_poesoff_s{s} --n 500 --seed {s} --exp E4 --method-name {name}")
             sub(f"E4z{tag}{s}", s, f"{A} GROUND_POES_ETA={env_eta} python -m ground.eval.certify --model ground:$GROUND_CKPT/e4_poesoff_s{s} --method-name {name} --n 200 --seed {s} --exp E4")
     # POES step statistics (nonzero-step frequency, step norms, energy change) on the train-off checkpoints (E47 protocol)
