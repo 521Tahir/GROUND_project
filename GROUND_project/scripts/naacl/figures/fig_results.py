@@ -26,15 +26,15 @@ def ms(v): return (st.mean(v), (st.stdev(v) if len(v) > 1 else 0.0), len(v)) if 
 
 # ---------------- fig_runtime ----------------
 def fig_runtime():
-    rows = [("Qwen2.5-VL-7B", "qwen2_5_vl_7b_r*"), ("GROUND (deployed, η = 0)", "ground_gx23_fastpath2_r*"), ("GROUND (earlier implementation, zero step computed)", "ground_gx23"),
+    rows = [("Qwen2.5-VL-7B", "qwen2_5_vl_7b_r*"), ("GROUND (deployed, η = 0)", "ground_gx23_fastpath2_r*"), ("GROUND v4.2.7 η = 0 (shared card)", "E11b:ground_gx23s_eta0_r*"), ("GROUND v4.2.7 POES η×1 (shared card)", "E11b:ground_gx23s_eta1_r*"), ("GROUND (earlier implementation, zero step computed)", "ground_gx23"),
             ("VCD", "vcd_r*"), ("OPERA", "opera_r*"), ("SPIN", "spin_r*"), ("Post-hoc verifier", "posthoc_verifier_r*")]
     keys = [("decode_ms_per_tok", "Decode latency (ms / token) ↓"), ("tokens_per_s", "Throughput (tokens / s) ↑"), ("prefill_ms", "Prefill (ms) ↓"), ("peak_mem_gb", "Peak GPU memory (GB) ↓")]
     fig, axs = plt.subplots(1, 4, figsize=(11, 2.9))
     for ax, (k, lab) in zip(axs, keys):
-        vals = [ms(runs(f"E11/E11_{pat}_cost_n20_s0", k)) for _, pat in rows]
+        vals = [ms(runs((f"{pat.split(':')[0]}/{pat.split(':')[0]}_{pat.split(':')[1]}_cost_n20_s0" if ":" in pat else f"E11/E11_{pat}_cost_n20_s0"), k)) for _, pat in rows]
         y = np.arange(len(rows))[::-1]
         for yi, (mu, sd, n), (name, _) in zip(y, vals, rows):
-            col = S.GROUND if name.startswith("GROUND-X (dep") else (S.BACKBONE if name.startswith("Qwen") else (S.MUTED if "pre-4" in name else S.OTHER))
+            col = S.GROUND if name.startswith("GROUND (dep") else (S.BACKBONE if name.startswith("Qwen") else (S.MUTED if "pre-4" in name else S.OTHER))
             ax.barh(yi, mu, color=col, height=0.62, xerr=sd if n > 1 else None, error_kw=dict(ecolor=S.INK2, lw=0.6, capsize=2))
             if not np.isnan(mu): ax.annotate(f"{mu:.1f}", (mu, yi), xytext=(3, 0), textcoords="offset points", va="center", fontsize=7.2, color=S.INK2)
         ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows] if ax is axs[0] else [""] * len(rows)); ax.set_xlabel(lab); ax.grid(axis="y", visible=False)
@@ -114,7 +114,7 @@ def fig_geometry():
 
 # ---------------- fig_forest ----------------
 def fig_forest():
-    m = json.load(open(R / "E39" / "E39_stats_v2_s0" / "metrics.json"))["metrics"]
+    import glob as _g; _src = (sorted(_g.glob(str(R / "E39b" / "E39b_stats_ground_gx23s_s0" / "metrics.json"))) or [str(R / "E39" / "E39_stats_v2_s0" / "metrics.json")])[-1]; m = json.load(open(_src))["metrics"]
     labels, deltas, lo, hi, cols, holm = [], [], [], [], [], []
     names = {"qwen2_5_vl_7b": "backbone", "vcd": "VCD", "opera": "OPERA", "spin": "SPIN", "mrmkg": "MR-MKG", "kg_rag": "KG/Ontology-RAG", "posthoc_verifier": "post-hoc verifier"}
     for other, r in m["pope"].items():
