@@ -79,6 +79,11 @@ def cells(method, bench, key, seed=None):
                 and "e07_no_lora" in str(man.get("model_source", "")))
             if not ok or key not in m["metrics"]:
                 continue
+            # 2026-10-07 (NAACL revision, reporting-only fix): the glob `*_{method}_{bench}_*` also
+            # matches `{bench}_dev` run dirs (e.g. RTDEV_ground_gx23s_gqa_dev_*), which silently
+            # replaced test cells by DEV cells once such runs existed. Require the manifest benchmark.
+            if str(man.get("benchmark", bench)) != bench:
+                continue
             if seed is not None and man["seed"] != seed:
                 continue
             vals.setdefault(man["seed"], m["metrics"][key])

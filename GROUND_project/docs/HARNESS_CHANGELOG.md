@@ -328,3 +328,10 @@ Per-generation fields `n_assertions, n_linked, eligible, local_pass, symbolic_co
 for the manuscript's verification-and-coverage table (C_ext, C_link, C_elig, P_local, P_joint|elig, P_joint,all).
 No existing metric (ccr, ccr_assertion, e32_*) changed; added after the deployed scores were known, purely to
 report coverage. Applies to every method the certificate is run on (GROUND only; baselines have no certificate).
+
+## 2026-10-07 — reporting-only: table cell lookup must match the manifest benchmark (NAACL revision audit)
+`scripts/manuscript_tables.cells()` globbed `*_{method}_{bench}_*`, which also matches `{bench}_dev`
+directories. After the RTDEV `ground_gx23s_gqa_dev` runs (2026-10-06) existed, a GQA test cell for
+`ground_gx23s` could render the DEV accuracy (75.1) instead of the test accuracy (60.1). Fixed by requiring
+`manifest.benchmark == bench`. No evaluation code, metric, prompt, split or parser changed; discovered
+during the evidence-map audit (after all scores were known); affects rendering of every method equally.
