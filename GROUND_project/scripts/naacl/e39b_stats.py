@@ -20,7 +20,7 @@ from ground.eval import answers as A
 from ground.eval.harness import git_state
 R = Path(os.environ["GROUND_RESULTS"]); t0 = time.time(); B = 10000; rng = np.random.default_rng(0)
 GROUND = os.environ.get("E39_GROUND", "ground_gx23s"); BACKBONE = "qwen2_5_vl_7b"
-BASELINES = os.environ.get("E39_BASELINES", "vcd,opera,spin,mrmkg,kg_rag,posthoc_verifier,aod,vti,ground_gx23,ground_gx23s_nofusion,ground_gx23_notbox,ground_e35_lora_only,ground_e35_writeback").split(",")
+BASELINES = os.environ.get("E39_BASELINES", "vcd,opera,spin,mrmkg,kg_rag,posthoc_verifier,aod,vti,ground_gx23,ground_gx23s_nofusion,ground_gx23s_notbox,ground_e35_writeback_v427,ground_gx23_notbox,ground_e35_lora_only,ground_e35_writeback").split(",")
 
 def preds(exp_glob, method, bench):
     out = {}
