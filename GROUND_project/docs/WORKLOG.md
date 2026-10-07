@@ -1399,3 +1399,15 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   gx23c8: 32.8 ± 1.7 (CHAIR_i 17.8 ± 0.9); Figure 8 regenerated from gx23c8 seed 0 (70/62/88/280).
 - 05:10 G08 closed: E56 18/18 (Table XXXI); v4.2.7 pair matched seeds: POPE acc −2.37, adv F1 −1.99, AMBER-d +0.53,
   CHAIR/GQA/MMMU 0.00; verify 0 errors.
+
+## Session 2026-10-07 — Ontology inspection views (no experiments)
+- Published an interactive browser view of T-Box v23c (hierarchy tree, concept card, axiom browser,
+  curvature subtrees) at https://claude.ai/artifact/J3RcpX2u8cC7ybkmNhJnmP; data = tbox_full.json +
+  train/held splits, no edits to any T-Box file.
+- Exported the same T-Box to Neo4j import CSVs at `$GROUND_CEPH/neo4j_export/` (concepts, subsumption,
+  disjointness, roles; `split` property marks train/held) with `import_load_csv.cypher`,
+  `example_queries.cypher`, README. Installed Neo4j Community 5.26 + JDK 21 under
+  `$GROUND_CEPH/tools/` (nothing on /home), bulk-imported 30,000 nodes / 47,917 relationships
+  (counts match the JSON exactly), server bound to 127.0.0.1:7474/7687 in tmux `neo4j_ground`.
+  Access and restart instructions: `$GROUND_CEPH/tools/neo4j_ground/README_RUN.md`.
+- GPUs untouched; nothing of mine running.
