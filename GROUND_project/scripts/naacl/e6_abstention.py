@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np, torch
 sys.path.insert(0, os.environ["GROUND_ROOT"])
 from ground.models.ground_vlm import GroundEval
-from ground.modules.router import MENTION_STOPLIST, build_mention_trie
+from ground.models.ground_vlm import MENTION_STOPLIST
+from ground.train.stage2_mllm import build_mention_trie
 from ground.eval.harness import git_state
 ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--n", type=int, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--exp", default="E6"); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--tokens", type=int, default=96)
 a = ap.parse_args(); t0 = time.time(); R = Path(os.environ["GROUND_RESULTS"]); D = Path(os.environ["GROUND_DATA"])
