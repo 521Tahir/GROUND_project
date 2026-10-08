@@ -115,7 +115,9 @@ def gpu_fits(used_mb, job, slots):
         return n_here == 0 and used_mb < 14000
     # 2026-10-07 (revision run): foreign tenants grow mid-run and 7B evals peak ~20 GB; a light job joins a card only if
     # the card has < 16 GB in use at launch (one light job + ~16 GB tenant at most)
-    return n_here < 2 and used_mb < 16000
+    # 2026-10-08: the user's own ~21 GB Ont-code jobs sit on GPUs 5-9; one light eval (~18 GB) beside them fits (39 GB),
+    # a second does not — the used_mb check at launch enforces exactly one of ours per occupied card.
+    return n_here < 2 and used_mb < 24000
 
 
 EVAL_EST_MB, TRAIN_EST_MB = 18000, 42000
