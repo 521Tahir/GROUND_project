@@ -16,7 +16,13 @@ def binary_metrics(rows):
     tp = sum(1 for r in rows if r["yes"] is True and r["gold"]); fp = sum(1 for r in rows if r["yes"] is True and not r["gold"])
     fn = sum(1 for r in rows if r["yes"] is not True and r["gold"]); tn = sum(1 for r in rows if r["yes"] is not True and not r["gold"])
     n = max(len(rows), 1); P = tp / max(tp + fp, 1); R = tp / max(tp + fn, 1)
-    return {"accuracy": (tp + tn) / n, "precision": P, "recall": R, "f1": 2 * P * R / max(P + R, 1e-9), "yes_rate": (tp + fp) / n}
+    out = {"accuracy": (tp + tn) / n, "precision": P, "recall": R, "f1": 2 * P * R / max(P + R, 1e-9), "yes_rate": (tp + fp) / n}
+    subs = sorted({r.get("subset") for r in rows if r.get("subset")})
+    if len(subs) > 1:
+        for sb in subs:
+            sub = binary_metrics([{**r, "subset": None} for r in rows if r.get("subset") == sb])
+            for k, v in sub.items(): out[f"{sb}_{k}"] = v
+    return out
 def paired_bootstrap(a_by_img, b_by_img, metric_fn, B=int(os.environ.get("R2_BOOT_B", "2000")), seed=0):
     """a_by_img/b_by_img: dict image_id -> list of rows (same image set). Returns per-metric {delta, ci95, point_a, point_b}."""
     imgs = sorted(set(a_by_img) & set(b_by_img)); rng = random.Random(seed)
