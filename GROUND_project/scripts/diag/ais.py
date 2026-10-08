@@ -53,6 +53,12 @@ def swap_logic(gm, tb: TBox):
     gm._disj_oracle = oracle
     if getattr(gm, "agca", None) is not None:
         gm.agca.disj = oracle
+    if getattr(gm, "crd", None) is not None:
+        # V2 recovery (2026-10-08): the bucketed CRD kept its OWN copy of the disjointness oracle, the subsumption
+        # closure and a refuted-set cache built from the original T-Box, so an axiom removed by swap_logic survived
+        # inside the CRD penalty (hidden copy of the removed constraint). Swap those too.
+        gm.crd._oracle = oracle if hasattr(oracle, "refuted") else gm.crd._oracle
+        gm.crd.sub_closure = tb.sub_closure(); gm.crd._ref_cache = {}
 
 
 def main():

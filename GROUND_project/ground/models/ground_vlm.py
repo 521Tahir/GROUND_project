@@ -835,6 +835,12 @@ class GroundQwen(nn.Module):
         if self.crd is not None:
             self._ctx["prefix_concepts"] = []
             self.crd.set_prefix_concepts([])
+            if os.environ.get("GROUND_CRD_RESET", "0") == "1":
+                # V2 recovery (2026-10-08, diagnostic flag; default off = deployed behaviour): the entity-scope
+                # mention state (_in_mention/_cur_concept/mention_id) was never reset between generations, so the
+                # last mention of the PREVIOUS image stayed "in scope" at the start of the next caption and the
+                # S-CRD entity lookup / CRD penalty depended on image order. Reset per generate().
+                self.crd._in_mention = False; self.crd._cur_concept = None; self.crd.mention_id = 0
             lp = [self.crd]
         if self.cfg.anchor_router:
             # v3.5.1: assertions are confirmed one step later by the emitted
@@ -1019,6 +1025,22 @@ class GroundEval:
             n_subtrees=32,
             subtree_of=torch.tensor(geo["subtree_of"], dtype=torch.long))
         manifold.load_state_dict(blob["manifold"])   # trained state
+        _abl = os.environ.get("GROUND_GEOM_ABLATE")
+        if _abl:
+            # V2 recovery (2026-10-08, diagnostic only; exp P4): inference-time ablation of the hyperbolic factor on
+            # FIXED weights, to measure whether any deployed output depends on it. hyp_zero: all Poincaré points at the
+            # origin (cone angles degenerate); hyp_shuffle: concept->point assignment permuted (seed 0); curv_const:
+            # every subtree curvature parameter set to its mean. Boxes (Euclidean factor) are untouched.
+            with torch.no_grad():
+                if _abl == "hyp_zero":
+                    manifold.u.zero_()
+                elif _abl == "hyp_shuffle":
+                    g = torch.Generator().manual_seed(0); manifold.u.copy_(manifold.u[torch.randperm(manifold.u.shape[0], generator=g)])
+                elif _abl == "curv_const":
+                    manifold.gamma.fill_(float(manifold.gamma.mean()))
+                else:
+                    raise ValueError(f"unknown GROUND_GEOM_ABLATE={_abl}")
+            print(f"[P4] geometry ablation applied: {_abl}", flush=True)
         manifold = manifold.to(device)
         tbox = TBox.load(train_cfg["tbox"])
 
