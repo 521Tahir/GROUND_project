@@ -17,5 +17,6 @@ def test_first_token_index_not_collapsed(name, min_unique):
     names = ["dog", "cat", "car", "bus", "pizza", "zebra", "giraffe", "boat", "chair", "person"] * 6
     names = sorted(set(names)) + [f"{a} {b}" for a in ("red", "blue", "wooden") for b in ("car", "chair", "boat")]
     fixed = _first_tokens(tok, names, legacy=False)
-    assert len(set(fixed)) >= min(min_unique, len(set(names)) - 2)
+    n_first_words = len({n.split()[0] for n in names})          # multi-word names legitimately share their first word's token
+    assert len(set(fixed)) >= n_first_words - 1
     assert all(tok.decode([t]).strip() != "" for t in fixed)          # no bare whitespace first tokens
