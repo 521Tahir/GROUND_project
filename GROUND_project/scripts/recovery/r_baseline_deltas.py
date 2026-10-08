@@ -6,17 +6,24 @@ import argparse, csv, json, os, sys, random, statistics as st
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from scripts.recovery.common import OUT
 from scripts.recovery.r_stats import caption_metrics, binary_metrics
+_pm = OUT / "splits" / "pope_index_map.json"; POPE_MAP = json.load(open(_pm)) if _pm.exists() else {}
 def load_rows(path, fam):
     by = {}
     for l in open(path):
         r = json.loads(l)
         if fam == "captions": iid = r.get("image_id"); row = {"caption": r.get("caption", ""), "gold_objects": r.get("gold_objects", [])}
         else:
-            iid = r.get("image_id") or (r.get("meta") or {}).get("image_id") or (r.get("image_source")) or str(r.get("id", "")).split("/")[1] if "/" in str(r.get("id", "")) else r.get("id")
+            rid = str(r.get("id", "")); iid = r.get("image_id") or (r.get("meta") or {}).get("image_id") or r.get("image_source")
+            sub = r.get("split_tag") or r.get("subset")
+            if iid is None and rid.startswith("pope/"):
+                mp = POPE_MAP.get(rid.split("/")[1]); iid = mp["image_source"] if mp else rid; sub = sub or (mp["category"] if mp else None)
+            if iid is None: iid = rid
             g = r.get("gold"); y = r.get("yes", r.get("pred_yes"))
             if isinstance(g, str): g = g.strip().lower() == "yes"
-            if y is None and r.get("pred") is not None: y = str(r["pred"]).strip().lower().startswith("yes")
-            row = {"gold": bool(g), "yes": y, "subset": r.get("split_tag") or r.get("subset")}
+            if y is None and (r.get("prediction") is not None or r.get("pred") is not None):
+                from ground.eval.answers import parse_yes_no
+                y = parse_yes_no(str(r.get("prediction", r.get("pred"))))
+            row = {"gold": bool(g), "yes": y, "subset": sub}
         by.setdefault(iid, []).append(row)
     return by
 def boot(a, b, fn, B=1000, seed=0):
