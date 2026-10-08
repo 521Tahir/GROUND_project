@@ -1,7 +1,7 @@
 """Image-clustered paired bootstrap for V2 comparisons (captions: CHAIR_s/i, object P/R/F1 recomputed within each
 resample; binary: accuracy/precision/recall/F1/yes-rate per subset). Resamples IMAGES (all questions/captions of an image
 move together). 2000 resamples, seed 0. Deterministic re-inference is not treated as independent replication."""
-import json, random, math
+import json, random, math, os
 from ground.eval.chair import extract_coco_objects
 def caption_metrics(rows):
     """rows: list of {caption, gold_objects}"""
@@ -17,7 +17,7 @@ def binary_metrics(rows):
     fn = sum(1 for r in rows if r["yes"] is not True and r["gold"]); tn = sum(1 for r in rows if r["yes"] is not True and not r["gold"])
     n = max(len(rows), 1); P = tp / max(tp + fp, 1); R = tp / max(tp + fn, 1)
     return {"accuracy": (tp + tn) / n, "precision": P, "recall": R, "f1": 2 * P * R / max(P + R, 1e-9), "yes_rate": (tp + fp) / n}
-def paired_bootstrap(a_by_img, b_by_img, metric_fn, B=2000, seed=0):
+def paired_bootstrap(a_by_img, b_by_img, metric_fn, B=int(os.environ.get("R2_BOOT_B", "2000")), seed=0):
     """a_by_img/b_by_img: dict image_id -> list of rows (same image set). Returns per-metric {delta, ci95, point_a, point_b}."""
     imgs = sorted(set(a_by_img) & set(b_by_img)); rng = random.Random(seed)
     A = metric_fn([r for i in imgs for r in a_by_img[i]]); Bm = metric_fn([r for i in imgs for r in b_by_img[i]])
