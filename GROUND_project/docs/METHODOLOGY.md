@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.7
+**Version:** 4.2.8-rc1 (candidate; V2 recovery 2026-10-08 — DEV-selected, confirmation pending)
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -466,6 +466,24 @@ shuffled-ontology control, which must fail it.
 ---
 
 ## Changelog
+
+### 4.2.8-rc1 (2026-10-08) — V2 recovery: deterministic caption path, tokenizer-robust name index, gated/bounded conflict-only span penalties (candidate)
+Inference-only; no checkpoint, geometry, lens or evaluator change. Selected on the development pool (never on test labels); confirmation pending.
+1. **Per-generation CRD state reset** (`GROUND_CRD_RESET=1`, ground_vlm.py): the entity-scope mention state of the bucketed CRD was never
+   reset between generate() calls, so caption outputs depended on image order (repeat identical 21/24, reversed order 10/24). With the reset the
+   caption path is byte-deterministic (24/24 on repeat / reversed order / deterministic kernels). Defect in 4.2.7 and earlier.
+2. **Tokenizer-robust concept name index**: when `tokenizer(" "+name)` yields a whitespace-only first token (SentencePiece/LLaVA: ['▁','▁name']),
+   the no-space tokenisation is used. In 4.2.7 every concept shared the first token '▁' on LLaVA (index 1–2 keys), making S-CRD, assertion
+   confirmation and certificate pairs inert on that backbone. `GROUND_LEGACY_FIRSTTOK=1` reproduces the released behaviour.
+3. **SpanCRDv2** (`GROUND_SCRD_V2=qmin=0.5,absence=gated,prefix=min,both=1,umax=1.0,cmax=2.0,dedupe=1`, with `GROUND_SCRD=0.3,0,8`): replaces
+   Eq. 13's per-candidate penalty by pen(t) = min(U_max, min_{c∈C(t)} γ_o·conflict(c,e_k)·1[q(C_cur|e_k) ≥ q_min]); no visual-absence term
+   (γ_v = 0); both-sides-supported abstention; one (e_k, D) proof per mention; cumulative cap C_max per (e_k, c). Measured (DEV, 200 images × 3
+   seeds, paired): recall +6.7 pp [3.6, 9.5] and F1 +4.1 [1.4, 6.9] vs the 4.2.7 penalties; CHAIR_s/CHAIR_i tie with the 4.2.7 model, with the
+   same checkpoints without S-CRD and with the frozen backbone. The decoder constraint therefore no longer damages supported content, but no
+   hallucination reduction beyond the backbone is demonstrated — stated as such.
+4. Diagnostic hooks (default off, never used for table rows): `GROUND_GEOM_ABLATE` (hyperbolic factor ablation: zero effect on deployed outputs,
+   P4), E3 swap_logic now also swaps the CRD's oracle/closure (scripts/diag/ais.py).
+Open: confirmation on the untouched DEV-distribution pool and val2014; LLaVA re-evaluation with the fixed index; idle-card runtime of config B.
 
 ### 4.2.7 (2026-10-04) — Existence claim: support and conflict on the same entity (G07; paper Eq. 14)
 - **Change (method).** The deployed claim score (4.1.7 "image" rule) was s = ê(C) − λ_c·min_k conflict(C, e_k):

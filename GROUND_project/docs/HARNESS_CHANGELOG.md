@@ -346,3 +346,9 @@ yes/no benchmarks and never set for captions — those rows were inert). No main
 ## 2026-10-08 — diagnostic-only: GROUND_TBOX_OVERRIDE (fixed-weight ontology perturbation for Fig. 4 repeats)
 Swaps the consumed T-Box logic at load time (same code path as scripts/diag/ais.py::swap_logic). Weights, geometry and
 compatibility signatures are those of the checkpoint. Runs are named ground_*_fw_* and are never main-table rows.
+
+## 2026-10-08 — V2 recovery: NO evaluation-code change
+No file under ground/eval/ was modified (chair.py, captions.py, harness.py, amber.py, certify.py, answers.py unchanged: see code_changes.patch).
+Audit notes recorded for the manuscript (not changes): CHAIR-i here counts UNIQUE objects per caption (set), a documented departure from the
+per-mention count of Rohrbach et al.; plural handling strips a trailing 's' only; both apply identically to every method. Verification-table
+columns C_ext/C_link/C_elig are by construction (verification_audit.json). Any future fix must be applied to all methods and logged here.
