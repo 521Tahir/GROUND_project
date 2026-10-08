@@ -853,10 +853,18 @@ class GroundQwen(nn.Module):
             from ..modules.scrd import SpanCRD, YesNoShift, claim_score
             procs = []
             if self.cfg.scrd_gamma_v > 0 or self.cfg.scrd_gamma_o > 0:
-                self._scrd = SpanCRD(self, self._disj_d, self._anc, self.cfg.scrd_tau,
-                                     self.cfg.scrd_gamma_v, self.cfg.scrd_gamma_o,
-                                     self.cfg.evidence_topk,
-                                     skip_ids=list(self._yes_ids) + list(self._no_ids))
+                _v2 = os.environ.get("GROUND_SCRD_V2")
+                if _v2:                                   # V2 recovery variants (A/B/A+B); deployed path untouched when unset
+                    from ..modules.scrd import SpanCRDv2
+                    self._scrd = SpanCRDv2(self, self._disj_d, self._anc, self.cfg.scrd_tau,
+                                           self.cfg.scrd_gamma_v, self.cfg.scrd_gamma_o,
+                                           self.cfg.evidence_topk,
+                                           skip_ids=list(self._yes_ids) + list(self._no_ids), spec=_v2)
+                else:
+                    self._scrd = SpanCRD(self, self._disj_d, self._anc, self.cfg.scrd_tau,
+                                         self.cfg.scrd_gamma_v, self.cfg.scrd_gamma_o,
+                                         self.cfg.evidence_topk,
+                                         skip_ids=list(self._yes_ids) + list(self._no_ids))
                 procs.append(self._scrd)
             prompt = self._ctx.get("prompt")
             _abn_first = bool(self.cfg.claim_fusion_abn and prompt and self._claims.abn_claim(prompt))

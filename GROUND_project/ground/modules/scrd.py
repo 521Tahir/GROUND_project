@@ -376,3 +376,95 @@ class SpanCRD(LogitsProcessor):
                     scores[0, t] = scores[0, t] - pen
                 self.n_braked += 1
         return scores
+
+
+class SpanCRDv2(SpanCRD):
+    """V2 recovery (2026-10-08) — entity-scoped, confidence-gated, bounded span penalties. Selected ONLY when
+    GROUND_SCRD_V2 is set (the deployed SpanCRD above is untouched = 'original'). Spec string, comma-separated
+    key=value: qmin (link gate; 0 = off), umax (per-step penalty cap; inf = off), cmax (cumulative cap per
+    (entity, concept) across the mention; inf = off), prefix (min|legacy), absence (gated|legacy), dedupe (1|0),
+    both (1|0: abstain + flag when the candidate concept itself has strong support q >= tau on the entity).
+    Implemented equation per candidate token t with readings C(t) = {concepts whose name starts with t}:
+        g_link = q(C_cur | e_k) if an entity e_k is in scope else 0            (calibrated lens posterior, [0,1])
+        gate   = 1[g_link >= qmin]                                          (exactly zero below the threshold)
+        for each reading c: d_c = gamma_v * clip(tau - e(c), 0, 1) * (absence gate) + gamma_o * conflict(c, e_k) * gate
+        pen(t) = min( umax, min_c d_c )  under prefix=min  (a shared prefix is penalised only by what EVERY reading deserves)
+        cumulative: sum of pen applied for (e_k, c_best) within the open mention is capped at cmax; a (e_k, conflicting
+        concept) proof is applied at most once per mention when dedupe=1.
+    Variant A = gates (qmin, absence=gated, prefix=min, both=1), Variant B = bounds (umax, cmax, dedupe=1), A+B = all."""
+
+    def __init__(self, gm, disj, anc, tau, gamma_v, gamma_o, topk=20, skip_ids=(), spec: str = ""):
+        super().__init__(gm, disj, anc, tau, gamma_v, gamma_o, topk, skip_ids)
+        kv = dict(x.split("=") for x in spec.split(",") if "=" in x)
+        self.qmin = float(kv.get("qmin", 0.0)); self.umax = float(kv.get("umax", "inf")); self.cmax = float(kv.get("cmax", "inf"))
+        self.prefix = kv.get("prefix", "legacy"); self.absence = kv.get("absence", "legacy"); self.dedupe = kv.get("dedupe", "0") == "1"; self.both = kv.get("both", "0") == "1"
+        self.stats = {"candidates": 0, "penalised": 0, "abstain_no_entity": 0, "abstain_link_gate": 0, "abstain_both_supported": 0, "prefix_min_reduced": 0, "capped_step": 0, "capped_cumulative": 0, "dedup_skipped": 0, "total_penalty": 0.0}
+        self._cum: Dict[tuple, float] = {}; self._proofs: Set[tuple] = set(); self._last_mid = None
+
+    def __call__(self, input_ids, scores):
+        ab = self.gm._ctx.get("abox"); idx = getattr(self.gm, "_evidence_index", None)
+        if ab is None or ab.evidence is None or not idx:
+            return scores
+        crd = getattr(self.gm, "crd", None); mid = getattr(crd, "mention_id", None)
+        if mid != self._last_mid:                       # new mention -> cumulative caps and proofs reset
+            self._cum = {}; self._proofs = set(); self._last_mid = mid
+        k = self._entity_in_scope(ab)
+        cur = getattr(crd, "_cur_concept", None) if crd is not None else None
+        g_link = ab.entity_evidence(int(cur), k) if (k is not None and cur is not None and cur >= 0) else 0.0
+        gate = 1.0 if (k is not None and g_link >= self.qmin) else 0.0
+        cand = scores[0].topk(min(self.topk, scores.shape[-1])).indices.tolist()
+        trace = os.environ.get("GROUND_SCRD_TRACE") == "1"
+        for t in cand:
+            cs = idx.get(t)
+            if cs is None or t in self.skip:
+                continue
+            self.stats["candidates"] += 1
+            readings = [int(c) for c in cs.tolist()]
+            pens = []; dets = []
+            for c in readings:
+                if k is None:
+                    e_hat = ab.e_hat(c, 0.0); conflict = 0.0; det = None
+                else:
+                    e_hat = ab.entity_evidence(c, k); det = entity_conflict_detail(ab, c, k, self.disj)
+                    conflict = det.legacy_mass if conflict_reduce_mode() == "sum" else det.raw
+                vis = self.gv * min(max(self.tau - e_hat, 0.0), 1.0)
+                if self.absence == "gated":
+                    vis = vis * gate                       # non-detection alone is not falsity: only inside a resolved entity context
+                conf = self.go * conflict * gate
+                if self.both and k is not None and conflict > 0 and e_hat >= self.tau:
+                    conf = 0.0; self.stats["abstain_both_supported"] += 1   # both sides supported -> possible link/ontology error, abstain
+                pens.append(vis + conf); dets.append((c, e_hat, conflict, det))
+            if self.prefix == "min":
+                j = min(range(len(pens)), key=lambda i: pens[i]); pen = pens[j]
+                if len(pens) > 1 and pen < max(pens): self.stats["prefix_min_reduced"] += 1
+            else:
+                j = max(range(len(dets)), key=lambda i: dets[i][1]); pen = pens[j]
+            c_best, e_hat, conflict, det = dets[j]
+            if k is None and self.qmin > 0 and pen > 0:
+                self.stats["abstain_no_entity"] += 1; pen = 0.0
+            elif k is not None and gate == 0.0 and pen > 0 and self.absence == "gated":
+                self.stats["abstain_link_gate"] += 1
+            if pen > self.umax:
+                pen = self.umax; self.stats["capped_step"] += 1
+            key = (k, c_best)
+            if self.dedupe and det is not None and det.concept is not None and conflict > 0:
+                proof = (k, det.concept)
+                if proof in self._proofs:
+                    pen = min(pen, self.gv * min(max(self.tau - e_hat, 0.0), 1.0) * (gate if self.absence == "gated" else 1.0)); self.stats["dedup_skipped"] += 1
+                else:
+                    self._proofs.add(proof)
+            used = self._cum.get(key, 0.0)
+            if used + pen > self.cmax:
+                pen = max(self.cmax - used, 0.0); self.stats["capped_cumulative"] += 1
+            if pen > 0:
+                if trace:
+                    p_before = float(torch.softmax(scores[0].float(), -1)[t]); scores[0, t] = scores[0, t] - pen
+                    p_after = float(torch.softmax(scores[0].float(), -1)[t])
+                    self.gm._ctx.setdefault("scrd_trace", []).append({"tok": int(t), "concept": int(c_best), "entity_id": k, "g_link": float(g_link), "gate": gate, "p_before": p_before, "p_after": p_after, "e_hat": float(e_hat),
+                        "raw_conflict": float(conflict), "pen": float(pen), "total_decoding_penalty": float(pen), "n_readings": len(readings), "conflicting_concept": (det.concept if det else None), "conflict_source": (det.source if det else None), "v2": True,
+                        "step": int(input_ids.shape[-1]) if input_ids is not None else -1})
+                else:
+                    scores[0, t] = scores[0, t] - pen
+                self._cum[key] = used + pen; self.n_braked += 1; self.stats["penalised"] += 1; self.stats["total_penalty"] += float(pen)
+        self.gm._ctx["scrd_v2_stats"] = dict(self.stats)
+        return scores
