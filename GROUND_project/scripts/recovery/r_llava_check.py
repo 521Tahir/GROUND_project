@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from scripts.recovery.common import *
 from ground.eval.captions import PROMPT
 t0 = time.time(); model = load_ground("llava_gx23_s0"); gm = model.gm; imgs = DevImages(); ids = splits()["pilot_captions_120"][:6]
-info = {"backbone": gm.backbone_name, "hidden": int(gm.backbone.config.text_config.hidden_size) if hasattr(gm.backbone.config, "text_config") else None, "agca_layers": list(gm.cfg.agca_layers), "region_layer": getattr(gm, "_region_layer", None),
+info = {"backbone": getattr(model, "backbone_name", None), "hidden": int(gm.backbone.config.text_config.hidden_size) if hasattr(gm.backbone.config, "text_config") else None, "agca_layers": list(gm.cfg.agca_layers), "region_layer": getattr(gm, "_region_layer", None),
         "evidence_index_tokens": len(gm._evidence_index) if gm._evidence_index else 0, "scrd_v2_spec": os.environ.get("GROUND_SCRD_V2"), "image_token_id": int(gm.image_token_id)}
 rows = []
 for i in ids:
