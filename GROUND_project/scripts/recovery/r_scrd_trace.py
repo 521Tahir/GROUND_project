@@ -32,6 +32,6 @@ for k, i in enumerate(ids):
 tp = sum(len(set(r["objects"]) & set(r["gold_objects"])) for r in rows); fp = sum(len(r["hallucinated"]) for r in rows); fn = sum(len(r["missed"]) for r in rows)
 P = tp / max(tp + fp, 1); Rc = tp / max(tp + fn, 1)
 m = {**chair_scores(caps, golds), "object_precision": P, "object_recall": Rc, "object_f1": 2 * P * Rc / max(P + Rc, 1e-9), "tp": tp, "fp": fp, "fn": fn,
-     "words_per_caption": sum(len(c.split()) for c in caps) / len(caps), "penalty_events": n_ev, "events_per_caption": n_ev / len(ids), "mode": a.mode, "wall_s": time.time() - t0, "split": a.split, "DEV_ONLY": True}
+     "words_per_caption": sum(len(c.split()) for c in caps) / len(caps), "penalty_events": n_ev, "events_per_caption": n_ev / len(ids), "mode": a.mode, "wall_s": time.time() - t0, "split": a.split, "DEV_ONLY": not a.split.startswith("conf"), "CONF_POOL": a.split.startswith("conf")}
 print(json.dumps({k: v for k, v in m.items() if k != "events"}, indent=1))
 write_result(a.exp, a.variant, m, extra={"ckpt": a.ckpt if gm is not None else "qwen2_5_vl_7b", "max_new_tokens": a.tokens, "prompt": PROMPT}, rows=rows, rows_name="trace.jsonl")
