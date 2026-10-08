@@ -237,9 +237,18 @@ class GroundQwen(nn.Module):
         self._name_toks: Optional[List[List[int]]] = None   # v3.5.3 full names
         if cfg.anchor_router:
             ft, nt = [], []
+            _legacy_ft = os.environ.get("GROUND_LEGACY_FIRSTTOK", "0") == "1"
             for nm in tbox.concepts:
                 ids = tokenizer(" " + nm, add_special_tokens=False)["input_ids"] \
                     or tokenizer(nm, add_special_tokens=False)["input_ids"] or [-1]
+                # V2 recovery (2026-10-08): SentencePiece tokenizers (LLaVA-1.5 / Llama) tokenise " dog" as ['▁', '▁dog'],
+                # so EVERY concept's first token was the bare '▁' (id 29871): the first-token evidence index collapsed to a
+                # single key and the assertion confirmer never matched a name -> S-CRD, certificate and claim evidence were
+                # inert on LLaVA. Use the no-space tokenisation ('▁dog') when the first token decodes to whitespace only.
+                # Qwen's byte-level BPE is unaffected (2,999/3,000 concepts unchanged). GROUND_LEGACY_FIRSTTOK=1 restores the
+                # released behaviour for reproduction of the historical LLaVA rows.
+                if not _legacy_ft and ids and ids[0] >= 0 and tokenizer.decode([ids[0]]).strip() == "":
+                    ids = tokenizer(nm, add_special_tokens=False)["input_ids"] or [-1]
                 ft.append(int(ids[0]))
                 nt.append([int(i) for i in ids])
             self._first_tok = ft
