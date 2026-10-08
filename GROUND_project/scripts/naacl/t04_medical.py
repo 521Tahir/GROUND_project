@@ -6,7 +6,7 @@ import glob, json, os, statistics as st, csv, time
 from pathlib import Path
 RUN_ROOT = Path(os.environ["RUN_ROOT"]); R = Path(os.environ["GROUND_RESULTS"])
 ROWS = [("Qwen2.5-VL-7B (frozen)", "qwen2_5_vl_7b"), ("VCD", "vcd"), ("OPERA", "opera"), ("SPIN", "spin"), ("KG/Ontology-RAG", "kg_rag"), ("Post-hoc DL verifier", "posthoc_verifier"),
-        ("GROUND medical, legacy claim rule (E23)", "ground_med_th"), ("GROUND medical, v4.2.7 claim rule, fusion not refit (E23b)", "ground_med_v427"), ("GROUND medical, zero-shot lens", "ground_med_zs"), ("GROUND general T-Box on medical", "ground_med_gen")]
+        ("GROUND medical, legacy claim rule (E23)", "ground_med_th"), ("GROUND medical, v4.2.7 claim rule, fusion not refit (E23b)", "ground_med_v427"), ("GROUND medical variant `ground_med` (E23; see Table XVII caption)", "ground_med"), ("GROUND medical variant `ground_med_x` (E23)", "ground_med_x")]
 def runs(method, bench):
     out = {}
     for f in glob.glob(str(R / "*" / f"*_{method}_{bench}_*" / "metrics.json")):
