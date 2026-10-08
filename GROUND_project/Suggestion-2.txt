@@ -1,0 +1,443 @@
+Missing Experiments
+
+These are the experiments I would absolutely expect.
+
+1. Latent Space Visualization (Highest Priority)
+
+This is probably the biggest missing experiment.
+
+You claim
+
+hidden states become ontology-aware.
+
+But where is the evidence?
+
+Need
+
+TSNE
+
+UMAP
+
+PCA
+
+of
+
+Baseline embeddings
+
+vs
+
+GROUND embeddings
+
+showing
+
+Animal
+
+Vehicle
+
+Person
+
+Furniture
+
+Food
+
+naturally separated.
+
+Reviewer will immediately ask
+
+"Can we actually see ontology-guided clustering?"
+
+Currently the answer is No.
+
+2. Hyperbolic Geometry Visualization
+
+Since your novelty is
+
+Hyperbolic Entailment Cone
+
+you MUST visualize it.
+
+Example
+
+Animal
+
+ / | \
+
+Dog Cat Bird
+
+
+inside Poincaré Ball
+
+before
+
+after training
+
+This is almost mandatory.
+
+3. Euclidean Box Visualization
+
+You define
+
+Box(C)
+
+Box(D)
+
+Containment
+
+Disjointness
+
+Intersection
+
+But never visualize them.
+
+Need figure like
+
+Animal Box
+
+-----------------
+
+Dog Box
+
+Cat Box
+
+Vehicle Box
+
+
+showing
+
+Subsumption
+
+Disjointness
+
+Role constraints
+
+4. Hidden State Movement
+
+OMP performs
+
+Hidden State
+
+↓
+
+Projection
+
+↓
+
+Correction
+
+Reviewer wants
+
+Before Projection
+
+↓
+
+After Projection
+
+Need cosine similarity visualization.
+
+5. Attention Heatmaps
+
+Very important.
+
+AGCA modifies attention.
+
+Need
+
+Original Attention
+
+vs
+
+Ontology Attention
+
+on image.
+
+Example
+
+Without ontology
+
+attention on background
+
+With ontology
+
+attention on dog
+
+ball
+
+person
+
+This alone increases paper quality significantly.
+
+6. Decoder Probability Shift
+
+CRD changes token probabilities.
+
+Need figure
+
+Dog
+
+0.42
+
+↓
+
+0.61
+
+Car
+
+0.38
+
+↓
+
+0.08
+
+showing ontology penalty.
+
+7. Hallucination Examples
+
+Need qualitative examples.
+
+Image
+
+↓
+
+Question
+
+↓
+
+Baseline Answer
+
+↓
+
+GROUND Answer
+
+↓
+
+Ontology Explanation
+
+Minimum 8–10 examples.
+
+8. Failure Cases
+
+Every top paper includes them.
+
+Need
+
+Cases where ontology hurts.
+
+Cases where concept routing fails.
+
+Rare object failure.
+
+Abstract concept failure.
+
+9. Complexity Analysis
+
+Missing.
+
+Need table
+
+| Model | Params | FLOPs | Training Time | Inference |
+
+Current paper only says
+
+efficient
+
+No proof.
+
+10. Memory Overhead
+
+Need
+
+GPU Memory
+
+without ontology
+
+with ontology
+
+11. Runtime Analysis
+
+Need
+
+ms/token
+
+tokens/sec
+
+latency
+
+12. Scalability
+
+Ontology
+
+1K classes
+
+5K
+
+10K
+
+20K
+
+How does runtime change?
+
+Very important.
+
+13. Ontology Size Sensitivity
+
+Currently only
+
+10%
+
+25%
+
+50%
+
+100%
+
+Need
+
+Number of concepts
+
+100
+
+500
+
+1000
+
+5000
+
+10000
+
+14. Router Accuracy
+
+OMP depends on routing.
+
+Need
+
+Top-1
+
+Top-5
+
+Top-k routing accuracy.
+
+15. Component Analysis
+
+Need
+
+OMP only
+
+AGCA only
+
+CRD only
+
+OMP+AGCA
+
+OMP+CRD
+
+AGCA+CRD
+
+Current ablation is too small.
+
+16. Hyperparameter Sensitivity
+
+Need
+
+β
+
+λ
+
+η
+
+top-k
+
+dimension
+
+64
+
+128
+
+256
+
+17. Geometry Comparison
+
+Compare
+
+Euclidean only
+
+Hyperbolic only
+
+Product manifold
+
+This experiment is essential because it directly supports your core claim about combining geometries.
+
+18. Calibration Curves
+
+ECE reported.
+
+Need reliability diagram.
+
+19. Confusion Matrix
+
+Need
+
+Concept prediction confusion.
+
+20. Statistical Analysis
+
+Need
+
+95% CI
+
+Effect size
+
+Bootstrap intervals
+
+Not only p-values.
+
+Missing Baselines
+
+Current baselines are decent, but reviewers may ask for broader comparisons.
+
+Possible additions include:
+
+BLIP-2
+InstructBLIP
+Kosmos-2
+Molmo
+MiniCPM-V
+Phi-4 Multimodal (if available for your experimental period)
+Missing Tables
+
+Need additional tables such as:
+
+Runtime comparison
+Memory usage
+FLOPs
+Parameter count
+Hyperparameter sensitivity
+Geometry comparison
+Qualitative error categories
+Missing Figures
+
+Currently
+
+Figure 1
+
+Figure 2
+
+Figure 3
+
+Only.
+
+I recommend increasing to 10–12 figures.
+
+Suggested additions:
+
+Architecture (existing)
+Ontology compiler (existing)
+AGCA (existing)
+Hidden embedding TSNE
+Hyperbolic Poincaré visualization
+Euclidean box visualization
+Attention heatmaps
+Decoder probability shifts
+Hallucination examples
+Runtime scaling
+Ontology size scaling
+Calibration plots
