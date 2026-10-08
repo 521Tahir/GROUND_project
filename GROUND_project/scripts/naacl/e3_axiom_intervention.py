@@ -42,6 +42,7 @@ ap.add_argument("--single-condition", action="store_true", help="E3b: run only t
 args = ap.parse_args(); t0 = time.time(); rng = random.Random(args.seed)
 R = Path(os.environ["GROUND_RESULTS"]); data = Path(os.environ["GROUND_DATA"]); G = data / os.environ.get("GROUND_GROUNDING_DIR", "grounding_v23")
 model = GroundEval(os.environ["GROUND_CKPT"] + "/" + args.ckpt, device=args.device); gm = model.gm
+tb_orig = gm.tbox            # case construction (ancestors D, coexistence partners E) always uses the DEPLOYED T-Box
 recomp_info = None
 if args.recompiled_geometry:
     gdir = Path(args.recompiled_geometry); g = torch.load(gdir / "geometry.pt", map_location="cpu", weights_only=False)
@@ -56,7 +57,7 @@ if args.recompiled_geometry:
                    "tbox_sha": hashlib.sha256((gdir / "tbox_train_pruned.json").read_bytes()).hexdigest()[:16], "n_sub": len(tb_new.sub), "n_disj": len(tb_new.disj), "n_role": len(tb_new.role_ax)}
     print(f"[E3b] recompiled geometry loaded from {gdir}; signatures refit rmse={err}", flush=True)
 tb = gm.tbox; names = tb.concepts; idx = {n: i for i, n in enumerate(names)}
-anc0 = tb.sub_closure(); oracle0 = DisjointOracle(tb)
+anc0 = tb_orig.sub_closure(); oracle0 = DisjointOracle(tb_orig)      # E3b: cases defined on the original ontology even when the consumed logic is edited
 desc = collections.defaultdict(set)
 for c, ups in anc0.items():
     for u in ups: desc[u].add(c)
