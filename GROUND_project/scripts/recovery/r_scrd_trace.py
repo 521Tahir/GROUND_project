@@ -16,7 +16,7 @@ else:
 names = gm.tbox.concepts if gm is not None else None
 rows, caps, golds, n_ev = [], [], [], 0
 for k, i in enumerate(ids):
-    if gm is not None: gm._ctx.pop("scrd_trace", None)
+    if gm is not None: gm._ctx.pop("scrd_trace", None); gm._ctx.pop("scrd_v2_stats", None)
     torch.manual_seed(0)
     cap = model.generate(imgs(i), PROMPT, max_new_tokens=a.tokens)
     tr = list(gm._ctx.get("scrd_trace", [])) if gm is not None else []
@@ -26,7 +26,7 @@ for k, i in enumerate(ids):
     ab = gm._ctx.get("abox") if gm is not None else None
     ents = [{"id": e.id, "concept": names[e.concept], "cells": len(e.cells), "prob": float(e.prob)} for e in (ab.entities if ab is not None else [])]
     objs = sorted(extract_coco_objects(cap)); g = set(gold.get(i, []))
-    rows.append({"image_id": i, "caption": cap, "gold_objects": sorted(g), "objects": objs, "hallucinated": sorted(set(objs) - g), "missed": sorted(g - set(objs)), "n_events": len(tr), "entities": ents, "events": tr})
+    rows.append({"image_id": i, "caption": cap, "gold_objects": sorted(g), "objects": objs, "hallucinated": sorted(set(objs) - g), "missed": sorted(g - set(objs)), "n_events": len(tr), "entities": ents, "v2_stats": (gm._ctx.get("scrd_v2_stats") if gm is not None else None), "events": tr})
     caps.append(cap); golds.append(g); n_ev += len(tr)
     if (k + 1) % 20 == 0: print(f"  {k+1}/{len(ids)} events={n_ev} {time.time()-t0:.0f}s", flush=True)
 tp = sum(len(set(r["objects"]) & set(r["gold_objects"])) for r in rows); fp = sum(len(r["hallucinated"]) for r in rows); fn = sum(len(r["missed"]) for r in rows)
