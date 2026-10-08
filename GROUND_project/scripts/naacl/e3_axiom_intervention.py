@@ -37,9 +37,25 @@ ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--seed
 ap.add_argument("--concepts", default="zebra,giraffe,dog,cat,bus,pizza,elephant,boat"); ap.add_argument("--unrelated", default="cup,clock,book,umbrella")
 ap.add_argument("--exp", default="E3"); ap.add_argument("--method-name", default="ground_gx23s"); ap.add_argument("--device", default="cuda:0"); ap.add_argument("--caption-tokens", type=int, default=64)
 ap.add_argument("--captions-only", action="store_true", help="skip yes/no claims (use with the config-B env so S-CRD is active)"); ap.add_argument("--claims-only", action="store_true")
+ap.add_argument("--recompiled-geometry", default=None, help="E3b: dir with geometry.pt + tbox_train_pruned.json from a Stage-I refit; replaces the manifold, the consumed logic and REFITS the compatibility signatures (router/projection/AGCA weights fixed)")
+ap.add_argument("--single-condition", action="store_true", help="E3b: run only the T0 condition of the loaded (possibly recompiled) geometry/logic")
 args = ap.parse_args(); t0 = time.time(); rng = random.Random(args.seed)
 R = Path(os.environ["GROUND_RESULTS"]); data = Path(os.environ["GROUND_DATA"]); G = data / os.environ.get("GROUND_GROUNDING_DIR", "grounding_v23")
-model = GroundEval(os.environ["GROUND_CKPT"] + "/" + args.ckpt, device=args.device); gm = model.gm; tb = gm.tbox; names = tb.concepts; idx = {n: i for i, n in enumerate(names)}
+model = GroundEval(os.environ["GROUND_CKPT"] + "/" + args.ckpt, device=args.device); gm = model.gm
+recomp_info = None
+if args.recompiled_geometry:
+    gdir = Path(args.recompiled_geometry); g = torch.load(gdir / "geometry.pt", map_location="cpu", weights_only=False)
+    dev_ = next(gm.backbone.parameters()).device
+    gm.manifold.load_state_dict({k: v.to(dev_) for k, v in g["state_dict"].items()})       # recompiled boxes/cones replace the frozen ones
+    tb_new = TBox.load(gdir / "tbox_train_pruned.json"); assert list(tb_new.concepts) == list(gm.tbox.concepts)
+    swap_logic(gm, tb_new)
+    from ground.modules.agca import DisjointIndex
+    t_sig = time.time(); err = gm.signatures.fit(gm.manifold, iters=1500, pairs_per_iter=8192, disj=DisjointIndex.from_tbox(tb_new, dev_)) if getattr(gm, "signatures", None) is not None else None
+    if getattr(gm, "agca", None) is not None: gm.agca.disj = DisjointIndex.from_tbox(tb_new, dev_)
+    recomp_info = {"geometry_dir": str(gdir), "stage1_metrics": json.load(open(gdir / "stage1_metrics.json")) if (gdir / "stage1_metrics.json").exists() else None, "signature_refit_rmse": (float(err) if err is not None else None), "signature_refit_s": time.time() - t_sig,
+                   "tbox_sha": hashlib.sha256((gdir / "tbox_train_pruned.json").read_bytes()).hexdigest()[:16], "n_sub": len(tb_new.sub), "n_disj": len(tb_new.disj), "n_role": len(tb_new.role_ax)}
+    print(f"[E3b] recompiled geometry loaded from {gdir}; signatures refit rmse={err}", flush=True)
+tb = gm.tbox; names = tb.concepts; idx = {n: i for i, n in enumerate(names)}
 anc0 = tb.sub_closure(); oracle0 = DisjointOracle(tb)
 desc = collections.defaultdict(set)
 for c, ups in anc0.items():
@@ -108,6 +124,7 @@ for cname, C, D, tb_rel, tb_irr, noop, items, cimgs in groups:
     if args.captions_only: items = []
     if args.claims_only: cimgs = []
     swap_logic(gm, tb); run_claims("T0", items); run_caps("T0", cimgs)
+    if args.single_condition: continue
     swap_logic(gm, tb_rel); run_claims("T_rel", items); run_caps("T_rel", cimgs)
     swap_logic(gm, tb_irr); run_claims("T_irr", items); run_caps("T_irr", cimgs)
     if noop: swap_logic(gm, noop[1]); run_claims("T_noop", items)
@@ -146,8 +163,8 @@ for cond in ("T0", "T_rel", "T_irr", "T_rest"):
 cap_changed_rel = sum(1 for i in cb if "T_rel" in cb[i] and cb[i]["T0"]["caption"] != cb[i]["T_rel"]["caption"]) / max(len(cb), 1)
 cap_changed_irr = sum(1 for i in cb if "T_irr" in cb[i] and cb[i]["T0"]["caption"] != cb[i]["T_irr"]["caption"]) / max(len(cb), 1)
 n_img = len({r["image_id"] for r in rows} | {c["image_id"] for c in caps})
-run_id = f"{args.exp}_{args.method_name}_axiom_intervention{'_captions' if args.captions_only else ('_claims' if args.claims_only else '')}_n{n_img}_s{args.seed}"; out = R / args.exp / run_id; out.mkdir(parents=True, exist_ok=True)
-metrics = {"claims": stats, "restoration_identical": rest_identical, "captions": capstats, "caption_changed_rate_T_rel": cap_changed_rel, "caption_changed_rate_T_irr": cap_changed_irr, "closure_verification": verify,
+run_id = f"{args.exp}_{args.method_name}_axiom_intervention{'_captions' if args.captions_only else ('_claims' if args.claims_only else '')}{'_recomp' if args.recompiled_geometry else ''}_n{n_img}_s{args.seed}"; out = R / args.exp / run_id; out.mkdir(parents=True, exist_ok=True)
+metrics = {"claims": stats, "recompilation": recomp_info, "restoration_identical": rest_identical, "captions": capstats, "caption_changed_rate_T_rel": cap_changed_rel, "caption_changed_rate_T_irr": cap_changed_irr, "closure_verification": verify,
            "n_images": n_img, "n_claim_rows": len(rows), "intervention": "fixed geometry; symbolic channel swapped (axiom index, closures, disjointness oracle); no recompilation"}
 man = {"run_id": run_id, "exp": args.exp, "model": args.method_name, "model_source": f"ground:{os.environ['GROUND_CKPT']}/{args.ckpt}", "benchmark": "axiom_intervention", "n": n_img, "seed": args.seed,
        "concepts": args.concepts, "unrelated": args.unrelated, "caption_tokens": args.caption_tokens, "git": git_state(Path(os.environ["GROUND_ROOT"])), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),

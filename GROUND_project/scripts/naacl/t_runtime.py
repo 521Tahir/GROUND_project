@@ -5,7 +5,8 @@ from pathlib import Path
 RUN_ROOT = Path(os.environ["RUN_ROOT"]); R = Path(os.environ["GROUND_RESULTS"])
 ROWS = [("Qwen2.5-VL-7B (backbone)", "E11", "qwen2_5_vl_7b_r*"), ("GROUND deployed (η=0 fast path, v4.2.5 run)", "E11", "ground_gx23_fastpath2_r*"), ("GROUND earlier implementation (zero step computed)", "E11", "ground_gx23"),
         ("VCD", "E11", "vcd_r*"), ("OPERA", "E11", "opera_r*"), ("SPIN", "E11", "spin_r*"), ("Post-hoc verifier", "E11", "posthoc_verifier_r*"),
-        ("GROUND deployed v4.2.7 config A, η=0 (E11b)", "E11b", "ground_gx23s_eta0_r*"), ("GROUND v4.2.7 config A, POES η×1 (E11b)", "E11b", "ground_gx23s_eta1_r*")]
+        ("GROUND deployed v4.2.7 config A, η=0 (E11b)", "E11b", "ground_gx23s_eta0_r*"), ("GROUND v4.2.7 config A, POES η×1 (E11b)", "E11b", "ground_gx23s_eta1_r*"),
+        ("LLaVA-1.5-7B backbone (E11b)", "E11b", "llava_1_5_7b_r*"), ("LLaVA-1.5 + GROUND config A, η=0 (E11b)", "E11b", "ground_llava_gx23s_r*")]
 KEYS = [("decode_ms_per_tok", "ms/token ↓"), ("tokens_per_s", "tokens/s ↑"), ("prefill_ms", "prefill ms ↓"), ("peak_mem_gb", "peak GB ↓")]
 def ms(v): return (st.mean(v), st.stdev(v) if len(v) > 1 else 0.0, len(v)) if v else None
 table, recs = [], []

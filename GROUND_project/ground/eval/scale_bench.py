@@ -12,13 +12,13 @@ import torch
 RESULTS = Path(os.environ.get("GROUND_RESULTS",
                               "/ceph_data/tahirahmad/GROUND_v2/results"))
 
-def bench(n, mode, device, reps=10):
+def bench(n, mode, device, reps=10, d=64):
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from ground.geometry.manifold import ProductManifoldOntology
     from ground.modules.agca import AGCA, ConceptSignatures, exact_kappa_pairs
     torch.manual_seed(0)
-    m = ProductManifoldOntology(n, 2, d_e=64, d_h=64, n_subtrees=4,
+    m = ProductManifoldOntology(n, 2, d_e=d, d_h=d, n_subtrees=4,
                                 subtree_of=torch.randint(0, 4, (n,))).to(device)
     sig = ConceptSignatures(n, 64).to(device)
     torch.cuda.reset_peak_memory_stats()
@@ -54,12 +54,13 @@ def bench(n, mode, device, reps=10):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", default="E12")
+    ap.add_argument("--d", type=int, default=64, help="box/ball dimension (deployed model: 128)")
     ap.add_argument("--device", default="cuda:0")
     a = ap.parse_args()
     grid = {}
     for n in (1000, 10_000, 30_000, 100_000):
         for mode in ("dense", "sparse", "rank"):
-            grid[f"{mode}_{n}"] = bench(n, mode, a.device)
+            grid[f"{mode}_{n}"] = bench(n, mode, a.device, d=a.d)
             print(n, mode, grid[f"{mode}_{n}"], flush=True)
     run_id = f"{a.exp}_agca_scaling_s0"
     out = RESULTS / a.exp / run_id

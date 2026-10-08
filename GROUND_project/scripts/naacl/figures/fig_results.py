@@ -44,7 +44,8 @@ def fig_runtime():
 
 # ---------------- fig_scaling ----------------
 def fig_scaling():
-    m = json.load(open(R / "E12" / "E12_agca_scaling_s0" / "metrics.json"))["metrics"]
+    _p = R / "E12b" / "E12b_agca_scaling_s0" / "metrics.json"; _d = 128 if _p.exists() else 64
+    m = json.load(open(_p if _p.exists() else R / "E12" / "E12_agca_scaling_s0" / "metrics.json"))["metrics"]
     Ns = sorted({int(k.split("_")[1]) for k in m}); modes = [("dense", "dense κ matrix", S.MUTED), ("sparse", "sparse gather", S.BACKBONE), ("rank", "rank-64 signatures (deployed)", S.GROUND)]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9))
     for ax, (key, lab) in zip(axs, (("ms", "AGCA bias time per call (ms, log)"), ("peak_gb", "Peak memory (GB, log)"))):
@@ -55,7 +56,7 @@ def fig_scaling():
             if oom and xs: ax.annotate("OOM at %s" % f"{min(oom):,}", (xs[-1], ys[-1]), xytext=(8, -2), textcoords="offset points", fontsize=7, color=S.MUTED, ha="left", va="center")
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("ontology size |N_C| (concepts)"); ax.set_ylabel(lab); ax.set_xlim(Ns[0] * 0.8, Ns[-1] * 1.6)
         ax.legend(loc="center right", fontsize=7.5)
-    axs[0].set_title("Attention-bias time vs ontology size"); axs[1].set_title("Peak memory of the bias computation")
+    axs[0].set_title(f"Attention-bias time vs ontology size (d={_d}, rank 64, fp32, k=8, m=4)"); axs[1].set_title("Peak memory of the bias computation (kernel only)")
     return S.save(fig, "fig_scaling")
 
 # ---------------- fig_coverage ----------------
@@ -78,10 +79,15 @@ def fig_coverage():
         return ms(runs(f"E*/E*_{method}_{bench}_*", key))
     variants = [("cov25", "25% cov."), ("cov50", "50%"), ("cov75", "75%"), ("cor10", "10% corr."), ("cor20", "20% corr.")]
     for ax, (bench, key, lab) in zip(axs[1:], (("pope", "f1_adversarial", "POPE-adv F1"), ("gqa", "accuracy", "GQA accuracy"))):
-        full = cell("ground_gx23", bench, key)[0] * 100
-        ys = [cell(f"ground_e09v23_{v}", bench, key)[0] * 100 for v, _ in variants]
+        fw = [ms(runs(f"FW/FW_ground_gx23s_fw_{v}_{bench}_*", key)) for v, _ in variants]
+        use_fw = all(f[2] >= 2 for f in fw)
+        if use_fw:
+            full = cell("ground_gx23s", bench, key)[0] * 100; ys = [f[0] * 100 for f in fw]; errs = [f[1] * 100 for f in fw]
+        else:
+            full = cell("ground_gx23", bench, key)[0] * 100; ys = [cell(f"ground_e09v23_{v}", bench, key)[0] * 100 for v, _ in variants]; errs = None
         x = np.arange(len(variants)); cols = [S.SEQ[2], S.SEQ[3], S.SEQ[4], S.DIV_NEG, S.DIV_NEG]
-        bars = ax.bar(x, ys, color=cols, width=0.62); S.bar_value_labels(ax, bars)
+        bars = ax.bar(x, ys, color=cols, width=0.62, yerr=errs, error_kw=dict(ecolor=S.INK2, lw=0.6, capsize=2)); S.bar_value_labels(ax, bars)
+        if use_fw: lab = lab + " (fixed weights, 3 seeds)"
         ax.axhline(full, color=S.GROUND, lw=1.2, ls="--"); ax.annotate(f"full T-Box {full:.1f}", (len(variants) - 0.5, full), xytext=(0, 4), textcoords="offset points", ha="right", fontsize=7.5, color=S.GROUND)
         ax.set_xticks(x); ax.set_xticklabels([l for _, l in variants], rotation=0, fontsize=7.5); ax.set_ylabel(lab); ax.grid(axis="x", visible=False)
         lo = min(ys + [full]); ax.set_ylim(lo - 4, max(ys + [full]) + 3); ax.set_title(f"{lab}: reduced / corrupted T-Box")

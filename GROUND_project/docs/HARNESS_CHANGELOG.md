@@ -342,3 +342,7 @@ passes `image_source` = `COCO_val2014_…`; the earlier E37 oracle-ABox POPE run
 records hit/miss counts; `GROUND_ORACLE_CONCEPTS_FROM_ABOX=1` lets `GROUND_ROUTER_MODE=oracle` use the image's gold
 concept ids as routing support (the earlier oracle rows derived concepts from the gold ANSWER text, which is empty for
 yes/no benchmarks and never set for captions — those rows were inert). No main-table method is affected.
+
+## 2026-10-08 — diagnostic-only: GROUND_TBOX_OVERRIDE (fixed-weight ontology perturbation for Fig. 4 repeats)
+Swaps the consumed T-Box logic at load time (same code path as scripts/diag/ais.py::swap_logic). Weights, geometry and
+compatibility signatures are those of the checkpoint. Runs are named ground_*_fw_* and are never main-table rows.

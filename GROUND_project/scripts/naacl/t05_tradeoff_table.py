@@ -5,7 +5,8 @@ import json, glob, os, statistics as st, csv, time
 from pathlib import Path
 RUN_ROOT = Path(os.environ["RUN_ROOT"]); R = Path(os.environ["GROUND_RESULTS"])
 ROWS = [("Qwen2.5-VL-7B (frozen)", "qwen2_5_vl_7b"), ("VCD", "vcd"), ("OPERA", "opera"), ("SPIN", "spin"), ("MR-MKG", "mrmkg"), ("KG/Ontology-RAG", "kg_rag"), ("Post-hoc DL verifier", "posthoc_verifier"), ("ASD/AOD", "aod"), ("VTI", "vti"),
-        ("GROUND deployed v4.2.7 config B (gx23c8)", "ground_gx23c8"), ("GROUND-X v2.3 legacy (gx23)", "ground_gx23"), ("  w/o S-CRD (v4.2.5)", "ground_gx23_noscrd"), ("  shuffled ontology", "ground_gx23_shuffled"), ("  no T-Box (E29)", "ground_gx23_notbox"), ("  LoRA-only (E35)", "ground_e35_lora_only"), ("  write-back (E35)", "ground_e35_writeback"), ("  oracle ABox (E37)", "ground_gx23_oracle_abox")]
+        ("GROUND deployed v4.2.7 config B (gx23c8)", "ground_gx23c8"), ("  oracle concept support (E6, captions)", "ground_gx23c8_oracle_concepts"), ("  oracle ABox (E6, captions)", "ground_gx23c8_oracle_abox"), ("  oracle concepts + ABox (E6)", "ground_gx23c8_oracle_both"),
+        ("LLaVA-1.5-7B frozen", "llava_1_5_7b"), ("LLaVA-1.5 + GROUND legacy (E06)", "ground_llava_gx23"), ("LLaVA-1.5 + GROUND config B v4.2.7 (E9)", "ground_llava_gx23c8"), ("GROUND-X v2.3 legacy (gx23)", "ground_gx23"), ("  w/o S-CRD (v4.2.5)", "ground_gx23_noscrd"), ("  shuffled ontology", "ground_gx23_shuffled"), ("  no T-Box (E29)", "ground_gx23_notbox"), ("  LoRA-only (E35)", "ground_e35_lora_only"), ("  write-back (E35)", "ground_e35_writeback"), ("  oracle ABox (E37)", "ground_gx23_oracle_abox")]
 def recs(method):
     out = {}
     for exp in ("E42", "E42b"):

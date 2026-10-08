@@ -1136,6 +1136,22 @@ class GroundEval:
             self.gm.build_crd(cache_path=ckpt / "crd_buckets.json")
         self.gm.eval()
         self.device = device
+        # Fig.4 fixed-weight ontology perturbation (2026-10-08, diagnostic, additive): GROUND_TBOX_OVERRIDE=<tbox json>
+        # swaps ONLY the logic the model consumes (axiom index, closures, disjointness oracle) at load time; weights,
+        # geometry and signatures stay those of the checkpoint. Used for ground_*_fw_* runs, never for main rows.
+        if os.environ.get("GROUND_TBOX_OVERRIDE"):
+            from ..ontology.store import TBox as _TB
+            from ..modules.omp import AxiomIndex as _AI
+            from ..ontology.disjoint import DisjointOracle as _DO
+            _tb = _TB.load(os.environ["GROUND_TBOX_OVERRIDE"]); gm_ = self.gm; dev_ = next(gm_.backbone.parameters()).device
+            assert list(_tb.concepts) == list(gm_.tbox.concepts), "override T-Box must share the concept vocabulary"
+            gm_.axiom_index = _AI(_tb.tensors(), gm_.manifold.n_concepts); gm_.axiom_index.to(dev_)
+            if gm_.omp is not None: gm_.omp.index = gm_.axiom_index
+            gm_.tbox = _tb; _or = _DO(_tb, dev_)
+            if getattr(gm_, "_anc", None) is not None: gm_._anc = _tb.sub_closure(); gm_._disj_d = _or
+            gm_._disj_oracle = _or
+            if getattr(gm_, "agca", None) is not None: gm_.agca.disj = _or
+            print(f"[eval] T-Box logic OVERRIDDEN from {os.environ['GROUND_TBOX_OVERRIDE']} (fixed weights/geometry)", flush=True)
         # E15 router-quality modes: GROUND_ROUTER_MODE=random replaces
         # routed ids with uniform-random concepts; =oracle uses the ids set
         # per example via set_oracle_concepts() (upper bound). Diagnostic

@@ -35,7 +35,7 @@ def rows(method):
 
 print("TABLE XIV. MuSLR accuracy by reasoning depth "
       "(MR-MKG: external system, not reproduced).")
-cols = [("Baseline", rows("qwen2_5_vl_7b")), ("VCD", rows("vcd")),
+cols = [("Baseline", rows("qwen2_5_vl_7b")), ("VCD", rows("vcd")), ("LoRA-only", rows("ground_e35_lora_only")),
         ("Post-hoc", rows("posthoc_verifier")), ("GROUND", rows("ground_gx23"))]
 depths = sorted(set().union(*[set(c[1]) for c in cols]))
 hdr = f"{'depth':8s}" + "".join(f"{n:>11s}" for n, _ in cols) + \

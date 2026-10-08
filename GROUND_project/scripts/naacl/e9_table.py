@@ -8,7 +8,7 @@ sys.path.insert(0, os.environ["GROUND_ROOT"])
 from pathlib import Path
 RUN_ROOT = Path(os.environ["RUN_ROOT"]); R = Path(os.environ["GROUND_RESULTS"])
 ROWS = [("LLaVA-1.5-7B frozen backbone", "llava_1_5_7b", "0 trainable"), ("LLaVA-1.5 + GROUND, legacy runtime (v4.2.5, E06)", "ground_llava_gx23", "lens L28; fusion 0.713/1.516/0.004"),
-        ("LLaVA-1.5 + GROUND, v4.2.7 claim rule (DEV-refit fusion)", "ground_llava_gx23s", "same checkpoints llava_gx23_s0-4"),
+        ("LLaVA-1.5 + GROUND, v4.2.7 claim rule (DEV-refit fusion)", lambda b: "ground_llava_gx23c8" if b == "captions" else ("ground_llava_gx23" if b in ("gqa", "mmmu") else "ground_llava_gx23s"), "same checkpoints llava_gx23_s0-4; captions = config B (S-CRD gamma_O=8, not re-selected on LLaVA DEV); GQA/MMMU reused from E06 (claim rule does not touch reasoning)"),
         ("Qwen2.5-VL-7B frozen backbone", "qwen2_5_vl_7b", ""), ("Qwen2.5-VL + GROUND deployed (v4.2.7)", "ground_gx23s", "")]
 def runs(method, bench):
     out = {}
@@ -42,12 +42,13 @@ def pope_extra(pred_path):
     return out
 def f(t, nd=1): return "n/a" if t is None else f"{t[0]:.{nd}f}±{t[1]:.{nd}f}({t[2]})"
 KEYS = [("POPE acc", "pope", "accuracy", 100), ("POPE-R F1", "pope", "f1_random", 100), ("POPE-P F1", "pope", "f1_popular", 100), ("POPE-A F1", "pope", "f1_adversarial", 100),
-        ("POPE-A prec", "pope", "precision_adversarial", 100), ("POPE-A rec", "pope", "recall_adversarial", 100), ("yes-rate", "pope", "yes_rate", 100), ("AMBER-d F1", "amber_d", "descriminative_task_f1", 1)]
+        ("POPE-A prec", "pope", "precision_adversarial", 100), ("POPE-A rec", "pope", "recall_adversarial", 100), ("yes-rate", "pope", "yes_rate", 100), ("AMBER-d F1", "amber_d", "descriminative_task_f1", 1), ("CHAIR_s", "captions", "chair_s", 100), ("CHAIR_i", "captions", "chair_i", 100), ("GQA", "gqa", "accuracy", 100), ("MMMU", "mmmu", "accuracy", 100)]
 table, records = [], []
 for label, m, params in ROWS:
-    row = {"method": label, "key": m, "params": params}
+    row = {"method": label, "key": (m("pope") if callable(m) else m), "params": params}
     for name, bench, key, sc in KEYS:
-        rr = runs(m, bench)
+        mm_ = m(bench) if callable(m) else m
+        rr = runs(mm_, bench)
         if bench == "pope" and key not in next(iter(rr.values()))[0] if rr else False:
             for sd_, (mm, src) in rr.items():
                 pp = Path(src).parent / "predictions.jsonl"
@@ -55,7 +56,7 @@ for label, m, params in ROWS:
         vals = [x[0][key] * sc for x in rr.values() if key in x[0]]
         row[name] = ms(vals); row[name + "_src"] = [x[1] for x in rr.values()]
         for s, (mm, src) in rr.items():
-            if key in mm: records.append({"experiment": "E9", "variant": m, "seed": s, "benchmark": bench, "metric": key, "value": mm[key], "source": src})
+            if key in mm: records.append({"experiment": "E9", "variant": (m(bench) if callable(m) else m), "seed": s, "benchmark": bench, "metric": key, "value": mm[key], "source": src})
     table.append(row)
 hdr = f"{'Control':78s}" + "".join(f"{k[0]:>16s}" for k in KEYS); lines = [hdr]
 for r in table: lines.append(f"{r['method']:78s}" + "".join(f"{f(r[k[0]]):>16s}" for k in KEYS))
