@@ -82,7 +82,9 @@ def run_claims(tag, items):
         for k in ("claim_p", "claim_m", "claim_evidence", "claim_detail"): gm._ctx.pop(k, None)
         ans = model.generate(img, q + suffix, max_new_tokens=4)
         rows.append({"cond": tag, "image_id": img_id, "kind": kind, "concept": names[cid], "cid": int(cid), "gold": gold, "answer": ans, "yes": bool(A.parse_yes_no(ans)),
-                     "p_yes_fused": gm._ctx.get("claim_p"), "logodds_prefusion": gm._ctx.get("claim_m"), "evidence": gm._ctx.get("claim_evidence")})
+                     "p_yes_fused": gm._ctx.get("claim_p"), "logodds_prefusion": gm._ctx.get("claim_m"), "evidence": gm._ctx.get("claim_evidence"),
+                     # V2 recovery (2026-10-08): activation record of the ontology-dependent term (Eq. 14 conflict on the witness entity)
+                     **{k: (gm._ctx.get("claim_detail") or {}).get(k) for k in ("e_hat", "raw_conflict", "weighted_conflict", "entity_id", "conflicting_concept", "conflict_source", "same_entity")}})
 def run_caps(tag, imgs):
     for img_id, img, meta in imgs:
         cap = model.generate(img, CAP_PROMPT, max_new_tokens=args.caption_tokens); low = cap.lower()
