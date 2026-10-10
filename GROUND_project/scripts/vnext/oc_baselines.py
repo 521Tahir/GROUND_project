@@ -28,14 +28,32 @@ def rules_text(q, onto, seen=None):
     for x in deps: out += rules_text(x, onto, seen)
     return out
 def compiled_text(q, onto): return f'In this task, "{q}" means any of the following and nothing else: {", ".join(onto[q]["members"])}.'
-def margin(img, prompt):
+import copy
+from qwen_vl_utils import process_vision_info
+VEND = tok.convert_tokens_to_ids("<|vision_end|>"); _cache = {"key": None}
+@torch.inference_mode()
+def margin_full(img, prompt):
     msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": prompt}]}]
-    from qwen_vl_utils import process_vision_info
     text = model.processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True); ims, _ = process_vision_info(msgs)
     inp = model.processor(text=[text], images=ims, return_tensors="pt").to(model.model.device)
-    with torch.inference_mode(): lg = model.model(**inp).logits[0, -1].float()
+    lg = model.model(**inp).logits[0, -1].float(); return float(torch.logsumexp(lg[Y], 0) - torch.logsumexp(lg[N], 0))
+@torch.inference_mode()
+def margin(img, prompt, key=None):
+    """image prefix encoded once per image (exact for the plain backbone); suffix = question text + generation prompt."""
+    msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": prompt}]}]
+    text = model.processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    if _cache["key"] != key:
+        ims, _ = process_vision_info(msgs); full = model.processor(text=[text], images=ims, return_tensors="pt").to(model.model.device)
+        P = int((full["input_ids"][0] == VEND).nonzero()[-1]) + 1
+        out = model.model(input_ids=full["input_ids"][:, :P], attention_mask=full["attention_mask"][:, :P], pixel_values=full["pixel_values"], image_grid_thw=full["image_grid_thw"], use_cache=True)
+        _cache.update(key=key, past=out.past_key_values, P=P)
+    sfx = tok(text.split("<|vision_end|>", 1)[1], add_special_tokens=False, return_tensors="pt")["input_ids"].to(model.model.device); S = sfx.shape[1]; P = _cache["P"]
+    lg = model.model(input_ids=sfx, past_key_values=copy.deepcopy(_cache["past"]), attention_mask=torch.ones(1, P + S, dtype=torch.long, device=sfx.device), cache_position=torch.arange(P, P + S, device=sfx.device), use_cache=True).logits[0, -1].float()
     return float(torch.logsumexp(lg[Y], 0) - torch.logsumexp(lg[N], 0))
 D = os.environ["GROUND_DATA"]; zimg = zipfile.ZipFile(f"{D}/coco/train2014.zip")
+_q0 = json.loads(open(f"{O}/dev_user.jsonl").readline()); _im = Image.open(BytesIO(zimg.read(f"train2014/{_q0['file']}"))).convert("RGB")
+for _p in ("Is there a dog in the image? Answer yes or no.", " ".join(rules_text(_q0["category"], U)) + ' Is there a "x" in the image? Answer yes or no.'):
+    print("EQUIV-CHECK full %.4f cached %.4f" % (margin_full(_im, _p), margin(_im, _p, "chk")), flush=True)
 for split in ("dev", "test"):
     for kind, onto in (("user", U), ("control", CT)):
         qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}.jsonl")]; out_p = f"{O}/baselines_{split}_{kind}.jsonl"
@@ -46,8 +64,8 @@ for split in ("dev", "test"):
                 if (q["image_id"], q["category"]) in done: continue
                 img = cache_img.get(q["image_id"]) or Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); cache_img = {q["image_id"]: img}
                 Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") == "F4" else f'Is there a "{Q}" in the image? Answer yes or no.'
-                rec = {**q, "m_B0": margin(img, ask), "m_B1_rules": margin(img, " ".join(rules_text(Q, onto)) + " " + ask)}
-                if kind == "user": rec["m_B1_compiled"] = margin(img, compiled_text(Q, onto) + " " + ask)
+                K = q["image_id"]; rec = {**q, "m_B0": margin(img, ask, K), "m_B1_rules": margin(img, " ".join(rules_text(Q, onto)) + " " + ask, K)}
+                if kind == "user": rec["m_B1_compiled"] = margin(img, compiled_text(Q, onto) + " " + ask, K)
                 out.write(json.dumps(rec) + "\n")
                 if (k + 1) % 200 == 0: out.flush(); print(f"  {split}/{kind} {k+1}/{len(qs)} {time.time()-t0:.0f}s", flush=True)
 print("DONE", time.time() - t0)
