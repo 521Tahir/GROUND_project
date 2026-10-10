@@ -36,7 +36,7 @@ def margin(img, prompt, key):
     c = Cap()
     if X == "internvl2_5_8b":
         from ground.models.internvl_util import load_image_tiles
-        if _tiles["key"] != key: _tiles.update(key=key, pv=load_image_tiles(img).to(torch.bfloat16).to(model.device))
+        if _tiles["key"] != key: _tiles.update(key=key, pv=load_image_tiles(img, max_num=int(os.environ.get("OC_INTERNVL_MAXNUM", "1"))).to(torch.bfloat16).to(model.device))   # 2026-10-10: one 448px tile for ALL InternVL methods (cost; disclosed)
         model.model.chat(tok, _tiles["pv"], "<image>\n" + prompt, dict(max_new_tokens=1, do_sample=False, logits_processor=LogitsProcessorList([c])))
     else:
         model.generate(img, prompt, max_new_tokens=1, logits_processor=LogitsProcessorList([c]))
