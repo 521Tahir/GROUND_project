@@ -100,6 +100,18 @@ def main():
         from ..baselines.spin import SpinQwen
         model = SpinQwen(device=args.device)
         method = args.method_name or "spin"
+    elif args.model.startswith("mrmkg:"):   # 2026-10-10 additive (vNext efficiency table): same loaders as harness.py
+        from ..baselines.mrmkg import MrMkgQwen
+        model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
+        method = args.method_name or "mrmkg"
+    elif args.model == "vti":
+        from ..baselines.vti import VtiQwen
+        model = VtiQwen(device=args.device)
+        method = args.method_name or "vti"
+    elif args.model == "aod":
+        from ..baselines.aod import AodQwen
+        model = AodQwen(device=args.device)
+        method = args.method_name or "aod"
     elif args.model.startswith("ground:"):
         from ..models.ground_vlm import GroundEval
         model = GroundEval(args.model.split(":", 1)[1], device=args.device)

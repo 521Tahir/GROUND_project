@@ -352,3 +352,8 @@ No file under ground/eval/ was modified (chair.py, captions.py, harness.py, ambe
 Audit notes recorded for the manuscript (not changes): CHAIR-i here counts UNIQUE objects per caption (set), a documented departure from the
 per-mention count of Rohrbach et al.; plural handling strips a trailing 's' only; both apply identically to every method. Verification-table
 columns C_ext/C_link/C_elig are by construction (verification_audit.json). Any future fix must be applied to all methods and logged here.
+
+## 2026-10-10 — profile_cost: MR-MKG, VTI, ASD/AOD loaders (vNext efficiency table)
+Additive only: the cost profiler now accepts `mrmkg:<ckpt>`, `vti`, `aod`, using the exact loaders of `ground/eval/harness.py`.
+Timing protocol, prompt, image set (20 COCO val2014), and token budget unchanged for all methods. Discovered as a coverage gap
+(efficiency rows missing for three baselines), not in response to any GROUND score.
