@@ -10,7 +10,7 @@ from ground.models.ground_vlm import GroundEval
 from qwen_vl_utils import process_vision_info
 ap = argparse.ArgumentParser(); ap.add_argument("--validate", action="store_true"); a = ap.parse_args()
 W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; t0 = time.time()
-model = GroundEval(os.environ["GROUND_CKPT"] + "/gx23_s0", device="cuda:0"); gm = model.gm; bb = gm.backbone; proc = model.processor
+model = GroundEval(os.environ["GROUND_CKPT"] + "/" + os.environ.get("OC_CKPT", "gx23_s0"), device="cuda:0"); gm = model.gm; bb = gm.backbone; proc = model.processor
 Y, N = list(gm._yes_ids), list(gm._no_ids); names = gm.tbox.concepts; idx = {n: i for i, n in enumerate(names)}
 D = os.environ["GROUND_DATA"]
 with zipfile.ZipFile(f"{D}/coco/annotations_trainval2014.zip") as z: COCO = sorted(c["name"] for c in json.loads(z.read("annotations/instances_train2014.json"))["categories"])
@@ -44,7 +44,7 @@ if a.validate:
         img = Image.open(BytesIO(zimg.read(f"train2014/{imgs[r['image_id']][0]}"))).convert("RGB"); m, e = score_image(img)
         dm += [abs(m[c] - r["m"][c]) for c in COCO]; de += [abs((e[c] or 0) - (r["e_hat"][c] or 0)) for c in COCO]; flips += sum((m[c] > 0) != (r["m"][c] > 0) for c in COCO)
     print(json.dumps({"n_margins": len(dm), "max_abs_dm": max(dm), "mean_abs_dm": sum(dm) / len(dm), "sign_flips": flips, "max_abs_de": max(de), "s_per_image": (time.time() - t0) / len(slow)}, indent=1)); sys.exit()
-out_p = f"{O}/leafscores_fast_gx23_s0.jsonl"; done = {json.loads(l)["image_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
+out_p = f"{O}/leafscores_fast_" + os.environ.get("OC_CKPT", "gx23_s0") + ".jsonl"; done = {json.loads(l)["image_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
 with open(out_p, "a") as out:
     for k, (iid, (fn, split)) in enumerate(sorted(imgs.items())):
         if iid in done: continue
