@@ -18,7 +18,7 @@ cat = {c["id"]: c["name"] for c in inst["categories"]}; sup = collections.defaul
 for c in inst["categories"]: sup[c["supercategory"]].append(c["name"])
 files = {im["id"]: im["file_name"] for im in inst["images"]}; gold = collections.defaultdict(set)
 for a in inst["annotations"]: gold[a["image_id"]].add(cat[a["category_id"]])
-COCO = sorted(cat.values()); rng = random.Random(20261010)
+COCO = sorted(cat.values()); OSEED = int(os.environ.get("OC_ONTO_SEED", "20261010")); SFX = os.environ.get("OC_SUFFIX", ""); rng = random.Random(OSEED)
 NONCE = ["wug", "dax", "blicket", "fep", "toma", "zorp", "kiki", "bouba", "glorp", "snib", "vimble", "trelk", "plonk", "quiv", "mork", "yerk", "drane", "fosh", "gleep", "hux", "jabe", "klon", "norf", "prell", "skee"]
 rng.shuffle(NONCE); U = {}
 def add(name, fam, rules, compiled, extra=None): U[name] = {"family": fam, "rules": rules, "members": sorted(compiled), **(extra or {})}
@@ -54,12 +54,12 @@ def questions(img_ids, onto, nq=6, conflict=True):
                                      "conflict": (q in conf_pos or q in conf_neg), "members_present": sorted(set(d["members"]) & g)})
     return out
 os.makedirs(f"{W}/ontocontrol", exist_ok=True)
-json.dump(U, open(f"{W}/ontocontrol/user_ontology.json", "w"), indent=1); json.dump(CTRL, open(f"{W}/ontocontrol/control_ontology.json", "w"), indent=1)
+json.dump(U, open(f"{W}/ontocontrol/user_ontology{SFX}.json", "w"), indent=1); json.dump(CTRL, open(f"{W}/ontocontrol/control_ontology{SFX}.json", "w"), indent=1)
 rs = random.Random(7); dev = [i for i in SPL["dev_pool"] if i in files]; conf = [i for i in SPL["conf_pool"] if i in files]; rs.shuffle(dev); rs.shuffle(conf)
 for name, ids, n in (("dev", dev, 150), ("test", conf, 300)):
     qs = questions(ids[:n], U); qc = questions(ids[:n], CTRL, nq=3, conflict=False)
-    with open(f"{W}/ontocontrol/{name}_user.jsonl", "w") as f: [f.write(json.dumps(q) + "\n") for q in qs]
-    with open(f"{W}/ontocontrol/{name}_control.jsonl", "w") as f: [f.write(json.dumps(q) + "\n") for q in qc]
+    with open(f"{W}/ontocontrol/{name}_user{SFX}.jsonl", "w") as f: [f.write(json.dumps(q) + "\n") for q in qs]
+    with open(f"{W}/ontocontrol/{name}_control{SFX}.jsonl", "w") as f: [f.write(json.dumps(q) + "\n") for q in qc]
     c = collections.Counter((q["family"], q["gold"], q["conflict"]) for q in qs)
     print(name, "images", len({q['image_id'] for q in qs}), "user questions", len(qs), "control questions", len(qc), sorted(c.items()))
 print("categories", collections.Counter(d["family"] for d in U.values()))

@@ -10,7 +10,7 @@ import torch
 from PIL import Image
 from ground.models.wrapper import VLM
 W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; t0 = time.time()
-U = json.load(open(f"{O}/user_ontology.json")); CT = json.load(open(f"{O}/control_ontology.json"))
+SFX = os.environ.get("OC_SUFFIX", ""); U = json.load(open(f"{O}/user_ontology{SFX}.json")); CT = json.load(open(f"{O}/control_ontology{SFX}.json"))
 model = VLM("qwen2_5_vl_7b", device="cuda:0"); tok = model.processor.tokenizer
 Y = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("Yes", "yes", " Yes", " yes", "YES")}); N = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("No", "no", " No", " no", "NO")})
 def a(w): return ("an " if w[0] in "aeiou" else "a ") + w
@@ -51,12 +51,12 @@ def margin(img, prompt, key=None):
     lg = model.model(input_ids=sfx, past_key_values=copy.deepcopy(_cache["past"]), attention_mask=torch.ones(1, P + S, dtype=torch.long, device=sfx.device), cache_position=torch.arange(P, P + S, device=sfx.device), use_cache=True).logits[0, -1].float()
     return float(torch.logsumexp(lg[Y], 0) - torch.logsumexp(lg[N], 0))
 D = os.environ["GROUND_DATA"]; zimg = zipfile.ZipFile(f"{D}/coco/train2014.zip")
-_q0 = json.loads(open(f"{O}/dev_user.jsonl").readline()); _im = Image.open(BytesIO(zimg.read(f"train2014/{_q0['file']}"))).convert("RGB")
+_q0 = json.loads(open(f"{O}/dev_user{SFX}.jsonl").readline()); _im = Image.open(BytesIO(zimg.read(f"train2014/{_q0['file']}"))).convert("RGB")
 for _p in ("Is there a dog in the image? Answer yes or no.", " ".join(rules_text(_q0["category"], U)) + ' Is there a "x" in the image? Answer yes or no.'):
     print("EQUIV-CHECK full %.4f cached %.4f" % (margin_full(_im, _p), margin(_im, _p, "chk")), flush=True)
 for split in ("dev", "test"):
     for kind, onto in (("user", U), ("control", CT)):
-        qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}.jsonl")]; out_p = f"{O}/baselines_{split}_{kind}.jsonl"
+        qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}{SFX}.jsonl")]; out_p = f"{O}/baselines_{split}_{kind}{SFX}.jsonl"
         done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
         cache_img = {}
         with open(out_p, "a") as out:

@@ -9,7 +9,7 @@ from ground.models.wrapper import VLM
 import importlib.util
 W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; t0 = time.time()
 spec = importlib.util.spec_from_file_location("ob", os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py"))
-U = json.load(open(f"{O}/user_ontology.json")); CT = json.load(open(f"{O}/control_ontology.json"))
+SFX = os.environ.get("OC_SUFFIX", ""); U = json.load(open(f"{O}/user_ontology{SFX}.json")); CT = json.load(open(f"{O}/control_ontology{SFX}.json"))
 src = open(os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py")).read()
 ns = {}; exec(src[src.index("def a(w)"):src.index("def compiled_text")], ns); rules_text = ns["rules_text"]
 model = VLM("qwen2_5_vl_7b", device="cuda:0"); proc = model.processor
@@ -30,4 +30,4 @@ for kind, onto in (("user", U), ("control", CT)):
         res[f"{kind}:{q}"] = {"raw": txt, "members": mem, "reasoner_members": onto[q]["members"], "exact": mem == sorted(onto[q]["members"]),
                               "missing": sorted(set(onto[q]["members"]) - set(mem)), "extra": sorted(set(mem) - set(onto[q]["members"])), "family": onto[q]["family"]}
         print(kind, q, "exact" if res[f"{kind}:{q}"]["exact"] else f"missing {res[f'{kind}:{q}']['missing']} extra {res[f'{kind}:{q}']['extra']}", flush=True)
-json.dump(res, open(f"{O}/llm_compiled.json", "w"), indent=1); print("DONE", time.time() - t0)
+json.dump(res, open(f"{O}/llm_compiled{SFX}.json", "w"), indent=1); print("DONE", time.time() - t0)
