@@ -147,6 +147,7 @@ def main():
         toks.append(len(model.tok.encode(out) if hasattr(model, "tok")
                         else out.split()))
     peak_gb = torch.cuda.max_memory_allocated() / 2**30
+    peak_reserved_gb = torch.cuda.max_memory_reserved() / 2**30   # 2026-10-11 additive: reserved VRAM reported separately from allocated
     n_tok = sum(toks)
     wall = sum(walls)
     # method-added trainable params (GROUND modules; 0 for pure decoders)
@@ -161,7 +162,7 @@ def main():
         "prefill_ms": 1000 * sum(t_first) / len(t_first),
         "decode_ms_per_tok": 1000 * (wall - sum(t_first)) / max(n_tok, 1),
         "tokens_per_s": n_tok / wall,
-        "peak_mem_gb": peak_gb,
+        "peak_mem_gb": peak_gb, "peak_reserved_gb": peak_reserved_gb,
         "wall_s_per_image": wall / len(imgs),
         "n": len(imgs), "max_new_tokens": args.max_new_tokens,
     }

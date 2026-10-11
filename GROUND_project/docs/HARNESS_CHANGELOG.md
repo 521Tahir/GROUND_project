@@ -357,3 +357,7 @@ columns C_ext/C_link/C_elig are by construction (verification_audit.json). Any f
 Additive only: the cost profiler now accepts `mrmkg:<ckpt>`, `vti`, `aod`, using the exact loaders of `ground/eval/harness.py`.
 Timing protocol, prompt, image set (20 COCO val2014), and token budget unchanged for all methods. Discovered as a coverage gap
 (efficiency rows missing for three baselines), not in response to any GROUND score.
+
+## 2026-10-11 — profile_cost: peak reserved VRAM
+Additive: records `peak_reserved_gb` (torch.cuda.max_memory_reserved) next to `peak_mem_gb` (allocated). Required by the final
+efficiency report (allocated vs reserved distinguished). All methods re-profiled under exp VNEF2 in one session; protocol otherwise unchanged.
