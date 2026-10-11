@@ -1411,3 +1411,12 @@ Registered E26–E44 (docs/EXPERIMENT_REGISTER.md, Phase 6). Status at end of se
   (counts match the JSON exactly), server bound to 127.0.0.1:7474/7687 in tmux `neo4j_ground`.
   Access and restart instructions: `$GROUND_CEPH/tools/neo4j_ground/README_RUN.md`.
 - GPUs untouched; nothing of mine running.
+
+## Session 2026-10-11 (vNext workspace experiments/ground_vnext_20261010T021748Z)
+- Ran: lexical-ambiguity OntoControl (VNLEX*), evidence-noise robustness, final statistics (48 OntoControl comparisons, all Holm-significant), full figure set
+  (figures_final/, 18 figures) and FINAL_PAPER_TABLES/FIGURES.tex via scripts/generate_all_paper_artifacts.py; named deliverables via scripts/build_deliverables.py.
+- METHODOLOGY.md doc revision: §11 GROUND-ONTO and §E 21 code-verified errata for deployed 4.2.7 (no behaviour change). pytest: 153 passed.
+- verify_results.py: 22 errors, all in runs that feed no table (Cursor-session MMHALLOCK, partial E57 cg13 MMHal answers, one CHAIRDEV3 dir).
+- Pending: VNEF2 re-profiling (needs an idle GPU; releaser log $GROUND_CEPH/logs/vnef2_releaser.log).
+## BLOCKED
+- Manuscript integration of the new tables/figures and the reframing around GROUND-ONTO is the author's call (title/claims change).
