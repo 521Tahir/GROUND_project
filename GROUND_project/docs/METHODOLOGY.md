@@ -1,6 +1,6 @@
 # GROUND — Methodology Specification
 
-**Version:** 4.2.8-rc1 (candidate; V2 recovery 2026-10-08 — DEV-selected, confirmation pending)
+**Version:** 4.2.8-rc1 (candidate; V2 recovery 2026-10-08 — DEV-selected, confirmation pending); **deployed release = 4.2.7** (see §E for code-verified errata); doc revision 2026-10-11 adds §11 GROUND-ONTO
 **Status:** authoritative. Code follows this document; when they diverge, run `/sync-methodology`.
 **Update rule (CLAUDE.md R5):** any commit that changes what the model *does* — a loss, an
 equation, a module's behaviour, a default hyperparameter — must update this file in the same
@@ -465,7 +465,54 @@ shuffled-ontology control, which must fail it.
 
 ---
 
+## 11. GROUND-ONTO — ontology-controllable grounding (vNext, 2026-10-10)
+
+Inference-only; no training. Implementation: `scripts/vnext/oc_leafscores_fast.py` (leaf evidence), workspace `scripts/oc_analyse.py` (decision),
+`scripts/vnext/build_ontocontrol.py` (closure compiler). Frozen configuration: workspace `ontocontrol/FROZEN_CONFIG.json`.
+
+- **Compilation.** For a user T-Box `T_u` (union / remove / add over groundable leaves `V`, nested category references allowed):
+  `leaves_T(Q) = { C in V : T_u |= C ⊑ Q }`, computed by memoised set closure (equivalent to EL entailment for this fragment).
+- **Leaf evidence**, once per image, reused across ontologies and questions:
+  `m(C|I) = logsumexp(yes logits) − logsumexp(no logits)` for "Is there a/an C in the image? Answer yes or no." (image-prefix KV cache reused per leaf;
+  the question is encoded in a separate pass, so the AGCA bias does not reach question tokens — §E item 19); `ê(C|I)` = region-lens evidence of §1′.
+- **Fused leaf score** `s(C|I) = a·m + b·ê + c` with the config-A claim-fusion coefficients `(a,b,c) = (0.7005, 0.8221, 1.1399)`; variants: verify-only `s = m`;
+  lens-only `s = logit(clip(ê, 1e-4, 1−1e-4))`, `−9` when a leaf has no evidence.
+- **Decision.** `Q holds in I  iff  max_{C in leaves_T(Q)} s(C|I) > τ`, τ fitted once on DEV images (maximum DEV accuracy); an empty leaf set answers no.
+- **Guarantee.** Exact conformance to `T_u` given leaf decisions; all errors come from leaf grounding. Not a guarantee of visual truth.
+
+## E. Code-verified errata for the deployed v4.2.7 release (2026-10-11)
+
+Found while writing `FINAL_GROUND_VNEXT_METHODOLOGY.tex` (every equation there cites the code function it matches). Where this document and the
+code disagree, the deployed CODE is what produced every reported number; the items below record what the code does.
+
+1. Deployed gx23_s* checkpoints have no_lora=True (verified in ground_modules.pt cfg; 0 LoRA tensors): backbone fully frozen. The paper already states "No LoRA adapter"; only CLAUDE.md §3 is outdated.
+2. Stage-2 loss in code = L_task + 0.5 L_route + 3.0 L_mem; L_ground off under anchored router, L_cons not implemented, geometry term never runs (geometry frozen through stage 2).
+3. Attention bias (AGCA) runs at layers 25-26 before the ABox layer 27 and only during prefill; the "entity-aware AGCA" never executes; bias uses the visual router top-4.
+4. Bias is row-standardised with lambda=0.5, so learned lambda_A cancels; METHODOLOGY Eq.13 unstandardised.
+5. Eq.15 shows tanh(<phi,phi>); code uses a signed form with a second Gram term and per-concept biases.
+6. Consistency decoding uses a crisp indicator (token concept in Ref(C_cur)), not exp(-E_box); H0 defaults to 1.0 (never set to median DEV entropy).
+7. Region-lens calibration in checkpoint: alpha=1.4212, z0=4.3675, tau_e=0.71 (doc: 1.452, 4.311, 0.67); null probability is constant sigma(-10).
+8. Span-level visual penalty is clipped: gamma_v*min((tau - e)+, 1); doc Eq.24 unclipped.
+9. Span-level "entity in scope" = last confirmed concept, not reset at mention boundaries or between generations in 4.2.7.
+10. Assertion history S_t in the conflict term (Eq.7) is filled only by certify.py; empty during deployed generation.
+11. e_hat(C) in code = max(max_k q(C|e_k), pooled top-8 cell posterior); doc defines only the first.
+12. Cone aperture: curvature-aware form in code; doc writes the c=1 form.
+13. Training-only energy steering: role axioms use the target box without translation b_r.
+14. Stage-1 LR code defaults 1e-2/5e-3 (CLAUDE.md 1e-3/5e-4); deployed geometry ran 100,000 steps (default 4,000).
+15. Worktree name tokenisation includes the 4.2.8-rc1 whitespace fallback by default (affects LLaVA, almost never Qwen).
+16. Certificate evidence condition (tau_ev=0.5) applied in eval/certify.py, not modules/certificate.py.
+17. GROUND-ONTO leaf lists come from set closure (build_ontocontrol.py), equivalent to EL entailment for this fragment (verified: oc_scaling.py correctness check).
+18. GROUND-ONTO reuses config-A (a,b,c) but b multiplies image-level e_hat with no conflict term.
+19. GROUND-ONTO fast path encodes the question in a separate pass, so the attention bias does not reach question tokens (validated vs slow path: mean |dm| 0.07, 1/720 sign flips).
+20. Lens-only GROUND-ONTO variant uses logit(clip(e_hat)) with -9 for missing evidence, not a=0.
+21. METHODOLOGY.md header says v4.2.8-rc1; deployed release is 4.2.7.
+Unused at deployment (excluded from the final method): POES steering (eta=0), learned write-back/CAOC, evidence brake, additive yes/no shift,
+abnormality claims (medical only), SCRD_V2, diagnostic switches, ABox spatial relations, hyperbolic coordinate at inference.
+
 ## Changelog
+
+### doc revision 2026-10-11 (documentation only; no behaviour change)
+Adds §11 (GROUND-ONTO, inference-only vNext capability, matches the vNext scripts) and §E (21 code-verified errata for deployed 4.2.7). No code, default or checkpoint changed.
 
 ### 4.2.8-rc1 (2026-10-08) — V2 recovery: deterministic caption path, tokenizer-robust name index, gated/bounded conflict-only span penalties (candidate)
 Inference-only; no checkpoint, geometry, lens or evaluator change. Selected on the development pool (never on test labels); confirmation pending.
