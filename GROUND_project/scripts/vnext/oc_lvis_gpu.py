@@ -74,7 +74,19 @@ if a.stage == "leaves":
     Yi, Ni = list(gm._yes_ids), list(gm._no_ids); idx = {n: i for i, n in enumerate(gm.tbox.concepts)}
     VEND = proc.tokenizer.convert_tokens_to_ids("<|vision_end|>")
     perm = LEAVES[:]; random.Random(0).shuffle(perm); SH = dict(zip(LEAVES, perm))
-    llm = {json.loads(l)["key"]: json.loads(l)["members"] for l in open(f"{O}/llm_compiled.jsonl")}
+    import collections as _c
+    _base = _c.defaultdict(set)
+    for _l in LEAVES:
+        for _v in {_l.lower(), re.sub(r"\s*\(.*?\)", "", _l).lower().strip()}: _base[_v].add(_l); _base[_v + "s"].add(_l); _base[_v + "es"].add(_l)
+    def _lenient(raw):          # identical to scripts/oc_lvis_analyse.py parse(): score every leaf the analysis may use for B2
+        out = set()
+        for it in re.split(r",|;|\n|\band\b", raw.lower()):
+            it = re.sub(r"^(a|an|the)\s+", "", it.strip(" .*-\t")).strip()
+            if it in _base: out |= _base[it]
+        return out
+    llm = {}
+    for _ln in open(f"{O}/llm_compiled.jsonl"):
+        _r = json.loads(_ln); llm[_r["key"]] = sorted(set(_r["members"]) | _lenient(_r["raw"]))
     need = {}
     for q in QS:
         s = need.setdefault(q["image_id"], (q, set()))[1]; s |= set(q["members"]) | {SH[m] for m in q["members"]} | set(llm.get(key(q), []))
