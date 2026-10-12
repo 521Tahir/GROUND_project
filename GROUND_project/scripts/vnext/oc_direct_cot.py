@@ -27,7 +27,7 @@ _strata = _col.defaultdict(list)
 for _q in qs: _strata[(_q["family"], bool(_q.get("conflict")))].append(_q)
 _n = min(800, len(qs)); _sel = []
 for _k, _v in sorted(_strata.items()):
-    _rr = _rnd.Random(f"subset|{SFX}|{_k}"); _m = round(_n * len(_v) / len(qs)); _sel += _rr.sample(_v, min(_m, len(_v)))
+    _rr = _rnd.Random(f"subset|{SFX.replace('_lex', '').replace('_neu', '')}|{_k}"); _m = round(_n * len(_v) / len(qs)); _sel += _rr.sample(_v, min(_m, len(_v)))
 qs = _sel
 json.dump([[q["image_id"], q["category"]] for q in qs], open(f"{O}/direct_cot_subset{SFX}.json", "w"))
 out_p = f"{O}/direct_cot{SFX}" + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
