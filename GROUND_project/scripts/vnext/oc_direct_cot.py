@@ -21,6 +21,15 @@ else:
     v = VLM("qwen2_5_vl_7b", device="cuda:0"); proc, mdl = v.processor, v.model
 zimg = {"train2014": zipfile.ZipFile(f"{D}/coco/train2014.zip")}
 qs = [json.loads(l) for l in open(f"{O}/test_user{SFX}.jsonl")]
+# pre-registered evaluation subset (cost): 800 TEST questions, stratified by (family, conflict), seed 20261012; identical for every method
+import random as _rnd, collections as _col
+_strata = _col.defaultdict(list)
+for _q in qs: _strata[(_q["family"], bool(_q.get("conflict")))].append(_q)
+_n = min(800, len(qs)); _sel = []
+for _k, _v in sorted(_strata.items()):
+    _rr = _rnd.Random(f"subset|{SFX}|{_k}"); _m = round(_n * len(_v) / len(qs)); _sel += _rr.sample(_v, min(_m, len(_v)))
+qs = _sel
+json.dump([[q["image_id"], q["category"]] for q in qs], open(f"{O}/direct_cot_subset{SFX}.json", "w"))
 out_p = f"{O}/direct_cot{SFX}" + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
 done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
 t0 = time.time()
