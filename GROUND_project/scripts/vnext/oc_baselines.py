@@ -45,6 +45,8 @@ def rules_text(q, onto, seen=None):
             if ST == "neg": out += [f'In this task, {a(x)} is never a "{q}".' for x in order(r["of"])]
             elif ST == "para": out.append(f'For this task, "{q}" excludes: {", ".join(order(r["of"]))}.')
             else: out.append(f'In this task, the following do NOT count as "{q}": {", ".join(order(r["of"]))}.')
+        elif r["type"] == "attribute":   # V1 stress set only: a condition outside the supported fragment, rendered as a user would write it
+            out.append(f'A "{q}" is any {r["of"][0]} that is {r["attr"]}.')
         elif r["type"] == "add":
             out.append((f'For this task, also treat these as "{q}": ' if ST == "para" else f'In this task, the following DO count as "{q}": ') + ", ".join(order(r["of"])) + ".")
     for x in deps: out += rules_text(x, onto, seen)

@@ -49,13 +49,17 @@ for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U),
         ids = {k: f"K{i:02d}" for i, k in enumerate(sorted(onto))}
         onto_v = {ids[k]: {**d, "rules": [{**r, "of": [ids.get(x, x) for x in r["of"]]} for r in d["rules"]]} for k, d in onto.items()}
     for q in onto:
+        if os.environ.get("OC_ONLY_EXPECT") and not onto[q].get("expect"): continue     # V1 stress set: compile only the target concepts
         qv = ids[q] if OPAQUE else q; ov = onto_v if OPAQUE else onto
         prompt = (" ".join(rules_text(qv, ov)) + f' Using only these definitions, list every object from the following vocabulary that counts as "{qv}" in this task. '
                   f"Vocabulary: {', '.join(COCO)}. Answer with a comma-separated list of vocabulary items and nothing else.")
+        INV = (" If the definitions are circular, contradictory, mention objects that are not in the vocabulary, or use conditions that cannot be expressed "
+               "as a list of vocabulary items, answer 'ANSWER: INVALID' instead.") if os.environ.get("OC_ALLOW_INVALID") else ""   # V1 stress set: the compiler may refuse, as the reasoner does
+        prompt += INV
         if os.environ.get("OC_COT"):   # 2026-10-12 reviewer round: reason step by step, self-check, then a final line 'ANSWER: ...'
             prompt = (" ".join(rules_text(qv, ov)) + f' Using only these definitions (they may differ from the usual meaning of the words), determine which objects from the vocabulary count as "{qv}" in this task. '
                       f"Vocabulary: {', '.join(COCO)}. Think step by step: expand every category that is defined in terms of other categories, apply every removal and addition, "
-                      "then check your list against each definition once more. Finish with one line of the form 'ANSWER: item1, item2, ...' using vocabulary items only.")
+                      "then check your list against each definition once more. Finish with one line of the form 'ANSWER: item1, item2, ...' using vocabulary items only." + INV)
             raw = ask(prompt); txt = raw.split("ANSWER:")[-1] if "ANSWER:" in raw else raw
         else:
             txt = ask(prompt)
