@@ -59,7 +59,7 @@ with open(lp, "a") as f:
         f.write(json.dumps({"image_id": iid, "split": split, "m": m}) + "\n"); f.flush()
         if (k + 1) % 20 == 0: print(f"leaves {k+1}/{len(imgs)} {time.time()-t0:.0f}s", flush=True)
 # 2) question-level baselines
-for sfx in ("", "_o2"):
+for sfx in os.environ.get("OC_GEN_SUFFIXES", ",_o2").split(","):
     U = json.load(open(f"{O}/user_ontology{sfx}.json")); qp = f"{O}/gen_{X}_questions{sfx}.jsonl"
     done = {(json.loads(l)["split"], json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(qp)} if os.path.exists(qp) else set()
     with open(qp, "a") as f:
@@ -68,7 +68,7 @@ for sfx in ("", "_o2"):
             for k, q in enumerate(qs):
                 if (split, q["image_id"], q["category"]) in done: continue
                 img = load_img(q["file"]); Q = q["category"]
-                ask = f"Is there {a(Q)} in the image? Answer yes or no." if U[Q]["family"] == "F4" else f'Is there a "{Q}" in the image? Answer yes or no.'
+                ask = f"Is there {a(Q)} in the image? Answer yes or no." if U[Q]["family"] in ("F4", "WN", "WNedit") else f'Is there a "{Q}" in the image? Answer yes or no.'
                 comp = f'In this task, "{Q}" means any of the following and nothing else: {", ".join(U[Q]["members"])}.'
                 f.write(json.dumps({**q, "split": split, "m_B0": margin(img, ask, q["image_id"]), "m_B1_compiled": margin(img, comp + " " + ask, q["image_id"])}) + "\n")
                 if (k + 1) % 200 == 0: f.flush(); print(f"q{sfx} {split} {k+1}/{len(qs)} {time.time()-t0:.0f}s", flush=True)

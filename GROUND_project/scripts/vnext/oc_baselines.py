@@ -21,7 +21,7 @@ def rules_text(q, onto, seen=None):
     for r in d["rules"]:
         if r["type"] == "union":
             items = r["of"]; deps += [x for x in items if x in onto and x != q]
-            if d["family"] == "F4": out.append(f'Normally, the category "{q}" includes: {", ".join(items)}.')
+            if d["family"] in ("F4", "WNedit"): out.append(f'Normally, the category "{q}" includes: {", ".join(items)}.')
             else: out.append(f'A "{q}" is any of the following: ' + ", ".join(a(x) if x not in onto else f'a "{x}"' for x in items) + ".")
         elif r["type"] == "remove": out.append(f'In this task, the following do NOT count as "{q}": {", ".join(r["of"])}.')
         elif r["type"] == "add": out.append(f'In this task, the following DO count as "{q}": {", ".join(r["of"])}.')
@@ -63,7 +63,7 @@ for split in ("dev", "test"):
             for k, q in enumerate(qs):
                 if (q["image_id"], q["category"]) in done: continue
                 img = cache_img.get(q["image_id"]) or Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); cache_img = {q["image_id"]: img}
-                Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") == "F4" else f'Is there a "{Q}" in the image? Answer yes or no.'
+                Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") in ("F4", "WN", "WNedit") else f'Is there a "{Q}" in the image? Answer yes or no.'
                 K = q["image_id"]; rec = {**q, "m_B0": margin(img, ask, K), "m_B1_rules": margin(img, " ".join(rules_text(Q, onto)) + " " + ask, K)}
                 if kind == "user": rec["m_B1_compiled"] = margin(img, compiled_text(Q, onto) + " " + ask, K)
                 out.write(json.dumps(rec) + "\n")
