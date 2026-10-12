@@ -99,7 +99,7 @@ elif MODE == "compile":
                 f"Vocabulary: {', '.join(COCO)}.")
         prompt = base + (" Think step by step: expand every category defined in terms of other categories, apply every removal and addition, then check the formula against each definition once more. Finish with one line of the form 'ANSWER: <formula>'."
                          if COT else " Answer with one line of the form 'ANSWER: <formula>' and nothing else.")
-        torch.cuda.synchronize(); t1 = time.time(); raw, ntok = gen(prompt, 1200 if COT else 300); torch.cuda.synchronize()
+        torch.cuda.synchronize(); t1 = time.time(); raw, ntok = gen(prompt, int(os.environ.get("OC_MAXTOK", 1200 if COT else 300))); torch.cuda.synchronize()
         res[f"user:{S}"] = {"raw": raw.split("ANSWER:")[-1].strip() if "ANSWER:" in raw else raw.strip(), "full": raw, "gen_s": time.time() - t1, "gen_tokens": ntok, "family": U[S]["family"]}
         print(S, res[f"user:{S}"]["raw"][:160], flush=True)
     json.dump(res, open(f"{O}/llm_compiled_bool" + ("_32b" if C else "") + ("_cot" if COT else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0, "LOAD", T_LOAD)
