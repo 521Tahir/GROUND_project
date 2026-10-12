@@ -34,6 +34,14 @@ def ask(prompt):
     with torch.inference_mode(): out = model.model.generate(**inp, max_new_tokens=(900 if os.environ.get('OC_COT') else 160), do_sample=False)
     torch.cuda.synchronize(); LAST["s"] = time.time() - _t; LAST["gen_tokens"] = int(out.shape[1] - inp["input_ids"].shape[1]); LAST["prompt_tokens"] = int(inp["input_ids"].shape[1])   # V1 W5 cost (instrumentation only)
     return proc.tokenizer.decode(out[0, inp["input_ids"].shape[1]:], skip_special_tokens=True)
+def parse_members(low):
+    # 2026-10-12 harness fix (HARNESS_CHANGELOG): longest-match-first with masking. The previous per-item regex matched "bear" inside
+    # "teddy bear" and "dog" inside "hot dog", adding spurious members to every compiler's list (B2 baselines only; GROUND-ONTO does not parse).
+    mem = set()
+    for c in sorted(COCO, key=len, reverse=True):
+        pat = r"(?<![a-z])" + re.escape(c) + r"(?![a-z])"
+        if re.search(pat, low): mem.add(c); low = re.sub(pat, " # ", low)
+    return sorted(mem)
 res = {}; LAST = {}; T_LOAD = time.time() - t0
 for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U), ("control", CT))):   # CoT runs: user ontology only (control lists unused in analysis)
     OPAQUE = os.environ.get("OC_OPAQUE")      # 2026-10-12 reviewer round: category names replaced by opaque IDs in everything the compiler sees
@@ -52,7 +60,7 @@ for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U),
         else:
             txt = ask(prompt)
         low = txt.lower()
-        mem = sorted(c for c in COCO if re.search(r"(?<![a-z])" + re.escape(c) + r"(?![a-z])", low))
+        mem = parse_members(low)
         res[f"{kind}:{q}"] = {"raw": txt, "members": mem, "reasoner_members": onto[q]["members"], "exact": mem == sorted(onto[q]["members"]),
                               "missing": sorted(set(onto[q]["members"]) - set(mem)), "extra": sorted(set(mem) - set(onto[q]["members"])), "family": onto[q]["family"], "gen_s": LAST.get("s"), "gen_tokens": LAST.get("gen_tokens"), "prompt_tokens": LAST.get("prompt_tokens")}
         print(kind, q, "exact" if res[f"{kind}:{q}"]["exact"] else f"missing {res[f'{kind}:{q}']['missing']} extra {res[f'{kind}:{q}']['extra']}", flush=True)
