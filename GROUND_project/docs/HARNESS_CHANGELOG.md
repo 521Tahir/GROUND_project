@@ -386,3 +386,9 @@ baseline). Four B2-32B-CoT outputs were truncated at the 1,200-token budget; the
 Update (same day): the normaliser also maps \& and \| and LaTeX escaped spaces. With the 2,400-token re-run (V1BOt2; no output above
 1,768 tokens) every B2-32B-CoT formula parses (27/27), 20/27 are equivalent to the reasoner's, and accuracy is 92.9 (vs 94.3 for GROUND-ONTO V1;
 +1.47 [0.95, 2.01] over images, [0.00, 3.75] with images x categories resampled). Each normalisation step raised the baseline.
+
+## 2026-10-12 — Direct CoT: truncated outputs re-generated with a larger budget (baselines only)
+Direct multimodal CoT used max_new_tokens=320 (384 on o1-Bool). Qwen2.5-VL-32B is verbose: 277/800 (o1) and 260/800 (o1-misleading) outputs hit
+the cap before 'Final answer' and were scored wrong (7B: 18–29 per file). Found while inspecting a surprising VL-32B score (59.5% on o1), after
+seeing GROUND-ONTO's scores. Fix for every direct-CoT file: re-generate ONLY outputs at the cap with 1,024 tokens (OC_RETRY_TRUNC; greedy
+decoding makes this identical to a full re-run) and overlay them in all analyses (`load()` in GROUND_V1/code/v1_name_intervention.py).
