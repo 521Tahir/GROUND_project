@@ -33,7 +33,7 @@ def ask(prompt):
     with torch.inference_mode(): out = model.model.generate(**inp, max_new_tokens=(900 if os.environ.get('OC_COT') else 160), do_sample=False)
     return proc.tokenizer.decode(out[0, inp["input_ids"].shape[1]:], skip_special_tokens=True)
 res = {}
-for kind, onto in (("user", U), ("control", CT)):
+for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U), ("control", CT))):   # CoT runs: user ontology only (control lists unused in analysis)
     for q in onto:
         prompt = (" ".join(rules_text(q, onto)) + f' Using only these definitions, list every object from the following vocabulary that counts as "{q}" in this task. '
                   f"Vocabulary: {', '.join(COCO)}. Answer with a comma-separated list of vocabulary items and nothing else.")
