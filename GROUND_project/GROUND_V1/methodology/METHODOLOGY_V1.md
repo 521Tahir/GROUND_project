@@ -50,3 +50,10 @@ evidence seeds (gx23_s0–4) for GROUND-evidence rows; baselines are determinist
 - V1.0 (2026-10-12): calibrated two-source aggregation (A4, DEV-selected); validated fragment compiler with INVALID/PARTIAL; three-valued
   answers; sequential certified-positive evaluation; formal error taxonomy (ontology / prior-consistent / name-attributable); new baselines
   (direct multimodal CoT, VL-32B); external Open Images hierarchy; neutral renaming control; rule-style variants.
+- V1.1 (2026-10-12, after the preliminary review):
+  - **Fragment F:** pairwise leaf disjointness is now an explicit axiom, needed for P1 under open-world semantics.
+  - **Scene-level Boolean layer F_B:** has(C), not, and, or, scene refs, acyclic.
+    - Compilation substitutes compiled leaf sets.
+    - Decisions use min/max (Gödel) scoring of calibrated leaf probabilities with one DEV threshold.
+    - Missing evidence is handled by Kleene three-valued evaluation.
+  - **Selective second source (optional):** answer with the MLLM-only A1 rule; run the detector on an image only if a query has a leaf within ±δ of τ1 (δ from DEV).

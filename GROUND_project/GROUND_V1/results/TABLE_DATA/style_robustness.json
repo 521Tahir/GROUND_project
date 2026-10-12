@@ -1,5 +1,57 @@
 {
  "para": {
+  "B1 (rules in context)": {
+   "input_unchanged": false,
+   "acc_orig": 81.93213084683583,
+   "acc_style_orig_tau": 78.6609599510853,
+   "acc_style_own_tau": 79.24182207276063,
+   "NI": 83.21614185264445,
+   "delta_err": 3.271170895750533,
+   "delta_err_ci": [
+    1.8529811397339557,
+    4.706971445950271
+   ]
+  },
+  "B1-c (member list in context)": {
+   "input_unchanged": false,
+   "acc_orig": 87.28217670437175,
+   "acc_style_orig_tau": 70.37603179455824,
+   "acc_style_own_tau": 71.41546927545093,
+   "NI": 79.48639559767655,
+   "delta_err": 16.906144909813513,
+   "delta_err_ci": [
+    15.318350227359977,
+    18.491489689643405
+   ]
+  },
+  "B2-7B + A4 evidence": {
+   "acc_orig": 87.55732191990218,
+   "acc_style_orig_tau": 87.12931825129931,
+   "acc_style_own_tau": 87.67960868236014,
+   "NI": 86.60959951085296,
+   "delta_err": 0.4280036686028721,
+   "delta_err_ci": [
+    -0.6999658021070799,
+    1.5207044039966056
+   ],
+   "exact_orig": "14/29",
+   "exact_style": "15/29",
+   "compile_s_per_category": 1.9645150899887085
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "acc_orig": 95.75053500458576,
+   "acc_style_orig_tau": 95.75053500458576,
+   "acc_style_own_tau": 95.75053500458576,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ],
+   "exact_orig": "25/29",
+   "exact_style": "28/29",
+   "compile_s_per_category": 11.400458434532428
+  },
   "GROUND-ONTO (A4)": {
    "acc_orig": 95.9339651482727,
    "acc_style_orig_tau": 95.9339651482727,
@@ -14,6 +66,58 @@
   }
  },
  "shuf": {
+  "B1 (rules in context)": {
+   "input_unchanged": false,
+   "acc_orig": 81.93213084683583,
+   "acc_style_orig_tau": 79.21125038214613,
+   "acc_style_own_tau": 79.02782023845919,
+   "NI": 93.73280342402936,
+   "delta_err": 2.720880464689696,
+   "delta_err_ci": [
+    1.901237163183156,
+    3.533753141352223
+   ]
+  },
+  "B1-c (member list in context)": {
+   "input_unchanged": false,
+   "acc_orig": 87.28217670437175,
+   "acc_style_orig_tau": 87.03760317945583,
+   "acc_style_own_tau": 87.03760317945583,
+   "NI": 95.53653317028432,
+   "delta_err": 0.2445735249159281,
+   "delta_err_ci": [
+    -0.518296634533134,
+    1.000318292056958
+   ]
+  },
+  "B2-7B + A4 evidence": {
+   "acc_orig": 87.55732191990218,
+   "acc_style_orig_tau": 83.79700397431978,
+   "acc_style_own_tau": 84.43900947722409,
+   "NI": 87.8018954448181,
+   "delta_err": 3.7603179455823894,
+   "delta_err_ci": [
+    2.746066029003394,
+    4.747322391434635
+   ],
+   "exact_orig": "14/29",
+   "exact_style": "10/29",
+   "compile_s_per_category": 1.0804517732726202
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "acc_orig": 95.75053500458576,
+   "acc_style_orig_tau": 95.9339651482727,
+   "acc_style_own_tau": 95.9339651482727,
+   "NI": 99.69428309385509,
+   "delta_err": -0.18343014368694538,
+   "delta_err_ci": [
+    -0.37071935345710505,
+    0.0
+   ],
+   "exact_orig": "25/29",
+   "exact_style": "28/29",
+   "compile_s_per_category": 11.986907399933914
+  },
   "GROUND-ONTO (A4)": {
    "acc_orig": 95.9339651482727,
    "acc_style_orig_tau": 95.9339651482727,
@@ -28,6 +132,58 @@
   }
  },
  "verbose": {
+  "B1 (rules in context)": {
+   "input_unchanged": false,
+   "acc_orig": 81.93213084683583,
+   "acc_style_orig_tau": 80.83154998471416,
+   "acc_style_own_tau": 81.84041577499237,
+   "NI": 88.99419137878326,
+   "delta_err": 1.100580862121675,
+   "delta_err_ci": [
+    -0.030186636971291078,
+    2.1745700855564527
+   ]
+  },
+  "B1-c (member list in context)": {
+   "input_unchanged": true,
+   "acc_orig": 87.28217670437175,
+   "acc_style_orig_tau": 87.28217670437175,
+   "acc_style_own_tau": 87.25160501375726,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "B2-7B + A4 evidence": {
+   "acc_orig": 87.55732191990218,
+   "acc_style_orig_tau": 78.56924487924182,
+   "acc_style_own_tau": 79.15010700091715,
+   "NI": 79.88382757566494,
+   "delta_err": 8.988077040660347,
+   "delta_err_ci": [
+    7.384377596428356,
+    10.540790380252577
+   ],
+   "exact_orig": "14/29",
+   "exact_style": "10/29",
+   "compile_s_per_category": 1.2430092361238267
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "acc_orig": 95.75053500458576,
+   "acc_style_orig_tau": 95.78110669520025,
+   "acc_style_own_tau": 95.16967288291043,
+   "NI": 99.54142464078264,
+   "delta_err": -0.030571690614490665,
+   "delta_err_ci": [
+    -0.27305825242718446,
+    0.21066096036955054
+   ],
+   "exact_orig": "25/29",
+   "exact_style": "25/29",
+   "compile_s_per_category": 12.700657227943683
+  },
   "GROUND-ONTO (A4)": {
    "acc_orig": 95.9339651482727,
    "acc_style_orig_tau": 95.9339651482727,
@@ -42,6 +198,58 @@
   }
  },
  "neg": {
+  "B1 (rules in context)": {
+   "input_unchanged": false,
+   "acc_orig": 81.93213084683583,
+   "acc_style_orig_tau": 82.78813818404159,
+   "acc_style_own_tau": 82.7269948028126,
+   "NI": 98.53255885050444,
+   "delta_err": -0.856007337205747,
+   "delta_err_ci": [
+    -1.237631235949682,
+    -0.486470051687443
+   ]
+  },
+  "B1-c (member list in context)": {
+   "input_unchanged": true,
+   "acc_orig": 87.28217670437175,
+   "acc_style_orig_tau": 87.28217670437175,
+   "acc_style_own_tau": 87.25160501375726,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "B2-7B + A4 evidence": {
+   "acc_orig": 87.55732191990218,
+   "acc_style_orig_tau": 87.49617853867319,
+   "acc_style_own_tau": 87.49617853867319,
+   "NI": 99.93885661877103,
+   "delta_err": 0.06114338122898133,
+   "delta_err_ci": [
+    0.0,
+    0.15370545459220344
+   ],
+   "exact_orig": "14/29",
+   "exact_style": "14/29",
+   "compile_s_per_category": 1.2347425421079
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "acc_orig": 95.75053500458576,
+   "acc_style_orig_tau": 94.28309385509019,
+   "acc_style_own_tau": 94.28309385509019,
+   "NI": 98.53255885050444,
+   "delta_err": 1.4674411494955673,
+   "delta_err_ci": [
+    1.099236641221374,
+    1.8650973512415419
+   ],
+   "exact_orig": "25/29",
+   "exact_style": "24/29",
+   "compile_s_per_category": 10.909660487339414
+  },
   "GROUND-ONTO (A4)": {
    "acc_orig": 95.9339651482727,
    "acc_style_orig_tau": 95.9339651482727,

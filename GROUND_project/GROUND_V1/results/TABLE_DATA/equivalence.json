@@ -1,0 +1,117 @@
+{
+ "margin": 1.0,
+ "o1": {
+  "delta": 0.18343014368694588,
+  "ci95_twoway": [
+   0.0,
+   0.793663924868425
+  ],
+  "ci90_twoway": [
+   0.0,
+   0.6410256410256411
+  ],
+  "equivalent_at_1pt": true,
+  "max_abs_diff_95_onesided": 0.6410256410256411,
+  "n_categories": 29,
+  "discordant": [
+   8,
+   2
+  ],
+  "five_checkpoint_mean_delta": 0.09782940996636569
+ },
+ "o2": {
+  "delta": 0.09658725048293626,
+  "ci95_twoway": [
+   -0.12722747508701027,
+   0.4768628475618958
+  ],
+  "ci90_twoway": [
+   -0.0680758379813141,
+   0.3795066413662239
+  ],
+  "equivalent_at_1pt": true,
+  "max_abs_diff_95_onesided": 0.3795066413662239,
+  "n_categories": 29,
+  "discordant": [
+   6,
+   3
+  ],
+  "five_checkpoint_mean_delta": 0.11590470057950597
+ },
+ "WordNet": {
+  "delta": 0.3524511374559436,
+  "ci95_twoway": [
+   -0.06228734843054307,
+   1.0094681293149803
+  ],
+  "ci90_twoway": [
+   0.0,
+   0.8812325255773604
+  ],
+  "equivalent_at_1pt": true,
+  "max_abs_diff_95_onesided": 0.8812325255773604,
+  "n_categories": 67,
+  "discordant": [
+   14,
+   3
+  ],
+  "five_checkpoint_mean_delta": 0.40371675744952995
+ },
+ "OpenImages": {
+  "delta": 0.0,
+  "ci95_twoway": [
+   0.0,
+   0.0
+  ],
+  "ci90_twoway": [
+   0.0,
+   0.0
+  ],
+  "equivalent_at_1pt": true,
+  "max_abs_diff_95_onesided": 0.0,
+  "n_categories": 21,
+  "discordant": [
+   0,
+   0
+  ],
+  "five_checkpoint_mean_delta": 0.0
+ },
+ "o1-misleading": {
+  "delta": 0.5502904310608377,
+  "ci95_twoway": [
+   0.0,
+   1.5748793346351195
+  ],
+  "ci90_twoway": [
+   0.0,
+   1.3568828011321423
+  ],
+  "equivalent_at_1pt": false,
+  "max_abs_diff_95_onesided": 1.3568828011321423,
+  "n_categories": 29,
+  "discordant": [
+   20,
+   2
+  ],
+  "five_checkpoint_mean_delta": null
+ },
+ "o2-misleading": {
+  "delta": 0.0,
+  "ci95_twoway": [
+   -0.28490536152688684,
+   0.2756000069846699
+  ],
+  "ci90_twoway": [
+   -0.19756663859826307,
+   0.1967890595341702
+  ],
+  "equivalent_at_1pt": true,
+  "max_abs_diff_95_onesided": 0.19756663859826307,
+  "n_categories": 29,
+  "discordant": [
+   4,
+   4
+  ],
+  "five_checkpoint_mean_delta": null
+ }
+}

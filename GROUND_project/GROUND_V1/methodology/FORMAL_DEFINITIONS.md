@@ -7,7 +7,8 @@
   - `Q ≡ C_1 ⊔ … ⊔ C_n` (union definition; each `C_i ∈ V ∪ N_u`),
   - membership edits of a defined concept: `remove(Q, R)` and `add(Q, A)` with `R, A ⊆ V`, interpreted as
     `Q ≡ (⊔ standard members) ⊓ ¬(⊔ R) ⊔ (⊔ A)` restricted to `V`.
-  - Definitions are acyclic (no concept depends on itself). Leaves in `V` are mutually exclusive *names*, not necessarily disjoint *objects*.
+  - Definitions are acyclic (no concept depends on itself). Leaves in `V` are pairwise disjoint classes (`c ⊓ c' ⊑ ⊥`; COCO/LVIS label every instance
+    with exactly one class). Without this axiom a remove-edit is not entailed under open-world semantics (correction after the preliminary review).
 - `L_T(Q) = { c ∈ V : T_u ⊨ c ⊑ Q }`: the compiled leaves of `Q`.
 
 ## Validity assumptions for the ontology-conditioned truth

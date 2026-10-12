@@ -15,12 +15,12 @@ import json, os, math, random, collections, zipfile, statistics as st
 import numpy as np
 W = "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z"; O = W + "/ontocontrol"; V1 = "/home/tahirahmad/GROUND_project/GROUND_V1"
 D = os.environ.get("GROUND_DATA", "/ceph_data/tahirahmad/GROUND_v2/data")
-A, B, C = 0.7005, 0.8221, 1.1399
+FUS_A, FUS_B, FUS_C = 0.7005, 0.8221, 1.1399
 LF = {json.loads(l)["image_id"]: json.loads(l) for l in open(f"{O}/leafscores_fast_gx23_s0.jsonl")}
 PQ = {json.loads(l)["image_id"]: json.loads(l)["m"] for l in open(f"{O}/gen_qwen2_5_vl_7b_leaves.jsonl")}
 OW = {json.loads(l)["image_id"]: json.loads(l)["s"] for l in open(f"{O}/owl_scores.jsonl")}
 LEAVES = sorted(next(iter(LF.values()))["m"])
-def s_f(i, c): r = LF[i]; return A * r["m"][c] + B * (r["e_hat"].get(c) or 0.0) + C
+def s_f(i, c): r = LF[i]; return FUS_A * r["m"][c] + FUS_B * (r["e_hat"].get(c) or 0.0) + FUS_C
 with zipfile.ZipFile(f"{D}/coco/annotations_trainval2014.zip") as z: inst = json.loads(z.read("annotations/instances_train2014.json"))
 cn = {c["id"]: c["name"] for c in inst["categories"]}; GOLD = collections.defaultdict(set)
 for a in inst["annotations"]: GOLD[a["image_id"]].add(cn[a["category_id"]])
@@ -123,6 +123,15 @@ for sfx, name in (("", "o1"), ("_o2", "o2"), ("_wn", "WordNet"), ("_oi", "OpenIm
         visited.append(n_); preds.append(yes)
     R["Adaptive verification (A1, certified-positive stop)"] = {"acc": acc(preds, g), "mean_leaves_visited": st.mean(visited), "mean_leaves_exhaustive": st.mean(ks),
                                                                 "identical_to_A1": all(a_ == b_ for a_, b_ in zip(preds, R["A1 max calibrated p"]["_pred"]))}
+    t4p = R["A4 max two-source p"]["tau"]; visited4, preds4 = [], []          # same policy with the deployed V1 (A4) probabilities
+    for q in qt:
+        n_ = 0; yes = False
+        for c in sorted(mem(q), key=lambda c: -prev[c]):
+            n_ += 1
+            if prob(CAL2, feat2, q["image_id"], c) > t4p: yes = True; break
+        visited4.append(n_); preds4.append(yes)
+    R["Adaptive verification (A4, certified-positive stop)"] = {"acc": acc(preds4, g), "mean_leaves_visited": st.mean(visited4), "mean_leaves_exhaustive": st.mean(ks),
+                                                                "identical_to_A4": all(a_ == b_ for a_, b_ in zip(preds4, R["A4 max two-source p"]["_pred"]))}
     RES[name] = {k: {kk: vv for kk, vv in v.items() if kk != "_pred"} for k, v in R.items()}
     RES[name]["_n_test"] = len(qt)
     # paired predictions for later statistics
@@ -136,8 +145,18 @@ per_img = fp.sum(1); p_leaf = fp.sum() / neg.sum()
 RES["_dependence"] = {"leaf_fp_rate": float(p_leaf), "mean_fp_per_image": float(per_img.mean()), "var_fp_per_image": float(per_img.var()),
                       "binomial_var_if_independent": float((neg.sum(1) * p_leaf * (1 - p_leaf)).mean()),
                       "dispersion_ratio": float(per_img.var() / max(1e-9, (neg.sum(1) * p_leaf * (1 - p_leaf)).mean()))}
+def cc_ece(CAL, feat, imgs, pos):     # class-conditional ECE: bins over the instances of one class only (added after the preliminary review)
+    P = [(prob(CAL, feat, i, c), c in GOLD[i]) for i in imgs for c in LEAVES if (c in GOLD[i]) == pos]; bins = collections.defaultdict(list)
+    for p_, y in P: bins[min(int(p_ * 10), 9)].append((p_, y))
+    return sum(len(b_) / len(P) * abs(st.mean(p_ for p_, _ in b_) - st.mean(y for _, y in b_)) for b_ in bins.values())
+def reliability(CAL, feat, imgs):
+    P = [(prob(CAL, feat, i, c), c in GOLD[i]) for i in imgs for c in LEAVES]; bins = collections.defaultdict(list)
+    for p_, y in P: bins[min(int(p_ * 10), 9)].append((p_, y))
+    return {str(k): {"n": len(v), "mean_p": st.mean(p_ for p_, _ in v), "freq": st.mean(y for _, y in v)} for k, v in sorted(bins.items())}
 RES["_calibration"] = {"leaf_ECE_dev_A1": leaf_ece(CAL1, feat1, dev_imgs), "leaf_ECE_test_A1": leaf_ece(CAL1, feat1, test_imgs),
-                       "leaf_ECE_test_A4": leaf_ece(CAL2, feat2, [i for i in test_imgs if i in OW])}
+                       "leaf_ECE_test_A4": leaf_ece(CAL2, feat2, [i for i in test_imgs if i in OW]),
+                       "ECE_positives_test_A4": cc_ece(CAL2, feat2, test_imgs, True), "ECE_negatives_test_A4": cc_ece(CAL2, feat2, test_imgs, False),
+                       "ECE_positives_test_A1": cc_ece(CAL1, feat1, test_imgs, True), "reliability_test_A4": reliability(CAL2, feat2, test_imgs)}
 os.makedirs(f"{V1}/results/TABLE_DATA", exist_ok=True); json.dump(RES, open(f"{V1}/results/TABLE_DATA/aggregation.json", "w"), indent=1)
 for n, r in RES.items():
     if n.startswith("_"): print(n, r); continue

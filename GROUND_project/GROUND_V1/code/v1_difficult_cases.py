@@ -14,9 +14,10 @@ E1 large unions: random unions of k in {1,2,4,8,16,32,64,80} leaves on the 300 T
    presence); accuracy / FPR / FNR of A0 (max fused score) and A4 (DEV-calibrated two-source) at their fixed DEV thresholds.
 E2 missing coverage: a random fraction rho of the 80 leaves is declared ungroundable (no evidence). Closed-world policy (missing = absent)
    vs three-valued policy (decide()). Reports coverage, accuracy on answered questions and the unjustified-negative rate
-   (answered 'no' while y_T = 1) on the o1 TEST questions; 20 random draws per rho.
-E3 incorrect visual evidence: for a fraction eps of (image, leaf) pairs the MLLM evidence is replaced by a value sampled from the DEV
-   score distribution of the opposite class (adversarial corruption); A0 (single source) vs A4 (two-source) on o1 TEST; 10 draws per eps.
+   (answered 'no' while y_T = 1) on the o1 TEST questions; 20 random draws per rho. Comparison: a confidence-based abstainer that answers the
+   same NUMBER of questions (the most confident ones under the closed-world score).
+E3 incorrect visual evidence: for a random fraction eps of (image, leaf) pairs the MLLM evidence is replaced by a value sampled from the DEV
+   score distribution of the opposite class (random label-flip noise on the MLLM source only; the detector source is left clean); A0 (single source) vs A4 (two-source) on o1 TEST; 10 draws per eps.
 E4 incomplete evidence: the detector source is unavailable (A4 falls back to the DEV-calibrated MLLM-only A1 at its own DEV threshold).
 Writes results/TABLE_DATA/difficult_cases.json."""
 import json, random, time, itertools, collections, sys
@@ -90,17 +91,21 @@ for rho in (0.0, 0.05, 0.1, 0.2, 0.3):
     agg = collections.defaultdict(list)
     for j in range(20 if rho else 1):
         miss = set(random.Random(f"E2|{rho}|{j}").sample(LEAVES, round(rho * 80)))
-        cw = [0, 0, 0]; tv = [0, 0, 0, 0]   # closed-world: correct, unjustified-no, n ; three-valued: answered, correct, unjustified-no, unknown
+        cw = [0, 0, 0]; tv = [0, 0, 0, 0]; conf_rows = []   # closed-world: correct, unjustified-no, n ; three-valued: answered, correct, unjustified-no, unknown
         for q in qt:
             i = q["image_id"]; Ls = RU[q["category"]].leaves; g = q["gold"]
             ld = {c: (None if c in miss else int(SC4[(i, c)] > T4)) for c in Ls}
             y_cw = any(v == 1 for v in ld.values()); cw[0] += (y_cw == g); cw[1] += (not y_cw and g); cw[2] += 1
             a = decide(CompileResult("ok", Ls), ld)
+            sc_cw = max((SC4[(i, c)] for c in Ls if c not in miss), default=0.0); conf_rows.append((abs(sc_cw - T4), (sc_cw > T4) == g, (sc_cw <= T4) and g))
             if a == "unknown": tv[3] += 1; continue
             tv[0] += 1; tv[1] += ((a == "yes") == g); tv[2] += (a == "no" and g)
         agg["cw_acc"].append(100 * cw[0] / cw[2]); agg["cw_unjustified_no"].append(100 * cw[1] / cw[2])
         agg["tv_coverage"].append(100 * tv[0] / cw[2]); agg["tv_acc_answered"].append(100 * tv[1] / max(1, tv[0]))
         agg["tv_unjustified_no"].append(100 * tv[2] / cw[2]); agg["tv_unknown"].append(100 * tv[3] / cw[2])
+        # confidence-based abstainer at MATCHED coverage (answers the tv[0] most confident questions of the closed-world rule)
+        keep = sorted(conf_rows, key=lambda r: -r[0])[:tv[0]]
+        agg["conf_acc_answered"].append(100 * np.mean([r[1] for r in keep]) if keep else float("nan")); agg["conf_unjustified_no"].append(100 * sum(r[2] for r in keep) / cw[2])
     E2[rho] = {k: [float(np.mean(v)), float(np.std(v))] for k, v in agg.items()}
 OUT["E2_missing_coverage"] = E2
 devsc = {c: ([s_f(i, c) for i in dev_imgs if c in GOLD[i]], [s_f(i, c) for i in dev_imgs if c not in GOLD[i]]) for c in LEAVES}

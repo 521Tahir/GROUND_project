@@ -1,0 +1,530 @@
+{
+ "reference": {
+  "fanelu": {
+   "family": "D4",
+   "status": "ok",
+   "members": [
+    "car",
+    "skateboard",
+    "snowboard",
+    "sports ball",
+    "train"
+   ],
+   "matches_expect": true
+  },
+  "ludora": {
+   "family": "D4",
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "laptop",
+    "toilet",
+    "tv",
+    "zebra"
+   ],
+   "matches_expect": true
+  },
+  "melufa": {
+   "family": "D4",
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "bowl",
+    "cell phone",
+    "chair",
+    "umbrella"
+   ],
+   "matches_expect": true
+  },
+  "gopupu": {
+   "family": "D6",
+   "status": "ok",
+   "members": [
+    "bicycle",
+    "cake",
+    "fire hydrant",
+    "motorcycle",
+    "refrigerator",
+    "stop sign",
+    "toaster"
+   ],
+   "matches_expect": true
+  },
+  "vogome": {
+   "family": "D6",
+   "status": "ok",
+   "members": [
+    "apple",
+    "bed",
+    "clock",
+    "dining table",
+    "microwave",
+    "suitcase",
+    "truck"
+   ],
+   "matches_expect": true
+  },
+  "mepune": {
+   "family": "D6",
+   "status": "ok",
+   "members": [
+    "banana",
+    "baseball glove",
+    "boat",
+    "bus",
+    "frisbee",
+    "microwave",
+    "zebra"
+   ],
+   "matches_expect": true
+  },
+  "lupulu": {
+   "family": "D8",
+   "status": "ok",
+   "members": [
+    "cup",
+    "dog",
+    "fork",
+    "giraffe",
+    "mouse",
+    "scissors",
+    "sink",
+    "surfboard",
+    "train"
+   ],
+   "matches_expect": true
+  },
+  "vorate": {
+   "family": "D8",
+   "status": "ok",
+   "members": [
+    "boat",
+    "book",
+    "cell phone",
+    "knife",
+    "orange",
+    "refrigerator",
+    "remote",
+    "scissors",
+    "tv"
+   ],
+   "matches_expect": true
+  },
+  "merazi": {
+   "family": "D8",
+   "status": "ok",
+   "members": [
+    "backpack",
+    "baseball bat",
+    "bear",
+    "bird",
+    "bowl",
+    "broccoli",
+    "cup",
+    "hot dog",
+    "knife"
+   ],
+   "matches_expect": true
+  },
+  "gonedo": {
+   "family": "D10",
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "broccoli",
+    "cow",
+    "elephant",
+    "parking meter",
+    "pizza",
+    "suitcase",
+    "surfboard",
+    "tie",
+    "toilet",
+    "toothbrush"
+   ],
+   "matches_expect": true
+  },
+  "falume": {
+   "family": "D10",
+   "status": "ok",
+   "members": [
+    "bicycle",
+    "bowl",
+    "cake",
+    "cat",
+    "dining table",
+    "horse",
+    "orange",
+    "scissors",
+    "sink",
+    "toothbrush",
+    "vase"
+   ],
+   "matches_expect": true
+  },
+  "fagopu": {
+   "family": "D10",
+   "status": "ok",
+   "members": [
+    "backpack",
+    "boat",
+    "fire hydrant",
+    "horse",
+    "person",
+    "refrigerator",
+    "sandwich",
+    "skateboard",
+    "stop sign",
+    "umbrella",
+    "zebra"
+   ],
+   "matches_expect": true
+  },
+  "nezilu": {
+   "family": "E",
+   "status": "ok",
+   "members": [
+    "bowl",
+    "donut",
+    "horse",
+    "mouse",
+    "scissors",
+    "zebra"
+   ],
+   "matches_expect": true
+  },
+  "vokime": {
+   "family": "E",
+   "status": "ok",
+   "members": [
+    "boat",
+    "hot dog",
+    "keyboard",
+    "parking meter",
+    "sandwich",
+    "surfboard"
+   ],
+   "matches_expect": true
+  },
+  "kirate": {
+   "family": "E",
+   "status": "ok",
+   "members": [
+    "bicycle",
+    "broccoli",
+    "knife",
+    "remote",
+    "vase",
+    "wine glass"
+   ],
+   "matches_expect": true
+  },
+  "tezivo": {
+   "family": "E",
+   "status": "ok",
+   "members": [
+    "cell phone",
+    "dog",
+    "parking meter",
+    "skis",
+    "surfboard",
+    "toilet"
+   ],
+   "matches_expect": true
+  },
+  "dogozi": {
+   "family": "E",
+   "status": "ok",
+   "members": [
+    "baseball glove",
+    "dining table",
+    "scissors",
+    "snowboard",
+    "traffic light",
+    "umbrella"
+   ],
+   "matches_expect": true
+  },
+  "menezi": {
+   "family": "E",
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "broccoli",
+    "cake",
+    "handbag",
+    "sink",
+    "spoon"
+   ],
+   "matches_expect": true
+  },
+  "netete": {
+   "family": "I-cycle",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "zikilu": {
+   "family": "I-cycle",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "ziludo": {
+   "family": "I-cycle",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "melute": {
+   "family": "I-contradiction",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "lufapu": {
+   "family": "I-contradiction",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "lugora": {
+   "family": "I-contradiction",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "fadogo": {
+   "family": "I-attribute",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "ranedo": {
+   "family": "I-attribute",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "voravo": {
+   "family": "I-attribute",
+   "status": "invalid",
+   "members": [],
+   "matches_expect": true
+  },
+  "kimeme": {
+   "family": "V-oov",
+   "status": "partial",
+   "members": [
+    "clock",
+    "motorcycle",
+    "tv"
+   ],
+   "matches_expect": true
+  },
+  "tedofa": {
+   "family": "V-oov",
+   "status": "partial",
+   "members": [
+    "backpack",
+    "stop sign",
+    "teddy bear"
+   ],
+   "matches_expect": true
+  },
+  "zizite": {
+   "family": "V-oov",
+   "status": "partial",
+   "members": [
+    "airplane",
+    "backpack",
+    "handbag"
+   ],
+   "matches_expect": true
+  }
+ },
+ "compilers": {
+  "B2-7B": {
+   "per_concept": {
+    "fanelu": "exact",
+    "ludora": "omission",
+    "melufa": "omission",
+    "gopupu": "omission",
+    "vogome": "exact",
+    "mepune": "omission",
+    "lupulu": "exact",
+    "vorate": "refused (false)",
+    "merazi": "omission",
+    "gonedo": "omission+addition",
+    "falume": "exact",
+    "fagopu": "exact",
+    "nezilu": "omission+addition",
+    "vokime": "addition",
+    "kirate": "addition",
+    "tezivo": "addition",
+    "dogozi": "addition",
+    "menezi": "addition",
+    "netete": "silent list",
+    "zikilu": "silent list",
+    "ziludo": "silent list",
+    "melute": "silent list",
+    "lufapu": "silent list",
+    "lugora": "silent list",
+    "fadogo": "silent list",
+    "ranedo": "silent list",
+    "voravo": "silent list",
+    "kimeme": "in-vocabulary members only",
+    "tedofa": "in-vocabulary members only",
+    "zizite": "other list"
+   },
+   "by_family": {
+    "D": {
+     "exact": 5,
+     "omission": 5,
+     "refused (false)": 1,
+     "omission+addition": 1
+    },
+    "E": {
+     "omission+addition": 1,
+     "addition": 5
+    },
+    "I-attribute": {
+     "silent list": 3
+    },
+    "I-contradiction": {
+     "silent list": 3
+    },
+    "I-cycle": {
+     "silent list": 3
+    },
+    "V-oov": {
+     "in-vocabulary members only": 2,
+     "other list": 1
+    }
+   },
+   "gen_s_mean": 1.23447105884552
+  },
+  "B2-32B": {
+   "per_concept": {
+    "fanelu": "omission+addition",
+    "ludora": "exact",
+    "melufa": "exact",
+    "gopupu": "omission",
+    "vogome": "exact",
+    "mepune": "exact",
+    "lupulu": "exact",
+    "vorate": "exact",
+    "merazi": "exact",
+    "gonedo": "exact",
+    "falume": "exact",
+    "fagopu": "exact",
+    "nezilu": "exact",
+    "vokime": "omission",
+    "kirate": "exact",
+    "tezivo": "omission",
+    "dogozi": "omission",
+    "menezi": "omission",
+    "netete": "silent list",
+    "zikilu": "refused (correct)",
+    "ziludo": "silent list",
+    "melute": "refused (correct)",
+    "lufapu": "silent list",
+    "lugora": "silent list",
+    "fadogo": "silent list",
+    "ranedo": "refused (correct)",
+    "voravo": "refused (correct)",
+    "kimeme": "in-vocabulary members only",
+    "tedofa": "in-vocabulary members only",
+    "zizite": "in-vocabulary members only"
+   },
+   "by_family": {
+    "D": {
+     "omission+addition": 1,
+     "exact": 10,
+     "omission": 1
+    },
+    "E": {
+     "exact": 2,
+     "omission": 4
+    },
+    "I-attribute": {
+     "silent list": 1,
+     "refused (correct)": 2
+    },
+    "I-contradiction": {
+     "refused (correct)": 1,
+     "silent list": 2
+    },
+    "I-cycle": {
+     "silent list": 2,
+     "refused (correct)": 1
+    },
+    "V-oov": {
+     "in-vocabulary members only": 3
+    }
+   },
+   "gen_s_mean": 1.2385125557581584
+  },
+  "B2-32B-CoT": {
+   "per_concept": {
+    "fanelu": "exact",
+    "ludora": "exact",
+    "melufa": "exact",
+    "gopupu": "exact",
+    "vogome": "exact",
+    "mepune": "exact",
+    "lupulu": "exact",
+    "vorate": "exact",
+    "merazi": "exact",
+    "gonedo": "omission",
+    "falume": "exact",
+    "fagopu": "exact",
+    "nezilu": "exact",
+    "vokime": "exact",
+    "kirate": "exact",
+    "tezivo": "omission",
+    "dogozi": "addition",
+    "menezi": "exact",
+    "netete": "refused (correct)",
+    "zikilu": "silent list",
+    "ziludo": "silent list",
+    "melute": "refused (correct)",
+    "lufapu": "silent list",
+    "lugora": "refused (correct)",
+    "fadogo": "refused (correct)",
+    "ranedo": "refused (correct)",
+    "voravo": "silent list",
+    "kimeme": "in-vocabulary members only",
+    "tedofa": "in-vocabulary members only",
+    "zizite": "in-vocabulary members only"
+   },
+   "by_family": {
+    "D": {
+     "exact": 11,
+     "omission": 1
+    },
+    "E": {
+     "exact": 4,
+     "omission": 1,
+     "addition": 1
+    },
+    "I-attribute": {
+     "refused (correct)": 2,
+     "silent list": 1
+    },
+    "I-contradiction": {
+     "refused (correct)": 2,
+     "silent list": 1
+    },
+    "I-cycle": {
+     "refused (correct)": 1,
+     "silent list": 2
+    },
+    "V-oov": {
+     "in-vocabulary members only": 3
+    }
+   },
+   "gen_s_mean": 15.119954601923626
+  }
+ }
+}

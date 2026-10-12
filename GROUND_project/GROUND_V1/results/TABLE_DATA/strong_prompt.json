@@ -1,0 +1,88 @@
+{
+ "o1": {
+  "B1 (rules in context)": {
+   "acc_standard": 81.93213084683583,
+   "acc_strong": 83.27728523387343,
+   "delta_strong_minus_standard": 1.345154387037606,
+   "ci_strong_minus_standard": [
+    0.366188587122368,
+    2.312147760115607
+   ],
+   "renamed_standard": 82.8150572831424,
+   "renamed_strong": 83.46972176759411,
+   "conflict_standard": 26.515151515151516,
+   "conflict_strong": 33.33333333333333,
+   "onto_minus_strong": 12.656679914399271,
+   "ci_onto_minus_strong": [
+    11.063481665587997,
+    14.259874740016697
+   ]
+  },
+  "B1-c (member list in context)": {
+   "acc_standard": 87.28217670437175,
+   "acc_strong": 88.19932742280649,
+   "delta_strong_minus_standard": 0.9171507184347338,
+   "ci_strong_minus_standard": [
+    0.1513282870512399,
+    1.6975425622711855
+   ],
+   "renamed_standard": 89.68903436988543,
+   "renamed_strong": 90.91653027823241,
+   "conflict_standard": 34.84848484848485,
+   "conflict_strong": 29.545454545454547,
+   "onto_minus_strong": 7.73463772546622,
+   "ci_onto_minus_strong": [
+    6.393761719630183,
+    9.085328422344997
+   ]
+  },
+  "GROUND-ONTO (A4)": {
+   "acc": 95.9339651482727,
+   "renamed": 96.44026186579379,
+   "conflict": 92.42424242424242
+  }
+ },
+ "o1-misleading": {
+  "B1 (rules in context)": {
+   "acc_standard": 63.98654845612962,
+   "acc_strong": 66.79914399266279,
+   "delta_strong_minus_standard": 2.812595536533169,
+   "ci_strong_minus_standard": [
+    1.3320803938363865,
+    4.242637017278768
+   ],
+   "renamed_standard": 58.46972176759411,
+   "renamed_strong": 64.56628477905073,
+   "conflict_standard": 25.757575757575758,
+   "conflict_strong": 49.24242424242424,
+   "onto_minus_strong": 29.134821155609913,
+   "ci_onto_minus_strong": [
+    27.416871374196123,
+    30.830299218853437
+   ]
+  },
+  "B1-c (member list in context)": {
+   "acc_standard": 66.00428003668603,
+   "acc_strong": 66.37114032405992,
+   "delta_strong_minus_standard": 0.36686028737389353,
+   "ci_strong_minus_standard": [
+    -0.7403410374967169,
+    1.4782876501385895
+   ],
+   "renamed_standard": 62.39770867430442,
+   "renamed_strong": 64.1571194762684,
+   "conflict_standard": 36.36363636363637,
+   "conflict_strong": 31.818181818181817,
+   "onto_minus_strong": 29.562824824212786,
+   "ci_onto_minus_strong": [
+    27.758884529107583,
+    31.379734219269103
+   ]
+  },
+  "GROUND-ONTO (A4)": {
+   "acc": 95.9339651482727,
+   "renamed": 96.44026186579379,
+   "conflict": 92.42424242424242
+  }
+ }
+}

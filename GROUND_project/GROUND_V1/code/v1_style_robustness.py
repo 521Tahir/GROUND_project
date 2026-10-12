@@ -30,7 +30,8 @@ for st in ("para", "shuf", "verbose", "neg"):
             t0 = fit_tau([q[fld] for q in base["dev"]], [q["gold"] for q in base["dev"]]); t1 = fit_tau([q[fld] for q in D["dev"]], [q["gold"] for q in D["dev"]])
             y0 = [KT[k][fld] > t0 for k in keys]; y1 = [KS[k][fld] > t0 for k in keys]; y1r = [KS[k][fld] > t1 for k in keys]
             e0 = [a != g for a, g in zip(y0, gold)]; e1 = [a != g for a, g in zip(y1, gold)]
-            R[m] = {"acc_orig": 100 * (1 - np.mean(e0)), "acc_style_orig_tau": 100 * (1 - np.mean(e1)), "acc_style_own_tau": 100 * np.mean([a == g for a, g in zip(y1r, gold)]),
+            R[m] = {"input_unchanged": m.startswith("B1-c") and st in ("verbose", "neg"),   # compiled_text only varies for para/shuf
+                    "acc_orig": 100 * (1 - np.mean(e0)), "acc_style_orig_tau": 100 * (1 - np.mean(e1)), "acc_style_own_tau": 100 * np.mean([a == g for a, g in zip(y1r, gold)]),
                     "NI": 100 * np.mean([a == b for a, b in zip(y0, y1)]), "delta_err": 100 * (np.mean(e1) - np.mean(e0)), "delta_err_ci": boot_delta([k[0] for k in keys], e0, e1)}
     else: print(st, "baselines incomplete")
     for tag, suf in (("B2-7B", ""), ("B2-32B-CoT", "_32b_cot")):

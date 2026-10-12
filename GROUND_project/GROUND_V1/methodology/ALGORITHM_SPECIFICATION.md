@@ -61,3 +61,18 @@ P6 set-size false-positive bound; P7 necessity of UNKNOWN under missing coverage
 | Visiting order | DEV prevalence | fixed | – |
 | Abstention band | DEV risk–coverage points | reported as a curve; no single point is claimed | – |
 Open Images, LVIS, the renamed and style variants and every W6 stress test were **not** used for any selection.
+
+## Extension F_B — scene-level Boolean concepts (V1.1)
+```
+compile_scene(φ):  has(C) -> OR{ leaf c : c ∈ L(C) };  scene(S') -> compile_scene(φ_S');  ¬, ∧, ∨ unchanged      (acyclic scene refs)
+score(φ, I):       leaf -> p(c,I);  OR -> max;  AND -> min;  NOT -> 1 - x                                 (DEV threshold τ_B)
+decide3(φ, I):     Kleene logic over leaf decisions {1, 0, unknown} (unknown = no evidence)  -> YES / NO / UNKNOWN
+```
+Short-circuit evaluation is exact. Monotonicity does not hold under ¬, so a leaf false negative can become a concept false positive.
+
+## Selective second source (V1.1)
+```
+for query Q on image I:  if any c ∈ L(Q) has |p1(c,I) - τ1| ≤ δ:  run OWLv2 on I (once per image), answer with A4 (τ4)
+                         else answer with A1 (τ1)
+```
+δ is the smallest grid value whose DEV accuracy is within 0.1 points of always using A4.

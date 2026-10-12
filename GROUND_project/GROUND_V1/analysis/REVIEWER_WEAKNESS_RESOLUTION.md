@@ -19,6 +19,11 @@ Every number cited below is in the named JSON under `results/TABLE_DATA/` (gener
 - **Manuscript.** §3, §9.1, §12 (scope of the language claim).
 - **Verification.** Same-image pairing is asserted in code (gold equality). The bootstrap is image-clustered.
 - **Status: RESOLVED.** The direct-CoT rows of the renaming table are PENDING (V1Dx, V1Dxlex, V1VDx, V1VDxlex).
+- **Update:** several renaming draws per condition (neutral ×3, misleading-absent ×3, misleading-present ×2), with errors split by gold (`rename_draws.json`).
+  - Neutral renaming moves B1-c error by +1.7 to +4.0 points, against +30.4 to +33.9 (absent names) and +33.5 to +35.6 (present names).
+  - Present names also raise false-yes errors: +16.6 vs +3.6 points on gold-no questions.
+  - Interpretation: the model answers about the literal named object. The prior-consistent share is now explicitly described as reflecting error direction, not as independent evidence.
+  - An instruction-strengthened prompt (`strong_prompt.json`) gains only +0.9 to +1.4 points.
 
 ## W2 — Limited algorithmic novelty
 - **Criticism.** Max-over-leaves after compilation is simple.
@@ -39,6 +44,13 @@ Every number cited below is in the named JSON under `results/TABLE_DATA/` (gener
   - UNKNOWN cuts unjustified negatives from 14.7% to 0.1% at 30% missing leaves (E2).
 - **Manuscript.** §4 (Alg. 1, Props. 1–7), §8.1, §9.3.
 - **Status: PARTIALLY RESOLVED.** The contribution is now a verified interface with tested semantics and measured trade-offs, not a deep new algorithm. We do not claim more than that. A reviewer who requires algorithmic depth may still score novelty modestly.
+- **Update after the preliminary review (2026-10-12).**
+  - **Scene-level Boolean fragment F_B (has/and/or/not/scene refs).** Compilation is exact, decisions are Kleene three-valued, and the fragment has its own benchmark (o1-Bool, 27 concepts, 1,974 TEST questions).
+    - In context: B1 74.0, B1-c 80.9 vs GROUND-ONTO V1 94.3.
+    - B2-32B-CoT (2,400 tokens, same evidence): 20/27 formulas correct, accuracy 92.9; Δ +1.47 [0.95, 2.01] over images, [0.00, 3.75] two-way, so borderline.
+    - Direct CoT 7B: 72.4 vs 94.8 on the 800-question subset (`bool.json`).
+  - **Compiler stress test** (`stress.json`). 32B-CoT silently lists 4/9 invalid definitions (32B 5/9, 7B 9/9). It drops out-of-vocabulary members without comment (0/3 refusals), and is exact on 11/12 deep chains and 4/6 inherited removals.
+  - **Selective second source** (`selective.json`). Accuracy matches always using the detector, while skipping the detector on 13–48% of images.
 
 ## W3 — Synthetic benchmark dependence
 - **Solution.** The external Open Images V4 hierarchy (downloaded unmodified; 21 categories; built after V1 design freeze; no invented edges). WordNet with edits and LVIS are retained.
@@ -56,6 +68,9 @@ Every number cited below is in the named JSON under `results/TABLE_DATA/` (gener
 - **Experiments.** V1Dx, V1Dxlex, V1Dxoi, V1VDx, V1VDxlex, V1Vx, V1Vxlex, V1Vxoi — **PENDING** in the vn89 queue.
 - **Manuscript.** §7.4 (Table 6), §10.
 - **Status: PENDING.**
+- **Update:**
+  - **Direct CoT 7B is done:** o1 80.2, o1-misleading 65.9, OI 87.2, vs GROUND-ONTO V1 96.0 / 96.0 / 95.0 on the same subsets, at 3.4–5.6 s/q. The instruction-strengthened prompt is also done.
+  - **VL-32B runs (in-context and direct CoT) are still running.**
 
 ## W5 — Favourable amortisation assumptions
 - **Solution.** A measured unit cost for every component:
@@ -85,6 +100,10 @@ Every number cited below is in the named JSON under `results/TABLE_DATA/` (gener
   - Adversarial corruption at ε = 0.1: 71.1% (A0) vs 74.2% (V1).
 - **Manuscript.** §3, §4, §9.3, Tables 9–12, Fig. 4.
 - **Status: RESOLVED** for fragment F. Attributes, relations, counts, conjunction and negation are explicitly unsupported and rejected; they are not claimed.
+- **Update:**
+  - **Proposition 1 corrected.** The reviewer showed that remove-edits need leaf disjointness under open-world DL; the axiom was added and the proof rewritten.
+  - **Boolean extension.** Kleene logic under missing coverage at 30% missing leaves: closed-world false-no 20.6%, Kleene 1.2%.
+  - **Matched-coverage confidence abstainer.** It is about as accurate but leaves 1.3–2.0% unjustified negatives.
 
 ## W7 — Marginal improvement over 32B-CoT
 - **Solution.** A paired analysis with identical evidence: outcome cells, exact McNemar, a clustered CI, and attribution of each CoT error to a logical (compilation) or visual cause. Compiler failure modes are inspected (all omissions). The 5-checkpoint spread is reported with calibrators refitted. The cost comparison is in W5.
@@ -96,6 +115,10 @@ Every number cited below is in the named JSON under `results/TABLE_DATA/` (gener
   - 86–100% of the errors are shared visual errors.
 - **Manuscript.** §7.2 (Table 3), §11, §12.
 - **Status: RESOLVED as an analysis.** The answer is that the improvement *is* marginal in accuracy. The paper now says so and argues value from guarantees and cost. The objection is resolved by honesty, not by a larger margin.
+- **Update:** two-way (image × category) bootstrap and TOST (`equivalence.json`).
+  - No split is significant at the category level.
+  - Equivalent within ±1 point on o1, o2, WordNet, OI and o2-misleading; o1-misleading is inconclusive (|Δ| ≤ 1.36).
+  - The paper now states equivalence, not a win.
 
 ## W8 — Two competing system narratives
 - **Solution.** GROUND-ONTO is the primary contribution. The trained GROUND MLLM is a separate supporting system (METHODOLOGY_V1.md §1; paper §1 and §8.3). The plain-Qwen ablation shows the OntoControl results do not depend on GROUND training: 94.9/92.4/94.0/94.7 vs A0 95.0/92.8/94.2/94.3.
@@ -119,3 +142,8 @@ Every number cited below is in the named JSON under `results/TABLE_DATA/` (gener
   - Each variant is evaluated for B1, B1-c, the 7B compiler and the 32B-CoT compiler, with NI and Δerr.
 - **Code / experiments.** OC_RULE_STYLE in `oc_baselines.py`/`oc_llm_compile.py`; `code/v1_style_robustness.py`. V1S*, V1SC* and V1ST* are partly landed; the rest are PENDING.
 - **Status: PENDING** (finalised when the style runs land).
+- **Update: DONE** (`style_robustness.json`).
+  - Paraphrase moves B1-c from 87.3 to 70.4.
+  - A distractor rule costs the 7B compiler 9.0 points.
+  - Negated exclusions cost 32B-CoT 1.5 points (24/29 exact); 32B-CoT is otherwise stable.
+  - **Status: RESOLVED.**

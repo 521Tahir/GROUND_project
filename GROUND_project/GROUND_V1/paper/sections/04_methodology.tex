@@ -13,7 +13,7 @@ The compiler (\cref{alg:compile}) computes $L_{\mathcal{T}}(Q)$ by memoised dept
 \If{$Q$ on the DFS stack} \Return \textsc{invalid}(cycle) \EndIf
 \If{an operator $\notin\{\sqcup,\mathrm{add},\mathrm{remove}\}$ or $A\cap R\neq\emptyset$ or $A\cup R\not\subseteq\mathcal{V}$} \Return \textsc{invalid} \EndIf
 \State $L\gets\bigcup_{i}$\Call{Compile}{$C_i$}.leaves;\quad propagate \textsc{partial}/\textsc{invalid}
-\State \Return (status, $(L\setminus R)\cup A$)\Comment{memoised}
+\State \Return (status, $(L\setminus R)\cup A$)\Comment{edit step; memoised}
 \EndFunction
 \end{algorithmic}\end{algorithm}
 
@@ -32,7 +32,7 @@ All statements concern $\mathcal{F}$. (U) marks unconditional statements; (C) ma
 \begin{proposition}[Exact compilation, U]\label{prop:exact}
 For acyclic $\mathcal{T}_u\in\mathcal{F}$, \cref{alg:compile} returns $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\models c\sqsubseteq Q\}$ for every \textsc{ok} concept.
 \end{proposition}
-\emph{Proof.} Induction on definitional depth. Depth 0: a leaf entails only itself among leaves, since leaves are distinct atomic names and $\mathcal{F}$ has no leaf--leaf axioms. Union: $c\sqsubseteq C_1\sqcup\dots\sqcup C_n$ holds in every model iff $c\sqsubseteq C_i$ for some $i$, because $c$ is atomic and unconstrained; the induction hypothesis gives $L(C_i)$. Edits restrict the extension over $\mathcal{V}$ by set difference and union, which is exactly the update in line 7. Acyclicity guarantees termination, and memoisation does not change values. $\square$
+\emph{Proof.} Induction on definitional depth. \emph{Leaves:} by disjointness, for distinct leaves $c,r$ we have $\mathcal{T}_u\models c\sqsubseteq\neg r$ and $\mathcal{T}_u\not\models c\sqsubseteq r$, so a leaf entails exactly itself among leaves. \emph{Union:} if $c\in L(C_i)$ then $c\sqsubseteq C_i\sqsubseteq Q$. Conversely, if $c\notin L(C_i)$ for every $i$, take a model with one element in $c$ and in no other leaf (allowed by disjointness) and interpret every user concept by its compiled leaves; it satisfies $\mathcal{T}_u$ and puts the element outside $Q$, so $\mathcal{T}_u\not\models c\sqsubseteq Q$. \emph{Edits:} for $r\in R$, $\mathcal{T}_u\models r\sqsubseteq\neg\bigsqcup R$, so $r$ leaves $Q$ unless $r\in A$ (excluded: $A\cap R=\emptyset$, else \textsc{invalid}). For $c\notin R$, disjointness gives $c\sqsubseteq\neg\bigsqcup R$, so $c$ keeps its membership. For $a\in A$, $a\sqsubseteq\bigsqcup A\sqsubseteq Q$. This is exactly the update $(L\setminus R)\cup A$ in \cref{alg:compile}. Acyclicity guarantees termination; memoisation does not change values. $\square$
 
 \begin{proposition}[Conformance given leaf decisions, C]\label{prop:conform}
 With $\hat y_c=\ind[p(c)>\tau]$, the YES/NO output equals \cref{eq:gold} with $\hat y$ in place of $z$. If $\hat y_c=z(c,I)$ for all $c\in L(Q)$ and \cref{ass:validity} holds, the output equals $y_{\mathcal{T}}(Q,I)$. Every error is therefore a leaf-decision error on some $c\in L(Q)$.
@@ -47,6 +47,7 @@ For every bijection $\pi$ on $\mathcal{N}_u$ applied consistently, $L_{\pi(\math
 \begin{proposition}[Monotonicity, U]\label{prop:mono}
 Increasing a leaf probability, or adding a member to $L(Q)$, can change the answer only from NO to YES.
 \end{proposition}
+\emph{Proof.} The decision is $\ind[\max_{c\in L(Q)}p(c)>\tau]$, and the maximum is non-decreasing in each $p(c)$ and in the set $L(Q)$. $\square$
 
 \begin{proposition}[Safe sequential evaluation, U]\label{prop:seq}
 For every visiting order, the sequential rule returns the same YES/NO answer as the exhaustive maximum, using $\min(k, j^\ast)$ leaf evaluations, where $j^\ast$ is the position of the first certified positive.
@@ -63,6 +64,16 @@ If some $c\in L(Q)$ has no evidence, or $Q$ is \textsc{partial}, and every score
 \end{proposition}
 \emph{Proof.} Construct two worlds that agree on every scored leaf and differ only in $z$ of the unscored leaf. $\square$
 
-\paragraph{What is not claimed.} No distribution-free accuracy or calibration guarantee is claimed. \Cref{prop:conform} transfers leaf accuracy to answers; it does not supply leaf accuracy. The abstention band is chosen on DEV, and its TEST risk is an empirical estimate. Nothing extends beyond $\mathcal{F}$.
+\subsection{Extension: scene-level Boolean concepts}\label{sec:bool}
+Object-level definitions in $\mathcal{F}$ cannot express ``a vehicle together with a person'' or ``an animal but no person''. We therefore add a scene layer $\mathcal{F}_B$ on top of $\mathcal{F}$. A scene concept $S$ is defined by a formula
+\[\varphi ::= \mathrm{has}(C)\mid\neg\varphi\mid\varphi\wedge\varphi\mid\varphi\vee\varphi\mid\mathrm{scene}(S'),\]
+where $C$ is an object-level concept in $\mathcal{F}$ or a leaf, and $\mathrm{has}(C)$ holds in $I$ iff some instance of some $c\in L(C)$ is present. In DL terms, $\mathrm{has}(C)$ is $\exists\mathit{contains}.C$ over an image individual. Scene references must be acyclic. Under exhaustive labels the gold answer is the Boolean value of $\varphi$ with $\mathrm{has}(C)=\bigvee_{c\in L(C)}z(c,I)$. Compilation substitutes compiled leaf sets and expands scene references, which gives a formula over leaves. The decision evaluates it on calibrated leaf probabilities with min/max (Gödel) connectives ($\vee=\max$, $\wedge=\min$, $\neg p=1-p$) against one DEV threshold. Under missing evidence it uses Kleene's three-valued logic and returns UNKNOWN exactly when the value depends on an unscored leaf.
+
+\begin{proposition}[Properties of $\mathcal{F}_B$]\label{prop:bool}
+(U) Compilation is exact: the leaf formula has the same truth value as $\varphi$ under every assignment of leaf presences. (C) With exact leaf decisions the answer equals the gold answer, and Kleene evaluation is sound: it never returns YES or NO when some completion of the unscored leaves would give the opposite answer. (U) Short-circuit evaluation of $\wedge$/$\vee$ returns the same answer as full evaluation. Monotonicity (\cref{prop:mono}) does \emph{not} hold: under $\neg$, a leaf false negative becomes a concept false positive.
+\end{proposition}
+\emph{Proof.} Exactness follows from \cref{prop:exact} applied to each $\mathrm{has}(C)$, by structural induction on $\varphi$. Soundness of Kleene logic is standard: a determined value is invariant to the unknown arguments. Short-circuiting skips only arguments that cannot change the value. Negation reverses the order. $\square$
+
+ No distribution-free accuracy or calibration guarantee is claimed. \Cref{prop:conform} transfers leaf accuracy to answers; it does not supply leaf accuracy. The abstention band is chosen on DEV, and its TEST risk is an empirical estimate. Nothing extends beyond $\mathcal{F}$.
 
 \paragraph{Complexity.} Compilation is $O(|\mathcal{T}_u|+\sum|\text{operands}|)$. It takes \kSymUs\,$\mu$s per category in our implementation, and an edit recompiles only the edited concept and its dependants. Evidence costs one prefill plus one cached-prefix forward per needed leaf, per image, independent of the number of ontologies. A decision takes \kDecUs\,$\mu$s.

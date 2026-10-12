@@ -5,10 +5,11 @@ assumptions on visual evidence or coverage are marked (C).
 
 **P1 (U) Exact compilation.** For acyclic definitions in F, the memoised closure `L(Q) = ⋃_i L(C_i)` for unions, with `L(c) = {c}` for `c ∈ V`,
 followed by `L(Q) ← (L(Q) \ R) ∪ A` for edits, equals `{c ∈ V : T_u ⊨ c ⊑ Q}`.
-*Proof.* By induction on the definitional depth. Depth 0: a leaf entails only itself among leaves (leaves are distinct atomic names; F has no
-leaf-to-leaf axioms). Union: `c ⊑ C_1 ⊔ … ⊔ C_n` holds in every model iff `c ⊑ C_i` for some i, because `c` is atomic and F contains no axioms
-that relate two leaves; the induction hypothesis gives `L(C_i)`. Edits restrict the extension of `Q` to `V` by set difference and union, which is
-exactly the closure update. Acyclicity guarantees termination; memoisation does not change the result. ∎
+*Proof.* Induction on definitional depth, using leaf disjointness (FORMAL_DEFINITIONS.md). Leaves: for distinct leaves `c, r`,
+`T ⊨ c ⊑ ¬r` and `T ⊭ c ⊑ r`. Union: `c ∈ L(C_i)` gives `c ⊑ Q`; if `c ∉ L(C_i)` for all `i`, a model with one element only in `c` and user
+concepts interpreted by their compiled leaves satisfies `T` and places the element outside `Q`. Edits: disjointness gives `r ⊑ ¬⊔R` for `r ∈ R`
+and `c ⊑ ¬⊔R` for `c ∉ R`, so removal and addition are exactly `(L \ R) ∪ A` (with `A ∩ R = ∅`, otherwise INVALID). Acyclicity gives termination. ∎
+(Correction 2026-10-12: the earlier proof silently used closed-world set semantics; the disjointness axiom makes the DL statement true.)
 (Empirically: the implementation reproduces the stored compilations of both COCO ontologies exactly and compiles 10^5 categories in 0.79 s.)
 
 **P2 (C) Conformance given leaf decisions.** Let `ŷ_c = 1[p(c,I) > τ]`. The max rule outputs `1[∃ c ∈ L(Q) : ŷ_c = 1]`, i.e. `y_T` with `ŷ` in place of `z`.
@@ -20,7 +21,7 @@ Corollary: every error of the max rule is attributable to a leaf decision `ŷ_c 
 *Proof.* Compilation (P1) depends only on the definitional graph, which `π` preserves as an isomorphism fixing V. ∎
 This is a property of the interface; the experiments measure how much interfaces without it lose.
 
-**P4 (U) Monotonicity.** Increasing any leaf score (or adding a member to `L(Q)`) can change the answer only from no to yes. *Proof.* `max` is monotone. ∎
+**P4 (U) Monotonicity.** Increasing any leaf score (or adding a member to `L(Q)`) can change the answer only from no to yes. *Proof.* `max` is non-decreasing in each argument and in the index set. ∎
 
 **P5 (U) Safe early stopping.** The sequential rule (stop at the first leaf with `p > τ`, answer no after exhausting `L(Q)`) returns exactly the
 max-rule answer for every visiting order. *Proof.* If some leaf exceeds `τ`, the max does too and the sequence stops with yes when it first reaches

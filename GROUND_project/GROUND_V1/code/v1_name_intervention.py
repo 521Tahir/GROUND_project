@@ -30,7 +30,7 @@ def boot_delta(imgs, e0, e1, B=10000):
 OUT = {}
 for base, bn in (("", "o1"), ("_o2", "o2")):
     U0 = json.load(open(f"{O}/user_ontology{base}.json"))
-    for ren, rn in (("_neu", "neutral"), ("_lex", "misleading")):
+    for ren, rn in (("_neu", "neutral"), ("_lex", "misleading"), ("_pre", "misleading-present")):
         sfx1 = base + ren
         D0 = {sp: load(f"{O}/baselines_{sp}_user{base}.jsonl") for sp in ("dev", "test")}; D1 = {sp: load(f"{O}/baselines_{sp}_user{sfx1}.jsonl") for sp in ("dev", "test")}
         n_exp = sum(1 for _ in open(f"{O}/test_user{sfx1}.jsonl")) if os.path.exists(f"{O}/test_user{sfx1}.jsonl") else -1

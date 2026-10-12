@@ -298,6 +298,12 @@
    "mean_leaves_exhaustive": 8.355243044940385,
    "identical_to_A1": true
   },
+  "Adaptive verification (A4, certified-positive stop)": {
+   "acc": 95.9339651482727,
+   "mean_leaves_visited": 5.4084377866096,
+   "mean_leaves_exhaustive": 8.355243044940385,
+   "identical_to_A4": true
+  },
   "_n_test": 3271
  },
  "o2": {
@@ -598,6 +604,12 @@
    "mean_leaves_visited": 5.474565357372827,
    "mean_leaves_exhaustive": 8.143271088216355,
    "identical_to_A1": true
+  },
+  "Adaptive verification (A4, certified-positive stop)": {
+   "acc": 92.91693496458467,
+   "mean_leaves_visited": 5.365421764327109,
+   "mean_leaves_exhaustive": 8.143271088216355,
+   "identical_to_A4": true
   },
   "_n_test": 3106
  },
@@ -900,6 +912,12 @@
    "mean_leaves_exhaustive": 5.326497917334188,
    "identical_to_A1": true
   },
+  "Adaptive verification (A4, certified-positive stop)": {
+   "acc": 95.51425825056072,
+   "mean_leaves_visited": 3.327459147709068,
+   "mean_leaves_exhaustive": 5.326497917334188,
+   "identical_to_A4": true
+  },
   "_n_test": 3121
  },
  "OpenImages": {
@@ -1201,6 +1219,12 @@
    "mean_leaves_exhaustive": 5.905721716514955,
    "identical_to_A1": true
   },
+  "Adaptive verification (A4, certified-positive stop)": {
+   "acc": 95.83875162548765,
+   "mean_leaves_visited": 4.020156046814044,
+   "mean_leaves_exhaustive": 5.905721716514955,
+   "identical_to_A4": true
+  },
   "_n_test": 1538
  },
  "_dependence": {
@@ -1213,17 +1237,61 @@
  "_calibration": {
   "leaf_ECE_dev_A1": 0.0060680881816032655,
   "leaf_ECE_test_A1": 0.004909347688157823,
-  "leaf_ECE_test_A4": 0.004279730307630695
- },
- "_selection": {
-  "rule": "max mean DEV accuracy over o1, o2, WordNet",
-  "dev_means": {
-   "A0 max score (original)": 93.60438048513836,
-   "A1 max calibrated p": 94.0693093152031,
-   "A2 noisy-OR calibrated": 93.92586082676873,
-   "A3 set-size-aware threshold": 93.66380637265237,
-   "A4 max two-source p": 94.97339819625604
-  },
-  "selected": "A4 max two-source p"
+  "leaf_ECE_test_A4": 0.004279730307630695,
+  "ECE_positives_test_A4": 0.2288032644776104,
+  "ECE_negatives_test_A4": 0.01080689139606406,
+  "ECE_positives_test_A1": 0.25715806316981343,
+  "reliability_test_A4": {
+   "0": {
+    "n": 22728,
+    "mean_p": 0.005022564157146083,
+    "freq": 0.0021119324181626186
+   },
+   "1": {
+    "n": 232,
+    "mean_p": 0.14542342357467372,
+    "freq": 0.10775862068965517
+   },
+   "2": {
+    "n": 125,
+    "mean_p": 0.24530898291940664,
+    "freq": 0.336
+   },
+   "3": {
+    "n": 91,
+    "mean_p": 0.3447711143904991,
+    "freq": 0.38461538461538464
+   },
+   "4": {
+    "n": 59,
+    "mean_p": 0.45600652037460765,
+    "freq": 0.4406779661016949
+   },
+   "5": {
+    "n": 65,
+    "mean_p": 0.5516210463357927,
+    "freq": 0.5692307692307692
+   },
+   "6": {
+    "n": 41,
+    "mean_p": 0.6520101456553017,
+    "freq": 0.6097560975609756
+   },
+   "7": {
+    "n": 62,
+    "mean_p": 0.7533746293539076,
+    "freq": 0.8225806451612904
+   },
+   "8": {
+    "n": 99,
+    "mean_p": 0.8570243574213989,
+    "freq": 0.898989898989899
+   },
+   "9": {
+    "n": 498,
+    "mean_p": 0.9746316165317761,
+    "freq": 0.9759036144578314
+   }
+  }
  }
 }

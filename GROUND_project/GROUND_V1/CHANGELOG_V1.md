@@ -41,3 +41,25 @@
 ### Corrections made during V1 (wording)
 - The "no ranking changes" leakage claim is corrected: two orderings within 0.1 points swap on o2.
 - The adaptive-verification saving range is corrected to 32–35%.
+
+### After the preliminary independent review (same day)
+The review is in reviews/V1_NAACL_REVIEW_preliminary.md and scored the draft 2/5. Changes made in response:
+- **Proposition 1:** leaf disjointness added to fragment F, and the proof rewritten (the previous proof was invalid under open-world semantics). Proposition 4 now has a proof.
+- **Statistics:** a two-way (image × category) bootstrap and a TOST equivalence test vs B2-32B-CoT (`code/v1_equivalence.py`). The "tied" wording is replaced with equivalence statements.
+- **New experiments:**
+  - an instruction-strengthened in-context prompt (`OC_STRONG`);
+  - renaming draws, including misleading-present names (`build_lexical.py` `OC_LEX_DRAW`/present);
+  - the scene-level Boolean fragment and benchmark;
+  - the compiler stress set (deep, inherited removals, invalid, OOV);
+  - selective second-source verification;
+  - a matched-coverage abstainer;
+  - class-conditional ECE;
+  - sequential evaluation with A4.
+- **Harness:** a Bool formula normaliser for all compilers (LaTeX/code fences/escapes), and a 32B-CoT 2,400-token re-run. Each step raised the baseline.
+- **Text:**
+  - Overclaims removed: properties shared by the B2 pipeline are no longer attributed to compilation.
+  - The decomposition effect is acknowledged as the source of most of the in-context gap.
+  - E3 is renamed "random label-flip noise".
+  - The legacy OCR metric is disclosed, and the risk-coverage non-monotonicity on o2 is stated.
+  - Earlier-draft self-references are removed from the body; internal labels in the reused GROUND tables (configuration and runtime versions, GROUND-TL) are explained in the text.
+  - "Pre-registered" is replaced by "fixed in advance".

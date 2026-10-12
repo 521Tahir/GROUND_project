@@ -1,0 +1,394 @@
+{
+ "o1": {
+  "tau1": 0.315,
+  "tau4": 0.2458,
+  "dev_acc_always_A4": 95.24390243902438,
+  "selected_delta": 0.2,
+  "test_at_selected": {
+   "acc": 96.23968205441761,
+   "images_with_detector_pct": 51.666666666666664,
+   "questions_uncertain_pct": 13.879547538978906
+  },
+  "test_A1_only": 95.99510852950168,
+  "test_always_A4": 95.9339651482727,
+  "curve_test": {
+   "0.0": {
+    "acc": 95.99510852950168,
+    "images_with_detector_pct": 0.0,
+    "questions_uncertain_pct": 0.0
+   },
+   "0.02": {
+    "acc": 96.11739529195965,
+    "images_with_detector_pct": 8.0,
+    "questions_uncertain_pct": 1.2228676245796393
+   },
+   "0.05": {
+    "acc": 96.11739529195965,
+    "images_with_detector_pct": 18.0,
+    "questions_uncertain_pct": 3.271170895750535
+   },
+   "0.1": {
+    "acc": 96.30082543564659,
+    "images_with_detector_pct": 28.333333333333332,
+    "questions_uncertain_pct": 6.0837664322837055
+   },
+   "0.15": {
+    "acc": 96.42311219810455,
+    "images_with_detector_pct": 40.333333333333336,
+    "questions_uncertain_pct": 9.752369306022624
+   },
+   "0.2": {
+    "acc": 96.23968205441761,
+    "images_with_detector_pct": 51.666666666666664,
+    "questions_uncertain_pct": 13.879547538978906
+   },
+   "0.3": {
+    "acc": 95.9339651482727,
+    "images_with_detector_pct": 93.66666666666667,
+    "questions_uncertain_pct": 44.32895139101192
+   },
+   "0.5": {
+    "acc": 95.9339651482727,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   },
+   "1.0": {
+    "acc": 95.9339651482727,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   }
+  },
+  "curve_dev": {
+   "0.0": {
+    "acc": 94.20731707317073,
+    "images_with_detector_pct": 0.0
+   },
+   "0.02": {
+    "acc": 94.08536585365853,
+    "images_with_detector_pct": 8.0
+   },
+   "0.05": {
+    "acc": 94.32926829268293,
+    "images_with_detector_pct": 20.666666666666668
+   },
+   "0.1": {
+    "acc": 95.1219512195122,
+    "images_with_detector_pct": 32.0
+   },
+   "0.15": {
+    "acc": 95.0609756097561,
+    "images_with_detector_pct": 44.666666666666664
+   },
+   "0.2": {
+    "acc": 95.18292682926828,
+    "images_with_detector_pct": 58.666666666666664
+   },
+   "0.3": {
+    "acc": 95.24390243902438,
+    "images_with_detector_pct": 94.66666666666667
+   },
+   "0.5": {
+    "acc": 95.24390243902438,
+    "images_with_detector_pct": 100.0
+   },
+   "1.0": {
+    "acc": 95.24390243902438,
+    "images_with_detector_pct": 100.0
+   }
+  }
+ },
+ "o2": {
+  "tau1": 0.2275,
+  "tau4": 0.1717,
+  "dev_acc_always_A4": 94.54432734035959,
+  "selected_delta": 0.15,
+  "test_at_selected": {
+   "acc": 93.07791371538957,
+   "images_with_detector_pct": 65.0,
+   "questions_uncertain_pct": 21.89311010946555
+  },
+  "test_A1_only": 92.98132646490663,
+  "test_always_A4": 92.91693496458467,
+  "curve_test": {
+   "0.0": {
+    "acc": 92.98132646490663,
+    "images_with_detector_pct": 0.0,
+    "questions_uncertain_pct": 0.0
+   },
+   "0.02": {
+    "acc": 92.94913071474565,
+    "images_with_detector_pct": 11.333333333333334,
+    "questions_uncertain_pct": 2.2537025112685125
+   },
+   "0.05": {
+    "acc": 92.88473921442369,
+    "images_with_detector_pct": 28.0,
+    "questions_uncertain_pct": 6.535737282678686
+   },
+   "0.1": {
+    "acc": 93.23889246619447,
+    "images_with_detector_pct": 49.666666666666664,
+    "questions_uncertain_pct": 13.361236316806183
+   },
+   "0.15": {
+    "acc": 93.07791371538957,
+    "images_with_detector_pct": 65.0,
+    "questions_uncertain_pct": 21.89311010946555
+   },
+   "0.2": {
+    "acc": 92.98132646490663,
+    "images_with_detector_pct": 84.0,
+    "questions_uncertain_pct": 39.922730199613646
+   },
+   "0.3": {
+    "acc": 92.91693496458467,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   },
+   "0.5": {
+    "acc": 92.91693496458467,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   },
+   "1.0": {
+    "acc": 92.91693496458467,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   }
+  },
+  "curve_dev": {
+   "0.0": {
+    "acc": 93.92436453812772,
+    "images_with_detector_pct": 0.0
+   },
+   "0.02": {
+    "acc": 93.86236825790452,
+    "images_with_detector_pct": 11.333333333333334
+   },
+   "0.05": {
+    "acc": 93.9863608183509,
+    "images_with_detector_pct": 27.333333333333332
+   },
+   "0.1": {
+    "acc": 94.35833849969002,
+    "images_with_detector_pct": 48.666666666666664
+   },
+   "0.15": {
+    "acc": 94.48233106013639,
+    "images_with_detector_pct": 66.66666666666667
+   },
+   "0.2": {
+    "acc": 94.54432734035959,
+    "images_with_detector_pct": 90.66666666666667
+   },
+   "0.3": {
+    "acc": 94.54432734035959,
+    "images_with_detector_pct": 100.0
+   },
+   "0.5": {
+    "acc": 94.54432734035959,
+    "images_with_detector_pct": 100.0
+   },
+   "1.0": {
+    "acc": 94.54432734035959,
+    "images_with_detector_pct": 100.0
+   }
+  }
+ },
+ "WordNet": {
+  "tau1": 0.194,
+  "tau4": 0.0923,
+  "dev_acc_always_A4": 95.13196480938416,
+  "selected_delta": 0.15,
+  "test_at_selected": {
+   "acc": 95.54629926305671,
+   "images_with_detector_pct": 65.66666666666667,
+   "questions_uncertain_pct": 22.268503684716435
+  },
+  "test_A1_only": 95.06568407561679,
+  "test_always_A4": 95.51425825056072,
+  "curve_test": {
+   "0.0": {
+    "acc": 95.06568407561679,
+    "images_with_detector_pct": 0.0,
+    "questions_uncertain_pct": 0.0
+   },
+   "0.02": {
+    "acc": 95.16180711310479,
+    "images_with_detector_pct": 11.666666666666666,
+    "questions_uncertain_pct": 2.531239987183595
+   },
+   "0.05": {
+    "acc": 95.38609420057675,
+    "images_with_detector_pct": 25.333333333333332,
+    "questions_uncertain_pct": 6.408202499198974
+   },
+   "0.1": {
+    "acc": 95.32201217558475,
+    "images_with_detector_pct": 46.0,
+    "questions_uncertain_pct": 12.62415892342198
+   },
+   "0.15": {
+    "acc": 95.54629926305671,
+    "images_with_detector_pct": 65.66666666666667,
+    "questions_uncertain_pct": 22.268503684716435
+   },
+   "0.2": {
+    "acc": 95.51425825056072,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 99.07081063761615
+   },
+   "0.3": {
+    "acc": 95.51425825056072,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 99.16693367510413
+   },
+   "0.5": {
+    "acc": 95.51425825056072,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 99.42326177507209
+   },
+   "1.0": {
+    "acc": 95.51425825056072,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   }
+  },
+  "curve_dev": {
+   "0.0": {
+    "acc": 94.07624633431085,
+    "images_with_detector_pct": 0.0
+   },
+   "0.02": {
+    "acc": 93.78299120234604,
+    "images_with_detector_pct": 15.333333333333334
+   },
+   "0.05": {
+    "acc": 93.54838709677419,
+    "images_with_detector_pct": 31.333333333333332
+   },
+   "0.1": {
+    "acc": 94.72140762463343,
+    "images_with_detector_pct": 50.666666666666664
+   },
+   "0.15": {
+    "acc": 95.13196480938416,
+    "images_with_detector_pct": 71.33333333333333
+   },
+   "0.2": {
+    "acc": 95.13196480938416,
+    "images_with_detector_pct": 100.0
+   },
+   "0.3": {
+    "acc": 95.13196480938416,
+    "images_with_detector_pct": 100.0
+   },
+   "0.5": {
+    "acc": 95.13196480938416,
+    "images_with_detector_pct": 100.0
+   },
+   "1.0": {
+    "acc": 95.13196480938416,
+    "images_with_detector_pct": 100.0
+   }
+  }
+ },
+ "OpenImages": {
+  "tau1": 0.1608,
+  "tau4": 0.1744,
+  "dev_acc_always_A4": 95.24886877828054,
+  "selected_delta": 0.15,
+  "test_at_selected": {
+   "acc": 95.83875162548765,
+   "images_with_detector_pct": 87.22627737226277,
+   "questions_uncertain_pct": 55.2665799739922
+  },
+  "test_A1_only": 95.12353706111834,
+  "test_always_A4": 95.83875162548765,
+  "curve_test": {
+   "0.0": {
+    "acc": 95.12353706111834,
+    "images_with_detector_pct": 0.0,
+    "questions_uncertain_pct": 0.0
+   },
+   "0.02": {
+    "acc": 95.44863459037711,
+    "images_with_detector_pct": 14.963503649635037,
+    "questions_uncertain_pct": 4.746423927178153
+   },
+   "0.05": {
+    "acc": 95.70871261378413,
+    "images_with_detector_pct": 32.481751824817515,
+    "questions_uncertain_pct": 12.158647594278284
+   },
+   "0.1": {
+    "acc": 95.70871261378413,
+    "images_with_detector_pct": 56.56934306569343,
+    "questions_uncertain_pct": 25.487646293888165
+   },
+   "0.15": {
+    "acc": 95.83875162548765,
+    "images_with_detector_pct": 87.22627737226277,
+    "questions_uncertain_pct": 55.2665799739922
+   },
+   "0.2": {
+    "acc": 95.83875162548765,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 99.21976592977893
+   },
+   "0.3": {
+    "acc": 95.83875162548765,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 99.47984395318595
+   },
+   "0.5": {
+    "acc": 95.83875162548765,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 99.60988296488947
+   },
+   "1.0": {
+    "acc": 95.83875162548765,
+    "images_with_detector_pct": 100.0,
+    "questions_uncertain_pct": 100.0
+   }
+  },
+  "curve_dev": {
+   "0.0": {
+    "acc": 93.32579185520362,
+    "images_with_detector_pct": 0.0
+   },
+   "0.02": {
+    "acc": 93.66515837104072,
+    "images_with_detector_pct": 18.571428571428573
+   },
+   "0.05": {
+    "acc": 93.77828054298642,
+    "images_with_detector_pct": 34.285714285714285
+   },
+   "0.1": {
+    "acc": 94.90950226244344,
+    "images_with_detector_pct": 58.57142857142857
+   },
+   "0.15": {
+    "acc": 95.24886877828054,
+    "images_with_detector_pct": 90.71428571428571
+   },
+   "0.2": {
+    "acc": 95.24886877828054,
+    "images_with_detector_pct": 100.0
+   },
+   "0.3": {
+    "acc": 95.24886877828054,
+    "images_with_detector_pct": 100.0
+   },
+   "0.5": {
+    "acc": 95.24886877828054,
+    "images_with_detector_pct": 100.0
+   },
+   "1.0": {
+    "acc": 95.24886877828054,
+    "images_with_detector_pct": 100.0
+   }
+  }
+ }
+}

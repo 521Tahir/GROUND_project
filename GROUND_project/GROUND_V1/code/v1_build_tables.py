@@ -71,9 +71,9 @@ if AG:
          "Aggregation & DEV & TEST & DEV & TEST & DEV & TEST & DEV & TEST \\\\", "\\midrule"]
     for k, nm in V: L.append(nm + " & " + " & ".join(f"{AG[b][k]['dev_acc']:.1f} & {AG[b][k]['acc']:.1f}" for b in ("o1", "o2", "WordNet", "OpenImages")) + " \\\\")
     L.append("\\midrule")
-    ad = [[v for kk, v in AG[b].items() if "daptive" in kk][0] for b in ("o1", "o2", "WordNet", "OpenImages")]
-    L.append("Sequential (A1): leaves visited / exhaustive & \\multicolumn{2}{c}{" + "} & \\multicolumn{2}{c}{".join(f"{a['mean_leaves_visited']:.2f} / {a['mean_leaves_exhaustive']:.2f}" for a in ad) + "} \\\\")
-    L.append("Sequential answers identical to exhaustive & \\multicolumn{2}{c}{" + "} & \\multicolumn{2}{c}{".join("yes" if a["identical_to_A1"] else "no" for a in ad) + "} \\\\")
+    ad = [AG[b]["Adaptive verification (A4, certified-positive stop)"] for b in ("o1", "o2", "WordNet", "OpenImages")]
+    L.append("Sequential (A4): leaves visited / exhaustive & \\multicolumn{2}{c}{" + "} & \\multicolumn{2}{c}{".join(f"{a['mean_leaves_visited']:.2f} / {a['mean_leaves_exhaustive']:.2f}" for a in ad) + "} \\\\")
+    L.append("Sequential answers identical to exhaustive & \\multicolumn{2}{c}{" + "} & \\multicolumn{2}{c}{".join("yes" if a["identical_to_A4"] else "no" for a in ad) + "} \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]; wtab("aggregation", L)
     for b, a in zip(("o1", "o2", "WordNet", "OpenImages"), ad):
         mac(f"a{alpha(b)}Visited", a["mean_leaves_visited"], "{:.2f}"); mac(f"a{alpha(b)}Exhaustive", a["mean_leaves_exhaustive"], "{:.2f}"); mac(f"a{alpha(b)}Saving", 100 * (1 - a["mean_leaves_visited"] / a["mean_leaves_exhaustive"]), "{:.0f}")
@@ -81,6 +81,7 @@ if AG:
             mac(f"a{alpha(b)}{s}Dev", AG[b][k]["dev_acc"]); mac(f"a{alpha(b)}{s}Test", AG[b][k]["acc"])
     mac("aDispersion", AG["_dependence"]["dispersion_ratio"], "{:.2f}"); mac("aLeafFp", 100 * AG["_dependence"]["leaf_fp_rate"], "{:.1f}")
     mac("aEceTestAFour", AG["_calibration"]["leaf_ECE_test_A4"], "{:.4f}"); mac("aEceTestAOne", AG["_calibration"]["leaf_ECE_test_A1"], "{:.4f}")
+    mac("aEcePosAFour", AG["_calibration"]["ECE_positives_test_A4"], "{:.2f}"); mac("aEceNegAFour", AG["_calibration"]["ECE_negatives_test_A4"], "{:.3f}")
     for b in ("o1", "o2", "WordNet", "OpenImages"):
         rc = AG[b]["A5 abstention (risk-coverage)"]["curve"]
         for i, c in enumerate(rc): mac(f"r{alpha(b)}Cov{NUMW[i]}", c["coverage"]); mac(f"r{alpha(b)}Risk{NUMW[i]}", c["risk"])
@@ -134,10 +135,11 @@ if SR:
         cells = []
         for st, _ in STY:
             x = SR.get(st, {}).get(m)
-            cells += ["TBD", "TBD"] if x is None else [f"{x['acc_style_orig_tau']:.1f}", f"{x['NI']:.1f}"]
+            cells += ["TBD", "TBD"] if x is None else (["--", "--"] if x.get("input_unchanged") else [f"{x['acc_style_orig_tau']:.1f}", f"{x['NI']:.1f}"])
             if x is not None and m != "GROUND-ONTO (A4)":
                 ab = {"B1 (rules in context)": "Bone", "B1-c (member list in context)": "Bonec", "B2-7B + A4 evidence": "Seven", "B2-32B-CoT + A4 evidence": "Cot"}[m] + alpha(st).capitalize()
                 mac(f"y{ab}Acc", x["acc_style_orig_tau"]); mac(f"y{ab}NI", x["NI"]); mac(f"y{ab}DErr", x["delta_err"], "{:+.2f}")
+                if "exact_style" in x: mac(f"y{ab}Exact", x["exact_style"])
         L.append(nm + " & " + " & ".join(cells) + " \\\\")
     L.append("\\midrule"); L.append("original wording (acc) & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{" + ("/".join(f"{SR[st][m]['acc_orig']:.1f}" for m, _ in MS if m in SR.get(st, {}) and m != 'GROUND-ONTO (A4)') or "TBD") + "}" for st, _ in STY) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]; wtab("style_robustness", L)
@@ -160,6 +162,8 @@ if CM:
             ab = alpha(b) + alpha({"B1-c 7B (member list in context)": "BcSeven", "B0 VL-32B (no definition)": "BzBig", "B1 VL-32B (rules in context)": "BoBig", "B1-c VL-32B (member list in context)": "BcBig",
                                    "Direct CoT 7B": "DcSeven", "Direct CoT VL-32B": "DcBig", "B2-32B-CoT + A4 evidence": "Cot", "GROUND-ONTO (A0)": "OntoA", "GROUND-ONTO (A4)": "OntoV"}[m])
             mac(f"c{ab}Acc", x["acc"]); mac(f"c{ab}Conf", x.get("acc_conflict"))
+            if x.get("gen_tokens_per_q"): mac(f"c{ab}Tok", x["gen_tokens_per_q"], "{:.0f}")
+            if x.get("gpu_s_per_q") is not None: mac(f"c{ab}Sec", x["gpu_s_per_q"], "{:.2f}")
             if "delta_onto_minus_method" in x: mac(f"c{ab}D", x["delta_onto_minus_method"], "{:+.2f}"); mac(f"c{ab}P", x["mcnemar_p"], "{:.3g}")
         x = CM["o1"].get(m, {}) if "o1" in CM else {}
         s = x.get("gpu_s_per_q"); tk = x.get("gen_tokens_per_q")
@@ -188,11 +192,13 @@ if DC:
          "Closed world: unjustified \\emph{no} (\\%) & " + " & ".join(f"{E2[r]['cw_unjustified_no'][0]:.1f}" for r in E2) + " \\\\",
          "Three-valued: coverage (\\%) & " + " & ".join(f"{E2[r]['tv_coverage'][0]:.1f}" for r in E2) + " \\\\",
          "Three-valued: accuracy when answered & " + " & ".join(f"{E2[r]['tv_acc_answered'][0]:.1f}" for r in E2) + " \\\\",
-         "Three-valued: unjustified \\emph{no} (\\%) & " + " & ".join(f"{E2[r]['tv_unjustified_no'][0]:.1f}" for r in E2) + " \\\\", "\\bottomrule", "\\end{tabular}"]
+         "Three-valued: unjustified \\emph{no} (\\%) & " + " & ".join(f"{E2[r]['tv_unjustified_no'][0]:.1f}" for r in E2) + " \\\\",
+         "Confidence abstainer, same coverage: accuracy & " + " & ".join(f"{E2[r]['conf_acc_answered'][0]:.1f}" for r in E2) + " \\\\",
+         "Confidence abstainer, same coverage: unjustified \\emph{no} (\\%) & " + " & ".join(f"{E2[r]['conf_unjustified_no'][0]:.1f}" for r in E2) + " \\\\", "\\bottomrule", "\\end{tabular}"]
     wtab("w6_coverage", L)
     for r in E2:
         k = alpha(f"{float(r):.2f}".replace(".", ""))
-        for f_, s in (("cw_acc", "CwAcc"), ("cw_unjustified_no", "CwUn"), ("tv_coverage", "TvCov"), ("tv_acc_answered", "TvAcc"), ("tv_unjustified_no", "TvUn")): mac(f"w{s}{k}", E2[r][f_][0])
+        for f_, s in (("cw_acc", "CwAcc"), ("cw_unjustified_no", "CwUn"), ("tv_coverage", "TvCov"), ("tv_acc_answered", "TvAcc"), ("tv_unjustified_no", "TvUn"), ("conf_acc_answered", "CfAcc"), ("conf_unjustified_no", "CfUn")): mac(f"w{s}{k}", E2[r][f_][0])
     L = ["\\begin{tabular}{l" + "c" * len(E3) + "}", "\\toprule", "Corrupted leaf evidence $\\varepsilon$ & " + " & ".join(f"{float(e):.2f}" for e in E3) + " \\\\", "\\midrule",
          "A0 (MLLM evidence only) & " + " & ".join(f"{E3[e]['A0'][0]:.1f}" for e in E3) + " \\\\", "V1 A4 (MLLM + detector) & " + " & ".join(f"{E3[e]['A4'][0]:.1f}" for e in E3) + " \\\\",
          "\\midrule", "Union size $k$ & " + " & ".join(str(k) for k in list(E1)[:len(E3)]) + " \\\\"] if False else \
@@ -208,6 +214,107 @@ if DC:
     wtab("w6_unions", L)
     for k in E1: mac(f"wUnionFpA{alpha(str(k))}", E1[k]["A0"]["fpr"]); mac(f"wUnionFpV{alpha(str(k))}", E1[k]["A4"]["fpr"])
     E4 = DC["E4_detector_unavailable"]; mac("wNoDetFallback", E4["A1_mllm_only_fallback"]); mac("wNoDetFull", E4["A4_two_source"])
+# ------------------------------------------------------------------ equivalence (two-way bootstrap, TOST)
+EQ = J("equivalence")
+if EQ:
+    L = ["\\begin{tabular}{lccccc}", "\\toprule", "Benchmark & $\\Delta$ & 95\\% CI (image$\\times$category) & max $|\\Delta|$ (95\\%, one-sided) & equivalent at $\\pm$1 pt & discordant \\\\", "\\midrule"]
+    for b_, nm in (("o1", "o1"), ("o2", "o2"), ("WordNet", "WordNet"), ("OpenImages", "Open Images"), ("o1-misleading", "o1 misleading"), ("o2-misleading", "o2 misleading")):
+        x = EQ[b_]; L.append(f"{nm} & {x['delta']:+.2f} & {ci(x['ci95_twoway'])} & {x['max_abs_diff_95_onesided']:.2f} & {'yes' if x['equivalent_at_1pt'] else 'no'} & {x['discordant'][0]} / {x['discordant'][1]} \\\\")
+        ab = alpha(b_); mac(f"e{ab}Max", x["max_abs_diff_95_onesided"], "{:.2f}"); mac(f"e{ab}Lo", x["ci95_twoway"][0], "{:+.2f}"); mac(f"e{ab}Hi", x["ci95_twoway"][1], "{:+.2f}")
+        mac(f"e{ab}DiscA", x["discordant"][0], "{:d}"); mac(f"e{ab}DiscB", x["discordant"][1], "{:d}")
+        if x["five_checkpoint_mean_delta"] is not None: mac(f"e{ab}FiveD", x["five_checkpoint_mean_delta"], "{:+.2f}")
+    L += ["\\bottomrule", "\\end{tabular}"]; wtab("equivalence", L)
+# ------------------------------------------------------------------ selective second source
+SE = J("selective")
+if SE:
+    L = ["\\begin{tabular}{lcccc}", "\\toprule", " & o1 & o2 & WordNet & Open Images \\\\", "\\midrule"]
+    BB = ("o1", "o2", "WordNet", "OpenImages")
+    L.append("MLLM evidence only (A1) & " + " & ".join(f"{SE[b_]['test_A1_only']:.1f}" for b_ in BB) + " \\\\")
+    L.append("always two sources (A4) & " + " & ".join(f"{SE[b_]['test_always_A4']:.1f}" for b_ in BB) + " \\\\")
+    L.append("selective second source & " + " & ".join(f"{SE[b_]['test_at_selected']['acc']:.1f}" for b_ in BB) + " \\\\")
+    L.append("\\quad images needing the detector (\\%) & " + " & ".join(f"{SE[b_]['test_at_selected']['images_with_detector_pct']:.0f}" for b_ in BB) + " \\\\")
+    L.append("\\quad DEV-selected band $\\delta$ & " + " & ".join(f"{SE[b_]['selected_delta']}" for b_ in BB) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]; wtab("selective", L)
+    for b_ in BB: mac(f"v{alpha(b_)}Acc", SE[b_]["test_at_selected"]["acc"]); mac(f"v{alpha(b_)}Img", SE[b_]["test_at_selected"]["images_with_detector_pct"], "{:.0f}")
+# ------------------------------------------------------------------ Boolean scene concepts
+BO = J("bool")
+if BO:
+    MS = [("B0 (no definition)", "B0 no definition"), ("B1 (rules in context)", "B1 rules in context"), ("B1-c (compiled formula in context)", "B1-c compiled formula in context"),
+          ("B2-7B + A4 evidence", "B2-7B formula + V1 evidence"), ("B2-32B + A4 evidence", "B2-32B formula + V1 evidence"), ("B2-32B-CoT + A4 evidence", "B2-32B-CoT formula + V1 evidence"),
+          ("GROUND-ONTO (A1 evidence)", "\\onto{} MLLM-only evidence"), ("GROUND-ONTO (A4, V1)", "\\onto{} V1")]
+    L = ["\\begin{tabular}{lccccc}", "\\toprule", "Method & all & $\\wedge$ & $\\wedge\\neg$ & nested & formulas correct \\\\", "\\midrule"]
+    for m, nm in MS:
+        x = BO["methods"].get(m)
+        if x is None: L.append(nm + " & TBD & TBD & TBD & TBD & TBD \\\\"); continue
+        tag = m.split(" + ")[0]; ex = BO["compilers"].get(tag)
+        s = f"{x['acc']:.1f}" + ("$^\\dagger$" if x.get("p_holm", 1) < 0.05 and x.get("delta_onto_minus", 0) > 0 else "")
+        L.append(f"{nm} & {s} & {x['by_family']['SC']:.1f} & {x['by_family']['SN']:.1f} & {x['by_family']['SX']:.1f} & " + (f"{ex['equivalent']}/{ex['n']}" if ex else ("all (by construction)" if m.startswith("GROUND") else "--")) + " \\\\")
+        k = alpha({"B0 (no definition)": "Bzero", "B1 (rules in context)": "Bone", "B1-c (compiled formula in context)": "Bonec", "B2-7B + A4 evidence": "Seven", "B2-32B + A4 evidence": "Big",
+                   "B2-32B-CoT + A4 evidence": "Cot", "GROUND-ONTO (A1 evidence)": "OntoOne", "GROUND-ONTO (A4, V1)": "OntoV"}[m])
+        mac(f"b{k}Acc", x["acc"]); [mac(f"b{k}{f}", x["by_family"][f]) for f in ("SC", "SN", "SX")]
+        if "delta_onto_minus" in x: mac(f"b{k}D", x["delta_onto_minus"], "{:+.2f}"); mac(f"b{k}Lo", x["ci"][0], "{:+.2f}"); mac(f"b{k}Hi", x["ci"][1], "{:+.2f}"); mac(f"b{k}P", x["p_holm"], "{:.3g}")
+        if ex: mac(f"b{k}Exact", f"{ex['equivalent']}/{ex['n']}"); [mac(f"b{k}Exact{f}", ex["by_family"][f]) for f in ("SC", "SN", "SX")]
+    if "direct_cot_7b_subset" in BO:
+        d = BO["direct_cot_7b_subset"]; L.append("\\midrule"); L.append(f"Direct CoT 7B (800-question subset) & {d['acc']:.1f} & \\multicolumn{{4}}{{l}}{{\\onto{{}} V1 on the same subset: {d['onto_v1_acc_same_subset']:.1f}; unparsed {d['unparsed']}}} \\\\")
+        mac("bDcSevenAcc", d["acc"]); mac("bDcSevenOnto", d["onto_v1_acc_same_subset"]); mac("bDcSevenP", d["mcnemar_p"], "{:.3g}"); mac("bDcSevenSec", d["seconds_per_q"], "{:.1f}")
+    L += ["\\midrule", f"TEST questions & {BO['n_test']} & " + "\\multicolumn{4}{l}{" + ", ".join(f"{k} concepts: {v}" for k, v in BO['families'].items()) + "} \\\\", "\\bottomrule", "\\end{tabular}"]
+    wtab("bool", L); mac("bNTest", BO["n_test"], "{:d}"); mac("bNConcepts", BO["n_scene_concepts"], "{:d}")
+    if "cot_twoway" in BO: mac("bCotTwLo", BO["cot_twoway"]["ci95"][0], "{:+.2f}"); mac("bCotTwHi", BO["cot_twoway"]["ci95"][1], "{:+.2f}")
+    if "B2-32B-CoT" in BO["compilers"]: mac("bCotWrong", BO["compilers"]["B2-32B-CoT"]["n"] - BO["compilers"]["B2-32B-CoT"]["equivalent"], "{:d}")
+    MC = BO.get("missing_coverage_kleene", {})
+    for r, v in MC.items():
+        k = alpha(f"{float(r):.2f}".replace(".", ""))
+        for f_, s in (("cw_acc", "CwAcc"), ("cw_false_no", "CwNo"), ("cw_false_yes", "CwYes"), ("tv_coverage", "TvCov"), ("tv_acc_answered", "TvAcc"), ("tv_false_no", "TvNo"), ("tv_false_yes", "TvYes")): mac(f"bm{s}{k}", v[f_])
+# ------------------------------------------------------------------ compiler stress test
+STR = J("stress")
+if STR:
+    FAMS = [("D", "deep chains (depth 4--10)", ["exact", "omission", "addition", "omission+addition", "refused (false)"]), ("E", "inherited removals", ["exact", "omission", "addition", "omission+addition", "refused (false)"]),
+            ("I-cycle", "cycles", ["refused (correct)", "silent list"]), ("I-contradiction", "contradictory edits", ["refused (correct)", "silent list"]),
+            ("I-attribute", "attribute condition", ["refused (correct)", "silent list"]), ("V-oov", "member outside vocabulary", ["refused", "in-vocabulary members only", "other list"])]
+    CM_ = list(STR["compilers"])
+    L = ["\\begin{tabular}{ll" + "c" * (len(CM_) + 1) + "}", "\\toprule", "Concepts & outcome & " + " & ".join(CM_) + " & \\onto{} \\\\", "\\midrule"]
+    REFOUT = {"D": "exact", "E": "exact", "I-cycle": "refused (correct)", "I-contradiction": "refused (correct)", "I-attribute": "refused (correct)", "V-oov": "in-vocabulary members only"}
+    for f, nm, outs in FAMS:
+        nfam = sum(1 for k, v in STR["reference"].items() if (v["family"].startswith("D") if f == "D" else v["family"] == f))
+        for j, o in enumerate(outs):
+            cells = [str(STR["compilers"][c]["by_family"].get(f, {}).get(o, 0)) for c in CM_]
+            ref = str(nfam) if o == REFOUT[f] else "0"
+            if f == "V-oov" and o == "in-vocabulary members only": ref = f"{nfam} (+UNKNOWN)"
+            L.append((f"{nm} ({nfam})" if j == 0 else "") + f" & {o} & " + " & ".join(cells) + f" & {ref} \\\\")
+        L.append("\\midrule")
+    L[-1] = "\\bottomrule"; L.append("\\end{tabular}"); wtab("stress", L)
+    for c in CM_:
+        bf = STR["compilers"][c]["by_family"]; k = alpha(c.replace("B2-", "").replace("-", ""))
+        mac(f"tr{k}SilentInvalid", sum(bf.get(f, {}).get("silent list", 0) for f in ("I-cycle", "I-contradiction", "I-attribute")), "{:d}")
+        mac(f"tr{k}ExactD", bf.get("D", {}).get("exact", 0), "{:d}"); mac(f"tr{k}ExactE", bf.get("E", {}).get("exact", 0), "{:d}")
+        mac(f"tr{k}RefusedOov", bf.get("V-oov", {}).get("refused", 0), "{:d}")
+    mac("trNInvalid", sum(1 for v in STR["reference"].values() if v["status"] == "invalid"), "{:d}"); mac("trND", sum(1 for v in STR["reference"].values() if v["family"].startswith("D")), "{:d}")
+    mac("trNE", sum(1 for v in STR["reference"].values() if v["family"] == "E"), "{:d}")
+# ------------------------------------------------------------------ renaming draws
+RD = J("rename_draws")
+if RD and RD.get("conditions"):
+    L = ["\\begin{tabular}{llccccc}", "\\toprule", "Renaming & Method & draws & $\\Delta$err (range) & NI & $\\Delta$err gold-yes & $\\Delta$err gold-no \\\\", "\\midrule"]
+    for c, R_ in RD["conditions"].items():
+        for m, r in R_.items():
+            L.append(f"{c} & {m.split(' (')[0]} & {r['n_draws']} & {r['delta_err_mean']:+.1f} [{r['delta_err_range'][0]:+.1f}, {r['delta_err_range'][1]:+.1f}] & {r['NI_mean']:.1f} & {r['d_gold_yes_mean']:+.1f} & {r['d_gold_no_mean']:+.1f} \\\\")
+            k = alpha(c.replace("-", "")) + ("Bonec" if "B1-c" in m else "Bone")
+            mac(f"d{k}DErr", r["delta_err_mean"], "{:+.1f}"); mac(f"d{k}Lo", r["delta_err_range"][0], "{:+.1f}"); mac(f"d{k}Hi", r["delta_err_range"][1], "{:+.1f}")
+            mac(f"d{k}NI", r["NI_mean"]); mac(f"d{k}Yes", r["d_gold_yes_mean"], "{:+.1f}"); mac(f"d{k}No", r["d_gold_no_mean"], "{:+.1f}"); mac(f"d{k}Draws", r["n_draws"], "{:d}")
+            mac(f"d{k}Probe", r["probe_yes_rate_mean"], "{:.0f}")
+        L.append("\\midrule")
+    L[-1] = "\\bottomrule"; L.append("\\end{tabular}"); wtab("rename_draws", L)
+# ------------------------------------------------------------------ instruction-strengthened prompt
+SP = J("strong_prompt")
+if SP:
+    L = ["\\begin{tabular}{llcccc}", "\\toprule", "Split & Method & standard & strengthened & $\\Delta$ [95\\% CI] & \\onto{} V1 \\\\", "\\midrule"]
+    for b_, nm in (("o1", "o1"), ("o1-misleading", "o1 misleading")):
+        if b_ not in SP: continue
+        for m in ("B1 (rules in context)", "B1-c (member list in context)"):
+            x = SP[b_][m]; L.append(f"{nm} & {m.split(' (')[0]} & {x['acc_standard']:.1f} & {x['acc_strong']:.1f} & {x['delta_strong_minus_standard']:+.1f} {ci(x['ci_strong_minus_standard'])} & {SP[b_]['GROUND-ONTO (A4)']['acc']:.1f} \\\\")
+            k = alpha(b_.replace("-", "")) + ("Bonec" if "B1-c" in m else "Bone")
+            mac(f"g{k}Std", x["acc_standard"]); mac(f"g{k}Str", x["acc_strong"]); mac(f"g{k}D", x["delta_strong_minus_standard"], "{:+.1f}"); mac(f"g{k}Gap", x["onto_minus_strong"], "{:.1f}")
+            mac(f"g{k}ConfStd", x["conflict_standard"]); mac(f"g{k}ConfStr", x["conflict_strong"])
+    L += ["\\bottomrule", "\\end{tabular}"]; wtab("strong_prompt", L)
 # ------------------------------------------------------------------ cost (W5)
 CO = J("cost_model")
 if CO:

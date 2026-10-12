@@ -1,0 +1,284 @@
+{
+ "n_test": 1974,
+ "n_dev": 1016,
+ "n_scene_concepts": 27,
+ "families": {
+  "SC": 10,
+  "SN": 10,
+  "SX": 7
+ },
+ "compilers": {
+  "B2-7B": {
+   "parsed": 2,
+   "equivalent": 1,
+   "n": 27,
+   "by_family": {
+    "SC": "1/10",
+    "SN": "0/10",
+    "SX": "0/7"
+   },
+   "gen_s_mean": 2.667737298541599,
+   "not_equivalent": [
+    "bridrowex",
+    "briquo",
+    "drovu",
+    "fleplo",
+    "flequo",
+    "flewex",
+    "kafle",
+    "kanu",
+    "kasniwex",
+    "loyolsni",
+    "mikagru",
+    "quogru",
+    "quosnika",
+    "quowexyol",
+    "ritoquo",
+    "sakape",
+    "salo",
+    "snigru",
+    "trafle",
+    "trakagru",
+    "vubrisa",
+    "vuquofle",
+    "wexkaplo",
+    "wextraka",
+    "yolsape",
+    "zekari"
+   ]
+  },
+  "B2-32B": {
+   "parsed": 24,
+   "equivalent": 8,
+   "n": 27,
+   "by_family": {
+    "SC": "3/10",
+    "SN": "4/10",
+    "SX": "1/7"
+   },
+   "gen_s_mean": 3.148692590219003,
+   "not_equivalent": [
+    "bridrowex",
+    "briquo",
+    "drovu",
+    "fleplo",
+    "flequo",
+    "kasniwex",
+    "loyolsni",
+    "mikagru",
+    "quowexyol",
+    "ritoquo",
+    "snigru",
+    "trafle",
+    "trakagru",
+    "vubrisa",
+    "vuquofle",
+    "wexkaplo",
+    "wextraka",
+    "yolsape",
+    "zekari"
+   ]
+  },
+  "B2-32B-CoT": {
+   "parsed": 27,
+   "equivalent": 20,
+   "n": 27,
+   "by_family": {
+    "SC": "8/10",
+    "SN": "7/10",
+    "SX": "5/7"
+   },
+   "gen_s_mean": 38.15871441805804,
+   "not_equivalent": [
+    "flequo",
+    "kafle",
+    "kasniwex",
+    "sakape",
+    "vubrisa",
+    "vuquofle",
+    "yolsape"
+   ]
+  }
+ },
+ "methods": {
+  "GROUND-ONTO (A1 evidence)": {
+   "acc": 93.21175278622087,
+   "by_family": {
+    "SC": 93.24522760646109,
+    "SN": 93.89221556886228,
+    "SX": 91.92139737991266
+   },
+   "delta_onto_minus": 1.1144883485309016,
+   "ci": [
+    -0.15212981744421908,
+    2.424265878600244
+   ],
+   "p": 0.095,
+   "mcnemar_p": 0.02138318993714459,
+   "p_holm": 0.095
+  },
+  "GROUND-ONTO (A4, V1)": {
+   "acc": 94.32624113475178,
+   "by_family": {
+    "SC": 94.7136563876652,
+    "SN": 93.89221556886228,
+    "SX": 94.54148471615721
+   }
+  },
+  "B0 (no definition)": {
+   "acc": 50.96251266464032,
+   "by_family": {
+    "SC": 54.03817914831131,
+    "SN": 51.01796407185629,
+    "SX": 46.288209606986904
+   },
+   "delta_onto_minus": 43.36372847011145,
+   "ci": [
+    40.97359561640748,
+    45.81206584536482
+   ],
+   "p": 0.0001,
+   "mcnemar_p": 1.4716489723822003e-197,
+   "p_holm": 0.0007
+  },
+  "B1 (rules in context)": {
+   "acc": 73.96149949341438,
+   "by_family": {
+    "SC": 79.14831130690162,
+    "SN": 76.40718562874251,
+    "SX": 61.79039301310044
+   },
+   "delta_onto_minus": 20.364741641337385,
+   "ci": [
+    18.054176699257194,
+    22.65
+   ],
+   "p": 0.0001,
+   "mcnemar_p": 4.9010301316735974e-82,
+   "p_holm": 0.0007
+  },
+  "B1-c (compiled formula in context)": {
+   "acc": 80.90172239108409,
+   "by_family": {
+    "SC": 81.05726872246696,
+    "SN": 89.22155688622755,
+    "SX": 65.50218340611353
+   },
+   "delta_onto_minus": 13.42451874366768,
+   "ci": [
+    11.466488208860257,
+    15.444850820419738
+   ],
+   "p": 0.0001,
+   "mcnemar_p": 1.4265754476042436e-46,
+   "p_holm": 0.0007
+  },
+  "B2-7B + A4 evidence": {
+   "acc": 51.3677811550152,
+   "by_family": {
+    "SC": 65.93245227606461,
+    "SN": 37.365269461077844,
+    "SX": 55.24017467248908
+   },
+   "delta_onto_minus": 42.958459979736574,
+   "ci": [
+    41.3312693498452,
+    44.46567765370851
+   ],
+   "p": 0.0001,
+   "mcnemar_p": 1.4399697571398163e-208,
+   "p_holm": 0.0007
+  },
+  "B2-32B + A4 evidence": {
+   "acc": 82.32016210739616,
+   "by_family": {
+    "SC": 82.23201174743025,
+    "SN": 86.82634730538922,
+    "SX": 74.235807860262
+   },
+   "delta_onto_minus": 12.006079027355623,
+   "ci": [
+    10.604517760117362,
+    13.402624645716688
+   ],
+   "p": 0.0001,
+   "mcnemar_p": 1.604876071468497e-59,
+   "p_holm": 0.0007
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "acc": 92.85714285714286,
+   "by_family": {
+    "SC": 92.51101321585902,
+    "SN": 92.09580838323353,
+    "SX": 94.75982532751091
+   },
+   "delta_onto_minus": 1.4690982776089159,
+   "ci": [
+    0.9543862086735063,
+    2.006388818813611
+   ],
+   "p": 0.0001,
+   "mcnemar_p": 1.3085082173347473e-07,
+   "p_holm": 0.0007
+  }
+ },
+ "cot_twoway": {
+  "delta": 1.4690982776089159,
+  "ci95": [
+   0.0,
+   3.74900116689074
+  ],
+  "ci90": [
+   0.05246589716684155,
+   3.263415150207603
+  ]
+ },
+ "direct_cot_7b_subset": {
+  "n": 800,
+  "acc": 72.375,
+  "onto_v1_acc_same_subset": 94.75,
+  "unparsed": 26,
+  "mcnemar_p": 7.631163520320114e-41,
+  "seconds_per_q": 6.837302592396736,
+  "gen_tokens_per_q": 218.51625
+ },
+ "missing_coverage_kleene": {
+  "0.0": {
+   "cw_acc": 92.04660587639312,
+   "cw_false_yes": 1.1144883485309016,
+   "cw_false_no": 6.838905775075988,
+   "tv_coverage": 100.0,
+   "tv_acc_answered": 92.04660587639312,
+   "tv_false_yes": 1.1144883485309016,
+   "tv_false_no": 6.838905775075988
+  },
+  "0.1": {
+   "cw_acc": 87.50506585612968,
+   "cw_false_yes": 1.0764944275582573,
+   "cw_false_no": 11.418439716312056,
+   "tv_coverage": 51.55268490374874,
+   "tv_acc_answered": 93.15929683408653,
+   "tv_false_yes": 0.7396149949341438,
+   "tv_false_no": 2.786220871327255
+  },
+  "0.2": {
+   "cw_acc": 82.77355623100304,
+   "cw_false_yes": 0.9549138804457952,
+   "cw_false_no": 16.271529888551164,
+   "tv_coverage": 34.6757852077001,
+   "tv_acc_answered": 93.46055836772457,
+   "tv_false_yes": 0.6028368794326241,
+   "tv_false_no": 1.7249240121580545
+  },
+  "0.3": {
+   "cw_acc": 78.57142857142858,
+   "cw_false_yes": 0.8611955420466059,
+   "cw_false_no": 20.567375886524825,
+   "tv_coverage": 25.339412360688957,
+   "tv_acc_answered": 93.08743148148288,
+   "tv_false_yes": 0.4812563323201621,
+   "tv_false_no": 1.2360688956433639
+  }
+ },
+ "leaf_threshold_dev": 0.464
+}

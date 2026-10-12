@@ -21,7 +21,7 @@ The totals below are compositions of these units under stated workloads; no unit
 
 \paragraph{The strongest compiler pays per ontology and per edit.} B2-32B-CoT needs the same per-image evidence as \onto{} to reach its accuracy (\cref{sec:results}). On top of that it pays \kComp\,s per category for every ontology and every edit, plus loading a 32B model. In the edit scenario of \cref{tab:cost} (one ontology, 49 single-category edits) this is the main difference from \onto{}. Direct multimodal chain-of-thought pays per question and does not amortise at all.
 
-\paragraph{The \ours{} MLLM.} The decoding cost of the in-network modules is reported in \cref{tab:eff,fig:pareto}. Per token, \ours{} decodes faster than VCD and OPERA, but its prefill is slower, and SPIN, ASD and VTI are faster.
+\paragraph{The \ours{} MLLM.} The decoding cost of the in-network modules is reported in \cref{tab:eff,fig:pareto}. Per token, \ours{} decodes faster than VCD and OPERA, while SPIN, ASD and VTI are faster than \ours{}; prefill times are in the table.
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TR{efficiency}}\caption{Inference efficiency of the \ours{} MLLM and baselines (all profiling repeats averaged; reserved VRAM from the second session; ``--'': no run).}\label{tab:eff}\end{table*}
 \begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_J_efficiency_pareto.pdf}\caption{Quality versus decode latency for the \ours{} MLLM modules and baselines.}\label{fig:pareto}\end{figure}
 \FloatBarrier
