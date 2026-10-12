@@ -95,10 +95,13 @@ if a.stage == "leaves":
             lo = bb(input_ids=sfx, past_key_values=copy.deepcopy(past), attention_mask=torch.ones(1, P + S, dtype=torch.long, device=bb.device), cache_position=torch.arange(P, P + S, device=bb.device), use_cache=True).logits[0, -1].float()
             m[l] = float(torch.logsumexp(lo[Yi], 0) - torch.logsumexp(lo[Ni], 0))
         return m, e
-    out_p = f"{O}/leaves_{ck}.jsonl"; done = {json.loads(l)["image_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
-    with open(out_p, "a") as f:
+    out_p = f"{O}/leaves_{ck}.jsonl"; done = {}
+    if os.path.exists(out_p):
+        for l in open(out_p): r = json.loads(l); done.setdefault(r["image_id"], set()).update(r["m"])
+    with open(out_p, "a") as f:     # per-leaf resumable: an image may have several records (later ones add leaves); analysis merges them
         for k, (iid, (q, leaves)) in enumerate(sorted(need.items())):
-            if iid in done: continue
-            m, e = score(load(q), sorted(leaves)); f.write(json.dumps({"image_id": iid, "m": m, "e_hat": e}) + "\n"); f.flush()
+            miss = sorted(set(leaves) - done.get(iid, set()))
+            if not miss: continue
+            m, e = score(load(q), miss); f.write(json.dumps({"image_id": iid, "m": m, "e_hat": e}) + "\n"); f.flush()
             if (k + 1) % 25 == 0: print(f"leaves {k+1}/{len(need)} {time.time()-t0:.0f}s", flush=True)
     print("DONE", time.time() - t0)
