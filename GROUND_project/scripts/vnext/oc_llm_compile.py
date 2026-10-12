@@ -34,11 +34,16 @@ def ask(prompt):
     return proc.tokenizer.decode(out[0, inp["input_ids"].shape[1]:], skip_special_tokens=True)
 res = {}
 for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U), ("control", CT))):   # CoT runs: user ontology only (control lists unused in analysis)
+    OPAQUE = os.environ.get("OC_OPAQUE")      # 2026-10-12 reviewer round: category names replaced by opaque IDs in everything the compiler sees
+    if OPAQUE:
+        ids = {k: f"K{i:02d}" for i, k in enumerate(sorted(onto))}
+        onto_v = {ids[k]: {**d, "rules": [{**r, "of": [ids.get(x, x) for x in r["of"]]} for r in d["rules"]]} for k, d in onto.items()}
     for q in onto:
-        prompt = (" ".join(rules_text(q, onto)) + f' Using only these definitions, list every object from the following vocabulary that counts as "{q}" in this task. '
+        qv = ids[q] if OPAQUE else q; ov = onto_v if OPAQUE else onto
+        prompt = (" ".join(rules_text(qv, ov)) + f' Using only these definitions, list every object from the following vocabulary that counts as "{qv}" in this task. '
                   f"Vocabulary: {', '.join(COCO)}. Answer with a comma-separated list of vocabulary items and nothing else.")
         if os.environ.get("OC_COT"):   # 2026-10-12 reviewer round: reason step by step, self-check, then a final line 'ANSWER: ...'
-            prompt = (" ".join(rules_text(q, onto)) + f' Using only these definitions (they may differ from the usual meaning of the words), determine which objects from the vocabulary count as "{q}" in this task. '
+            prompt = (" ".join(rules_text(qv, ov)) + f' Using only these definitions (they may differ from the usual meaning of the words), determine which objects from the vocabulary count as "{qv}" in this task. '
                       f"Vocabulary: {', '.join(COCO)}. Think step by step: expand every category that is defined in terms of other categories, apply every removal and addition, "
                       "then check your list against each definition once more. Finish with one line of the form 'ANSWER: item1, item2, ...' using vocabulary items only.")
             raw = ask(prompt); txt = raw.split("ANSWER:")[-1] if "ANSWER:" in raw else raw
@@ -49,4 +54,4 @@ for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U),
         res[f"{kind}:{q}"] = {"raw": txt, "members": mem, "reasoner_members": onto[q]["members"], "exact": mem == sorted(onto[q]["members"]),
                               "missing": sorted(set(onto[q]["members"]) - set(mem)), "extra": sorted(set(mem) - set(onto[q]["members"])), "family": onto[q]["family"]}
         print(kind, q, "exact" if res[f"{kind}:{q}"]["exact"] else f"missing {res[f'{kind}:{q}']['missing']} extra {res[f'{kind}:{q}']['extra']}", flush=True)
-json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ("_cot" if os.environ.get("OC_COT") else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0)
+json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ("_cot" if os.environ.get("OC_COT") else "") + ("_opaque" if os.environ.get("OC_OPAQUE") else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0)

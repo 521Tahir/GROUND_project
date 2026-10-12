@@ -59,6 +59,7 @@ with open(lp, "a") as f:
         f.write(json.dumps({"image_id": iid, "split": split, "m": m}) + "\n"); f.flush()
         if (k + 1) % 20 == 0: print(f"leaves {k+1}/{len(imgs)} {time.time()-t0:.0f}s", flush=True)
 # 2) question-level baselines
+if os.environ.get("OC_GEN_LEAVES_ONLY"): print("DONE leaves only", time.time() - t0); sys.exit()
 for sfx in os.environ.get("OC_GEN_SUFFIXES", ",_o2").split(","):
     U = json.load(open(f"{O}/user_ontology{sfx}.json")); qp = f"{O}/gen_{X}_questions{sfx}.jsonl"
     done = {(json.loads(l)["split"], json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(qp)} if os.path.exists(qp) else set()
