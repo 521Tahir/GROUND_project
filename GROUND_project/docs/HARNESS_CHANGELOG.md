@@ -383,3 +383,6 @@ A normaliser (identical for every compiler) now maps these to the parser syntax.
 GROUND-ONTO's Bool score and before any Bool result was written up. Effect: B2-32B-CoT parsed 12 -> 22/27, accuracy 69.7 -> 87.0 (raises the
 baseline). Four B2-32B-CoT outputs were truncated at the 1,200-token budget; the compile was re-run with 2,400 tokens (run V1BOt2) and the
 1,200-token output kept as _llm_compiled_bool_32b_cot_tok1200.json.
+Update (same day): the normaliser also maps \& and \| and LaTeX escaped spaces. With the 2,400-token re-run (V1BOt2; no output above
+1,768 tokens) every B2-32B-CoT formula parses (27/27), 20/27 are equivalent to the reasoner's, and accuracy is 92.9 (vs 94.3 for GROUND-ONTO V1;
++1.47 [0.95, 2.01] over images, [0.00, 3.75] with images x categories resampled). Each normalisation step raised the baseline.
