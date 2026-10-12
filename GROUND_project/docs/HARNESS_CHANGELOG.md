@@ -375,3 +375,11 @@ outputs were re-parsed from their saved raw text by `scripts/vnext/oc_reparse_co
 B2-32B-CoT rise, e.g. o1 20->25/29, Open Images 19->21/21; this STRENGTHENS the baselines. Discovered AFTER seeing GROUND-ONTO's scores,
 while inspecting why two different compilers produced identical Open Images rows (V1 W3/W7 analysis). Applied to all methods that parse.
 The LVIS analysis parser matches whole comma-separated items and is not affected.
+
+## 2026-10-12 — OntoControl-Bool formula parser normalisation (V1 analysis, baselines only)
+`GROUND_V1/code/v1_bool.py` first parsed compiler formulas strictly (vocabulary items, & | ! parentheses). Many correct formulas were written
+in LaTeX (\text{..}, \lor, \land), inside code fences, with underscores (baseball_glove) or escaped spaces, and were scored as failures.
+A normaliser (identical for every compiler) now maps these to the parser syntax. Found while inspecting compiler outputs, after seeing
+GROUND-ONTO's Bool score and before any Bool result was written up. Effect: B2-32B-CoT parsed 12 -> 22/27, accuracy 69.7 -> 87.0 (raises the
+baseline). Four B2-32B-CoT outputs were truncated at the 1,200-token budget; the compile was re-run with 2,400 tokens (run V1BOt2) and the
+1,200-token output kept as _llm_compiled_bool_32b_cot_tok1200.json.
