@@ -115,6 +115,11 @@ elif MODE == "direct":
     qs = subset(load("test")); json.dump([[q["image_id"], q["category"]] for q in qs], open(f"{O}/direct_cot_subset_bool.json", "w"))
     out_p = f"{O}/direct_cot_bool" + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
     done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
+    MAXTOK = int(os.environ.get("OC_MAXTOK", 384))
+    if os.environ.get("OC_RETRY_TRUNC"):   # V1: re-generate only outputs that hit the 384-token cap (greedy: identical to a full re-run)
+        trunc = {(r["image_id"], r["category"]) for r in map(json.loads, open(out_p)) if r["gen_tokens"] >= 384}
+        qs = [q for q in qs if (q["image_id"], q["category"]) in trunc]; out_p = out_p.replace(".jsonl", "_retry.jsonl")
+        done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
     with open(out_p, "a") as f:
         for k, q in enumerate(qs):
             if (q["image_id"], q["category"]) in done: continue
@@ -124,7 +129,7 @@ elif MODE == "direct":
             msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": prompt}]}]
             text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True); ims, _ = process_vision_info(msgs)
             inp = proc(text=[text], images=ims, return_tensors="pt").to(mdl.device); t1 = time.time()
-            with torch.inference_mode(): o = mdl.generate(**inp, max_new_tokens=384, do_sample=False)
+            with torch.inference_mode(): o = mdl.generate(**inp, max_new_tokens=MAXTOK, do_sample=False)
             gen_ = o[0, inp["input_ids"].shape[1]:]; txt = proc.tokenizer.decode(gen_, skip_special_tokens=True)
             m = re.findall(r"final answer\s*[:\-]?\s*\**\s*(yes|no)", txt.lower()); ans = (m[-1] == "yes") if m else None
             f.write(json.dumps({"image_id": q["image_id"], "category": S, "gold": q["gold"], "family": q["family"], "answer": ans, "text": txt, "gen_tokens": int(gen_.shape[0]), "seconds": time.time() - t1}) + "\n")
