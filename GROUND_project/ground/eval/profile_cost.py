@@ -104,6 +104,11 @@ def main():
         from ..baselines.mrmkg import MrMkgQwen
         model = MrMkgQwen(args.model.split(":", 1)[1], device=args.device)
         method = args.method_name or "mrmkg"
+    elif args.model == "kg_rag":   # 2026-10-12 additive: same loader as harness.py (general T-Box unless GROUND_BASELINE_TBOX is set)
+        from ..baselines.kgrag import KgRagQwen
+        _tb = os.environ.get("GROUND_BASELINE_TBOX")
+        model = KgRagQwen(device=args.device, **({"tbox_path": _tb} if _tb else {}))
+        method = args.method_name or "kg_rag"
     elif args.model == "vti":
         from ..baselines.vti import VtiQwen
         model = VtiQwen(device=args.device)

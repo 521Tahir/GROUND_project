@@ -361,3 +361,6 @@ Timing protocol, prompt, image set (20 COCO val2014), and token budget unchanged
 ## 2026-10-11 — profile_cost: peak reserved VRAM
 Additive: records `peak_reserved_gb` (torch.cuda.max_memory_reserved) next to `peak_mem_gb` (allocated). Required by the final
 efficiency report (allocated vs reserved distinguished). All methods re-profiled under exp VNEF2 in one session; protocol otherwise unchanged.
+
+## 2026-10-12 — profile_cost: KG/Ontology-RAG loader
+Additive: `--model kg_rag` uses the harness.py loader so KG/Ontology-RAG (restored in all tables) gets an efficiency row. Protocol unchanged.
