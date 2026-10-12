@@ -123,7 +123,7 @@ for tag, suf in (("B2-7B", ""), ("B2-32B", "_32b"), ("B2-32B-CoT", "_32b_cot")):
     PRED[f"{tag} + A4 evidence"] = pred_formula(F, P4)
 DC = None
 if os.path.exists(f"{O}/direct_cot_bool.jsonl"):
-    DC = {(json.loads(l)["image_id"], json.loads(l)["category"]): json.loads(l) for l in open(f"{O}/direct_cot_bool.jsonl")}
+    DC = {(r["image_id"], r["category"]): r for r in load(f"{O}/direct_cot_bool.jsonl")}       # load() overlays the truncation retry file
 gold = [q["gold"] for q in qt]; imgs = [q["image_id"] for q in qt]; fam = [q["family"] for q in qt]
 ref = [a == g for a, g in zip(PRED["GROUND-ONTO (A4, V1)"], gold)]
 ims = sorted(set(imgs)); ix = {x: j for j, x in enumerate(ims)}; kk = np.array([ix[x] for x in imgs]); nn = np.bincount(kk, minlength=len(ims))

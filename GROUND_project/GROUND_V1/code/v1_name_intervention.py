@@ -20,7 +20,14 @@ def fit_tau(scores, gold):
         while i < n and P[i][0] <= t: pl += P[i][1]; nl += (not P[i][1]); i += 1
         if nl + npos - pl > ba: ba, bt = nl + npos - pl, t
     return bt
-def load(path): return [json.loads(l) for l in open(path)] if os.path.exists(path) else None
+def load(path):
+    if not os.path.exists(path): return None
+    R = [json.loads(l) for l in open(path)]
+    rp = path.replace(".jsonl", "_retry.jsonl")      # V1: outputs truncated at the token cap, re-generated with a larger budget (greedy -> same as full re-run)
+    if os.path.basename(path).startswith("direct_cot") and os.path.exists(rp):
+        ov = {(r["image_id"], r["category"]): r for r in map(json.loads, open(rp))}
+        R = [ov.get((r["image_id"], r["category"]), r) for r in R]
+    return R
 def key(q): return (q["image_id"], q.get("original_category", q["category"]))
 def boot_delta(imgs, e0, e1, B=10000):
     ims = sorted(set(imgs)); ix = {m: j for j, m in enumerate(ims)}; k = np.array([ix[m] for m in imgs])
@@ -77,7 +84,9 @@ for base, bn in (("", "o1"), ("_o2", "o2")):
             a0, a1 = load(f"{O}/{s0}"), load(f"{O}/{s1}")
             if not a0 or not a1: continue
             if "answer" not in a0[0]: continue          # VL-32B baseline files are margins; handled in the W4 analysis
-            A0_ = {key(q): q for q in a0}; A1_ = {(q["image_id"], q.get("original_category", q["category"])): q for q in a1}
+            rmap = {"_neu": "NEUTRAL", "_lex": "LEXICAL", "_pre": "PRESENT"}[ren]; rp = f"{O}/{rmap}_RENAMES{base}.json"
+            inv = {v: k for k, v in json.load(open(rp)).items()} if os.path.exists(rp) else {}
+            A0_ = {key(q): q for q in a0}; A1_ = {(q["image_id"], q.get("original_category", inv.get(q["category"], q["category"]))): q for q in a1}
             ks = [k for k in A1_ if k in A0_ and U0[k[1]]["family"] in ("F1", "F2", "F3")]
             if not ks: continue
             g = [A0_[k]["gold"] for k in ks]; p0 = [A0_[k]["answer"] for k in ks]; p1 = [A1_[k]["answer"] for k in ks]

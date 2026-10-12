@@ -59,22 +59,87 @@
    "onto_only": 81,
    "method_only": 14
   },
-  "Direct CoT 7B": {
-   "gpu_s_per_q": 5.566834716498851,
-   "gen_tokens_per_q": 172.435,
-   "unparsed": 28,
+  "B1-c VL-32B (member list in context)": {
+   "gpu_s_per_q": 0.5347012960910797,
+   "cost_note": "VL-32B 4-bit, one forward per question",
    "n": 800,
-   "acc": 80.25,
+   "acc": 92.625,
+   "acc_conflict": 71.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 3.3749999999999947,
+   "delta_ci": [
+    1.5222148511589388,
+    5.330033840947546
+   ],
+   "mcnemar_p": 0.0001980394513374506,
+   "onto_only": 39,
+   "method_only": 12
+  },
+  "B1 VL-32B (rules in context)": {
+   "gpu_s_per_q": 0.5397395020723343,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 86.125,
+   "acc_conflict": 90.625,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 9.875,
+   "delta_ci": [
+    7.351035319987173,
+    12.531328320802006
+   ],
+   "mcnemar_p": 7.984598955148307e-16,
+   "onto_only": 92,
+   "method_only": 13
+  },
+  "B0 VL-32B (no definition)": {
+   "gpu_s_per_q": 1.4300454664230347,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 61.12499999999999,
+   "acc_conflict": 25.0,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 34.875,
+   "delta_ci": [
+    31.21951219512195,
+    38.50857644003706
+   ],
+   "mcnemar_p": 2.8302349876591467e-66,
+   "onto_only": 297,
+   "method_only": 18
+  },
+  "Direct CoT 7B": {
+   "gpu_s_per_q": 5.9363707986474035,
+   "gen_tokens_per_q": 174.52,
+   "unparsed": 1,
+   "n": 800,
+   "acc": 83.0,
    "acc_conflict": 43.75,
    "n_conflict": 32,
-   "delta_onto_minus_method": 15.749999999999996,
+   "delta_onto_minus_method": 13.0,
    "delta_ci": [
-    12.78188492322618,
-    18.77564981216367
+    10.279187817258883,
+    15.80944497656998
    ],
-   "mcnemar_p": 2.0232958070012978e-26,
-   "onto_only": 142,
+   "mcnemar_p": 6.905764227013771e-21,
+   "onto_only": 120,
    "method_only": 16
+  },
+  "Direct CoT VL-32B": {
+   "gpu_s_per_q": 13.44630306482315,
+   "gen_tokens_per_q": 258.40375,
+   "unparsed": 277,
+   "n": 800,
+   "acc": 59.5,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 36.5,
+   "delta_ci": [
+    33.24999215809285,
+    39.72081218274111
+   ],
+   "mcnemar_p": 7.219856819783413e-78,
+   "onto_only": 300,
+   "method_only": 8
   }
  },
  "o1-misleading": {
@@ -137,6 +202,54 @@
    "onto_only": 247,
    "method_only": 17
   },
+  "B1-c VL-32B (member list in context)": {
+   "gpu_s_per_q": 0.5268968114256859,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 88.625,
+   "acc_conflict": 71.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 7.374999999999998,
+   "delta_ci": [
+    5.032237776425238,
+    9.801612903225804
+   ],
+   "mcnemar_p": 4.628573788074828e-11,
+   "onto_only": 72,
+   "method_only": 13
+  },
+  "B1 VL-32B (rules in context)": {
+   "gpu_s_per_q": 0.5301533859968185,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 80.375,
+   "acc_conflict": 81.25,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 15.625,
+   "delta_ci": [
+    12.76034954896907,
+    18.62502889696169
+   ],
+   "mcnemar_p": 9.536102289728917e-26,
+   "onto_only": 142,
+   "method_only": 17
+  },
+  "B0 VL-32B (no definition)": {
+   "gpu_s_per_q": 1.4110725566744804,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 62.74999999999999,
+   "acc_conflict": 31.25,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 33.25,
+   "delta_ci": [
+    29.652496352731397,
+    36.882231734250134
+   ],
+   "mcnemar_p": 2.778399081760735e-60,
+   "onto_only": 288,
+   "method_only": 22
+  },
   "Direct CoT 7B": {
    "gpu_s_per_q": 4.333329165279865,
    "gen_tokens_per_q": 164.69875,
@@ -153,6 +266,23 @@
    "mcnemar_p": 1.0795480871270188e-54,
    "onto_only": 261,
    "method_only": 20
+  },
+  "Direct CoT VL-32B": {
+   "gpu_s_per_q": 13.526251738071442,
+   "gen_tokens_per_q": 259.8075,
+   "unparsed": 260,
+   "n": 800,
+   "acc": 60.75000000000001,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 35.24999999999999,
+   "delta_ci": [
+    31.731954439365946,
+    38.70977911564903
+   ],
+   "mcnemar_p": 2.725029231460747e-72,
+   "onto_only": 293,
+   "method_only": 11
   }
  },
  "OpenImages": {

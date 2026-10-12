@@ -108,10 +108,12 @@ if NI:
          " & & acc orig$\\rightarrow$ren & $\\Delta$err [95\\% CI] & NI & acc orig$\\rightarrow$ren & $\\Delta$err [95\\% CI] & NI \\\\", "\\midrule"]
     for o in ("o1", "o2"):
         for m, nm in MS:
+            if m.startswith("Direct") and o == "o2": continue          # direct CoT was run on o1 only
             cells = []
             for rn in ("neutral", "misleading"):
                 x = NI.get(f"{o}/{rn}", {}).get(m)
-                cells += ["TBD"] * 3 if x is None else [f"{x['acc_orig']:.1f}$\\rightarrow${x['acc_ren']:.1f}", f"{x['delta_err']:+.2f} {ci(x['delta_err_ci'])}", f"{x['NI']:.1f}"]
+                trunc = x is not None and max(x.get("unparsed_orig", 0), x.get("unparsed_ren", 0)) > 0.05 * x["n"]
+                cells += (["n/r"] * 3 if m.startswith("Direct") else ["TBD"] * 3) if x is None else (["\\multicolumn{3}{c}{truncated outputs$^\\ddagger$}"][:0] + ["$\\ddagger$", "$\\ddagger$", "$\\ddagger$"] if trunc else [f"{x['acc_orig']:.1f}$\\rightarrow${x['acc_ren']:.1f}", f"{x['delta_err']:+.2f} {ci(x['delta_err_ci'])}", f"{x['NI']:.1f}"])
                 if x is not None:
                     ab = alpha(o) + ("Neu" if rn == "neutral" else "Mis") + {"B1 (rules in context)": "Bone", "B1-c (member list in context)": "Bonec", "B2-7B + A4 evidence": "Seven",
                                                                              "B2-32B + A4 evidence": "Big", "B2-32B-CoT + A4 evidence": "Cot", "GROUND-ONTO (A4)": "Onto",
@@ -158,7 +160,8 @@ if CM:
             x = CM[b].get(m)
             if x is None or "acc" not in x: cells += ["TBD", "TBD"]; continue
             d = "--" if m == "GROUND-ONTO (A4)" else f"{x['delta_onto_minus_method']:+.1f}" + ("$^\\dagger$" if x.get("mcnemar_p", 1) < 0.05 else "")
-            cells += [f"{x['acc']:.1f}", d]
+            if x.get("unparsed", 0) and x["unparsed"] > 0.05 * x["n"]: cells += [f"({x['acc']:.1f})$^\\ddagger$", "--"]   # truncated outputs not yet re-generated
+            else: cells += [f"{x['acc']:.1f}", d]
             ab = alpha(b) + alpha({"B1-c 7B (member list in context)": "BcSeven", "B0 VL-32B (no definition)": "BzBig", "B1 VL-32B (rules in context)": "BoBig", "B1-c VL-32B (member list in context)": "BcBig",
                                    "Direct CoT 7B": "DcSeven", "Direct CoT VL-32B": "DcBig", "B2-32B-CoT + A4 evidence": "Cot", "GROUND-ONTO (A0)": "OntoA", "GROUND-ONTO (A4)": "OntoV"}[m])
             mac(f"c{ab}Acc", x["acc"]); mac(f"c{ab}Conf", x.get("acc_conflict"))

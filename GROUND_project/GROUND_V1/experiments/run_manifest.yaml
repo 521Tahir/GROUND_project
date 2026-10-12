@@ -3,6 +3,126 @@ queue: /ceph_data/tahirahmad/GROUND_v2/queue_vn89
 code_tree: /home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/code/GROUND_project
 checkpoints: {ground_evidence: '$GROUND_CKPT/gx23_s0..4', backbone: Qwen/Qwen2.5-VL-7B-Instruct, compiler_32b: Qwen/Qwen2.5-32B-Instruct (nf4), vlm_32b: Qwen/Qwen2.5-VL-32B-Instruct (nf4), detector: OWLv2}
 runs:
+  - run_id: V1BOb_b83203f4b5_s0
+    exp_id: "V1BOb"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=baselines"
+    code_sha_vnext: "8cc1728ae9d714c731663aa9dba5e6e549c41a46"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:26:44.325526+00:00"
+    started: "2026-10-12T10:27:41.054056+00:00"
+    finished: "2026-10-12T10:38:56.637038+00:00"
+    wall_s: 675.6
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BOb_b83203f4b5_s0.log"
+  - run_id: V1BOc7_b83203f4b5_s0
+    exp_id: "V1BOc7"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=compile"
+    code_sha_vnext: "8cc1728ae9d714c731663aa9dba5e6e549c41a46"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:26:44.406287+00:00"
+    started: "2026-10-12T10:29:13.267693+00:00"
+    finished: "2026-10-12T10:31:16.299489+00:00"
+    wall_s: 123.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BOc7_b83203f4b5_s0.log"
+  - run_id: V1BOd_b83203f4b5_s0
+    exp_id: "V1BOd"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=direct"
+    code_sha_vnext: "8cc1728ae9d714c731663aa9dba5e6e549c41a46"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:26:44.623732+00:00"
+    started: "2026-10-12T10:30:45.785959+00:00"
+    finished: "2026-10-12T12:03:32.744277+00:00"
+    wall_s: 5567.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BOd_b83203f4b5_s0.log"
+  - run_id: V1BOg_b83203f4b5_s0
+    exp_id: "V1BOg"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=compile OC_COMPILER=Qwen/Qwen2.5-32B-Instruct;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:26:44.479587+00:00"
+    started: "2026-10-12T11:47:20.270961+00:00"
+    finished: "2026-10-12T11:54:26.714900+00:00"
+    wall_s: 426.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BOg_b83203f4b5_s0.log"
+  - run_id: V1BOt2_b83203f4b5_s0
+    exp_id: "V1BOt2"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=compile OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1 OC_MAXTOK=2400;"
+    code_sha_vnext: "5507b8f62e7f73cb08562b4b90cae5e5b0caca43"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T12:17:40.212115+00:00"
+    started: "2026-10-12T12:19:49.392453+00:00"
+    finished: "2026-10-12T12:38:37.131023+00:00"
+    wall_s: 1127.7
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BOt2_b83203f4b5_s0.log"
+  - run_id: V1BOt_b83203f4b5_s0
+    exp_id: "V1BOt"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=compile OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:26:44.546420+00:00"
+    started: "2026-10-12T11:54:27.206912+00:00"
+    finished: "2026-10-12T12:12:11.822670+00:00"
+    wall_s: 1064.6
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BOt_b83203f4b5_s0.log"
+  - run_id: V1Bxneu_b83203f4b5_s0
+    exp_id: "V1Bxneu"
+    status: "done"
+    purpose: "W1/W3 B0/B1/B1-c baselines (renamed or Open Images)"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_neu OC_USER_ONLY=1"
+    code_sha_vnext: "1f1a535036826fc7506eeb4244c202bffde633f3"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:28.910549+00:00"
+    started: "2026-10-12T09:32:44.820700+00:00"
+    finished: "2026-10-12T09:52:04.009085+00:00"
+    wall_s: 1159.2
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Bxneu_b83203f4b5_s0.log"
+  - run_id: V1Bxo2neu_b83203f4b5_s0
+    exp_id: "V1Bxo2neu"
+    status: "done"
+    purpose: "W1/W3 B0/B1/B1-c baselines (renamed or Open Images)"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_o2_neu OC_USER_ONLY=1"
+    code_sha_vnext: "e370e002c907c2a3fd515a201116ce3855ba50ba"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.278419+00:00"
+    started: "2026-10-12T09:38:52.980834+00:00"
+    finished: "2026-10-12T09:57:09.246843+00:00"
+    wall_s: 1096.3
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Bxo2neu_b83203f4b5_s0.log"
   - run_id: V1Bxoi_b83203f4b5_s0
     exp_id: "V1Bxoi"
     status: "done"
@@ -18,6 +138,21 @@ runs:
     finished: "2026-10-12T09:38:51.828127+00:00"
     wall_s: 550.3
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Bxoi_b83203f4b5_s0.log"
+  - run_id: V1Cpre_b83203f4b5_s0
+    exp_id: "V1Cpre"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_pre;"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.641434+00:00"
+    started: "2026-10-12T12:55:26.236720+00:00"
+    finished: "2026-10-12T12:58:00.370926+00:00"
+    wall_s: 154.1
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Cpre_b83203f4b5_s0.log"
   - run_id: V1Cxneu_b83203f4b5_s0
     exp_id: "V1Cxneu"
     status: "done"
@@ -63,6 +198,66 @@ runs:
     finished: "2026-10-12T09:30:42.835452+00:00"
     wall_s: 60.7
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Cxoi_b83203f4b5_s0.log"
+  - run_id: V1DRx_b83203f4b5_s0
+    exp_id: "V1DRx"
+    status: "done"
+    purpose: "W4 direct multimodal CoT 7B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX= OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
+    code_sha_vnext: "e5ac71228a2f46019ba4f99ce15b6df6e1f3b4fd"
+    queue_git_sha_main_repo: "2440c75f79e47cded3533060e12c885b474da260"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T17:11:22.596038+00:00"
+    started: "2026-10-12T18:15:25.559222+00:00"
+    finished: "2026-10-12T18:25:59.206041+00:00"
+    wall_s: 633.6
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1DRx_b83203f4b5_s0.log"
+  - run_id: V1Dx_b83203f4b5_s0
+    exp_id: "V1Dx"
+    status: "done"
+    purpose: "W4 direct multimodal CoT 7B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX="
+    code_sha_vnext: "8cc1728ae9d714c731663aa9dba5e6e549c41a46"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.631741+00:00"
+    started: "2026-10-12T10:31:17.358644+00:00"
+    finished: "2026-10-12T11:47:19.347785+00:00"
+    wall_s: 4562.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Dx_b83203f4b5_s0.log"
+  - run_id: V1Dxlex_b83203f4b5_s0
+    exp_id: "V1Dxlex"
+    status: "done"
+    purpose: "W4 direct multimodal CoT 7B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX=_lex"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.721953+00:00"
+    started: "2026-10-12T12:58:01.408736+00:00"
+    finished: "2026-10-12T13:56:33.840781+00:00"
+    wall_s: 3512.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Dxlex_b83203f4b5_s0.log"
+  - run_id: V1Dxoi_b83203f4b5_s0
+    exp_id: "V1Dxoi"
+    status: "done"
+    purpose: "W4 direct multimodal CoT 7B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX=_oi"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.804348+00:00"
+    started: "2026-10-12T12:58:32.926709+00:00"
+    finished: "2026-10-12T13:44:33.727332+00:00"
+    wall_s: 2760.8
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Dxoi_b83203f4b5_s0.log"
   - run_id: V1Gxneu_b83203f4b5_s0
     exp_id: "V1Gxneu"
     status: "done"
@@ -78,6 +273,21 @@ runs:
     finished: "2026-10-12T09:41:24.439601+00:00"
     wall_s: 151.9
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Gxneu_b83203f4b5_s0.log"
+  - run_id: V1Gxo2neu_b83203f4b5_s0
+    exp_id: "V1Gxo2neu"
+    status: "done"
+    purpose: "W1/W3 B2-32B compile"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_o2_neu OC_COMPILER=Qwen/Qwen2.5-32B-Instruct;"
+    code_sha_vnext: "9f15153a3d3679f6c6216d0954d0ab9a66d228ea"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.455331+00:00"
+    started: "2026-10-12T09:50:32.498323+00:00"
+    finished: "2026-10-12T09:53:05.884947+00:00"
+    wall_s: 153.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Gxo2neu_b83203f4b5_s0.log"
   - run_id: V1Gxoi_b83203f4b5_s0
     exp_id: "V1Gxoi"
     status: "done"
@@ -93,6 +303,366 @@ runs:
     finished: "2026-10-12T09:32:44.022247+00:00"
     wall_s: 121.1
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Gxoi_b83203f4b5_s0.log"
+  - run_id: V1Kx_b83203f4b5_s0
+    exp_id: "V1Kx"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX= OC_USER_ONLY=1 OC_STRONG=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.005875+00:00"
+    started: "2026-10-12T10:37:55.061382+00:00"
+    finished: "2026-10-12T10:59:15.238036+00:00"
+    wall_s: 1280.2
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Kx_b83203f4b5_s0.log"
+  - run_id: V1Kxlex_b83203f4b5_s0
+    exp_id: "V1Kxlex"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_lex OC_USER_ONLY=1 OC_STRONG=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.076689+00:00"
+    started: "2026-10-12T10:38:56.718232+00:00"
+    finished: "2026-10-12T11:00:16.197333+00:00"
+    wall_s: 1279.5
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Kxlex_b83203f4b5_s0.log"
+  - run_id: V1Rlexd1_b83203f4b5_s0
+    exp_id: "V1Rlexd1"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_lexd1 OC_USER_ONLY=1;"
+    code_sha_vnext: "5507b8f62e7f73cb08562b4b90cae5e5b0caca43"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.471911+00:00"
+    started: "2026-10-12T12:41:41.583989+00:00"
+    finished: "2026-10-12T12:58:31.919253+00:00"
+    wall_s: 1010.3
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Rlexd1_b83203f4b5_s0.log"
+  - run_id: V1Rlexd2_b83203f4b5_s0
+    exp_id: "V1Rlexd2"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_lexd2 OC_USER_ONLY=1;"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.558758+00:00"
+    started: "2026-10-12T12:43:13.375490+00:00"
+    finished: "2026-10-12T13:01:33.689392+00:00"
+    wall_s: 1100.3
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Rlexd2_b83203f4b5_s0.log"
+  - run_id: V1Rneud1_b83203f4b5_s0
+    exp_id: "V1Rneud1"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_neud1 OC_USER_ONLY=1;"
+    code_sha_vnext: "5507b8f62e7f73cb08562b4b90cae5e5b0caca43"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.310388+00:00"
+    started: "2026-10-12T12:38:37.292056+00:00"
+    finished: "2026-10-12T12:55:26.111454+00:00"
+    wall_s: 1008.8
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Rneud1_b83203f4b5_s0.log"
+  - run_id: V1Rneud2_b83203f4b5_s0
+    exp_id: "V1Rneud2"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_neud2 OC_USER_ONLY=1;"
+    code_sha_vnext: "5507b8f62e7f73cb08562b4b90cae5e5b0caca43"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.391129+00:00"
+    started: "2026-10-12T12:39:38.977030+00:00"
+    finished: "2026-10-12T12:58:31.917254+00:00"
+    wall_s: 1132.9
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Rneud2_b83203f4b5_s0.log"
+  - run_id: V1Rpre_b83203f4b5_s0
+    exp_id: "V1Rpre"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_pre OC_USER_ONLY=1;"
+    code_sha_vnext: "5507b8f62e7f73cb08562b4b90cae5e5b0caca43"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.154753+00:00"
+    started: "2026-10-12T12:21:21.126171+00:00"
+    finished: "2026-10-12T12:39:38.144044+00:00"
+    wall_s: 1097.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Rpre_b83203f4b5_s0.log"
+  - run_id: V1Rpred1_b83203f4b5_s0
+    exp_id: "V1Rpred1"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_pred1 OC_USER_ONLY=1;"
+    code_sha_vnext: "5507b8f62e7f73cb08562b4b90cae5e5b0caca43"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.234339+00:00"
+    started: "2026-10-12T12:24:24.653151+00:00"
+    finished: "2026-10-12T12:43:12.527166+00:00"
+    wall_s: 1127.9
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Rpred1_b83203f4b5_s0.log"
+  - run_id: V1SCneg_b83203f4b5_s0
+    exp_id: "V1SCneg"
+    status: "done"
+    purpose: "W10 B2-7B compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=neg"
+    code_sha_vnext: "3eb6a02a197efc893c2c575b49ae79e84c4a2b2a"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.447626+00:00"
+    started: "2026-10-12T10:26:10.073480+00:00"
+    finished: "2026-10-12T10:27:40.762791+00:00"
+    wall_s: 90.7
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1SCneg_b83203f4b5_s0.log"
+  - run_id: V1SCpara_b83203f4b5_s0
+    exp_id: "V1SCpara"
+    status: "done"
+    purpose: "W10 B2-7B compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=para"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.685364+00:00"
+    started: "2026-10-12T09:57:10.183168+00:00"
+    finished: "2026-10-12T09:59:12.575921+00:00"
+    wall_s: 122.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1SCpara_b83203f4b5_s0.log"
+  - run_id: V1SCshuf_b83203f4b5_s0
+    exp_id: "V1SCshuf"
+    status: "done"
+    purpose: "W10 B2-7B compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=shuf"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.926711+00:00"
+    started: "2026-10-12T10:07:19.532976+00:00"
+    finished: "2026-10-12T10:08:50.917977+00:00"
+    wall_s: 91.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1SCshuf_b83203f4b5_s0.log"
+  - run_id: V1SCverbose_b83203f4b5_s0
+    exp_id: "V1SCverbose"
+    status: "done"
+    purpose: "W10 B2-7B compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=verbose"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.172026+00:00"
+    started: "2026-10-12T10:16:27.746208+00:00"
+    finished: "2026-10-12T10:18:33.725191+00:00"
+    wall_s: 126.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1SCverbose_b83203f4b5_s0.log"
+  - run_id: V1STR32_b83203f4b5_s0
+    exp_id: "V1STR32"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_stress OC_ONLY_EXPECT=1 OC_ALLOW_INVALID=1 OC_COMPILER=Qwen/Qwen2.5-32B-Instruct;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:09.829963+00:00"
+    started: "2026-10-12T12:03:34.012396+00:00"
+    finished: "2026-10-12T12:05:35.839541+00:00"
+    wall_s: 121.8
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STR32_b83203f4b5_s0.log"
+  - run_id: V1STR7_b83203f4b5_s0
+    exp_id: "V1STR7"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_stress OC_ONLY_EXPECT=1 OC_ALLOW_INVALID=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:33:09.751591+00:00"
+    started: "2026-10-12T10:36:23.222164+00:00"
+    finished: "2026-10-12T10:37:54.207089+00:00"
+    wall_s: 91.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STR7_b83203f4b5_s0.log"
+  - run_id: V1STRT_b83203f4b5_s0
+    exp_id: "V1STRT"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_stress OC_ONLY_EXPECT=1 OC_ALLOW_INVALID=1 OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T10:33:09.915468+00:00"
+    started: "2026-10-12T12:05:37.030118+00:00"
+    finished: "2026-10-12T12:14:44.377224+00:00"
+    wall_s: 547.3
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STRT_b83203f4b5_s0.log"
+  - run_id: V1STneg_b83203f4b5_s0
+    exp_id: "V1STneg"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=neg OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.542068+00:00"
+    started: "2026-10-12T12:14:44.968275+00:00"
+    finished: "2026-10-12T12:21:20.988987+00:00"
+    wall_s: 396.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STneg_b83203f4b5_s0.log"
+  - run_id: V1STpara_b83203f4b5_s0
+    exp_id: "V1STpara"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=para OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.759727+00:00"
+    started: "2026-10-12T10:00:13.523130+00:00"
+    finished: "2026-10-12T10:07:18.874397+00:00"
+    wall_s: 425.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STpara_b83203f4b5_s0.log"
+  - run_id: V1STshuf_b83203f4b5_s0
+    exp_id: "V1STshuf"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=shuf OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.002471+00:00"
+    started: "2026-10-12T10:08:51.263367+00:00"
+    finished: "2026-10-12T10:16:27.650975+00:00"
+    wall_s: 456.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STshuf_b83203f4b5_s0.log"
+  - run_id: V1STverbose_b83203f4b5_s0
+    exp_id: "V1STverbose"
+    status: "done"
+    purpose: "W10 B2-32B-CoT compile, rule style"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=verbose OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.266839+00:00"
+    started: "2026-10-12T10:18:34.110065+00:00"
+    finished: "2026-10-12T10:26:09.980329+00:00"
+    wall_s: 455.9
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1STverbose_b83203f4b5_s0.log"
+  - run_id: V1Sneg_b83203f4b5_s0
+    exp_id: "V1Sneg"
+    status: "done"
+    purpose: "W10 B1/B1-c, rule style"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=neg OC_USER_ONLY=1"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.364047+00:00"
+    started: "2026-10-12T10:17:58.870690+00:00"
+    finished: "2026-10-12T10:36:23.110640+00:00"
+    wall_s: 1104.2
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Sneg_b83203f4b5_s0.log"
+  - run_id: V1Spara_b83203f4b5_s0
+    exp_id: "V1Spara"
+    status: "done"
+    purpose: "W10 B1/B1-c, rule style"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=para OC_USER_ONLY=1"
+    code_sha_vnext: "9f15153a3d3679f6c6216d0954d0ab9a66d228ea"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.613361+00:00"
+    started: "2026-10-12T09:52:04.357736+00:00"
+    finished: "2026-10-12T10:10:22.526587+00:00"
+    wall_s: 1098.2
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Spara_b83203f4b5_s0.log"
+  - run_id: V1Sshuf_b83203f4b5_s0
+    exp_id: "V1Sshuf"
+    status: "done"
+    purpose: "W10 B1/B1-c, rule style"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=shuf OC_USER_ONLY=1"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.842174+00:00"
+    started: "2026-10-12T09:59:12.697919+00:00"
+    finished: "2026-10-12T10:17:58.570908+00:00"
+    wall_s: 1125.9
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Sshuf_b83203f4b5_s0.log"
+  - run_id: V1Sverbose_b83203f4b5_s0
+    exp_id: "V1Sverbose"
+    status: "done"
+    purpose: "W10 B1/B1-c, rule style"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX= OC_RULE_STYLE=verbose OC_USER_ONLY=1"
+    code_sha_vnext: "ad1b2b2922556122b94bfdb868a2aaa89205d774"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:29:30.088160+00:00"
+    started: "2026-10-12T10:10:23.241749+00:00"
+    finished: "2026-10-12T10:29:12.312197+00:00"
+    wall_s: 1129.1
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Sverbose_b83203f4b5_s0.log"
+  - run_id: V1Tpre_b83203f4b5_s0
+    exp_id: "V1Tpre"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_pre OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "5a954214dc373d96cdcf3a34346b017b5d822dc6"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T10:33:10.707697+00:00"
+    started: "2026-10-12T12:12:12.911533+00:00"
+    finished: "2026-10-12T12:19:49.259940+00:00"
+    wall_s: 456.3
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Tpre_b83203f4b5_s0.log"
   - run_id: V1Txneu_b83203f4b5_s0
     exp_id: "V1Txneu"
     status: "done"
@@ -108,6 +678,21 @@ runs:
     finished: "2026-10-12T09:49:01.017009+00:00"
     wall_s: 456.2
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Txneu_b83203f4b5_s0.log"
+  - run_id: V1Txo2neu_b83203f4b5_s0
+    exp_id: "V1Txo2neu"
+    status: "done"
+    purpose: "W1/W3 B2-32B-CoT compile"
+    script: "scripts/vnext/oc_llm_compile.py"
+    env: "OC_SUFFIX=_o2_neu OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
+    code_sha_vnext: "9f15153a3d3679f6c6216d0954d0ab9a66d228ea"
+    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:29:29.538395+00:00"
+    started: "2026-10-12T09:53:05.985382+00:00"
+    finished: "2026-10-12T10:00:13.408155+00:00"
+    wall_s: 427.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Txo2neu_b83203f4b5_s0.log"
   - run_id: V1Txoi_b83203f4b5_s0
     exp_id: "V1Txoi"
     status: "done"
@@ -123,6 +708,66 @@ runs:
     finished: "2026-10-12T09:37:19.792683+00:00"
     wall_s: 275.5
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Txoi_b83203f4b5_s0.log"
+  - run_id: V1VDx_b83203f4b5_s0
+    exp_id: "V1VDx"
+    status: "done"
+    purpose: "W4 direct multimodal CoT VL-32B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX= OC_VLM32=1;"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:36:11.706410+00:00"
+    started: "2026-10-12T13:58:04.052626+00:00"
+    finished: "2026-10-12T17:09:56.322402+00:00"
+    wall_s: 11512.3
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1VDx_b83203f4b5_s0.log"
+  - run_id: V1VDxlex_b83203f4b5_s0
+    exp_id: "V1VDxlex"
+    status: "done"
+    purpose: "W4 direct multimodal CoT VL-32B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX=_lex OC_VLM32=1;"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "4dac9123191cb98d336ca9b77963bdf96b078bbd"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:36:11.773978+00:00"
+    started: "2026-10-12T13:58:05.631283+00:00"
+    finished: "2026-10-12T17:09:56.586444+00:00"
+    wall_s: 11511.0
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1VDxlex_b83203f4b5_s0.log"
+  - run_id: V1Vx_b83203f4b5_s0
+    exp_id: "V1Vx"
+    status: "done"
+    purpose: "W4 VL-32B in context (800/500 subsets)"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX= OC_VLM32=1 OC_USER_ONLY=1 OC_SUBSET=1;"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "2440c75f79e47cded3533060e12c885b474da260"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T09:36:11.477827+00:00"
+    started: "2026-10-12T17:09:56.705920+00:00"
+    finished: "2026-10-12T18:15:57.219386+00:00"
+    wall_s: 3960.5
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Vx_b83203f4b5_s0.log"
+  - run_id: V1Vxlex_b83203f4b5_s0
+    exp_id: "V1Vxlex"
+    status: "done"
+    purpose: "W4 VL-32B in context (800/500 subsets)"
+    script: "scripts/vnext/oc_baselines.py"
+    env: "OC_SUFFIX=_lex OC_VLM32=1 OC_USER_ONLY=1 OC_SUBSET=1;"
+    code_sha_vnext: "8a2a8405ec1fc15e190df8caa1ed8c6a02307125"
+    queue_git_sha_main_repo: "2440c75f79e47cded3533060e12c885b474da260"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T09:36:11.561698+00:00"
+    started: "2026-10-12T17:09:58.818601+00:00"
+    finished: "2026-10-12T18:15:25.323341+00:00"
+    wall_s: 3926.5
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Vxlex_b83203f4b5_s0.log"
   - run_id: VN32cx_b83203f4b5_s0
     exp_id: "VN32cx"
     status: "done"
@@ -708,347 +1353,62 @@ runs:
     finished: "2026-10-12T02:26:25.274043+00:00"
     wall_s: 3749.6
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/VNWNgl_b83203f4b5_s0.log"
-  - run_id: V1Bxneu_b83203f4b5_s0
-    exp_id: "V1Bxneu"
-    status: "running"
-    purpose: "W1/W3 B0/B1/B1-c baselines (renamed or Open Images)"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX=_neu OC_USER_ONLY=1"
-    code_sha_vnext: "1f1a535036826fc7506eeb4244c202bffde633f3"
-    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
-    gpu: 8
-    host: "node1"
-    submitted: "2026-10-12T09:29:28.910549+00:00"
-    started: "2026-10-12T09:32:44.820700+00:00"
+  - run_id: V1BODR_b83203f4b5_s0
+    exp_id: "V1BODR"
+    status: "pending"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=direct OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
+    code_sha_vnext: null
+    queue_git_sha_main_repo: null
+    gpu: null
+    host: null
+    submitted: "2026-10-12T17:11:22.781373+00:00"
+    started: null
     finished: null
     wall_s: null
-    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Bxneu_b83203f4b5_s0.log"
-  - run_id: V1Bxo2neu_b83203f4b5_s0
-    exp_id: "V1Bxo2neu"
-    status: "running"
-    purpose: "W1/W3 B0/B1/B1-c baselines (renamed or Open Images)"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX=_o2_neu OC_USER_ONLY=1"
-    code_sha_vnext: "e370e002c907c2a3fd515a201116ce3855ba50ba"
-    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
-    gpu: 8
-    host: "node1"
-    submitted: "2026-10-12T09:29:29.278419+00:00"
-    started: "2026-10-12T09:38:52.980834+00:00"
-    finished: null
-    wall_s: null
-    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Bxo2neu_b83203f4b5_s0.log"
-  - run_id: V1Gxo2neu_b83203f4b5_s0
-    exp_id: "V1Gxo2neu"
-    status: "running"
-    purpose: "W1/W3 B2-32B compile"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX=_o2_neu OC_COMPILER=Qwen/Qwen2.5-32B-Instruct;"
-    code_sha_vnext: "9f15153a3d3679f6c6216d0954d0ab9a66d228ea"
-    queue_git_sha_main_repo: "587cc7c76e5a787bc613827180e0100b214a967b"
-    gpu: 9
-    host: "node1"
-    submitted: "2026-10-12T09:29:29.455331+00:00"
-    started: "2026-10-12T09:50:32.498323+00:00"
-    finished: null
-    wall_s: null
-    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1Gxo2neu_b83203f4b5_s0.log"
-  - run_id: V1Dx_b83203f4b5_s0
-    exp_id: "V1Dx"
+    log: null
+  - run_id: V1DRxlex_b83203f4b5_s0
+    exp_id: "V1DRxlex"
     status: "pending"
     purpose: "W4 direct multimodal CoT 7B (800 subset)"
     script: "scripts/vnext/oc_direct_cot.py"
-    env: "OC_SUFFIX="
+    env: "OC_SUFFIX=_lex OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
     code_sha_vnext: null
     queue_git_sha_main_repo: null
     gpu: null
     host: null
-    submitted: "2026-10-12T09:29:30.631741+00:00"
+    submitted: "2026-10-12T17:11:22.673435+00:00"
     started: null
     finished: null
     wall_s: null
     log: null
-  - run_id: V1Dxlex_b83203f4b5_s0
-    exp_id: "V1Dxlex"
-    status: "pending"
-    purpose: "W4 direct multimodal CoT 7B (800 subset)"
-    script: "scripts/vnext/oc_direct_cot.py"
-    env: "OC_SUFFIX=_lex"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.721953+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Dxoi_b83203f4b5_s0
-    exp_id: "V1Dxoi"
-    status: "pending"
-    purpose: "W4 direct multimodal CoT 7B (800 subset)"
-    script: "scripts/vnext/oc_direct_cot.py"
-    env: "OC_SUFFIX=_oi"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.804348+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1SCneg_b83203f4b5_s0
-    exp_id: "V1SCneg"
-    status: "pending"
-    purpose: "W10 B2-7B compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=neg"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.447626+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1SCpara_b83203f4b5_s0
-    exp_id: "V1SCpara"
-    status: "pending"
-    purpose: "W10 B2-7B compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=para"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:29.685364+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1SCshuf_b83203f4b5_s0
-    exp_id: "V1SCshuf"
-    status: "pending"
-    purpose: "W10 B2-7B compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=shuf"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:29.926711+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1SCverbose_b83203f4b5_s0
-    exp_id: "V1SCverbose"
-    status: "pending"
-    purpose: "W10 B2-7B compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=verbose"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.172026+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1STneg_b83203f4b5_s0
-    exp_id: "V1STneg"
-    status: "pending"
-    purpose: "W10 B2-32B-CoT compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=neg OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.542068+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1STpara_b83203f4b5_s0
-    exp_id: "V1STpara"
-    status: "pending"
-    purpose: "W10 B2-32B-CoT compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=para OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:29.759727+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1STshuf_b83203f4b5_s0
-    exp_id: "V1STshuf"
-    status: "pending"
-    purpose: "W10 B2-32B-CoT compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=shuf OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.002471+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1STverbose_b83203f4b5_s0
-    exp_id: "V1STverbose"
-    status: "pending"
-    purpose: "W10 B2-32B-CoT compile, rule style"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=verbose OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.266839+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Sneg_b83203f4b5_s0
-    exp_id: "V1Sneg"
-    status: "pending"
-    purpose: "W10 B1/B1-c, rule style"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=neg OC_USER_ONLY=1"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.364047+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Spara_b83203f4b5_s0
-    exp_id: "V1Spara"
-    status: "pending"
-    purpose: "W10 B1/B1-c, rule style"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=para OC_USER_ONLY=1"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:29.613361+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Sshuf_b83203f4b5_s0
-    exp_id: "V1Sshuf"
-    status: "pending"
-    purpose: "W10 B1/B1-c, rule style"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=shuf OC_USER_ONLY=1"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:29.842174+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Sverbose_b83203f4b5_s0
-    exp_id: "V1Sverbose"
-    status: "pending"
-    purpose: "W10 B1/B1-c, rule style"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX= OC_RULE_STYLE=verbose OC_USER_ONLY=1"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:30.088160+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Txo2neu_b83203f4b5_s0
-    exp_id: "V1Txo2neu"
-    status: "pending"
-    purpose: "W1/W3 B2-32B-CoT compile"
-    script: "scripts/vnext/oc_llm_compile.py"
-    env: "OC_SUFFIX=_o2_neu OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:29:29.538395+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1VDx_b83203f4b5_s0
-    exp_id: "V1VDx"
+  - run_id: V1VDRx_b83203f4b5_s0
+    exp_id: "V1VDRx"
     status: "pending"
     purpose: "W4 direct multimodal CoT VL-32B (800 subset)"
     script: "scripts/vnext/oc_direct_cot.py"
-    env: "OC_SUFFIX= OC_VLM32=1;"
+    env: "OC_SUFFIX= OC_VLM32=1 OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
     code_sha_vnext: null
     queue_git_sha_main_repo: null
     gpu: null
     host: null
-    submitted: "2026-10-12T09:36:11.706410+00:00"
+    submitted: "2026-10-12T17:11:22.870480+00:00"
     started: null
     finished: null
     wall_s: null
     log: null
-  - run_id: V1VDxlex_b83203f4b5_s0
-    exp_id: "V1VDxlex"
+  - run_id: V1VDRxlex_b83203f4b5_s0
+    exp_id: "V1VDRxlex"
     status: "pending"
     purpose: "W4 direct multimodal CoT VL-32B (800 subset)"
     script: "scripts/vnext/oc_direct_cot.py"
-    env: "OC_SUFFIX=_lex OC_VLM32=1;"
+    env: "OC_SUFFIX=_lex OC_VLM32=1 OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
     code_sha_vnext: null
     queue_git_sha_main_repo: null
     gpu: null
     host: null
-    submitted: "2026-10-12T09:36:11.773978+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Vx_b83203f4b5_s0
-    exp_id: "V1Vx"
-    status: "pending"
-    purpose: "W4 VL-32B in context (800/500 subsets)"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX= OC_VLM32=1 OC_USER_ONLY=1 OC_SUBSET=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:36:11.477827+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1Vxlex_b83203f4b5_s0
-    exp_id: "V1Vxlex"
-    status: "pending"
-    purpose: "W4 VL-32B in context (800/500 subsets)"
-    script: "scripts/vnext/oc_baselines.py"
-    env: "OC_SUFFIX=_lex OC_VLM32=1 OC_USER_ONLY=1 OC_SUBSET=1;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T09:36:11.561698+00:00"
+    submitted: "2026-10-12T17:11:22.955618+00:00"
     started: null
     finished: null
     wall_s: null

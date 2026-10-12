@@ -761,6 +761,40 @@
      "acc_ren": 96.20253164556962
     }
    }
+  },
+  "Direct CoT 7B": {
+   "n": 598,
+   "subset": true,
+   "acc_orig": 81.60535117056857,
+   "acc_ren": 58.69565217391304,
+   "delta_err": 22.90969899665552,
+   "delta_err_ci": [
+    18.657790302141,
+    27.195945945945947
+   ],
+   "NI": 68.56187290969899,
+   "unparsed_orig": 1,
+   "unparsed_ren": 18,
+   "correct_to_wrong": 162,
+   "wrong_to_correct": 25,
+   "GROUND-ONTO (A4) on same subset": 96.15384615384616
+  },
+  "Direct CoT VL-32B": {
+   "n": 598,
+   "subset": true,
+   "acc_orig": 49.83277591973244,
+   "acc_ren": 51.50501672240802,
+   "delta_err": -1.6722408026755842,
+   "delta_err_ci": [
+    -4.48,
+    1.1805383164556587
+   ],
+   "NI": 85.61872909698997,
+   "unparsed_orig": 274,
+   "unparsed_ren": 257,
+   "correct_to_wrong": 32,
+   "wrong_to_correct": 42,
+   "GROUND-ONTO (A4) on same subset": 96.15384615384616
   }
  },
  "o1/misleading-present": {
