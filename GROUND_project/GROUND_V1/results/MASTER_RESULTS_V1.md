@@ -55,7 +55,7 @@ Compiler exact-category counts: o1: B2-7B exact 14/29, B2-32B exact 15/29, B2-32
 | o1/misleading | B2-32B-CoT + A4 evidence | 96.4 | 95.9 | +0.49 [+0.24, +0.78] | 99.5 |
 | o1/misleading | GROUND-ONTO (A0) | 95.5 | 95.5 | +0.00 [+0.00, +0.00] | 100.0 |
 | o1/misleading | GROUND-ONTO (A4) | 96.4 | 96.4 | +0.00 [+0.00, +0.00] | 100.0 |
-| o1/misleading | Direct CoT 7B | 81.6 | 58.7 | +22.91 [+18.66, +27.20] | 68.6 |
+| o1/misleading | Direct CoT 7B | 81.6 | 59.9 | +21.74 [+17.49, +25.98] | 69.6 |
 | o1/misleading | Direct CoT VL-32B | 49.8 | 51.5 | -1.67 [-4.48, +1.18] | 85.6 |
 | o1/misleading-present | B1 (rules in context) | 82.8 | 54.4 | +28.40 [+25.94, +30.80] | 59.8 |
 | o1/misleading-present | B1-c (member list in context) | 89.7 | 54.1 | +35.64 [+33.25, +37.96] | 57.7 |
@@ -131,7 +131,7 @@ Compiler exact-category counts: o1: B2-7B exact 14/29, B2-32B exact 15/29, B2-32
 | o1-misleading | B1-c VL-32B (member list in context) | 88.6 | +7.37 | 4.628573788074828e-11 | 0.5268968114256859 | None |
 | o1-misleading | B1 VL-32B (rules in context) | 80.4 | +15.62 | 9.536102289728917e-26 | 0.5301533859968185 | None |
 | o1-misleading | B0 VL-32B (no definition) | 62.7 | +33.25 | 2.778399081760735e-60 | 1.4110725566744804 | None |
-| o1-misleading | Direct CoT 7B | 65.9 | +30.12 | 1.0795480871270188e-54 | 4.333329165279865 | 164.69875 |
+| o1-misleading | Direct CoT 7B | 66.8 | +29.25 | 8.211836423405723e-53 | 4.897404654622078 | 166.2175 |
 | o1-misleading | Direct CoT VL-32B | 60.8 | +35.25 | 2.725029231460747e-72 | 13.526251738071442 | 259.8075 |
 | OpenImages | GROUND-ONTO (A0) | 92.5 | +2.50 | 0.00032491423189640045 | 2.035389428598306 | 0 |
 | OpenImages | GROUND-ONTO (A4) | 95.0 | +0.00 | – | 2.2647619903668366 | 0 |

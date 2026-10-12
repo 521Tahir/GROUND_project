@@ -9,21 +9,21 @@
 | t_b1c | 0.388 | COST_PER_QUESTION.json |
 | t_b1_noreuse | 2.76 | COST_PER_QUESTION.json |
 | t_owl | 1.29 | VNOWL log |
-| t_cot7 | 5.15 | direct_cot*.jsonl |
+| t_cot7 | 5.49 | direct_cot*.jsonl |
 | t_cot32 | 13.5 | direct_cot*_vl32b.jsonl |
 | t_vl32 | 0.531 | baselines_*_vl32b.jsonl |
 | t_comp | 15.3 | llm_compiled*_32b_cot*.json gen_s |
 | t_load32 | 70.6 | V1ST*/V1Tx* logs |
-| t_sym | 4.74e-06 | measured in v1_cost_model.py |
-| t_dec | 1.47e-06 | measured in v1_cost_model.py |
+| t_sym | 1.1e-05 | measured in v1_cost_model.py |
+| t_dec | 2.01e-06 | measured in v1_cost_model.py |
 
 ## Workload scenarios (GPU seconds)
 
-- **OntoControl o1 TEST (N=300, O=1, K=29, q=10.9)**: GROUND-ONTO cold (cache all leaves) 4,527.3; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 3,692.5; B2-32B-CoT compile + cached evidence 5,041.2; B1-c in context (7B) 2,051.8; B1-c in context (VL-32B) 1,735.7; Direct CoT (7B) 16,837.7; Direct CoT (VL-32B) 44,100.1
-- **10 ontologies on the same images**: GROUND-ONTO cold (cache all leaves) 4,527.4; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 26,402.1; B2-32B-CoT compile + cached evidence 9,031.1; B1-c in context (7B) 13,471.7; B1-c in context (VL-32B) 17,357.1; Direct CoT (7B) 168,376.5; Direct CoT (VL-32B) 441,001.3
-- **1,000 images, 1 ontology, 3 q/image**: GROUND-ONTO cold (cache all leaves) 15,091.1; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 6,212.3; B2-32B-CoT compile + cached evidence 15,605.0; B1-c in context (7B) 3,773.9; B1-c in context (VL-32B) 1,592.4; Direct CoT (7B) 15,447.4; Direct CoT (VL-32B) 40,458.8
-- **1,000 images, 1 ontology + 49 single-category edits (50 versions)**: GROUND-ONTO cold (cache all leaves) 15,091.3; GROUND-ONTO warm (evidence cached) 0.2; GROUND-ONTO on demand (sequential, no cache) 119,644.5; B2-32B-CoT compile + cached evidence 16,354.3; B1-c in context (7B) 60,815.0; B1-c in context (VL-32B) 79,619.9; Direct CoT (7B) 772,369.5; Direct CoT (VL-32B) 2,022,941.6
-- **single image, single question**: GROUND-ONTO cold (cache all leaves) 15.1; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 4.7; B2-32B-CoT compile + cached evidence 529.0; B1-c in context (7B) 3.0; B1-c in context (VL-32B) 0.5; Direct CoT (7B) 5.1; Direct CoT (VL-32B) 13.5
+- **OntoControl o1 TEST (N=300, O=1, K=29, q=10.9)**: GROUND-ONTO cold (cache all leaves) 4,527.3; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 3,692.5; B2-32B-CoT compile + cached evidence 5,041.2; B1-c in context (7B) 2,051.8; B1-c in context (VL-32B) 1,735.7; Direct CoT (7B) 17,954.2; Direct CoT (VL-32B) 44,100.1
+- **10 ontologies on the same images**: GROUND-ONTO cold (cache all leaves) 4,527.4; GROUND-ONTO warm (evidence cached) 0.1; GROUND-ONTO on demand (sequential, no cache) 26,402.1; B2-32B-CoT compile + cached evidence 9,031.2; B1-c in context (7B) 13,471.7; B1-c in context (VL-32B) 17,357.1; Direct CoT (7B) 179,541.7; Direct CoT (VL-32B) 441,001.3
+- **1,000 images, 1 ontology, 3 q/image**: GROUND-ONTO cold (cache all leaves) 15,091.1; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 6,212.3; B2-32B-CoT compile + cached evidence 15,605.0; B1-c in context (7B) 3,773.9; B1-c in context (VL-32B) 1,592.4; Direct CoT (7B) 16,471.7; Direct CoT (VL-32B) 40,458.8
+- **1,000 images, 1 ontology + 49 single-category edits (50 versions)**: GROUND-ONTO cold (cache all leaves) 15,091.4; GROUND-ONTO warm (evidence cached) 0.3; GROUND-ONTO on demand (sequential, no cache) 119,644.5; B2-32B-CoT compile + cached evidence 16,354.4; B1-c in context (7B) 60,815.0; B1-c in context (VL-32B) 79,619.9; Direct CoT (7B) 823,586.0; Direct CoT (VL-32B) 2,022,941.6
+- **single image, single question**: GROUND-ONTO cold (cache all leaves) 15.1; GROUND-ONTO warm (evidence cached) 0.0; GROUND-ONTO on demand (sequential, no cache) 4.7; B2-32B-CoT compile + cached evidence 529.0; B1-c in context (7B) 3.0; B1-c in context (VL-32B) 0.5; Direct CoT (7B) 5.5; Direct CoT (VL-32B) 13.5
 
 ## Break-even (number of ontologies at which GROUND-ONTO cold total < B1-c 7B total)
 

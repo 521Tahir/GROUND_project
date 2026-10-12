@@ -766,17 +766,17 @@
    "n": 598,
    "subset": true,
    "acc_orig": 81.60535117056857,
-   "acc_ren": 58.69565217391304,
-   "delta_err": 22.90969899665552,
+   "acc_ren": 59.86622073578596,
+   "delta_err": 21.73913043478261,
    "delta_err_ci": [
-    18.657790302141,
-    27.195945945945947
+    17.488056067652593,
+    25.97814830157415
    ],
-   "NI": 68.56187290969899,
+   "NI": 69.56521739130434,
    "unparsed_orig": 1,
-   "unparsed_ren": 18,
-   "correct_to_wrong": 162,
-   "wrong_to_correct": 25,
+   "unparsed_ren": 0,
+   "correct_to_wrong": 156,
+   "wrong_to_correct": 26,
    "GROUND-ONTO (A4) on same subset": 96.15384615384616
   },
   "Direct CoT VL-32B": {

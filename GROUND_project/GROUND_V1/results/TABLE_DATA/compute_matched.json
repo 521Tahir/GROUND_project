@@ -251,20 +251,20 @@
    "method_only": 22
   },
   "Direct CoT 7B": {
-   "gpu_s_per_q": 4.333329165279865,
-   "gen_tokens_per_q": 164.69875,
-   "unparsed": 18,
+   "gpu_s_per_q": 4.897404654622078,
+   "gen_tokens_per_q": 166.2175,
+   "unparsed": 0,
    "n": 800,
-   "acc": 65.875,
+   "acc": 66.75,
    "acc_conflict": 43.75,
    "n_conflict": 32,
-   "delta_onto_minus_method": 30.125,
+   "delta_onto_minus_method": 29.25,
    "delta_ci": [
-    26.50746128208263,
-    33.883354213457615
+    25.70370864560489,
+    32.91925465838509
    ],
-   "mcnemar_p": 1.0795480871270188e-54,
-   "onto_only": 261,
+   "mcnemar_p": 8.211836423405723e-53,
+   "onto_only": 254,
    "method_only": 20
   },
   "Direct CoT VL-32B": {

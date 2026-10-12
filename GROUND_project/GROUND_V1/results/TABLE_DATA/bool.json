@@ -235,12 +235,12 @@
  },
  "direct_cot_7b_subset": {
   "n": 800,
-  "acc": 72.375,
+  "acc": 74.75,
   "onto_v1_acc_same_subset": 94.75,
-  "unparsed": 26,
-  "mcnemar_p": 7.631163520320114e-41,
-  "seconds_per_q": 6.837302592396736,
-  "gen_tokens_per_q": 218.51625
+  "unparsed": 0,
+  "mcnemar_p": 3.001126857837554e-35,
+  "seconds_per_q": 7.408841191828251,
+  "gen_tokens_per_q": 219.51
  },
  "missing_coverage_kleene": {
   "0.0": {

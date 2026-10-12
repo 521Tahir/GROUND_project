@@ -3,6 +3,21 @@ queue: /ceph_data/tahirahmad/GROUND_v2/queue_vn89
 code_tree: /home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/code/GROUND_project
 checkpoints: {ground_evidence: '$GROUND_CKPT/gx23_s0..4', backbone: Qwen/Qwen2.5-VL-7B-Instruct, compiler_32b: Qwen/Qwen2.5-32B-Instruct (nf4), vlm_32b: Qwen/Qwen2.5-VL-32B-Instruct (nf4), detector: OWLv2}
 runs:
+  - run_id: V1BODR_b83203f4b5_s0
+    exp_id: "V1BODR"
+    status: "done"
+    purpose: ""
+    script: "scripts/vnext/oc_bool_gpu.py"
+    env: "OC_BOOL_MODE=direct OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
+    code_sha_vnext: "e5ac71228a2f46019ba4f99ce15b6df6e1f3b4fd"
+    queue_git_sha_main_repo: "d143fb3328238252cea1031f5abc1583a62baf53"
+    gpu: 9
+    host: "node1"
+    submitted: "2026-10-12T17:11:22.781373+00:00"
+    started: "2026-10-12T20:48:59.957042+00:00"
+    finished: "2026-10-12T21:02:03.100930+00:00"
+    wall_s: 783.1
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1BODR_b83203f4b5_s0.log"
   - run_id: V1BOb_b83203f4b5_s0
     exp_id: "V1BOb"
     status: "done"
@@ -213,6 +228,21 @@ runs:
     finished: "2026-10-12T18:25:59.206041+00:00"
     wall_s: 633.6
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1DRx_b83203f4b5_s0.log"
+  - run_id: V1DRxlex_b83203f4b5_s0
+    exp_id: "V1DRxlex"
+    status: "done"
+    purpose: "W4 direct multimodal CoT 7B (800 subset)"
+    script: "scripts/vnext/oc_direct_cot.py"
+    env: "OC_SUFFIX=_lex OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
+    code_sha_vnext: "e5ac71228a2f46019ba4f99ce15b6df6e1f3b4fd"
+    queue_git_sha_main_repo: "d143fb3328238252cea1031f5abc1583a62baf53"
+    gpu: 8
+    host: "node1"
+    submitted: "2026-10-12T17:11:22.673435+00:00"
+    started: "2026-10-12T20:44:27.187976+00:00"
+    finished: "2026-10-12T20:59:32.603884+00:00"
+    wall_s: 905.4
+    log: "/ceph_data/tahirahmad/GROUND_v2/logs/V1DRxlex_b83203f4b5_s0.log"
   - run_id: V1Dx_b83203f4b5_s0
     exp_id: "V1Dx"
     status: "done"
@@ -1353,36 +1383,6 @@ runs:
     finished: "2026-10-12T02:26:25.274043+00:00"
     wall_s: 3749.6
     log: "/ceph_data/tahirahmad/GROUND_v2/logs/VNWNgl_b83203f4b5_s0.log"
-  - run_id: V1BODR_b83203f4b5_s0
-    exp_id: "V1BODR"
-    status: "pending"
-    purpose: ""
-    script: "scripts/vnext/oc_bool_gpu.py"
-    env: "OC_BOOL_MODE=direct OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T17:11:22.781373+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
-  - run_id: V1DRxlex_b83203f4b5_s0
-    exp_id: "V1DRxlex"
-    status: "pending"
-    purpose: "W4 direct multimodal CoT 7B (800 subset)"
-    script: "scripts/vnext/oc_direct_cot.py"
-    env: "OC_SUFFIX=_lex OC_RETRY_TRUNC=1 OC_MAXTOK=1024;"
-    code_sha_vnext: null
-    queue_git_sha_main_repo: null
-    gpu: null
-    host: null
-    submitted: "2026-10-12T17:11:22.673435+00:00"
-    started: null
-    finished: null
-    wall_s: null
-    log: null
   - run_id: V1VDRx_b83203f4b5_s0
     exp_id: "V1VDRx"
     status: "pending"
