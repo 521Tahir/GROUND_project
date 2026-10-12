@@ -12,7 +12,19 @@ spec = importlib.util.spec_from_file_location("ob", os.path.join(os.environ["GRO
 SFX = os.environ.get("OC_SUFFIX", ""); U = json.load(open(f"{O}/user_ontology{SFX}.json")); CT = json.load(open(f"{O}/control_ontology{SFX}.json"))
 src = open(os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py")).read()
 ns = {}; exec(src[src.index("def a(w)"):src.index("def compiled_text")], ns); rules_text = ns["rules_text"]
-model = VLM("qwen2_5_vl_7b", device="cuda:0"); proc = model.processor
+COMPILER = os.environ.get("OC_COMPILER")          # 2026-10-12: optional stronger TEXT-ONLY compiler (e.g. Qwen/Qwen2.5-32B-Instruct, 4-bit NF4)
+if COMPILER:
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    _tok = AutoTokenizer.from_pretrained(COMPILER)
+    _lm = AutoModelForCausalLM.from_pretrained(COMPILER, device_map={"": "cuda:0"}, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)).eval()
+    class _P:
+        tokenizer = _tok
+        def apply_chat_template(self, msgs, **kw): return _tok.apply_chat_template([{"role": m["role"], "content": m["content"][0]["text"]} for m in msgs], **kw)
+        def __call__(self, text, return_tensors): return _tok(text, return_tensors=return_tensors)
+    class _M: model = _lm
+    model = _M(); proc = _P()
+else:
+    model = VLM("qwen2_5_vl_7b", device="cuda:0"); proc = model.processor
 import zipfile
 with zipfile.ZipFile(f"{os.environ['GROUND_DATA']}/coco/annotations_trainval2014.zip") as z: COCO = sorted(c["name"] for c in json.loads(z.read("annotations/instances_train2014.json"))["categories"])
 def ask(prompt):
@@ -30,4 +42,4 @@ for kind, onto in (("user", U), ("control", CT)):
         res[f"{kind}:{q}"] = {"raw": txt, "members": mem, "reasoner_members": onto[q]["members"], "exact": mem == sorted(onto[q]["members"]),
                               "missing": sorted(set(onto[q]["members"]) - set(mem)), "extra": sorted(set(mem) - set(onto[q]["members"])), "family": onto[q]["family"]}
         print(kind, q, "exact" if res[f"{kind}:{q}"]["exact"] else f"missing {res[f'{kind}:{q}']['missing']} extra {res[f'{kind}:{q}']['extra']}", flush=True)
-json.dump(res, open(f"{O}/llm_compiled{SFX}.json", "w"), indent=1); print("DONE", time.time() - t0)
+json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0)
