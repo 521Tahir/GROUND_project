@@ -30,16 +30,23 @@ with zipfile.ZipFile(f"{os.environ['GROUND_DATA']}/coco/annotations_trainval2014
 def ask(prompt):
     msgs = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
     text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True); inp = proc(text=[text], return_tensors="pt").to(model.model.device)
-    with torch.inference_mode(): out = model.model.generate(**inp, max_new_tokens=160, do_sample=False)
+    with torch.inference_mode(): out = model.model.generate(**inp, max_new_tokens=(900 if os.environ.get('OC_COT') else 160), do_sample=False)
     return proc.tokenizer.decode(out[0, inp["input_ids"].shape[1]:], skip_special_tokens=True)
 res = {}
 for kind, onto in (("user", U), ("control", CT)):
     for q in onto:
         prompt = (" ".join(rules_text(q, onto)) + f' Using only these definitions, list every object from the following vocabulary that counts as "{q}" in this task. '
                   f"Vocabulary: {', '.join(COCO)}. Answer with a comma-separated list of vocabulary items and nothing else.")
-        txt = ask(prompt); low = txt.lower()
+        if os.environ.get("OC_COT"):   # 2026-10-12 reviewer round: reason step by step, self-check, then a final line 'ANSWER: ...'
+            prompt = (" ".join(rules_text(q, onto)) + f' Using only these definitions (they may differ from the usual meaning of the words), determine which objects from the vocabulary count as "{q}" in this task. '
+                      f"Vocabulary: {', '.join(COCO)}. Think step by step: expand every category that is defined in terms of other categories, apply every removal and addition, "
+                      "then check your list against each definition once more. Finish with one line of the form 'ANSWER: item1, item2, ...' using vocabulary items only.")
+            raw = ask(prompt); txt = raw.split("ANSWER:")[-1] if "ANSWER:" in raw else raw
+        else:
+            txt = ask(prompt)
+        low = txt.lower()
         mem = sorted(c for c in COCO if re.search(r"(?<![a-z])" + re.escape(c) + r"(?![a-z])", low))
         res[f"{kind}:{q}"] = {"raw": txt, "members": mem, "reasoner_members": onto[q]["members"], "exact": mem == sorted(onto[q]["members"]),
                               "missing": sorted(set(onto[q]["members"]) - set(mem)), "extra": sorted(set(mem) - set(onto[q]["members"])), "family": onto[q]["family"]}
         print(kind, q, "exact" if res[f"{kind}:{q}"]["exact"] else f"missing {res[f'{kind}:{q}']['missing']} extra {res[f'{kind}:{q}']['extra']}", flush=True)
-json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0)
+json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ("_cot" if os.environ.get("OC_COT") else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0)
