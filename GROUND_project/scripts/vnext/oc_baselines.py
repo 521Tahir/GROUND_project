@@ -87,7 +87,17 @@ for _p in ("Is there a dog in the image? Answer yes or no.", " ".join(rules_text
     print("EQUIV-CHECK full %.4f cached %.4f" % (margin_full(_im, _p), margin(_im, _p, "chk")), flush=True)
 for split in ("dev", "test"):
     for kind, onto in ((("user", U),) if os.environ.get("OC_USER_ONLY") else (("user", U), ("control", CT))):
-        qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}{SFX}.jsonl")]; out_p = f"{O}/baselines_{split}_{kind}{SFX}" + ("" if os.environ.get("OC_RULE_STYLE", "orig") == "orig" else "_st" + os.environ["OC_RULE_STYLE"]) + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
+        qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}{SFX}.jsonl")]
+        if os.environ.get("OC_SUBSET"):     # V1 pre-registered subsets (identical to oc_direct_cot.py): TEST 800, DEV 500, stratified by (family, conflict)
+            import random as _rnd, collections as _col
+            _strata = _col.defaultdict(list)
+            for _q in qs: _strata[(_q["family"], bool(_q.get("conflict")))].append(_q)
+            _n = min(800 if split == "test" else 500, len(qs)); _sel = []
+            for _k, _v in sorted(_strata.items()):
+                _seed = f"subset|{SFX.replace('_lex', '').replace('_neu', '')}|{_k}" if split == "test" else f"devsubset|{SFX.replace('_lex', '').replace('_neu', '')}|{_k}"
+                _rr = _rnd.Random(_seed); _m = round(_n * len(_v) / len(qs)); _sel += _rr.sample(_v, min(_m, len(_v)))
+            qs = _sel
+        out_p = f"{O}/baselines_{split}_{kind}{SFX}" + ("" if os.environ.get("OC_RULE_STYLE", "orig") == "orig" else "_st" + os.environ["OC_RULE_STYLE"]) + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
         done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
         cache_img = {}
         with open(out_p, "a") as out:
