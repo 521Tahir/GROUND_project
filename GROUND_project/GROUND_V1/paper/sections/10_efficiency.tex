@@ -10,7 +10,7 @@
 \item symbolic compilation: \kSymUs\,$\mu$s per category;
 \item a decision from cached evidence: \kDecUs\,$\mu$s.
 \end{itemize}
-The totals below are compositions of these units under stated workloads; no unit is estimated.
+The totals below are compositions of these units under stated workloads; no unit is estimated. Units come from different runs: the image prefill (\kPre\,s) includes image loading and pre-processing in the profiling process, and is not comparable to the decode-time prefill of the \ours{} MLLM in \cref{tab:eff}. In-context VL-32B seconds exclude the shared image prefill, which is paid once per image. Direct-CoT seconds are means over all direct-CoT runs and were measured with a 320-token budget, so for the verbose 32B model they are a lower bound.
 
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TT{cost_scenarios}}
 \caption{Total GPU seconds composed from measured units. Workloads: \kScenarioLegend{} ``Cold'': all 80 leaves are scored once per image and cached. ``Warm'': evidence already cached, so a new ontology or edit costs CPU only. ``On demand'': no cache, with sequential evaluation per question. ``--'': unit not yet measured.}\label{tab:cost}\end{table*}
