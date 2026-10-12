@@ -364,3 +364,14 @@ efficiency report (allocated vs reserved distinguished). All methods re-profiled
 
 ## 2026-10-12 — profile_cost: KG/Ontology-RAG loader
 Additive: `--model kg_rag` uses the harness.py loader so KG/Ontology-RAG (restored in all tables) gets an efficiency row. Protocol unchanged.
+
+## 2026-10-12 — OntoControl B2 compile parser: longest-match-first (BUG FIX, affects baselines only)
+`scripts/vnext/oc_llm_compile.py` turned the compiler's text into a member list by testing every COCO class with a word-boundary regex. A
+multi-word class therefore also matched its last word: "teddy bear" added "bear", "hot dog" added "dog" (and similarly for other nested names).
+Every B2 compiler (7B, 32B, 32B-CoT; all OntoControl suffixes) received spurious extra members; GROUND-ONTO is unaffected (it does not parse
+text). Fix: match longest class names first and mask each match before shorter names are tested (`parse_members`). All stored compiler
+outputs were re-parsed from their saved raw text by `scripts/vnext/oc_reparse_compiled.py` (originals preserved in
+`ontocontrol/_superseded_parser_v1/`), and every analysis that consumes compiled lists was re-run. Effect: categories compiled exactly by
+B2-32B-CoT rise, e.g. o1 20->25/29, Open Images 19->21/21; this STRENGTHENS the baselines. Discovered AFTER seeing GROUND-ONTO's scores,
+while inspecting why two different compilers produced identical Open Images rows (V1 W3/W7 analysis). Applied to all methods that parse.
+The LVIS analysis parser matches whole comma-separated items and is not affected.
