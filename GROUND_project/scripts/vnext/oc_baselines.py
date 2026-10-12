@@ -97,7 +97,7 @@ for split in ("dev", "test"):
                 _seed = f"subset|{SFX.replace('_lex', '').replace('_neu', '')}|{_k}" if split == "test" else f"devsubset|{SFX.replace('_lex', '').replace('_neu', '')}|{_k}"
                 _rr = _rnd.Random(_seed); _m = round(_n * len(_v) / len(qs)); _sel += _rr.sample(_v, min(_m, len(_v)))
             qs = _sel
-        out_p = f"{O}/baselines_{split}_{kind}{SFX}" + ("" if os.environ.get("OC_RULE_STYLE", "orig") == "orig" else "_st" + os.environ["OC_RULE_STYLE"]) + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
+        out_p = f"{O}/baselines_{split}_{kind}{SFX}" + ("" if os.environ.get("OC_RULE_STYLE", "orig") == "orig" else "_st" + os.environ["OC_RULE_STYLE"]) + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ("_strong" if os.environ.get("OC_STRONG") else "") + ".jsonl"
         done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
         cache_img = {}
         with open(out_p, "a") as out:
@@ -105,6 +105,9 @@ for split in ("dev", "test"):
                 if (q["image_id"], q["category"]) in done: continue
                 img = cache_img.get(q["image_id"]) or Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); cache_img = {q["image_id"]: img}
                 Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") in ("F4", "WN", "WNedit") else f'Is there a "{Q}" in the image? Answer yes or no.'
+                if os.environ.get("OC_STRONG"):   # V1 (post preliminary review): instruction-strengthened in-context prompt, applied to B1 and B1-c alike
+                    ask = (f'Use only the definition given above, even if it differs from the usual meaning of the word "{Q}". Check each kind of object that counts as "{Q}" '
+                           f'under this definition, and answer yes if and only if at least one of them is visible. ') + ask
                 K = q["image_id"]; rec = dict(q)
                 for _f, _p in (("B0", ask), ("B1_rules", " ".join(rules_text(Q, onto)) + " " + ask)) + ((("B1_compiled", compiled_text(Q, onto) + " " + ask),) if kind == "user" else ()):
                     torch.cuda.synchronize(); _t = time.time(); rec["m_" + _f] = margin(img, _p, K); torch.cuda.synchronize(); rec["s_" + _f] = time.time() - _t   # V1 W4/W5: wall seconds (instrumentation only)
