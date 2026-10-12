@@ -12,7 +12,12 @@ for sfx in ("", "_o2"):
     lv = json.load(open(W + "/ontocontrol_lvis/leaves.json")); c2l = set(json.load(open(W + "/ontocontrol_lvis/coco2lvis.json")).values())
     mentioned = set(U) | {x for d in U.values() for r in d["rules"] for x in r["of"]} | {m for d in U.values() for m in d["members"]}
     pool = sorted(l for l in lv if l not in c2l and l not in mentioned and "(" not in l and l.lower() not in {m.lower() for m in mentioned})
-    rng = random.Random(f"lexical-v2{sfx}"); used = set(); ren = {}
+    MODE = os.environ.get("OC_LEX_MODE", "misleading")      # V1: 'neutral' = semantics-preserving renaming to fresh nonce words
+    if MODE == "neutral":
+        syl = ["ba", "ko", "ri", "tu", "ze", "mo", "la", "pi", "nu", "fe", "do", "si", "ga", "vu", "re", "ki"]
+        r0 = random.Random(f"neutral{sfx}"); vocab = {x.lower() for x in lv} | {c.lower() for c in COCO} | {k.lower() for k in U}
+        pool = sorted({"".join(r0.choice(syl) for _ in range(r0.choice([2, 3]))) for _ in range(400)} - vocab - {m.lower() for m in mentioned})
+    rng = random.Random(f"lexical-v2{sfx}" + ("-neutral" if MODE == "neutral" else "")); used = set(); ren = {}
     for q in sorted(U):
         if U[q]["family"] not in ("F1", "F2", "F3"): continue
         cand = [c for c in pool if c not in used]; ren[q] = rng.choice(cand); used.add(ren[q])
@@ -22,11 +27,12 @@ for sfx in ("", "_o2"):
         d2 = json.loads(json.dumps(d))
         for r in d2["rules"]: r["of"] = [R(x) for x in r["of"]]
         U2[R(q)] = d2
-    json.dump(U2, open(f"{O}/user_ontology{sfx}_lex.json", "w"), indent=1); json.dump({}, open(f"{O}/control_ontology{sfx}_lex.json", "w"))
-    json.dump(ren, open(f"{O}/LEXICAL_RENAMES{sfx}.json", "w"), indent=1)
+    TAG = "_neu" if MODE == "neutral" else "_lex"
+    json.dump(U2, open(f"{O}/user_ontology{sfx}{TAG}.json", "w"), indent=1); json.dump({}, open(f"{O}/control_ontology{sfx}{TAG}.json", "w"))
+    json.dump(ren, open(f"{O}/{'NEUTRAL' if MODE == 'neutral' else 'LEXICAL'}_RENAMES{sfx}.json", "w"), indent=1)
     for split in ("dev", "test"):
-        with open(f"{O}/{split}_user{sfx}_lex.jsonl", "w") as f:
+        with open(f"{O}/{split}_user{sfx}{TAG}.jsonl", "w") as f:
             for l in open(f"{O}/{split}_user{sfx}.jsonl"):
                 q = json.loads(l); q["original_category"] = q["category"]; q["category"] = R(q["category"]); f.write(json.dumps(q) + "\n")
-        open(f"{O}/{split}_control{sfx}_lex.jsonl", "w").close()
+        open(f"{O}/{split}_control{sfx}{TAG}.jsonl", "w").close()
     print(sfx or "o1", len(ren), "renamed, e.g.", list(ren.items())[:4])

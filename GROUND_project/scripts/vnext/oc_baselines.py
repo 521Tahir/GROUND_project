@@ -11,23 +11,54 @@ from PIL import Image
 from ground.models.wrapper import VLM
 W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; t0 = time.time()
 SFX = os.environ.get("OC_SUFFIX", ""); U = json.load(open(f"{O}/user_ontology{SFX}.json")); CT = json.load(open(f"{O}/control_ontology{SFX}.json"))
-model = VLM("qwen2_5_vl_7b", device="cuda:0"); tok = model.processor.tokenizer
+if os.environ.get("OC_VLM32"):     # V1: Qwen2.5-VL-32B-Instruct, 4-bit NF4 (disclosed), same prompts and margin
+    from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor, BitsAndBytesConfig
+    class _VM: pass
+    model = _VM(); model.processor = AutoProcessor.from_pretrained("Qwen/Qwen2.5-VL-32B-Instruct")
+    model.model = Qwen2_5_VLForConditionalGeneration.from_pretrained("Qwen/Qwen2.5-VL-32B-Instruct", device_map={"": "cuda:0"}, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)).eval()
+else:
+    model = VLM("qwen2_5_vl_7b", device="cuda:0")
+tok = model.processor.tokenizer
 Y = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("Yes", "yes", " Yes", " yes", "YES")}); N = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("No", "no", " No", " no", "NO")})
 def a(w): return ("an " if w[0] in "aeiou" else "a ") + w
 def rules_text(q, onto, seen=None):
+    # OC_RULE_STYLE (V1 language stress suite): orig | para (paraphrased templates) | shuf (member order permuted) |
+    #   verbose (an unrelated category's rules appended as a distractor) | neg (exclusions phrased as negated statements)
+    import os as _o, random as _r
+    ST = _o.environ.get("OC_RULE_STYLE", "orig"); top = seen is None
     seen = seen if seen is not None else set()
     if q in seen or q not in onto: return []
     seen.add(q); d = onto[q]; out = []; deps = []
+    def order(items):
+        items = list(items)
+        if ST == "shuf": _r.Random("shuf|" + q).shuffle(items)
+        return items
     for r in d["rules"]:
-        if r["type"] == "union":
-            items = r["of"]; deps += [x for x in items if x in onto and x != q]
-            if d["family"] in ("F4", "WNedit"): out.append(f'Normally, the category "{q}" includes: {", ".join(items)}.')
-            else: out.append(f'A "{q}" is any of the following: ' + ", ".join(a(x) if x not in onto else f'a "{x}"' for x in items) + ".")
-        elif r["type"] == "remove": out.append(f'In this task, the following do NOT count as "{q}": {", ".join(r["of"])}.')
-        elif r["type"] == "add": out.append(f'In this task, the following DO count as "{q}": {", ".join(r["of"])}.')
+        if r["type"] in ("union", "wordnet"):
+            items = order(r["of"]); deps += [x for x in items if x in onto and x != q]
+            if d["family"] in ("F4", "WNedit"):
+                out.append((f'Ordinarily, "{q}" covers: ' if ST == "para" else f'Normally, the category "{q}" includes: ') + ", ".join(items) + ".")
+            else:
+                lst = ", ".join(a(x) if x not in onto else f'a "{x}"' for x in items)
+                out.append((f'Count something as a "{q}" if it is any one of these: {lst}.' if ST == "para" else f'A "{q}" is any of the following: {lst}.'))
+        elif r["type"] == "remove":
+            if ST == "neg": out += [f'In this task, {a(x)} is never a "{q}".' for x in order(r["of"])]
+            elif ST == "para": out.append(f'For this task, "{q}" excludes: {", ".join(order(r["of"]))}.')
+            else: out.append(f'In this task, the following do NOT count as "{q}": {", ".join(order(r["of"]))}.')
+        elif r["type"] == "add":
+            out.append((f'For this task, also treat these as "{q}": ' if ST == "para" else f'In this task, the following DO count as "{q}": ') + ", ".join(order(r["of"])) + ".")
     for x in deps: out += rules_text(x, onto, seen)
+    if top and ST == "verbose":
+        others = sorted(k for k in onto if k not in seen and onto[k]["family"] in ("F1", "OI", "WN"))
+        if others:
+            o = _r.Random("verbose|" + q).choice(others); out += rules_text(o, onto, set(seen))
     return out
-def compiled_text(q, onto): return f'In this task, "{q}" means any of the following and nothing else: {", ".join(onto[q]["members"])}.'
+def compiled_text(q, onto):
+    import os as _o, random as _r
+    ST = _o.environ.get("OC_RULE_STYLE", "orig"); m = list(onto[q]["members"])
+    if ST == "shuf": _r.Random("shuf|" + q).shuffle(m)
+    if ST == "para": return f'For this question, the category "{q}" consists exactly of: {", ".join(m)}.'
+    return f'In this task, "{q}" means any of the following and nothing else: {", ".join(m)}.'
 import copy
 from qwen_vl_utils import process_vision_info
 VEND = tok.convert_tokens_to_ids("<|vision_end|>"); _cache = {"key": None}
@@ -55,8 +86,8 @@ _q0 = json.loads(open(f"{O}/dev_user{SFX}.jsonl").readline()); _im = Image.open(
 for _p in ("Is there a dog in the image? Answer yes or no.", " ".join(rules_text(_q0["category"], U)) + ' Is there a "x" in the image? Answer yes or no.'):
     print("EQUIV-CHECK full %.4f cached %.4f" % (margin_full(_im, _p), margin(_im, _p, "chk")), flush=True)
 for split in ("dev", "test"):
-    for kind, onto in (("user", U), ("control", CT)):
-        qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}{SFX}.jsonl")]; out_p = f"{O}/baselines_{split}_{kind}{SFX}.jsonl"
+    for kind, onto in ((("user", U),) if os.environ.get("OC_USER_ONLY") else (("user", U), ("control", CT))):
+        qs = [json.loads(l) for l in open(f"{O}/{split}_{kind}{SFX}.jsonl")]; out_p = f"{O}/baselines_{split}_{kind}{SFX}" + ("" if os.environ.get("OC_RULE_STYLE", "orig") == "orig" else "_st" + os.environ["OC_RULE_STYLE"]) + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
         done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
         cache_img = {}
         with open(out_p, "a") as out:

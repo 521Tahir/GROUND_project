@@ -54,4 +54,4 @@ for kind, onto in ((("user", U),) if os.environ.get("OC_COT") else (("user", U),
         res[f"{kind}:{q}"] = {"raw": txt, "members": mem, "reasoner_members": onto[q]["members"], "exact": mem == sorted(onto[q]["members"]),
                               "missing": sorted(set(onto[q]["members"]) - set(mem)), "extra": sorted(set(mem) - set(onto[q]["members"])), "family": onto[q]["family"]}
         print(kind, q, "exact" if res[f"{kind}:{q}"]["exact"] else f"missing {res[f'{kind}:{q}']['missing']} extra {res[f'{kind}:{q}']['extra']}", flush=True)
-json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ("_cot" if os.environ.get("OC_COT") else "") + ("_opaque" if os.environ.get("OC_OPAQUE") else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0)
+json.dump(res, open(f"{O}/llm_compiled{SFX}" + ("_32b" if COMPILER else "") + ("_cot" if os.environ.get("OC_COT") else "") + ("_opaque" if os.environ.get("OC_OPAQUE") else "") + ("" if os.environ.get("OC_RULE_STYLE", "orig") == "orig" else "_st" + os.environ["OC_RULE_STYLE"]) + ".json", "w"), indent=1); print("DONE", time.time() - t0)
