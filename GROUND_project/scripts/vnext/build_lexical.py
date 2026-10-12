@@ -1,4 +1,4 @@
-"""OntoControl lexical-ambiguity variant (pre-registered 2026-10-11). Every nonce category (F1-F3) is RENAMED to a misleading real COCO class
+"""OntoControl lexical-ambiguity variant (pre-registered 2026-10-11). Every nonce category (F1-F3) is RENAMED to a misleading real object name (v2: LVIS objects outside COCO, unused anywhere in the ontology)
 name that is NOT one of its own members (e.g. a category named "dog" that means {car, bus}); references between categories are renamed consistently.
 Members, images, questions and gold labels are unchanged; F4 redefined words are unchanged. Control ontology/questions are empty (not needed).
 Writes user_ontology{SFX}_lex.json, control_ontology{SFX}_lex.json, {dev,test}_{user,control}{SFX}_lex.jsonl, LEXICAL_RENAMES{SFX}.json."""
@@ -6,10 +6,16 @@ import json, os, random
 W = os.environ.get("VNEXT_W", "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z"); O = W + "/ontocontrol"
 for sfx in ("", "_o2"):
     U = json.load(open(f"{O}/user_ontology{sfx}.json")); COCO = sorted(json.loads(open(f"{O}/leafscores_fast_gx23_s0.jsonl").readline())["m"])
-    rng = random.Random(f"lexical{sfx}"); used = set(); ren = {}
+    # v2 (2026-10-12): v1 drew decoys from COCO names that also appeared as members elsewhere in the ontology, making the rule TEXT
+    # ambiguous for in-context/LLM baselines (a member "bed" read as the category renamed "bed"). v2 draws decoys from real LVIS object names
+    # that are outside COCO's vocabulary and appear nowhere in the ontology (no rule, no member), so every rule text is unambiguous.
+    lv = json.load(open(W + "/ontocontrol_lvis/leaves.json")); c2l = set(json.load(open(W + "/ontocontrol_lvis/coco2lvis.json")).values())
+    mentioned = set(U) | {x for d in U.values() for r in d["rules"] for x in r["of"]} | {m for d in U.values() for m in d["members"]}
+    pool = sorted(l for l in lv if l not in c2l and l not in mentioned and "(" not in l and l.lower() not in {m.lower() for m in mentioned})
+    rng = random.Random(f"lexical-v2{sfx}"); used = set(); ren = {}
     for q in sorted(U):
         if U[q]["family"] not in ("F1", "F2", "F3"): continue
-        cand = [c for c in COCO if c not in U[q]["members"] and c not in used]; ren[q] = rng.choice(cand); used.add(ren[q])
+        cand = [c for c in pool if c not in used]; ren[q] = rng.choice(cand); used.add(ren[q])
     def R(x): return ren.get(x, x)
     U2 = {}
     for q, d in U.items():
