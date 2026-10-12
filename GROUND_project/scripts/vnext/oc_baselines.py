@@ -105,8 +105,9 @@ for split in ("dev", "test"):
                 if (q["image_id"], q["category"]) in done: continue
                 img = cache_img.get(q["image_id"]) or Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); cache_img = {q["image_id"]: img}
                 Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") in ("F4", "WN", "WNedit") else f'Is there a "{Q}" in the image? Answer yes or no.'
-                K = q["image_id"]; rec = {**q, "m_B0": margin(img, ask, K), "m_B1_rules": margin(img, " ".join(rules_text(Q, onto)) + " " + ask, K)}
-                if kind == "user": rec["m_B1_compiled"] = margin(img, compiled_text(Q, onto) + " " + ask, K)
+                K = q["image_id"]; rec = dict(q)
+                for _f, _p in (("B0", ask), ("B1_rules", " ".join(rules_text(Q, onto)) + " " + ask)) + ((("B1_compiled", compiled_text(Q, onto) + " " + ask),) if kind == "user" else ()):
+                    torch.cuda.synchronize(); _t = time.time(); rec["m_" + _f] = margin(img, _p, K); torch.cuda.synchronize(); rec["s_" + _f] = time.time() - _t   # V1 W4/W5: wall seconds (instrumentation only)
                 out.write(json.dumps(rec) + "\n")
                 if (k + 1) % 200 == 0: out.flush(); print(f"  {split}/{kind} {k+1}/{len(qs)} {time.time()-t0:.0f}s", flush=True)
 print("DONE", time.time() - t0)
