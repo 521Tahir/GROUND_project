@@ -1,0 +1,135 @@
+table,benchmark,method,acc,acc_conflict,fpr,fnr,delta_onto_v1_minus_method,ci_lo,ci_hi,p_holm,n,source
+main,o1,B0 (no definition),60.5,23.48,19.11,64.45,35.43,33.69,37.13,0.0012,3271,main_results.json
+main,o1,B1 (rules in context; KG/Ontology-RAG),81.93,26.52,13.78,23.32,14.0,12.41,15.59,0.0012,3271,main_results.json
+main,o1,B1-c (member list in context),87.28,34.85,12.11,13.46,8.65,7.23,10.08,0.0012,3271,main_results.json
+main,o1,B2-7B + A0 evidence,87.28,63.64,11.5,14.21,8.65,7.4,9.95,0.0012,3271,main_results.json
+main,o1,B2-7B + A4 evidence,87.56,60.61,10.06,15.36,8.38,7.23,9.58,0.0012,3271,main_results.json
+main,o1,B2-32B + A0 evidence,86.52,92.42,5.17,23.66,9.42,8.16,10.63,0.0012,3271,main_results.json
+main,o1,B2-32B + A4 evidence,87.28,92.42,5.11,22.03,8.65,7.62,9.68,0.0012,3271,main_results.json
+main,o1,B2-32B-CoT + A0 evidence,94.8,93.94,4.56,5.98,1.13,0.24,2.06,0.0616,3271,main_results.json
+main,o1,B2-32B-CoT + A4 evidence,95.75,93.18,4.72,3.67,0.18,0.0,0.37,0.0858,3271,main_results.json
+main,o1,OWLv2 detector only (compiled leaves),85.94,78.03,18.44,8.7,10.0,8.48,11.61,0.0012,3271,main_results.json
+main,o1,plain-Qwen verify-only (compiled leaves),94.89,93.18,4.89,5.37,1.04,0.12,2.0,0.0858,3271,main_results.json
+main,o1,"GROUND-ONTO (A0, original)",94.99,93.18,4.67,5.44,0.95,0.06,1.85,0.0858,3271,main_results.json
+main,o1,"GROUND-ONTO (A4, V1)",95.93,92.42,4.83,3.13,,,,,3271,main_results.json
+main,o2,B0 (no definition),61.82,13.36,4.72,84.3,31.1,29.06,32.99,0.0012,3106,main_results.json
+main,o2,B1 (rules in context; KG/Ontology-RAG),83.0,32.26,15.28,19.37,9.92,8.27,11.5,0.0012,3106,main_results.json
+main,o2,B1-c (member list in context),85.51,19.35,11.56,18.53,7.41,5.8,9.0,0.0012,3106,main_results.json
+main,o2,B2-7B + A0 evidence,84.9,28.57,12.22,19.07,8.02,6.65,9.4,0.0012,3106,main_results.json
+main,o2,B2-7B + A4 evidence,85.42,29.03,13.72,15.77,7.5,6.46,8.57,0.0012,3106,main_results.json
+main,o2,B2-32B + A0 evidence,92.21,79.72,5.72,10.64,0.71,-0.42,1.82,1.0,3106,main_results.json
+main,o2,B2-32B + A4 evidence,92.37,87.1,8.72,6.13,0.55,0.13,0.97,0.0564,3106,main_results.json
+main,o2,B2-32B-CoT + A0 evidence,92.66,79.72,5.94,9.26,0.26,-0.84,1.34,1.0,3106,main_results.json
+main,o2,B2-32B-CoT + A4 evidence,92.82,87.1,9.0,4.67,0.1,-0.06,0.26,1.0,3106,main_results.json
+main,o2,OWLv2 detector only (compiled leaves),85.87,79.72,16.17,11.33,7.05,5.32,8.76,0.0012,3106,main_results.json
+main,o2,plain-Qwen verify-only (compiled leaves),92.4,75.58,5.56,10.41,0.52,-0.63,1.66,1.0,3106,main_results.json
+main,o2,"GROUND-ONTO (A0, original)",92.79,79.72,6.06,8.81,0.13,-0.94,1.19,1.0,3106,main_results.json
+main,o2,"GROUND-ONTO (A4, V1)",92.92,87.1,9.17,4.21,,,,,3106,main_results.json
+main,WordNet,B0 (no definition),73.98,26.85,25.64,26.42,21.53,19.86,23.19,0.0012,3121,main_results.json
+main,WordNet,B1 (rules in context; KG/Ontology-RAG),82.35,42.28,11.35,24.31,13.17,11.68,14.7,0.0012,3121,main_results.json
+main,WordNet,B1-c (member list in context),84.65,43.62,14.85,15.88,10.86,9.54,12.18,0.0012,3121,main_results.json
+main,WordNet,B2-7B + A0 evidence,88.37,72.93,14.91,8.17,7.15,5.98,8.3,0.0012,3121,main_results.json
+main,WordNet,B2-7B + A4 evidence,89.65,73.38,13.66,6.85,5.86,4.93,6.82,0.0012,3121,main_results.json
+main,WordNet,B2-32B + A0 evidence,92.73,88.81,7.17,7.38,2.79,1.76,3.82,0.0012,3121,main_results.json
+main,WordNet,B2-32B + A4 evidence,94.01,91.28,7.86,4.02,1.51,0.98,2.06,0.0012,3121,main_results.json
+main,WordNet,B2-32B-CoT + A0 evidence,93.75,89.26,4.8,7.77,1.76,0.85,2.69,0.0012,3121,main_results.json
+main,WordNet,B2-32B-CoT + A4 evidence,95.16,92.84,5.49,4.15,0.35,0.1,0.61,0.0088,3121,main_results.json
+main,WordNet,OWLv2 detector only (compiled leaves),91.83,84.12,7.8,8.56,3.68,2.55,4.81,0.0012,3121,main_results.json
+main,WordNet,plain-Qwen verify-only (compiled leaves),93.98,88.37,6.05,5.99,1.54,0.66,2.45,0.0012,3121,main_results.json
+main,WordNet,"GROUND-ONTO (A0, original)",94.17,89.04,4.93,6.79,1.35,0.46,2.25,0.0088,3121,main_results.json
+main,WordNet,"GROUND-ONTO (A4, V1)",95.51,92.39,5.68,3.23,,,,,3121,main_results.json
+main,OpenImages,B0 (no definition),84.85,,13.91,16.38,10.99,8.99,13.01,0.0012,1538,main_results.json
+main,OpenImages,B1 (rules in context; KG/Ontology-RAG),90.96,,10.79,7.28,4.88,3.39,6.45,0.0012,1538,main_results.json
+main,OpenImages,B1-c (member list in context),90.31,,11.31,8.06,5.53,3.93,7.19,0.0012,1538,main_results.json
+main,OpenImages,B2-7B + A0 evidence,91.42,,11.57,5.59,4.42,3.17,5.7,0.0012,1538,main_results.json
+main,OpenImages,B2-7B + A4 evidence,92.52,,11.44,3.51,3.32,2.45,4.2,0.0012,1538,main_results.json
+main,OpenImages,B2-32B + A0 evidence,94.34,,4.81,6.5,1.5,0.57,2.49,0.0096,1538,main_results.json
+main,OpenImages,B2-32B + A4 evidence,95.84,,4.29,4.03,0.0,0.0,0.0,1.0,1538,main_results.json
+main,OpenImages,B2-32B-CoT + A0 evidence,94.34,,4.81,6.5,1.5,0.57,2.49,0.0096,1538,main_results.json
+main,OpenImages,B2-32B-CoT + A4 evidence,95.84,,4.29,4.03,0.0,0.0,0.0,1.0,1538,main_results.json
+main,OpenImages,OWLv2 detector only (compiled leaves),93.3,,4.55,8.84,2.54,1.22,3.91,0.0012,1538,main_results.json
+main,OpenImages,plain-Qwen verify-only (compiled leaves),94.73,,6.11,4.42,1.11,0.13,2.07,0.099,1538,main_results.json
+main,OpenImages,"GROUND-ONTO (A0, original)",94.34,,4.81,6.5,1.5,0.57,2.49,0.0096,1538,main_results.json
+main,OpenImages,"GROUND-ONTO (A4, V1)",95.84,,4.29,4.03,,,,,1538,main_results.json
+main,o1-misleading,B0 (no definition),61.36,21.21,5.5,79.2,34.58,32.98,36.11,0.0012,3271,main_results.json
+main,o1-misleading,B1 (rules in context; KG/Ontology-RAG),63.99,25.76,8.56,69.61,31.95,30.3,33.53,0.0012,3271,main_results.json
+main,o1-misleading,B1-c (member list in context),66.0,36.36,19.94,51.19,29.93,28.23,31.6,0.0012,3271,main_results.json
+main,o1-misleading,B2-7B + A0 evidence,82.64,63.64,3.94,33.79,13.3,11.94,14.68,0.0012,3271,main_results.json
+main,o1-misleading,B2-7B + A4 evidence,83.58,59.85,3.5,32.22,12.35,11.21,13.51,0.0012,3271,main_results.json
+main,o1-misleading,B2-32B + A0 evidence,84.35,92.42,4.61,29.16,11.59,10.34,12.79,0.0012,3271,main_results.json
+main,o1-misleading,B2-32B + A4 evidence,85.42,92.42,4.44,26.99,10.52,9.54,11.51,0.0012,3271,main_results.json
+main,o1-misleading,B2-32B-CoT + A0 evidence,94.44,93.94,4.56,6.8,1.5,0.58,2.44,0.0036,3271,main_results.json
+main,o1-misleading,B2-32B-CoT + A4 evidence,95.38,93.18,4.72,4.49,0.55,0.27,0.86,0.0012,3271,main_results.json
+main,o1-misleading,OWLv2 detector only (compiled leaves),85.94,78.03,18.44,8.7,10.0,8.48,11.61,0.0012,3271,main_results.json
+main,o1-misleading,plain-Qwen verify-only (compiled leaves),94.89,93.18,4.89,5.37,1.04,0.12,2.0,0.0572,3271,main_results.json
+main,o1-misleading,"GROUND-ONTO (A0, original)",94.99,93.18,4.67,5.44,0.95,0.06,1.85,0.0572,3271,main_results.json
+main,o1-misleading,"GROUND-ONTO (A4, V1)",95.93,92.42,4.83,3.13,,,,,3271,main_results.json
+main,o2-misleading,B0 (no definition),62.4,13.82,4.0,83.92,30.52,28.52,32.43,0.0012,3106,main_results.json
+main,o2-misleading,B1 (rules in context; KG/Ontology-RAG),67.06,34.1,15.28,57.27,25.85,23.84,27.77,0.0012,3106,main_results.json
+main,o2-misleading,B1-c (member list in context),66.77,25.35,20.44,50.84,26.14,24.09,28.15,0.0012,3106,main_results.json
+main,o2-misleading,B2-7B + A0 evidence,77.27,28.57,11.89,37.67,15.65,14.14,17.12,0.0012,3106,main_results.json
+main,o2-misleading,B2-7B + A4 evidence,78.2,29.49,12.72,34.3,14.71,13.37,16.03,0.0012,3106,main_results.json
+main,o2-misleading,B2-32B + A0 evidence,87.12,79.72,5.5,23.05,5.8,4.52,7.04,0.0012,3106,main_results.json
+main,o2-misleading,B2-32B + A4 evidence,87.03,86.64,8.78,18.76,5.89,4.99,6.81,0.0012,3106,main_results.json
+main,o2-misleading,B2-32B-CoT + A0 evidence,92.72,79.72,6.0,9.04,0.19,-0.88,1.26,1.0,3106,main_results.json
+main,o2-misleading,B2-32B-CoT + A4 evidence,92.92,87.1,8.94,4.52,0.0,-0.19,0.19,1.0,3106,main_results.json
+main,o2-misleading,OWLv2 detector only (compiled leaves),85.87,79.72,16.17,11.33,7.05,5.32,8.76,0.0012,3106,main_results.json
+main,o2-misleading,plain-Qwen verify-only (compiled leaves),92.4,75.58,5.56,10.41,0.52,-0.63,1.66,1.0,3106,main_results.json
+main,o2-misleading,"GROUND-ONTO (A0, original)",92.79,79.72,6.06,8.81,0.13,-0.94,1.19,1.0,3106,main_results.json
+main,o2-misleading,"GROUND-ONTO (A4, V1)",92.92,87.1,9.17,4.21,,,,,3106,main_results.json
+name_intervention,o1/neutral,B1 (rules in context),84.98,,,,,-3.57,-0.77,,2444,"name_intervention.json (acc_orig=82.82, NI=87.36, delta_err=-2.17)"
+name_intervention,o1/neutral,B1-c (member list in context),85.68,,,,,2.83,5.17,,2444,"name_intervention.json (acc_orig=89.69, NI=90.34, delta_err=+4.01)"
+name_intervention,o1/neutral,B2-7B + A0 evidence,90.18,,,,,-4.2,-2.01,,2444,"name_intervention.json (acc_orig=87.07, NI=91.41, delta_err=-3.11)"
+name_intervention,o1/neutral,B2-7B + A4 evidence,90.47,,,,,-4.27,-2.09,,2444,"name_intervention.json (acc_orig=87.27, NI=91.49, delta_err=-3.19)"
+name_intervention,o1/neutral,B2-32B + A0 evidence,90.3,,,,,-6.47,-4.5,,2444,"name_intervention.json (acc_orig=84.82, NI=85.02, delta_err=-5.48)"
+name_intervention,o1/neutral,B2-32B + A4 evidence,90.88,,,,,-6.43,-4.37,,2444,"name_intervention.json (acc_orig=85.47, NI=83.96, delta_err=-5.40)"
+name_intervention,o1/neutral,B2-32B-CoT + A0 evidence,95.54,,,,,0.0,0.0,,2444,"name_intervention.json (acc_orig=95.54, NI=100.00, delta_err=+0.00)"
+name_intervention,o1/neutral,B2-32B-CoT + A4 evidence,96.44,,,,,0.0,0.0,,2444,"name_intervention.json (acc_orig=96.44, NI=100.00, delta_err=+0.00)"
+name_intervention,o1/neutral,GROUND-ONTO (A0),95.54,,,,,0.0,0.0,,2444,"name_intervention.json (acc_orig=95.54, NI=100.00, delta_err=+0.00)"
+name_intervention,o1/neutral,GROUND-ONTO (A4),96.44,,,,,0.0,0.0,,2444,"name_intervention.json (acc_orig=96.44, NI=100.00, delta_err=+0.00)"
+name_intervention,o1/misleading,B1 (rules in context),59.74,,,,,20.74,25.48,,2444,"name_intervention.json (acc_orig=82.82, NI=64.40, delta_err=+23.08)"
+name_intervention,o1/misleading,B1-c (member list in context),59.29,,,,,28.1,32.66,,2444,"name_intervention.json (acc_orig=89.69, NI=60.68, delta_err=+30.40)"
+name_intervention,o1/misleading,B2-7B + A0 evidence,80.77,,,,,4.69,7.87,,2444,"name_intervention.json (acc_orig=87.07, NI=80.11, delta_err=+6.30)"
+name_intervention,o1/misleading,B2-7B + A4 evidence,80.93,,,,,4.7,7.9,,2444,"name_intervention.json (acc_orig=87.27, NI=80.32, delta_err=+6.34)"
+name_intervention,o1/misleading,B2-32B + A0 evidence,81.91,,,,,1.89,3.95,,2444,"name_intervention.json (acc_orig=84.82, NI=84.49, delta_err=+2.91)"
+name_intervention,o1/misleading,B2-32B + A4 evidence,82.77,,,,,1.69,3.75,,2444,"name_intervention.json (acc_orig=85.47, NI=84.45, delta_err=+2.70)"
+name_intervention,o1/misleading,B2-32B-CoT + A0 evidence,95.05,,,,,0.24,0.78,,2444,"name_intervention.json (acc_orig=95.54, NI=99.51, delta_err=+0.49)"
+name_intervention,o1/misleading,B2-32B-CoT + A4 evidence,95.95,,,,,0.24,0.78,,2444,"name_intervention.json (acc_orig=96.44, NI=99.51, delta_err=+0.49)"
+name_intervention,o1/misleading,GROUND-ONTO (A0),95.54,,,,,0.0,0.0,,2444,"name_intervention.json (acc_orig=95.54, NI=100.00, delta_err=+0.00)"
+name_intervention,o1/misleading,GROUND-ONTO (A4),96.44,,,,,0.0,0.0,,2444,"name_intervention.json (acc_orig=96.44, NI=100.00, delta_err=+0.00)"
+name_intervention,o2/neutral,B1 (rules in context),85.65,,,,,-0.14,2.67,,2223,"name_intervention.json (acc_orig=86.91, NI=90.55, delta_err=+1.26)"
+name_intervention,o2/neutral,B1-c (member list in context),89.74,,,,,0.18,1.82,,2223,"name_intervention.json (acc_orig=90.73, NI=95.59, delta_err=+0.99)"
+name_intervention,o2/neutral,B2-7B + A0 evidence,82.64,,,,,4.37,6.6,,2223,"name_intervention.json (acc_orig=88.12, NI=91.36, delta_err=+5.49)"
+name_intervention,o2/neutral,B2-7B + A4 evidence,82.77,,,,,4.56,6.77,,2223,"name_intervention.json (acc_orig=88.44, NI=91.09, delta_err=+5.67)"
+name_intervention,o2/neutral,B2-32B + A0 evidence,91.5,,,,,0.54,1.62,,2223,"name_intervention.json (acc_orig=92.58, NI=98.20, delta_err=+1.08)"
+name_intervention,o2/neutral,B2-32B + A4 evidence,91.45,,,,,0.48,1.52,,2223,"name_intervention.json (acc_orig=92.44, NI=98.29, delta_err=+0.99)"
+name_intervention,o2/neutral,B2-32B-CoT + A0 evidence,92.85,,,,,0.04,0.72,,2223,"name_intervention.json (acc_orig=93.21, NI=99.28, delta_err=+0.36)"
+name_intervention,o2/neutral,B2-32B-CoT + A4 evidence,92.71,,,,,0.04,0.73,,2223,"name_intervention.json (acc_orig=93.07, NI=99.28, delta_err=+0.36)"
+name_intervention,o2/neutral,GROUND-ONTO (A0),93.39,,,,,0.0,0.0,,2223,"name_intervention.json (acc_orig=93.39, NI=100.00, delta_err=+0.00)"
+name_intervention,o2/neutral,GROUND-ONTO (A4),93.21,,,,,0.0,0.0,,2223,"name_intervention.json (acc_orig=93.21, NI=100.00, delta_err=+0.00)"
+name_intervention,o2/misleading,B1 (rules in context),63.65,,,,,21.02,25.51,,2223,"name_intervention.json (acc_orig=86.91, NI=64.51, delta_err=+23.26)"
+name_intervention,o2/misleading,B1-c (member list in context),64.64,,,,,24.03,28.16,,2223,"name_intervention.json (acc_orig=90.73, NI=66.44, delta_err=+26.09)"
+name_intervention,o2/misleading,B2-7B + A0 evidence,77.46,,,,,9.3,12.01,,2223,"name_intervention.json (acc_orig=88.12, NI=85.56, delta_err=+10.66)"
+name_intervention,o2/misleading,B2-7B + A4 evidence,78.18,,,,,8.82,11.67,,2223,"name_intervention.json (acc_orig=88.44, NI=84.98, delta_err=+10.26)"
+name_intervention,o2/misleading,B2-32B + A0 evidence,85.47,,,,,6.04,8.17,,2223,"name_intervention.json (acc_orig=92.58, NI=91.63, delta_err=+7.11)"
+name_intervention,o2/misleading,B2-32B + A4 evidence,85.43,,,,,5.9,8.12,,2223,"name_intervention.json (acc_orig=92.44, NI=91.36, delta_err=+7.02)"
+name_intervention,o2/misleading,B2-32B-CoT + A0 evidence,93.3,,,,,-0.36,0.18,,2223,"name_intervention.json (acc_orig=93.21, NI=99.46, delta_err=-0.09)"
+name_intervention,o2/misleading,B2-32B-CoT + A4 evidence,93.21,,,,,-0.49,0.23,,2223,"name_intervention.json (acc_orig=93.07, NI=99.24, delta_err=-0.13)"
+name_intervention,o2/misleading,GROUND-ONTO (A0),93.39,,,,,0.0,0.0,,2223,"name_intervention.json (acc_orig=93.39, NI=100.00, delta_err=+0.00)"
+name_intervention,o2/misleading,GROUND-ONTO (A4),93.21,,,,,0.0,0.0,,2223,"name_intervention.json (acc_orig=93.21, NI=100.00, delta_err=+0.00)"
+style_robustness,o1/para,GROUND-ONTO (A4),95.93,,,,,0.0,0.0,,,"style_robustness.json (acc_orig=95.93, NI=100.00)"
+style_robustness,o1/shuf,GROUND-ONTO (A4),95.93,,,,,0.0,0.0,,,"style_robustness.json (acc_orig=95.93, NI=100.00)"
+style_robustness,o1/verbose,GROUND-ONTO (A4),95.93,,,,,0.0,0.0,,,"style_robustness.json (acc_orig=95.93, NI=100.00)"
+style_robustness,o1/neg,GROUND-ONTO (A4),95.93,,,,,0.0,0.0,,,"style_robustness.json (acc_orig=95.93, NI=100.00)"
+compute_matched_800,o1,GROUND-ONTO (A0),95.75,96.88,,,0.25,-1.05,1.52,,800,"compute_matched.json (McNemar p=0.8450189828872681, s/q=1.0863366406049888)"
+compute_matched_800,o1,GROUND-ONTO (A4),96.0,93.75,,,,,,,800,"compute_matched.json (McNemar p=None, s/q=1.2044197956034604)"
+compute_matched_800,o1,B2-32B-CoT + A4 evidence,95.75,93.75,,,0.25,-0.25,0.76,,800,"compute_matched.json (McNemar p=0.625, s/q=1.2044197956034604)"
+compute_matched_800,o1,B1-c 7B (member list in context),87.62,37.5,,,8.38,6.1,10.77,,800,"compute_matched.json (McNemar p=1.2402507363468661e-12, s/q=0.38803493978821685)"
+compute_matched_800,o1-misleading,GROUND-ONTO (A0),95.75,96.88,,,0.25,-1.05,1.52,,800,"compute_matched.json (McNemar p=0.8450189828872681, s/q=1.0863366406049888)"
+compute_matched_800,o1-misleading,GROUND-ONTO (A4),96.0,93.75,,,,,,,800,"compute_matched.json (McNemar p=None, s/q=1.2044197956034604)"
+compute_matched_800,o1-misleading,B2-32B-CoT + A4 evidence,95.25,93.75,,,0.75,0.12,1.5,,800,"compute_matched.json (McNemar p=0.0703125, s/q=1.2044197956034604)"
+compute_matched_800,o1-misleading,B1-c 7B (member list in context),67.25,31.25,,,28.75,25.12,32.31,,800,"compute_matched.json (McNemar p=1.7679244843414286e-53, s/q=0.38803493978821685)"
+compute_matched_800,OpenImages,GROUND-ONTO (A0),92.5,,,,2.5,1.09,4.02,,800,"compute_matched.json (McNemar p=0.00032491423189640045, s/q=2.035389428598306)"
+compute_matched_800,OpenImages,GROUND-ONTO (A4),95.0,,,,,,,,800,"compute_matched.json (McNemar p=None, s/q=2.2647619903668366)"
+compute_matched_800,OpenImages,B2-32B-CoT + A4 evidence,95.0,,,,0.0,0.0,0.0,,800,"compute_matched.json (McNemar p=1.0, s/q=2.2647619903668366)"
+compute_matched_800,OpenImages,B1-c 7B (member list in context),90.88,,,,4.13,1.91,6.41,,800,"compute_matched.json (McNemar p=5.084767048790177e-05, s/q=0.38803493978821685)"

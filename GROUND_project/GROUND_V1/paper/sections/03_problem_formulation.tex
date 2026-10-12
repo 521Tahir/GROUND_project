@@ -1,0 +1,24 @@
+\section{Ontology-Conditioned Grounding}\label{sec:problem}
+\paragraph{Objects.} $\mathcal{V}$ is a vocabulary of \emph{groundable leaves}: concepts for which visual evidence can be computed. These are the 80 COCO classes \citep{lin2014coco}, or 866 LVIS classes \citep{gupta2019lvis} on the long-tail split. For an image $I$, $z(c,I)\in\{0,1\}$ is the presence of leaf $c$; we use exhaustive annotations, or verified federated labels on LVIS. A user T-Box $\mathcal{T}_u$ \citep{baader2003dlhandbook} is defined over $\mathcal{V}\cup\mathcal{N}_u$, where $\mathcal{N}_u$ are user concept names.
+
+\begin{definition}[Supported fragment $\mathcal{F}$]\label{def:fragment}
+A concept $Q\in\mathcal{N}_u$ is defined by one or more union axioms $Q\equiv C_1\sqcup\dots\sqcup C_n$, with $C_i\in\mathcal{V}\cup\mathcal{N}_u$, and optional membership edits $\mathrm{remove}(Q,R)$ and $\mathrm{add}(Q,A)$, with $R,A\subseteq\mathcal{V}$. Edits are interpreted over $\mathcal{V}$ as $Q\equiv\big((\bigsqcup_i C_i)\sqcap\neg\bigsqcup R\big)\sqcup\bigsqcup A$. Definitions are acyclic. Leaves are distinct names; $\mathcal{F}$ contains no axioms relating two leaves. Attributes, relations, counts, conjunction of non-leaf concepts and general negation are \emph{not} in $\mathcal{F}$.
+\end{definition}
+The compiled leaves of $Q$ are $L_{\mathcal{T}}(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\models c\sqsubseteq Q\}$.
+
+\begin{assumption}[Validity]\label{ass:validity}
+(A1)~\emph{Coverage}: every concept the user intends $Q$ to cover is in $\mathcal{V}$ or defined through $\mathcal{V}$. (A2)~\emph{Existential taxonomic semantics}: $Q$ holds in $I$ iff some instance of some compiled leaf is present. (A3)~\emph{Complete gold}: $z$ is known for every leaf in $L_{\mathcal{T}}(Q)$.
+\end{assumption}
+Under \cref{ass:validity} the \emph{ontology-conditioned answer} is
+\begin{equation}
+y_{\mathcal{T}}(Q,I)=\ind\big[\exists\,c\in L_{\mathcal{T}}(Q):z(c,I)=1\big].\label{eq:gold}
+\end{equation}
+If (A1) fails, \cref{eq:gold} is undefined and the correct output is UNKNOWN, not \emph{no} (\cref{prop:unknown}).
+
+\paragraph{Three error notions.} Let $f(I,Q,\mathcal{T})\in\{0,1\}$ be a system's answer when given the ontology in whatever form its interface uses.
+\begin{definition}[Ontology error]\label{def:eont} $E_{\text{ont}}=\ind[f(I,Q,\mathcal{T})\neq y_{\mathcal{T}}(Q,I)]$. This is model-agnostic and descriptive.\end{definition}
+\begin{definition}[Prior-consistent error]\label{def:prior} With the \emph{prior probe} $b(I,Q)=f(I,Q,\emptyset)$, i.e.\ the same model asked about the name without any definition, $E_{\text{prior}}=E_{\text{ont}}\cdot\ind[f(I,Q,\mathcal{T})=b(I,Q)]$. This is an \emph{observational association}: the error coincides with the no-definition behaviour, which does not establish that the prior caused it.\end{definition}
+\begin{definition}[Name-attributable change]\label{def:name} Let $\pi$ be a bijection on $\mathcal{N}_u$ applied consistently to the query, every rule and every cross-reference, with leaves untouched. The pair $\big(f(I,Q,\mathcal{T}),f(I,\pi(Q),\pi(\mathcal{T}))\big)$ shares image, compiled semantics and gold. Any change in the answer is therefore caused by the name. We report the \emph{name-invariance rate} $\mathrm{NI}=\Pr[f(I,Q,\mathcal{T})=f(I,\pi(Q),\pi(\mathcal{T}))]$, the paired error difference $\Delta E=E_{\text{ont}}(\pi)-E_{\text{ont}}$ with a clustered bootstrap CI, and the correct$\rightarrow$wrong and wrong$\rightarrow$correct flips.\end{definition}
+We use two renamings. \emph{Neutral}: nonce$\rightarrow$fresh nonce. This is the control, and it measures sensitivity to surface form without any semantic prior. \emph{Misleading}: nonce$\rightarrow$an unrelated real object name that occurs nowhere else in the ontology, so every rule remains unambiguous. The difference between the two isolates the effect of a \emph{meaningful} name.
+
+\paragraph{Prior-conflict questions.} Where a conventional extension exists (a redefined real word such as ``animal'' with members removed or added; an edited WordNet synset), a question is a \emph{prior conflict} if $y_{\mathcal{T}}$ differs from the answer under the conventional extension. Nonce categories have no conventional extension and are never counted as conflicts.

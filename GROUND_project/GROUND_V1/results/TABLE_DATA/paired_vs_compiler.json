@@ -1,0 +1,518 @@
+{
+ "o1": {
+  "A0": {
+   "acc_onto": 94.98624273922348,
+   "acc_cot": 94.80281259553654,
+   "both_correct": 3099,
+   "onto_only": 8,
+   "cot_only": 2,
+   "both_wrong": 162,
+   "mcnemar_p": 0.109375,
+   "delta": 0.18343014368694588,
+   "ci": [
+    0.0,
+    0.37163784240338965
+   ],
+   "questions_with_exact_cot_list": 80.95383674717212,
+   "compile_status": {
+    "exact": 2648,
+    "missing": 623
+   },
+   "error_attribution": {
+    "CoT visual": 162,
+    "ONTO visual": 164,
+    "CoT logical": 8
+   },
+   "by_family": {
+    "F1": {
+     "n": 1178,
+     "onto": 95.24617996604414,
+     "cot": 95.24617996604414
+    },
+    "F2": {
+     "n": 792,
+     "onto": 95.32828282828282,
+     "cot": 95.32828282828282
+    },
+    "F3": {
+     "n": 474,
+     "onto": 96.62447257383967,
+     "cot": 96.62447257383967
+    },
+    "F4": {
+     "n": 827,
+     "onto": 93.34945586457074,
+     "cot": 92.62394195888754
+    }
+   }
+  },
+  "A4": {
+   "acc_onto": 95.9339651482727,
+   "acc_cot": 95.75053500458576,
+   "both_correct": 3130,
+   "onto_only": 8,
+   "cot_only": 2,
+   "both_wrong": 131,
+   "mcnemar_p": 0.109375,
+   "delta": 0.18343014368694588,
+   "ci": [
+    0.0,
+    0.370719353457105
+   ],
+   "questions_with_exact_cot_list": 80.95383674717212,
+   "compile_status": {
+    "exact": 2648,
+    "missing": 623
+   },
+   "error_attribution": {
+    "CoT visual": 131,
+    "ONTO visual": 133,
+    "CoT logical": 8
+   },
+   "by_family": {
+    "F1": {
+     "n": 1178,
+     "onto": 96.7741935483871,
+     "cot": 96.7741935483871
+    },
+    "F2": {
+     "n": 792,
+     "onto": 96.08585858585859,
+     "cot": 96.08585858585859
+    },
+    "F3": {
+     "n": 474,
+     "onto": 96.20253164556962,
+     "cot": 96.20253164556962
+    },
+    "F4": {
+     "n": 827,
+     "onto": 94.43772672309552,
+     "cot": 93.71221281741234
+    }
+   }
+  },
+  "category_exact": "25/29"
+ },
+ "o2": {
+  "A0": {
+   "acc_onto": 92.78815196394076,
+   "acc_cot": 92.65936896329684,
+   "both_correct": 2876,
+   "onto_only": 6,
+   "cot_only": 2,
+   "both_wrong": 222,
+   "mcnemar_p": 0.2890625,
+   "delta": 0.128783000643915,
+   "ci": [
+    0.0,
+    0.2897617514488088
+   ],
+   "questions_with_exact_cot_list": 93.46426271732132,
+   "compile_status": {
+    "exact": 2903,
+    "missing": 203
+   },
+   "error_attribution": {
+    "CoT visual": 222,
+    "ONTO visual": 224,
+    "CoT logical": 6
+   },
+   "by_family": {
+    "F3": {
+     "n": 388,
+     "onto": 90.97938144329896,
+     "cot": 90.4639175257732
+    },
+    "F1": {
+     "n": 1169,
+     "onto": 95.03849443969204,
+     "cot": 95.03849443969204
+    },
+    "F2": {
+     "n": 666,
+     "onto": 91.89189189189189,
+     "cot": 91.5915915915916
+    },
+    "F4": {
+     "n": 883,
+     "onto": 91.2797281993205,
+     "cot": 91.2797281993205
+    }
+   }
+  },
+  "A4": {
+   "acc_onto": 92.91693496458467,
+   "acc_cot": 92.82034771410174,
+   "both_correct": 2880,
+   "onto_only": 6,
+   "cot_only": 3,
+   "both_wrong": 217,
+   "mcnemar_p": 0.5078125,
+   "delta": 0.09658725048293625,
+   "ci": [
+    -0.0646830530401035,
+    0.25999350016249595
+   ],
+   "questions_with_exact_cot_list": 93.46426271732132,
+   "compile_status": {
+    "exact": 2903,
+    "missing": 203
+   },
+   "error_attribution": {
+    "CoT visual": 217,
+    "ONTO visual": 220,
+    "CoT logical": 6
+   },
+   "by_family": {
+    "F3": {
+     "n": 388,
+     "onto": 89.69072164948453,
+     "cot": 89.17525773195877
+    },
+    "F1": {
+     "n": 1169,
+     "onto": 95.55175363558597,
+     "cot": 95.55175363558597
+    },
+    "F2": {
+     "n": 666,
+     "onto": 91.14114114114115,
+     "cot": 90.990990990991
+    },
+    "F4": {
+     "n": 883,
+     "onto": 92.18573046432616,
+     "cot": 92.18573046432616
+    }
+   }
+  },
+  "category_exact": "27/29"
+ },
+ "WordNet": {
+  "A0": {
+   "acc_onto": 94.16853572572893,
+   "acc_cot": 93.752002563281,
+   "both_correct": 2924,
+   "onto_only": 15,
+   "cot_only": 2,
+   "both_wrong": 180,
+   "mcnemar_p": 0.002349853515625,
+   "delta": 0.41653316244793337,
+   "ci": [
+    0.18541409147095178,
+    0.6769863127056502
+   ],
+   "questions_with_exact_cot_list": 91.89362383851329,
+   "compile_status": {
+    "exact": 2868,
+    "missing": 253
+   },
+   "error_attribution": {
+    "CoT visual": 180,
+    "ONTO visual": 182,
+    "CoT logical": 15
+   },
+   "by_family": {
+    "WNedit": {
+     "n": 933,
+     "onto": 91.96141479099678,
+     "cot": 90.56806002143622
+    },
+    "WN": {
+     "n": 2188,
+     "onto": 95.10968921389397,
+     "cot": 95.10968921389397
+    }
+   }
+  },
+  "A4": {
+   "acc_onto": 95.51425825056072,
+   "acc_cot": 95.16180711310477,
+   "both_correct": 2967,
+   "onto_only": 14,
+   "cot_only": 3,
+   "both_wrong": 137,
+   "mcnemar_p": 0.012725830078125,
+   "delta": 0.3524511374559436,
+   "ci": [
+    0.09797198408366685,
+    0.6116232565558226
+   ],
+   "questions_with_exact_cot_list": 91.89362383851329,
+   "compile_status": {
+    "exact": 2868,
+    "missing": 253
+   },
+   "error_attribution": {
+    "CoT visual": 137,
+    "ONTO visual": 140,
+    "CoT logical": 14
+   },
+   "by_family": {
+    "WNedit": {
+     "n": 933,
+     "onto": 93.56913183279742,
+     "cot": 92.39013933547696
+    },
+    "WN": {
+     "n": 2188,
+     "onto": 96.3436928702011,
+     "cot": 96.3436928702011
+    }
+   }
+  },
+  "category_exact": "62/67"
+ },
+ "OpenImages": {
+  "A0": {
+   "acc_onto": 94.34330299089727,
+   "acc_cot": 94.34330299089727,
+   "both_correct": 1451,
+   "onto_only": 0,
+   "cot_only": 0,
+   "both_wrong": 87,
+   "mcnemar_p": 1.0,
+   "delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "questions_with_exact_cot_list": 100.0,
+   "compile_status": {
+    "exact": 1538
+   },
+   "error_attribution": {
+    "CoT visual": 87,
+    "ONTO visual": 87
+   },
+   "by_family": {
+    "OI": {
+     "n": 1538,
+     "onto": 94.34330299089727,
+     "cot": 94.34330299089727
+    }
+   }
+  },
+  "A4": {
+   "acc_onto": 95.83875162548765,
+   "acc_cot": 95.83875162548765,
+   "both_correct": 1474,
+   "onto_only": 0,
+   "cot_only": 0,
+   "both_wrong": 64,
+   "mcnemar_p": 1.0,
+   "delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "questions_with_exact_cot_list": 100.0,
+   "compile_status": {
+    "exact": 1538
+   },
+   "error_attribution": {
+    "CoT visual": 64,
+    "ONTO visual": 64
+   },
+   "by_family": {
+    "OI": {
+     "n": 1538,
+     "onto": 95.83875162548765,
+     "cot": 95.83875162548765
+    }
+   }
+  },
+  "category_exact": "21/21"
+ },
+ "o1-misleading": {
+  "A0": {
+   "acc_onto": 94.98624273922348,
+   "acc_cot": 94.43595230816264,
+   "both_correct": 3087,
+   "onto_only": 20,
+   "cot_only": 2,
+   "both_wrong": 162,
+   "mcnemar_p": 0.00012111663818359375,
+   "delta": 0.5502904310608376,
+   "ci": [
+    0.27472527472527475,
+    0.8549618320610687
+   ],
+   "questions_with_exact_cot_list": 73.95291959645368,
+   "compile_status": {
+    "exact": 2419,
+    "missing": 852
+   },
+   "error_attribution": {
+    "CoT logical": 20,
+    "CoT visual": 162,
+    "ONTO visual": 164
+   },
+   "by_family": {
+    "F1": {
+     "n": 1178,
+     "onto": 95.24617996604414,
+     "cot": 95.16129032258064
+    },
+    "F2": {
+     "n": 792,
+     "onto": 95.32828282828282,
+     "cot": 95.32828282828282
+    },
+    "F3": {
+     "n": 474,
+     "onto": 96.62447257383967,
+     "cot": 94.30379746835443
+    },
+    "F4": {
+     "n": 827,
+     "onto": 93.34945586457074,
+     "cot": 92.62394195888754
+    }
+   }
+  },
+  "A4": {
+   "acc_onto": 95.9339651482727,
+   "acc_cot": 95.38367471721186,
+   "both_correct": 3118,
+   "onto_only": 20,
+   "cot_only": 2,
+   "both_wrong": 131,
+   "mcnemar_p": 0.00012111663818359375,
+   "delta": 0.5502904310608376,
+   "ci": [
+    0.2748091603053435,
+    0.8557522616697524
+   ],
+   "questions_with_exact_cot_list": 73.95291959645368,
+   "compile_status": {
+    "exact": 2419,
+    "missing": 852
+   },
+   "error_attribution": {
+    "CoT logical": 20,
+    "CoT visual": 131,
+    "ONTO visual": 133
+   },
+   "by_family": {
+    "F1": {
+     "n": 1178,
+     "onto": 96.7741935483871,
+     "cot": 96.6893039049236
+    },
+    "F2": {
+     "n": 792,
+     "onto": 96.08585858585859,
+     "cot": 96.08585858585859
+    },
+    "F3": {
+     "n": 474,
+     "onto": 96.20253164556962,
+     "cot": 93.88185654008439
+    },
+    "F4": {
+     "n": 827,
+     "onto": 94.43772672309552,
+     "cot": 93.71221281741234
+    }
+   }
+  },
+  "category_exact": "23/29"
+ },
+ "o2-misleading": {
+  "A0": {
+   "acc_onto": 92.78815196394076,
+   "acc_cot": 92.7237604636188,
+   "both_correct": 2879,
+   "onto_only": 3,
+   "cot_only": 1,
+   "both_wrong": 223,
+   "mcnemar_p": 0.625,
+   "delta": 0.0643915003219575,
+   "ci": [
+    -0.064,
+    0.19430051813471502
+   ],
+   "questions_with_exact_cot_list": 96.71603348358016,
+   "compile_status": {
+    "exact": 3004,
+    "missing": 102
+   },
+   "error_attribution": {
+    "CoT visual": 223,
+    "ONTO visual": 224,
+    "CoT logical": 3
+   },
+   "by_family": {
+    "F3": {
+     "n": 388,
+     "onto": 90.97938144329896,
+     "cot": 90.97938144329896
+    },
+    "F1": {
+     "n": 1169,
+     "onto": 95.03849443969204,
+     "cot": 94.86740804106074
+    },
+    "F2": {
+     "n": 666,
+     "onto": 91.89189189189189,
+     "cot": 91.89189189189189
+    },
+    "F4": {
+     "n": 883,
+     "onto": 91.2797281993205,
+     "cot": 91.2797281993205
+    }
+   }
+  },
+  "A4": {
+   "acc_onto": 92.91693496458467,
+   "acc_cot": 92.91693496458467,
+   "both_correct": 2882,
+   "onto_only": 4,
+   "cot_only": 4,
+   "both_wrong": 216,
+   "mcnemar_p": 1.0,
+   "delta": 0.0,
+   "ci": [
+    -0.1918787331194408,
+    0.19041725227063214
+   ],
+   "questions_with_exact_cot_list": 96.71603348358016,
+   "compile_status": {
+    "exact": 3004,
+    "missing": 102
+   },
+   "error_attribution": {
+    "CoT visual": 216,
+    "ONTO visual": 220,
+    "CoT logical": 4
+   },
+   "by_family": {
+    "F3": {
+     "n": 388,
+     "onto": 89.69072164948453,
+     "cot": 89.69072164948453
+    },
+    "F1": {
+     "n": 1169,
+     "onto": 95.55175363558597,
+     "cot": 95.55175363558597
+    },
+    "F2": {
+     "n": 666,
+     "onto": 91.14114114114115,
+     "cot": 91.14114114114115
+    },
+    "F4": {
+     "n": 883,
+     "onto": 92.18573046432616,
+     "cot": 92.18573046432616
+    }
+   }
+  },
+  "category_exact": "28/29"
+ }
+}

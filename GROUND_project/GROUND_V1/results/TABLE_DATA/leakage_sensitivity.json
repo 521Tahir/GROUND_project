@@ -1,0 +1,162 @@
+{
+ "o1": {
+  "n_all": 3271,
+  "n_clean": 2954,
+  "A0 max score (original)": {
+   "all": 94.99,
+   "clean": 95.19
+  },
+  "A1 max calibrated p": {
+   "all": 96.0,
+   "clean": 96.17
+  },
+  "A2 noisy-OR calibrated": {
+   "all": 95.35,
+   "clean": 95.43
+  },
+  "A4 max two-source p": {
+   "all": 95.93,
+   "clean": 96.07
+  },
+  "plain-Qwen max margin": {
+   "all": 94.89,
+   "clean": 95.13
+  },
+  "B2-32B-CoT + A0 evidence": {
+   "all": 94.8,
+   "clean": 94.99
+  },
+  "B2-32B-CoT + A1 evidence": {
+   "all": 95.69,
+   "clean": 95.8
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "all": 95.75,
+   "clean": 95.87
+  },
+  "A3 set-size-aware threshold": {
+   "all": 95.05,
+   "clean": 95.23
+  }
+ },
+ "o2": {
+  "n_all": 3106,
+  "n_clean": 2812,
+  "A0 max score (original)": {
+   "all": 92.79,
+   "clean": 93.35
+  },
+  "A1 max calibrated p": {
+   "all": 92.98,
+   "clean": 93.42
+  },
+  "A2 noisy-OR calibrated": {
+   "all": 92.79,
+   "clean": 93.28
+  },
+  "A4 max two-source p": {
+   "all": 92.92,
+   "clean": 93.49
+  },
+  "plain-Qwen max margin": {
+   "all": 92.4,
+   "clean": 92.82
+  },
+  "B2-32B-CoT + A0 evidence": {
+   "all": 92.66,
+   "clean": 93.21
+  },
+  "B2-32B-CoT + A1 evidence": {
+   "all": 92.85,
+   "clean": 93.28
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "all": 92.82,
+   "clean": 93.39
+  },
+  "A3 set-size-aware threshold": {
+   "all": 92.85,
+   "clean": 93.28
+  }
+ },
+ "WordNet": {
+  "n_all": 3121,
+  "n_clean": 2823,
+  "A0 max score (original)": {
+   "all": 94.17,
+   "clean": 94.54
+  },
+  "A1 max calibrated p": {
+   "all": 95.07,
+   "clean": 95.32
+  },
+  "A2 noisy-OR calibrated": {
+   "all": 95.32,
+   "clean": 95.61
+  },
+  "A4 max two-source p": {
+   "all": 95.51,
+   "clean": 95.71
+  },
+  "plain-Qwen max margin": {
+   "all": 93.98,
+   "clean": 94.23
+  },
+  "B2-32B-CoT + A0 evidence": {
+   "all": 93.75,
+   "clean": 94.16
+  },
+  "B2-32B-CoT + A1 evidence": {
+   "all": 94.55,
+   "clean": 94.9
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "all": 95.16,
+   "clean": 95.39
+  },
+  "A3 set-size-aware threshold": {
+   "all": 94.04,
+   "clean": 94.4
+  }
+ },
+ "OpenImages": {
+  "n_all": 1538,
+  "n_clean": 1382,
+  "A0 max score (original)": {
+   "all": 94.34,
+   "clean": 94.14
+  },
+  "A1 max calibrated p": {
+   "all": 95.12,
+   "clean": 94.93
+  },
+  "A2 noisy-OR calibrated": {
+   "all": 94.99,
+   "clean": 94.79
+  },
+  "A4 max two-source p": {
+   "all": 95.84,
+   "clean": 95.8
+  },
+  "plain-Qwen max margin": {
+   "all": 94.73,
+   "clean": 94.5
+  },
+  "B2-32B-CoT + A0 evidence": {
+   "all": 94.34,
+   "clean": 94.14
+  },
+  "B2-32B-CoT + A1 evidence": {
+   "all": 95.12,
+   "clean": 94.93
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "all": 95.84,
+   "clean": 95.8
+  },
+  "A3 set-size-aware threshold": {
+   "all": 94.08,
+   "clean": 93.92
+  }
+ }
+}

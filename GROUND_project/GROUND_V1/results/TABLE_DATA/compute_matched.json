@@ -1,0 +1,185 @@
+{
+ "o1": {
+  "GROUND-ONTO (A0)": {
+   "gpu_s_per_q": 1.0863366406049888,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 11.84s/image (66 leaves) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 95.75,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.24999999999999467,
+   "delta_ci": [
+    -1.0540184453227932,
+    1.518987341772152
+   ],
+   "mcnemar_p": 0.8450189828872681,
+   "onto_only": 14,
+   "method_only": 12
+  },
+  "GROUND-ONTO (A4)": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 13.13s/image (66 leaves + OWLv2 1.29s) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 96.0,
+   "acc_conflict": 93.75,
+   "n_conflict": 32
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "compile_s_per_category": null,
+   "cost_note": "evidence as GROUND-ONTO + one-off compile per category",
+   "n": 800,
+   "acc": 95.75,
+   "acc_conflict": 93.75,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.24999999999999467,
+   "delta_ci": [
+    -0.24752475247524752,
+    0.7633587786259542
+   ],
+   "mcnemar_p": 0.625,
+   "onto_only": 3,
+   "method_only": 1
+  },
+  "B1-c 7B (member list in context)": {
+   "gpu_s_per_q": 0.38803493978821685,
+   "cost_note": "prefix-shared, measured in COST_PER_QUESTION",
+   "n": 800,
+   "acc": 87.625,
+   "acc_conflict": 37.5,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 8.375,
+   "delta_ci": [
+    6.10207609621813,
+    10.773130544993663
+   ],
+   "mcnemar_p": 1.2402507363468661e-12,
+   "onto_only": 81,
+   "method_only": 14
+  }
+ },
+ "o1-misleading": {
+  "GROUND-ONTO (A0)": {
+   "gpu_s_per_q": 1.0863366406049888,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 11.84s/image (66 leaves) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 95.75,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.24999999999999467,
+   "delta_ci": [
+    -1.0540184453227932,
+    1.518987341772152
+   ],
+   "mcnemar_p": 0.8450189828872681,
+   "onto_only": 14,
+   "method_only": 12
+  },
+  "GROUND-ONTO (A4)": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 13.13s/image (66 leaves + OWLv2 1.29s) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 96.0,
+   "acc_conflict": 93.75,
+   "n_conflict": 32
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "compile_s_per_category": null,
+   "cost_note": "evidence as GROUND-ONTO + one-off compile per category",
+   "n": 800,
+   "acc": 95.25,
+   "acc_conflict": 93.75,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.7499999999999951,
+   "delta_ci": [
+    0.12330456226880394,
+    1.4981273408239701
+   ],
+   "mcnemar_p": 0.0703125,
+   "onto_only": 7,
+   "method_only": 1
+  },
+  "B1-c 7B (member list in context)": {
+   "gpu_s_per_q": 0.38803493978821685,
+   "cost_note": "prefix-shared, measured in COST_PER_QUESTION",
+   "n": 800,
+   "acc": 67.25,
+   "acc_conflict": 31.25,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 28.749999999999996,
+   "delta_ci": [
+    25.124984452736317,
+    32.30779054916986
+   ],
+   "mcnemar_p": 1.7679244843414286e-53,
+   "onto_only": 247,
+   "method_only": 17
+  }
+ },
+ "OpenImages": {
+  "GROUND-ONTO (A0)": {
+   "gpu_s_per_q": 2.035389428598306,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 11.42s/image (63 leaves) over 5.6 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 92.5,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 2.499999999999991,
+   "delta_ci": [
+    1.0869565217391304,
+    4.021521284247694
+   ],
+   "mcnemar_p": 0.00032491423189640045,
+   "onto_only": 25,
+   "method_only": 5
+  },
+  "GROUND-ONTO (A4)": {
+   "gpu_s_per_q": 2.2647619903668366,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 12.71s/image (63 leaves + OWLv2 1.29s) over 5.6 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 95.0,
+   "acc_conflict": null,
+   "n_conflict": 0
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "gpu_s_per_q": 2.2647619903668366,
+   "compile_s_per_category": null,
+   "cost_note": "evidence as GROUND-ONTO + one-off compile per category",
+   "n": 800,
+   "acc": 95.0,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 0.0,
+   "delta_ci": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0,
+   "onto_only": 0,
+   "method_only": 0
+  },
+  "B1-c 7B (member list in context)": {
+   "gpu_s_per_q": 0.38803493978821685,
+   "cost_note": "prefix-shared, measured in COST_PER_QUESTION",
+   "n": 800,
+   "acc": 90.875,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 4.125000000000001,
+   "delta_ci": [
+    1.9099427923953283,
+    6.405727480820472
+   ],
+   "mcnemar_p": 5.084767048790177e-05,
+   "onto_only": 49,
+   "method_only": 16
+  }
+ }
+}

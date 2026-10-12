@@ -1,0 +1,68 @@
+\section{\onto{}: Compile, then Verify}\label{sec:method}
+\onto{} has three stages (\cref{fig:method}): an image-free \emph{compiler}, a per-image \emph{leaf-evidence} stage whose output is cached, and a per-question \emph{decision}. Only the decision depends on both the ontology and the image, and it costs microseconds.
+
+\subsection{Validating compilation}
+The compiler (\cref{alg:compile}) computes $L_{\mathcal{T}}(Q)$ by memoised depth-first closure. It assigns every concept a status. \textsc{ok} means $L(Q)$ is exact. \textsc{partial} means some operand is neither a leaf nor defined, so $L(Q)$ is a lower bound. \textsc{invalid} covers a cycle, an edit that both adds and removes a leaf, an edit operand outside $\mathcal{V}$, or an operator outside $\mathcal{F}$; no answer is produced and the reason is returned. Invalidity propagates to every concept that depends on an invalid one.
+
+\begin{algorithm}[t]\small
+\caption{Validating compilation for fragment $\mathcal{F}$}\label{alg:compile}
+\begin{algorithmic}[1]
+\Function{Compile}{$Q$}
+\If{$Q\in\mathcal{V}$} \Return (\textsc{ok}, $\{Q\}$) \EndIf
+\If{$Q\notin\mathcal{N}_u$} \Return (\textsc{partial}, $\emptyset$, missing $=\{Q\}$) \EndIf
+\If{$Q$ on the DFS stack} \Return \textsc{invalid}(cycle) \EndIf
+\If{an operator $\notin\{\sqcup,\mathrm{add},\mathrm{remove}\}$ or $A\cap R\neq\emptyset$ or $A\cup R\not\subseteq\mathcal{V}$} \Return \textsc{invalid} \EndIf
+\State $L\gets\bigcup_{i}$\Call{Compile}{$C_i$}.leaves;\quad propagate \textsc{partial}/\textsc{invalid}
+\State \Return (status, $(L\setminus R)\cup A$)\Comment{memoised}
+\EndFunction
+\end{algorithmic}\end{algorithm}
+
+\subsection{Leaf evidence, computed once per image}
+For each needed leaf $c$, \onto{} reuses one image prefill. It computes the MLLM margin $m(c\mid I)=\log\sum_{w\in\mathcal{W}_{\text{yes}}}e^{\ell_w}-\log\sum_{w\in\mathcal{W}_{\text{no}}}e^{\ell_w}$ for ``Is there a $c$ in the image?'' on the frozen Qwen2.5-VL-7B \citep{bai2025qwen25vl}. The original rule (A0) fuses it with the \ours{} region-lens evidence $\hat e(c\mid I)$ as $s=a\,m+b\,\hat e+c_0$, using the deployed claim-fusion coefficients. V1 adds a second, independent source, the OWLv2 \citep{minderer2023owlv2} box score $d(c\mid I)$. Evidence is indexed by (image, leaf) and is reused by every ontology and question.
+
+\subsection{Calibrated aggregation (selected on DEV)}
+A0 answers $\ind[\max_{c\in L(Q)}s(c)>\tau]$. In V1 each leaf gets a calibrated probability $p(c)=\sigma\big(w_c^\top[s(c),d(c),1]\big)$. A pooled logistic model is fitted on the 12{,}000 DEV (image, leaf) labels. Each leaf then gets an offset on the pooled logit with an $L_2$ penalty (shrinkage); leaves with fewer than three DEV positives use the pooled model. We compared five aggregations on DEV only: A0; A1, per-leaf Platt scaling of $s$; A2, noisy-OR of A1 probabilities; A3, a set-size-aware threshold $\tau_0+\beta\log k$; and A4, the two-source calibrated maximum. The selection rule, highest mean DEV accuracy over o1, o2 and WordNet, chose A4. It is fixed for all TEST results, including the Open Images split, which was built after selection. The noisy-OR was not selected, and it should not be. Leaf false positives within an image are over-dispersed relative to independence (variance ratio \aDispersion{} on o1), so independence-based aggregation is mis-specified.
+
+\subsection{Three-valued, sequential decision}
+Leaves of $L(Q)$ are visited in decreasing DEV prevalence. The answer is YES at the first leaf with $p(c)>\tau$, with $c$ returned as the witness. The answer is NO only if $Q$ is \textsc{ok} and every leaf of $L(Q)$ was scored and is $\le\tau$. Otherwise it is UNKNOWN. An optional DEV-chosen band $[\tau-\delta,\tau+\delta]$ turns close calls into abstentions; we report its full risk--coverage curve rather than a single chosen point.
+
+\subsection{Properties}
+All statements concern $\mathcal{F}$. (U) marks unconditional statements; (C) marks statements conditional on leaf decisions or coverage.
+
+\begin{proposition}[Exact compilation, U]\label{prop:exact}
+For acyclic $\mathcal{T}_u\in\mathcal{F}$, \cref{alg:compile} returns $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\models c\sqsubseteq Q\}$ for every \textsc{ok} concept.
+\end{proposition}
+\emph{Proof.} Induction on definitional depth. Depth 0: a leaf entails only itself among leaves, since leaves are distinct atomic names and $\mathcal{F}$ has no leaf--leaf axioms. Union: $c\sqsubseteq C_1\sqcup\dots\sqcup C_n$ holds in every model iff $c\sqsubseteq C_i$ for some $i$, because $c$ is atomic and unconstrained; the induction hypothesis gives $L(C_i)$. Edits restrict the extension over $\mathcal{V}$ by set difference and union, which is exactly the update in line 7. Acyclicity guarantees termination, and memoisation does not change values. $\square$
+
+\begin{proposition}[Conformance given leaf decisions, C]\label{prop:conform}
+With $\hat y_c=\ind[p(c)>\tau]$, the YES/NO output equals \cref{eq:gold} with $\hat y$ in place of $z$. If $\hat y_c=z(c,I)$ for all $c\in L(Q)$ and \cref{ass:validity} holds, the output equals $y_{\mathcal{T}}(Q,I)$. Every error is therefore a leaf-decision error on some $c\in L(Q)$.
+\end{proposition}
+\emph{Proof.} Immediate from \cref{prop:exact} and the definition of the decision. $\square$
+
+\begin{proposition}[Renaming invariance, U]\label{prop:rename}
+For every bijection $\pi$ on $\mathcal{N}_u$ applied consistently, $L_{\pi(\mathcal{T})}(\pi(Q))=L_{\mathcal{T}}(Q)$. Hence \onto{}'s answer is identical for every image and every evidence source.
+\end{proposition}
+\emph{Proof.} Compilation depends only on the definitional graph, and $\pi$ is a graph isomorphism that fixes $\mathcal{V}$. $\square$
+
+\begin{proposition}[Monotonicity, U]\label{prop:mono}
+Increasing a leaf probability, or adding a member to $L(Q)$, can change the answer only from NO to YES.
+\end{proposition}
+
+\begin{proposition}[Safe sequential evaluation, U]\label{prop:seq}
+For every visiting order, the sequential rule returns the same YES/NO answer as the exhaustive maximum, using $\min(k, j^\ast)$ leaf evaluations, where $j^\ast$ is the position of the first certified positive.
+\end{proposition}
+\emph{Proof.} If some leaf exceeds $\tau$, the maximum does too, and the sequence stops at the first such leaf with YES. Otherwise every leaf is visited and both rules answer NO. $\square$
+
+\begin{proposition}[Set-size false positives, U]\label{prop:fp}
+For a truly negative query with per-leaf false-positive probabilities $q_c$, $\max_c q_c\le\Pr[\text{YES}]\le\sum_{c\in L(Q)}q_c$. Independence is not required.
+\end{proposition}
+\emph{Proof.} Fréchet and Boole inequalities. $\square$ Calibration lowers $q_c$ and hence the bound. Large unions inflate false positives regardless of calibration, which \cref{sec:robustness} measures.
+
+\begin{proposition}[Necessity of UNKNOWN, C]\label{prop:unknown}
+If some $c\in L(Q)$ has no evidence, or $Q$ is \textsc{partial}, and every scored leaf is $\le\tau$, then both $y_{\mathcal{T}}=0$ and $y_{\mathcal{T}}=1$ are consistent with the observations. Any deterministic YES/NO answer can then be wrong.
+\end{proposition}
+\emph{Proof.} Construct two worlds that agree on every scored leaf and differ only in $z$ of the unscored leaf. $\square$
+
+\paragraph{What is not claimed.} No distribution-free accuracy or calibration guarantee is claimed. \Cref{prop:conform} transfers leaf accuracy to answers; it does not supply leaf accuracy. The abstention band is chosen on DEV, and its TEST risk is an empirical estimate. Nothing extends beyond $\mathcal{F}$.
+
+\paragraph{Complexity.} Compilation is $O(|\mathcal{T}_u|+\sum|\text{operands}|)$. It takes \kSymUs\,$\mu$s per category in our implementation, and an edit recompiles only the edited concept and its dependants. Evidence costs one prefill plus one cached-prefix forward per needed leaf, per image, independent of the number of ontologies. A decision takes \kDecUs\,$\mu$s.

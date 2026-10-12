@@ -1,0 +1,58 @@
+{
+ "para": {
+  "GROUND-ONTO (A4)": {
+   "acc_orig": 95.9339651482727,
+   "acc_style_orig_tau": 95.9339651482727,
+   "acc_style_own_tau": 95.9339651482727,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ],
+   "note": "input is the structured T-Box; the rule text is not an input (invariance by construction, not measured)"
+  }
+ },
+ "shuf": {
+  "GROUND-ONTO (A4)": {
+   "acc_orig": 95.9339651482727,
+   "acc_style_orig_tau": 95.9339651482727,
+   "acc_style_own_tau": 95.9339651482727,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ],
+   "note": "input is the structured T-Box; the rule text is not an input (invariance by construction, not measured)"
+  }
+ },
+ "verbose": {
+  "GROUND-ONTO (A4)": {
+   "acc_orig": 95.9339651482727,
+   "acc_style_orig_tau": 95.9339651482727,
+   "acc_style_own_tau": 95.9339651482727,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ],
+   "note": "input is the structured T-Box; the rule text is not an input (invariance by construction, not measured)"
+  }
+ },
+ "neg": {
+  "GROUND-ONTO (A4)": {
+   "acc_orig": 95.9339651482727,
+   "acc_style_orig_tau": 95.9339651482727,
+   "acc_style_own_tau": 95.9339651482727,
+   "NI": 100.0,
+   "delta_err": 0.0,
+   "delta_err_ci": [
+    0.0,
+    0.0
+   ],
+   "note": "input is the structured T-Box; the rule text is not an input (invariance by construction, not measured)"
+  }
+ }
+}

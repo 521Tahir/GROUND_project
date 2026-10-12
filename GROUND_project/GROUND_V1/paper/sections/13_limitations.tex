@@ -1,0 +1,14 @@
+\section{Limitations}\label{sec:limitations}
+\begin{itemize}
+\item \textbf{No user-authored ontologies.} The COCO ontologies come from one generator. WordNet and Open Images are real hierarchies, but their query sets and edits are ours. No ontology was written by an independent user, and we ran no user study. Generalisation to naturalistic ontologies, with their errors and ambiguities, is untested.
+\item \textbf{Restricted fragment.} Only unions, inclusions and membership edits over groundable leaves are supported. Attributes, relations, counting, conjunction of non-leaf concepts and general negation are rejected, not handled. Compiling such definitions is not a matter of closure and would require visual predicates we do not evaluate.
+\item \textbf{Accuracy is not where \onto{} wins.} A 32B chain-of-thought compiler with the same evidence is tied on o1, o2 and Open Images, and trails by less than one point elsewhere. We do not claim an accuracy advantage over strong prompted compilers.
+\item \textbf{Cost for a single ontology.} With one ontology and few questions per image, in-context answering is cheaper (\cref{sec:efficiency}).
+\item \textbf{Vocabulary and labels.} Evidence exists only for leaves in $\mathcal{V}$ (80 COCO or 866 LVIS classes). COCO and LVIS annotation errors affect all methods alike and were not corrected. LVIS labels are federated, so its WordNet column is a recall.
+\item \textbf{Evaluation choices.} 32B models run in 4-bit quantisation. Direct-CoT and VL-32B rows use an 800-question pre-registered subset. Thresholded methods benefit from DEV calibration while direct CoT does not. Evidence-checkpoint SDs reflect prefill differences, not training variance.
+\item \textbf{Post-hoc findings.} The 32B and chain-of-thought baselines, the corrected misleading-name variant and the parser fix were introduced after \onto{}'s results had been seen. Every change strengthened a baseline, and all are disclosed.
+\item \textbf{Possible pre-training overlap.} COCO images may be in the backbones' pre-training data. This cannot be verified and affects all methods that share a backbone equally. \lOkvqa{} images also overlap OK-VQA training data (\cref{tab:leakage}).
+\item \textbf{The trained \ours{} MLLM} does not lead CHAIR, AMBER or MMHal-Bench (\cref{sec:ground_mllm}), and its modules are not needed for the \bench{} results.
+\end{itemize}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{leakage}}
+\caption{Leakage sensitivity: TEST accuracy on all questions and after removing the \lOkvqa{} images that are byte-identical to OK-VQA training images. Thresholds are unchanged.}\label{tab:leakage}\end{table}

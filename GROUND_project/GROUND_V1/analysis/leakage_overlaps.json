@@ -1,0 +1,15 @@
+{
+ "ontocontrol_images": 450,
+ "dev": 150,
+ "test": 300,
+ "dev_test_overlap": 0,
+ "region_router_train_images": 76733,
+ "overlap_with_router_train": 0,
+ "inside_router_heldout_dev": 450,
+ "overlap_HuggingFaceM4/A-OKVQA": null,
+ "overlap_Multimodal-Fatima/OK-VQA_train": null,
+ "byte_overlap_HuggingFaceM4/A-OKVQA": 0,
+ "n_images_HuggingFaceM4/A-OKVQA": 16539,
+ "byte_overlap_Multimodal-Fatima/OK-VQA_train": 41,
+ "n_images_Multimodal-Fatima/OK-VQA_train": 8998
+}
