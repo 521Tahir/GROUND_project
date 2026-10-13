@@ -7,6 +7,7 @@
 \item An evaluation with ontologies written by real users requires human participants and was not run. We never describe any ontology here as user-authored.
 \end{itemize}
 \item \textbf{Real version history provides no groundable edits.} The three official taxonomy versions are identical on the subtrees that map to COCO. Ontology change is therefore studied with seeded edit streams, which are controlled but synthetic.
+\item \textbf{Formal ontologies only.} \ontovv{} assumes the ontology is given in the supported formal fragment. Turning natural-language definitions, such as a store policy or a category description, into that fragment is the hard language problem, and we do not address it. In that setting an LLM translator would reintroduce exactly the compilation errors measured for the B2 compilers.
 \item \textbf{Restricted fragment.}
 \begin{itemize}
 \item Object concepts support unions and membership edits over groundable leaves.
