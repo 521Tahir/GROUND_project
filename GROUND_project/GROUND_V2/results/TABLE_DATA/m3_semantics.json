@@ -1,0 +1,134 @@
+{
+ "o1-Bool": {
+  "n_test": 1974,
+  "tau_fuzzy": 0.2765,
+  "tau_leaf_crisp": 0.3699,
+  "fuzzy": {
+   "acc": 94.32624113475178,
+   "fpr": 4.356636271529888,
+   "fnr": 6.990881458966565
+  },
+  "crisp": {
+   "acc": 92.5531914893617,
+   "fpr": 2.634245187436677,
+   "fnr": 12.25937183383992
+  },
+  "disagreements": 69,
+  "dis_fuzzy_right": 52,
+  "dis_crisp_right": 17,
+  "by_family": {
+   "SC": {
+    "n": 681,
+    "fuzzy": 94.7136563876652,
+    "crisp": 92.2173274596182
+   },
+   "SN": {
+    "n": 835,
+    "fuzzy": 93.89221556886228,
+    "crisp": 92.45508982035928
+   },
+   "SX": {
+    "n": 458,
+    "fuzzy": 94.54148471615721,
+    "crisp": 93.23144104803494
+   }
+  },
+  "fuzzy_equals_kleene_band_accept_TU": "1974/1974",
+  "v2_banded": {
+   "acc": 93.97163120567376,
+   "fpr": 3.850050658561297,
+   "fnr": 8.206686930091186,
+   "lo": 0.2923,
+   "hi": 0.5,
+   "u_policy": "YES",
+   "coverage_determinate": 95.13677811550151,
+   "acc_determinate": 94.62193823216187,
+   "by_family": {
+    "SC": 94.56681350954479,
+    "SN": 93.2934131736527,
+    "SX": 94.32314410480349
+   },
+   "missing_same_semantics": {
+    "0.0": {
+     "coverage": 95.13677811550151,
+     "acc_determinate": 94.62193823216187,
+     "false_no": 4.103343465045593,
+     "false_yes": 1.0131712259371835
+    },
+    "0.1": {
+     "coverage": 55.81560283687943,
+     "acc_determinate": 94.64478652347019,
+     "false_no": 2.2441742654508614,
+     "false_yes": 0.7142857142857143
+    },
+    "0.2": {
+     "coverage": 32.370820668693014,
+     "acc_determinate": 94.45878677807976,
+     "false_no": 1.266464032421479,
+     "false_yes": 0.47112462006079026
+    },
+    "0.3": {
+     "coverage": 20.187436676798377,
+     "acc_determinate": 93.04723956775096,
+     "false_no": 1.0081053698074975,
+     "false_yes": 0.26849037487335364
+    }
+   }
+  },
+  "sweep": {
+   "0.2": 93.00911854103343,
+   "0.3": 92.95845997973657,
+   "0.4": 92.65450861195542,
+   "0.5": 91.7933130699088,
+   "0.6": 90.17223910840933,
+   "0.7": 89.61499493414387
+  },
+  "fp_total": 26,
+  "fp_caused_by_negated_false_negative": 3,
+  "missing_same_semantics": {
+   "0.0": {
+    "coverage": 100.0,
+    "acc_answered": 92.5531914893617,
+    "false_no": 6.12968591691996,
+    "false_yes": 1.3171225937183384
+   },
+   "0.1": {
+    "coverage": 58.95136778115502,
+    "acc_answered": 92.8724410250621,
+    "false_no": 3.1914893617021276,
+    "false_yes": 0.9574468085106383
+   },
+   "0.2": {
+    "coverage": 34.66565349544073,
+    "acc_answered": 92.62438830892617,
+    "false_no": 1.833839918946302,
+    "false_yes": 0.6484295845997974
+   },
+   "0.3": {
+    "coverage": 21.98581560283688,
+    "acc_answered": 90.89335040605803,
+    "false_no": 1.4741641337386018,
+    "false_yes": 0.39007092198581556
+   }
+  },
+  "sequential_equals_exhaustive": "1974/1974"
+ },
+ "flat_equivalence": {
+  "o1": {
+   "identical_to_A4": "3271/3271",
+   "compiled_equals_v1_members": true
+  },
+  "o2": {
+   "identical_to_A4": "3106/3106",
+   "compiled_equals_v1_members": true
+  },
+  "WordNet": {
+   "identical_to_A4": "3121/3121",
+   "compiled_equals_v1_members": true
+  },
+  "OpenImages": {
+   "identical_to_A4": "1538/1538",
+   "compiled_equals_v1_members": true
+  }
+ }
+}
