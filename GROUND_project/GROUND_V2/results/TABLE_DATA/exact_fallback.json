@@ -1,0 +1,14 @@
+{
+ "o1-Bool": {
+  "n": 1974,
+  "non_unate_questions": 313,
+  "fallback_to_kleene": 0,
+  "exact_differs_from_kleene": 1
+ },
+ "Bool-V2": {
+  "n": 2688,
+  "non_unate_questions": 922,
+  "fallback_to_kleene": 0,
+  "exact_differs_from_kleene": 3
+ }
+}

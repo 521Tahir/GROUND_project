@@ -11,12 +11,12 @@
 \begin{itemize}
 \item In-context answering lags far behind: B1-c, with the compiled definition, reaches \hBoolVTwoBonecAcc\% (H1, Holm $p=\pHoneBool$).
 \item Direct chain-of-thought reaches \hBoolVTwoDcAcc\%.
-\item Compilers must write a formula. Only \hBoolVTwoCotCorrect{} formulas from the 32B chain-of-thought compiler are exactly correct. With \ontovv{}'s evidence and semantics it reaches \hBoolVTwoCotAcc\%, and \ontovv{} leads by $\hBoolVTwoCotD$ points, two-way interval $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$ (H2, $p=\pHtwoBool$). The advantage is small but consistent.
+\item Compilers must write a formula. Only \hBoolVTwoCotCorrect{} formulas from the 32B chain-of-thought compiler are exactly correct. With \ontovv{}'s evidence and semantics it reaches \hBoolVTwoCotAcc\%, and \ontovv{} leads by $\hBoolVTwoCotD$ points, but under the pre-registered two-way test this is not significant (interval $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$, Holm $p=\pHtwoBool$). The pre-registered formula-correctness test does hold: \hFormVtwo{} against \hFormCot{} correct TEST formulas ($p=\pHtwoBoolForm$).
 \end{itemize}
 
 \paragraph{An independently authored taxonomy (closed reading).} On Retail, \ontovv{} reaches \hRetailVtwoAcc\%, against \hRetailBonecAcc\% for B1-c.
 \begin{itemize}
-\item \ontovv{}'s lead over B1-c, $\hRetailBonecD$ points, holds when images are resampled ($p=\pHoneRetail$), but its interval includes zero once the \mRetailNCat{} categories are resampled too.
+\item \ontovv{}'s lead over B1-c ($\hRetailBonecD$ points) is not significant after Holm correction (H1, $p=\pHoneRetail$), and its interval includes zero once the \mRetailNCat{} categories are resampled.
 \item The 32B chain-of-thought compiler compiles every category exactly and gives identical answers, which is equivalence within the pre-stated $\pm1$ point (H2).
 \item A 32B compiler \emph{without} chain-of-thought is more accurate ($\hRetailBigD$). It compiles one category differently from the taxonomy's own definition, and we report this as a loss.
 \item CHiLS-style name expansion reaches \hRetailChNameAcc\%: product names do not tell a model which objects count.

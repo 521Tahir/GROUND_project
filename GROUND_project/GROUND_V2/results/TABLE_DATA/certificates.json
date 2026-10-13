@@ -12,11 +12,13 @@
   "tamper_decision_applicable": 1878,
   "tamper_ontology_detected": 1974,
   "tamper_ontology_applicable": 1974,
+  "tamper_score_detected": 1878,
+  "tamper_score_applicable": 1878,
   "verified_pct": 100.0,
   "mean_witness": 6.8083067092651754,
   "max_witness": 19,
   "mean_formula_leaves": 18.083599574014908,
-  "ms_per_cert_mean": 34.333028125726706
+  "ms_per_cert_mean": 32.06428946309611
  },
  "Retail-CLOSED": {
   "n": 1224,
@@ -31,11 +33,13 @@
   "tamper_decision_applicable": 1157,
   "tamper_ontology_detected": 1028,
   "tamper_ontology_applicable": 1028,
+  "tamper_score_detected": 1157,
+  "tamper_score_applicable": 1157,
   "verified_pct": 100.0,
   "mean_witness": 2.3120138288677614,
   "max_witness": 9,
   "mean_formula_leaves": 3.777009507346586,
-  "ms_per_cert_mean": 0.0922007988788358
+  "ms_per_cert_mean": 0.10096904588863254
  },
  "Retail-OPEN": {
   "n": 1224,
@@ -49,11 +53,13 @@
   "tamper_decision_applicable": 502,
   "tamper_ontology_detected": 1224,
   "tamper_ontology_applicable": 1224,
+  "tamper_score_detected": 502,
+  "tamper_score_applicable": 502,
   "verified_pct": 100.0,
   "mean_witness": 1.0,
   "max_witness": 1,
   "mean_formula_leaves": 4.376494023904383,
-  "ms_per_cert_mean": 0.12329906594994314
+  "ms_per_cert_mean": 0.13933669653222014
  },
  "Bool-V2": {
   "n": 2688,
@@ -68,10 +74,12 @@
   "tamper_decision_applicable": 2477,
   "tamper_ontology_detected": 2688,
   "tamper_ontology_applicable": 2688,
+  "tamper_score_detected": 2477,
+  "tamper_score_applicable": 2477,
   "verified_pct": 100.0,
   "mean_witness": 6.1578522406136456,
   "max_witness": 23,
   "mean_formula_leaves": 16.657246669358095,
-  "ms_per_cert_mean": 26.585704667186725
+  "ms_per_cert_mean": 26.109808200046594
  }
 }

@@ -198,6 +198,9 @@ mac("hOpenVtwoRecall", g(H3, "GROUND-ONTO V2 (open ontology, partial)", "yes_rec
 pre = g(h, "preregistered") or {}
 for k_, nm in (("H1 Retail-CLOSED: V2 > B1-c", "HoneRetail"), ("H1 Bool-V2: V2 > B1-c", "HoneBool"), ("H2 Bool-V2 accuracy: V2 > B2-32B-CoT (two-way)", "HtwoBool"), ("H2 Bool-V2 formula correctness: V2 > B2-32B-CoT (category bootstrap)", "HtwoBoolForm"), ("H3 Retail-OPEN: B1-c NO rate > V2", "Hthree")):
     mac(f"p{nm}", g(pre, "holm_p", k_), "{:.4f}"); mac(f"p{nm}Raw", g(pre, "raw_p", k_), "{:.4f}")
+_fc = g(h, "Bool-V2", "formula_correctness_test") or {}
+mac("hFormCot", f"{_fc['cot_correct']}/{_fc['n']}" if _fc else None, "{}"); mac("hFormVtwo", f"{_fc['v2_correct']}/{_fc['n']}" if _fc else None, "{}")
+mac("hBoolVTwoCotPtwo", g(h, "Bool-V2", "methods", "B2-32B-CoT + same evidence and rule", "p_twoway"), "{:.3f}")
 to = pre.get("H2_Retail_TOST") or {}
 mac("tostLo", (to.get("ci90_twoway") or [None])[0], "{:+.2f}"); mac("tostHi", (to.get("ci90_twoway") or [None, None])[1], "{:+.2f}")
 mac("tostEq", None if not to else ("equivalent" if to["equivalent"] else "not equivalent"), "{}"); mac("tostD", to.get("delta"), "{:+.2f}")
@@ -212,10 +215,10 @@ mac("efFallbackBool", g(ef, "o1-Bool", "fallback_to_kleene"), "{:d}"); mac("efFa
 mac("efDiffBool", g(ef, "o1-Bool", "exact_differs_from_kleene"), "{:d}"); mac("efDiffBoolV", g(ef, "Bool-V2", "exact_differs_from_kleene"), "{:d}")
 # ---------------- certificates ----------------
 ce = J("certificates") or {}
-lines = ["\\begin{tabular}{lrrrrrrr}\\toprule Benchmark & Questions & Verified & YES/NO/UNK & Witness (mean, max) & Formula leaves & UNK with 2 completions & Tamper detected \\\\ \\midrule"]
+lines = ["\\begin{tabular}{lrrrrrrr}\\toprule Benchmark & Questions & Verified & YES/NO/UNK & Witness (mean, max) & Formula leaves & UNK with 2 completions & Tamper detected (decision, score, ontology) \\\\ \\midrule"]
 for bm, r in ce.items():
     if not isinstance(r, dict): lines.append(f"{bm} & \\multicolumn{{7}}{{l}}{{pending}} \\\\"); continue
-    a = r["answers"]; td = f"{r['tamper_decision_detected']}/{r['tamper_decision_applicable']}, {r['tamper_ontology_detected']}/{r['tamper_ontology_applicable']}"
+    a = r["answers"]; td = f"{r['tamper_decision_detected']}/{r['tamper_decision_applicable']}, {r.get('tamper_score_detected', 'n/a')}/{r.get('tamper_score_applicable', 'n/a')}, {r['tamper_ontology_detected']}/{r['tamper_ontology_applicable']}"
     lines.append(f"{bm} & {r['n']} & {r['verified']} & {a.get('YES', 0)}/{a.get('NO', 0)}/{a.get('UNKNOWN', 0)} & {f(r['mean_witness'])}, {r['max_witness']} & {f(r['mean_formula_leaves'])} & {r['unknown_with_both']}/{a.get('UNKNOWN', 0)} & {td} \\\\")
 lines.append("\\bottomrule\\end{tabular}"); wtab("certificates", lines)
 cb = ce.get("o1-Bool (historical)", {}) if isinstance(ce.get("o1-Bool (historical)"), dict) else {}

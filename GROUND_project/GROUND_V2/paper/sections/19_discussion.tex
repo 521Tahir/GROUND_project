@@ -3,7 +3,7 @@
 
 The differences appear where definitions stop being flat lists.
 \begin{itemize}
-\item \emph{Boolean definitions.} In-context answering collapses, and even the 32B compiler writes an exactly correct formula for only \hBoolVTwoCotCorrect{} concepts. The interface that interprets the ontology itself keeps a small but consistent lead.
+\item \emph{Boolean definitions.} In-context answering collapses, and even the 32B compiler writes an exactly correct formula for only \hBoolVTwoCotCorrect{} concepts. The interface that interprets the ontology itself never writes a wrong formula, but its accuracy lead over that compiler is small and not statistically significant.
 \item \emph{Partial definitions.} Every forced-binary method answers NO where the ontology does not license it. The exact semantics never does.
 \item \emph{Renamed definitions.} Interfaces that read names change their answers under meaningless renamings (\cref{sec:robustness}). \ontovv{} cannot, by construction.
 \end{itemize}

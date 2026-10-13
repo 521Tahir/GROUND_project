@@ -3,8 +3,8 @@ Hallucination benchmarks for multimodal language models ask whether an answer is
 
 Eleven propositions, corrected to match the code and checked by property tests, show, among other things, that V1's fuzzy Boolean rule is a banded strong-Kleene rule inside the family the new semantics selects from. On a confirmatory evaluation frozen before any output was inspected, we use fresh images, an independently authored product taxonomy, and new Boolean concepts built from held-out templates.
 \begin{itemize}
-\item On Boolean definitions, \ontovv{} reaches \hBoolVTwoVtwoAcc\%, against \hBoolVTwoBonecAcc\% for the reasoner's compiled definition (a natural-language formula) given in context and \hBoolVTwoDcAcc\% for direct chain-of-thought. It also edges out a 32B chain-of-thought compiler that uses the same evidence (\hBoolVTwoCotAcc\%).
-\item On the taxonomy, that compiler gives identical answers, and \ontovv{}'s lead over in-context answering does not survive resampling categories.
+\item On Boolean definitions, \ontovv{} reaches \hBoolVTwoVtwoAcc\%, against \hBoolVTwoBonecAcc\% for the reasoner's compiled definition (a natural-language formula) given in context and \hBoolVTwoDcAcc\% for direct chain-of-thought. A 32B chain-of-thought compiler with the same evidence reaches \hBoolVTwoCotAcc\%: its formula is correct for only \hFormCot{} TEST concepts (\ontovv{}: \hFormVtwo{}), but the accuracy difference is not significant under the pre-registered test.
+\item On the taxonomy, that compiler gives identical answers, a 32B compiler without chain-of-thought is more accurate (by $\hRetailBigD$ points against \ontovv{}), and \ontovv{}'s lead over in-context answering is not significant.
 \item Under the taxonomy's open reading, \ontovv{} never answers an unjustified NO, whereas forced-binary methods do so on \hOpenNoMin--\hOpenNoMax\% of questions.
 \end{itemize}
 Every certificate verifies. Over 30-edit streams, an image needs at most \edMaxNew{} new evidence queries. We also report what does not improve: forced flat accuracy, single-ontology cost, and the trained \ours{} MLLM against the strongest decoding baselines.

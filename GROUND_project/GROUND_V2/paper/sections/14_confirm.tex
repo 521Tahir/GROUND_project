@@ -14,7 +14,7 @@ The analysis code and the hypotheses were committed before any model output on t
 \begin{itemize}
 \item \emph{In-context answering is less accurate.} B0 reaches \hRetailBzeroAcc\%, B1 \hRetailBoneAcc\% and B1-c \hRetailBonecAcc\%. The lead over B1-c is $\hRetailBonecD$ points, with 95\% intervals $[\hRetailBoneciLo,\hRetailBoneciHi]$ over images and $[\hRetailBonecLo,\hRetailBonecHi]$ over images and categories.
 \begin{itemize}
-\item The lead is significant when images are resampled (H1, Holm $p=\pHoneRetail$), but not once categories are resampled as well.
+\item The lead is not significant under the pre-registered test after Holm correction (H1, $p=\pHoneRetail$), and its interval includes zero once categories are resampled.
 \item With only \mRetailNCat{} categories, Retail cannot establish an advantage over in-context answering by itself.
 \end{itemize}
 \item \emph{CHiLS-style name expansion does much worse.} Name-only subclasses reach \hRetailChNameAcc\% (\hRetailChNameRwAcc\% with name reweighting), close to B0, so the product-category names do not reliably tell a model which objects count. With the compiled leaves, name reweighting lowers accuracy to \hRetailChHierRwAcc\%.
@@ -43,24 +43,33 @@ The analysis code and the hypotheses were committed before any model output on t
 \item \emph{In-context answering fails on Boolean definitions.} B0 reaches \hBoolVTwoBzeroAcc\%, B1 \hBoolVTwoBoneAcc\% and B1-c \hBoolVTwoBonecAcc\%. The lead over B1-c is $\hBoolVTwoBonecD$ points, two-way interval $[\hBoolVTwoBonecLo,\hBoolVTwoBonecHi]$ (H1, Holm $p=\pHoneBool$).
 \item \emph{Direct chain-of-thought falls short too.} It reaches \hBoolVTwoDcAcc\% on its subset, against \hBoolVTwoDcVtwo\% for \ontovv{}.
 \item \emph{Compilers write wrong formulas.} The compilers have to write a Boolean formula, and the number of exactly correct formulas among the 64 Bool-V2 concepts is \hBoolVTwoSevenCorrect{} (7B), \hBoolVTwoBigCorrect{} (32B) and \hBoolVTwoCotCorrect{} (32B with chain-of-thought). The 7B compiler often produces no parseable formula at all (\hBoolVTwoSevenParsed{} parsed).
-\item \emph{The strongest compiler trails narrowly.} With the same evidence and the exact value, B2-32B-CoT reaches \hBoolVTwoCotAcc\%. \ontovv{} leads by $\hBoolVTwoCotD$ points, with an image interval of $[\hBoolVTwoCotiLo,\hBoolVTwoCotiHi]$ and a two-way interval of $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$ (H2, Holm $p=\pHtwoBool$). The lower two-way bound sits at zero, so the advantage over the strongest compiler is real but small: it comes from the few concepts whose formula the compiler gets wrong.
+\item \emph{The strongest compiler trails narrowly.} With the same evidence and the exact value, B2-32B-CoT reaches \hBoolVTwoCotAcc\%. \ontovv{} leads by $\hBoolVTwoCotD$ points, with an image interval of $[\hBoolVTwoCotiLo,\hBoolVTwoCotiHi]$ and a two-way interval of $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$ (H2). Under the pre-registered two-way test this difference is \emph{not} significant (Holm $p=\pHtwoBool$). The compiler's formula errors are real but affect too few questions to separate the two methods reliably.
 \item \emph{UNKNOWN.} \hBoolVTwoDet\% of answers are determinate, with \hBoolVTwoDetAcc\% accuracy on them.
 \end{itemize}
 
 \begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_confirm.pdf}
 \caption{Confirmatory comparisons on fresh TEST: \ontovv{} minus each method, with intervals over images (thick) and over images $\times$ categories (thin). Right of zero favours \ontovv{}.}\label{fig:confirm}\end{figure*}
 \subsection{Pre-registered hypotheses}
-All pre-registered tests survive Holm correction across H1--H3.
+The H2 tests below are computed exactly as pre-registered; the first analysis had used an image-only bootstrap, which is corrected here. With Holm correction over the family:
 \begin{itemize}
-\item \textbf{H1} (\ontovv{} better than B1-c): Retail, Holm $p=\pHoneRetail$, but only under the image-clustered test; Bool-V2, $p=\pHoneBool$.
-\item \textbf{H2}: on Retail, equivalence with the strongest compiler within $\pm1$ point (90\% two-way interval $[\tostLo,\tostHi]$, \tostEq); on Bool-V2, superiority, $p=\pHtwoBool$.
-\item \textbf{H3} (no unjustified NO): $p=\pHthree$.
+\item \textbf{Hold.}
+\begin{itemize}
+\item H1 on Bool-V2 ($p=\pHoneBool$);
+\item H2 formula correctness on Bool-V2: \ontovv{}'s compiled formula is correct for \hFormVtwo{} TEST concepts, against \hFormCot{} for the 32B chain-of-thought compiler ($p=\pHtwoBoolForm$);
+\item H3 ($p=\pHthree$), which holds by construction.
 \end{itemize}
-The Retail H1 result is the weakest. A second Retail-like taxonomy would be needed to settle it.
+\item \textbf{Fail.}
+\begin{itemize}
+\item H1 on Retail ($p=\pHoneRetail$);
+\item H2 accuracy on Bool-V2 against the 32B chain-of-thought compiler ($p=\pHtwoBool$; two-way interval $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$).
+\end{itemize}
+\item \textbf{Equivalence.} H2 on Retail holds within $\pm1$ point (90\% interval $[\tostLo,\tostHi]$), but this is nearly by construction: once the compiler reproduces the definitions, the two pipelines compute the same thing.
+\end{itemize}
+In short, \ontovv{} is clearly better than answering in context on Boolean definitions. It is \emph{not} shown to be more accurate than the strongest compiler given the same evidence; its demonstrated advantage over that compiler is formula correctness, (\hFormVtwo{} against \hFormCot{}), and not accuracy.
 
 \subsection{Certificates at scale}\label{sec:certs_res}
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{tables/v2/certificates}}
-\caption{Certificates produced for every TEST question and checked by the independent verifier. Witness: number of certified leaf decisions in a YES/NO certificate, against the number of leaves in the compiled formula. Tamper: (i) one certified leaf decision flipped in the decision store; (ii) the queried concept's definition altered. Both are detected by construction (decision check and ontology hash); the column confirms that the implementation does what \cref{prop:cert} states.}\label{tab:certs}\end{table*}
+\caption{Certificates produced for every TEST question and checked by the independent verifier. Witness: number of certified leaf decisions in a YES/NO certificate, against the number of leaves in the compiled formula. Tamper: (i) one certified leaf decision flipped in the decision store; (ii) the evidence store's score for one certified leaf moved into the band, so the recorded decision no longer follows; (iii) the queried concept's definition altered. All three are detected by construction (decision check, score-band check, ontology hash); the column confirms that the implementation does what \cref{prop:cert} states.}\label{tab:certs}\end{table*}
 Every certificate produced was accepted by the verifier, which re-derives the formula from the raw definitions without the compiler (\ceAllVer{} of \ceAllN{}).
 \begin{itemize}
 \item \emph{YES/NO certificates.} A YES/NO certificate names on average \ceBoolWit{} of the formula's \ceBoolLeaves{} leaves on o1-Bool, and \ceBoolVWit{} of \ceBoolVLeaves{} on Bool-V2. A reader therefore checks a handful of decisions, not the whole formula.

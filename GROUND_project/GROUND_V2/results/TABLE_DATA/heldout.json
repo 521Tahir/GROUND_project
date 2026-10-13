@@ -34,17 +34,38 @@
    "B2-7B": {
     "correct": 16,
     "n": 25,
-    "parsed": 25
+    "parsed": 25,
+    "test_correct": 16,
+    "test_n": 25,
+    "_wrong_test_concepts": [
+     "Apparel & Accessories",
+     "Electronics",
+     "Electronics Accessories",
+     "Food Items",
+     "Food, Beverages & Tobacco",
+     "Furniture",
+     "Home & Garden",
+     "Sporting Goods",
+     "Tableware"
+    ]
    },
    "B2-32B": {
     "correct": 24,
     "n": 25,
-    "parsed": 25
+    "parsed": 25,
+    "test_correct": 24,
+    "test_n": 25,
+    "_wrong_test_concepts": [
+     "Apparel & Accessories"
+    ]
    },
    "B2-32B-CoT": {
     "correct": 25,
     "n": 25,
-    "parsed": 25
+    "parsed": 25,
+    "test_correct": 25,
+    "test_n": 25,
+    "_wrong_test_concepts": []
    }
   },
   "chils_exact_sets": "9/25",
@@ -86,6 +107,7 @@
      0.0
     ],
     "p_img": 0.7296,
+    "p_twoway": 1.0,
     "mcnemar": 1.0,
     "discordant": [
      0,
@@ -113,6 +135,7 @@
      10.57878985509199
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0028,
     "mcnemar": 3.0524644530566323e-10,
     "discordant": [
      122,
@@ -140,6 +163,7 @@
      5.276415056814415
     ],
     "p_img": 0.0414,
+    "p_twoway": 0.253,
     "mcnemar": 0.019879103738233976,
     "discordant": [
      71,
@@ -167,6 +191,7 @@
      4.753363228699552
     ],
     "p_img": 0.048,
+    "p_twoway": 0.2392,
     "mcnemar": 0.02364563574976815,
     "discordant": [
      64,
@@ -194,6 +219,7 @@
      1.8573666269510853
     ],
     "p_img": 0.1686,
+    "p_twoway": 0.4718,
     "mcnemar": 0.2295229434967041,
     "discordant": [
      16,
@@ -221,6 +247,7 @@
      -0.08740495978715884
     ],
     "p_img": 0.0082,
+    "p_twoway": 0.0838,
     "mcnemar": 0.003326892852783203,
     "discordant": [
      7,
@@ -248,6 +275,7 @@
      0.0
     ],
     "p_img": 1.0,
+    "p_twoway": 1.0,
     "mcnemar": 1.0,
     "discordant": [
      0,
@@ -275,6 +303,7 @@
      10.028230159837968
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0024,
     "mcnemar": 5.3144029909432085e-12,
     "discordant": [
      95,
@@ -302,6 +331,7 @@
      8.584686774941995
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0136,
     "mcnemar": 1.0871035241382739e-07,
     "discordant": [
      94,
@@ -329,6 +359,7 @@
      0.0
     ],
     "p_img": 0.7296,
+    "p_twoway": 1.0,
     "mcnemar": 1.0,
     "discordant": [
      0,
@@ -356,6 +387,7 @@
      3.755976125620203
     ],
     "p_img": 0.2106,
+    "p_twoway": 0.5218,
     "mcnemar": 0.1654279417242567,
     "discordant": [
      44,
@@ -513,6 +545,30 @@
      54.01648611912019
     ],
     "p_img": 0.0001
+   },
+   "B1-c (compiled definition in context) (NO read as UNKNOWN; reference)": {
+    "unjustified_no_pct": 0.0,
+    "open_acc": 91.58496732026144,
+    "yes_recall_on_present": 91.99346405228758,
+    "yes_precision": 91.24797406807131,
+    "delta_no_vs_v2": 0.0,
+    "ci_img": [
+     0.0,
+     0.0
+    ],
+    "p_img": 1.0
+   },
+   "B2-32B-CoT + same evidence and rule (NO read as UNKNOWN; reference)": {
+    "unjustified_no_pct": 0.0,
+    "open_acc": 93.54575163398692,
+    "yes_recall_on_present": 90.0326797385621,
+    "yes_precision": 96.8365553602812,
+    "delta_no_vs_v2": 0.0,
+    "ci_img": [
+     0.0,
+     0.0
+    ],
+    "p_img": 1.0
    }
   }
  },
@@ -537,17 +593,88 @@
    "B2-7B": {
     "correct": 10,
     "n": 64,
-    "parsed": 14
+    "parsed": 14,
+    "test_correct": 5,
+    "test_n": 40,
+    "_wrong_test_concepts": [
+     "kusaloth",
+     "kutaneq",
+     "kutasath",
+     "losaveth",
+     "losazuth",
+     "loverix",
+     "molomoq",
+     "moneveth",
+     "morikuq",
+     "moriveth",
+     "mosamox",
+     "nemoloth",
+     "nemoveth",
+     "nerimoth",
+     "pinepiq",
+     "pipineth",
+     "pisaloq",
+     "ririloq",
+     "risaneq",
+     "ritaloth",
+     "rivelox",
+     "samotax",
+     "sanesath",
+     "savetath",
+     "takutax",
+     "tanesaq",
+     "tapizux",
+     "tatazux",
+     "vekuloq",
+     "vesamox",
+     "vesaneth",
+     "vezuneth",
+     "zusakuq",
+     "zuveveq",
+     "zuzumox"
+    ]
    },
    "B2-32B": {
     "correct": 34,
     "n": 64,
-    "parsed": 60
+    "parsed": 60,
+    "test_correct": 24,
+    "test_n": 40,
+    "_wrong_test_concepts": [
+     "kusaloth",
+     "kutaneq",
+     "losaveth",
+     "moriveth",
+     "nerimoth",
+     "pinepiq",
+     "pisaloq",
+     "risaneq",
+     "samotax",
+     "takutax",
+     "tanesaq",
+     "tatazux",
+     "vekuloq",
+     "vezuneth",
+     "zusakuq",
+     "zuveveq"
+    ]
    },
    "B2-32B-CoT": {
     "correct": 51,
     "n": 64,
-    "parsed": 63
+    "parsed": 63,
+    "test_correct": 32,
+    "test_n": 40,
+    "_wrong_test_concepts": [
+     "kutaneq",
+     "losaveth",
+     "mosamox",
+     "takutax",
+     "tanesaq",
+     "vesaneth",
+     "zusakuq",
+     "zuveveq"
+    ]
    }
   },
   "compiler_regenerated": {
@@ -601,6 +728,7 @@
      1.4492753623188406
     ],
     "p_img": 0.3914,
+    "p_twoway": 0.5646,
     "mcnemar": 0.3533280324715825,
     "discordant": [
      52,
@@ -632,6 +760,7 @@
      45.539915708105696
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0001,
     "mcnemar": 1.0474176307553912e-224,
     "discordant": [
      1169,
@@ -663,6 +792,7 @@
      27.651993064536384
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0001,
     "mcnemar": 6.560168703781429e-112,
     "discordant": [
      706,
@@ -694,6 +824,7 @@
      17.599501362718286
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0001,
     "mcnemar": 1.6939732865211435e-61,
     "discordant": [
      461,
@@ -725,6 +856,7 @@
      41.574326065010496
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0001,
     "mcnemar": 5.577663532661189e-206,
     "discordant": [
      986,
@@ -756,6 +888,7 @@
      18.83721764275118
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0006,
     "mcnemar": 5.224819374443737e-46,
     "discordant": [
      313,
@@ -787,26 +920,38 @@
      2.0940114593067967
     ],
     "p_img": 0.0001,
+    "p_twoway": 0.0572,
     "mcnemar": 1.5497207641601562e-06,
     "discordant": [
      24,
      1
     ]
    }
+  },
+  "formula_correctness_test": {
+   "v2_correct": 40,
+   "cot_correct": 32,
+   "n": 40,
+   "cot_wrong_share_ci95": [
+    0.075,
+    0.325
+   ]
   }
  },
  "preregistered": {
   "raw_p": {
    "H1 Retail-CLOSED: V2 > B1-c": 0.048,
    "H1 Bool-V2: V2 > B1-c": 0.0001,
-   "H2 Bool-V2: V2 > B2-32B-CoT": 0.0001,
+   "H2 Bool-V2 accuracy: V2 > B2-32B-CoT (two-way)": 0.0572,
+   "H2 Bool-V2 formula correctness: V2 > B2-32B-CoT (category bootstrap)": 0.0001,
    "H3 Retail-OPEN: B1-c NO rate > V2": 0.0001
   },
   "holm_p": {
-   "H1 Bool-V2: V2 > B1-c": 0.0004,
-   "H2 Bool-V2: V2 > B2-32B-CoT": 0.0004,
-   "H3 Retail-OPEN: B1-c NO rate > V2": 0.0004,
-   "H1 Retail-CLOSED: V2 > B1-c": 0.048
+   "H1 Bool-V2: V2 > B1-c": 0.0005,
+   "H2 Bool-V2 formula correctness: V2 > B2-32B-CoT (category bootstrap)": 0.0005,
+   "H3 Retail-OPEN: B1-c NO rate > V2": 0.0005,
+   "H1 Retail-CLOSED: V2 > B1-c": 0.096,
+   "H2 Bool-V2 accuracy: V2 > B2-32B-CoT (two-way)": 0.096
   },
   "H2_Retail_TOST": {
    "delta": 0.0,
