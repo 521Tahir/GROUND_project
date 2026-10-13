@@ -59,6 +59,7 @@ The LVIS overlap was found during this audit. At that point the fresh-evidence j
 - **Fresh TEST.** It is used only by `v2_heldout.py`, exactly as frozen in the protocol, which was committed before any fresh output existed.
   - Every band, threshold, policy and template is chosen on fresh DEV, or on historical DEV for the calibrator.
   - The errata (counting slip, LVIS overlap, Bool-V2 definitions, and the added CHiLS/H3/Holm code) were all committed before the first fresh output was read.
+  - The first exposure to any fresh-TEST number was a single aggregate edit-stream accuracy, printed while partial evidence was still being written. It is logged in the protocol, and no analysis choice was made after it.
 
 ## 5. Residual risks
 

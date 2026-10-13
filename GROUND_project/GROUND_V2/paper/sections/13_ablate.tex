@@ -1,0 +1,39 @@
+\section{Where the Accuracy Comes From: Component Replacement}\label{sec:ablate}
+\paragraph{Question.} Which component is responsible for \onto{}'s accuracy, and for its errors? The candidates are perception, compilation, calibration, the decision rule, and abstention. We replace one component at a time while holding the others fixed.
+\begin{itemize}
+\item \emph{Compiler:} the exact reasoner, a 32B chain-of-thought compiler, or a CHiLS-style name-only expansion.
+\item \emph{Evidence source:} the oracle labels, which give perfect perception; the plain MLLM margin; OWLv2 alone; the margin fused with the trained \ours{} lens; plain margin plus OWLv2 (A4-plain); and fused margin plus OWLv2 (A4, V1's deployed evidence).
+\item \emph{Decision rule:} V1's single threshold, or V2's banded leaf decisions with the exact value.
+\end{itemize}
+Every non-oracle source is calibrated with the same pooled-plus-per-leaf logistic fitted on DEV labels. Every cell selects its own threshold, or its own band and UNKNOWN policy, on DEV and is evaluated once on the historical TEST. For flat concepts the exact value has a closed form ($T$ iff $\max_{c\in L}p>\tau_{hi}$, $F$ iff $\max\le\tau_{lo}$). It was asserted equal to the reference implementation on every DEV question.
+
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{tables/v2/ablation}}
+\caption{Component replacement on the historical flat benchmarks (TEST accuracy, \%). V1: one DEV threshold on $\max_{c\in L}p$. V2: the banded rule with DEV-selected band and UNKNOWN policy, answers forced to yes/no. Cov./Sel.: share of determinate answers under the V2 band, and accuracy on them. Oracle labels: exhaustive COCO labels used as evidence.}\label{tab:ablate}\end{table*}
+
+\paragraph{Perception dominates the residual error.}
+\begin{itemize}
+\item With oracle labels, the exact reasoner is correct on every question, as \cref{prop:conform} requires.
+\item With real evidence, its error is \abPercErrMin--\abPercErrMax\% (\cref{tab:ablate}). All of that error is perception: under complete evidence, every error is a leaf-decision error.
+\item A 32B chain-of-thought compiler with oracle labels reaches \abCotOracleMin--\abCotOracleMax\%. This bounds the error that comes from compilation alone on these flat definitions.
+\end{itemize}
+
+\paragraph{The trained lens is not needed.} Plain MLLM margin plus OWLv2 (A4-plain) is within \abPlainGapMax{} points of the fused evidence on every benchmark under the V1 rule. This is why the confirmatory evaluation (\cref{sec:confirm}) can drop every trained component.
+
+\paragraph{The banded rule does not raise forced accuracy.} With A4 evidence, V2 minus V1 forced accuracy ranges from \abVtwoMinusVoneMin{} to \abVtwoMinusVoneMax{} points, and V2 is lower on \abVtwoLower{} of \abNBench{} benchmarks. The DEV-selected band, with UNKNOWN resolved as YES, is very close to a single threshold and adds selection noise. We report this as a loss of the V2 rule on forced flat accuracy.
+
+The band pays off as a \emph{selective} decision. With A4 evidence:
+\begin{itemize}
+\item \abCovMin--\abCovMax\% of answers are determinate;
+\item accuracy on those answers is \abSelMin--\abSelMax\%;
+\item the remaining questions are flagged UNKNOWN instead of being guessed.
+\end{itemize}
+This is the same rule that handles missing evidence and partial ontologies (\cref{sec:boolinc}). We adopt it for the semantics it provides, not for flat accuracy.
+
+\paragraph{Second source.} OWLv2 alone is the weakest evidence source on every benchmark. Adding it to the MLLM margin has mixed effects:
+\begin{itemize}
+\item it helps most on WordNet (plain margin) and Open Images (fused margin);
+\item it slightly lowers o1 accuracy.
+\end{itemize}
+The second source is therefore a small, benchmark-dependent refinement, not the source of \onto{}'s accuracy.
+
+\paragraph{CHiLS-style expansion.} Replacing the compiled leaves with name-only subclasses tests whether ontology interpretation matters at all, or whether hierarchical aggregation over a name expansion would do. Results are in \cref{sec:chils}.
