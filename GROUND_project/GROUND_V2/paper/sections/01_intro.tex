@@ -1,0 +1,70 @@
+\section{Introduction}\label{sec:intro}
+Hallucination benchmarks for multimodal language models (MLLMs) ask whether an answer is true of the \emph{world}: does the model mention an object that is not in the image \citep{rohrbach2018chair,li2023pope,wang2023amber,sun2024mmhal}? Deployed systems often ask a different question, about \emph{their own} categories:
+\begin{itemize}
+\item a retailer's taxonomy puts \emph{Toasters} under \emph{Kitchen Appliances};
+\item an inventory policy counts a cutting board as kitchenware but excludes a knife;
+\item an annotation protocol introduces new names for groups of objects.
+\end{itemize}
+Here the correct answer is fixed by a user-supplied ontology. What the model knows about the category \emph{name} may be irrelevant or misleading, and the ontology may be incomplete or may change. In text, language models prefer parametric knowledge to conflicting context \citep{longpre2021entity,xie2024chameleon}, and redefinition tasks do not improve with scale \citep{mckenzie2023inverse}. This paper studies the multimodal case, in which the context is an ontology and the evidence is an image.
+
+\paragraph{Research question.} How can a multimodal system respect user-specified ontology semantics when names, definitions, visual evidence and ontology versions may conflict or be incomplete? We decompose the question into four parts:
+\begin{enumerate}
+\item What exactly is the correct answer, especially when evidence is missing?
+\item How far do in-context and generated-program approaches stray from it?
+\item Can an interface follow the ontology \emph{by construction}, and say so in a checkable form?
+\item How much of the residual error is perception rather than semantics?
+\end{enumerate}
+
+\paragraph{Three systems, kept apart.}
+\begin{itemize}
+\item \textbf{The trained \ours{} MLLM} (V1) is a grounding-oriented model evaluated on standard hallucination benchmarks (\cref{sec:mllm}).
+\item \textbf{\ontov{}} is a training-free interface. It compiles the user ontology into the groundable classes each concept entails and decides from per-class visual evidence.
+\item \textbf{\ontovv{}}, the method of this paper, makes the interface's semantics complete and verifiable:
+\begin{itemize}
+\item one exact three-valued decision semantics that covers flat, Boolean, partial and missing-evidence cases;
+\item a validating compiler with explicit statuses;
+\item answer certificates checked by an independent verifier;
+\item incremental recompilation across ontology versions, with cached evidence reused.
+\end{itemize}
+\end{itemize}
+None of the confirmatory \ontovv{} results uses a trained \ours{} component.
+
+\paragraph{Contributions.} Each contribution is tied to the evidence that supports it.
+\begin{itemize}
+\item \textbf{One verified decision semantics} (\cref{sec:method,sec:formal}).
+\begin{itemize}
+\item Banded leaf decisions followed by the exact supervaluation value.
+\item Strong Kleene logic is sound, and it is exact on unate formulas.
+\item V1's fuzzy Boolean rule is a special case: a symmetric band with UNKNOWN resolved as YES (\cref{prop:goedel}). It agrees with that special case on \mFuzzyKleeneEq{} historical questions.
+\item Eleven propositions are corrected to match the code, each checked by randomised property tests.
+\end{itemize}
+\item \textbf{Certified and versioned answers} (\cref{sec:certs,sec:edits_res}).
+\begin{itemize}
+\item Each answer carries a certificate: a minimal witness for YES or NO, and two disagreeing completions for UNKNOWN.
+\item An independent verifier re-derives the answer from the raw definitions.
+\item Incremental recompilation is proved equal to full recompilation. Cached evidence remains valid across ontology versions, which we measure on edit streams over four ontologies.
+\end{itemize}
+\item \textbf{An independent, confirmatory evaluation} (\cref{sec:bench,sec:confirm}).
+\begin{itemize}
+\item An independently authored product taxonomy (Google Product Taxonomy), mapped to COCO without any model.
+\item A new Boolean formula population whose TEST uses only templates never seen on DEV.
+\item Fresh images, with the protocol frozen before any output existed.
+\end{itemize}
+\item \textbf{Complete strong comparisons} (\cref{sec:strong}).
+\begin{itemize}
+\item Direct multimodal chain-of-thought with a 32B MLLM, now with no truncated outputs.
+\item A CHiLS-style hierarchical label-set baseline on identical evidence.
+\item 32B compilers with chain-of-thought on identical evidence.
+\item A component-replacement analysis that separates perception, compilation, calibration and abstention.
+\end{itemize}
+\end{itemize}
+V1's diagnostic framework (\cref{sec:problem}) is kept unchanged: three error notions and a renaming intervention that isolates name effects.
+
+\paragraph{What we do not claim.}
+\begin{itemize}
+\item On flat member-list definitions with complete evidence, a 32B compiler with chain-of-thought is about as accurate as \ontovv{} (\cref{sec:strong}).
+\item The banded V2 rule does not improve forced yes/no accuracy over V1's single threshold on flat concepts (\cref{sec:ablate}).
+\item The trained \ours{} MLLM does not outperform the strongest decoding-time baselines on CHAIR, AMBER, GQA or MuSLR (\cref{sec:mllm}).
+\end{itemize}
+The value of \ontovv{} lies in semantic guarantees, explicit UNKNOWN, certificates, invariance to names, and incremental change. We measure each of these directly, together with accuracy on Boolean, partial and adversarially named definitions (\cref{sec:confirm}).
+% REVISIT after heldout.json: add the confirmatory findings paragraph (H1--H3) using macros only.
