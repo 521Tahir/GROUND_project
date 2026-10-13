@@ -24,7 +24,7 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | o1-Bool / 7B | 384 | 29 | 29 | 0 | – | 0 | 72.38 | 74.75 | 219.5 / 7.4 | complete |
 | o1 / VL-32B | 320 | 281 | 281 | 0 | – | 0 | 59.50 | 90.12 | 297.6 / 15.5 | complete |
 | o1-misleading / VL-32B | 320 | 265 | 265 | 0 | – | 0 | 60.75 | 86.12 | 290.7 / 15.1 | complete |
-| OpenImages / VL-32B | – | – | – | – | – | – | – | – | – | not run yet |
+| OpenImages / VL-32B | 1,024 | 0 | 0 | 0 | – | 0 | 93.12 | 93.12 | 205.7 / 18.3 | complete |
 
 ### Paired against GROUND-ONTO on the same questions
 
@@ -42,8 +42,10 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | o1 / VL-32B | GROUND-ONTO V2 | 95.88 | 90.12 | 5.75 | [3.58, 8.00] | [60, 14] | 6.22e-08 |
 | o1-misleading / VL-32B | GROUND-ONTO V1 | 96.00 | 86.12 | 9.88 | [7.21, 12.56] | [94, 15] | 3.71e-15 |
 | o1-misleading / VL-32B | GROUND-ONTO V2 | 95.88 | 86.12 | 9.75 | [7.07, 12.50] | [94, 16] | 1.29e-14 |
+| OpenImages / VL-32B | GROUND-ONTO V1 | 95.00 | 93.12 | 1.88 | [0.25, 3.53] | [27, 12] | 0.0237 |
+| OpenImages / VL-32B | GROUND-ONTO V2 | 94.88 | 93.12 | 1.75 | [0.00, 3.50] | [30, 16] | 0.0541 |
 
-GROUND-ONTO is more accurate in 12 of 12 paired comparisons.
+GROUND-ONTO is more accurate in 14 of 14 paired comparisons.
 
 ## 2. Compute-matched comparison with the complete VL-32B rows (V1 code rerun; HISTORICAL)
 
@@ -83,7 +85,11 @@ GROUND-ONTO is more accurate in 12 of 12 paired comparisons.
 | GROUND-ONTO (A4) | 800 | 95.00 | ref | – | – | 2.26 | 0 |
 | B2-32B-CoT + A4 evidence | 800 | 95.00 | 0.00 | [0.00, 0.00] | 1.0000 | 2.26 | – |
 | B1-c 7B (member list in context) | 800 | 90.88 | 4.13 | [1.91, 6.41] | 5.08e-05 | 0.39 | – |
+| B1-c VL-32B (member list in context) | 800 | 93.50 | 1.50 | [-0.12, 3.11] | 0.1114 | 0.45 | – |
+| B1 VL-32B (rules in context) | 800 | 93.50 | 1.50 | [-0.13, 3.19] | 0.1114 | 0.45 | – |
+| B0 VL-32B (no definition) | 800 | 87.25 | 7.75 | [5.06, 10.51] | 2.70e-10 | 1.19 | – |
 | Direct CoT 7B | 800 | 87.25 | 7.75 | [5.24, 10.29] | 5.78e-11 | 3.37 | 123.38 |
+| Direct CoT VL-32B | 800 | 93.12 | 1.87 | [0.25, 3.53] | 0.0237 | 18.35 | 205.65 |
 
 ## 3. CHiLS-style baseline, historical benchmarks (same calibrated evidence; own DEV thresholds)
 

@@ -114,6 +114,7 @@ Status **historical**: the TEST split was examined in V1. **confirmatory**: fres
 | o1-Bool (800-question subset) | historical | Direct CoT 7B (complete) | 800 | 74.75 | – | – | 20.00 | [16.67, 23.35] | image |
 | o1 (800-question subset) | historical | Direct CoT VL-32B (complete) | 800 | 90.12 | – | – | 5.88 | [3.68, 8.12] | image |
 | o1-misleading (800-question subset) | historical | Direct CoT VL-32B (complete) | 800 | 86.12 | – | – | 9.88 | [7.21, 12.56] | image |
+| OpenImages (800-question subset) | historical | Direct CoT VL-32B (complete) | 800 | 93.12 | – | – | 1.88 | [0.25, 3.53] | image |
 | o1 | historical | CHiLS-name | 3,271 | 59.98 | 4.33 | 83.68 | 35.95 | [34.41, 37.44] | image |
 | o1 | historical | CHiLS-name+rw | 3,271 | 60.50 | 2.39 | 84.91 | 35.43 | [33.89, 36.89] | image |
 | o1 | historical | CHiLS-hier+rw | 3,271 | 89.12 | 11.78 | 9.79 | 6.82 | [5.80, 7.89] | image |

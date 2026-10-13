@@ -51,14 +51,14 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | t_b1c | 0.3880 |
 | t_b1_noreuse | 2.7584 |
 | t_owl | 1.2875 |
-| t_cot7 | 7.8100 |
-| n_cot7 | 3,823 |
-| tok_cot7 | 210.3395 |
-| t_cot32 | 13.4863 |
-| n_cot32 | 1,600 |
-| tok_cot32 | 259.1056 |
-| t_vl32 | 0.5308 |
-| n_vl32 | 1,600 |
+| t_cot7 | 9.6188 |
+| n_cot7 | 4,541 |
+| tok_cot7 | 209.6723 |
+| t_cot32 | 15.1067 |
+| n_cot32 | 2,400 |
+| tok_cot32 | 241.2871 |
+| t_vl32 | 0.5038 |
+| n_vl32 | 2,400 |
 | t_comp | 15.2869 |
 | n_comp | 231 |
 | tok_comp | 301.6494 |
@@ -76,22 +76,22 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | GROUND-ONTO on demand (sequential, no cache) | 3692.5 |
 | B2-32B-CoT compile + cached evidence | 5041.2 |
 | B1-c in context (7B) | 2051.8 |
-| B1-c in context (VL-32B) | 1735.7 |
-| Direct CoT (7B) | 25538.6 |
-| Direct CoT (VL-32B) | 44100.1 |
+| B1-c in context (VL-32B) | 1647.4 |
+| Direct CoT (7B) | 31453.4 |
+| Direct CoT (VL-32B) | 49398.9 |
 
 ### 10 ontologies on the same images (modelled GPU seconds)
 
 | method | seconds |
 |---|---|
 | GROUND-ONTO cold (cache all leaves) | 4527.4 |
-| GROUND-ONTO warm (evidence cached) | 0.0 |
+| GROUND-ONTO warm (evidence cached) | 0.1 |
 | GROUND-ONTO on demand (sequential, no cache) | 26402.1 |
-| B2-32B-CoT compile + cached evidence | 9031.1 |
+| B2-32B-CoT compile + cached evidence | 9031.2 |
 | B1-c in context (7B) | 13471.7 |
-| B1-c in context (VL-32B) | 17357.1 |
-| Direct CoT (7B) | 255386.1 |
-| Direct CoT (VL-32B) | 441001.3 |
+| B1-c in context (VL-32B) | 16474.0 |
+| Direct CoT (7B) | 314533.9 |
+| Direct CoT (VL-32B) | 493989.3 |
 
 ### 1,000 images, 1 ontology, 3 q/image (modelled GPU seconds)
 
@@ -102,22 +102,22 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | GROUND-ONTO on demand (sequential, no cache) | 6212.3 |
 | B2-32B-CoT compile + cached evidence | 15605.0 |
 | B1-c in context (7B) | 3773.9 |
-| B1-c in context (VL-32B) | 1592.4 |
-| Direct CoT (7B) | 23429.9 |
-| Direct CoT (VL-32B) | 40458.8 |
+| B1-c in context (VL-32B) | 1511.4 |
+| Direct CoT (7B) | 28856.3 |
+| Direct CoT (VL-32B) | 45320.1 |
 
 ### 1,000 images, 1 ontology + 49 single-category edits (50 versions) (modelled GPU seconds)
 
 | method | seconds |
 |---|---|
-| GROUND-ONTO cold (cache all leaves) | 15091.3 |
-| GROUND-ONTO warm (evidence cached) | 0.2 |
+| GROUND-ONTO cold (cache all leaves) | 15091.5 |
+| GROUND-ONTO warm (evidence cached) | 0.4 |
 | GROUND-ONTO on demand (sequential, no cache) | 119644.5 |
-| B2-32B-CoT compile + cached evidence | 16354.2 |
+| B2-32B-CoT compile + cached evidence | 16354.4 |
 | B1-c in context (7B) | 60815.0 |
-| B1-c in context (VL-32B) | 79619.9 |
-| Direct CoT (7B) | 1171495.9 |
-| Direct CoT (VL-32B) | 2022941.6 |
+| B1-c in context (VL-32B) | 75568.9 |
+| Direct CoT (7B) | 1442816.0 |
+| Direct CoT (VL-32B) | 2266006.0 |
 
 ### single image, single question (modelled GPU seconds)
 
@@ -129,8 +129,8 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | B2-32B-CoT compile + cached evidence | 529.0 |
 | B1-c in context (7B) | 3.0 |
 | B1-c in context (VL-32B) | 0.5 |
-| Direct CoT (7B) | 7.8 |
-| Direct CoT (VL-32B) | 13.5 |
+| Direct CoT (7B) | 9.6 |
+| Direct CoT (VL-32B) | 15.1 |
 
 Break-even number of ontologies against B1-c 7B (V1 model): {'1': 33, '3': 11, '10.9': 3}.
 
@@ -138,8 +138,8 @@ Break-even number of ontologies against B1-c 7B (V1 model): {'1': 33, '3': 11, '
 
 | workload | V1 model, s | measured, s | measured − model, s |
 |---|---|---|---|
-| B1-c VL-32B, 1 question / image | 0.531 (V1 per-unit time; image prefill **excluded**) | 1.333 | 0.802 |
-| B1-c VL-32B, 10 questions / image | 5.308 (10 × per-unit; prefill excluded) | 5.269 | -0.039 |
+| B1-c VL-32B, 1 question / image | 0.504 (V1 per-unit time; image prefill **excluded**) | 1.333 | 0.829 |
+| B1-c VL-32B, 10 questions / image | 5.038 (10 × per-unit; prefill excluded) | 5.269 | 0.231 |
 | B1-c 7B, 1 question / image | 2.998 (t_pre + t_b1c) | 0.250 | -2.748 |
 | B1-c 7B, 10 questions / image | 6.490 (t_pre + 10 t_b1c) | 0.517 | -5.973 |
 | one new leaf on an image (prefill + 1 leaf) | 2.750 (t_pre + t_leaf) | 0.224 | -2.526 |

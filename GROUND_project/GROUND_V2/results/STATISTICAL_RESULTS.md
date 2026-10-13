@@ -23,10 +23,11 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 
 | hypothesis | raw p | Holm p | significant at 0.05 (Holm) |
 |---|---|---|---|
-| H1 Retail-CLOSED: V2 > B1-c | 0.0480 | 0.0480 | yes |
-| H1 Bool-V2: V2 > B1-c | 1.00e-04 | 4.00e-04 | yes |
-| H2 Bool-V2: V2 > B2-32B-CoT | 1.00e-04 | 4.00e-04 | yes |
-| H3 Retail-OPEN: B1-c NO rate > V2 | 1.00e-04 | 4.00e-04 | yes |
+| H1 Retail-CLOSED: V2 > B1-c | 0.0480 | 0.0960 | no |
+| H1 Bool-V2: V2 > B1-c | 1.00e-04 | 5.00e-04 | yes |
+| H2 Bool-V2 accuracy: V2 > B2-32B-CoT (two-way) | 0.0572 | 0.0960 | no |
+| H2 Bool-V2 formula correctness: V2 > B2-32B-CoT (category bootstrap) | 1.00e-04 | 5.00e-04 | yes |
+| H3 Retail-OPEN: B1-c NO rate > V2 | 1.00e-04 | 5.00e-04 | yes |
 
 ### H2 (Retail): equivalence with the 32B-CoT compiler at the pre-stated ±1.0 margin
 

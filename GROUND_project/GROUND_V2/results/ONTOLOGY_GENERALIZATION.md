@@ -71,6 +71,8 @@ Direct CoT 7B on 793 TEST questions: 90.29% (V2 on the same subset: 94.58%), unp
 | CHiLS (name-only 32B subclasses, B0 reweighting) (forced binary) | 49.92 | 44.36 | 88.73 | 88.58 | 49.92 | [47.91, 51.97] | 1.00e-04 |
 | CHiLS (compiled leaves) (forced binary) | 53.59 | 45.02 | 90.03 | 97.01 | 53.59 | [51.97, 55.28] | 1.00e-04 |
 | CHiLS (compiled leaves, B0 reweighting) (forced binary) | 52.29 | 45.10 | 90.20 | 94.52 | 52.29 | [50.58, 54.02] | 1.00e-04 |
+| B1-c (compiled definition in context) (NO read as UNKNOWN; reference) | 0.00 | 91.58 | 91.99 | 91.25 | 0.00 | [0.00, 0.00] | 1.0000 |
+| B2-32B-CoT + same evidence and rule (NO read as UNKNOWN; reference) | 0.00 | 93.55 | 90.03 | 96.84 | 0.00 | [0.00, 0.00] | 1.0000 |
 
 ## 3. Edit streams: incremental compilation and evidence reuse
 

@@ -1,12 +1,15 @@
 {
  "results/TABLE_DATA/ablation.json": "a80e9505378c96858d6f0948ddcb79fea7bf7f335920ddbdb3becf01d250c250",
- "results/TABLE_DATA/certificates.json": "550242c873e97a726997ba8e9e59c26a1a28963ffdf2ce04d20d24c741f89dfb",
- "results/TABLE_DATA/edits.json": "63df1673d2de956fe97ad9062ee237c22c9de71ea2aca329a69d372f754f9638",
+ "results/TABLE_DATA/certificates.json": "d274d3a934987aa6f1a943a2f84c374c9b891593215edd867c4ca01296fbbfe2",
+ "results/TABLE_DATA/chils.json": "b9d22b5b96becae3c9c51ae0fb7c08daabf049461799cb881515c3ff990799ff",
+ "results/TABLE_DATA/edits.json": "f6133aa8e9089bb1050cb4e62620ec312b1438fdc801d977a2130eef182c43a5",
+ "results/TABLE_DATA/exact_fallback.json": "687c76ff873123150738a002dc92d73fbb9aa901ec5b113365fde49a6436ec66",
+ "results/TABLE_DATA/heldout.json": "2f252b702830b0e905a18ed93b3b9ddba4c3cbd78e7a09dd4205b342e3fbafd6",
  "results/TABLE_DATA/m3_semantics.json": "0579e89ef98f35fb3209ccb266a53affbf2ac359773d7469471c35745f8a24ae",
- "results/TABLE_DATA/m4_directcot.json": "b31b9c6f2985865ecae04c5a3387176fdcbee5a707600d55f4f0ab8dd7e58e20",
+ "results/TABLE_DATA/m4_directcot.json": "d31a8f4a86f7fdeed8dd370ed75609f51fd5e62f8fab5c705a6f9d7d7920a45c",
  "results/TABLE_DATA/m7_calibration.json": "ed625bcc00504f1c971e55fa01a472345bae0970e71db238c55adeec8cd16c0b",
- "results/TABLE_DATA/v1_recomputed/compute_matched.json": "091387000dc09b5f18f4478314af9a55b414f49dcdc14213284a2e8fffb159ff",
- "results/TABLE_DATA/v1_recomputed/cost_curves.json": "88a55b8b08080dd4da0dc1ca92345ef62ad2a84b8265c2931600faf20c2e9cd6",
- "results/TABLE_DATA/v1_recomputed/cost_model.json": "c58cb5ab207759d2f058e1cdc7ac8c8691c0f4905b17673b7d92e97ac001ff30",
+ "results/TABLE_DATA/v1_recomputed/compute_matched.json": "1d89f7f58fba5d71a9aaa86dc2a66ef831b70edbfe8e6dcc9dc77d0a007dd5cd",
+ "results/TABLE_DATA/v1_recomputed/cost_curves.json": "411decf7aae5e217e54ca23695756600d4980f29f73c432fceaaa4709ce5954a",
+ "results/TABLE_DATA/v1_recomputed/cost_model.json": "87844d640035a62741274def2bf362f66f36be1874fdddce8b22f71ae2d0689f",
  "results/TABLE_DATA/v1_recomputed/name_intervention.json": "4177313d539622d978ed7b4671a38625911d4d295726105992b1dc1d04227e46"
 }

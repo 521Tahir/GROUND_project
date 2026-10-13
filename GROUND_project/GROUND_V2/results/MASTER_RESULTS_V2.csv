@@ -94,6 +94,7 @@ OpenImages (800-question subset),historical,Direct CoT 7B (complete),800,87.25,,
 o1-Bool (800-question subset),historical,Direct CoT 7B (complete),800,74.75,,,20.0,16.6667,23.3541,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
 o1 (800-question subset),historical,Direct CoT VL-32B (complete),800,90.125,,,5.875,3.6802,8.1154,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
 o1-misleading (800-question subset),historical,Direct CoT VL-32B (complete),800,86.125,,,9.875,7.2114,12.5648,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+OpenImages (800-question subset),historical,Direct CoT VL-32B (complete),800,93.125,,,1.875,0.2548,3.5295,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
 o1,historical,CHiLS-name,3271,59.9817,4.3333,83.6846,35.9523,34.4146,37.4357,image,GROUND_V2/results/TABLE_DATA/chils.json
 o1,historical,CHiLS-name+rw,3271,60.5014,2.3889,84.9082,35.4326,33.8852,36.8895,image,GROUND_V2/results/TABLE_DATA/chils.json
 o1,historical,CHiLS-hier+rw,3271,89.1165,11.7778,9.7893,6.8175,5.7975,7.894,image,GROUND_V2/results/TABLE_DATA/chils.json
