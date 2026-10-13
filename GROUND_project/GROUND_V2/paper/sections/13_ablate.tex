@@ -10,6 +10,8 @@ Every non-oracle source is calibrated with the same pooled-plus-per-leaf logisti
 \begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{tables/v2/ablation}}
 \caption{Component replacement on the historical flat benchmarks (TEST accuracy, \%). V1: one DEV threshold on $\max_{c\in L}p$. V2: the banded rule with DEV-selected band and UNKNOWN policy, answers forced to yes/no. Cov./Sel.: share of determinate answers under the V2 band, and accuracy on them. Oracle labels: exhaustive COCO labels used as evidence.}\label{tab:ablate}\end{table*}
 
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_ablation.pdf}
+\caption{Exact-reasoner accuracy (historical TEST) for each evidence source. Circles: V1 rule. Squares: V2 banded rule forced to yes/no. Triangles: V2 rule on its determinate answers only. Evidence sources are categories, not an ordered axis.}\label{fig:ablate}\end{figure*}
 \paragraph{Perception dominates the residual error.}
 \begin{itemize}
 \item With oracle labels, the exact reasoner is correct on every question, as \cref{prop:conform} requires.

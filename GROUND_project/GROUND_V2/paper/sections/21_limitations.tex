@@ -1,1 +1,41 @@
-% STUB — to be written
+\section{Limitations}\label{sec:limitations}
+\begin{itemize}
+\item \textbf{No user-written task ontologies or user study.}
+\begin{itemize}
+\item Our most realistic ontology, the Google Product Taxonomy, is written by an independent publisher, but not by an end user for a task.
+\item The controlled ontologies come from one generator, and the WordNet and Open Images query sets and edits are ours.
+\item An evaluation with ontologies written by real users requires human participants and was not run. We never describe any ontology here as user-authored.
+\end{itemize}
+\item \textbf{Real version history provides no groundable edits.} The three official taxonomy versions are identical on the subtrees that map to COCO. Ontology change is therefore studied with seeded edit streams, which are controlled but synthetic.
+\item \textbf{Restricted fragment.}
+\begin{itemize}
+\item Object concepts support unions and membership edits over groundable leaves.
+\item Scene concepts add conjunction, disjunction and negation of existence conditions.
+\item Attributes, relations, counting and object-level conjunction are \textsc{rejected}, not handled. ``Rejected'' means outside the implemented fragment, not logically inconsistent.
+\end{itemize}
+\item \textbf{The banded rule does not improve forced flat accuracy.} On the historical flat benchmarks it is slightly below V1's single threshold on most splits (\cref{sec:ablate}), and on o1-Bool it is below V1's fuzzy rule (\cref{sec:boolinc}). We adopt it for its semantics (one rule, explicit UNKNOWN, sound missing-evidence behaviour), not for accuracy.
+\item \textbf{Accuracy is not where \onto{} wins on flat definitions.} A 32B chain-of-thought compiler with the same evidence is about as accurate on flat member-list definitions (\cref{sec:strong}).
+\item \textbf{Certificates certify entailment, not perception.} A certificate shows that an answer follows from a stated ontology version and stated leaf decisions. Wrong leaf decisions produce wrong but validly certified answers.
+\item \textbf{Calibration is per leaf.} Positive-class probabilities are low for small objects, which is a recall shortfall (\cref{sec:calib}). There is no concept-level or distribution-free guarantee.
+\item \textbf{Vocabulary and labels.}
+\begin{itemize}
+\item Evidence exists only for the 80 COCO or 866 LVIS leaves.
+\item Annotation errors in COCO and LVIS affect all methods alike and were not corrected.
+\item LVIS labels are federated.
+\end{itemize}
+\item \textbf{Evaluation history.}
+\begin{itemize}
+\item The historical TEST splits were examined during V1, and several V1 baselines were added afterwards.
+\item The confirmatory protocol was frozen before any fresh output existed. Three data or protocol corrections and one early aggregate exposure (a single edit-stream accuracy computed on partial evidence) are disclosed in the released protocol, and none of them led to an analysis change.
+\item The direct-CoT truncation was found after \onto{}'s scores had been seen, and its fix only helped the baseline.
+\end{itemize}
+\item \textbf{Quantisation and subsets.}
+\begin{itemize}
+\item The 32B models run in 4-bit NF4.
+\item Direct CoT and VL-32B are evaluated on 800-question subsets fixed in advance.
+\item Thresholded methods benefit from DEV calibration, while direct CoT does not.
+\end{itemize}
+\item \textbf{Possible pre-training overlap.} COCO images may appear in the pre-training data of the MLLMs and of the detector. This cannot be verified.
+\item \textbf{The trained \ours{} MLLM} does not lead CHAIR, AMBER, GQA or MuSLR against the strongest baselines (\cref{sec:mllm}). Its modules are not needed for any \ontovv{} result.
+\item \textbf{Artifact release.} The anonymized artifact (code, data manifests, stored outputs, automated number checker) is built and self-tested. Publishing it at an anonymous public URL requires the authors' account and is not done in this version of the manuscript, so no link is given.
+\end{itemize}

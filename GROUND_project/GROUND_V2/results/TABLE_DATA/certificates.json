@@ -1,0 +1,22 @@
+{
+ "o1-Bool (historical)": {
+  "n": 1974,
+  "verified": 1974,
+  "answers": {
+   "YES": 848,
+   "NO": 1030,
+   "UNKNOWN": 96
+  },
+  "unknown_with_both": 96,
+  "tamper_decision_detected": 1878,
+  "tamper_decision_applicable": 1878,
+  "tamper_ontology_detected": 1974,
+  "tamper_ontology_applicable": 1974,
+  "verified_pct": 100.0,
+  "mean_witness": 6.8083067092651754,
+  "max_witness": 19,
+  "mean_formula_leaves": 18.083599574014908,
+  "ms_per_cert_mean": 30.49328365469806
+ },
+ "fresh": "PENDING: heldout.json / fresh evidence"
+}

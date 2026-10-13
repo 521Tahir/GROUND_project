@@ -1,5 +1,8 @@
-\section{\ontov: Methodology}\label{sec:method}
-\ontov{} separates four layers (\cref{fig:method}). Each layer has one implementation in the released code, and every equation below is that implementation.
+\section{\ontovv: Methodology}\label{sec:method}
+\ontovv{} separates four layers (\cref{fig:method}). Each layer has one implementation in the released code, and every equation below is that implementation.
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_method.pdf}
+\caption{\ontovv{}. Leaf evidence is computed once per image and cached; it is never invalidated by ontology edits. Probabilities become three-valued leaf decisions. The versioned ontology is compiled, incrementally after edits, into leaf sets or leaf formulas with an explicit status. The answer is the exact three-valued value over all completions of the undetermined leaves. Every answer carries a certificate that an independent verifier checks against the raw definitions.}\label{fig:method}\end{figure*}
 
 \subsection{Layer 1: visual evidence}
 \paragraph{MLLM margin.} For each leaf $c$, the frozen MLLM is asked ``Is there a/an $c$ in the image? Answer yes or no.'' from one cached image prefill. The margin is

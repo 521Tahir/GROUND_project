@@ -13,6 +13,8 @@ Each is evaluated once on the historical TEST leaf labels, with metrics reported
 \begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{tables/v2/calibration}}
 \caption{Leaf-level calibration. ECE uses 15 equal-width bins. ECE$_{+}$ and ECE$_{-}$ are computed over positive and negative leaf instances only. $^\star$: the calibrator selected by DEV cross-validated NLL. Last row: A4-plain under distribution shift (fresh images, calibrator fitted on historical DEV).}\label{tab:calib}\end{table*}
 
+\begin{figure}[!t]\centering\includegraphics[width=0.85\columnwidth]{fig_v2_reliability.pdf}
+\caption{Reliability of the A4 leaf probabilities on the historical TEST (bins with at least 20 instances).}\label{fig:reliability}\end{figure}
 \paragraph{What the positive-class ECE measures.} For the selected calibrator (A4), the pooled ECE on TEST is \cEce{} and the AUROC is \cAuroc{}. The positive-class ECE is \cEcePos{}. Within the positive class every label is 1, so this ECE reduces to $1-\bar p_{+}$, and the mean positive-class probability is \cMeanPos{}. The low mean has a specific source: the mean is \cPosSmall{} for small positive objects and \cPosLarge{} for large ones.
 
 The positive-class ECE is therefore a \emph{recall shortfall on small objects}, not general miscalibration. A calibrator cannot remove it without raising false positives on the far more numerous negatives.

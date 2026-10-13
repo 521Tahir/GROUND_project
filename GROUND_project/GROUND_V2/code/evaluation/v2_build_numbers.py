@@ -31,7 +31,7 @@ for k, nm in (("fuzzy", "Fuzzy"), ("crisp", "Crisp"), ("v2_banded", "Banded")):
 mac("mBoolDis", g(b, "disagreements"), "{:d}"); mac("mBoolDisFuzzy", g(b, "dis_fuzzy_right"), "{:d}"); mac("mBoolDisCrisp", g(b, "dis_crisp_right"), "{:d}")
 mac("mBoolCov", g(b, "v2_banded", "coverage_determinate"), "{:.2f}"); mac("mBoolDetAcc", g(b, "v2_banded", "acc_determinate"), "{:.2f}")
 mac("mBoolLo", g(b, "v2_banded", "lo"), "{:.2f}"); mac("mBoolHi", g(b, "v2_banded", "hi"), "{:.2f}"); mac("mBoolPol", g(b, "v2_banded", "u_policy"), "{}")
-mac("mBoolNTest", g(b, "n_test"), "{:,}")
+mac("mBoolNTest", g(b, "n_test"), "{:,}"); mac("mBoolNegFp", g(b, "fp_caused_by_negated_false_negative"), "{:d}"); mac("mBoolFpTotal", g(b, "fp_total"), "{:d}")
 lines = ["\\begin{tabular}{lrrrr}\\toprule Rule on o1-Bool (historical TEST) & Acc. & FPR & FNR & Determinate \\\\ \\midrule"]
 for k, lab in (("fuzzy", "V1 fuzzy min/max, one DEV threshold"), ("crisp", "crisp leaf decisions + exact value"), ("v2_banded", "V2 banded + exact value (forced)")):
     lines.append(f"{lab} & {f(g(b, k, 'acc'), 2)} & {f(g(b, k, 'fpr'), 2)} & {f(g(b, k, 'fnr'), 2)} & {f(g(b, k, 'coverage_determinate'), 1) if k == 'v2_banded' else '100.0'} \\\\")

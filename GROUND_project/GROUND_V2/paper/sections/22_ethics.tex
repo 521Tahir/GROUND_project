@@ -1,1 +1,15 @@
-% STUB — to be written
+\section{Ethical Considerations}\label{sec:ethics}
+\paragraph{Harmful definitions.} \onto{} makes a model follow user definitions exactly, so a harmful definition is followed exactly as well. Examples are a category that encodes a protected attribute, or a policy that labels people. Certificates and the explicit compiled extension make such definitions easier to audit, but they do not prevent them. Deployments therefore need policy review of the ontologies themselves.
+
+\paragraph{People in the data.} The leaf vocabulary contains ``person'' as a COCO class. The Retail mapping excludes it explicitly. We did not build or evaluate any category over attributes of people.
+
+\paragraph{Data and licences.}
+\begin{itemize}
+\item All images come from COCO and LVIS under their licences.
+\item The Open Images class hierarchy, without images, is used under CC BY 4.0.
+\item The Google Product Taxonomy is a publicly distributed file, used without modification.
+\end{itemize}
+
+\paragraph{Labels and annotation.} No personal data were collected and no human annotation was performed. All gold labels are the datasets' own annotations, and model outputs are never used as gold.
+
+\paragraph{Compute.} All V2 experiments ran on two shared 48\,GB GPUs alongside other users' jobs, with the largest models in 4-bit precision.
