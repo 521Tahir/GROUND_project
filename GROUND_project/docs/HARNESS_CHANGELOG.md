@@ -412,3 +412,6 @@ decoding makes this identical to a full re-run) and overlay them in all analyses
 
 ## 2026-10-13 — VL-32B direct CoT on Open Images split across two GPUs (execution only)
 - The single job V1VDxoi was stopped after 82 of 800 questions (its queue entry is in `failed/`, stopped deliberately). The remaining questions run as two shards (`OC_SHARD=0/2`, `1/2`; jobs V1VDxoiS0/S1), which skip the 82 already done and write per-shard files that are merged afterwards. Greedy decoding with the same prompt and budget gives identical outputs. No partial lines were lost.
+
+## 2026-10-13 — Bool-V2 VL-32B direct CoT split across two GPUs (execution only)
+- V2Db32 was stopped after 428 of 800 questions. The remaining questions run as two shards (V2Db32S0/S1, `OC_SHARD`), which are merged afterwards. Greedy decoding gives identical outputs.
