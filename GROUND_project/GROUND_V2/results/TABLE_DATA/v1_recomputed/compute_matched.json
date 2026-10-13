@@ -1,0 +1,366 @@
+{
+ "o1": {
+  "GROUND-ONTO (A0)": {
+   "gpu_s_per_q": 1.0863366406049888,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 11.84s/image (66 leaves) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 95.75,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.24999999999999467,
+   "delta_ci": [
+    -1.0540184453227932,
+    1.518987341772152
+   ],
+   "mcnemar_p": 0.8450189828872681,
+   "onto_only": 14,
+   "method_only": 12
+  },
+  "GROUND-ONTO (A4)": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 13.13s/image (66 leaves + OWLv2 1.29s) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 96.0,
+   "acc_conflict": 93.75,
+   "n_conflict": 32
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "compile_s_per_category": null,
+   "cost_note": "evidence as GROUND-ONTO + one-off compile per category",
+   "n": 800,
+   "acc": 95.75,
+   "acc_conflict": 93.75,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.24999999999999467,
+   "delta_ci": [
+    -0.24752475247524752,
+    0.7633587786259542
+   ],
+   "mcnemar_p": 0.625,
+   "onto_only": 3,
+   "method_only": 1
+  },
+  "B1-c 7B (member list in context)": {
+   "gpu_s_per_q": 0.38803493978821685,
+   "cost_note": "prefix-shared, measured in COST_PER_QUESTION",
+   "n": 800,
+   "acc": 87.625,
+   "acc_conflict": 37.5,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 8.375,
+   "delta_ci": [
+    6.10207609621813,
+    10.773130544993663
+   ],
+   "mcnemar_p": 1.2402507363468661e-12,
+   "onto_only": 81,
+   "method_only": 14
+  },
+  "B1-c VL-32B (member list in context)": {
+   "gpu_s_per_q": 0.5347012960910797,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 92.625,
+   "acc_conflict": 71.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 3.3749999999999947,
+   "delta_ci": [
+    1.5222148511589388,
+    5.330033840947546
+   ],
+   "mcnemar_p": 0.0001980394513374506,
+   "onto_only": 39,
+   "method_only": 12
+  },
+  "B1 VL-32B (rules in context)": {
+   "gpu_s_per_q": 0.5397395020723343,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 86.125,
+   "acc_conflict": 90.625,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 9.875,
+   "delta_ci": [
+    7.351035319987173,
+    12.531328320802006
+   ],
+   "mcnemar_p": 7.984598955148307e-16,
+   "onto_only": 92,
+   "method_only": 13
+  },
+  "B0 VL-32B (no definition)": {
+   "gpu_s_per_q": 1.4300454664230347,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 61.12499999999999,
+   "acc_conflict": 25.0,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 34.875,
+   "delta_ci": [
+    31.21951219512195,
+    38.50857644003706
+   ],
+   "mcnemar_p": 2.8302349876591467e-66,
+   "onto_only": 297,
+   "method_only": 18
+  },
+  "Direct CoT 7B": {
+   "gpu_s_per_q": 5.9363707986474035,
+   "gen_tokens_per_q": 174.52,
+   "unparsed": 1,
+   "n": 800,
+   "acc": 83.0,
+   "acc_conflict": 43.75,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 13.0,
+   "delta_ci": [
+    10.279187817258883,
+    15.80944497656998
+   ],
+   "mcnemar_p": 6.905764227013771e-21,
+   "onto_only": 120,
+   "method_only": 16
+  },
+  "Direct CoT VL-32B": {
+   "gpu_s_per_q": 15.473464868366719,
+   "gen_tokens_per_q": 297.55375,
+   "unparsed": 0,
+   "n": 800,
+   "acc": 90.125,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 5.8749999999999964,
+   "delta_ci": [
+    3.6802030456852792,
+    8.115428664921463
+   ],
+   "mcnemar_p": 2.3070738505242644e-08,
+   "onto_only": 60,
+   "method_only": 13
+  }
+ },
+ "o1-misleading": {
+  "GROUND-ONTO (A0)": {
+   "gpu_s_per_q": 1.0863366406049888,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 11.84s/image (66 leaves) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 95.75,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.24999999999999467,
+   "delta_ci": [
+    -1.0540184453227932,
+    1.518987341772152
+   ],
+   "mcnemar_p": 0.8450189828872681,
+   "onto_only": 14,
+   "method_only": 12
+  },
+  "GROUND-ONTO (A4)": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 13.13s/image (66 leaves + OWLv2 1.29s) over 10.9 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 96.0,
+   "acc_conflict": 93.75,
+   "n_conflict": 32
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "gpu_s_per_q": 1.2044197956034604,
+   "compile_s_per_category": null,
+   "cost_note": "evidence as GROUND-ONTO + one-off compile per category",
+   "n": 800,
+   "acc": 95.25,
+   "acc_conflict": 93.75,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 0.7499999999999951,
+   "delta_ci": [
+    0.12330456226880394,
+    1.4981273408239701
+   ],
+   "mcnemar_p": 0.0703125,
+   "onto_only": 7,
+   "method_only": 1
+  },
+  "B1-c 7B (member list in context)": {
+   "gpu_s_per_q": 0.38803493978821685,
+   "cost_note": "prefix-shared, measured in COST_PER_QUESTION",
+   "n": 800,
+   "acc": 67.25,
+   "acc_conflict": 31.25,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 28.749999999999996,
+   "delta_ci": [
+    25.124984452736317,
+    32.30779054916986
+   ],
+   "mcnemar_p": 1.7679244843414286e-53,
+   "onto_only": 247,
+   "method_only": 17
+  },
+  "B1-c VL-32B (member list in context)": {
+   "gpu_s_per_q": 0.5268968114256859,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 88.625,
+   "acc_conflict": 71.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 7.374999999999998,
+   "delta_ci": [
+    5.032237776425238,
+    9.801612903225804
+   ],
+   "mcnemar_p": 4.628573788074828e-11,
+   "onto_only": 72,
+   "method_only": 13
+  },
+  "B1 VL-32B (rules in context)": {
+   "gpu_s_per_q": 0.5301533859968185,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 80.375,
+   "acc_conflict": 81.25,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 15.625,
+   "delta_ci": [
+    12.76034954896907,
+    18.62502889696169
+   ],
+   "mcnemar_p": 9.536102289728917e-26,
+   "onto_only": 142,
+   "method_only": 17
+  },
+  "B0 VL-32B (no definition)": {
+   "gpu_s_per_q": 1.4110725566744804,
+   "cost_note": "VL-32B 4-bit, one forward per question",
+   "n": 800,
+   "acc": 62.74999999999999,
+   "acc_conflict": 31.25,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 33.25,
+   "delta_ci": [
+    29.652496352731397,
+    36.882231734250134
+   ],
+   "mcnemar_p": 2.778399081760735e-60,
+   "onto_only": 288,
+   "method_only": 22
+  },
+  "Direct CoT 7B": {
+   "gpu_s_per_q": 4.897404654622078,
+   "gen_tokens_per_q": 166.2175,
+   "unparsed": 0,
+   "n": 800,
+   "acc": 66.75,
+   "acc_conflict": 43.75,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 29.25,
+   "delta_ci": [
+    25.70370864560489,
+    32.91925465838509
+   ],
+   "mcnemar_p": 8.211836423405723e-53,
+   "onto_only": 254,
+   "method_only": 20
+  },
+  "Direct CoT VL-32B": {
+   "gpu_s_per_q": 15.065334858298302,
+   "gen_tokens_per_q": 290.66875,
+   "unparsed": 0,
+   "n": 800,
+   "acc": 86.125,
+   "acc_conflict": 96.875,
+   "n_conflict": 32,
+   "delta_onto_minus_method": 9.875,
+   "delta_ci": [
+    7.21143018018018,
+    12.564801107547222
+   ],
+   "mcnemar_p": 3.706124137990575e-15,
+   "onto_only": 94,
+   "method_only": 15
+  }
+ },
+ "OpenImages": {
+  "GROUND-ONTO (A0)": {
+   "gpu_s_per_q": 2.035389428598306,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 11.42s/image (63 leaves) over 5.6 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 92.5,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 2.499999999999991,
+   "delta_ci": [
+    1.0869565217391304,
+    4.021521284247694
+   ],
+   "mcnemar_p": 0.00032491423189640045,
+   "onto_only": 25,
+   "method_only": 5
+  },
+  "GROUND-ONTO (A4)": {
+   "gpu_s_per_q": 2.2647619903668366,
+   "gen_tokens_per_q": 0,
+   "cost_note": "cold evidence 12.71s/image (63 leaves + OWLv2 1.29s) over 5.6 q/image; warm cache: 0 GPU s",
+   "n": 800,
+   "acc": 95.0,
+   "acc_conflict": null,
+   "n_conflict": 0
+  },
+  "B2-32B-CoT + A4 evidence": {
+   "gpu_s_per_q": 2.2647619903668366,
+   "compile_s_per_category": null,
+   "cost_note": "evidence as GROUND-ONTO + one-off compile per category",
+   "n": 800,
+   "acc": 95.0,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 0.0,
+   "delta_ci": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0,
+   "onto_only": 0,
+   "method_only": 0
+  },
+  "B1-c 7B (member list in context)": {
+   "gpu_s_per_q": 0.38803493978821685,
+   "cost_note": "prefix-shared, measured in COST_PER_QUESTION",
+   "n": 800,
+   "acc": 90.875,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 4.125000000000001,
+   "delta_ci": [
+    1.9099427923953283,
+    6.405727480820472
+   ],
+   "mcnemar_p": 5.084767048790177e-05,
+   "onto_only": 49,
+   "method_only": 16
+  },
+  "Direct CoT 7B": {
+   "gpu_s_per_q": 3.3728095519542696,
+   "gen_tokens_per_q": 123.38125,
+   "unparsed": 0,
+   "n": 800,
+   "acc": 87.25,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 7.74999999999999,
+   "delta_ci": [
+    5.236891806244287,
+    10.290602919728698
+   ],
+   "mcnemar_p": 5.7845433783994637e-11,
+   "onto_only": 78,
+   "method_only": 16
+  }
+ }
+}
