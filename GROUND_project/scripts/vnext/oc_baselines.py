@@ -113,6 +113,8 @@ for split in ("dev", "test"):
                 if (q["image_id"], q["category"]) in done: continue
                 img = cache_img.get(q["image_id"]) or Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); cache_img = {q["image_id"]: img}
                 Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") in ("F4", "WN", "WNedit") else f'Is there a "{Q}" in the image? Answer yes or no.'
+                if U.get(Q, {}).get("family") == "RETAIL":     # V2 Retail: real product-category names
+                    ask = f'Is there an item of the product category "{Q}" in the image? Answer yes or no.'
                 if os.environ.get("OC_STRONG"):   # V1 (post preliminary review): instruction-strengthened in-context prompt, applied to B1 and B1-c alike
                     ask = (f'Use only the definition given above, even if it differs from the usual meaning of the word "{Q}". Check each kind of object that counts as "{Q}" '
                            f'under this definition, and answer yes if and only if at least one of them is visible. ') + ask

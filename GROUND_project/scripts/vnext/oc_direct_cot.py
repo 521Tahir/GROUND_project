@@ -48,7 +48,7 @@ with open(out_p, "a") as f:
     for k, q in enumerate(qs):
         if (q["image_id"], q["category"]) in done: continue
         img = Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); Q = q["category"]
-        ask = f"Is there {a(Q)} in the image?" if U[Q]["family"] in ("F4", "WN", "WNedit", "OI") else f'Is there a "{Q}" in the image?'
+        ask = f"Is there {a(Q)} in the image?" if U[Q]["family"] in ("F4", "WN", "WNedit", "OI") else (f'Is there an item of the product category "{Q}" in the image?' if U[Q]["family"] == "RETAIL" else f'Is there a "{Q}" in the image?')
         prompt = (" ".join(rules_text(Q, U)) + " " + ask + " Use only the definitions above, even if they differ from the usual meaning of the words. "
                   "Think step by step: list which objects that count as this category are visible in the image, then finish with exactly 'Final answer: yes' or 'Final answer: no'.")
         msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": prompt}]}]
