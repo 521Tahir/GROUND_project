@@ -8,7 +8,7 @@ Sources:
 - `GROUND_V2/results/TABLE_DATA/m4_directcot.json` (code/evaluation/v2_m4_directcot.py)
 - `GROUND_V2/results/TABLE_DATA/v1_recomputed/compute_matched.json` (code/evaluation/v2_rerun_v1_with_retries.py)
 - `GROUND_V2/results/TABLE_DATA/chils.json` (code/evaluation/v2_chils.py (after job V2CH))
-- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH)) — **missing**
+- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH))
 - `GROUND_V1/results/TABLE_DATA/paired_vs_compiler.json` (GROUND_V1/code/v1_paired_vs_compiler.py)
 - `GROUND_V1/results/TABLE_DATA/equivalence.json` (GROUND_V1/code/v1_equivalence.py)
 
@@ -155,7 +155,15 @@ Name-only subclass sets equal to the compiled definition: 0/29 (mean Jaccard 0.1
 
 ## 4. CHiLS-style baseline on Retail (CONFIRMATORY)
 
-**PENDING** — waiting for code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH) (Retail-CLOSED).
+| method | acc % | FPR % | FNR % | Δ | ci_img 95% | ci_twoway 95% | McNemar p | discordant (ref only, method only) |
+|---|---|---|---|---|---|---|---|---|
+| CHiLS (name-only 32B subclasses) | 87.58 | 16.18 | 8.66 | 5.96 | [4.26, 7.72] | [1.86, 10.92] | 5.31e-12 | [95, 22] |
+| CHiLS (name-only 32B subclasses, B0 reweighting) | 88.64 | 11.44 | 11.27 | 4.90 | [2.92, 6.98] | [0.98, 9.28] | 1.09e-07 | [94, 34] |
+| CHiLS (compiled leaves) | 93.63 | 2.78 | 9.97 | -0.08 | [-0.25, 0.00] | [-0.50, 0.00] | 1.0000 | [0, 1] |
+| CHiLS (compiled leaves, B0 reweighting) | 92.48 | 5.23 | 9.80 | 1.06 | [-0.51, 2.72] | [-2.00, 4.37] | 0.1654 | [44, 31] |
+
+Name-only subclass sets equal to the taxonomy's groundable members: 9/25.
+
 ## 5. GROUND-ONTO vs the 32B-CoT compiler with identical evidence (HISTORICAL; the ±1 margin was chosen in V1 after seeing data)
 
 | benchmark | ONTO acc % | CoT-compiler acc % | Δ | 95% CI | ONTO only / CoT only | McNemar p | categories exact |

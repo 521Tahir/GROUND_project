@@ -10,14 +10,13 @@ Sources:
 - `GROUND_V2/results/TABLE_DATA/m3_semantics.json` (code/evaluation/v2_m3_semantics.py)
 - `GROUND_V2/results/TABLE_DATA/m4_directcot.json` (code/evaluation/v2_m4_directcot.py)
 - `GROUND_V2/results/TABLE_DATA/chils.json` (code/evaluation/v2_chils.py (after job V2CH))
-- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH)) — **missing**
+- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH))
 - `GROUND_V2/results/TABLE_DATA/ablation.json` (code/evaluation/v2_ablation.py)
 
 Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means GROUND-ONTO is more accurate. Percentages have 2 decimals; Brier/NLL/ECE 4 decimals.
 
 Status **historical**: the TEST split was examined in V1. **confirmatory**: fresh val2014 TEST, protocol frozen before any output existed. Δ is relative to the benchmark's GROUND-ONTO reference: A4/V1 for historical rows, V2 for confirmatory rows. Machine-readable copy: `MASTER_RESULTS_V2.csv`.
 
-**PENDING** — waiting for code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH) (confirmatory rows).
 | benchmark | status | method | n | acc % | FPR % | FNR % | Δ | CI | CI type |
 |---|---|---|---|---|---|---|---|---|---|
 | o1 | historical | B0 (no definition) | 3,271 | 60.50 | 19.11 | 64.45 | 35.43 | [33.69, 37.13] | image |
@@ -133,6 +132,26 @@ Status **historical**: the TEST split was examined in V1. **confirmatory**: fres
 | o2-misleading | historical | CHiLS-name | 3,106 | 62.27 | 8.72 | 77.72 | 30.65 | [28.48, 32.71] | image |
 | o2-misleading | historical | CHiLS-name+rw | 3,106 | 62.81 | 2.78 | 84.61 | 30.10 | [28.09, 32.00] | image |
 | o2-misleading | historical | CHiLS-hier+rw | 3,106 | 77.40 | 20.44 | 25.57 | 15.52 | [13.89, 17.13] | image |
+| Retail-CLOSED | confirmatory | GROUND-ONTO V2 | 1,224 | 93.55 | 2.94 | 9.97 | – | – | – |
+| Retail-CLOSED | confirmatory | GROUND-ONTO V1 rule | 1,224 | 93.63 | 2.78 | 9.97 | -0.08 | [-0.50, 0.00] | image×category |
+| Retail-CLOSED | confirmatory | B0 (no definition) | 1,224 | 87.01 | 14.71 | 11.27 | 6.54 | [2.15, 11.45] | image×category |
+| Retail-CLOSED | confirmatory | B1 (rules in context) | 1,224 | 91.42 | 11.27 | 5.88 | 2.12 | [-1.36, 5.92] | image×category |
+| Retail-CLOSED | confirmatory | B1-c (compiled definition in context) | 1,224 | 91.58 | 8.82 | 8.01 | 1.96 | [-1.17, 5.33] | image×category |
+| Retail-CLOSED | confirmatory | B2-7B + same evidence and rule | 1,224 | 92.97 | 5.56 | 8.50 | 0.57 | [-0.92, 2.16] | image×category |
+| Retail-CLOSED | confirmatory | B2-32B + same evidence and rule | 1,224 | 94.93 | 4.08 | 6.05 | -1.39 | [-3.12, 0.10] | image×category |
+| Retail-CLOSED | confirmatory | B2-32B-CoT + same evidence and rule | 1,224 | 93.55 | 2.94 | 9.97 | 0.00 | [0.00, 0.00] | image×category |
+| Retail-CLOSED | confirmatory | CHiLS (name-only 32B subclasses) | 1,224 | 87.58 | 16.18 | 8.66 | 5.96 | [1.86, 10.92] | image×category |
+| Retail-CLOSED | confirmatory | CHiLS (name-only 32B subclasses, B0 reweighting) | 1,224 | 88.64 | 11.44 | 11.27 | 4.90 | [0.98, 9.28] | image×category |
+| Retail-CLOSED | confirmatory | CHiLS (compiled leaves) | 1,224 | 93.63 | 2.78 | 9.97 | -0.08 | [-0.50, 0.00] | image×category |
+| Retail-CLOSED | confirmatory | CHiLS (compiled leaves, B0 reweighting) | 1,224 | 92.48 | 5.23 | 9.80 | 1.06 | [-2.00, 4.37] | image×category |
+| Bool-V2 | confirmatory | GROUND-ONTO V2 | 2,688 | 92.63 | 5.73 | 9.00 | – | – | – |
+| Bool-V2 | confirmatory | GROUND-ONTO V1 rule | 2,688 | 92.26 | 9.60 | 5.88 | 0.37 | [-0.94, 1.67] | image×category |
+| Bool-V2 | confirmatory | B0 (no definition) | 2,688 | 53.20 | 79.54 | 14.06 | 39.43 | [32.18, 46.57] | image×category |
+| Bool-V2 | confirmatory | B1 (rules in context) | 2,688 | 70.16 | 40.70 | 18.97 | 22.47 | [16.78, 28.65] | image×category |
+| Bool-V2 | confirmatory | B1-c (compiled definition in context) | 2,688 | 78.79 | 32.07 | 10.34 | 13.84 | [9.80, 18.35] | image×category |
+| Bool-V2 | confirmatory | B2-7B + same evidence and rule | 2,688 | 58.63 | 0.97 | 81.77 | 34.00 | [25.33, 43.06] | image×category |
+| Bool-V2 | confirmatory | B2-32B + same evidence and rule | 2,688 | 82.96 | 8.41 | 25.67 | 9.67 | [2.12, 20.55] | image×category |
+| Bool-V2 | confirmatory | B2-32B-CoT + same evidence and rule | 2,688 | 91.78 | 5.88 | 10.57 | 0.86 | [0.00, 2.47] | image×category |
 | o1 | historical (ablation) | exact reasoner + A4, V1 rule | 3,271 | 95.93 | – | – | – | – | – |
 | o1 | historical (ablation) | exact reasoner + A4, V2 rule | 3,271 | 95.60 | – | – | – | – | – |
 | o2 | historical (ablation) | exact reasoner + A4, V1 rule | 3,106 | 92.92 | – | – | – | – | – |

@@ -531,9 +531,7 @@
   "compiler_truncated_at_cap": {
    "B2-7B": [],
    "B2-32B": [],
-   "B2-32B-CoT": [
-    "user:tanesaq"
-   ]
+   "B2-32B-CoT": []
   },
   "compilers": {
    "B2-7B": {
@@ -550,6 +548,11 @@
     "correct": 51,
     "n": 64,
     "parsed": 63
+   }
+  },
+  "compiler_regenerated": {
+   "B2-32B-CoT": {
+    "user:tanesaq": 2474
    }
   },
   "direct_cot_7b": {

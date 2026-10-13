@@ -6,7 +6,7 @@ Command: `python3 code/evaluation/v2_render_docs.py`
 
 Sources:
 - `GROUND_V2/results/TABLE_DATA/m7_calibration.json` (code/evaluation/v2_m7_calibration.py)
-- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH)) — **missing**
+- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH))
 
 Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means GROUND-ONTO is more accurate. Percentages have 2 decimals; Brier/NLL/ECE 4 decimals.
 
@@ -128,4 +128,8 @@ For the selected calibrator (A4), the positive-class ECE on TEST is 0.2288 and t
 
 ## 8. Calibration under distribution shift (fresh val2014 TEST, calibrator fitted on historical DEV)
 
-**PENDING** — waiting for code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH) (calibration_shift.fresh_test).
+| data | Brier | NLL | ECE15 | mean p (positives) |
+|---|---|---|---|---|
+| fresh TEST (A4-plain) | 0.0088 | 0.0335 | 0.0047 | 0.7683 |
+| historical TEST (A4, V1 evidence; different evidence source) | 0.0079 | 0.0300 | 0.0046 | 0.7712 |
+

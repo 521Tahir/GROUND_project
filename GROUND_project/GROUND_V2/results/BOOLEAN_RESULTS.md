@@ -7,7 +7,7 @@ Command: `python3 code/evaluation/v2_render_docs.py`
 Sources:
 - `GROUND_V2/results/TABLE_DATA/m3_semantics.json` (code/evaluation/v2_m3_semantics.py)
 - `GROUND_V1/results/TABLE_DATA/bool.json` (GROUND_V1/code/v1_bool.py)
-- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH)) — **missing**
+- `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH))
 
 Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means GROUND-ONTO is more accurate. Percentages have 2 decimals; Brier/NLL/ECE 4 decimals.
 
@@ -86,4 +86,43 @@ Two-way (image × category) interval for the 32B-CoT compiler: Δ = 1.47, 95% [0
 
 ## 4. Bool-V2 (CONFIRMATORY: fresh images, held-out templates T4–T8)
 
-**PENDING** — waiting for code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH) (Bool-V2).
+| TEST questions | images | concepts |
+|---|---|---|
+| 2,688 | 391 | 40 |
+
+V2 rule (selected on fresh DEV): lo = 0.2169, hi = 0.5000, U→YES; 92.15% determinate, with 93.90% accuracy on them.
+
+| method | acc % | FPR % | FNR % | Δ | ci_img 95% | ci_twoway 95% | McNemar p | discordant (ref only, method only) |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO V2 | 92.63 | 5.73 | 9.00 | ref | – | – | – | – |
+| GROUND-ONTO V1 rule | 92.26 | 9.60 | 5.88 | 0.37 | [-0.45, 1.17] | [-0.94, 1.67] | 0.3533 | [52, 42] |
+| B0 (no definition) | 53.20 | 79.54 | 14.06 | 39.43 | [37.55, 41.26] | [32.18, 46.57] | 1.05e-224 | [1169, 109] |
+| B1 (rules in context) | 70.16 | 40.70 | 18.97 | 22.47 | [20.60, 24.35] | [16.78, 28.65] | 6.56e-112 | [706, 102] |
+| B1-c (compiled definition in context) | 78.79 | 32.07 | 10.34 | 13.84 | [12.09, 15.54] | [9.80, 18.35] | 1.69e-61 | [461, 89] |
+| B2-7B + same evidence and rule | 58.63 | 0.97 | 81.77 | 34.00 | [32.36, 35.59] | [25.33, 43.06] | 5.58e-206 | [986, 72] |
+| B2-32B + same evidence and rule | 82.96 | 8.41 | 25.67 | 9.67 | [8.32, 11.06] | [2.12, 20.55] | 5.22e-46 | [313, 53] |
+| B2-32B-CoT + same evidence and rule | 91.78 | 5.88 | 10.57 | 0.86 | [0.52, 1.22] | [0.00, 2.47] | 1.55e-06 | [24, 1] |
+
+### Compiler formula correctness (equivalent to the reference formula)
+
+| compiler | correct | n | parsed |
+|---|---|---|---|
+| B2-7B | 10 | 64 | 14 |
+| B2-32B | 34 | 64 | 60 |
+| B2-32B-CoT | 51 | 64 | 63 |
+
+### Accuracy by template
+
+| method | T4 | T5 | T6 | T7 | T8 |
+|---|---|---|---|---|---|
+| GROUND-ONTO V2 | 90.76 | 93.01 | 95.11 | 93.46 | 91.52 |
+| GROUND-ONTO V1 rule | 90.62 | 92.58 | 95.11 | 92.69 | 90.87 |
+| B0 (no definition) | 66.21 | 48.09 | 54.60 | 49.23 | 40.87 |
+| B1 (rules in context) | 72.55 | 67.58 | 74.95 | 75.19 | 58.04 |
+| B1-c (compiled definition in context) | 85.66 | 67.58 | 86.69 | 79.04 | 70.43 |
+| B2-7B + same evidence and rule | 46.76 | 54.87 | 60.67 | 65.19 | 71.52 |
+| B2-32B + same evidence and rule | 70.34 | 89.41 | 88.45 | 89.04 | 83.26 |
+| B2-32B-CoT + same evidence and rule | 90.62 | 92.37 | 94.52 | 90.38 | 91.52 |
+
+Direct CoT 7B on 788 TEST questions: 69.04% (V2 on the same subset: 93.27%), unparsed 1, 5.45 s/q, 208.82 tokens/q.
+
