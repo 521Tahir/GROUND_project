@@ -15,4 +15,30 @@
 
 \begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{tables/v2/cost_measured}}
 \caption{Measured seconds per image on one A6000 (7B unless stated). \onto{} rows include the leaf queries the workload needs. ``Warm'' means the image's leaf decisions are cached. VL-32B rows include the image prefill, which V1's per-unit model omitted.}\label{tab:costm}\end{table}
-%RESULTS-TEXT:cost
+\paragraph{Single ontology, few questions: in-context answering is cheaper.}
+\begin{itemize}
+\item With one question per image, \onto{} costs \kWoneOnto\,s: a prefill plus sequential leaf queries. B1-c costs \kWoneBonec\,s and 7B direct CoT \kWoneCot\,s.
+\item With ten questions, \onto{} costs \kWtwoOnto\,s against \kWtwoBonec\,s for B1-c.
+\item For one ontology and few questions, in-context answering with a 7B model is therefore the cheapest option, and we state this as a limitation of \onto{}.
+\end{itemize}
+
+\paragraph{Evidence reuse: several ontologies or versions.}
+\begin{itemize}
+\item With five ontologies of ten questions each over the same images, \onto{} with MLLM-only evidence costs about the same as B1-c: \kWthreeOnto\,s against \kWthreeBonec\,s. Evidence for the union of leaves is computed once, while B1-c re-asks each question. With the detector pass added (upper bound below), B1-c is still cheaper at this scale.
+\item Over 30 ontology versions with ten questions each, \onto{} needs \kWfourOntoTotal\,s in total with MLLM-only evidence (the first version's evidence plus decisions only), plus at most \kOwlPerImg\,s for the detector. B1-c re-asks every version for \kWfourBonec\,s. This is where evidence reuse pays off.
+\item A warm-cache decision takes about \kWfiveWarmUs\,$\mu$s, and the exact value of a 20-leaf non-unate formula takes \kWnine\,ms on CPU.
+\item Caching all 80 leaves of an image cold costs \kWfiveCold\,s.
+\item A leaf introduced by an edit costs \kWsevenNew\,s per image.
+\item These \onto{} rows time the MLLM leaf queries only. The OWLv2 pass of the two-source evidence adds at most \kOwlPerImg\,s per image. That figure is the whole detector job's wall time divided by its images, model load and a shared GPU included, so it is an upper bound and was not measured in isolation.
+\end{itemize}
+
+\paragraph{Larger models.} With the image prefill included, VL-32B B1-c costs \kBigOne\,s for one question and \kBigTen\,s for ten. Loading the models once takes \kLoadSeven\,s (7B) and \kLoadBig\,s (VL-32B).
+
+\paragraph{Reconciliation with V1's cost model.} V1 composed per-question costs from separately timed units, and those units were biased in both directions.
+\begin{itemize}
+\item For a single image and question, the model gave \kModelBigOne\,s for VL-32B B1-c, because the 32B image prefill was omitted. The measured cost is \kBigOne\,s.
+\item The same model gave \kModelSevenOne\,s for 7B B1-c, against \kWoneBonec\,s measured.
+\item It gave \kModelOntoOne\,s for \onto{} on demand, against \kWoneOnto\,s measured.
+\end{itemize}
+We therefore replace V1's composed totals with the measurements above. V1's qualitative conclusion survives only in its weaker form: \onto{} is \emph{not} cheaper for a single ontology, and it becomes cheaper when evidence is reused across ontologies, versions or many questions.
+
