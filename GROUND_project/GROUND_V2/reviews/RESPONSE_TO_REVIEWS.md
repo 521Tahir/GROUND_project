@@ -37,3 +37,21 @@ Each point is marked **FIXED** (code, data or text changed; commit given), **ADD
 | W10 / Q5: the high end of the band grid is bounded below by 0.5 | **UNRESOLVED (by design)** | The grid was pre-registered and is kept. A wider grid would have to be selected on DEV and confirmed on new data. |
 | W11: text errors (CHiLS range, "B1-c lead", "exact member list", witness numbers, H2 claims, "frozen before output existed") | **FIXED** | Each is corrected. The CHiLS range macro now covers generated ontologies only. Witness numbers are given for both o1-Bool and Bool-V2. |
 | Q2: DL encoding for Prop. 1 | **FIXED** | An encoding paragraph is added to the proof. |
+
+## Follow-up on the meta-review (NAACL_META_REVIEW.md)
+
+| Point | Status | What changed |
+|---|---|---|
+| N1: appendix tables missing from the NAACL PDF | **FIXED** | `table*[H]` is not valid in two-column mode. Tables are now top-placed wide floats, and each appendix subsection points to its tables. All 16 tables render, and the appendix stays two-column (ARR). |
+| N2: "no truncation" claim vs 14 Bool-V2 VL-32B outputs | **FIXED** | The 14 outputs were re-generated with 2,048 tokens before the final run (overlay file; logged). The text now says truncated outputs were re-generated, not that none were truncated. |
+| N3: "inside the family" | **FIXED** | It now reads: V1's band is one point of V2's search grid, but V2 evaluates with the exact value, so the two coincide only on unate formulas. |
+| H3 still presented as a finding in the abstract and intro | **FIXED** | The abstract and intro call it a property that holds by construction. They also note that a trivial NO→UNKNOWN mapping avoids it, and give V2's own forced-pipeline reference (higher open accuracy). |
+| Prop. 4(a) false under the band | **FIXED** | It is now an order statement (NO < UNKNOWN < YES) in the paper, the NAACL build and the proofs document. |
+| Sequential bound for partial concepts | **FIXED** | The bound is the leaf occurrences in `f`; `|L(Q)|` only for flat OK concepts. |
+| Prop. 6 untested | **FIXED** | New simulation test of the Fréchet/Boole bounds under independent, comonotone and disjoint false positives (17 tests in total). |
+| "Independent verifier" wording; deleting score fields still verified | **FIXED** | The wording is now "verifier working from the raw definitions without the compiler; shares only the evaluator". With an evidence store, missing score or threshold fields now fail verification (test added). |
+| "Exact compiled member list" for B1-c | **FIXED** | It is now described as the reasoner's compiled definition (member list or Boolean description). |
+| Undisclosed lower bound of 0.5 on the band grid | **FIXED (disclosed)** | The grid is stated in the setup. |
+| B2-32B band explanation cannot be checked | **ACKNOWLEDGED** | The text now says the band was not recorded and that the explanation is an interpretation. |
+| Stray "(yes)", the −1.4 wording, the intro omitting the B2-32B loss, the appendix B.1 reference | **FIXED** | |
+| No conformance metric; no natural-language definitions; no risk–coverage curves; novelty | **UNRESOLVED / ACKNOWLEDGED** | A matched-coverage comparison replaces the curves. Natural-language definitions and limited novelty are stated as limitations. |

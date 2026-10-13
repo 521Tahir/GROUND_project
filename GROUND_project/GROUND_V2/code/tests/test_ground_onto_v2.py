@@ -261,3 +261,23 @@ def test_rejected_certificates_verify_for_every_reason():
     tbox = {"x": {"rules": [{"type": "union", "of": ["a", "ext"]}]}}; C = Compiler(tbox, V); cert = make_certificate(C, "x", {**dec, "a": T})
     assert cert["compile_status"] == "partial" and verify(cert, tbox, V, {**dec, "a": T})
     assert not verify({**cert, "compile_status": "ok"}, tbox, V, {**dec, "a": T})
+
+
+def test_P6_large_union_false_positive_bounds():
+    """Added after meta-review: for a truly negative flat concept, P(YES) lies between max_c q_c and min(1, sum_c q_c) (Frechet / Boole),
+    checked by simulation under independent and under positively/negatively dependent leaf false positives."""
+    import random
+    rng = random.Random(0)
+    for _ in range(200):
+        k = rng.randint(1, 12); q = [rng.uniform(0, 0.2) for _ in range(k)]
+        for mode in ("indep", "comon", "anti"):
+            hits = 0; N = 4000
+            for _ in range(N):
+                if mode == "indep": fp = [rng.random() < x for x in q]
+                elif mode == "comon": u = rng.random(); fp = [u < x for x in q]                      # maximal positive dependence
+                else:
+                    u = rng.random(); acc = 0.0; fp = []
+                    for x in q: fp.append(acc <= u < acc + x); acc += x                                 # disjoint events (maximal negative dependence)
+                hits += any(fp)
+            p = hits / N; tol = 4 * (0.25 / N) ** 0.5
+            assert max(q) - tol <= p <= min(1.0, sum(q)) + tol, (mode, q, p)
