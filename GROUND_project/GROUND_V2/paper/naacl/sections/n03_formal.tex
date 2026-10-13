@@ -1,0 +1,25 @@
+\section{Guarantees}\label{sec:formal}
+Full statements and proofs are in \cref{app:proofs}. Each statement is checked by a randomised property test against an independent oracle; the 14 tests all pass. (U) marks unconditional statements and (C) statements conditional on the leaf decisions.
+\begin{itemize}
+\item \textbf{Exact compilation (U).} For \textsc{ok} concepts, the compiled leaf set $L(Q)$ equals the entailed leaf set. For partial concepts it is a lower bound, and every input outside the language is \textsc{rejected} with a reason.
+\item \textbf{Conformance (C).} With complete and correct leaf decisions, the answer equals the gold answer. Every remaining error is therefore a perception error.
+\item \textbf{Renaming invariance (U).} A bijection on user names changes no answer, compile status or missing set.
+\item \textbf{Monotonicity: three separate statements.} These replace V1's statement, whose clause on adding a member fails once evidence can be missing.
+\begin{itemize}
+\item \emph{Flat concepts (U):} raising a leaf probability can only turn NO into YES.
+\item \emph{Information (U):} refining $U$ decisions never flips a YES or a NO.
+\item \emph{Edits:} ontology edits are not monotone.
+\end{itemize}
+\item \textbf{UNKNOWN (U).} The answer is UNKNOWN exactly when two completions consistent with the observations disagree. A partial concept without a positive witness is never NO.
+\item \textbf{Strong Kleene logic (U).} It is sound, and it is complete on unate formulas. It is incomplete in general: for $\mathrm{has}(a)\vee\neg\mathrm{has}(a)$ with $a$ undetermined it returns $U$, although every completion is true.
+\item \textbf{V1's rule as a special case (U).} Thresholding the Gödel min/max score at $t<\tfrac12$ equals banded Kleene with band $[t,1-t]$ accepting $T$ and $U$.
+\item \textbf{Sequential evaluation (U).} Short-circuit evaluation returns $\mathrm{val}$ exactly and visits at most $|L(Q)|$ leaves.
+\item \textbf{Incremental compilation (U).} Recompiling the reverse-dependency closure equals full recompilation.
+\item \textbf{Certificates (U).} An accepted certificate is sound, and any change to a certified decision or definition makes verification fail.
+\end{itemize}
+\paragraph{Complexity.}
+\begin{itemize}
+\item Compilation is $\Theta(|E|+\sum_Q|L(Q)|)$, linear in input \emph{plus output}.
+\item An edit costs $O\big(\sum_{K\in R(Q)}(\deg K+|L(K)|)\big)$, summed over the reverse-dependency closure.
+\item A decision costs $O(|f|)$ for unate formulas and $O(|f|2^{u})$ otherwise, with $u\le16$ undetermined leaves.
+\end{itemize}

@@ -1,0 +1,15 @@
+\section{Related Work}\label{sec:related}
+\paragraph{Hallucination in MLLMs.} MLLM hallucination is measured against the world \citep{li2023pope,rohrbach2018chair,wang2023amber}. Methods that reduce it work at decoding time \citep{leng2024vcd,huang2024opera,liu2025vti} or correct outputs after the fact \citep{yin2024woodpecker}. None of them takes a user ontology as input.
+
+\paragraph{Knowledge conflicts.} Language models prefer what they learned in pre-training to context that conflicts with it \citep{longpre2021entity,xie2024chameleon}. Our renaming intervention borrows this counterfactual design.
+
+\paragraph{Hierarchies and descriptions for recognition.} Some methods classify images using language descriptions of familiar classes \citep{menon2023visual,pratt2023cupl}. CHiLS \citep{novack2023chils} scores a class by its best subclass. This is the step closest to taking the maximum over compiled leaves. We do not claim that step as new, and we compare against a CHiLS-style baseline.
+
+\paragraph{Programs and ontology injection.} Several systems have a language model write a program that is then executed \citep{gupta2023visprog,suris2023vipergpt,pan2023logiclm}; our B2 compilers instantiate this pattern. Ontology-RAG \citep{sharma2025ograg} puts the ontology into the prompt, which our B1 baseline mirrors. None of these approaches checks that the program conforms to the ontology. None represents undetermined evidence or re-compiles incrementally.
+
+\paragraph{Logic and verification.} Our UNKNOWN rests on two classical ideas:
+\begin{itemize}
+\item strong Kleene logic \citep{kleene1952,fitting1991};
+\item supervaluation, under which a sentence is true when every completion makes it true \citep{vanfraassen1966}.
+\end{itemize}
+Our updates and certificates draw on two further lines of work. Incremental $\mathcal{EL}$ classification \citep{kazakov2013incremental} updates entailments after edits. Proof-carrying code \citep{necula1997pcc} pairs an untrusted producer with a small checker, and our certificates follow that pattern. What is specific to our setting is that cached \emph{visual} evidence stays valid across ontology versions. Conformal risk control \citep{angelopoulos2024crc} gives distribution-free guarantees; we claim none.

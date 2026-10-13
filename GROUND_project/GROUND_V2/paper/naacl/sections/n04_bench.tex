@@ -1,0 +1,39 @@
+\section{Benchmarks and Setup}\label{sec:bench}
+\paragraph{Historical benchmarks (V1).} These were built on 450 COCO train2014 images with exhaustive labels:
+\begin{itemize}
+\item two generated user ontologies, o1 and o2, with 29 categories each, nonce names, nested definitions and redefined real words;
+\item neutral and misleading renamings of both, with several draws;
+\item WordNet with user edits;
+\item the Open Images hierarchy;
+\item an LVIS split with 866 leaves;
+\item o1-Bool, with 27 scene concepts.
+\end{itemize}
+Their TEST splits were examined while V1 was developed. We label them \emph{historical}, and V2 selects nothing on them.
+
+\paragraph{Confirmatory benchmarks (new).}
+\begin{itemize}
+\item \emph{Images.} Fresh val2014 images with exhaustive labels: \mRetailNImg{} TEST images for Retail, out of 200 DEV and 400 TEST. They are disjoint from the CHAIR and POPE samples and from every V1 split; five images that also occur in the V1 LVIS split were dropped.
+\item \emph{Retail.} The Google Product Taxonomy, mapped to COCO without any model by matching full category names to COCO names and their LVIS synonyms. 25 taxonomy nodes, up to five levels deep, become concepts with the taxonomy's own names. Every concept also contains unmapped product types, so it is \textsc{partial} under the \emph{open} reading. The \emph{closed} reading restricts it to its groundable members.
+\item \emph{Bool-V2.} 64 new scene concepts over o2, WordNet and COCO operands. TEST uses five templates never seen on DEV, such as double negation and a negated conjunction.
+\item \emph{Edit streams.} 30 seeded edits per base, over o1, o2, WordNet and Retail. The three official taxonomy versions are identical on the groundable subtrees, so real version history offers no groundable edits.
+\end{itemize}
+Gold labels equal the compiled ontology applied to the exhaustive labels. We checked this for every question of every benchmark.
+
+\paragraph{Methods.} Unless stated otherwise, every method uses the same frozen Qwen2.5-VL-7B. The baselines are:
+\begin{itemize}
+\item \textbf{B0}: the category name only;
+\item \textbf{B1}: oracle-retrieved rules in context;
+\item \textbf{B1-c}: the exact compiled member list in context;
+\item \textbf{B2}: an LLM compiler (7B, 32B, or 32B with chain-of-thought) whose output is scored with \emph{our} evidence and decision procedure;
+\item \textbf{CHiLS-style} \citep{novack2023chils}: subclasses generated from the name only, or the compiled leaves with name reweighting;
+\item \textbf{direct multimodal chain-of-thought} (7B and VL-32B, with 1{,}024 tokens).
+\end{itemize}
+Each scored method has its own DEV threshold, or its own band and U-policy. Confirmatory evidence is the plain margin plus OWLv2, calibrated on historical DEV, with no trained component.
+
+\paragraph{Protocol and statistics.} The confirmatory analysis and its hypotheses were frozen before any output existed. They are:
+\begin{itemize}
+\item \textbf{H1}: \ontovv{} is better than B1-c;
+\item \textbf{H2}: \ontovv{} is equivalent to the 32B-CoT compiler within $\pm1.0$ point on Retail (TOST), and better on Bool-V2;
+\item \textbf{H3}: \ontovv{} never gives an unjustified NO under the open reading.
+\end{itemize}
+Holm correction is applied over H1--H3. Intervals come from bootstraps (10{,}000 resamples) that resample images, or images and categories jointly.
