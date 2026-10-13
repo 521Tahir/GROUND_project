@@ -8,6 +8,14 @@ The groundable leaves $\mathcal{V}$ are the 80 COCO classes, or the 866 LVIS cla
 \end{itemize}
 Definitions must be acyclic.\label{def:lang} The compiled extension is $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$. A concept is \emph{partial} if an external name occurs in it; $L(Q)$ is then a lower bound.
 
+\paragraph{Terminology.} \ontov{} (``V1'') denotes the single-threshold variant of this interface:
+\begin{itemize}
+\item it decides a flat concept by $\max_{c\in L(Q)}p(c)>\tau$;
+\item it decides a Boolean concept by thresholding a Gödel min/max score;
+\item it uses evidence that includes a trained region lens.
+\end{itemize}
+We describe it fully here and compare against it throughout. The ``historical'' benchmarks are the ones used while it was developed. No result depends on unpublished material.
+
 \paragraph{Errors and the renaming intervention.} We keep V1's three error notions:
 \begin{itemize}
 \item the ontology error;

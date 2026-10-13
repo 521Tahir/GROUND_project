@@ -67,6 +67,26 @@ The H2 tests below are computed exactly as pre-registered; the first analysis ha
 \end{itemize}
 In short, \ontovv{} is clearly better than answering in context on Boolean definitions. It is \emph{not} shown to be more accurate than the strongest compiler given the same evidence; its demonstrated advantage over that compiler is formula correctness, (\hFormVtwo{} against \hFormCot{}), and not accuracy.
 
+
+\subsection{Post-review analyses (not pre-registered)}\label{sec:postreview}
+Independent reviewers raised three concerns. We answer each on the same fresh TEST data, and we label these analyses as \emph{not} pre-registered.
+
+\paragraph{Is H1 driven by extra evidence rather than semantics?} \ontovv{} uses a detector and a supervised calibrator, while B1-c uses one holistic MLLM judgement. We therefore re-ran \ontovv{} on the plain MLLM margin alone (sigmoid of the yes/no margin; DEV band; no detector, no supervised calibrator). It reaches:
+\begin{itemize}
+\item Bool-V2: \hBoolVTwoPlainAcc\%, against \hBoolVTwoBonecAcc\% for B1-c;
+\item Retail: \hRetailPlainAcc\%, against \hRetailBonecAcc\%.
+\end{itemize}
+The Boolean advantage over in-context answering therefore comes from interpreting the ontology, not from the extra evidence.
+
+\paragraph{Is UNKNOWN just abstention?} We let B1 and B1-c abstain on their least confident questions, at the same coverage as \ontovv{}'s determinate answers.
+\begin{itemize}
+\item Bool-V2, at \hBoolVTwoSelCov\% coverage: \ontovv{} reaches \hBoolVTwoSelVtwo\% against \hBoolVTwoSelBonec\% for B1-c.
+\item Retail, at \hRetailSelCov\% coverage: \hRetailSelVtwo\% against \hRetailSelBonec\%, which is essentially equal.
+\end{itemize}
+On flat taxonomy categories, \ontovv{}'s UNKNOWN therefore behaves like confidence-based abstention. On Boolean definitions it does not.
+
+\paragraph{Why is the 32B compiler better on Retail?} Its accuracy exceeds \ontovv{}'s on \hRetailBigBetterCats{} of the 25 categories and falls below it on \hRetailBigWorseCats{}. The advantage is spread across categories rather than concentrated in its single deviating compile. This is consistent with its separately DEV-selected band reaching a better operating point on these images. It is an accuracy loss of \ontovv{}'s band selection, not evidence that deviating from the taxonomy helps.
+
 \subsection{Certificates at scale}\label{sec:certs_res}
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{tables/v2/certificates}}
 \caption{Certificates produced for every TEST question and checked by the independent verifier. Witness: number of certified leaf decisions in a YES/NO certificate, against the number of leaves in the compiled formula. Tamper: (i) one certified leaf decision flipped in the decision store; (ii) the evidence store's score for one certified leaf moved into the band, so the recorded decision no longer follows; (iii) the queried concept's definition altered. All three are detected by construction (decision check, score-band check, ontology hash); the column confirms that the implementation does what \cref{prop:cert} states.}\label{tab:certs}\end{table*}

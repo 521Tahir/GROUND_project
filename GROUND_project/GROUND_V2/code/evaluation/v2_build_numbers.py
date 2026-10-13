@@ -172,6 +172,12 @@ for bm, tag in (("Retail-CLOSED", "Retail"), ("Bool-V2", "BoolVTwo")):
         c_ = r.get("ci_img"); mac(f"h{tag}{nm}iLo", c_[0] if c_ else None, "{:+.1f}"); mac(f"h{tag}{nm}iHi", c_[1] if c_ else None, "{:+.1f}")
     for m, nm in (("CHiLS (name-only 32B subclasses)", "ChName"), ("CHiLS (name-only 32B subclasses, B0 reweighting)", "ChNameRw"), ("CHiLS (compiled leaves, B0 reweighting)", "ChHierRw")):
         mac(f"h{tag}{nm}Acc", g(M, m, "acc"), "{:.1f}")
+    sm = R.get("selective_matched", {}); mac(f"h{tag}SelCov", sm.get("v2_coverage"), "{:.1f}"); mac(f"h{tag}SelVtwo", sm.get("v2_selective_acc"), "{:.1f}")
+    mac(f"h{tag}SelBonec", sm.get("B1-c (compiled definition in context)"), "{:.1f}"); mac(f"h{tag}SelBone", sm.get("B1 (rules in context)"), "{:.1f}")
+    mac(f"h{tag}PlainAcc", g(M, "GROUND-ONTO V2, plain margin only (post-review)", "acc"), "{:.1f}")
+    pc = R.get("per_category", {})
+    mac(f"h{tag}BigBetterCats", sum(v.get("B2-32B + same evidence and rule", 0) > v.get("GROUND-ONTO V2", 0) + 1e-9 for v in pc.values()) if pc else None, "{:d}")
+    mac(f"h{tag}BigWorseCats", sum(v.get("B2-32B + same evidence and rule", 0) < v.get("GROUND-ONTO V2", 0) - 1e-9 for v in pc.values()) if pc else None, "{:d}")
     vr = R.get("v2_rule", {}); mac(f"h{tag}Det", vr.get("determinate_pct"), "{:.1f}"); mac(f"h{tag}DetAcc", vr.get("acc_determinate"), "{:.1f}"); mac(f"h{tag}Pol", vr.get("u_policy"), "{}")
     cp = R.get("compilers", {})
     for t_, nm in (("B2-7B", "Seven"), ("B2-32B", "Big"), ("B2-32B-CoT", "Cot")):

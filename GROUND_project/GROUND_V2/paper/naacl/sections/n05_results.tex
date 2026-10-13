@@ -29,6 +29,12 @@
 \item \emph{This holds by construction.} Any rule that never answers NO achieves it. Reading B1-c's \emph{no} as UNKNOWN also gives 0\% unjustified NO, with an open-reading accuracy of \hOpenBonecUnkAcc\% (YES recall \hOpenBonecUnkRecall\%), against \hOpenVtwoAcc\% for \ontovv{}. H3 therefore verifies the semantics on a real taxonomy rather than showing a learned advantage. What it shows in practice is that forced-binary interfaces have no principled way to make this choice, whereas \ontovv{} makes it from the ontology's own status (\textsc{partial}) and certifies it.
 \end{itemize}
 
+\paragraph{Post-review analyses (not pre-registered).}
+\begin{itemize}
+\item \emph{Without the detector and calibrator.} \ontovv{} on the plain margin alone still reaches \hBoolVTwoPlainAcc\% on Bool-V2, against \hBoolVTwoBonecAcc\% for B1-c.
+\item \emph{Abstention at matched coverage.} Confidence-abstaining B1-c reaches \hBoolVTwoSelBonec\%, against \hBoolVTwoSelVtwo\% for \ontovv{} (Bool-V2). On Retail they are essentially equal (\hRetailSelBonec\% vs.\ \hRetailSelVtwo\%).
+\item \emph{The 32B compiler on Retail.} Its advantage is spread over \hRetailBigBetterCats{} of the 25 categories. This points to its separately selected band, not to its one deviating compile.
+\end{itemize}
 \subsection{Strong baselines and names (historical)}
 \begin{itemize}
 \item \emph{Direct chain-of-thought.} After re-generating every output that had been truncated, Qwen2.5-VL-32B with direct chain-of-thought reaches \dcOneBigAcc\% on o1 (V1 reported \dcOneBigCapped\% with truncation). \ontovv{}'s rule still leads by $\dcOneBigDVtwo$ points on o1 and $\dcMisBigDVtwo$ under misleading names.

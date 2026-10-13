@@ -161,6 +161,32 @@ def run(name, onto_path, sfx, bool_mode):
             R["direct_cot_7b"] = {"n": len(ks), "acc": 100 * np.mean([r["answer"] is not None and r["answer"] == qt[i]["gold"] for r, i in zip(dc, ks)]),
                                   "v2_same_subset": 100 * np.mean([pv2[i] == g[i] for i in ks]), "unparsed": sum(r["answer"] is None for r in dc),
                                   "sec_per_q": float(np.mean([r["seconds"] for r in dc])), "gen_tokens": float(np.mean([r["gen_tokens"] for r in dc]))}
+    # ---- added AFTER review (not pre-registered) ----
+    # (a) evidence confound: V2 semantics on the plain MLLM margin only (no detector, no supervised calibrator; p = sigmoid(margin)), DEV band
+    pm = lambda i, c: sig(PQ[i][c])
+    def v2_plain(qs, lo_, hi_): return [decide(C, q["category"], {c: (T if pm(q["image_id"], c) > hi_ else F if pm(q["image_id"], c) <= lo_ else U) for c in LEAVES})[0] for q in qs]
+    allpm = np.array([pm(i, c) for i in J["dev"] if i in READY for c in LEAVES]); lows_pm = sorted(set(np.quantile(allpm, np.linspace(0.80, 0.99, 25)).round(4)))
+    bpm = None
+    for lo_ in lows_pm:
+        for hi_ in sorted({0.5, 0.6, 0.7, 0.8, 0.9, 0.95, round(1 - lo_, 4)}):
+            if hi_ <= lo_: continue
+            a_ = v2_plain(qd, lo_, hi_)
+            for pol_ in ("YES", "NO"):
+                acc_ = np.mean([((a == "YES") or (a == "UNKNOWN" and pol_ == "YES")) == q["gold"] for a, q in zip(a_, qd)])
+                if bpm is None or acc_ > bpm[0] + 1e-12: bpm = (acc_, lo_, hi_, pol_)
+    _, lo_, hi_, pol_ = bpm; apm = v2_plain(qt, lo_, hi_)
+    PRED["GROUND-ONTO V2, plain margin only (post-review)"] = [(a == "YES") or (a == "UNKNOWN" and pol_ == "YES") for a in apm]
+    # (b) matched-coverage selective comparison: each scored baseline abstains on its questions closest to its DEV threshold, at V2's coverage
+    cov = np.mean([a != "UNKNOWN" for a in at]); R["selective_matched"] = {"v2_coverage": 100 * cov, "v2_selective_acc": 100 * np.mean([(a == "YES") == y for a, y in zip(at, g) if a != "UNKNOWN"])}
+    if "BL" in dir() and all(os.path.exists(x) for x in bl.values()):
+        for m, fld in (("B1-c (compiled definition in context)", "m_B1_compiled"), ("B1 (rules in context)", "m_B1_rules")):
+            t_ = fit_tau([BL["dev"][(q["image_id"], q["category"])][fld] for q in qd], [q["gold"] for q in qd])
+            sc_ = np.array([BL["test"][(q["image_id"], q["category"])][fld] for q in qt]); keep = np.argsort(-np.abs(sc_ - t_))[:int(round(cov * len(qt)))]
+            R["selective_matched"][m] = 100 * np.mean([(sc_[i] > t_) == g[i] for i in keep])
+    # (c) per-category accuracy: V2 vs every compiler row (explains Retail B2-32B)
+    R["per_category"] = {c: {m: 100 * np.mean([PRED[m][i] == g[i] for i, q in enumerate(qt) if q["category"] == c]) for m in PRED if m.startswith(("GROUND-ONTO V2", "B2-"))}
+                         for c in sorted({q["category"] for q in qt})}
+    R["per_category_n"] = {c: sum(q["category"] == c for q in qt) for c in sorted({q["category"] for q in qt})}
     # ---- added AFTER review (not pre-registered): VL-32B baselines on fixed subsets, paired with V2 on the same questions ----
     K_ = lambda q: (q["image_id"], q["category"]); vx = {}
     bl32 = {sp: f"{OV}/baselines_{sp}_user{sfx}_vl32b.jsonl" for sp in ("dev", "test")}
