@@ -2,7 +2,7 @@
 Evidence: plain Qwen2.5-VL-7B leaf margins (ontocontrol/v2/leaves_qwen7b.jsonl) + OWLv2 (ontocontrol/v2/owl_scores.jsonl); calibrator A4-plain
 fitted on the HISTORICAL OntoControl DEV leaf labels (train2014, 150 images) with the historical plain-Qwen margins; applied unchanged here.
 Writes GROUND_V2/results/TABLE_DATA/heldout.json."""
-import json, os, sys, zipfile, collections, random, math
+import json, os, re, sys, zipfile, collections, random, math
 import numpy as np
 V1 = "/home/tahirahmad/GROUND_project/GROUND_V1"; V2 = "/home/tahirahmad/GROUND_project/GROUND_V2"; sys.path.insert(0, V2 + "/code")
 from ground_onto.compiler import Compiler
