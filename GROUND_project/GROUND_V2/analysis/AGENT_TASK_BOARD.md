@@ -30,7 +30,7 @@ Status values: TODO / RUNNING / DONE / BLOCKED (with reason).
 | ID | Owner | Task | Deliverables | Depends on | Evidence required | Status |
 |---|---|---|---|---|---|---|
 | T01 | A | Full V1 audit and rerun | `analysis/V1_FULL_AUDIT.md`, `analysis/v1_rerun_hashes.txt` | – | Rerun hash comparison | DONE |
-| T02 | B | Correct the propositions to match the code (M2) | `methodology/MATHEMATICAL_PROOFS_V2.md`, `code/ground_onto/*`, `code/tests/test_ground_onto_v2.py` | T01 | 14 property tests pass | DONE |
+| T02 | B | Correct the propositions to match the code (M2) | `methodology/MATHEMATICAL_PROOFS_V2.md`, `code/ground_onto/*`, `code/tests/test_ground_onto_v2.py` | T01 | 15 property tests pass | DONE |
 | T03 | B | One decision semantics (M3) | `methodology/FORMAL_SEMANTICS_V2.md`, `code/ground_onto/decide.py`, `results/TABLE_DATA/m3_semantics.json` | T02 | Fuzzy = banded Kleene on 1974/1974; sequential = exhaustive | DONE |
 | T04 | C | Novelty audit; candidates A–D (M1) | `methodology/NOVELTY_AUDIT.md` | T02 | Prior-work table; each candidate validated or dropped | DONE (A, C kept; B narrowed; D dropped, see audit) |
 | T05 | E | Certificates and verifier (candidate A) | `code/ground_onto/certificate.py`, tests | T02 | Soundness and tamper tests | DONE |

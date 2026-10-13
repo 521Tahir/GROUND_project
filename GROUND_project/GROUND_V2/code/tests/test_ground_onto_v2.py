@@ -216,3 +216,19 @@ def test_P12_goedel_threshold_equals_banded_kleene():                # P12: V1 f
         f = rf(4); t = rng.uniform(0.01, 0.49); p = {c: rng.random() for c in V}
         dec = {c: (T if p[c] > 1 - t else F if p[c] <= t else U) for c in V}
         assert (fz(f, p) > t) == (eval_formula(f, dec) in (T, U))
+
+
+def test_certificate_checks_score_against_band():
+    """Added after review: the verifier rejects a certificate whose recorded leaf decision does not follow from its recorded score and band,
+    and one whose recorded score differs from the evidence store."""
+    from ground_onto.certificate import make_certificate, verify
+    from ground_onto.compiler import Compiler
+    from ground_onto.semantics import T, F, U
+    V = ["a", "b", "c"]; tbox = {"Q": {"rules": [{"type": "union", "of": ["a", "b"]}]}}; C = Compiler(tbox, V)
+    scores = {"a": 0.9, "b": 0.1, "c": 0.4}; band = (0.3, 0.6)
+    dec = {k: (T if v > band[1] else F if v <= band[0] else U) for k, v in scores.items()}
+    cert = make_certificate(C, "Q", dec, scores=scores, band=band)
+    assert cert["answer"] == "YES" and verify(cert, tbox, V, dec, scores=scores)
+    bad = {**cert, "witness": [dict(w, score=0.5) for w in cert["witness"]]}          # score inside the band cannot justify T
+    assert not verify(bad, tbox, V, dec)
+    assert not verify(cert, tbox, V, dec, scores={**scores, "a": 0.95})              # recorded score differs from the evidence store

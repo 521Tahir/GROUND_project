@@ -11,6 +11,7 @@
 \usepackage{enumitem}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{float}
 \usepackage{cleveref}
 \setlist{nosep,leftmargin=*}
 \newtheorem{definition}{Definition}
@@ -47,25 +48,24 @@
 \bibliographystyle{acl_natbib}
 \bibliography{../references}
 \appendix
-\section{Full statements and proofs}\label{app:proofs}
-\input{../sections/06_formal}
+\input{sections/a_proofs}
 \section{Additional results}\label{app:more}
 \subsection{Retail and the open reading}\label{sec:boolinc}
-\begin{table*}[!h]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/confirm_retail}}\caption{Retail-CLOSED, fresh TEST.}\end{table*}
-\begin{table*}[!h]\centering\small\resizebox{0.85\textwidth}{!}{\input{../tables/v2/h3_open}}\caption{Retail, open reading.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/confirm_retail}}\caption{Retail-CLOSED, fresh TEST.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{0.85\textwidth}{!}{\input{../tables/v2/h3_open}}\caption{Retail, open reading.}\end{table*}
 \subsection{Completed direct-CoT audit and CHiLS-style baseline}\label{sec:strong}
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/m4_directcot}}\caption{Direct CoT completion audit (historical 800-question subsets).}\end{table*}
-\begin{table*}[!h]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/chils}}\caption{CHiLS-style baseline, historical benchmarks.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/m4_directcot}}\caption{Direct CoT completion audit (historical 800-question subsets).}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/chils}}\caption{CHiLS-style baseline, historical benchmarks.}\end{table*}
 \subsection{Component replacement, certificates, edits, cost, calibration}\label{sec:calib}
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/ablation}}\caption{Component replacement (historical TEST).}\end{table*}
-\begin{table*}[!h]\centering\small\resizebox{0.95\textwidth}{!}{\input{../tables/v2/certificates}}\caption{Certificates at scale.}\end{table*}
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/edits}}\caption{Edit streams.}\end{table*}
-\begin{table}[!h]\centering\small\resizebox{\columnwidth}{!}{\input{../tables/v2/cost_measured}}\caption{Measured cost per image.}\end{table}
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/calibration}}\caption{Leaf calibration.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/ablation}}\caption{Component replacement (historical TEST).}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{0.95\textwidth}{!}{\input{../tables/v2/certificates}}\caption{Certificates at scale.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/edits}}\caption{Edit streams.}\end{table*}
+\begin{table}[H]\centering\small\resizebox{\columnwidth}{!}{\input{../tables/v2/cost_measured}}\caption{Measured cost per image.}\end{table}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/calibration}}\caption{Leaf calibration.}\end{table*}
 \subsection{The trained \ours{} MLLM}\label{sec:mllm}
 The trained \ours{} MLLM is a separate, supporting system, and no \ontovv{} result uses it. Against the strongest decoding baselines it does not lead CHAIR (OPERA, \nChairsOpera{} vs.\ \nChairsG{} CHAIR$_s$) or AMBER (VTI, \nAmberVti{} vs.\ \nAmberG{}). The diagnosed causes are caption length and recall, an ontology-inert benchmark, and task adaptation.
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\TR{main_hallucination}}\caption{Hallucination benchmarks for the trained \ours{} MLLM (V1 runs).}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\TR{main_hallucination}}\caption{Hallucination benchmarks for the trained \ours{} MLLM (V1 runs).}\end{table*}
 \subsection{Historical results (V1)}
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\TT{v1/main_accuracy}}\caption{Historical main results.}\end{table*}
-\begin{table*}[!h]\centering\small\resizebox{\textwidth}{!}{\TT{v1/name_intervention}}\caption{Renaming intervention.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\TT{v1/main_accuracy}}\caption{Historical main results.}\end{table*}
+\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\TT{v1/name_intervention}}\caption{Renaming intervention.}\end{table*}
 \end{document}

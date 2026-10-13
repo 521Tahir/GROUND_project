@@ -16,7 +16,11 @@ Certificate fields:
 verify(cert, tbox, V, decisions) re-derives membership from the RAW definitions (not from the compiler's output) by a separate recursive
 expansion, re-evaluates the formula on the certificate's partial assignment with every other leaf set to U, and checks that the result equals
 the certified answer (for UNKNOWN: that both completions in the certificate give T and F respectively). It also checks that every certified
-leaf decision matches the decision store and the stated threshold.
+leaf decision matches the decision store and, when a score and threshold are recorded, that the decision follows from them
+(T iff score > tau_hi, F iff score <= tau_lo, U otherwise; with a single threshold tau: T iff score > tau, else F).
+Independence: the verifier does not use the compiler or its cached formulas; it re-derives the formula from the raw definitions. It does
+share the three-valued evaluator (decide.eval3 / eval_formula) with the producer, so an error in that evaluator would not be caught here; the
+evaluator is checked separately by the property tests against brute-force completion enumeration.
 """
 import hashlib, json, itertools
 from .semantics import T, F, U
@@ -33,14 +37,15 @@ def _leaves(f):
 
 def _value(f, assign): return eval_formula(f, assign)
 
-def make_certificate(compiler, q, dec, scores=None, source="mllm+detector", tau=None):
+def make_certificate(compiler, q, dec, scores=None, source="mllm+detector", tau=None, band=None):
     cert = {"concept": q, "ontology_version": ontology_hash(compiler.T), "compile_status": compiler.R[q].status if q in compiler.R else "undefined"}
     f = concept_formula(compiler, q) if q in compiler.R else None
     if f is None:
         cert.update(answer="REJECTED", reason=compiler.R[q].reason if q in compiler.R else "undefined concept"); return cert
     full = eval3(f, dec, "exact"); ans = {T: "YES", F: "NO", U: "UNKNOWN"}[full]; cert["answer"] = ans
     leaves = sorted(set(_leaves(f)))
-    def rec(c): return {"leaf": c, "value": dec.get(c, U), "score": None if scores is None else scores.get(c), "source": source, "threshold": tau}
+    thr = list(band) if band is not None else tau
+    def rec(c): return {"leaf": c, "value": dec.get(c, U), "score": None if scores is None else scores.get(c), "source": source, "threshold": thr}
     if full in (T, F):
         # greedy minimisation: drop leaf decisions while the Kleene value stays determined
         keep = [c for c in leaves if dec.get(c, U) != U]
@@ -95,9 +100,20 @@ def _expand(tbox, V, q, stack=()):
     body = [y for y in (prune(x) for x in kids) if y is not None]
     return {"or": body + [{"leaf": a} for a in sorted(add)]}
 
-def verify(cert, tbox, V, dec, tau=None):
-    """True iff the certificate is valid for these definitions and this decision store."""
+def _rec_consistent(r, scores):
+    """A recorded leaf decision must follow from its recorded score and threshold (when both are recorded), and the recorded score must
+    equal the evidence store's score (when one is given)."""
+    s, thr = r.get("score"), r.get("threshold")
+    if scores is not None and s is not None and r["leaf"] in scores and abs(scores[r["leaf"]] - s) > 1e-12: return False
+    if s is None or thr is None: return True
+    if isinstance(thr, (list, tuple)): lo, hi = thr; want = T if s > hi else F if s <= lo else U
+    else: want = T if s > thr else F
+    return want == r["value"]
+
+def verify(cert, tbox, V, dec, tau=None, scores=None):
+    """True iff the certificate is valid for these definitions, this decision store and (optionally) this evidence store."""
     if cert["ontology_version"] != ontology_hash(tbox): return False
+    if not all(_rec_consistent(r, scores) for r in cert.get("witness", []) + cert.get("known", [])): return False
     try: f = _expand(tbox, set(V), cert["concept"])
     except ValueError: return cert["answer"] == "REJECTED"
     if cert["answer"] == "REJECTED": return False

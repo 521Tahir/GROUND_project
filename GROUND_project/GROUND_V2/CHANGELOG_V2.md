@@ -15,7 +15,7 @@ All dates are 2026-10-12/13 (UTC). Commits are in this repository (`GROUND_V2/`)
 - P1–P8 corrected to match the code: exact compilation with A0, partial and rejected cases; conditional conformance; renaming invariance; P4 split into three statements; sequential exactness; Fréchet/Boole bounds; UNKNOWN semantics; Boolean soundness and unate completeness.
 - New: P10 (incremental compilation), P11 (certificate soundness), P12 (Gödel threshold = banded Kleene).
 - Complexity is now stated with the output term.
-- The 14 property tests pass.
+- The 15 property tests pass (one added after review: the verifier checks scores against bands).
 
 ## Experiments (V2 GPU jobs, queue `vn89`, GPUs 8 and 9 only)
 | Job | Purpose | Script |

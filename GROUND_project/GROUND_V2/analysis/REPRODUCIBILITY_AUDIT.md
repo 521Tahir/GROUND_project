@@ -5,7 +5,7 @@
 
 | Component | Included | How it is verified |
 |---|---|---|
-| Reference implementation and 14 property tests | yes | `pytest` inside the self-test copy |
+| Reference implementation and 15 property tests | yes | `pytest` inside the self-test copy |
 | Every analysis script (one JSON per analysis) | yes | the self-test re-runs the gold check and M3, whose outputs are compared byte-for-byte with the repository |
 | Ontologies, questions, edit streams (historical and fresh) | yes | `v2_gold_check.py`: gold equals the compiled ontology for every question |
 | Cached leaf evidence (MLLM margins, OWLv2) and stored model outputs (baselines, compilers, direct CoT) | yes | all CPU analyses run from these |

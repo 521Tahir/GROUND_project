@@ -7,7 +7,7 @@ GROUND V2 is the research revision that answers the V2 reviewer file (`Reviewer-
 | What | Path |
 |---|---|
 | Reference implementation (compiler, semantics, certificates) | `code/ground_onto/` |
-| Property tests (14) | `code/tests/test_ground_onto_v2.py` |
+| Property tests (15) | `code/tests/test_ground_onto_v2.py` |
 | Every analysis that produces a number (one JSON each) | `code/evaluation/v2_*.py` → `results/TABLE_DATA/*.json` |
 | Results documents (generated from JSON, never hand-edited) | `results/*.md`, `results/MASTER_RESULTS_V2.csv`, by `code/evaluation/v2_render_docs.py` |
 | Paper tables and number macros (generated) | `paper/tables/v2/*.tex`, `paper/v2_numbers.tex`, by `code/evaluation/v2_build_numbers.py`; historical tables `paper/tables/v1/` and `paper/v1_numbers.tex`, by `code/evaluation/v2_build_v1_tables.py` |

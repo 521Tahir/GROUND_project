@@ -161,6 +161,30 @@ def run(name, onto_path, sfx, bool_mode):
             R["direct_cot_7b"] = {"n": len(ks), "acc": 100 * np.mean([r["answer"] is not None and r["answer"] == qt[i]["gold"] for r, i in zip(dc, ks)]),
                                   "v2_same_subset": 100 * np.mean([pv2[i] == g[i] for i in ks]), "unparsed": sum(r["answer"] is None for r in dc),
                                   "sec_per_q": float(np.mean([r["seconds"] for r in dc])), "gen_tokens": float(np.mean([r["gen_tokens"] for r in dc]))}
+    # ---- added AFTER review (not pre-registered): VL-32B baselines on fixed subsets, paired with V2 on the same questions ----
+    K_ = lambda q: (q["image_id"], q["category"]); vx = {}
+    bl32 = {sp: f"{OV}/baselines_{sp}_user{sfx}_vl32b.jsonl" for sp in ("dev", "test")}
+    if all(os.path.exists(x) for x in bl32.values()):
+        B32 = {sp: {(r["image_id"], r["category"]): r for r in map(json.loads, open(bl32[sp]))} for sp in bl32}
+        qd32 = [q for q in qd if K_(q) in B32["dev"]]; it32 = [i for i, q in enumerate(qt) if K_(q) in B32["test"]]
+        for m, fld in (("B0 VL-32B", "m_B0"), ("B1 VL-32B", "m_B1_rules"), ("B1-c VL-32B", "m_B1_compiled")):
+            t_ = fit_tau([B32["dev"][K_(q)][fld] for q in qd32], [q["gold"] for q in qd32])
+            vx[m] = {i: B32["test"][K_(qt[i])][fld] > t_ for i in it32}
+    dp32 = f"{OV}/direct_cot{sfx}_vl32b.jsonl" if not bool_mode else f"{OV}/direct_cot_boolv2_vl32b.jsonl"
+    if os.path.exists(dp32):
+        D32 = {(r["image_id"], r["category"]): r for r in map(json.loads, open(dp32))}
+        vx["Direct CoT VL-32B"] = {i: D32[K_(q)]["answer"] for i, q in enumerate(qt) if K_(q) in D32}   # None = unparsed, scored wrong
+        R["direct_cot_vl32b_meta"] = {"n": len(vx["Direct CoT VL-32B"]), "unparsed": sum(r["answer"] is None for r in D32.values()), "at_1024": sum(r["gen_tokens"] >= 1024 for r in D32.values()),
+                                      "sec_per_q": float(np.mean([r["seconds"] for r in D32.values()])), "gen_tokens": float(np.mean([r["gen_tokens"] for r in D32.values()]))}
+    R["vl32b_subset"] = {}
+    for m, P_ in vx.items():
+        ii = sorted(P_); 
+        if len(ii) < 700: R["vl32b_subset"][m] = {"n": len(ii), "status": "incomplete"}; continue
+        cm = np.array([(P_[i] is not None and P_[i] == g[i]) for i in ii], float); cv = np.array([pv2[i] == g[i] for i in ii], float)
+        im_ = [qt[i]["image_id"] for i in ii]; ca_ = [qt[i]["category"] for i in ii]; bi_ = boot_img(im_, cv - cm); b2_ = boot2(im_, ca_, cv - cm)
+        R["vl32b_subset"][m] = {"n": len(ii), "acc": 100 * cm.mean(), "v2_same_subset": 100 * cv.mean(), "delta_v2_minus": 100 * (cv - cm).mean(),
+                                "ci_img": [float(np.percentile(bi_, 2.5)), float(np.percentile(bi_, 97.5))], "ci_twoway": [float(np.percentile(b2_, 2.5)), float(np.percentile(b2_, 97.5))],
+                                "p_twoway": float(max(1e-4, min(1, 2 * min(np.mean(b2_ <= 0), np.mean(b2_ >= 0))))), "discordant": [int(((cv == 1) & (cm == 0)).sum()), int(((cv == 0) & (cm == 1)).sum())]}
     ref = np.array([a == y for a, y in zip(pv2, g)], float); imgs = [q["image_id"] for q in qt]; cats = [q["category"] for q in qt]
     R["methods"] = {}
     for m, pr in PRED.items():

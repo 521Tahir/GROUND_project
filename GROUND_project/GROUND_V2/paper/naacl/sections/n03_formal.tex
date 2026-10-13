@@ -1,5 +1,5 @@
 \section{Guarantees}\label{sec:formal}
-Full statements and proofs are in \cref{app:proofs}. Each statement is checked by a randomised property test against an independent oracle; the 14 tests all pass. (U) marks unconditional statements and (C) statements conditional on the leaf decisions.
+Full statements and proofs are in \cref{app:proofs}. Each statement is checked by a randomised property test against an independent oracle; the 15 tests all pass. (U) marks unconditional statements and (C) statements conditional on the leaf decisions.
 \begin{itemize}
 \item \textbf{Exact compilation (U).} For \textsc{ok} concepts, the compiled leaf set $L(Q)$ equals the entailed leaf set. For partial concepts it is a lower bound, and every input outside the language is \textsc{rejected} with a reason.
 \item \textbf{Conformance (C).} With complete and correct leaf decisions, the answer equals the gold answer. Every remaining error is therefore a perception error.

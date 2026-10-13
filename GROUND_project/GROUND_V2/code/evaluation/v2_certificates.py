@@ -3,7 +3,8 @@
   Retail-CLOSED, Retail-OPEN (partial ontology) and Bool-V2 (fresh, A4-plain evidence, V2 band from heldout.json),
 build a certificate with ground_onto.certificate.make_certificate and check it with the independent verifier. Reports: verification rate
 (must be 100%), answer distribution, witness size for YES/NO (minimal set vs. number of leaves in the formula), UNKNOWN certificates with both
-completions, and two tamper tests per certificate: (i) flip one certified leaf decision in the decision store, (ii) change the ontology
+completions, and three tamper tests per certificate: (i) flip one certified leaf decision in the decision store, (iii) move the evidence store's
+score of one certified leaf into the band, (ii) change the ontology
 version (drop one operand of the queried concept's definition) — verification must fail in both. Writes results/TABLE_DATA/certificates.json."""
 import json, sys, random, copy, time
 import numpy as np
@@ -16,16 +17,18 @@ LEAVES = H["LEAVES"]; OV = H["OV"]; O = H["O"]
 def tb(U_): return {k: ({"formula": v["formula"]} if "formula" in v else {"rules": v["rules"]}) for k, v in U_.items()}
 def run(name, tbox, qs, prob, lo, hi):
     C = Compiler(tbox, LEAVES); rng = random.Random(0); st = {"n": 0, "verified": 0, "answers": {}, "witness_sizes": [], "formula_leaves": [], "unknown_with_both": 0,
-                                                             "tamper_decision_detected": 0, "tamper_decision_applicable": 0, "tamper_ontology_detected": 0, "tamper_ontology_applicable": 0, "ms": []}
+                                                             "tamper_decision_detected": 0, "tamper_decision_applicable": 0, "tamper_ontology_detected": 0, "tamper_ontology_applicable": 0, "tamper_score_detected": 0, "tamper_score_applicable": 0, "ms": []}
     for q in qs:
-        dec = {c: (T if prob(q["image_id"], c) > hi else F if prob(q["image_id"], c) <= lo else U) for c in LEAVES}
-        t0 = time.perf_counter(); cert = make_certificate(C, q["category"], dec); ok = verify(cert, tbox, LEAVES, dec); st["ms"].append(1000 * (time.perf_counter() - t0))
+        sc = {c: prob(q["image_id"], c) for c in LEAVES}; dec = {c: (T if sc[c] > hi else F if sc[c] <= lo else U) for c in LEAVES}
+        t0 = time.perf_counter(); cert = make_certificate(C, q["category"], dec, scores=sc, band=(lo, hi)); ok = verify(cert, tbox, LEAVES, dec, scores=sc); st["ms"].append(1000 * (time.perf_counter() - t0))
         st["n"] += 1; st["verified"] += ok; st["answers"][cert["answer"]] = st["answers"].get(cert["answer"], 0) + 1
         if cert["answer"] in ("YES", "NO"):
             st["witness_sizes"].append(len(cert["witness"])); st["formula_leaves"].append(len(set(C.R[q["category"]].leaves)) if C.R[q["category"]].leaves else None)
             w = rng.choice(cert["witness"]) if cert["witness"] else None
             if w:
-                d2 = dict(dec); d2[w["leaf"]] = {T: F, F: T}[w["value"]]; st["tamper_decision_applicable"] += 1; st["tamper_decision_detected"] += not verify(cert, tbox, LEAVES, d2)
+                d2 = dict(dec); d2[w["leaf"]] = {T: F, F: T}[w["value"]]; st["tamper_decision_applicable"] += 1; st["tamper_decision_detected"] += not verify(cert, tbox, LEAVES, d2, scores=sc)
+                # score tamper: the evidence store's score for a certified leaf moves into the band (the recorded decision no longer follows)
+                s2 = dict(sc); s2[w["leaf"]] = (lo + hi) / 2; st["tamper_score_applicable"] += 1; st["tamper_score_detected"] += not verify(cert, tbox, LEAVES, dec, scores=s2)
         elif cert["answer"] == "UNKNOWN": st["unknown_with_both"] += bool(cert.get("completion_true") and cert.get("completion_false"))
         # ontology tamper: alter the queried concept's definition (drop its first operand or first formula conjunct/disjunct)
         t2 = copy.deepcopy(tbox); d_ = t2[q["category"]]

@@ -57,7 +57,7 @@ Every answer carries the following information:
 \item for UNKNOWN, the undetermined leaves and missing operands, together with two completions that make $f$ true and false respectively;
 \item for REJECTED, the compiler's reason.
 \end{itemize}
-An independent verifier re-derives $f$ from the raw definitions, without the compiler, and re-checks these claims.
+A verifier re-derives $f$ from the raw definitions, without the compiler, and re-checks these claims. It also checks that every recorded leaf decision follows from its recorded score and band. The verifier is independent of the compiler but shares the three-valued evaluator, which is tested separately against brute-force enumeration.
 \paragraph{What a certificate does not show.} It shows that the answer \emph{follows from} a stated ontology version and stated leaf decisions. It does not show that the image contains the object.
 
 \subsection{Versioned ontologies and evidence reuse}

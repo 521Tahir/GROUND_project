@@ -31,7 +31,8 @@ The analysis code and the hypotheses were committed before any model output on t
 \begin{itemize}
 \item \ontovv{} treats those types as external names and gives no NO answer at all (\hOpenVtwoNo\%; \cref{tab:h3}). It answers YES with a witness on \hOpenVtwoRecall\% of the questions whose category is visibly present, and UNKNOWN otherwise, for an open-reading accuracy of \hOpenVtwoAcc\%.
 \item Every forced-binary method, including \ontovv{}'s own rule forced to yes/no, answers an unjustified NO on \hOpenNoMin--\hOpenNoMax\% of the questions, and reaches at most \hOpenAccMax\% open-reading accuracy.
-\item The difference against B1-c is significant (Holm $p=\pHthree$). It is a property of the semantics (\cref{prop:unknown}), and this experiment confirms it on a real taxonomy.
+\item The difference against B1-c is significant (Holm $p=\pHthree$).
+\item \emph{This holds by construction.} Any rule that never answers NO achieves it. Reading B1-c's \emph{no} as UNKNOWN also gives 0\% unjustified NO, with an open-reading accuracy of \hOpenBonecUnkAcc\% (YES recall \hOpenBonecUnkRecall\%), against \hOpenVtwoAcc\% for \ontovv{}. H3 therefore verifies the semantics on a real taxonomy rather than showing a learned advantage. What it shows in practice is that forced-binary interfaces have no principled way to make this choice, whereas \ontovv{} makes it from the ontology's own status (\textsc{partial}) and certifies it.
 \end{itemize}
 
 \subsection{Bool-V2: new formulas, held-out templates}

@@ -45,4 +45,4 @@ The same function produces primary accuracy, missing-evidence answers, sequentia
 \item UNKNOWN: two completions that disagree;
 \item REJECTED: the compiler's reason.
 \end{itemize}
-A verifier re-derives $f$ from the \emph{raw} definitions, without the compiler, and re-checks the certificate. A certificate shows that the answer \emph{follows from} the stated ontology version and leaf decisions; it does not show that the leaf decisions are visually correct.
+A verifier re-derives $f$ from the \emph{raw} definitions, without the compiler, and re-checks the certificate, including that each recorded decision follows from its recorded score and band. It shares only the three-valued evaluator with the producer, and that evaluator is tested against brute-force enumeration. A certificate shows that the answer \emph{follows from} the stated ontology version and leaf decisions; it does not show that the leaf decisions are visually correct.
