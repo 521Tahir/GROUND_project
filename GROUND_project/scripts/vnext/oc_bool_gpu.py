@@ -67,14 +67,29 @@ def subset(qs):      # pre-registered: 800 TEST questions stratified by family, 
     for k, v in sorted(st.items()): sel += random.Random(f"boolsubset|{k}").sample(v, min(len(v), round(800 * len(v) / len(qs))))
     return sel
 if MODE == "baselines":
-    from ground.models.wrapper import VLM
-    model = VLM("qwen2_5_vl_7b", device="cuda:0"); tok = model.processor.tokenizer
+    V32 = bool(os.environ.get("OC_VLM32"))
+    if V32:   # V2 (after review): Qwen2.5-VL-32B-Instruct, 4-bit NF4, same prompts and margin, pre-registered-style subsets (TEST 800, DEV 500)
+        from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor, BitsAndBytesConfig
+        class _VM: pass
+        model = _VM(); model.processor = AutoProcessor.from_pretrained("Qwen/Qwen2.5-VL-32B-Instruct")
+        model.model = Qwen2_5_VLForConditionalGeneration.from_pretrained("Qwen/Qwen2.5-VL-32B-Instruct", device_map={"": "cuda:0"}, quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)).eval()
+    else:
+        from ground.models.wrapper import VLM
+        model = VLM("qwen2_5_vl_7b", device="cuda:0")
+    tok = model.processor.tokenizer
     Y = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("Yes", "yes", " Yes", " yes", "YES")}); N = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("No", "no", " No", " no", "NO")})
     ns2 = {"model": model, "tok": tok, "Y": Y, "N": N, "torch": torch}; exec(src[src.index("import copy"):src.index('D = os.environ["GROUND_DATA"]')], ns2); margin = ns2["margin"]
     for split in ("dev", "test"):
-        out_p = f"{O}/baselines_{split}_user_{BSFX}.jsonl"; done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
+        out_p = f"{O}/baselines_{split}_user_{BSFX}" + ("_vl32b" if V32 else "") + ".jsonl"; done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
+        QS_ = load(split)
+        if V32:
+            if split == "test": QS_ = subset(QS_)
+            else:
+                _st = collections.defaultdict(list)
+                for q in QS_: _st[q["family"]].append(q)
+                QS_ = [q for k_, v_ in sorted(_st.items()) for q in random.Random(f"booldevsubset|{k_}").sample(v_, min(len(v_), round(500 * len(v_) / len(QS_))))]
         with open(out_p, "a") as f:
-            for k, q in enumerate(load(split)):
+            for k, q in enumerate(QS_):
                 if (q["image_id"], q["category"]) in done: continue
                 img = Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); S = q["category"]; rec = dict(q)
                 for fld, p in (("B0", ASK(S)), ("B1_rules", " ".join(scene_rules(S)) + " " + ASK(S)), ("B1_compiled", compiled_text(S) + " " + ASK(S))):
