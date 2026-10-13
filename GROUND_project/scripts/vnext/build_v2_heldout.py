@@ -125,7 +125,10 @@ for t, (sp, b) in TEMPL.items():
         r = rate(phi, SC)
         if not 0.10 <= r <= 0.60: continue
         seen.add(key); SC[nonce()] = {"family": t, "template": t, "split": sp, "formula": phi, "dev_positive_rate": round(r, 3)}; made += 1
-onto = {k: dict(v) for k, v in U2.items()}; onto.update({k: v for k, v in UW.items()}); onto.update({k: dict(v, scene=True) for k, v in SC.items()})
+# o2 definitions take precedence over WordNet ones for the 5 shared names (animal, food, furniture, sports equipment, vehicle), exactly as in
+# leaves() used for the gold labels. Fix of 2026-10-13: the previous order let WordNet overwrite o2 (definition/gold mismatch), see HARNESS_CHANGELOG.
+onto = {k: v for k, v in UW.items()}; onto.update({k: dict(v) for k, v in U2.items()}); onto.update({k: dict(v, scene=True) for k, v in SC.items()})
+assert all(set(onto[k]["members"]) == leaves(k) for k in onto if "members" in onto[k])
 json.dump(onto, open(f"{OUT}/user_ontology_boolv2.json", "w"), indent=1)
 for sp in ("dev", "test"):
     out = []

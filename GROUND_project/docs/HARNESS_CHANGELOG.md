@@ -392,3 +392,13 @@ Direct multimodal CoT used max_new_tokens=320 (384 on o1-Bool). Qwen2.5-VL-32B i
 the cap before 'Final answer' and were scored wrong (7B: 18–29 per file). Found while inspecting a surprising VL-32B score (59.5% on o1), after
 seeing GROUND-ONTO's scores. Fix for every direct-CoT file: re-generate ONLY outputs at the cap with 1,024 tokens (OC_RETRY_TRUNC; greedy
 decoding makes this identical to a full re-run) and overlay them in all analyses (`load()` in GROUND_V1/code/v1_name_intervention.py).
+
+## 2026-10-13 — Bool-V2 ontology/gold mismatch (data builder; discovered BEFORE any Bool-V2 model output existed)
+- **Bug.** `build_v2_heldout.py` merged the operand definitions as `o2` followed by `update(WordNet)`. For the five names defined in both (animal, food, furniture, sports equipment, vehicle), the shipped `user_ontology_boolv2.json` therefore contained the WordNet definition, while the gold labels were computed with the o2 definition (`leaves()`). 14 of the 64 scene concepts use one of these names. Under the old file, 294 of the 3,978 questions had a gold label that contradicts the stated definitions.
+- **Fix.** o2 takes precedence, exactly as in `leaves()`. An assertion now checks that every definition equals the leaves used for gold. Only `user_ontology_boolv2.json` changed (5 definitions); questions, gold and images are unchanged.
+- **Guard.** `GROUND_V2/code/evaluation/v2_gold_check.py` recompiles the shipped ontologies and checks every Retail and Bool-V2 gold label against the exhaustive labels: 0 mismatches on all 5,872 questions after the fix; 294 on the old file.
+- **Effect on runs.** None. The jobs that read this file (V2Bb, V2Gb, V2Tb, V2Db) had not started.
+- **Was it chosen to help GROUND?** No. The fix applies to every method, and it was made before any output existed.
+
+## 2026-10-13 — fresh images overlapping the V1 LVIS split (analysis; BEFORE any fresh output was inspected)
+- 5 fresh val2014 images also occur in the V1 LVIS split (COCO 2017 keeps the 2014 ids). The builder had scanned only `ontocontrol/*.jsonl`. `v2_heldout.py` drops these images for every method (`ontocontrol/v2/lvis_overlap_ids.json`).
