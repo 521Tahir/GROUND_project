@@ -1,1 +1,18 @@
-% STUB — to be written
+\section{Computational Efficiency: Measured End-to-End Workloads}\label{sec:cost}
+\paragraph{Question.} V1 composed per-question costs from per-unit timings, and its VL-32B unit times excluded the image prefill (\cref{sec:costhist}). What does each method actually cost end to end, on realistic workloads?
+
+\paragraph{Protocol.} We use one exclusive GPU per model and GPU-synchronised wall-clock time over 20 fresh images and the o1 ontology. Every timing includes everything a method needs after the model is loaded: image read, decoding, preprocessing, prefill, queries and decisions. Model loading is timed separately. The workloads are:
+\begin{itemize}
+\item one question per image;
+\item ten questions;
+\item five ontologies with ten questions each;
+\item 30 ontology versions with ten questions each;
+\item a cold cache versus a warm cache;
+\item a partially warm cache;
+\item one newly introduced leaf;
+\item the exact value of a 20-leaf non-unate formula.
+\end{itemize}
+
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{tables/v2/cost_measured}}
+\caption{Measured seconds per image on one A6000 (7B unless stated). \onto{} rows include the leaf queries the workload needs. ``Warm'' means the image's leaf decisions are cached. VL-32B rows include the image prefill, which V1's per-unit model omitted.}\label{tab:costm}\end{table}
+%RESULTS-TEXT:cost

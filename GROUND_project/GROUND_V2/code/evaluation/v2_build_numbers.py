@@ -191,6 +191,20 @@ to = pre.get("H2_Retail_TOST") or {}
 mac("tostLo", (to.get("ci90_twoway") or [None])[0], "{:+.2f}"); mac("tostHi", (to.get("ci90_twoway") or [None, None])[1], "{:+.2f}")
 mac("tostEq", None if not to else ("equivalent" if to["equivalent"] else "not equivalent"), "{}"); mac("tostD", to.get("delta"), "{:+.2f}")
 
+# ---------------- certificates ----------------
+ce = J("certificates") or {}
+lines = ["\\begin{tabular}{lrrrrrrr}\\toprule Benchmark & Questions & Verified & YES/NO/UNK & Witness (mean, max) & Formula leaves & UNK with 2 completions & Tamper detected \\\\ \\midrule"]
+for bm, r in ce.items():
+    if not isinstance(r, dict): lines.append(f"{bm} & \\multicolumn{{7}}{{l}}{{pending}} \\\\"); continue
+    a = r["answers"]; td = f"{r['tamper_decision_detected']}/{r['tamper_decision_applicable']}, {r['tamper_ontology_detected']}/{r['tamper_ontology_applicable']}"
+    lines.append(f"{bm} & {r['n']} & {r['verified']} & {a.get('YES', 0)}/{a.get('NO', 0)}/{a.get('UNKNOWN', 0)} & {f(r['mean_witness'])}, {r['max_witness']} & {f(r['mean_formula_leaves'])} & {r['unknown_with_both']}/{a.get('UNKNOWN', 0)} & {td} \\\\")
+lines.append("\\bottomrule\\end{tabular}"); wtab("certificates", lines)
+cb = ce.get("o1-Bool (historical)", {}) if isinstance(ce.get("o1-Bool (historical)"), dict) else {}
+mac("ceBoolN", cb.get("n"), "{:,}"); mac("ceBoolVer", cb.get("verified"), "{:,}"); mac("ceBoolWit", cb.get("mean_witness"), "{:.1f}"); mac("ceBoolLeaves", cb.get("mean_formula_leaves"), "{:.1f}")
+mac("ceBoolMs", cb.get("ms_per_cert_mean"), "{:.0f}")
+allc = [r for r in ce.values() if isinstance(r, dict)]
+mac("ceAllN", sum(r["n"] for r in allc) if allc else None, "{:,}"); mac("ceAllVer", sum(r["verified"] for r in allc) if allc else None, "{:,}")
+
 # ---------------- measured cost ----------------
 cm = J(COSTP) or {}; pi = cm.get("per_image_7b", {}); p32 = cm.get("per_image_vl32b", {})
 lines = ["\\begin{tabular}{llr}\\toprule Workload (per image, 7B unless stated) & Method & Seconds \\\\ \\midrule"]

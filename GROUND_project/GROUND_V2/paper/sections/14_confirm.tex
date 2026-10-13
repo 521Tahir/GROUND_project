@@ -1,1 +1,48 @@
-% STUB — to be written
+\section{Confirmatory Evaluation: External Ontology, New Boolean Structures, Certificates and Change}\label{sec:confirm}
+Everything in this section uses data that did not exist when V1 was developed:
+\begin{itemize}
+\item fresh val2014 images: \mRetailNImg{} TEST images for Retail and \mBoolVTwoNImg{} for Bool-V2, after the LVIS-overlap exclusion;
+\item an independently authored product taxonomy;
+\item a Boolean formula population whose TEST templates were never seen on DEV.
+\end{itemize}
+The analysis code and the hypotheses were committed before any model output on these images existed (\cref{sec:setup}). Evidence is A4-plain throughout, with no trained \ours{} component. Every threshold, band and UNKNOWN policy, for every method, is chosen on fresh DEV.
+
+\subsection{Retail: an independently authored taxonomy (closed reading)}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{tables/v2/confirm_retail}}
+\caption{Retail-CLOSED, fresh TEST (\mRetailNTest{} questions, \mRetailNImg{} images, \mRetailNCat{} taxonomy categories). $\Delta$: \ontovv{} minus the method, in accuracy points. Intervals resample images, or images and categories jointly (10{,}000 resamples). Compilers (B2) and CHiLS-style rows use \ontovv{}'s evidence and decision procedure with their own DEV selection.}\label{tab:retail}\end{table*}
+%RESULTS-TEXT:retail
+
+\subsection{Retail: the open reading (H3)}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\input{tables/v2/h3_open}}
+\caption{Retail under the OPEN reading. Every category also contains product types outside the image vocabulary, so a NO answer is never justified. The correct output is YES if a member is present and UNKNOWN otherwise. Forced-binary methods are scored by turning their \emph{no} into NO.}\label{tab:h3}\end{table*}
+%RESULTS-TEXT:h3
+
+\subsection{Bool-V2: new formulas, held-out templates}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{tables/v2/confirm_boolvtwo}}
+\caption{Bool-V2, fresh TEST (\mBoolVTwoNTest{} questions over \mBoolVTwoNCat{} scene concepts built from five templates never seen on DEV). Columns as in \cref{tab:retail}. Compiler rows evaluate the model-written formula with \ontovv{}'s evidence and the exact three-valued value.}\label{tab:boolv2}\end{table*}
+%RESULTS-TEXT:boolv2
+
+\subsection{Pre-registered hypotheses}
+%RESULTS-TEXT:prereg
+
+\subsection{Certificates at scale}\label{sec:certs_res}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{tables/v2/certificates}}
+\caption{Certificates produced for every TEST question and checked by the independent verifier. Witness: number of certified leaf decisions in a YES/NO certificate, against the number of leaves in the compiled formula. Tamper: (i) one certified leaf decision flipped in the decision store; (ii) the queried concept's definition altered. Both are detected by construction (decision check and ontology hash); the column confirms that the implementation does what \cref{prop:cert} states.}\label{tab:certs}\end{table*}
+Every certificate produced was accepted by the verifier, which re-derives the formula from the raw definitions without the compiler (\ceAllVer{} of \ceAllN{}).
+\begin{itemize}
+\item \emph{YES/NO certificates.} On o1-Bool a YES/NO certificate names \ceBoolWit{} leaf decisions on average, out of \ceBoolLeaves{} leaves in the formula. A reader therefore checks a handful of decisions, not the whole formula.
+\item \emph{UNKNOWN certificates.} Every one exhibits two completions that disagree, so an UNKNOWN is never an unexplained abstention.
+\item \emph{Cost.} Producing and verifying a certificate takes \ceBoolMs{} ms in our unoptimised Python implementation.
+\end{itemize}
+What a certificate shows, and what it does not, is stated in \cref{sec:certs}.
+
+\subsection{Ontology change with evidence reuse}\label{sec:edits_res}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{tables/v2/edits}}
+\caption{Seeded streams of 30 edits per base ontology (Retail on fresh images). Affected: concepts recompiled per edit (the reverse-dependency closure). New leaf queries: leaves that no earlier version needed, i.e.\ the only new visual evidence an image requires over the whole stream. The 32B-CoT columns are the fair incremental LLM alternative: it re-compiles only the concepts whose rule text changed and reuses earlier lists.}\label{tab:edits}\end{table*}
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_edits.pdf}
+\caption{Edit streams. Left: concepts recompiled per edit. Right: cumulative new leaf queries per image.}\label{fig:edits}\end{figure*}
+
+\paragraph{Exactness and recompilation cost.} After every one of the $4\times30$ edits, incremental recompilation gives the same result as full recompilation (\cref{prop:incr}; equality held throughout: \edAllEqual). An edit recompiles on average \edOneAff{} (o1), \edTwoAff{} (o2), \edWnAff{} (WordNet) and \edRetailAff{} (Retail) concepts, in well under a millisecond.
+
+\paragraph{Evidence reuse.} Cached leaf decisions stay valid across versions. Over the whole 30-edit stream, an image needs only \edOneNew{}, \edTwoNew{}, \edWnNew{} and \edRetailNew{} new leaf queries on the four bases; everything else is reused.
+%RESULTS-TEXT:edits-llm
