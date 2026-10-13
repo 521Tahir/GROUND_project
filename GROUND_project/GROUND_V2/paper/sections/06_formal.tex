@@ -1,0 +1,116 @@
+\section{Formal Properties and Algorithms}\label{sec:formal}
+Markers: (U) unconditional; (C) conditional on leaf decisions or coverage. Each property is checked by a randomised property test against an independent oracle, hundreds of random ontologies per test (14 tests, all passing; \cref{sec:repro}).
+
+\paragraph{Lemmas on strong Kleene logic.}
+\begin{itemize}
+\item \emph{L1:} on inputs without $U$, the connectives agree with Boolean logic.
+\item \emph{L2 (knowledge monotonicity):} refining a $U$ input to $T$ or $F$ never changes a $T/F$ output.
+\item \emph{L3 (soundness):} if the Kleene value is $T$ (or $F$), every completion is true (or false).
+\end{itemize}
+L1 and L2 follow from the truth tables by induction on formula depth, and L3 follows from L2 and L1 \citep{kleene1952,fitting1991}.
+
+\begin{algorithm}[t]\small
+\caption{Validating, memoised compilation}\label{alg:compile}
+\begin{algorithmic}[1]
+\Function{Compile}{$Q$}
+\If{$Q\in\mathcal{V}$} \Return (\textsc{ok}, $\{Q\}$) \EndIf
+\If{$Q$ undefined} \Return (\textsc{partial}, $\emptyset$, missing$=\{Q\}$) \EndIf
+\If{$Q$ on stack} \Return \textsc{rejected}(cycle) \EndIf
+\If{unsupported rule, no union axiom, $A\cap R\neq\emptyset$, or $A\cup R\not\subseteq\mathcal{V}$} \Return \textsc{rejected} \EndIf
+\State $L\gets\bigcup_{\text{axioms}}\bigcup_i$\Call{Compile}{$C_i$}.leaves; propagate \textsc{partial}/\textsc{rejected}
+\State \Return (status, $(L\setminus R)\cup A$, missing)
+\EndFunction
+\end{algorithmic}\end{algorithm}
+
+\begin{proposition}[Exact compilation, U]\label{prop:exact}
+For every \textsc{ok} concept, $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$. For \textsc{partial} concepts, the same set is obtained when external names are treated as undefined atomic concepts. Every input outside \cref{def:lang} is \textsc{rejected} with a reason.
+\end{proposition}
+\emph{Proof.} By induction on the acyclic dependency order.
+\begin{itemize}
+\item \emph{Leaves.} By A0, distinct leaves $c,r$ satisfy $\models c\sqsubseteq\neg r$ and $\not\models c\sqsubseteq r$.
+\item \emph{Unions (one or more axioms).} If $c\in L(C_{a,i})$ for some $(a,i)$, then $c\sqsubseteq Q$. Conversely, if $c\notin L(C_{a,i})$ for every $(a,i)$, take a model with one element in $c$ only (allowed by A0) and interpret every user concept by its compiled leaves. It satisfies the TBox and places the element outside $Q$.
+\item \emph{External names.} An undefined atomic name entails no leaf, so it contributes nothing.
+\item \emph{Edits.} A0 gives $r\sqsubseteq\neg\bigsqcup R$ for $r\in R$ and $c\sqsubseteq\neg\bigsqcup R$ for $c\notin R$. With $A\cap R=\emptyset$ (otherwise the concept is rejected), the result is exactly $(L\setminus R)\cup A$. $\square$
+\end{itemize}
+
+\begin{proposition}[Conditional conformance, C]\label{prop:conform}
+Keep apart true presence $z$, predicted presence $\delta$, the availability of evidence, and ontology validity. Suppose $Q$ is \textsc{ok}, every leaf in $f$ has a decision, and $\delta=z$ on those leaves. Then the answer equals the gold answer. With $\tau_{lo}=\tau_{hi}=\tau$, a flat concept's answer is $\ind[\max_{c\in L(Q)}p(c)>\tau]$.
+\end{proposition}
+\emph{Proof.} There are no $U$ inputs, so L1 gives the Boolean value. For flat concepts, $\max p>\tau$ holds iff some leaf decision is $T$. $\square$ Correct compilation does not imply correct recognition: under complete evidence, every error is a leaf-decision error.
+
+\begin{proposition}[Renaming invariance, U]\label{prop:rename}
+For a bijection $\pi$ on $\mathcal{N}_u$ with leaves fixed, applied to definitions, operands, $\mathrm{has}$/$\mathrm{scene}$ references and queries, answers, statuses and missing sets are unchanged. This holds for every decision store, for nested definitions, edits, overlapping leaf sets, scene concepts, incremental updates and missing evidence.
+\end{proposition}
+\emph{Proof.} The compiler uses only the definition graph, and $\pi$ is an isomorphism that fixes $\mathcal{V}$. $\square$
+
+\begin{proposition}[Three monotonicity statements; replaces V1's P4]\label{prop:mono}
+\begin{enumerate}
+\item[(a)] (U) For a flat concept with complete evidence, raising a leaf probability can only change NO to YES. This fails for scene concepts with negation.
+\item[(b)] (U) If $\delta'$ refines some $U$ leaves of $\delta$, every YES or NO answer is preserved.
+\item[(c)] Ontology edits are not monotone. Adding a member \emph{without evidence} turns NO into UNKNOWN; adding one with evidence can turn NO into YES; removing one can turn YES into NO or UNKNOWN.
+\end{enumerate}
+\end{proposition}
+\emph{Proof.} (a): $\max$ is non-decreasing, while $\neg$ reverses the order. (b): every completion of $\delta'$ is a completion of $\delta$. (c): the examples are unit tests. $\square$
+
+\begin{proposition}[Safe sequential evaluation, U]\label{prop:seq}
+For every visiting order, sequential evaluation returns exactly $\mathrm{val}(f,\delta)$, including UNKNOWN. This holds with complete or missing evidence, partial concepts and Boolean formulas. The number of leaf evaluations is at most $|L(Q)|$.
+\end{proposition}
+\emph{Proof.} An absorbing value fixes the output of its connective (L2), and the exact check does not depend on the order. $\square$
+
+\begin{proposition}[Large unions, U]\label{prop:fp}
+Let $q_c$ be the per-leaf false-positive probability. For a truly negative concept, $\max_c q_c\le P(\text{YES})\le\min(1,\sum_c q_c)$. No implication about calibration follows: a calibrated probability can still have a larger $q_c$ at a given threshold.
+\end{proposition}
+\emph{Proof.} Fréchet and Boole inequalities. $\square$
+
+\begin{proposition}[UNKNOWN semantics, U]\label{prop:unknown}
+$\mathrm{val}=U$ iff two completions consistent with every observed decision disagree. In particular:
+\begin{itemize}
+\item a positive witness gives YES even when other leaves are missing;
+\item all observed leaves negative but one missing gives UNKNOWN;
+\item a partial concept without positive evidence is never NO;
+\item a Boolean formula can be determined despite unknown operands, e.g.\ $\mathrm{has}(a)\wedge\mathrm{has}(b)$ with $\delta(a)=F$ is NO.
+\end{itemize}
+UNKNOWN means ``not provable from the evidence''; it is distinct from observed absence.
+\end{proposition}
+\emph{Proof.} Immediate from \cref{def:val}. $\square$
+
+\begin{proposition}[Boolean semantics]\label{prop:bool}
+\begin{enumerate}
+\item[(a)] (U) Compilation of scene formulas is exact: induction using \cref{prop:exact}.
+\item[(b)] (U) Strong Kleene is sound (L3).
+\item[(c)] (U) Strong Kleene is \emph{complete on unate formulas}: if no leaf occurs with both polarities, the Kleene value equals $\mathrm{val}$.
+\item[(d)] (C) With complete and correct leaf decisions, the answer equals the Boolean gold (L1).
+\end{enumerate}
+Kleene is incomplete in general: $\mathrm{has}(a)\vee\neg\mathrm{has}(a)$ with $\delta(a)=U$ has Kleene value $U$, yet every completion is true. Random tests find such cases, which is why \cref{def:val} adds the exact check.
+\end{proposition}
+\emph{Proof of (c).} After pushing negations to the leaves, $f$ is monotone in every literal. Setting all $U$ literals false gives the least completion, and setting them all true gives the greatest; both are realisable because each variable has one polarity. On monotone AND/OR formulas, Kleene returns $T$ iff the least completion is true and $F$ iff the greatest is false. This follows by induction from the truth tables. $\square$
+
+\begin{proposition}[V1's fuzzy rule is a banded Kleene rule, U]\label{prop:goedel}
+Let $t<\frac12$ and let $\mathrm{fz}(f,p)$ be the Gödel min/max score with $\neg p=1-p$. Then $\mathrm{fz}(f,p)>t$ iff the Kleene value of $f$ under the band $\tau_{lo}=t$, $\tau_{hi}=1-t$ is $T$ or $U$.
+\end{proposition}
+\emph{Proof.} By induction on $f$:
+\begin{itemize}
+\item A leaf has $p>t$ iff its banded decision is $T$ or $U$.
+\item For negation, $1-p>t$ iff $p<1-t$ iff the decision is $F$ or $U$, iff the negated literal is $T$ or $U$.
+\item For conjunction, $\min>t$ iff no conjunct is $\le t$, iff no conjunct is $F$, iff the Kleene AND is $T$ or $U$. Disjunction is symmetric. $\square$
+\end{itemize}
+So V1's fuzzy Boolean rule is a three-valued rule that treats ``not refuted'' as yes. V2 makes the band and the $U$ policy explicit and selects them on DEV.
+
+\begin{proposition}[Incremental compilation, U]\label{prop:incr}
+After any sequence of set or delete edits, recompiling only the reverse-dependency closure of each edited concept yields exactly the results of full recompilation.
+\end{proposition}
+\emph{Proof.} A compiled result is a function of a concept's own definition and its dependencies' results. Concepts outside the closure depend on nothing that changed. $\square$
+
+\begin{proposition}[Certificate soundness, U]\label{prop:cert}
+If the verifier accepts a YES or NO certificate, then every decision store that agrees with the certified decisions yields the certified answer under the certified ontology version. An accepted UNKNOWN certificate exhibits two completions with different values. Changing a certified decision or the ontology makes verification fail.
+\end{proposition}
+\emph{Proof.} The verifier re-evaluates $\mathrm{val}$ on the raw definitions. $\square$
+
+\paragraph{Complexity.}
+\begin{itemize}
+\item \emph{Full compilation:} $\Theta(|E|+\sum_Q|L(Q)|)$ set operations, where $|E|$ is the number of operand occurrences. This is linear in input \emph{plus output} size; the output alone can be $\Theta(|\mathcal{N}_u|\,|\mathcal{V}|)$. V1 stated $O(|\mathcal{T}_u|+\sum|\text{operands}|)$, which omits the output term.
+\item \emph{An edit to $Q$:} $O\big(\sum_{K\in R(Q)}(\deg K+|L(K)|)\big)$.
+\item \emph{A decision:} $O(|f|)$ for unate formulas and $O(|f|\,2^{u})$ otherwise, with $u\le16$ undetermined leaves.
+\end{itemize}
+
+\paragraph{Not claimed.} We make no claim about the probability that a leaf decision is correct and no distribution-free accuracy guarantee. \textsc{Rejected} does not mean inconsistent, and nothing is claimed beyond \cref{def:lang}.

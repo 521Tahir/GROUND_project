@@ -117,7 +117,7 @@ With conditionally independent leaf errors this is `1 − ∏(1 − q_c)`.
 ### P9 (U) Complexity
 - **Full compilation:** `O(|E| + Σ_Q |L(Q)| · d̄)` set operations, where `|E|` is the number of operand occurrences and `d̄` the mean in-degree.
   - *Lower bound:* `Θ(|E| + Σ_Q |L(Q)|)`. Materialising the output alone is `Σ_Q |L(Q)|`, which can be `Θ(|N_u| · |V|)` (e.g. a chain of concepts each including all leaves).
-  - The bound is therefore linear in input **plus output** size, not in input size alone. V1's claim of linear time in ontology size is corrected.
+  - The bound is therefore linear in input **plus output** size, not in input size alone. V1 stated O(|T_u| + Σ|operands|), which omits this output term.
 - **Incremental edit to `Q`:** `O(Σ_{K ∈ R(Q)} (deg(K) + |L(K)|))`, where `R(Q)` is the reverse-dependency closure (found in `O(|E|)` here; it can be maintained incrementally).
 - **Decision:** `O(|f|)` for unate formulas (all flat concepts), and `O(|f| · 2^u)` for non-unate formulas with `u ≤ 16` undetermined leaves.
 - **Sequential decision:** at most `|L(Q)|` leaf evaluations.

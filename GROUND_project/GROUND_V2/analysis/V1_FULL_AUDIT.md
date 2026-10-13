@@ -51,5 +51,13 @@
 5. **Monotonicity (M2).** V1 P4 is false in the three-valued system. The counterexample is now a unit test.
 6. **Test reuse.** V1 TEST sets were inspected repeatedly. V2 treats them as *historical*, and all V2 claims are re-checked on a fresh, frozen val2014 confirmatory set (`ontocontrol/v2/images.json`, built before any model ran on it).
 
-## 3. Re-run hash comparison
-See `analysis/v1_rerun_hashes.txt`. Files that change on re-run do so only because inputs changed in the meantime: the direct-CoT truncation retries that landed after the V1 build alter `compute_matched.json`, `name_intervention.json` and `bool.json`. Every other file is byte-identical.
+## 3. Re-run hash comparison (measured 2026-10-13 01:08 UTC)
+
+**Result.** All 16 V1 analysis scripts were re-run, and the TABLE_DATA hashes were compared (`analysis/v1_rerun_hashes.txt`). Every file is byte-identical except these three:
+- `compute_matched.json`
+- `name_intervention.json`
+- `cost_model.json`
+
+**Why they differ.** All three read the direct-CoT outputs through `load()`. At re-run time, the 32B direct-CoT truncation retries (V1VDRx, V1VDRxlex) were still writing their retry files, so the inputs had changed.
+
+**Conclusion.** The differences come from new inputs, not from non-determinism. The final V2 numbers for these rows are recomputed after the retries finish.

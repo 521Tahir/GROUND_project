@@ -1,0 +1,41 @@
+\section{Problem Formulation}\label{sec:problem}
+\paragraph{Inputs and outputs.} The system receives three inputs:
+\begin{itemize}
+\item an image $I$;
+\item a user ontology $\mathcal{T}_u$ in a stated language (\cref{def:lang});
+\item a query concept $Q$.
+\end{itemize}
+It returns one of YES, NO, UNKNOWN or REJECTED, together with a certificate (\cref{sec:certs}). REJECTED is not an answer: it reports that $Q$'s definition lies outside the supported language or cannot be evaluated.
+
+\paragraph{Vocabulary.} $\mathcal{V}$ is a finite set of \emph{groundable leaves}, classes for which visual evidence can be computed: the 80 COCO classes, or 866 LVIS classes. The user concept names $\mathcal{N}_u$ are disjoint from $\mathcal{V}$. Only names in $\mathcal{N}_u$ may be renamed; leaves are fixed. Axiom (A0) makes leaves pairwise disjoint, $c\sqcap c'\sqsubseteq\bot$; COCO and LVIS assign each annotated instance exactly one class.
+
+\begin{definition}[Supported language]\label{def:lang}
+An \emph{object concept} $Q$ is defined by:
+\begin{itemize}
+\item one or more union axioms $Q\equiv C_1\sqcup\dots\sqcup C_n$ (several axioms are combined by union), with $C_i\in\mathcal{V}\cup\mathcal{N}_u\cup\mathcal{X}$ and $\mathcal{X}$ the external names that are neither leaves nor defined;
+\item optional edits $\mathrm{remove}(Q,R)$ and $\mathrm{add}(Q,A)$, with $R,A\subseteq\mathcal{V}$, read as $Q\equiv\big((\bigsqcup C)\sqcap\neg\bigsqcup R\big)\sqcup\bigsqcup A$.
+\end{itemize}
+A \emph{scene concept} $S$ is defined by a formula
+\[\varphi::=\mathrm{has}(C)\mid\neg\varphi\mid\varphi\wedge\dots\wedge\varphi\mid\varphi\vee\dots\vee\varphi\mid\mathrm{scene}(S'),\]
+where $\mathrm{has}(C)=\exists\mathit{contains}.C$ holds in $I$ iff some instance of some class in $L(C)$ is present. All definitions and scene references are acyclic. Attributes, relations, counting and object-level conjunction are not supported.
+\end{definition}
+
+\paragraph{Compiled extension.} For an object concept,
+\[L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}.\]
+The concept is \emph{partial} when an external name occurs in its definition: $L(Q)$ is then a lower bound, and the external names are recorded as missing.
+
+\paragraph{Answer under complete knowledge.} Under exhaustive labels $z(c,I)$, the answer to $Q$ is the two-valued value of its compiled formula (\cref{sec:method}). For an object concept this is
+\[y_{\mathcal{T}}(Q,I)=\ind[\exists c\in L(Q):z(c,I)=1].\]
+For a partial concept we evaluate two readings:
+\begin{itemize}
+\item \emph{closed}: the groundable restriction, with gold $y_{\mathcal{T}}$;
+\item \emph{open}: the correct output is YES if some member is present and UNKNOWN otherwise, never NO.
+\end{itemize}
+
+\paragraph{Three error notions (from V1, kept).} Let $f(I,Q,\mathcal{T})$ be a system's answer.
+\begin{itemize}
+\item The \emph{ontology error} is $E_{\mathrm{ont}}=\ind[f\neq y_{\mathcal{T}}]$.
+\item With the \emph{prior probe} $b(I,Q)=f(I,Q,\emptyset)$, the \emph{prior-consistent error} is $E_{\mathrm{ont}}\cdot\ind[f=b]$. This is observational and is not a causal claim.
+\item For a bijection $\pi$ on $\mathcal{N}_u$, applied consistently to queries, rules and references with leaves fixed, any change between $f(I,Q,\mathcal{T})$ and $f(I,\pi(Q),\pi(\mathcal{T}))$ is \emph{name-attributable}, because images, semantics and gold are unchanged. We report the name-invariance rate $\mathrm{NI}$, the paired error change and the flips.
+\end{itemize}
+Renamings are neutral (fresh nonce), misleading-absent (a rarely present object name) or misleading-present (a frequently present object name), each with several independent draws.

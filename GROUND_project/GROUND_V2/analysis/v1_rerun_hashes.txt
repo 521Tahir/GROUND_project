@@ -1,0 +1,28 @@
+# V1 TABLE_DATA hashes before/after a full re-run (Tue Oct 13 01:08:37 AM UTC 2026)
+3,4c3,4
+< 42cb3d4a5a1af0e9a818a88b5eb760eee1f1c2aa  results/TABLE_DATA/compute_matched.json
+< 95adc3e9a1ae0d38e35eeb5d478d8636545eeb68  results/TABLE_DATA/cost_model.json
+---
+> 5a0220e53a350360c75e48f15299a5d65386a5e6  results/TABLE_DATA/compute_matched.json
+> cda93e72c4381b4c0251de47750c82f86367ea8c  results/TABLE_DATA/cost_model.json
+9c9
+< de4aa26efc428354af14b78e0dc8f8cc0558ca22  results/TABLE_DATA/name_intervention.json
+---
+> 2d482eda0477b38993e89fad32e86e22791bde0a  results/TABLE_DATA/name_intervention.json
+91c8cb20dd8b41f755f1442e2a978a6158412418  results/TABLE_DATA/aggregation.json
+8884cdc8fd335cc5bb81be348dbe2bc18302673c  results/TABLE_DATA/bool.json
+5a0220e53a350360c75e48f15299a5d65386a5e6  results/TABLE_DATA/compute_matched.json
+cda93e72c4381b4c0251de47750c82f86367ea8c  results/TABLE_DATA/cost_model.json
+7154765e2bb4b84bc49212a03ef19a4b84378e52  results/TABLE_DATA/difficult_cases.json
+e99e14fe634931fb33f6d2f74b45978328a53e57  results/TABLE_DATA/equivalence.json
+fe3b09e7096f03903602089307458d58c7d190b9  results/TABLE_DATA/leakage_sensitivity.json
+fca2bbadf64469cf19e8861b6f4dfab8d4c4c2c5  results/TABLE_DATA/main_results.json
+2d482eda0477b38993e89fad32e86e22791bde0a  results/TABLE_DATA/name_intervention.json
+7f6f83ea3efda25667023f33f278e7bbfccc87e4  results/TABLE_DATA/openimages.json
+e7fdff6b680dd5d888e172f59df116af20588ae9  results/TABLE_DATA/paired_vs_compiler.json
+35e0b0208733635f7bca033103bc42e8de616c4c  results/TABLE_DATA/rename_draws.json
+9263d4bd923a41b6fe1dc5377210a8081b52aa8c  results/TABLE_DATA/seeds_v1.json
+73d601e5b9e17c643764578ce65c13caed3fea6a  results/TABLE_DATA/selective.json
+a0b277abd2709f6a75da342e701f92f91cd721b7  results/TABLE_DATA/stress.json
+d7b1c1b7c6e6b77a417def9c60df8c28636c64c0  results/TABLE_DATA/strong_prompt.json
+ae523d6ff3fcc3a148f9099ab3f61257078c52fc  results/TABLE_DATA/style_robustness.json

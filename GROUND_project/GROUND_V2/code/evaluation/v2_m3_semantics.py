@@ -61,11 +61,11 @@ def evaluate(name, onto_path, sfx, scene=True):
                            "crisp": 100 * np.mean([pc[i] == g[i] for i, q in enumerate(qt) if q["family"] == f])} for f in fams}}
     # ---- V2 banded three-valued rule: decisions F (p<=lo) / U (lo<p<hi) / T (p>=hi), exact value; binary policy for U chosen on DEV ----
     def banded(q, lo, hi, miss=frozenset()):
-        dec = {c: (U if c in miss else (T if P4(q["image_id"], c) >= hi else F if P4(q["image_id"], c) <= lo else U)) for c in LEAVES}
+        dec = {c: (U if c in miss else (T if P4(q["image_id"], c) > hi else F if P4(q["image_id"], c) <= lo else U)) for c in LEAVES}
         return decide(C, q["category"], dec)[0]
     from ground_onto.decide import eval_formula
     def kleene_band(q, t):
-        dec = {c: (T if P4(q["image_id"], c) >= 1 - t else F if P4(q["image_id"], c) <= t else U) for c in LEAVES}
+        dec = {c: (T if P4(q["image_id"], c) > 1 - t else F if P4(q["image_id"], c) <= t else U) for c in LEAVES}
         return eval_formula(F_[q["category"]], dec)
     R["fuzzy_equals_kleene_band_accept_TU"] = f"{sum((sfz(q) > tf) == (kleene_band(q, tf) in (T, U)) for q in qt)}/{len(qt)}" if tf < 0.5 else "n/a (tau>=0.5)"
     lows = sorted(set(np.quantile([P4(i, c) for i in dev_imgs for c in LEAVES], np.linspace(0.80, 0.99, 25)).round(4)))

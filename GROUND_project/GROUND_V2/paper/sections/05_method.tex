@@ -1,0 +1,64 @@
+\section{\ontov: Methodology}\label{sec:method}
+\ontov{} separates four layers (\cref{fig:method}). Each layer has one implementation in the released code, and every equation below is that implementation.
+
+\subsection{Layer 1: visual evidence}
+\paragraph{MLLM margin.} For each leaf $c$, the frozen MLLM is asked ``Is there a/an $c$ in the image? Answer yes or no.'' from one cached image prefill. The margin is
+\[m(c\mid I)=\log\sum_{w\in\mathcal{W}_{\text{yes}}}e^{\ell_w}-\log\sum_{w\in\mathcal{W}_{\text{no}}}e^{\ell_w}.\]
+\paragraph{Detector score.} The second source is the OWLv2 \citep{minderer2023owlv2} box score $d(c\mid I)$.
+\paragraph{Calibration (A4).} Everything is fitted on DEV leaf labels by $L_2$-regularised logistic regression.
+\begin{itemize}
+\item Pooled logit: $z_0=\beta^\top[m,d,1]$.
+\item Per-leaf logit: $z_c=a_c z_0+b_c$, where $(a_c,b_c)$ is a per-leaf correction with a stronger penalty.
+\item Probability: $p(c\mid I)=\sigma(z_c)$.
+\end{itemize}
+Leaves with fewer than three DEV positives use $z_0$.
+\paragraph{Caching.} Evidence is cached per (image, leaf, evidence source, calibrator version). No ontology change invalidates it.
+\paragraph{Which evidence each result uses.} The historical results use the V1 evidence, in which the MLLM margin is fused with the GROUND region lens. All V2 confirmatory results use the plain MLLM margin and contain no trained GROUND component.
+
+\subsection{Layer 2: leaf decisions}
+A band $\tau_{lo}\le\tau_{hi}$ (with $\tau_{lo}=\tau_{hi}=\tau$ meaning no band) turns probabilities into three-valued leaf decisions:
+\[\delta(c,I)=\begin{cases}T & p(c\mid I)>\tau_{hi},\\ F & p(c\mid I)\le\tau_{lo},\\ U & \text{otherwise, or if no evidence exists.}\end{cases}\]
+Missing operands of partial concepts are always $U$. The band and the policy for resolving $U$ when a forced yes/no answer is required are chosen on DEV.
+
+\subsection{Layer 3: ontology interpretation}
+The compiler (\cref{alg:compile}) does the following:
+\begin{itemize}
+\item maps every object concept to $L(Q)$ and its status: \textsc{ok}, \textsc{partial}, or \textsc{rejected} with a reason;
+\item maps every scene concept to a \emph{leaf-level formula}, replacing $\mathrm{has}(C)$ by $\bigvee_{c\in L(C)}c\vee\bigvee_{x\in\mathrm{missing}(C)}x$ and expanding scene references.
+\end{itemize}
+\textsc{Rejected} means \emph{outside the implemented fragment}, not \emph{logically inconsistent}. A cyclic definition, for example, is satisfiable in DL but is not supported here.
+
+\subsection{Layer 4: one evaluation semantics}
+Let $f$ be the leaf-level formula of $Q$, and let $\mathrm{Comp}(\delta)$ be the set of two-valued completions of the $U$ leaves.
+\begin{definition}[Exact three-valued value]\label{def:val}
+$\mathrm{val}(f,\delta)$ is $T$ if every completion makes $f$ true, $F$ if every completion makes it false, and $U$ otherwise. The answer is YES, NO or UNKNOWN respectively, and REJECTED for a rejected concept.
+\end{definition}
+This is the supervaluation reading \citep{vanfraassen1966}.
+
+\paragraph{How $\mathrm{val}$ is computed.}
+\begin{itemize}
+\item First compute the strong-Kleene value \citep{kleene1952} by a single pass over $f$.
+\item If it is $T$ or $F$, it is correct.
+\item If $f$ is \emph{unate} (no leaf occurs both positively and negatively), Kleene is exact (\cref{prop:bool}). Every flat object concept is unate.
+\item Otherwise enumerate the completions of the undetermined leaves (at most 16; otherwise fall back to the sound Kleene value).
+\end{itemize}
+\paragraph{One rule everywhere.} Primary accuracy, missing-evidence experiments, sequential evaluation and certificates all use this single rule.
+
+\paragraph{Relation to V1.} For a flat concept with complete evidence and $\tau_{lo}=\tau_{hi}=\tau$, the rule is exactly V1's $\ind[\max_{c\in L(Q)}p(c)>\tau]$. For Boolean concepts, V1 thresholded a min/max score. \Cref{prop:goedel} shows that this score is a special case of the banded rule: the symmetric band $[t,1-t]$ with UNKNOWN resolved as YES.
+
+\subsection{Certificates}\label{sec:certs}
+Every answer carries the following information:
+\begin{itemize}
+\item the ontology version (a hash of the definitions), the compile status and the answer;
+\item for YES/NO, a minimal set $W$ of leaf decisions, each with its score, source and threshold, such that $\mathrm{val}(f,W)$ equals the answer whatever the other leaves are;
+\item for UNKNOWN, the undetermined leaves and missing operands, together with two completions that make $f$ true and false respectively;
+\item for REJECTED, the compiler's reason.
+\end{itemize}
+An independent verifier re-derives $f$ from the raw definitions, without the compiler, and re-checks these claims.
+\paragraph{What a certificate does not show.} It shows that the answer \emph{follows from} a stated ontology version and stated leaf decisions. It does not show that the image contains the object.
+
+\subsection{Versioned ontologies and evidence reuse}
+An edit sets or deletes one definition. Only the reverse-dependency closure $R(Q)$ is recompiled (\cref{prop:incr}). Cached leaf decisions remain valid because they do not depend on the ontology. New visual evidence is needed only for leaves that appear for the first time.
+
+\subsection{Sequential evaluation}
+Operands are visited in DEV-prevalence order. OR short-circuits on the first $T$ and AND on the first $F$. Non-unate formulas whose Kleene value is $U$ then receive the exact check. The answer always equals exhaustive evaluation (\cref{prop:seq}).

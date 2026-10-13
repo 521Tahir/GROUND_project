@@ -214,5 +214,5 @@ def test_P12_goedel_threshold_equals_banded_kleene():                # P12: V1 f
         return {"not": rf(d - 1)} if k == "not" else {k: [rf(d - 1) for _ in range(rng.randint(2, 3))]}
     for _ in range(3000):
         f = rf(4); t = rng.uniform(0.01, 0.49); p = {c: rng.random() for c in V}
-        dec = {c: (T if p[c] >= 1 - t else F if p[c] <= t else U) for c in V}
+        dec = {c: (T if p[c] > 1 - t else F if p[c] <= t else U) for c in V}
         assert (fz(f, p) > t) == (eval_formula(f, dec) in (T, U))
