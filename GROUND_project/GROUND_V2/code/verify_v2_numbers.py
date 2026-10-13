@@ -46,7 +46,10 @@ if not ALLOW_TBD:
         if os.path.exists(p) and ("TBD" in open(p).read() or "pending" in open(p).read()): fails.append(f"table {t} contains TBD/pending")
 # 3. numeric literals in prose
 ALLOW = {"80", "866", "30", "16", "14", "0.3", "10{,}000", "1{,}024", "320", "384", "900", "2{,}400", "800", "500", "200", "400", "150", "300", "450", "25", "38", "36", "64", "40", "2{,}906", "5",
-         "1", "2", "3", "4", "0", "10", "20", "50", "1.0", "0.5", "95", "90", "7B", "32B", "48", "4.5", "2014", "2017", "2015", "2019", "2021", "15", "12", "6", "7", "8", "29", "67", "21", "27", "31", "11", "9", "13", "199", "396", "1997", "1952", "1966", "1991", "2023", "281", "265", "41", "100"}
+         "1", "2", "3", "4", "0", "10", "20", "50", "1.0", "0.5", "95", "90", "7B", "32B", "48", "4.5", "2014", "2017", "2015", "2019", "2021", "15", "12", "6", "7", "8", "29", "67", "21", "27", "31", "11", "9", "13", "199", "396", "1997", "1952", "1966", "1991", "2023", "281", "265", "41", "100",
+         # design constants reviewed by hand: Bool-V2 positive-rate filter (0.1, 0.6), significance level (0.05), selection tolerance (0.1), 10,000 resamples,
+         # 70 tested comparisons (V1 family size), 49-edit cost scenario, 1,000 random renamings, 32-leaf random unions, licence "CC BY 4.0"
+         "0.1", "0.6", "0.05", "000", "70", "49", "1{,}000", "32", "4.0"}
 lit_report = []
 for fpath in sorted(glob.glob(f"{P}/sections/*.tex")):
     paras = open(fpath).read().split("\n\n")
