@@ -34,12 +34,11 @@ Renamed and reworded variants are not independent ontologies. The independently 
 
 | base | edits | incremental = full | full ms | incremental ms | affected | changed | new leaf queries | ONTO acc % | LLM acc % | LLM calls | LLM gen s | versions with LLM errors |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| o1 | 30 | yes | 0.455 | 0.123 | 2.93 | 2.83 | 9 | 95.66 | – | – | – | – |
-| o2 | 30 | yes | 0.411 | 0.135 | 2.73 | 2.73 | 1 | 92.89 | – | – | – | – |
-| WordNet | 30 | yes | 0.773 | 0.170 | 1.53 | 1.53 | 4 | 95.14 | – | – | – | – |
+| o1 | 30 | yes | 0.384 | 0.105 | 2.93 | 2.83 | 9 | 95.66 | 94.70 | 75 | 1531.2 | 31 |
+| o2 | 30 | yes | 0.368 | 0.111 | 2.73 | 2.73 | 1 | 92.89 | 92.65 | 60 | 802.0 | 30 |
+| WordNet | 30 | yes | 0.767 | 0.176 | 1.53 | 1.53 | 4 | 95.14 | 94.77 | 35 | 368.5 | 31 |
+| Retail | 30 | yes | 0.247 | 0.087 | 2.87 | 2.80 | 8 | 92.90 | 88.71 | 60 | 690.7 | 25 |
 
-**PENDING** — waiting for code/evaluation/v2_edits.py (LLM part after job V2E) (incremental 32B-CoT recompilation).
-**PENDING** — waiting for code/evaluation/v2_edits.py (LLM part after job V2E) (Retail base on fresh evidence).
 ## 4. Historical ontologies (V1 evidence; HISTORICAL TEST)
 
 | benchmark | B0 (no definition) | B1 (rules in context; KG/Ontology-RAG) | B1-c (member list in context) | B2-32B + A4 evidence | B2-32B-CoT + A4 evidence | GROUND-ONTO (A4, V1) |

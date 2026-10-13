@@ -7,7 +7,7 @@ Command: `python3 code/evaluation/v2_render_docs.py`
 Sources:
 - `GROUND_V2/results/TABLE_DATA/m4_directcot.json` (code/evaluation/v2_m4_directcot.py)
 - `GROUND_V2/results/TABLE_DATA/v1_recomputed/compute_matched.json` (code/evaluation/v2_rerun_v1_with_retries.py)
-- `GROUND_V2/results/TABLE_DATA/chils.json` (code/evaluation/v2_chils.py (after job V2CH)) — **missing**
+- `GROUND_V2/results/TABLE_DATA/chils.json` (code/evaluation/v2_chils.py (after job V2CH))
 - `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH)) — **missing**
 - `GROUND_V1/results/TABLE_DATA/paired_vs_compiler.json` (GROUND_V1/code/v1_paired_vs_compiler.py)
 - `GROUND_V1/results/TABLE_DATA/equivalence.json` (GROUND_V1/code/v1_equivalence.py)
@@ -87,7 +87,72 @@ GROUND-ONTO is more accurate in 12 of 12 paired comparisons.
 
 ## 3. CHiLS-style baseline, historical benchmarks (same calibrated evidence; own DEV thresholds)
 
-**PENDING** — waiting for code/evaluation/v2_chils.py (after job V2CH).
+### o1
+
+Name-only subclass sets equal to the compiled definition: 0/29 (mean Jaccard 0.132). TEST n = 3,271.
+
+| method | acc % | conflict acc % | FPR % | FNR % | Δ | 95% CI | p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO (A4, V1) | 95.93 | 92.42 | 4.83 | 3.13 | ref | – | – | – |
+| CHiLS-name | 59.98 | 9.09 | 4.33 | 83.68 | 35.95 | [34.41, 37.44] | 1.00e-04 | 3.00e-04 |
+| CHiLS-name+rw | 60.50 | 21.21 | 2.39 | 84.91 | 35.43 | [33.89, 36.89] | 1.00e-04 | 3.00e-04 |
+| CHiLS-hier+rw | 89.12 | 34.09 | 11.78 | 9.79 | 6.82 | [5.80, 7.89] | 1.00e-04 | 3.00e-04 |
+
+### o2
+
+Name-only subclass sets equal to the compiled definition: 0/29 (mean Jaccard 0.118). TEST n = 3,106.
+
+| method | acc % | conflict acc % | FPR % | FNR % | Δ | 95% CI | p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO (A4, V1) | 92.92 | 87.10 | 9.17 | 4.21 | ref | – | – | – |
+| CHiLS-name | 62.20 | 6.91 | 4.50 | 83.69 | 30.71 | [28.58, 32.72] | 1.00e-04 | 3.00e-04 |
+| CHiLS-name+rw | 62.65 | 13.82 | 2.72 | 85.07 | 30.26 | [28.23, 32.18] | 1.00e-04 | 3.00e-04 |
+| CHiLS-hier+rw | 83.45 | 27.19 | 13.39 | 20.90 | 9.47 | [7.98, 10.92] | 1.00e-04 | 3.00e-04 |
+
+### WordNet
+
+Name-only subclass sets equal to the compiled definition: 12/67 (mean Jaccard 0.476). TEST n = 3,121.
+
+| method | acc % | conflict acc % | FPR % | FNR % | Δ | 95% CI | p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO (A4, V1) | 95.51 | 92.39 | 5.68 | 3.23 | ref | – | – | – |
+| CHiLS-name | 73.73 | 10.29 | 32.50 | 19.70 | 21.79 | [19.98, 23.60] | 1.00e-04 | 3.00e-04 |
+| CHiLS-name+rw | 74.37 | 15.44 | 25.02 | 26.28 | 21.15 | [19.36, 22.90] | 1.00e-04 | 3.00e-04 |
+| CHiLS-hier+rw | 89.55 | 70.92 | 6.24 | 14.89 | 5.96 | [5.00, 6.95] | 1.00e-04 | 3.00e-04 |
+
+### OpenImages
+
+Name-only subclass sets equal to the compiled definition: 7/21 (mean Jaccard 0.724). TEST n = 1,538.
+
+| method | acc % | conflict acc % | FPR % | FNR % | Δ | 95% CI | p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO (A4, V1) | 95.84 | – | 4.29 | 4.03 | ref | – | – | – |
+| CHiLS-name | 91.87 | – | 9.49 | 6.76 | 3.97 | [2.76, 5.20] | 1.00e-04 | 3.00e-04 |
+| CHiLS-name+rw | 89.79 | – | 12.09 | 8.32 | 6.05 | [4.56, 7.59] | 1.00e-04 | 3.00e-04 |
+| CHiLS-hier+rw | 92.13 | – | 9.49 | 6.24 | 3.71 | [2.42, 5.00] | 1.00e-04 | 3.00e-04 |
+
+### o1-misleading
+
+Name-only subclass sets equal to the compiled definition: 0/29 (mean Jaccard 0.132). TEST n = 3,271.
+
+| method | acc % | conflict acc % | FPR % | FNR % | Δ | 95% CI | p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO (A4, V1) | 95.93 | 92.42 | 4.83 | 3.13 | ref | – | – | – |
+| CHiLS-name | 60.32 | 9.09 | 3.94 | 83.41 | 35.62 | [34.10, 37.09] | 1.00e-04 | 3.00e-04 |
+| CHiLS-name+rw | 60.93 | 14.39 | 8.06 | 77.02 | 35.00 | [33.36, 36.58] | 1.00e-04 | 3.00e-04 |
+| CHiLS-hier+rw | 81.17 | 46.21 | 24.78 | 11.56 | 14.77 | [13.51, 16.02] | 1.00e-04 | 3.00e-04 |
+
+### o2-misleading
+
+Name-only subclass sets equal to the compiled definition: 0/29 (mean Jaccard 0.118). TEST n = 3,106.
+
+| method | acc % | conflict acc % | FPR % | FNR % | Δ | 95% CI | p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| GROUND-ONTO (A4, V1) | 92.92 | 87.10 | 9.17 | 4.21 | ref | – | – | – |
+| CHiLS-name | 62.27 | 14.29 | 8.72 | 77.72 | 30.65 | [28.48, 32.71] | 1.00e-04 | 3.00e-04 |
+| CHiLS-name+rw | 62.81 | 13.82 | 2.78 | 84.61 | 30.10 | [28.09, 32.00] | 1.00e-04 | 3.00e-04 |
+| CHiLS-hier+rw | 77.40 | 31.80 | 20.44 | 25.57 | 15.52 | [13.89, 17.13] | 1.00e-04 | 3.00e-04 |
+
 ## 4. CHiLS-style baseline on Retail (CONFIRMATORY)
 
 **PENDING** — waiting for code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH) (Retail-CLOSED).

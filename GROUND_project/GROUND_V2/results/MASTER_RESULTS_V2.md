@@ -9,7 +9,7 @@ Sources:
 - `GROUND_V1/results/TABLE_DATA/bool.json` (GROUND_V1/code/v1_bool.py)
 - `GROUND_V2/results/TABLE_DATA/m3_semantics.json` (code/evaluation/v2_m3_semantics.py)
 - `GROUND_V2/results/TABLE_DATA/m4_directcot.json` (code/evaluation/v2_m4_directcot.py)
-- `GROUND_V2/results/TABLE_DATA/chils.json` (code/evaluation/v2_chils.py (after job V2CH)) — **missing**
+- `GROUND_V2/results/TABLE_DATA/chils.json` (code/evaluation/v2_chils.py (after job V2CH))
 - `GROUND_V2/results/TABLE_DATA/heldout.json` (code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH)) — **missing**
 - `GROUND_V2/results/TABLE_DATA/ablation.json` (code/evaluation/v2_ablation.py)
 
@@ -18,7 +18,6 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 Status **historical**: the TEST split was examined in V1. **confirmatory**: fresh val2014 TEST, protocol frozen before any output existed. Δ is relative to the benchmark's GROUND-ONTO reference: A4/V1 for historical rows, V2 for confirmatory rows. Machine-readable copy: `MASTER_RESULTS_V2.csv`.
 
 **PENDING** — waiting for code/evaluation/v2_heldout.py (after jobs V2L, V2W, V2Br/Bb, V2Cr/Cb, V2Gr/Gb, V2Tr/Tb, V2Dr/Db, V2CH) (confirmatory rows).
-**PENDING** — waiting for code/evaluation/v2_chils.py (after job V2CH) (CHiLS rows).
 | benchmark | status | method | n | acc % | FPR % | FNR % | Δ | CI | CI type |
 |---|---|---|---|---|---|---|---|---|---|
 | o1 | historical | B0 (no definition) | 3,271 | 60.50 | 19.11 | 64.45 | 35.43 | [33.69, 37.13] | image |
@@ -116,6 +115,24 @@ Status **historical**: the TEST split was examined in V1. **confirmatory**: fres
 | o1-Bool (800-question subset) | historical | Direct CoT 7B (complete) | 800 | 74.75 | – | – | 20.00 | [16.67, 23.35] | image |
 | o1 (800-question subset) | historical | Direct CoT VL-32B (complete) | 800 | 90.12 | – | – | 5.88 | [3.68, 8.12] | image |
 | o1-misleading (800-question subset) | historical | Direct CoT VL-32B (complete) | 800 | 86.12 | – | – | 9.88 | [7.21, 12.56] | image |
+| o1 | historical | CHiLS-name | 3,271 | 59.98 | 4.33 | 83.68 | 35.95 | [34.41, 37.44] | image |
+| o1 | historical | CHiLS-name+rw | 3,271 | 60.50 | 2.39 | 84.91 | 35.43 | [33.89, 36.89] | image |
+| o1 | historical | CHiLS-hier+rw | 3,271 | 89.12 | 11.78 | 9.79 | 6.82 | [5.80, 7.89] | image |
+| o2 | historical | CHiLS-name | 3,106 | 62.20 | 4.50 | 83.69 | 30.71 | [28.58, 32.72] | image |
+| o2 | historical | CHiLS-name+rw | 3,106 | 62.65 | 2.72 | 85.07 | 30.26 | [28.23, 32.18] | image |
+| o2 | historical | CHiLS-hier+rw | 3,106 | 83.45 | 13.39 | 20.90 | 9.47 | [7.98, 10.92] | image |
+| WordNet | historical | CHiLS-name | 3,121 | 73.73 | 32.50 | 19.70 | 21.79 | [19.98, 23.60] | image |
+| WordNet | historical | CHiLS-name+rw | 3,121 | 74.37 | 25.02 | 26.28 | 21.15 | [19.36, 22.90] | image |
+| WordNet | historical | CHiLS-hier+rw | 3,121 | 89.55 | 6.24 | 14.89 | 5.96 | [5.00, 6.95] | image |
+| OpenImages | historical | CHiLS-name | 1,538 | 91.87 | 9.49 | 6.76 | 3.97 | [2.76, 5.20] | image |
+| OpenImages | historical | CHiLS-name+rw | 1,538 | 89.79 | 12.09 | 8.32 | 6.05 | [4.56, 7.59] | image |
+| OpenImages | historical | CHiLS-hier+rw | 1,538 | 92.13 | 9.49 | 6.24 | 3.71 | [2.42, 5.00] | image |
+| o1-misleading | historical | CHiLS-name | 3,271 | 60.32 | 3.94 | 83.41 | 35.62 | [34.10, 37.09] | image |
+| o1-misleading | historical | CHiLS-name+rw | 3,271 | 60.93 | 8.06 | 77.02 | 35.00 | [33.36, 36.58] | image |
+| o1-misleading | historical | CHiLS-hier+rw | 3,271 | 81.17 | 24.78 | 11.56 | 14.77 | [13.51, 16.02] | image |
+| o2-misleading | historical | CHiLS-name | 3,106 | 62.27 | 8.72 | 77.72 | 30.65 | [28.48, 32.71] | image |
+| o2-misleading | historical | CHiLS-name+rw | 3,106 | 62.81 | 2.78 | 84.61 | 30.10 | [28.09, 32.00] | image |
+| o2-misleading | historical | CHiLS-hier+rw | 3,106 | 77.40 | 20.44 | 25.57 | 15.52 | [13.89, 17.13] | image |
 | o1 | historical (ablation) | exact reasoner + A4, V1 rule | 3,271 | 95.93 | – | – | – | – | – |
 | o1 | historical (ablation) | exact reasoner + A4, V2 rule | 3,271 | 95.60 | – | – | – | – | – |
 | o2 | historical (ablation) | exact reasoner + A4, V1 rule | 3,106 | 92.92 | – | – | – | – | – |

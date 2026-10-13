@@ -94,6 +94,24 @@ OpenImages (800-question subset),historical,Direct CoT 7B (complete),800,87.25,,
 o1-Bool (800-question subset),historical,Direct CoT 7B (complete),800,74.75,,,20.0,16.6667,23.3541,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
 o1 (800-question subset),historical,Direct CoT VL-32B (complete),800,90.125,,,5.875,3.6802,8.1154,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
 o1-misleading (800-question subset),historical,Direct CoT VL-32B (complete),800,86.125,,,9.875,7.2114,12.5648,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+o1,historical,CHiLS-name,3271,59.9817,4.3333,83.6846,35.9523,34.4146,37.4357,image,GROUND_V2/results/TABLE_DATA/chils.json
+o1,historical,CHiLS-name+rw,3271,60.5014,2.3889,84.9082,35.4326,33.8852,36.8895,image,GROUND_V2/results/TABLE_DATA/chils.json
+o1,historical,CHiLS-hier+rw,3271,89.1165,11.7778,9.7893,6.8175,5.7975,7.894,image,GROUND_V2/results/TABLE_DATA/chils.json
+o2,historical,CHiLS-name,3106,62.2022,4.5,83.6907,30.7147,28.5808,32.725,image,GROUND_V2/results/TABLE_DATA/chils.json
+o2,historical,CHiLS-name+rw,3106,62.6529,2.7222,85.0689,30.264,28.2287,32.1789,image,GROUND_V2/results/TABLE_DATA/chils.json
+o2,historical,CHiLS-hier+rw,3106,83.4514,13.3889,20.9035,9.4656,7.9794,10.9203,image,GROUND_V2/results/TABLE_DATA/chils.json
+WordNet,historical,CHiLS-name,3121,73.7264,32.5016,19.697,21.7879,19.9805,23.6028,image,GROUND_V2/results/TABLE_DATA/chils.json
+WordNet,historical,CHiLS-name+rw,3121,74.3672,25.0156,26.2846,21.1471,19.358,22.8971,image,GROUND_V2/results/TABLE_DATA/chils.json
+WordNet,historical,CHiLS-hier+rw,3121,89.5546,6.2383,14.888,5.9596,4.9984,6.9467,image,GROUND_V2/results/TABLE_DATA/chils.json
+OpenImages,historical,CHiLS-name,1538,91.8726,9.4928,6.762,3.9662,2.7558,5.1974,image,GROUND_V2/results/TABLE_DATA/chils.json
+OpenImages,historical,CHiLS-name+rw,1538,89.7919,12.0936,8.3225,6.0468,4.5633,7.5933,image,GROUND_V2/results/TABLE_DATA/chils.json
+OpenImages,historical,CHiLS-hier+rw,1538,92.1326,9.4928,6.2419,3.7061,2.4234,5.0,image,GROUND_V2/results/TABLE_DATA/chils.json
+o1-misleading,historical,CHiLS-name,3271,60.3179,3.9444,83.4126,35.616,34.0958,37.0855,image,GROUND_V2/results/TABLE_DATA/chils.json
+o1-misleading,historical,CHiLS-name+rw,3271,60.9294,8.0556,77.0224,35.0046,33.3646,36.5773,image,GROUND_V2/results/TABLE_DATA/chils.json
+o1-misleading,historical,CHiLS-hier+rw,3271,81.1678,24.7778,11.5568,14.7661,13.5068,16.0213,image,GROUND_V2/results/TABLE_DATA/chils.json
+o2-misleading,historical,CHiLS-name,3106,62.2666,8.7222,77.7182,30.6504,28.4784,32.7107,image,GROUND_V2/results/TABLE_DATA/chils.json
+o2-misleading,historical,CHiLS-name+rw,3106,62.8139,2.7778,84.6095,30.103,28.0873,32.0013,image,GROUND_V2/results/TABLE_DATA/chils.json
+o2-misleading,historical,CHiLS-hier+rw,3106,77.3986,20.4444,25.5743,15.5184,13.8853,17.1338,image,GROUND_V2/results/TABLE_DATA/chils.json
 o1,historical (ablation),"exact reasoner + A4, V1 rule",3271,95.934,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
 o1,historical (ablation),"exact reasoner + A4, V2 rule",3271,95.5977,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
 o2,historical (ablation),"exact reasoner + A4, V1 rule",3106,92.9169,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
