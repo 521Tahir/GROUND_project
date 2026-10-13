@@ -199,6 +199,8 @@ def run(name, onto_path, sfx, bool_mode):
     dp32 = f"{OV}/direct_cot{sfx}_vl32b.jsonl" if not bool_mode else f"{OV}/direct_cot_boolv2_vl32b.jsonl"
     if os.path.exists(dp32):
         D32 = {(r["image_id"], r["category"]): r for r in map(json.loads, open(dp32))}
+        if os.path.exists(dp32.replace(".jsonl", "_retry.jsonl")):   # outputs truncated at 1,024 tokens, re-generated with 2,048 (HARNESS_CHANGELOG)
+            D32.update({(r["image_id"], r["category"]): r for r in map(json.loads, open(dp32.replace(".jsonl", "_retry.jsonl")))})
         vx["Direct CoT VL-32B"] = {i: D32[K_(q)]["answer"] for i, q in enumerate(qt) if K_(q) in D32}   # None = unparsed, scored wrong
         R["direct_cot_vl32b_meta"] = {"n": len(vx["Direct CoT VL-32B"]), "unparsed": sum(r["answer"] is None for r in D32.values()), "at_1024": sum(r["gen_tokens"] >= 1024 for r in D32.values()),
                                       "sec_per_q": float(np.mean([r["seconds"] for r in D32.values()])), "gen_tokens": float(np.mean([r["gen_tokens"] for r in D32.values()]))}
