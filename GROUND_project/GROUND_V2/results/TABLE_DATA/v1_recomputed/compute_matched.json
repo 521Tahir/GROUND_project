@@ -409,6 +409,23 @@
    "mcnemar_p": 5.7845433783994637e-11,
    "onto_only": 78,
    "method_only": 16
+  },
+  "Direct CoT VL-32B": {
+   "gpu_s_per_q": 18.347565999925138,
+   "gen_tokens_per_q": 205.65,
+   "unparsed": 0,
+   "n": 800,
+   "acc": 93.125,
+   "acc_conflict": null,
+   "n_conflict": 0,
+   "delta_onto_minus_method": 1.8749999999999933,
+   "delta_ci": [
+    0.2547689664673182,
+    3.5294834133409747
+   ],
+   "mcnemar_p": 0.023702702470473014,
+   "onto_only": 27,
+   "method_only": 12
   }
  }
 }

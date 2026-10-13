@@ -296,7 +296,52 @@
   }
  },
  "OpenImages / VL-32B": {
-  "status": "not run yet",
-  "file": "direct_cot_oi_vl32b.jsonl"
+  "model": "VL-32B",
+  "n": 800,
+  "orig_cap": 1024,
+  "at_orig_cap": 0,
+  "retried_1024": 0,
+  "retry_complete": true,
+  "still_at_1024": 0,
+  "still_at_1024_causes": {},
+  "unparsed": 0,
+  "acc": 93.125,
+  "acc_original_capped_files": 93.125,
+  "gen_tokens_mean": 205.65,
+  "gen_tokens_p95": 284.0,
+  "sec_per_q_mean": 18.347565999925138,
+  "v2_rule": {
+   "lo": 0.1026,
+   "hi": 0.5,
+   "u_policy": "YES"
+  },
+  "paired": {
+   "GROUND-ONTO V1": {
+    "acc_ground": 95.0,
+    "delta_ground_minus_cot": 1.875,
+    "ci": [
+     0.2547689664673182,
+     3.5294834133409747
+    ],
+    "discordant": [
+     27,
+     12
+    ],
+    "mcnemar": 0.023702702470473014
+   },
+   "GROUND-ONTO V2": {
+    "acc_ground": 94.875,
+    "delta_ground_minus_cot": 1.7500000000000002,
+    "ci": [
+     0.0,
+     3.504543360799059
+    ],
+    "discordant": [
+     30,
+     16
+    ],
+    "mcnemar": 0.054076031858869555
+   }
+  }
  }
 }
