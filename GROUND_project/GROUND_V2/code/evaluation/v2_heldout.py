@@ -134,7 +134,9 @@ def run(name, onto_path, sfx, bool_mode):
                     acc_ = np.mean([((a == "YES") or (a == "UNKNOWN" and pol_ == "YES")) == q["gold"] for a, q in zip(a_, qd)])
                     if bb is None or acc_ > bb[0] + 1e-12: bb = (acc_, lo_, hi_, pol_)
         _, lo_, hi_, pol_ = bb; ac = comp_ans(qt, lo_, hi_); PRED[f"{tag} + same evidence and rule"] = [(a == "YES") or (a == "UNKNOWN" and pol_ == "YES") for a in ac]
-        R.setdefault("compilers", {})[tag] = {"correct": sum(correct.values()), "n": len(correct), "parsed": sum(f is not None for f in FORM.values())}
+        R.setdefault("compilers", {})[tag] = {"correct": sum(correct.values()), "n": len(correct), "parsed": sum(f is not None for f in FORM.values()),
+                                              "test_correct": sum(v for q, v in correct.items() if q in {x["category"] for x in qt}), "test_n": len({x["category"] for x in qt}),
+                                              "_wrong_test_concepts": sorted(q for q, v in correct.items() if not v and q in {x["category"] for x in qt})}
     # CHiLS-style (Novack et al., 2023), adapted; same calibrated leaf evidence p(i, c); DEV thresholds. Subclass sets: (a) 32B from the category
     # NAME only (CHiLS without a hierarchy), (b) the compiled leaves (CHiLS given the true hierarchy). Superclass reweighting: x sigma(m_B0).
     if not bool_mode:
@@ -170,6 +172,7 @@ def run(name, onto_path, sfx, bool_mode):
             r.update({"delta_v2_minus": 100 * (ref - c).mean(), "ci_img": [float(np.percentile(bi, 2.5)), float(np.percentile(bi, 97.5))],
                       "ci_twoway": [float(np.percentile(b2, 2.5)), float(np.percentile(b2, 97.5))], "ci90_twoway": [float(np.percentile(b2, 5)), float(np.percentile(b2, 95))],
                       "p_img": float(max(1e-4, min(1, 2 * min(np.mean(bi <= 0), np.mean(bi >= 0))))),
+                      "p_twoway": float(max(1e-4, min(1, 2 * min(np.mean(b2 <= 0), np.mean(b2 >= 0))))),
                       "mcnemar": mcnemar(int(((ref == 1) & (c == 0)).sum()), int(((ref == 0) & (c == 1)).sum())), "discordant": [int(((ref == 1) & (c == 0)).sum()), int(((ref == 0) & (c == 1)).sum())]})
         R["methods"][m] = r
     # H3: OPEN reading (Retail). Every concept also contains product types without visual vocabulary -> one external name each -> PARTIAL.
@@ -187,6 +190,8 @@ def run(name, onto_path, sfx, bool_mode):
                     "yes_precision": 100 * np.mean([y for a, y in zip(yes, g) if a]) if any(yes) else None, "_no": no}
         H3 = {"GROUND-ONTO V2 (open ontology, partial)": open_stats(ao)}
         for m, pr in PRED.items(): H3[m + " (forced binary)"] = open_stats(["YES" if a else "NO" for a in pr])
+        for m in ("B1-c (compiled definition in context)", "B2-32B-CoT + same evidence and rule"):   # reference (added after review): a trivial rule that never says NO
+            if m in PRED: H3[m + " (NO read as UNKNOWN; reference)"] = open_stats(["YES" if a else "UNKNOWN" for a in PRED[m]])
         ref_no = H3["GROUND-ONTO V2 (open ontology, partial)"]["_no"]
         for m, r in H3.items():
             if m.startswith("GROUND-ONTO V2 (open"): continue
@@ -237,7 +242,15 @@ for b in ("Retail-CLOSED", "Bool-V2"):
     r = OUT.get(b, {}).get("methods", {}).get("B1-c (compiled definition in context)")
     if r: FAM[f"H1 {b}: V2 > B1-c"] = r["p_img"] if r["delta_v2_minus"] > 0 else 1.0
 r = OUT.get("Bool-V2", {}).get("methods", {}).get("B2-32B-CoT + same evidence and rule")
-if r: FAM["H2 Bool-V2: V2 > B2-32B-CoT"] = r["p_img"] if r["delta_v2_minus"] > 0 else 1.0
+# protocol: H2 Bool-V2 accuracy uses the TWO-WAY bootstrap (corrected after review: the first runs used the image-only p, which favoured V2)
+if r: FAM["H2 Bool-V2 accuracy: V2 > B2-32B-CoT (two-way)"] = r["p_twoway"] if r["delta_v2_minus"] > 0 else 1.0
+cpc = OUT.get("Bool-V2", {}).get("compilers", {}).get("B2-32B-CoT")
+if cpc:   # protocol: H2 Bool-V2 formula correctness, category-level bootstrap over TEST concepts (V2's compiled formula is exact for every concept, P1/P8a)
+    w = np.array([1.0 if c in set(cpc["_wrong_test_concepts"]) else 0.0 for c in range(0)] + [1.0] * len(cpc["_wrong_test_concepts"]) + [0.0] * (cpc["test_n"] - len(cpc["_wrong_test_concepts"])))
+    bs = np.random.default_rng(0).choice(w, size=(10000, len(w))).mean(1)
+    FAM["H2 Bool-V2 formula correctness: V2 > B2-32B-CoT (category bootstrap)"] = float(max(1e-4, np.mean(bs <= 0)))
+    OUT["Bool-V2"]["formula_correctness_test"] = {"v2_correct": cpc["test_n"], "cot_correct": cpc["test_n"] - len(cpc["_wrong_test_concepts"]), "n": cpc["test_n"],
+                                                  "cot_wrong_share_ci95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]}
 r = OUT.get("Retail-CLOSED", {}).get("open_reading_H3", {}).get("B1-c (compiled definition in context) (forced binary)")
 if r: FAM["H3 Retail-OPEN: B1-c NO rate > V2"] = r["p_img"] if r["delta_no_vs_v2"] > 0 else 1.0
 ks = sorted(FAM, key=FAM.get); m_ = len(ks); adj = {}; run_max = 0

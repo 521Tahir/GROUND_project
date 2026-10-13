@@ -190,9 +190,12 @@ mac("hOpenVtwoAcc", g(H3, "GROUND-ONTO V2 (open ontology, partial)", "open_acc")
 mac("hOpenBonecAcc", g(H3, "B1-c (compiled definition in context) (forced binary)", "open_acc"), "{:.1f}")
 _fb = [r["unjustified_no_pct"] for m_, r in H3.items() if m_.endswith("(forced binary)")]; mac("hOpenNoMin", min(_fb) if _fb else None, "{:.1f}"); mac("hOpenNoMax", max(_fb) if _fb else None, "{:.1f}")
 _fa = [r["open_acc"] for m_, r in H3.items() if m_.endswith("(forced binary)")]; mac("hOpenAccMax", max(_fa) if _fa else None, "{:.1f}")
+mac("hOpenBonecUnkAcc", g(H3, "B1-c (compiled definition in context) (NO read as UNKNOWN; reference)", "open_acc"), "{:.1f}")
+mac("hOpenBonecUnkRecall", g(H3, "B1-c (compiled definition in context) (NO read as UNKNOWN; reference)", "yes_recall_on_present"), "{:.1f}")
+mac("hOpenCotUnkAcc", g(H3, "B2-32B-CoT + same evidence and rule (NO read as UNKNOWN; reference)", "open_acc"), "{:.1f}")
 mac("hOpenVtwoRecall", g(H3, "GROUND-ONTO V2 (open ontology, partial)", "yes_recall_on_present"), "{:.1f}")
 pre = g(h, "preregistered") or {}
-for k_, nm in (("H1 Retail-CLOSED: V2 > B1-c", "HoneRetail"), ("H1 Bool-V2: V2 > B1-c", "HoneBool"), ("H2 Bool-V2: V2 > B2-32B-CoT", "HtwoBool"), ("H3 Retail-OPEN: B1-c NO rate > V2", "Hthree")):
+for k_, nm in (("H1 Retail-CLOSED: V2 > B1-c", "HoneRetail"), ("H1 Bool-V2: V2 > B1-c", "HoneBool"), ("H2 Bool-V2 accuracy: V2 > B2-32B-CoT (two-way)", "HtwoBool"), ("H2 Bool-V2 formula correctness: V2 > B2-32B-CoT (category bootstrap)", "HtwoBoolForm"), ("H3 Retail-OPEN: B1-c NO rate > V2", "Hthree")):
     mac(f"p{nm}", g(pre, "holm_p", k_), "{:.4f}"); mac(f"p{nm}Raw", g(pre, "raw_p", k_), "{:.4f}")
 to = pre.get("H2_Retail_TOST") or {}
 mac("tostLo", (to.get("ci90_twoway") or [None])[0], "{:+.2f}"); mac("tostHi", (to.get("ci90_twoway") or [None, None])[1], "{:+.2f}")
