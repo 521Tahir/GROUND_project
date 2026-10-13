@@ -14,5 +14,69 @@
   "statuses": {
    "ok": 155
   }
+ },
+ "o1": {
+  "questions": 4911,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 29
+  }
+ },
+ "o2": {
+  "questions": 4719,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 29
+  }
+ },
+ "WordNet": {
+  "questions": 4826,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 67
+  }
+ },
+ "OpenImages": {
+  "questions": 2422,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 21
+  }
+ },
+ "o1-misleading": {
+  "questions": 4911,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 29
+  }
+ },
+ "o2-misleading": {
+  "questions": 4719,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 29
+  }
+ },
+ "o1-neutral": {
+  "questions": 4911,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 29
+  }
+ },
+ "o1-Bool": {
+  "questions": 2990,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 56
+  }
  }
 }
