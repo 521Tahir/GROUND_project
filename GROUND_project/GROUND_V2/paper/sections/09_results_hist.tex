@@ -49,7 +49,7 @@ Sequential evaluation visits \aoOneVisited{} instead of \aoOneExhaustive{} leave
 \caption{COCO user ontologies across backbones (TEST). LLaVA-1.5 and InternVL2.5 use public weights with no \ours{} training; B2 reuses the Qwen-compiled lists.}\label{fig:backbones}\end{figure*}
 
 
-\paragraph{Leakage sensitivity (historical images).} DEV and TEST images are disjoint, and none of the 450 images was used to train the region lens. \lOkvqa{} images (11 DEV, 30 TEST) are byte-identical to images in the OK-VQA training split, which is part of \ours{}'s instruction mixture; there is no overlap with A-OKVQA. Excluding them moves every method by at most 0.6 points, and within each benchmark all methods move in the same direction (\cref{tab:leakage}). The leakage audit of the fresh confirmatory images is in \cref{sec:confirm}.
+\paragraph{Leakage sensitivity (historical images).} DEV and TEST images are disjoint, and none of the 450 images was used to train the region lens. \lOkvqa{} images (11 DEV, 30 TEST) are byte-identical to images in the OK-VQA training split, which is part of \ours{}'s instruction mixture; there is no overlap with A-OKVQA. Excluding them moves every method by at most \lkMaxShift{} points, and within each benchmark all methods move in the same direction (\cref{tab:leakage}). The leakage audit of the fresh confirmatory images is in \cref{sec:confirm}.
 \begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{v1/leakage}}
 \caption{Leakage sensitivity (historical): TEST accuracy on all questions and after removing the \lOkvqa{} images that are byte-identical to OK-VQA training images. Thresholds are unchanged.}\label{tab:leakage}\end{table}
 \FloatBarrier

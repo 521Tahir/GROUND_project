@@ -205,6 +205,13 @@ mac("ceBoolMs", cb.get("ms_per_cert_mean"), "{:.0f}")
 allc = [r for r in ce.values() if isinstance(r, dict)]
 mac("ceAllN", sum(r["n"] for r in allc) if allc else None, "{:,}"); mac("ceAllVer", sum(r["verified"] for r in allc) if allc else None, "{:,}")
 
+# ---------------- historical constants taken from V1 JSON (so no number in the ported text is typed by hand) ----------------
+lk = J("/home/tahirahmad/GROUND_project/GROUND_V1/results/TABLE_DATA/leakage_sensitivity.json")
+mac("lkMaxShift", max(abs(v["all"] - v["clean"]) for b_ in lk.values() for v in b_.values() if isinstance(v, dict)) if lk else None, "{:.2f}")
+cmv = J("v1_recomputed/cost_model")
+qk = [k for k in (cmv or {}).get("break_even_ontologies_vs_B1c7B", {}) if "." in k]
+mac("kQImgBench", float(qk[0]) if qk else None, "{:.1f}")
+
 # ---------------- measured cost ----------------
 cm = J(COSTP) or {}; pi = cm.get("per_image_7b", {}); p32 = cm.get("per_image_vl32b", {})
 lines = ["\\begin{tabular}{llr}\\toprule Workload (per image, 7B unless stated) & Method & Seconds \\\\ \\midrule"]

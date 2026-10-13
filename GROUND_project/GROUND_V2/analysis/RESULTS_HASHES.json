@@ -1,0 +1,12 @@
+{
+ "results/TABLE_DATA/ablation.json": "a80e9505378c96858d6f0948ddcb79fea7bf7f335920ddbdb3becf01d250c250",
+ "results/TABLE_DATA/certificates.json": "550242c873e97a726997ba8e9e59c26a1a28963ffdf2ce04d20d24c741f89dfb",
+ "results/TABLE_DATA/edits.json": "63df1673d2de956fe97ad9062ee237c22c9de71ea2aca329a69d372f754f9638",
+ "results/TABLE_DATA/m3_semantics.json": "0579e89ef98f35fb3209ccb266a53affbf2ac359773d7469471c35745f8a24ae",
+ "results/TABLE_DATA/m4_directcot.json": "b31b9c6f2985865ecae04c5a3387176fdcbee5a707600d55f4f0ab8dd7e58e20",
+ "results/TABLE_DATA/m7_calibration.json": "ed625bcc00504f1c971e55fa01a472345bae0970e71db238c55adeec8cd16c0b",
+ "results/TABLE_DATA/v1_recomputed/compute_matched.json": "091387000dc09b5f18f4478314af9a55b414f49dcdc14213284a2e8fffb159ff",
+ "results/TABLE_DATA/v1_recomputed/cost_curves.json": "88a55b8b08080dd4da0dc1ca92345ef62ad2a84b8265c2931600faf20c2e9cd6",
+ "results/TABLE_DATA/v1_recomputed/cost_model.json": "c58cb5ab207759d2f058e1cdc7ac8c8691c0f4905b17673b7d92e97ac001ff30",
+ "results/TABLE_DATA/v1_recomputed/name_intervention.json": "4177313d539622d978ed7b4671a38625911d4d295726105992b1dc1d04227e46"
+}
