@@ -1,0 +1,18 @@
+{
+ "Retail": {
+  "questions": 1894,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 25
+  }
+ },
+ "Bool-V2": {
+  "questions": 3978,
+  "mismatches": 0,
+  "examples": [],
+  "statuses": {
+   "ok": 155
+  }
+ }
+}

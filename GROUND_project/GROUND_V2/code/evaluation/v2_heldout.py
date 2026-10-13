@@ -37,7 +37,10 @@ for c in LEAVES:
 # ---------------- fresh evidence ----------------
 J = json.load(open(f"{OV}/images.json")); PQ = {json.loads(l)["image_id"]: json.loads(l)["m"] for l in open(f"{OV}/leaves_qwen7b.jsonl")} if os.path.exists(f"{OV}/leaves_qwen7b.jsonl") else {}
 OW = {json.loads(l)["image_id"]: json.loads(l)["s"] for l in open(f"{OV}/owl_scores.jsonl")} if os.path.exists(f"{OV}/owl_scores.jsonl") else {}
-READY = {i for i in J["dev"] + J["test"] if i in PQ and i in OW}
+# Protocol erratum (2026-10-13, before any fresh output was inspected): 5 fresh images also occur in the V1 LVIS split (COCO 2017 keeps 2014 ids);
+# the frozen protocol excludes every OntoControl image, so they are dropped for every method (ontocontrol/v2/lvis_overlap_ids.json).
+LVIS_OV = set(json.load(open(f"{OV}/lvis_overlap_ids.json"))["lvis_overlap_ids"])
+READY = {i for i in J["dev"] + J["test"] if i in PQ and i in OW and i not in LVIS_OV}
 print("fresh images with evidence:", len(READY), "of", len(J["dev"]) + len(J["test"]))
 def p(i, c):
     z = float(np.array([PQ[i][c], OW[i].get(c, 0.0), 1.0]) @ pooled)

@@ -1,0 +1,57 @@
+{
+ "fresh_images": 600,
+ "dev_test_overlap": 0,
+ "fresh_vs_CHAIR_POPE_exclusion_list": 0,
+ "fresh_vs_historical_ontocontrol": 0,
+ "fresh_vs_lvis_split": 5,
+ "lvis_overlap_dropped_in_analysis": [
+  33854,
+  39484,
+  179265,
+  244496,
+  538458
+ ],
+ "lvis_overlap_fully_handled": true,
+ "fresh_vs_calibrator_dev_images": 0,
+ "boolv2_dev_families": [
+  "T1",
+  "T2",
+  "T3"
+ ],
+ "boolv2_test_families": [
+  "T4",
+  "T5",
+  "T6",
+  "T7",
+  "T8"
+ ],
+ "boolv2_template_overlap": [],
+ "boolv2_dev_test_concept_overlap": 0,
+ "boolv2_operands_from_o1": [
+  "animal",
+  "blicket",
+  "dax",
+  "electronic",
+  "food",
+  "fosh",
+  "furniture",
+  "gleep",
+  "glorp",
+  "jabe",
+  "kiki",
+  "kitchenware",
+  "mork",
+  "norf",
+  "plonk",
+  "prell",
+  "quiv",
+  "sports equipment",
+  "toma",
+  "trelk",
+  "vehicle",
+  "vimble",
+  "wug",
+  "yerk"
+ ],
+ "retail_mapping_uses_model": false
+}

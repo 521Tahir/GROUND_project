@@ -26,7 +26,7 @@ We use COCO val2014 images with exhaustive labels, excluding:
 \item the 2{,}906 val2014 images used by our CHAIR samples (seeds 0--4) and by POPE;
 \item every image of every \bench{} split.
 \end{itemize}
-A hash of the image id splits them into DEV (200) and a frozen TEST (400). The confirmatory evidence uses the plain MLLM and the detector only, so no trained GROUND component is involved.
+A hash of the image id splits them into DEV (200) and a frozen TEST (400). Five of these images (1 DEV, 4 TEST) turned out to also occur in the V1 LVIS split, because COCO 2017 keeps the 2014 ids. We found this before any model output on the fresh images existed and drop these images for every method, which leaves 199 DEV and 396 TEST images. The confirmatory evidence uses the plain MLLM and the detector only, so no trained GROUND component is involved.
 
 \subsection{Retail: an independently authored product taxonomy}\label{sec:retail}
 \paragraph{Source.} The Google Product Taxonomy \citep{googletaxonomy}, a hierarchy of 5{,}427--5{,}595 product categories, depending on the version, that merchants use to classify products. We use its official versions 2015-02-19, 2019-07-10 and 2021-09-21, the latter two from public web-archive snapshots, unmodified.
