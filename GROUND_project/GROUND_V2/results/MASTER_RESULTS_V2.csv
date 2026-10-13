@@ -1,0 +1,108 @@
+benchmark,status,method,n,acc,fpr,fnr,delta_vs_ground,ci_low,ci_high,ci_type,source_json
+o1,historical,B0 (no definition),3271,60.5014,19.1111,64.446,35.4326,33.695,37.1343,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B1 (rules in context; KG/Ontology-RAG),3271,81.9321,13.7778,23.3175,14.0018,12.4076,15.588,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B1-c (member list in context),3271,87.2822,12.1111,13.4602,8.6518,7.2322,10.0773,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B2-7B + A0 evidence,3271,87.2822,11.5,14.208,8.6518,7.4017,9.9476,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B2-7B + A4 evidence,3271,87.5573,10.0556,15.3637,8.3766,7.226,9.5778,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B2-32B + A0 evidence,3271,86.5179,5.1667,23.6574,9.4161,8.1583,10.6292,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B2-32B + A4 evidence,3271,87.2822,5.1111,22.0258,8.6518,7.6248,9.6774,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B2-32B-CoT + A0 evidence,3271,94.8028,4.5556,5.9823,1.1312,0.2407,2.0622,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,B2-32B-CoT + A4 evidence,3271,95.7505,4.7222,3.671,0.1834,0.0,0.3707,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,OWLv2 detector only (compiled leaves),3271,85.937,18.4444,8.7016,9.9969,8.4823,11.6147,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,plain-Qwen verify-only (compiled leaves),3271,94.8945,4.8889,5.3705,1.0394,0.1229,1.9994,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,"GROUND-ONTO (A0, original)",3271,94.9862,4.6667,5.4385,0.9477,0.0613,1.8463,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1,historical,"GROUND-ONTO (A4, V1)",3271,95.934,4.8333,3.1271,,,,,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B0 (no definition),3106,61.8158,4.7222,84.3032,31.1011,29.0615,32.9928,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B1 (rules in context; KG/Ontology-RAG),3106,83.0006,15.2778,19.3721,9.9163,8.2736,11.4984,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B1-c (member list in context),3106,85.5119,11.5556,18.5299,7.405,5.798,8.9969,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B2-7B + A0 evidence,3106,84.9002,12.2222,19.0658,8.0167,6.6516,9.3992,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B2-7B + A4 evidence,3106,85.4153,13.7222,15.7734,7.5016,6.46,8.5677,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B2-32B + A0 evidence,3106,92.2086,5.7222,10.6432,0.7083,-0.4195,1.8246,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B2-32B + A4 evidence,3106,92.3696,8.7222,6.1256,0.5473,0.1305,0.9743,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B2-32B-CoT + A0 evidence,3106,92.6594,5.9444,9.2649,0.2576,-0.8358,1.3432,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,B2-32B-CoT + A4 evidence,3106,92.8203,9.0,4.6708,0.0966,-0.0647,0.26,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,OWLv2 detector only (compiled leaves),3106,85.8661,16.1667,11.3323,7.0509,5.3216,8.7641,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,plain-Qwen verify-only (compiled leaves),3106,92.4018,5.5556,10.4135,0.5151,-0.6256,1.6553,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,"GROUND-ONTO (A0, original)",3106,92.7882,6.0556,8.8055,0.1288,-0.9398,1.1875,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2,historical,"GROUND-ONTO (A4, V1)",3106,92.9169,9.1667,4.2113,,,,,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B0 (no definition),3121,73.9827,25.6394,26.4163,21.5316,19.8588,23.1948,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B1 (rules in context; KG/Ontology-RAG),3121,82.3454,11.3537,24.3083,13.1689,11.6777,14.6966,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B1-c (member list in context),3121,84.6524,14.8472,15.8762,10.8619,9.5359,12.1811,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B2-7B + A0 evidence,3121,88.3691,14.9095,8.1686,7.1451,5.9803,8.2984,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B2-7B + A4 evidence,3121,89.6508,13.6619,6.8511,5.8635,4.9326,6.8211,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B2-32B + A0 evidence,3121,92.7267,7.174,7.3781,2.7876,1.7635,3.8209,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B2-32B + A4 evidence,3121,94.0083,7.8603,4.0184,1.5059,0.9844,2.0612,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B2-32B-CoT + A0 evidence,3121,93.752,4.8035,7.7734,1.7623,0.8483,2.69,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,B2-32B-CoT + A4 evidence,3121,95.1618,5.4897,4.1502,0.3525,0.098,0.6116,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,OWLv2 detector only (compiled leaves),3121,91.8295,7.7979,8.5639,3.6847,2.5533,4.8097,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,plain-Qwen verify-only (compiled leaves),3121,93.9763,6.0512,5.9947,1.538,0.6614,2.4527,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,"GROUND-ONTO (A0, original)",3121,94.1685,4.9283,6.7852,1.3457,0.458,2.2543,image,GROUND_V1/results/TABLE_DATA/main_results.json
+WordNet,historical,"GROUND-ONTO (A4, V1)",3121,95.5143,5.6769,3.2279,,,,,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B0 (no definition),1538,84.8505,13.9142,16.3849,10.9883,8.9879,13.0103,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B1 (rules in context; KG/Ontology-RAG),1538,90.9623,10.7932,7.2822,4.8765,3.3931,6.4454,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B1-c (member list in context),1538,90.3121,11.3134,8.0624,5.5267,3.9253,7.1919,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B2-7B + A0 evidence,1538,91.4174,11.5735,5.5917,4.4213,3.1716,5.6995,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B2-7B + A4 evidence,1538,92.5228,11.4434,3.5111,3.316,2.4484,4.199,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B2-32B + A0 evidence,1538,94.3433,4.8114,6.502,1.4954,0.5695,2.4899,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B2-32B + A4 evidence,1538,95.8388,4.2913,4.0312,0.0,0.0,0.0,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B2-32B-CoT + A0 evidence,1538,94.3433,4.8114,6.502,1.4954,0.5695,2.4899,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,B2-32B-CoT + A4 evidence,1538,95.8388,4.2913,4.0312,0.0,0.0,0.0,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,OWLv2 detector only (compiled leaves),1538,93.303,4.5514,8.8427,2.5358,1.2226,3.9053,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,plain-Qwen verify-only (compiled leaves),1538,94.7334,6.1118,4.4213,1.1053,0.1311,2.0677,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,"GROUND-ONTO (A0, original)",1538,94.3433,4.8114,6.502,1.4954,0.5695,2.4899,image,GROUND_V1/results/TABLE_DATA/main_results.json
+OpenImages,historical,"GROUND-ONTO (A4, V1)",1538,95.8388,4.2913,4.0312,,,,,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B0 (no definition),3271,61.3574,5.5,79.1978,34.5766,32.9823,36.1112,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B1 (rules in context; KG/Ontology-RAG),3271,63.9865,8.5556,69.6125,31.9474,30.3039,33.5284,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B1-c (member list in context),3271,66.0043,19.9444,51.1897,29.9297,28.227,31.6001,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B2-7B + A0 evidence,3271,82.6353,3.9444,33.7865,13.2987,11.943,14.6792,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B2-7B + A4 evidence,3271,83.583,3.5,32.223,12.351,11.2103,13.5143,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B2-32B + A0 evidence,3271,84.3473,4.6111,29.1638,11.5867,10.3416,12.7921,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B2-32B + A4 evidence,3271,85.4173,4.4444,26.9884,10.5167,9.5442,11.5115,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B2-32B-CoT + A0 evidence,3271,94.436,4.5556,6.7981,1.498,0.5837,2.4405,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,B2-32B-CoT + A4 evidence,3271,95.3837,4.7222,4.4867,0.5503,0.2748,0.8558,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,OWLv2 detector only (compiled leaves),3271,85.937,18.4444,8.7016,9.9969,8.4823,11.6147,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,plain-Qwen verify-only (compiled leaves),3271,94.8945,4.8889,5.3705,1.0394,0.1229,1.9994,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,"GROUND-ONTO (A0, original)",3271,94.9862,4.6667,5.4385,0.9477,0.0613,1.8463,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-misleading,historical,"GROUND-ONTO (A4, V1)",3271,95.934,4.8333,3.1271,,,,,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B0 (no definition),3106,62.3954,4.0,83.9204,30.5216,28.5153,32.4266,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B1 (rules in context; KG/Ontology-RAG),3106,67.0637,15.2778,57.2741,25.8532,23.8433,27.7689,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B1-c (member list in context),3106,66.774,20.4444,50.8423,26.1429,24.0948,28.147,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B2-7B + A0 evidence,3106,77.2698,11.8889,37.6723,15.6471,14.1427,17.1218,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B2-7B + A4 evidence,3106,78.2035,12.7222,34.3032,14.7135,13.3658,16.0306,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B2-32B + A0 evidence,3106,87.1217,5.5,23.0475,5.7952,4.5203,7.0395,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B2-32B + A4 evidence,3106,87.0251,8.7778,18.7596,5.8918,4.9873,6.8065,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B2-32B-CoT + A0 evidence,3106,92.7238,6.0,9.0352,0.1932,-0.8801,1.2634,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,B2-32B-CoT + A4 evidence,3106,92.9169,8.9444,4.5176,0.0,-0.1919,0.1904,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,OWLv2 detector only (compiled leaves),3106,85.8661,16.1667,11.3323,7.0509,5.3216,8.7641,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,plain-Qwen verify-only (compiled leaves),3106,92.4018,5.5556,10.4135,0.5151,-0.6256,1.6553,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,"GROUND-ONTO (A0, original)",3106,92.7882,6.0556,8.8055,0.1288,-0.9398,1.1875,image,GROUND_V1/results/TABLE_DATA/main_results.json
+o2-misleading,historical,"GROUND-ONTO (A4, V1)",3106,92.9169,9.1667,4.2113,,,,,GROUND_V1/results/TABLE_DATA/main_results.json
+o1-Bool,historical,GROUND-ONTO (A1 evidence),1974,93.2118,,,1.1145,-0.1521,2.4243,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,"GROUND-ONTO (A4, V1)",1974,94.3262,,,,,,,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,B0 (no definition),1974,50.9625,,,43.3637,40.9736,45.8121,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,B1 (rules in context),1974,73.9615,,,20.3647,18.0542,22.65,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,B1-c (compiled formula in context),1974,80.9017,,,13.4245,11.4665,15.4449,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,B2-7B + A4 evidence,1974,51.3678,,,42.9585,41.3313,44.4657,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,B2-32B + A4 evidence,1974,82.3202,,,12.0061,10.6045,13.4026,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,B2-32B-CoT + A4 evidence,1974,92.8571,,,1.4691,0.9544,2.0064,image,GROUND_V1/results/TABLE_DATA/bool.json
+o1-Bool,historical,V1 fuzzy rule (A4),1974,94.3262,4.3566,6.9909,,,,,GROUND_V2/results/TABLE_DATA/m3_semantics.json
+o1-Bool,historical,crisp leaf decisions + exact value,1974,92.5532,2.6342,12.2594,,,,,GROUND_V2/results/TABLE_DATA/m3_semantics.json
+o1-Bool,historical,GROUND-ONTO V2 (banded + exact),1974,93.9716,3.8501,8.2067,,,,,GROUND_V2/results/TABLE_DATA/m3_semantics.json
+o1 (800-question subset),historical,Direct CoT 7B (complete),800,83.0,,,13.0,10.2792,15.8094,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+o1-misleading (800-question subset),historical,Direct CoT 7B (complete),800,66.75,,,29.25,25.7037,32.9193,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+OpenImages (800-question subset),historical,Direct CoT 7B (complete),800,87.25,,,7.75,5.2369,10.2906,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+o1-Bool (800-question subset),historical,Direct CoT 7B (complete),800,74.75,,,20.0,16.6667,23.3541,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+o1 (800-question subset),historical,Direct CoT VL-32B (complete),800,90.125,,,5.875,3.6802,8.1154,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+o1-misleading (800-question subset),historical,Direct CoT VL-32B (complete),800,86.125,,,9.875,7.2114,12.5648,image,GROUND_V2/results/TABLE_DATA/m4_directcot.json
+o1,historical (ablation),"exact reasoner + A4, V1 rule",3271,95.934,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o1,historical (ablation),"exact reasoner + A4, V2 rule",3271,95.5977,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o2,historical (ablation),"exact reasoner + A4, V1 rule",3106,92.9169,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o2,historical (ablation),"exact reasoner + A4, V2 rule",3106,92.3374,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+WordNet,historical (ablation),"exact reasoner + A4, V1 rule",3121,95.5143,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+WordNet,historical (ablation),"exact reasoner + A4, V2 rule",3121,95.5463,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+OpenImages,historical (ablation),"exact reasoner + A4, V1 rule",1538,95.8388,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+OpenImages,historical (ablation),"exact reasoner + A4, V2 rule",1538,95.5137,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o1-misleading,historical (ablation),"exact reasoner + A4, V1 rule",3271,95.934,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o1-misleading,historical (ablation),"exact reasoner + A4, V2 rule",3271,95.5977,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o2-misleading,historical (ablation),"exact reasoner + A4, V1 rule",3106,92.9169,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
+o2-misleading,historical (ablation),"exact reasoner + A4, V2 rule",3106,92.3374,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
