@@ -415,3 +415,6 @@ decoding makes this identical to a full re-run) and overlay them in all analyses
 
 ## 2026-10-13 — Bool-V2 VL-32B direct CoT split across two GPUs (execution only)
 - V2Db32 was stopped after 428 of 800 questions. The remaining questions run as two shards (V2Db32S0/S1, `OC_SHARD`), which are merged afterwards. Greedy decoding gives identical outputs.
+
+## 2026-10-13 — Bool-V2 VL-32B direct CoT: 14 outputs truncated at 1,024 tokens (baseline; found BEFORE its comparison was computed)
+- 14 of 800 outputs were still reasoning when they reached 1,024 tokens; none is a repetition loop. They are re-generated with 2,048 tokens (`OC_RETRY_TRUNC_AT=1024`; greedy decoding, so identical to a full re-run) into `direct_cot_boolv2_vl32b_retry.jsonl`. This helps the baseline only.

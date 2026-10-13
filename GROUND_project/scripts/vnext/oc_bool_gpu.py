@@ -142,7 +142,7 @@ elif MODE == "direct":
     done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
     MAXTOK = int(os.environ.get("OC_MAXTOK", 384))
     if os.environ.get("OC_RETRY_TRUNC"):   # V1: re-generate only outputs that hit the 384-token cap (greedy: identical to a full re-run)
-        trunc = {(r["image_id"], r["category"]) for r in map(json.loads, open(out_p)) if r["gen_tokens"] >= 384}
+        trunc = {(r["image_id"], r["category"]) for r in map(json.loads, open(out_p)) if r["gen_tokens"] >= int(os.environ.get("OC_RETRY_TRUNC_AT", 384))}   # V2: cap of the original run
         qs = [q for q in qs if (q["image_id"], q["category"]) in trunc]; out_p = out_p.replace(".jsonl", "_retry.jsonl")
         done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
     if os.environ.get("OC_SHARD"):   # V2: split the remaining questions across GPUs; per-shard files merged afterwards (greedy -> identical outputs)
