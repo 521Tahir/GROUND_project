@@ -4,12 +4,12 @@
 GPU seconds (measured units) & (1) & (2) & (3) & (4) & (5) \\
 \midrule
 \onto{} cold (cache all leaves) & 4,527 & 4,527 & 15,091 & 15,091 & 15 \\
-\onto{} warm (evidence cached) & 0.0 & 0.1 & 0.0 & 0.3 & 0.0 \\
+\onto{} warm (evidence cached) & 0.0 & 0.0 & 0.0 & 0.2 & 0.0 \\
 \onto{} on demand (sequential, no cache) & 3,692 & 26,402 & 6,212 & 119,645 & 4.7 \\
 B2-32B-CoT compile + cached evidence & 5,041 & 9,031 & 15,605 & 16,354 & 529 \\
 B1-c in context (7B) & 2,052 & 13,472 & 3,774 & 60,815 & 3.0 \\
 B1-c in context (VL-32B) & 1,736 & 17,357 & 1,592 & 79,620 & 0.5 \\
-Direct CoT (7B) & 17,954 & 179,542 & 16,472 & 823,586 & 5.5 \\
+Direct CoT (7B) & 25,539 & 255,386 & 23,430 & 1,171,496 & 7.8 \\
 Direct CoT (VL-32B) & 44,100 & 441,001 & 40,459 & 2,022,942 & 13 \\
 \bottomrule
 \end{tabular}

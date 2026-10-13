@@ -16,13 +16,20 @@ exec(open(V1 + "/code/v1_aggregation.py").read().split("# ---------------- query
 src = open(V1 + "/code/v1_name_intervention.py").read(); exec(src[src.index("def fit_tau"):src.index("def boot_delta")])
 E = O + "/v2/edits"; OUT = {}
 def tbox_of(v): return {k: {"rules": d["rules"]} for k, d in v.items()}
-QS = {"o1": ("", None), "o2": ("_o2", None), "WordNet": ("_wn", None)}
-for base, (sfx, _) in QS.items():
+# Retail runs on the FRESH val2014 images with A4-plain evidence: the calibrator, evidence, gold (train+val labels) and the LVIS-overlap
+# exclusion are taken verbatim from the head of v2_heldout.py (everything before its generic evaluation code).
+_hs = open(V2 + "/code/evaluation/v2_heldout.py").read(); H = {}; exec(_hs[:_hs.index("# ---------------- generic evaluation of one benchmark")], H)
+QS = {"o1": ("", O), "o2": ("_o2", O), "WordNet": ("_wn", O), "Retail": ("_retail_2021", O + "/v2")}
+for base, (sfx, qdir) in QS.items():
     if not os.path.exists(f"{E}/{base}/v30.json"): continue
     vers = [json.load(open(f"{E}/{base}/v{k}.json")) for k in range(31)]; LL = json.load(open(f"{E}/{base}/llm_cot.json")) if os.path.exists(f"{E}/{base}/llm_cot.json") else None
-    qd = [q for q in (json.loads(l) for l in open(f"{O}/dev_user{sfx}.jsonl")) if q["image_id"] in LF and q["image_id"] in OW]
-    qt = [q for q in (json.loads(l) for l in open(f"{O}/test_user{sfx}.jsonl")) if q["image_id"] in LF and q["image_id"] in OW]
-    sc = lambda i, c: prob(CAL2, feat2, i, c)
+    if base == "Retail":
+        if not H["READY"]: OUT[base] = {"status": "PENDING: fresh evidence (V2L, V2W) not available"}; continue
+        okq = lambda q: q["image_id"] in H["READY"]; sc = H["p"]; GD = H["GOLD"]
+    else:
+        okq = lambda q: q["image_id"] in LF and q["image_id"] in OW; sc = lambda i, c: prob(CAL2, feat2, i, c); GD = GOLD
+    qd = [q for q in (json.loads(l) for l in open(f"{qdir}/dev_user{sfx}.jsonl")) if okq(q)]
+    qt = [q for q in (json.loads(l) for l in open(f"{qdir}/test_user{sfx}.jsonl")) if okq(q)]
     # questions per version: base questions whose category still exists (renamed categories are followed through the rename log)
     log = json.load(open(f"{E}/{base}/stream.json")); alias = {}
     C = Compiler(tbox_of(vers[0]), LEAVES); rows = []; used_leaves = set(); qcats = sorted({q["category"] for q in qt})
@@ -47,7 +54,7 @@ for base, (sfx, _) in QS.items():
         row = {"k": k, "edit": e["type"] if e else None, "t_full_ms": 1000 * t_full, "t_incremental_ms": 1000 * t_inc, "affected": n_aff, "changed": n_ch,
                "incremental_equals_full": same, "concepts": len(T_), "leaves_needed": len(need), "new_leaves_needed": len(new_leaves)}
         # answers under the edited semantics
-        def gold(q): return bool(mem.get(cur(q["category"]), set()) & GOLD[q["image_id"]])
+        def gold(q): return bool(mem.get(cur(q["category"]), set()) & GD[q["image_id"]])
         live = [q for q in qt if cur(q["category"]) in mem and mem[cur(q["category"])]]
         livd = [q for q in qd if cur(q["category"]) in mem and mem[cur(q["category"])]]
         f_on = lambda q: max(sc(q["image_id"], c) for c in mem[cur(q["category"])])
