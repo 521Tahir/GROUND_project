@@ -409,3 +409,6 @@ decoding makes this identical to a full re-run) and overlay them in all analyses
 ## 2026-10-13 — Bool-V2 32B-CoT compile truncated at 2,400 tokens (baseline; found BEFORE any confirmatory comparison was computed)
 - 1 of 64 Bool-V2 formulas (`tanesaq`) reached the 2,400-token cap mid-formula. It is re-generated with 6,000 tokens (`OC_RETRY_TRUNC_AT=2400`; greedy decoding, so identical to a full re-run) into `llm_compiled_boolv2_32b_cot_retry.json`, which `v2_heldout.py` overlays. This helps the baseline only.
 - 2 of 25 Retail 7B compiles reached the 160-token cap in a repetition loop ("keyboard, remote, keyboard, remote, …"). The parsed member set is complete, because the loop repeats it, so they are reported and not re-run.
+
+## 2026-10-13 — VL-32B direct CoT on Open Images split across two GPUs (execution only)
+- The single job V1VDxoi was stopped after 82 of 800 questions (its queue entry is in `failed/`, stopped deliberately). The remaining questions run as two shards (`OC_SHARD=0/2`, `1/2`; jobs V1VDxoiS0/S1), which skip the 82 already done and write per-shard files that are merged afterwards. Greedy decoding with the same prompt and budget gives identical outputs. No partial lines were lost.
