@@ -405,3 +405,7 @@ decoding makes this identical to a full re-run) and overlay them in all analyses
 
 ## 2026-10-13 — oc_bool_gpu.py read the COCO vocabulary from OC_ODIR (crash, no output)
 - V2Bb, V2Cb and V2Db crashed at start-up (FileNotFoundError), because the vocabulary file exists only in `ontocontrol/`. The vocabulary is now read from that fixed file. V1 runs are unchanged (same file). No output had been written, and the three jobs were re-queued unchanged.
+
+## 2026-10-13 — Bool-V2 32B-CoT compile truncated at 2,400 tokens (baseline; found BEFORE any confirmatory comparison was computed)
+- 1 of 64 Bool-V2 formulas (`tanesaq`) reached the 2,400-token cap mid-formula. It is re-generated with 6,000 tokens (`OC_RETRY_TRUNC_AT=2400`; greedy decoding, so identical to a full re-run) into `llm_compiled_boolv2_32b_cot_retry.json`, which `v2_heldout.py` overlays. This helps the baseline only.
+- 2 of 25 Retail 7B compiles reached the 160-token cap in a repetition loop ("keyboard, remote, keyboard, remote, …"). The parsed member set is complete, because the loop repeats it, so they are reported and not re-run.

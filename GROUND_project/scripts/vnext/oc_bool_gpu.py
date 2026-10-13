@@ -99,7 +99,11 @@ elif MODE == "compile":
             with torch.inference_mode(): o = v.model.generate(**inp, max_new_tokens=n, do_sample=False)
             return v.processor.tokenizer.decode(o[0, inp["input_ids"].shape[1]:], skip_special_tokens=True), int(o.shape[1] - inp["input_ids"].shape[1])
     T_LOAD = time.time() - t0; res = {}
-    for S in [k for k, v in U.items() if v.get("scene")]:
+    out_name = f"{O}/llm_compiled_{BSFX}" + ("_32b" if C else "") + ("_cot" if COT else "") + ".json"; todo = [k for k, v in U.items() if v.get("scene")]
+    RETRY = os.environ.get("OC_RETRY_TRUNC_AT")   # V2: re-generate ONLY compiles that reached the earlier cap (greedy -> identical to a full re-run); overlay file *_retry.json
+    if RETRY:
+        prev = json.load(open(out_name)); todo = [k[5:] for k, v in prev.items() if (v.get("gen_tokens") or 0) >= int(RETRY)]; out_name = out_name.replace(".json", "_retry.json")
+    for S in todo:
         base = (" ".join(scene_rules(S)) + f' Using only these definitions (they may differ from the usual meaning of the words), rewrite "shows a {S}" as a logical formula over '
                 f"the following vocabulary, where an item name means 'the image contains at least one such object'. Use only vocabulary items, & (and), | (or), ! (not) and parentheses. "
                 f"Vocabulary: {', '.join(COCO)}.")
@@ -108,7 +112,7 @@ elif MODE == "compile":
         torch.cuda.synchronize(); t1 = time.time(); raw, ntok = gen(prompt, int(os.environ.get("OC_MAXTOK", 1200 if COT else 300))); torch.cuda.synchronize()
         res[f"user:{S}"] = {"raw": raw.split("ANSWER:")[-1].strip() if "ANSWER:" in raw else raw.strip(), "full": raw, "gen_s": time.time() - t1, "gen_tokens": ntok, "family": U[S]["family"]}
         print(S, res[f"user:{S}"]["raw"][:160], flush=True)
-    json.dump(res, open(f"{O}/llm_compiled_{BSFX}" + ("_32b" if C else "") + ("_cot" if COT else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0, "LOAD", T_LOAD)
+    json.dump(res, open(out_name, "w"), indent=1); print("DONE", time.time() - t0, "LOAD", T_LOAD)
 elif MODE == "direct":
     from qwen_vl_utils import process_vision_info
     if os.environ.get("OC_VLM32"):
