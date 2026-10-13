@@ -402,3 +402,6 @@ decoding makes this identical to a full re-run) and overlay them in all analyses
 
 ## 2026-10-13 — fresh images overlapping the V1 LVIS split (analysis; BEFORE any fresh output was inspected)
 - 5 fresh val2014 images also occur in the V1 LVIS split (COCO 2017 keeps the 2014 ids). The builder had scanned only `ontocontrol/*.jsonl`. `v2_heldout.py` drops these images for every method (`ontocontrol/v2/lvis_overlap_ids.json`).
+
+## 2026-10-13 — oc_bool_gpu.py read the COCO vocabulary from OC_ODIR (crash, no output)
+- V2Bb, V2Cb and V2Db crashed at start-up (FileNotFoundError), because the vocabulary file exists only in `ontocontrol/`. The vocabulary is now read from that fixed file. V1 runs are unchanged (same file). No output had been written, and the three jobs were re-queued unchanged.

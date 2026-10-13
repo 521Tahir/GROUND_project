@@ -17,7 +17,7 @@ W = os.environ["VNEXT_W"]; O = os.environ.get("OC_ODIR") or f"{W}/ontocontrol"; 
 U = json.load(open(f"{O}/user_ontology_{BSFX}.json")); OBJ = {k: v for k, v in U.items() if not v.get("scene")}
 src = open(os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py")).read()
 ns = {}; exec(src[src.index("def a(w)"):src.index("def compiled_text")], ns); a, rules_text = ns["a"], ns["rules_text"]
-COCO = sorted(json.loads(open(f"{O}/leafscores_fast_gx23_s0.jsonl").readline())["m"])
+COCO = sorted(json.loads(open(f"{W}/ontocontrol/leafscores_fast_gx23_s0.jsonl").readline())["m"])   # the 80 COCO classes; fixed file, independent of OC_ODIR
 def obj_name(c): return a(c) if c not in OBJ else f'a "{c}"'
 def phrase(phi):
     k = next(iter(phi))
