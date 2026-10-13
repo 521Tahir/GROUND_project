@@ -43,6 +43,9 @@ if os.environ.get("OC_RETRY_TRUNC"):   # V1: re-generate ONLY outputs that hit t
     trunc = {(r["image_id"], r["category"]) for r in map(json.loads, open(out_p)) if r["gen_tokens"] >= 320}   # identical to a full re-run)
     qs = [q for q in qs if (q["image_id"], q["category"]) in trunc]; out_p = out_p.replace(".jsonl", "_retry.jsonl")
     done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
+if os.environ.get("OC_SHARD"):   # V2: split the remaining questions across GPUs; shard i of n writes its own file (merged afterwards; greedy -> identical outputs)
+    _i, _n = map(int, os.environ["OC_SHARD"].split("/")); qs = [q for k_, q in enumerate(qs) if k_ % _n == _i]; out_p = out_p.replace(".jsonl", f"_shard{_i}.jsonl")
+    done |= {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
 t0 = time.time()
 with open(out_p, "a") as f:
     for k, q in enumerate(qs):
@@ -58,6 +61,6 @@ with open(out_p, "a") as f:
         gen = o[0, inp["input_ids"].shape[1]:]; txt = proc.tokenizer.decode(gen, skip_special_tokens=True)
         m = re.findall(r"final answer\s*[:\-]?\s*\**\s*(yes|no)", txt.lower()); ans = (m[-1] == "yes") if m else None
         f.write(json.dumps({"image_id": q["image_id"], "category": Q, "gold": q["gold"], "conflict": q.get("conflict", False), "family": q["family"],
-                            "answer": ans, "text": txt, "gen_tokens": int(gen.shape[0]), "seconds": time.time() - t1}) + "\n")
+                            "answer": ans, "text": txt, "gen_tokens": int(gen.shape[0]), "seconds": time.time() - t1}) + "\n"); f.flush()
         if (k + 1) % 100 == 0: f.flush(); print(f"{k+1}/{len(qs)} {time.time()-t0:.0f}s", flush=True)
 print("DONE", time.time() - t0)
