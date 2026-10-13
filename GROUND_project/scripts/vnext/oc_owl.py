@@ -16,16 +16,20 @@ for f in ("user_ontology.json", "user_ontology_o2.json", "user_ontology_wn.json"
     if os.path.exists(f"{O}/{f}"): names |= set(json.load(open(f"{O}/{f}")))
 queries = sorted(set(COCO) | names); print(len(queries), "queries", flush=True)
 imgs = {}
-for sfx in ("", "_o2"):
-    for split in ("dev", "test"):
-        for l in open(f"{O}/{split}_user{sfx}.jsonl"): q = json.loads(l); imgs[q["image_id"]] = q["file"]
-zimg = zipfile.ZipFile(f"{D}/coco/train2014.zip"); out_p = f"{O}/owl_scores.jsonl"
+ZN = os.environ.get("OC_ZIP", "train2014")      # V2: other COCO split / image list
+if os.environ.get("OC_IMAGES"):
+    _J = json.load(open(os.environ["OC_IMAGES"])); imgs = {i: _J["file"][str(i)] for sp in ("dev", "test") for i in _J[sp]}
+else:
+    for sfx in ("", "_o2"):
+        for split in ("dev", "test"):
+            for l in open(f"{O}/{split}_user{sfx}.jsonl"): q = json.loads(l); imgs[q["image_id"]] = q["file"]
+zimg = zipfile.ZipFile(f"{D}/coco/{ZN}.zip"); out_p = os.environ.get("OC_OUT") or f"{O}/owl_scores.jsonl"
 done = {json.loads(l)["image_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
 texts = [f"a photo of a {q}" for q in queries]
 with open(out_p, "a") as f, torch.inference_mode():
     for k, (iid, fn) in enumerate(sorted(imgs.items())):
         if iid in done: continue
-        img = Image.open(BytesIO(zimg.read(f"train2014/{fn}"))).convert("RGB"); sc = {}
+        img = Image.open(BytesIO(zimg.read(f"{ZN}/{fn}"))).convert("RGB"); sc = {}
         for i in range(0, len(texts), 64):
             inp = proc(text=[texts[i:i + 64]], images=img, return_tensors="pt").to("cuda:0")
             logits = model(**inp).logits[0]               # (num_boxes, num_queries)

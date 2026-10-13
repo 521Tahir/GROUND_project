@@ -34,21 +34,27 @@ def score_image(img):
         m[c] = float(torch.logsumexp(lo[Y], 0) - torch.logsumexp(lo[N], 0))
     return m, e
 imgs = {}
-for split in ("dev", "test"):
-    for f in (f"{O}/{split}_user.jsonl", f"{O}/{split}_control.jsonl"):
-        for l in open(f): r = json.loads(l); imgs[r["image_id"]] = (r["file"], split)
-zimg = zipfile.ZipFile(f"{D}/coco/train2014.zip")
+ZN = os.environ.get("OC_ZIP", "train2014")      # V2: score another COCO split (OC_IMAGES = images.json with dev/test id lists and file names)
+if os.environ.get("OC_IMAGES"):
+    _J = json.load(open(os.environ["OC_IMAGES"]))
+    for split in ("dev", "test"):
+        for i in _J[split]: imgs[i] = (_J["file"][str(i)], split)
+else:
+    for split in ("dev", "test"):
+        for f in (f"{O}/{split}_user.jsonl", f"{O}/{split}_control.jsonl"):
+            for l in open(f): r = json.loads(l); imgs[r["image_id"]] = (r["file"], split)
+zimg = zipfile.ZipFile(f"{D}/coco/{ZN}.zip")
 if a.validate:
     slow = [json.loads(l) for l in open(f"{O}/leafscores_slowpath_9img.jsonl")]; dm, de, flips = [], [], 0
     for r in slow:
         img = Image.open(BytesIO(zimg.read(f"train2014/{imgs[r['image_id']][0]}"))).convert("RGB"); m, e = score_image(img)
         dm += [abs(m[c] - r["m"][c]) for c in COCO]; de += [abs((e[c] or 0) - (r["e_hat"][c] or 0)) for c in COCO]; flips += sum((m[c] > 0) != (r["m"][c] > 0) for c in COCO)
     print(json.dumps({"n_margins": len(dm), "max_abs_dm": max(dm), "mean_abs_dm": sum(dm) / len(dm), "sign_flips": flips, "max_abs_de": max(de), "s_per_image": (time.time() - t0) / len(slow)}, indent=1)); sys.exit()
-out_p = f"{O}/leafscores_fast_" + os.environ.get("OC_CKPT", "gx23_s0") + ".jsonl"; done = {json.loads(l)["image_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
+out_p = os.environ.get("OC_OUT") or (f"{O}/leafscores_fast_" + os.environ.get("OC_CKPT", "gx23_s0") + ".jsonl"); done = {json.loads(l)["image_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
 with open(out_p, "a") as out:
     for k, (iid, (fn, split)) in enumerate(sorted(imgs.items())):
         if iid in done: continue
-        m, e = score_image(Image.open(BytesIO(zimg.read(f"train2014/{fn}"))).convert("RGB"))
+        m, e = score_image(Image.open(BytesIO(zimg.read(f"{ZN}/{fn}"))).convert("RGB"))
         out.write(json.dumps({"image_id": iid, "split": split, "m": m, "e_hat": e}) + "\n"); out.flush()
         if (k + 1) % 25 == 0: print(f"  {k+1}/{len(imgs)} {time.time()-t0:.0f}s", flush=True)
 print("DONE", time.time() - t0)

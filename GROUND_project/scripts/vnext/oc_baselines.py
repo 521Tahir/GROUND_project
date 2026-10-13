@@ -9,7 +9,7 @@ sys.path.insert(0, os.environ["GROUND_ROOT"])
 import torch
 from PIL import Image
 from ground.models.wrapper import VLM
-W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; t0 = time.time()
+W = os.environ["VNEXT_W"]; O = os.environ.get("OC_ODIR") or f"{W}/ontocontrol"; t0 = time.time()   # OC_ODIR: V2 data directory
 SFX = os.environ.get("OC_SUFFIX", ""); U = json.load(open(f"{O}/user_ontology{SFX}.json")); CT = json.load(open(f"{O}/control_ontology{SFX}.json"))
 if os.environ.get("OC_VLM32"):     # V1: Qwen2.5-VL-32B-Instruct, 4-bit NF4 (disclosed), same prompts and margin
     from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor, BitsAndBytesConfig
@@ -83,8 +83,14 @@ def margin(img, prompt, key=None):
     sfx = tok(text.split("<|vision_end|>", 1)[1], add_special_tokens=False, return_tensors="pt")["input_ids"].to(model.model.device); S = sfx.shape[1]; P = _cache["P"]
     lg = model.model(input_ids=sfx, past_key_values=copy.deepcopy(_cache["past"]), attention_mask=torch.ones(1, P + S, dtype=torch.long, device=sfx.device), cache_position=torch.arange(P, P + S, device=sfx.device), use_cache=True).logits[0, -1].float()
     return float(torch.logsumexp(lg[Y], 0) - torch.logsumexp(lg[N], 0))
-D = os.environ["GROUND_DATA"]; zimg = zipfile.ZipFile(f"{D}/coco/train2014.zip")
-_q0 = json.loads(open(f"{O}/dev_user{SFX}.jsonl").readline()); _im = Image.open(BytesIO(zimg.read(f"train2014/{_q0['file']}"))).convert("RGB")
+class _Zips:                                    # V2: images may come from train2014 or val2014 (q["zip"]); default train2014
+    def __init__(self, D): self.D, self.z = D, {}
+    def read(self, q):
+        zn = q.get("zip", "train2014")
+        if zn not in self.z: self.z[zn] = zipfile.ZipFile(f"{self.D}/coco/{zn}.zip")
+        return self.z[zn].read(f"{zn}/{q['file']}")
+D = os.environ["GROUND_DATA"]; ZIPS = _Zips(D)
+_q0 = json.loads(open(f"{O}/dev_user{SFX}.jsonl").readline()); _im = Image.open(BytesIO(ZIPS.read(_q0))).convert("RGB")
 for _p in ("Is there a dog in the image? Answer yes or no.", " ".join(rules_text(_q0["category"], U)) + ' Is there a "x" in the image? Answer yes or no.'):
     print("EQUIV-CHECK full %.4f cached %.4f" % (margin_full(_im, _p), margin(_im, _p, "chk")), flush=True)
 for split in ("dev", "test"):
@@ -105,7 +111,7 @@ for split in ("dev", "test"):
         with open(out_p, "a") as out:
             for k, q in enumerate(qs):
                 if (q["image_id"], q["category"]) in done: continue
-                img = cache_img.get(q["image_id"]) or Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); cache_img = {q["image_id"]: img}
+                img = cache_img.get(q["image_id"]) or Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); cache_img = {q["image_id"]: img}
                 Q = q["category"]; ask = f"Is there {a(Q)} in the image? Answer yes or no." if kind == "control" or U.get(Q, {}).get("family") in ("F4", "WN", "WNedit") else f'Is there a "{Q}" in the image? Answer yes or no.'
                 if os.environ.get("OC_STRONG"):   # V1 (post preliminary review): instruction-strengthened in-context prompt, applied to B1 and B1-c alike
                     ask = (f'Use only the definition given above, even if it differs from the usual meaning of the word "{Q}". Check each kind of object that counts as "{Q}" '

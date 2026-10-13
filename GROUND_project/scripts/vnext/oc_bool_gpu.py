@@ -2,7 +2,7 @@
   baselines : Qwen2.5-VL-7B yes/no margins on every DEV/TEST question for
               B0   'Does this image show a "<S>"? Answer yes or no.'
               B1   scene definition + every referenced definition (scene and o1 object rules, oracle retrieval) + question
-              B1-c the reasoner's compiled formula over leaves rendered as text + question   -> baselines_{dev,test}_user_bool.jsonl
+              B1-c the reasoner's compiled formula over leaves rendered as text + question   -> baselines_{dev,test}_user_{BSFX}.jsonl
   compile   : a language model rewrites each scene concept as a formula over the COCO vocabulary (| & ! parentheses), from the same rule text
               (OC_COMPILER = text LLM, 4-bit; OC_COT=1 step-by-step + self-check, 'ANSWER: <formula>')       -> llm_compiled_bool{_32b}{_cot}.json
   direct    : image + B1 rule text + question, step by step, 'Final answer: yes|no' (Qwen2.5-VL-7B; OC_VLM32=1 for 32B), pre-registered TEST subset
@@ -13,8 +13,8 @@ from io import BytesIO
 sys.path.insert(0, os.environ["GROUND_ROOT"])
 import torch
 from PIL import Image
-W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; D = os.environ["GROUND_DATA"]; MODE = os.environ["OC_BOOL_MODE"]; t0 = time.time()
-U = json.load(open(f"{O}/user_ontology_bool.json")); OBJ = {k: v for k, v in U.items() if not v.get("scene")}
+W = os.environ["VNEXT_W"]; O = os.environ.get("OC_ODIR") or f"{W}/ontocontrol"; BSFX = os.environ.get("OC_BOOL_SFX", "bool"); D = os.environ["GROUND_DATA"]; MODE = os.environ["OC_BOOL_MODE"]; t0 = time.time()
+U = json.load(open(f"{O}/user_ontology_{BSFX}.json")); OBJ = {k: v for k, v in U.items() if not v.get("scene")}
 src = open(os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py")).read()
 ns = {}; exec(src[src.index("def a(w)"):src.index("def compiled_text")], ns); a, rules_text = ns["a"], ns["rules_text"]
 COCO = sorted(json.loads(open(f"{O}/leafscores_fast_gx23_s0.jsonl").readline())["m"])
@@ -52,8 +52,14 @@ def compiled_phrase(phi):
     if k == "scene": return "(" + compiled_phrase(U[phi["scene"]]["formula"]) + ")"
 def compiled_text(S): return f'In this task, an image shows a "{S}" if and only if it {compiled_phrase(U[S]["formula"])}.'
 ASK = lambda S: f'Does this image show a "{S}"? Answer yes or no.'
-zimg = zipfile.ZipFile(f"{D}/coco/train2014.zip")
-def load(split): return [json.loads(l) for l in open(f"{O}/{split}_user_bool.jsonl")]
+class _Zips:                                    # V2: images may come from train2014 or val2014 (q["zip"]); default train2014
+    def __init__(self, D): self.D, self.z = D, {}
+    def read(self, q):
+        zn = q.get("zip", "train2014")
+        if zn not in self.z: self.z[zn] = zipfile.ZipFile(f"{self.D}/coco/{zn}.zip")
+        return self.z[zn].read(f"{zn}/{q['file']}")
+ZIPS = _Zips(D)
+def load(split): return [json.loads(l) for l in open(f"{O}/{split}_user_{BSFX}.jsonl")]
 def subset(qs):      # pre-registered: 800 TEST questions stratified by family, fixed seed string
     st = collections.defaultdict(list)
     for q in qs: st[q["family"]].append(q)
@@ -66,11 +72,11 @@ if MODE == "baselines":
     Y = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("Yes", "yes", " Yes", " yes", "YES")}); N = sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ("No", "no", " No", " no", "NO")})
     ns2 = {"model": model, "tok": tok, "Y": Y, "N": N, "torch": torch}; exec(src[src.index("import copy"):src.index('D = os.environ["GROUND_DATA"]')], ns2); margin = ns2["margin"]
     for split in ("dev", "test"):
-        out_p = f"{O}/baselines_{split}_user_bool.jsonl"; done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
+        out_p = f"{O}/baselines_{split}_user_{BSFX}.jsonl"; done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
         with open(out_p, "a") as f:
             for k, q in enumerate(load(split)):
                 if (q["image_id"], q["category"]) in done: continue
-                img = Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); S = q["category"]; rec = dict(q)
+                img = Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); S = q["category"]; rec = dict(q)
                 for fld, p in (("B0", ASK(S)), ("B1_rules", " ".join(scene_rules(S)) + " " + ASK(S)), ("B1_compiled", compiled_text(S) + " " + ASK(S))):
                     torch.cuda.synchronize(); t1 = time.time(); rec["m_" + fld] = margin(img, p, q["image_id"]); torch.cuda.synchronize(); rec["s_" + fld] = time.time() - t1
                 f.write(json.dumps(rec) + "\n")
@@ -102,7 +108,7 @@ elif MODE == "compile":
         torch.cuda.synchronize(); t1 = time.time(); raw, ntok = gen(prompt, int(os.environ.get("OC_MAXTOK", 1200 if COT else 300))); torch.cuda.synchronize()
         res[f"user:{S}"] = {"raw": raw.split("ANSWER:")[-1].strip() if "ANSWER:" in raw else raw.strip(), "full": raw, "gen_s": time.time() - t1, "gen_tokens": ntok, "family": U[S]["family"]}
         print(S, res[f"user:{S}"]["raw"][:160], flush=True)
-    json.dump(res, open(f"{O}/llm_compiled_bool" + ("_32b" if C else "") + ("_cot" if COT else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0, "LOAD", T_LOAD)
+    json.dump(res, open(f"{O}/llm_compiled_{BSFX}" + ("_32b" if C else "") + ("_cot" if COT else "") + ".json", "w"), indent=1); print("DONE", time.time() - t0, "LOAD", T_LOAD)
 elif MODE == "direct":
     from qwen_vl_utils import process_vision_info
     if os.environ.get("OC_VLM32"):
@@ -112,8 +118,8 @@ elif MODE == "direct":
     else:
         from ground.models.wrapper import VLM
         v = VLM("qwen2_5_vl_7b", device="cuda:0"); proc, mdl = v.processor, v.model
-    qs = subset(load("test")); json.dump([[q["image_id"], q["category"]] for q in qs], open(f"{O}/direct_cot_subset_bool.json", "w"))
-    out_p = f"{O}/direct_cot_bool" + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
+    qs = subset(load("test")); json.dump([[q["image_id"], q["category"]] for q in qs], open(f"{O}/direct_cot_subset_{BSFX}.json", "w"))
+    out_p = f"{O}/direct_cot_{BSFX}" + ("_vl32b" if os.environ.get("OC_VLM32") else "") + ".jsonl"
     done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
     MAXTOK = int(os.environ.get("OC_MAXTOK", 384))
     if os.environ.get("OC_RETRY_TRUNC"):   # V1: re-generate only outputs that hit the 384-token cap (greedy: identical to a full re-run)
@@ -123,7 +129,7 @@ elif MODE == "direct":
     with open(out_p, "a") as f:
         for k, q in enumerate(qs):
             if (q["image_id"], q["category"]) in done: continue
-            img = Image.open(BytesIO(zimg.read(f"train2014/{q['file']}"))).convert("RGB"); S = q["category"]
+            img = Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); S = q["category"]
             prompt = (" ".join(scene_rules(S)) + f' Does this image show a "{S}"? Use only the definitions above, even if they differ from the usual meaning of the words. '
                       "Think step by step: check each condition of the definition against the image, then finish with exactly 'Final answer: yes' or 'Final answer: no'.")
             msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": prompt}]}]

@@ -7,7 +7,7 @@ from io import BytesIO
 sys.path.insert(0, os.environ["GROUND_ROOT"])
 import torch
 from PIL import Image
-W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; SFX = os.environ.get("OC_SUFFIX", ""); D = os.environ["GROUND_DATA"]
+W = os.environ["VNEXT_W"]; O = os.environ.get("OC_ODIR") or f"{W}/ontocontrol"; SFX = os.environ.get("OC_SUFFIX", ""); D = os.environ["GROUND_DATA"]
 src = open(os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py")).read()
 ns = {}; exec(src[src.index("def a(w)"):src.index("def compiled_text")], ns); rules_text, a = ns["rules_text"], ns["a"]
 U = json.load(open(f"{O}/user_ontology{SFX}.json"))
@@ -19,7 +19,13 @@ if os.environ.get("OC_VLM32"):
 else:
     from ground.models.wrapper import VLM
     v = VLM("qwen2_5_vl_7b", device="cuda:0"); proc, mdl = v.processor, v.model
-zimg = {"train2014": zipfile.ZipFile(f"{D}/coco/train2014.zip")}
+class _Zips:                                    # V2: images may come from train2014 or val2014 (q["zip"]); default train2014
+    def __init__(self, D): self.D, self.z = D, {}
+    def read(self, q):
+        zn = q.get("zip", "train2014")
+        if zn not in self.z: self.z[zn] = zipfile.ZipFile(f"{self.D}/coco/{zn}.zip")
+        return self.z[zn].read(f"{zn}/{q['file']}")
+ZIPS = _Zips(D)
 qs = [json.loads(l) for l in open(f"{O}/test_user{SFX}.jsonl")]
 # pre-registered evaluation subset (cost): 800 TEST questions, stratified by (family, conflict), seed 20261012; identical for every method
 import random as _rnd, collections as _col
@@ -41,7 +47,7 @@ t0 = time.time()
 with open(out_p, "a") as f:
     for k, q in enumerate(qs):
         if (q["image_id"], q["category"]) in done: continue
-        img = Image.open(BytesIO(zimg["train2014"].read(f"train2014/{q['file']}"))).convert("RGB"); Q = q["category"]
+        img = Image.open(BytesIO(ZIPS.read(q))).convert("RGB"); Q = q["category"]
         ask = f"Is there {a(Q)} in the image?" if U[Q]["family"] in ("F4", "WN", "WNedit", "OI") else f'Is there a "{Q}" in the image?'
         prompt = (" ".join(rules_text(Q, U)) + " " + ask + " Use only the definitions above, even if they differ from the usual meaning of the words. "
                   "Think step by step: list which objects that count as this category are visible in the image, then finish with exactly 'Final answer: yes' or 'Final answer: no'.")

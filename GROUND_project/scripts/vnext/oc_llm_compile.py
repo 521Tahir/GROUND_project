@@ -7,7 +7,7 @@ sys.path.insert(0, os.environ["GROUND_ROOT"])
 import torch
 from ground.models.wrapper import VLM
 import importlib.util
-W = os.environ["VNEXT_W"]; O = f"{W}/ontocontrol"; t0 = time.time()
+W = os.environ["VNEXT_W"]; O = os.environ.get("OC_ODIR") or f"{W}/ontocontrol"; t0 = time.time()
 spec = importlib.util.spec_from_file_location("ob", os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py"))
 SFX = os.environ.get("OC_SUFFIX", ""); U = json.load(open(f"{O}/user_ontology{SFX}.json")); CT = json.load(open(f"{O}/control_ontology{SFX}.json"))
 src = open(os.path.join(os.environ["GROUND_ROOT"], "scripts/vnext/oc_baselines.py")).read()
