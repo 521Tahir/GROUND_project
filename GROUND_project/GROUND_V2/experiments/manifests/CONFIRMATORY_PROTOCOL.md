@@ -37,3 +37,7 @@
 ## What will not be done
 - No threshold, prompt, calibrator or template is chosen on fresh TEST.
 - If fresh-TEST results are inspected and a bug is found, the fix applies to all methods, is logged in HARNESS_CHANGELOG, and both results are reported.
+
+## Erratum (appended 2026-10-13, before any fresh-TEST output existed; the frozen text above is unchanged)
+- "mapped to 37 COCO classes" is a counting slip. A recount with the builder's own code gives **38 taxonomy nodes → 38 COCO classes** in each of the three versions. **36** of these classes occur in the 25 concepts; the other two have no mapped sibling under any node. Data, methods and hypotheses are unaffected.
+- The protocol lists CHiLS rows, the H3 open reading and the Holm family H1–H3. They were added to `v2_heldout.py` in the same commit as this erratum, still before any fresh-TEST output existed.

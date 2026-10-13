@@ -1,0 +1,81 @@
+\section{Benchmark Design and External Ontology Evaluation}\label{sec:bench}
+We separate \emph{historical} evaluations, whose TEST splits were examined during V1, from a \emph{confirmatory} evaluation on fresh images. The confirmatory protocol was frozen and committed before any model output on those images existed.
+
+\subsection{Historical \bench{} (V1)}
+\paragraph{Images.} 450 COCO-train2014 images with exhaustive labels (150 DEV, 300 TEST), none of them used to train the region lens.
+\paragraph{o1 and o2.} Two generated user ontologies with 29 categories each:
+\begin{itemize}
+\item 12 depth-1 nonce unions;
+\item 6 depth-2 and 4 depth-3 nonce concepts;
+\item 7 redefined real words with removals and additions.
+\end{itemize}
+TEST has \moOneN{} (o1) and \moTwoN{} (o2) questions; \moOneNConf{} and \moTwoNConf{} of them are prior conflicts.
+\paragraph{Other historical splits.}
+\begin{itemize}
+\item \emph{Renamed variants:} neutral, misleading-absent and misleading-present names, with several draws each.
+\item \emph{Rule-wording variants:} four.
+\item \emph{WordNet with edits:} 67 categories.
+\item \emph{Open Images hierarchy:} 21 categories restricted to COCO.
+\item \emph{LVIS:} 866 leaves on COCO-val2017, with federated per-question definitions.
+\item \emph{o1-Bool:} 27 scene concepts over o1.
+\end{itemize}
+
+\subsection{Confirmatory images}
+We use COCO val2014 images with exhaustive labels, excluding:
+\begin{itemize}
+\item the 2{,}906 val2014 images used by our CHAIR samples (seeds 0--4) and by POPE;
+\item every image of every \bench{} split.
+\end{itemize}
+A hash of the image id splits them into DEV (200) and a frozen TEST (400). The confirmatory evidence uses the plain MLLM and the detector only, so no trained GROUND component is involved.
+
+\subsection{Retail: an independently authored product taxonomy}\label{sec:retail}
+\paragraph{Source.} The Google Product Taxonomy \citep{googletaxonomy}, a hierarchy of 5{,}427--5{,}595 product categories, depending on the version, that merchants use to classify products. We use its official versions 2015-02-19, 2019-07-10 and 2021-09-21, the latter two from public web-archive snapshots, unmodified.
+\paragraph{Mapping.} A taxonomy node maps to a COCO class iff its \emph{full} name, lower-cased and singularised, equals the class name or one of that class's LVIS synonyms \citep{gupta2019lvis}. LVIS synonyms are an independent published resource. ``Person'' is excluded because it is not a product, and ambiguous names are skipped. No language model and no hand-written alias list is involved.
+\paragraph{Concepts.} 38 product types map, for example \emph{Sofas}$\rightarrow$couch, \emph{Toasters}$\rightarrow$toaster and \emph{Mobile Phones}$\rightarrow$cell phone. Every taxonomy node with at least two mapped descendants becomes a concept, defined as the union of its children, which gives 25 concepts up to five levels deep over 36 of the 38 classes (the other two have no mapped sibling) (e.g.\ \emph{Home \& Garden $>$ Kitchen \& Dining $>$ Kitchen Appliances}). The names are the taxonomy's own.
+\paragraph{Partial concepts and two readings.} Every concept also contains product types that no image vocabulary covers, so all 25 are \textsc{partial}. This is the realistic case the UNKNOWN semantics is designed for. We evaluate:
+\begin{itemize}
+\item the \emph{closed} reading, which explicitly restricts each category to its groundable product types (\mRetailNTest{} TEST questions);
+\item the \emph{open} reading, in which a NO answer is never correct.
+\end{itemize}
+\paragraph{Version history.} The three official versions are \emph{identical} on these subtrees. Real version history therefore provides no groundable edits, so ontology change is studied with controlled edit streams (\cref{sec:edits}).
+
+\subsection{Bool-V2: an independent Boolean formula population}
+\paragraph{Construction.} 64 new scene concepts whose operands are o2 user concepts, WordNet categories and COCO leaves, never o1 concepts.
+\paragraph{Held-out templates.} DEV uses templates T1--T3: $a\wedge b$, $a\wedge\neg b$ and $(a\wedge b)\vee c$. TEST uses five templates never seen on DEV:
+\begin{itemize}
+\item double negation, $a\wedge\neg b\wedge\neg c$;
+\item conjunction of disjunctions;
+\item negated conjunction, $a\wedge\neg(b\wedge c)$;
+\item disjunction of mixed conjunctions;
+\item scene reuse with negation.
+\end{itemize}
+\paragraph{Filters.} A concept is kept only if its DEV positive rate lies in $[0.1,0.6]$ and its formula is not a duplicate. TEST has \mBoolVTwoNTest{} questions over 40 concepts.
+
+\subsection{Edit streams}\label{sec:edits}
+For each of o1, o2, WordNet and Retail, a seeded stream of 30 edits is applied cumulatively. The edit types are:
+\begin{itemize}
+\item add or remove a member;
+\item re-parent a sub-concept;
+\item add a concept that is then referenced;
+\item rename;
+\item delete a referenced concept, which leaves its users \textsc{partial};
+\item introduce a leaf no concept used before, which forces new visual evidence.
+\end{itemize}
+Gold answers are recomputed from each version's semantics and the exhaustive labels.
+
+\subsection{Compiler stress set}
+Thirty concepts test compilation alone:
+\begin{itemize}
+\item definition chains of depth 4--10;
+\item removals inherited through a sub-concept;
+\item cycles, contradictory edits and attribute conditions;
+\item members outside the vocabulary.
+\end{itemize}
+Each concept carries the reference compiler's expected status.
+
+\paragraph{Statistical units.} We keep separate counts of images, questions, distinct categories, independently developed ontologies, renaming variants and wording variants.
+\begin{itemize}
+\item Renamed or reworded versions of a category are \emph{not} independent ontologies.
+\item The independently developed ontologies are the two generated ontologies, WordNet, Open Images, the product taxonomy and LVIS.
+\item Confidence intervals resample images and categories jointly whenever methods differ by category, as in the compiler comparisons.
+\end{itemize}
