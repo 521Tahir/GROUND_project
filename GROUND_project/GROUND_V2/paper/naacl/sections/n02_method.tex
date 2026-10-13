@@ -6,7 +6,7 @@ The groundable leaves $\mathcal{V}$ are the 80 COCO classes, or the 866 LVIS cla
 \item \emph{Object concepts} are unions of leaves, user concepts and \emph{external} (undefined) names, with optional $\mathrm{remove}(Q,R)$ and $\mathrm{add}(Q,A)$ edits over leaves.
 \item \emph{Scene concepts} are Boolean formulas over $\mathrm{has}(C)$ and references to other scene concepts.
 \end{itemize}
-Definitions must be acyclic. The compiled extension is $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$. A concept is \emph{partial} if an external name occurs in it; $L(Q)$ is then a lower bound.
+Definitions must be acyclic.\label{def:lang} The compiled extension is $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$. A concept is \emph{partial} if an external name occurs in it; $L(Q)$ is then a lower bound.
 
 \paragraph{Errors and the renaming intervention.} We keep V1's three error notions:
 \begin{itemize}
@@ -15,6 +15,8 @@ Definitions must be acyclic. The compiled extension is $L(Q)=\{c\in\mathcal{V}:\
 \item the name-attributable error, measured by renaming user concepts while rules, images and gold answers stay fixed.
 \end{itemize}
 
+\begin{figure*}[!t]\centering\includegraphics[width=0.92\textwidth]{fig_v2_method.pdf}
+\caption{\ontovv{}: cached evidence, banded leaf decisions, validating and incremental compilation, one exact semantics, and certificates.}\label{fig:method}\end{figure*}
 \paragraph{Layer 1: evidence.} For each leaf we compute an MLLM yes/no margin, from one cached image prefill, and an OWLv2 box score. A pooled logistic with per-leaf offsets, fitted on DEV leaf labels, turns them into $p(c\mid I)$. Evidence is cached per image, leaf and source, and no ontology change invalidates it.
 
 \paragraph{Layer 2: leaf decisions.} Each leaf gets a three-valued decision:
@@ -29,7 +31,7 @@ The band $(\tau_{lo},\tau_{hi})$, and the policy for resolving $U$ when a yes/no
 \end{itemize}
 \textsc{Rejected} means outside the implemented fragment, not inconsistent. After an edit only the reverse-dependency closure is recompiled.
 
-\paragraph{Layer 4: one exact semantics.} The answer is the supervaluation value $\mathrm{val}(f,\delta)$ over all completions of the $U$ leaves: YES if every completion makes $f$ true, NO if every completion makes it false, UNKNOWN otherwise. It is computed as follows:
+\paragraph{Layer 4: one exact semantics.}\label{def:val} The answer is the supervaluation value $\mathrm{val}(f,\delta)$ over all completions of the $U$ leaves: YES if every completion makes $f$ true, NO if every completion makes it false, UNKNOWN otherwise. It is computed as follows:
 \begin{enumerate}
 \item compute the strong-Kleene value;
 \item if that value is $T$ or $F$, or if $f$ is unate, it is the exact value;

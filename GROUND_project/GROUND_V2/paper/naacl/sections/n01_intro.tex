@@ -1,0 +1,26 @@
+\section{Introduction}\label{sec:intro}
+Hallucination benchmarks for MLLMs ask whether an answer is true of the world \citep{rohrbach2018chair,li2023pope,wang2023amber}. Deployed systems often ask about \emph{their own} categories. A retailer's taxonomy puts \emph{Toasters} under \emph{Kitchen Appliances}. An inventory policy excludes knives from kitchenware. In such settings the correct answer is fixed by a user ontology, which may be Boolean, incomplete, or changing, and the model's knowledge of the category name can mislead it \citep{longpre2021entity,mckenzie2023inverse}.
+
+We study how a multimodal system can follow such an ontology \emph{by construction} and say so in a checkable form. \ontovv{} is a training-free interface built in four steps:
+\begin{enumerate}
+\item it compiles the ontology into the groundable classes each concept entails;
+\item it decides every query with \emph{one} exact three-valued semantics, using banded per-class visual evidence and supervaluation;
+\item it attaches a certificate to every answer, which an independent verifier re-checks against the raw definitions;
+\item it recompiles incrementally after edits, reusing cached evidence.
+\end{enumerate}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{A single decision semantics, with corrected proofs.} UNKNOWN is returned exactly when the evidence cannot decide the answer. V1's fuzzy Boolean rule is a special case.
+\item \textbf{Certificates and versioned ontologies} with evidence reuse.
+\item \textbf{A confirmatory evaluation, frozen before any output existed,} on fresh images. It uses an independently authored product taxonomy and new Boolean concepts built from held-out templates.
+\item \textbf{Complete strong baselines.} We compare against direct multimodal chain-of-thought with no truncation, a CHiLS-style baseline, and 32B compilers given identical evidence.
+\end{itemize}
+
+\paragraph{Main findings.}
+\begin{itemize}
+\item \emph{Boolean definitions.} \ontovv{} reaches \hBoolVTwoVtwoAcc\%, against \hBoolVTwoBonecAcc\% for the exact member list in context and \hBoolVTwoCotAcc\% for a 32B chain-of-thought compiler.
+\item \emph{Flat taxonomy categories.} That compiler gives identical answers.
+\item \emph{Open reading.} Under the taxonomy's open reading, \ontovv{} never answers an unjustified NO.
+\end{itemize}
+Forced flat accuracy, single-ontology cost and the trained \ours{} MLLM do not improve, and we report these losses.

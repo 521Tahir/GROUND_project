@@ -1,0 +1,55 @@
+\section{Results}\label{sec:results}
+\subsection{Confirmatory evaluation}\label{sec:confirm}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/confirm_boolvtwo}}
+\caption{Bool-V2, fresh TEST (\mBoolVTwoNTest{} questions, \mBoolVTwoNCat{} concepts from held-out templates). $\Delta$: \ontovv{} minus method (points), with 95\% intervals over images and over images $\times$ categories.}\label{tab:boolv2}\end{table*}
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_confirm.pdf}
+\caption{Confirmatory comparisons on fresh TEST: \ontovv{} minus each method, with intervals over images (thick) and over images $\times$ categories (thin). Right of zero favours \ontovv{}.}\label{fig:confirm}\end{figure*}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{../tables/v2/h3_open}}
+\caption{Retail under the open reading: a NO answer is never justified.}\label{tab:h3}\end{table}
+\paragraph{Boolean definitions (\cref{tab:boolv2,fig:confirm}).} \ontovv{} reaches \hBoolVTwoVtwoAcc\%.
+\begin{itemize}
+\item In-context answering lags far behind: B1-c, with the exact member list, reaches \hBoolVTwoBonecAcc\% (H1, Holm $p=\pHoneBool$).
+\item Direct chain-of-thought reaches \hBoolVTwoDcAcc\%.
+\item Compilers must write a formula. Only \hBoolVTwoCotCorrect{} formulas from the 32B chain-of-thought compiler are exactly correct. With \ontovv{}'s evidence and semantics it reaches \hBoolVTwoCotAcc\%, and \ontovv{} leads by $\hBoolVTwoCotD$ points, two-way interval $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$ (H2, $p=\pHtwoBool$). The advantage is small but consistent.
+\end{itemize}
+
+\paragraph{An independently authored taxonomy (closed reading).} On Retail, \ontovv{} reaches \hRetailVtwoAcc\%, against \hRetailBonecAcc\% for B1-c.
+\begin{itemize}
+\item The B1-c lead of $\hRetailBonecD$ points holds when images are resampled ($p=\pHoneRetail$), but its interval includes zero once the \mRetailNCat{} categories are resampled too.
+\item The 32B chain-of-thought compiler compiles every category exactly and gives identical answers, which is equivalence within the pre-stated $\pm1$ point (H2).
+\item A 32B compiler \emph{without} chain-of-thought is more accurate ($\hRetailBigD$). It compiles one category differently from the taxonomy's own definition, and we report this as a loss.
+\item CHiLS-style name expansion reaches \hRetailChNameAcc\%: product names do not tell a model which objects count.
+\end{itemize}
+
+\paragraph{The open reading (H3).} Every Retail category also contains product types that no image vocabulary covers, so a NO is never justified.
+\begin{itemize}
+\item \ontovv{} gives no NO (\hOpenVtwoNo\%). It answers YES with a witness on \hOpenVtwoRecall\% of the questions whose category is present.
+\item Every forced-binary method answers an unjustified NO on \hOpenNoMin--\hOpenNoMax\% of questions ($p=\pHthree$).
+\end{itemize}
+
+\subsection{Strong baselines and names (historical)}
+\begin{itemize}
+\item \emph{Direct chain-of-thought.} After re-generating every output that had been truncated, Qwen2.5-VL-32B with direct chain-of-thought reaches \dcOneBigAcc\% on o1 (V1 reported \dcOneBigCapped\% with truncation). \ontovv{}'s rule still leads by $\dcOneBigDVtwo$ points on o1 and $\dcMisBigDVtwo$ under misleading names.
+\item \emph{CHiLS-style expansion.} On the generated ontologies, name-only CHiLS-style expansion trails \ontov{} by \chNameDeltaMin--\chNameDeltaMax{} points, because nonce names carry no meaning.
+\item \emph{Renaming.} Interfaces that read names change their answers under neutral renamings, and far more under misleading ones (V1, retained). \ontovv{} is invariant by construction.
+\end{itemize}
+
+\subsection{Where accuracy comes from}\label{sec:ablate}
+\begin{itemize}
+\item \emph{Perception.} With oracle leaf labels the exact reasoner is correct on every question, so the residual \abPercErrMin--\abPercErrMax\% error is perception.
+\item \emph{The trained lens.} Plain MLLM evidence plus OWLv2 is within \abPlainGapMax{} points of evidence that includes the trained lens.
+\item \emph{The banded rule.} It does not raise forced flat accuracy: V2 minus V1 ranges from \abVtwoMinusVoneMin{} to \abVtwoMinusVoneMax{}. It answers \abCovMin--\abCovMax\% of questions determinately, at \abSelMin--\abSelMax\% accuracy.
+\end{itemize}
+
+\subsection{Certificates, change and cost}
+\begin{itemize}
+\item \emph{Certificates.} All \ceAllN{} certificates produced on four benchmarks verify. A YES/NO certificate names \ceBoolWit{} of \ceBoolLeaves{} formula leaves on average.
+\item \emph{Change.} Over $4\times30$ seeded edits, incremental recompilation equals full recompilation (\edAllEqual). An image needs at most \edMaxNew{} new leaf queries over a whole stream. The 32B chain-of-thought compiler needs \edOneLlmS\,s of generation on o1 and leaves at least one wrong category in \edOneLlmErrV{} of 31 versions.
+\item \emph{Cost (measured end to end).}
+\begin{itemize}
+\item For one ontology, in-context answering is cheaper: \kWoneBonec\,s against \kWoneOnto\,s per image for one question.
+\item Over 30 ontology versions, \onto{} needs \kWfourOntoTotal\,s against \kWfourBonec\,s for B1-c.
+\item V1's composed cost model omitted the 32B prefill, so its VL-32B times were too low (\kModelBigOne\,s modelled against \kBigOne\,s measured).
+\end{itemize}
+\end{itemize}

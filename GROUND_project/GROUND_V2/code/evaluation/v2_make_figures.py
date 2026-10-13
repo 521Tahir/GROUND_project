@@ -89,7 +89,10 @@ if h and any("methods" in (h.get(b) or {}) for b in ("Retail-CLOSED", "Bool-V2")
         for y, m in enumerate(ms_):
             r = M[m]; ax.plot(r["ci_twoway"], [y, y], color=C[0], lw=2); ax.plot(r["ci_img"], [y, y], color=C[1], lw=4, alpha=0.6); ax.plot([r["delta_v2_minus"]], [y], "o", color=INK, ms=3)
         ax.axvline(0, color=INK2, lw=0.8); ax.set_yticks(range(len(ms_))); ax.set_yticklabels([m.replace(" + same evidence and rule", "").replace("GROUND-ONTO", "G-ONTO") for m in ms_], fontsize=6)
-        ax.set_title(b + " (fresh TEST)", fontsize=8); ax.set_xlabel("$\\Delta$ accuracy, V2 $-$ method (points)")
-    fig.tight_layout(); save(fig, "fig_v2_confirm")
+        ax.set_title(b + " (fresh TEST)", fontsize=8); ax.set_xlabel("$\\Delta$ acc., V2 $-$ method (pts)")
+    from matplotlib.lines import Line2D
+    fig.legend([Line2D([0], [0], color=C[1], lw=4, alpha=0.6), Line2D([0], [0], color=C[0], lw=2), Line2D([0], [0], marker="o", color=INK, lw=0, ms=3)],
+               ["95% CI, images", "95% CI, images x categories", "point estimate"], loc="lower center", ncol=3, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, -0.04))
+    fig.tight_layout(rect=(0, 0.06, 1, 1)); save(fig, "fig_v2_confirm")
 else: skipped.append("fig_v2_confirm")
 print("made", made, "skipped", skipped)

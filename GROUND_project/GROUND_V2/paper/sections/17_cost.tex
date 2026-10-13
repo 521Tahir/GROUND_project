@@ -32,7 +32,7 @@
 \item These \onto{} rows time the MLLM leaf queries only. The OWLv2 pass of the two-source evidence adds at most \kOwlPerImg\,s per image. That figure is the whole detector job's wall time divided by its images, model load and a shared GPU included, so it is an upper bound and was not measured in isolation.
 \end{itemize}
 
-\paragraph{Larger models.} With the image prefill included, VL-32B B1-c costs \kBigOne\,s for one question and \kBigTen\,s for ten. Loading the models once takes \kLoadSeven\,s (7B) and \kLoadBig\,s (VL-32B).
+\paragraph{Larger models.} With the image prefill included, VL-32B B1-c costs \kBigOne\,s for one question and \kBigTen\,s for ten. Loading the models once takes \kmLoadSeven\,s (7B) and \kmLoadBig\,s (VL-32B).
 
 \paragraph{Reconciliation with V1's cost model.} V1 composed per-question costs from separately timed units, and those units were biased in both directions.
 \begin{itemize}

@@ -22,10 +22,12 @@ for f in ("v1_numbers.tex", "v2_numbers.tex"):
 for p, old in tabs_before.items():
     if os.path.exists(p) and open(p).read() != old: fails.append(f"table {os.path.relpath(p, P)} differs from a fresh regeneration")
 shutil.rmtree(tmp)
-# 2. macros defined / TBD
-defs = {}
+# 2. macros defined / TBD / duplicates
+defs = {}; seen = {}
 for f in ("acl_numbers.tex", "v1_numbers.tex", "v2_numbers.tex"):
-    for k, v in re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}", open(f"{P}/{f}").read()): defs[k] = v
+    for k, v in re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}", open(f"{P}/{f}").read()):
+        if k in seen: fails.append(f"macro \\{k} defined in both {seen[k]} and {f}")
+        seen[k] = f; defs[k] = v
 fallback = set(re.findall(r"\\providecommand\{\\([A-Za-z]+)\}", open(f"{P}/acl_fallback.tex").read()))
 src_files = [f"{P}/main.tex"] + sorted(glob.glob(f"{P}/sections/*.tex"))
 used_tables = set()
