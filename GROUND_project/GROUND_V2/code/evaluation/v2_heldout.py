@@ -105,8 +105,10 @@ def run(name, onto_path, sfx, bool_mode):
         pth = f"{OV}/llm_compiled{sfx}{suf}.json" if not bool_mode else f"{OV}/llm_compiled_boolv2{suf}.json"
         if not os.path.exists(pth): continue
         Cj = json.load(open(pth)); FORM = {}
-        if os.path.exists(pth.replace(".json", "_retry.json")): Cj.update(json.load(open(pth.replace(".json", "_retry.json"))))   # budget-truncated compiles re-generated (HARNESS_CHANGELOG 2026-10-13)
-        R.setdefault("compiler_truncated_at_cap", {})[tag] = [k for k, v in Cj.items() if isinstance(v, dict) and (v.get("gen_tokens") or 0) >= (2400 if bool_mode and suf == "_32b_cot" else 900 if suf == "_32b_cot" else 300 if bool_mode else 160)]
+        RT = json.load(open(pth.replace(".json", "_retry.json"))) if os.path.exists(pth.replace(".json", "_retry.json")) else {}
+        Cj.update(RT)   # budget-truncated compiles re-generated with a larger budget (HARNESS_CHANGELOG 2026-10-13)
+        R.setdefault("compiler_truncated_at_cap", {})[tag] = [k for k, v in Cj.items() if isinstance(v, dict) and k not in RT and (v.get("gen_tokens") or 0) >= (2400 if bool_mode and suf == "_32b_cot" else 900 if suf == "_32b_cot" else 300 if bool_mode else 160)]
+        if RT: R.setdefault("compiler_regenerated", {})[tag] = {k: v.get("gen_tokens") for k, v in RT.items()}
         for k, v in Cj.items():
             if not k.startswith("user:"): continue
             q = k[5:]

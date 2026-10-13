@@ -127,6 +127,7 @@ for base, nm in (("o1", "One"), ("o2", "Two"), ("WordNet", "Wn"), ("Retail", "Re
     s_ = g(ed, base, "summary") or {}
     mac(f"ed{nm}Aff", s_.get("mean_affected"), "{:.1f}"); mac(f"ed{nm}New", s_.get("new_leaf_queries_total"), "{:d}"); mac(f"ed{nm}LlmCalls", s_.get("llm_calls_after_v0"), "{:d}")
     mac(f"ed{nm}LlmErrV", s_.get("versions_with_llm_errors"), "{:d}"); mac(f"ed{nm}LlmS", s_.get("llm_total_gen_s_after_v0"), "{:.0f}"); mac(f"ed{nm}AccOnto", s_.get("mean_acc_onto"), "{:.1f}"); mac(f"ed{nm}AccLlm", s_.get("mean_acc_llm"), "{:.1f}")
+_nn = [g(ed, b_, "summary", "new_leaf_queries_total") for b_ in ("o1", "o2", "WordNet", "Retail") if g(ed, b_, "summary")]; mac("edMaxNew", max(_nn) if _nn else None, "{:d}")
 mac("edAllEqual", "yes" if ed and all(g(ed, b_, "summary", "incremental_equals_full_all") for b_ in ed if g(ed, b_, "summary")) else None, "{}")
 
 # ---------------- CHiLS ----------------
@@ -168,11 +169,14 @@ for bm, tag in (("Retail-CLOSED", "Retail"), ("Bool-V2", "BoolVTwo")):
         r = M.get(m, {}); mac(f"h{tag}{nm}Acc", r.get("acc"), "{:.1f}"); mac(f"h{tag}{nm}D", r.get("delta_v2_minus"), "{:+.1f}")
         c_ = r.get("ci_twoway"); mac(f"h{tag}{nm}Lo", c_[0] if c_ else None, "{:+.1f}"); mac(f"h{tag}{nm}Hi", c_[1] if c_ else None, "{:+.1f}")
         c_ = r.get("ci_img"); mac(f"h{tag}{nm}iLo", c_[0] if c_ else None, "{:+.1f}"); mac(f"h{tag}{nm}iHi", c_[1] if c_ else None, "{:+.1f}")
+    for m, nm in (("CHiLS (name-only 32B subclasses)", "ChName"), ("CHiLS (name-only 32B subclasses, B0 reweighting)", "ChNameRw"), ("CHiLS (compiled leaves, B0 reweighting)", "ChHierRw")):
+        mac(f"h{tag}{nm}Acc", g(M, m, "acc"), "{:.1f}")
     vr = R.get("v2_rule", {}); mac(f"h{tag}Det", vr.get("determinate_pct"), "{:.1f}"); mac(f"h{tag}DetAcc", vr.get("acc_determinate"), "{:.1f}"); mac(f"h{tag}Pol", vr.get("u_policy"), "{}")
     cp = R.get("compilers", {})
     for t_, nm in (("B2-7B", "Seven"), ("B2-32B", "Big"), ("B2-32B-CoT", "Cot")):
         mac(f"h{tag}{nm}Correct", f"{cp[t_]['correct']}/{cp[t_]['n']}" if t_ in cp else None, "{}")
-    mac(f"h{tag}DcAcc", g(R, "direct_cot_7b", "acc"), "{:.1f}"); mac(f"h{tag}DcVtwo", g(R, "direct_cot_7b", "v2_same_subset"), "{:.1f}")
+    mac(f"h{tag}DcAcc", g(R, "direct_cot_7b", "acc"), "{:.1f}"); mac(f"h{tag}DcN", g(R, "direct_cot_7b", "n"), "{:d}")
+    for t_, nm in (("B2-7B", "Seven"), ("B2-32B", "Big"), ("B2-32B-CoT", "Cot")): mac(f"h{tag}{nm}Parsed", g(cp, t_, "parsed"), "{:d}"); mac(f"h{tag}DcVtwo", g(R, "direct_cot_7b", "v2_same_subset"), "{:.1f}")
 H3 = g(h, "Retail-CLOSED", "open_reading_H3") or {}
 lines = ["\\begin{tabular}{lrrrrl}\\toprule Method (Retail, OPEN reading) & Unjustified NO (\\%) & Open acc. & YES recall & YES precision & $\\Delta$NO vs \\ontovv{} [95\\% CI] \\\\ \\midrule"]
 if not H3: lines.append("\\multicolumn{6}{l}{pending} \\\\")
@@ -183,6 +187,9 @@ lines.append("\\bottomrule\\end{tabular}"); wtab("h3_open", lines)
 mac("hOpenVtwoNo", g(H3, "GROUND-ONTO V2 (open ontology, partial)", "unjustified_no_pct"), "{:.1f}")
 mac("hOpenBonecNo", g(H3, "B1-c (compiled definition in context) (forced binary)", "unjustified_no_pct"), "{:.1f}")
 mac("hOpenVtwoAcc", g(H3, "GROUND-ONTO V2 (open ontology, partial)", "open_acc"), "{:.1f}")
+mac("hOpenBonecAcc", g(H3, "B1-c (compiled definition in context) (forced binary)", "open_acc"), "{:.1f}")
+_fb = [r["unjustified_no_pct"] for m_, r in H3.items() if m_.endswith("(forced binary)")]; mac("hOpenNoMin", min(_fb) if _fb else None, "{:.1f}"); mac("hOpenNoMax", max(_fb) if _fb else None, "{:.1f}")
+_fa = [r["open_acc"] for m_, r in H3.items() if m_.endswith("(forced binary)")]; mac("hOpenAccMax", max(_fa) if _fa else None, "{:.1f}")
 mac("hOpenVtwoRecall", g(H3, "GROUND-ONTO V2 (open ontology, partial)", "yes_recall_on_present"), "{:.1f}")
 pre = g(h, "preregistered") or {}
 for k_, nm in (("H1 Retail-CLOSED: V2 > B1-c", "HoneRetail"), ("H1 Bool-V2: V2 > B1-c", "HoneBool"), ("H2 Bool-V2: V2 > B2-32B-CoT", "HtwoBool"), ("H3 Retail-OPEN: B1-c NO rate > V2", "Hthree")):

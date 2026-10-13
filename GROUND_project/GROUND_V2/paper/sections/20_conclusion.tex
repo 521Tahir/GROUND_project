@@ -1,1 +1,17 @@
-% STUB — to be written
+\section{Conclusion}\label{sec:conclusion}
+Answering under a user ontology is a different problem from world-referenced hallucination.
+\begin{itemize}
+\item Names can mislead.
+\item Definitions can be Boolean or incomplete.
+\item Ontologies change.
+\end{itemize}
+\ontovv{} handles all three with a single exact three-valued semantics, independently verifiable certificates, and incremental recompilation that reuses cached evidence. Its propositions are corrected to match the code and are tested.
+
+On a confirmatory evaluation frozen in advance, with an independent taxonomy and Boolean concepts from held-out templates, three results hold:
+\begin{itemize}
+\item it is more accurate than in-context answering on Boolean definitions;
+\item it ties or slightly beats a 32B chain-of-thought compiler that uses the same evidence;
+\item it never gives an unjustified NO on partial definitions.
+\end{itemize}
+
+Where it does not win, we say so. A strong compiler matches it on flat lists. In-context answering is cheaper for a single ontology. The remaining error is perception.

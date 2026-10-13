@@ -1,1 +1,26 @@
-% STUB — to be written
+\section{Discussion}\label{sec:discussion}
+\paragraph{What the semantics buys, and what it does not.} On flat member-list definitions with complete evidence, a strong compiler is enough. The 32B chain-of-thought compiler compiles the product taxonomy exactly and therefore gives the same answers as \ontovv{} (\cref{sec:confirm}). It also compiles most historical definitions exactly (\cref{sec:strong}). \ontovv{}'s banded rule does not raise forced flat accuracy either (\cref{sec:ablate}).
+
+The differences appear where definitions stop being flat lists.
+\begin{itemize}
+\item \emph{Boolean definitions.} In-context answering collapses, and even the 32B compiler writes an exactly correct formula for only \hBoolVTwoCotCorrect{} concepts. The interface that interprets the ontology itself keeps a small but consistent lead.
+\item \emph{Partial definitions.} Every forced-binary method answers NO where the ontology does not license it. The exact semantics never does.
+\item \emph{Renamed definitions.} Interfaces that read names change their answers under meaningless renamings (\cref{sec:robustness}). \ontovv{} cannot, by construction.
+\end{itemize}
+
+\paragraph{Where the remaining errors come from.} With oracle leaf labels, the exact reasoner answers every question correctly. With real evidence, the remaining \abPercErrMin--\abPercErrMax\% error is perception (\cref{sec:ablate}). Further gains must therefore come from better leaf evidence; in particular, small objects are under-recognised (\cref{sec:calib}). They will not come from a different aggregation rule.
+
+\paragraph{Value in deployment.} The practical arguments are verification and change.
+\begin{itemize}
+\item \emph{Verification.} A certificate lets a reviewer check an answer against a stated ontology version from a handful of leaf decisions, and an UNKNOWN comes with the two completions that make it unknown.
+\item \emph{Change.} An edit recompiles a few concepts exactly in microseconds and needs evidence only for genuinely new classes. The strongest LLM compiler pays 32B generation on every edit and accumulates compilation errors across versions.
+\item \emph{Cost.} For one ontology and few questions, in-context answering remains cheaper. \onto{}'s cost advantage appears only when evidence is reused across ontologies, versions or many questions (\cref{sec:cost}).
+\end{itemize}
+
+\paragraph{The trained \ours{} MLLM.} Its standard-benchmark gaps have measured causes:
+\begin{itemize}
+\item caption length and recall (CHAIR);
+\item an ontology-inert benchmark (AMBER);
+\item task adaptation (GQA, MuSLR).
+\end{itemize}
+None of the controlled changes we tried closed them without regressions. We therefore present it as a supporting system and make no performance claim for it (\cref{sec:mllm}).
