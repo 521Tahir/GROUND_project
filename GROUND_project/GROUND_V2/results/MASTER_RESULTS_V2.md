@@ -145,6 +145,7 @@ Status **historical**: the TEST split was examined in V1. **confirmatory**: fres
 | Retail-CLOSED | confirmatory | CHiLS (name-only 32B subclasses, B0 reweighting) | 1,224 | 88.64 | 11.44 | 11.27 | 4.90 | [0.98, 9.28] | image×category |
 | Retail-CLOSED | confirmatory | CHiLS (compiled leaves) | 1,224 | 93.63 | 2.78 | 9.97 | -0.08 | [-0.50, 0.00] | image×category |
 | Retail-CLOSED | confirmatory | CHiLS (compiled leaves, B0 reweighting) | 1,224 | 92.48 | 5.23 | 9.80 | 1.06 | [-2.00, 4.37] | image×category |
+| Retail-CLOSED | confirmatory | GROUND-ONTO V2, plain margin only (post-review) | 1,224 | 92.57 | 4.08 | 10.78 | 0.98 | [-0.79, 3.03] | image×category |
 | Bool-V2 | confirmatory | GROUND-ONTO V2 | 2,688 | 92.63 | 5.73 | 9.00 | – | – | – |
 | Bool-V2 | confirmatory | GROUND-ONTO V1 rule | 2,688 | 92.26 | 9.60 | 5.88 | 0.37 | [-0.94, 1.67] | image×category |
 | Bool-V2 | confirmatory | B0 (no definition) | 2,688 | 53.20 | 79.54 | 14.06 | 39.43 | [32.18, 46.57] | image×category |
@@ -153,6 +154,7 @@ Status **historical**: the TEST split was examined in V1. **confirmatory**: fres
 | Bool-V2 | confirmatory | B2-7B + same evidence and rule | 2,688 | 58.63 | 0.97 | 81.77 | 34.00 | [25.33, 43.06] | image×category |
 | Bool-V2 | confirmatory | B2-32B + same evidence and rule | 2,688 | 82.96 | 8.41 | 25.67 | 9.67 | [2.12, 20.55] | image×category |
 | Bool-V2 | confirmatory | B2-32B-CoT + same evidence and rule | 2,688 | 91.78 | 5.88 | 10.57 | 0.86 | [0.00, 2.47] | image×category |
+| Bool-V2 | confirmatory | GROUND-ONTO V2, plain margin only (post-review) | 2,688 | 91.59 | 8.48 | 8.33 | 1.04 | [-0.47, 2.68] | image×category |
 | o1 | historical (ablation) | exact reasoner + A4, V1 rule | 3,271 | 95.93 | – | – | – | – | – |
 | o1 | historical (ablation) | exact reasoner + A4, V2 rule | 3,271 | 95.60 | – | – | – | – | – |
 | o2 | historical (ablation) | exact reasoner + A4, V1 rule | 3,106 | 92.92 | – | – | – | – | – |

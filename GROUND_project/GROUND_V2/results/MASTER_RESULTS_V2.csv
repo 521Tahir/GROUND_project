@@ -125,6 +125,7 @@ Retail-CLOSED,confirmatory,CHiLS (name-only 32B subclasses),1224,87.5817,16.1765
 Retail-CLOSED,confirmatory,"CHiLS (name-only 32B subclasses, B0 reweighting)",1224,88.6438,11.4379,11.2745,4.902,0.9842,9.2811,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 Retail-CLOSED,confirmatory,CHiLS (compiled leaves),1224,93.6275,2.7778,9.9673,-0.0817,-0.4988,0.0,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 Retail-CLOSED,confirmatory,"CHiLS (compiled leaves, B0 reweighting)",1224,92.4837,5.2288,9.8039,1.0621,-2.0019,4.3652,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
+Retail-CLOSED,confirmatory,"GROUND-ONTO V2, plain margin only (post-review)",1224,92.5654,4.085,10.7843,0.9804,-0.7905,3.0259,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 Bool-V2,confirmatory,GROUND-ONTO V2,2688,92.6339,5.7292,9.003,,,,,GROUND_V2/results/TABLE_DATA/heldout.json
 Bool-V2,confirmatory,GROUND-ONTO V1 rule,2688,92.2619,9.5982,5.878,0.372,-0.9438,1.6661,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 Bool-V2,confirmatory,B0 (no definition),2688,53.1994,79.5387,14.0625,39.4345,32.1843,46.5669,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
@@ -133,6 +134,7 @@ Bool-V2,confirmatory,B1-c (compiled definition in context),2688,78.7946,32.0685,
 Bool-V2,confirmatory,B2-7B + same evidence and rule,2688,58.631,0.9673,81.7708,34.003,25.3265,43.0561,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 Bool-V2,confirmatory,B2-32B + same evidence and rule,2688,82.9613,8.4077,25.6696,9.6726,2.1218,20.5466,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 Bool-V2,confirmatory,B2-32B-CoT + same evidence and rule,2688,91.7783,5.878,10.5655,0.8557,0.0,2.466,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
+Bool-V2,confirmatory,"GROUND-ONTO V2, plain margin only (post-review)",2688,91.5923,8.4821,8.3333,1.0417,-0.4726,2.682,image×category,GROUND_V2/results/TABLE_DATA/heldout.json
 o1,historical (ablation),"exact reasoner + A4, V1 rule",3271,95.934,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
 o1,historical (ablation),"exact reasoner + A4, V2 rule",3271,95.5977,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json
 o2,historical (ablation),"exact reasoner + A4, V1 rule",3106,92.9169,,,,,,,GROUND_V2/results/TABLE_DATA/ablation.json

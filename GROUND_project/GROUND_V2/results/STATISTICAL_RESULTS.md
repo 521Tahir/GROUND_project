@@ -52,6 +52,7 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | CHiLS (name-only 32B subclasses, B0 reweighting) | 4.90 | [2.92, 6.98] | [0.98, 9.28] | [1.60, 8.58] | yes |
 | CHiLS (compiled leaves) | -0.08 | [-0.25, 0.00] | [-0.50, 0.00] | [-0.35, 0.00] | no |
 | CHiLS (compiled leaves, B0 reweighting) | 1.06 | [-0.51, 2.72] | [-2.00, 4.37] | [-1.48, 3.76] | no |
+| GROUND-ONTO V2, plain margin only (post-review) | 0.98 | [-0.08, 2.09] | [-0.79, 3.03] | [-0.50, 2.61] | no |
 
 ### Bool-V2
 
@@ -64,6 +65,7 @@ Convention: Δ = GROUND-ONTO − method (percentage points); positive Δ means G
 | B2-7B + same evidence and rule | 34.00 | [32.36, 35.59] | [25.33, 43.06] | [26.62, 41.57] | yes |
 | B2-32B + same evidence and rule | 9.67 | [8.32, 11.06] | [2.12, 20.55] | [2.64, 18.84] | yes |
 | B2-32B-CoT + same evidence and rule | 0.86 | [0.52, 1.22] | [0.00, 2.47] | [0.07, 2.09] | no |
+| GROUND-ONTO V2, plain margin only (post-review) | 1.04 | [0.07, 2.00] | [-0.47, 2.68] | [-0.23, 2.41] | no |
 
 ## 4. Historical equivalence with the 32B-CoT compiler (margin chosen post hoc in V1)
 

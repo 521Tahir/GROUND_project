@@ -18,7 +18,7 @@ LLM compilers are affected less, and differently. The 7B and 32B compilers witho
 
 \subsection{Rule wording}
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TT{v1/style_robustness}}
-\caption{o1 TEST accuracy when the same ontology is worded differently (threshold from the original wording's DEV split). NI: \% of answers unchanged relative to the original wording. $^\S$\onto{} reads the structured T-Box, not rule text, so wording cannot reach its input; the row records that, not a measurement. TBD: run not finished.}\label{tab:style}\end{table*}
+\caption{o1 TEST accuracy when the same ontology is worded differently (threshold from the original wording's DEV split). NI: \% of answers unchanged relative to the original wording. $^\S$\onto{} reads the structured T-Box, not rule text, so wording cannot reach its input; the row records that, not a measurement.}\label{tab:style}\end{table*}
 Rule text is the input of B1 and of every compiler. \Cref{tab:style} rewrites the same ontology in four ways a user could plausibly choose; the semantics and gold answers are unchanged.
 \begin{itemize}
 \item \emph{Paraphrased templates} have the largest effect on in-context answering. Paraphrasing the member-list sentence alone moves B1-c from \goOneBonecStd\% to \yBonecParaAcc\% ($\yBonecParaDErr$ error points; NI \yBonecParaNI\%), and paraphrased rules move B1 to \yBoneParaAcc\%.

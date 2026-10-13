@@ -33,6 +33,7 @@
 \begin{itemize}
 \item \emph{Without the detector and calibrator.} \ontovv{} on the plain margin alone still reaches \hBoolVTwoPlainAcc\% on Bool-V2, against \hBoolVTwoBonecAcc\% for B1-c.
 \item \emph{Abstention at matched coverage.} Confidence-abstaining B1-c reaches \hBoolVTwoSelBonec\%, against \hBoolVTwoSelVtwo\% for \ontovv{} (Bool-V2). On Retail they are essentially equal (\hRetailSelBonec\% vs.\ \hRetailSelVtwo\%).
+\item \emph{A 4.5$\times$ larger MLLM.} On Bool-V2, VL-32B with the compiled definition in context reaches \vlBoolVTwoBonecAcc\% against \vlBoolVTwoBonecVtwo\% for \ontovv{} (two-way $[\vlBoolVTwoBonecLo,\vlBoolVTwoBonecHi]$), and with direct chain-of-thought \vlBoolVTwoDcAcc\%. On Retail it ties (\vlRetailBonecAcc\% vs.\ \vlRetailBonecVtwo\%).
 \item \emph{The 32B compiler on Retail.} Its advantage is spread over \hRetailBigBetterCats{} of the 25 categories. This points to its separately selected band, not to its one deviating compile.
 \end{itemize}
 \subsection{Strong baselines and names (historical)}

@@ -85,6 +85,16 @@ The Boolean advantage over in-context answering therefore comes from interpretin
 \end{itemize}
 On flat taxonomy categories, \ontovv{}'s UNKNOWN therefore behaves like confidence-based abstention. On Boolean definitions it does not.
 
+
+\paragraph{Does a 4.5$\times$ larger MLLM close the gap?} We ran Qwen2.5-VL-32B in context (B0, B1, B1-c) and with direct chain-of-thought (1{,}024 tokens; the 14 Bool-V2 outputs that were still reasoning at the cap were re-generated with 2{,}048 tokens) on fixed subsets of both benchmarks, paired with \ontovv{} on the same questions (\cref{tab:vl32b}).
+\begin{itemize}
+\item \emph{Bool-V2.} The larger model remains clearly behind: B1-c VL-32B reaches \vlBoolVTwoBonecAcc\% against \vlBoolVTwoBonecVtwo\% for \ontovv{} ($\vlBoolVTwoBonecD$ points, two-way $[\vlBoolVTwoBonecLo,\vlBoolVTwoBonecHi]$). Direct chain-of-thought VL-32B reaches \vlBoolVTwoDcAcc\% ($\vlBoolVTwoDcD$, $[\vlBoolVTwoDcLo,\vlBoolVTwoDcHi]$).
+\item \emph{Retail.} The larger model ties: B1-c VL-32B reaches \vlRetailBonecAcc\% against \vlRetailBonecVtwo\% ($\vlRetailBonecD$, $[\vlRetailBonecLo,\vlRetailBonecHi]$).
+\end{itemize}
+Scale therefore helps flat taxonomy questions but not Boolean definitions.
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{tables/v2/vl32b}}
+\caption{Qwen2.5-VL-32B baselines on fixed TEST subsets of the confirmatory benchmarks (post-review, not pre-registered), paired with \ontovv{} on the same questions.}\label{tab:vl32b}\end{table*}
+
 \paragraph{Why is the 32B compiler better on Retail?} Its accuracy exceeds \ontovv{}'s on \hRetailBigBetterCats{} of the 25 categories and falls below it on \hRetailBigWorseCats{}. The advantage is spread across categories rather than concentrated in its single deviating compile. This is consistent with its separately DEV-selected band reaching a better operating point on these images. It is an accuracy loss of \ontovv{}'s band selection, not evidence that deviating from the taxonomy helps.
 
 \subsection{Certificates at scale}\label{sec:certs_res}

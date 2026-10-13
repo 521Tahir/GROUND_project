@@ -45,6 +45,7 @@ V2 rule (fresh DEV): lo = 0.2169, hi = 0.5000, U→YES; 94.53% determinate, with
 | CHiLS (name-only 32B subclasses, B0 reweighting) | 88.64 | 11.44 | 11.27 | 4.90 | [2.92, 6.98] | [0.98, 9.28] | 1.09e-07 | [94, 34] |
 | CHiLS (compiled leaves) | 93.63 | 2.78 | 9.97 | -0.08 | [-0.25, 0.00] | [-0.50, 0.00] | 1.0000 | [0, 1] |
 | CHiLS (compiled leaves, B0 reweighting) | 92.48 | 5.23 | 9.80 | 1.06 | [-0.51, 2.72] | [-2.00, 4.37] | 0.1654 | [44, 31] |
+| GROUND-ONTO V2, plain margin only (post-review) | 92.57 | 4.08 | 10.78 | 0.98 | [-0.08, 2.09] | [-0.79, 3.03] | 0.0730 | [25, 13] |
 
 | compiler | exact definitions | n | parsed |
 |---|---|---|---|
@@ -71,6 +72,7 @@ Direct CoT 7B on 793 TEST questions: 90.29% (V2 on the same subset: 94.58%), unp
 | CHiLS (name-only 32B subclasses, B0 reweighting) (forced binary) | 49.92 | 44.36 | 88.73 | 88.58 | 49.92 | [47.91, 51.97] | 1.00e-04 |
 | CHiLS (compiled leaves) (forced binary) | 53.59 | 45.02 | 90.03 | 97.01 | 53.59 | [51.97, 55.28] | 1.00e-04 |
 | CHiLS (compiled leaves, B0 reweighting) (forced binary) | 52.29 | 45.10 | 90.20 | 94.52 | 52.29 | [50.58, 54.02] | 1.00e-04 |
+| GROUND-ONTO V2, plain margin only (post-review) (forced binary) | 53.35 | 44.61 | 89.22 | 95.62 | 53.35 | [51.71, 55.08] | 1.00e-04 |
 | B1-c (compiled definition in context) (NO read as UNKNOWN; reference) | 0.00 | 91.58 | 91.99 | 91.25 | 0.00 | [0.00, 0.00] | 1.0000 |
 | B2-32B-CoT + same evidence and rule (NO read as UNKNOWN; reference) | 0.00 | 93.55 | 90.03 | 96.84 | 0.00 | [0.00, 0.00] | 1.0000 |
 

@@ -102,6 +102,7 @@ V2 rule (selected on fresh DEV): lo = 0.2169, hi = 0.5000, U→YES; 92.15% deter
 | B2-7B + same evidence and rule | 58.63 | 0.97 | 81.77 | 34.00 | [32.36, 35.59] | [25.33, 43.06] | 5.58e-206 | [986, 72] |
 | B2-32B + same evidence and rule | 82.96 | 8.41 | 25.67 | 9.67 | [8.32, 11.06] | [2.12, 20.55] | 5.22e-46 | [313, 53] |
 | B2-32B-CoT + same evidence and rule | 91.78 | 5.88 | 10.57 | 0.86 | [0.52, 1.22] | [0.00, 2.47] | 1.55e-06 | [24, 1] |
+| GROUND-ONTO V2, plain margin only (post-review) | 91.59 | 8.48 | 8.33 | 1.04 | [0.07, 2.00] | [-0.47, 2.68] | 0.0193 | [81, 53] |
 
 ### Compiler formula correctness (equivalent to the reference formula)
 
@@ -123,6 +124,7 @@ V2 rule (selected on fresh DEV): lo = 0.2169, hi = 0.5000, U→YES; 92.15% deter
 | B2-7B + same evidence and rule | 46.76 | 54.87 | 60.67 | 65.19 | 71.52 |
 | B2-32B + same evidence and rule | 70.34 | 89.41 | 88.45 | 89.04 | 83.26 |
 | B2-32B-CoT + same evidence and rule | 90.62 | 92.37 | 94.52 | 90.38 | 91.52 |
+| GROUND-ONTO V2, plain margin only (post-review) | 90.07 | 91.31 | 94.13 | 92.12 | 90.87 |
 
 Direct CoT 7B on 788 TEST questions: 69.04% (V2 on the same subset: 93.27%), unparsed 1, 5.45 s/q, 208.82 tokens/q.
 

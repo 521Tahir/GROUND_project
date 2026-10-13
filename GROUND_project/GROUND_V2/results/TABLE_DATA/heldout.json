@@ -77,6 +77,301 @@
    "sec_per_q": 4.795650980361323,
    "gen_tokens": 153.68348045397227
   },
+  "selective_matched": {
+   "v2_coverage": 94.52614379084967,
+   "v2_selective_acc": 94.12273120138289,
+   "B1-c (compiled definition in context)": 93.86343993085566,
+   "B1 (rules in context)": 93.94987035436473
+  },
+  "per_category": {
+   "Apparel & Accessories": {
+    "GROUND-ONTO V2": 87.5,
+    "B2-7B + same evidence and rule": 85.9375,
+    "B2-32B + same evidence and rule": 89.0625,
+    "B2-32B-CoT + same evidence and rule": 87.5,
+    "GROUND-ONTO V2, plain margin only (post-review)": 89.0625
+   },
+   "Decor": {
+    "GROUND-ONTO V2": 97.72727272727273,
+    "B2-7B + same evidence and rule": 97.72727272727273,
+    "B2-32B + same evidence and rule": 100.0,
+    "B2-32B-CoT + same evidence and rule": 97.72727272727273,
+    "GROUND-ONTO V2, plain margin only (post-review)": 88.63636363636364
+   },
+   "Electronics": {
+    "GROUND-ONTO V2": 92.85714285714286,
+    "B2-7B + same evidence and rule": 89.28571428571429,
+    "B2-32B + same evidence and rule": 95.23809523809523,
+    "B2-32B-CoT + same evidence and rule": 92.85714285714286,
+    "GROUND-ONTO V2, plain margin only (post-review)": 95.23809523809523
+   },
+   "Electronics Accessories": {
+    "GROUND-ONTO V2": 97.77777777777777,
+    "B2-7B + same evidence and rule": 93.33333333333333,
+    "B2-32B + same evidence and rule": 100.0,
+    "B2-32B-CoT + same evidence and rule": 97.77777777777777,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.77777777777777
+   },
+   "Flatware": {
+    "GROUND-ONTO V2": 94.11764705882352,
+    "B2-7B + same evidence and rule": 94.11764705882352,
+    "B2-32B + same evidence and rule": 94.11764705882352,
+    "B2-32B-CoT + same evidence and rule": 94.11764705882352,
+    "GROUND-ONTO V2, plain margin only (post-review)": 94.11764705882352
+   },
+   "Food Items": {
+    "GROUND-ONTO V2": 91.66666666666666,
+    "B2-7B + same evidence and rule": 94.44444444444444,
+    "B2-32B + same evidence and rule": 94.44444444444444,
+    "B2-32B-CoT + same evidence and rule": 91.66666666666666,
+    "GROUND-ONTO V2, plain margin only (post-review)": 88.88888888888889
+   },
+   "Food, Beverages & Tobacco": {
+    "GROUND-ONTO V2": 93.18181818181817,
+    "B2-7B + same evidence and rule": 93.18181818181817,
+    "B2-32B + same evidence and rule": 95.45454545454545,
+    "B2-32B-CoT + same evidence and rule": 93.18181818181817,
+    "GROUND-ONTO V2, plain margin only (post-review)": 93.18181818181817
+   },
+   "Fresh & Frozen Fruits": {
+    "GROUND-ONTO V2": 93.33333333333333,
+    "B2-7B + same evidence and rule": 93.33333333333333,
+    "B2-32B + same evidence and rule": 93.33333333333333,
+    "B2-32B-CoT + same evidence and rule": 93.33333333333333,
+    "GROUND-ONTO V2, plain margin only (post-review)": 90.0
+   },
+   "Fresh & Frozen Vegetables": {
+    "GROUND-ONTO V2": 93.33333333333333,
+    "B2-7B + same evidence and rule": 93.33333333333333,
+    "B2-32B + same evidence and rule": 93.33333333333333,
+    "B2-32B-CoT + same evidence and rule": 93.33333333333333,
+    "GROUND-ONTO V2, plain margin only (post-review)": 93.33333333333333
+   },
+   "Fruits & Vegetables": {
+    "GROUND-ONTO V2": 91.66666666666666,
+    "B2-7B + same evidence and rule": 91.66666666666666,
+    "B2-32B + same evidence and rule": 91.66666666666666,
+    "B2-32B-CoT + same evidence and rule": 91.66666666666666,
+    "GROUND-ONTO V2, plain margin only (post-review)": 91.66666666666666
+   },
+   "Furniture": {
+    "GROUND-ONTO V2": 86.90476190476191,
+    "B2-7B + same evidence and rule": 80.95238095238095,
+    "B2-32B + same evidence and rule": 90.47619047619048,
+    "B2-32B-CoT + same evidence and rule": 86.90476190476191,
+    "GROUND-ONTO V2, plain margin only (post-review)": 82.14285714285714
+   },
+   "Hardware": {
+    "GROUND-ONTO V2": 96.55172413793103,
+    "B2-7B + same evidence and rule": 96.55172413793103,
+    "B2-32B + same evidence and rule": 96.55172413793103,
+    "B2-32B-CoT + same evidence and rule": 96.55172413793103,
+    "GROUND-ONTO V2, plain margin only (post-review)": 96.55172413793103
+   },
+   "Health & Beauty": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 100.0,
+    "B2-32B + same evidence and rule": 97.22222222222221,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "Home & Garden": {
+    "GROUND-ONTO V2": 93.67088607594937,
+    "B2-7B + same evidence and rule": 93.67088607594937,
+    "B2-32B + same evidence and rule": 93.67088607594937,
+    "B2-32B-CoT + same evidence and rule": 93.67088607594937,
+    "GROUND-ONTO V2, plain margin only (post-review)": 87.34177215189874
+   },
+   "Kitchen & Dining": {
+    "GROUND-ONTO V2": 87.71929824561403,
+    "B2-7B + same evidence and rule": 87.71929824561403,
+    "B2-32B + same evidence and rule": 94.73684210526315,
+    "B2-32B-CoT + same evidence and rule": 87.71929824561403,
+    "GROUND-ONTO V2, plain margin only (post-review)": 89.47368421052632
+   },
+   "Kitchen Appliances": {
+    "GROUND-ONTO V2": 92.6829268292683,
+    "B2-7B + same evidence and rule": 92.6829268292683,
+    "B2-32B + same evidence and rule": 95.1219512195122,
+    "B2-32B-CoT + same evidence and rule": 92.6829268292683,
+    "GROUND-ONTO V2, plain margin only (post-review)": 92.6829268292683
+   },
+   "Luggage & Bags": {
+    "GROUND-ONTO V2": 86.27450980392157,
+    "B2-7B + same evidence and rule": 86.27450980392157,
+    "B2-32B + same evidence and rule": 84.31372549019608,
+    "B2-32B-CoT + same evidence and rule": 86.27450980392157,
+    "GROUND-ONTO V2, plain margin only (post-review)": 84.31372549019608
+   },
+   "Outdoor Recreation": {
+    "GROUND-ONTO V2": 97.36842105263158,
+    "B2-7B + same evidence and rule": 97.36842105263158,
+    "B2-32B + same evidence and rule": 98.68421052631578,
+    "B2-32B-CoT + same evidence and rule": 97.36842105263158,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.36842105263158
+   },
+   "Personal Care": {
+    "GROUND-ONTO V2": 97.05882352941177,
+    "B2-7B + same evidence and rule": 97.05882352941177,
+    "B2-32B + same evidence and rule": 97.05882352941177,
+    "B2-32B-CoT + same evidence and rule": 97.05882352941177,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.05882352941177
+   },
+   "Plumbing": {
+    "GROUND-ONTO V2": 97.91666666666666,
+    "B2-7B + same evidence and rule": 97.91666666666666,
+    "B2-32B + same evidence and rule": 97.91666666666666,
+    "B2-32B-CoT + same evidence and rule": 97.91666666666666,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.91666666666666
+   },
+   "Plumbing Fixtures": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 100.0,
+    "B2-32B + same evidence and rule": 97.43589743589743,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "Skiing & Snowboarding": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 100.0,
+    "B2-32B + same evidence and rule": 100.0,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "Sporting Goods": {
+    "GROUND-ONTO V2": 97.33333333333334,
+    "B2-7B + same evidence and rule": 97.33333333333334,
+    "B2-32B + same evidence and rule": 98.66666666666667,
+    "B2-32B-CoT + same evidence and rule": 97.33333333333334,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.33333333333334
+   },
+   "Tableware": {
+    "GROUND-ONTO V2": 82.97872340425532,
+    "B2-7B + same evidence and rule": 89.36170212765957,
+    "B2-32B + same evidence and rule": 89.36170212765957,
+    "B2-32B-CoT + same evidence and rule": 82.97872340425532,
+    "GROUND-ONTO V2, plain margin only (post-review)": 82.97872340425532
+   },
+   "Winter Sports & Activities": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 100.0,
+    "B2-32B + same evidence and rule": 100.0,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   }
+  },
+  "per_category_n": {
+   "Apparel & Accessories": 64,
+   "Decor": 44,
+   "Electronics": 84,
+   "Electronics Accessories": 45,
+   "Flatware": 34,
+   "Food Items": 36,
+   "Food, Beverages & Tobacco": 44,
+   "Fresh & Frozen Fruits": 30,
+   "Fresh & Frozen Vegetables": 30,
+   "Fruits & Vegetables": 36,
+   "Furniture": 84,
+   "Hardware": 29,
+   "Health & Beauty": 36,
+   "Home & Garden": 79,
+   "Kitchen & Dining": 57,
+   "Kitchen Appliances": 41,
+   "Luggage & Bags": 51,
+   "Outdoor Recreation": 76,
+   "Personal Care": 34,
+   "Plumbing": 48,
+   "Plumbing Fixtures": 39,
+   "Skiing & Snowboarding": 42,
+   "Sporting Goods": 75,
+   "Tableware": 47,
+   "Winter Sports & Activities": 39
+  },
+  "direct_cot_vl32b_meta": {
+   "n": 793,
+   "unparsed": 0,
+   "at_1024": 0,
+   "sec_per_q": 21.85304302483797,
+   "gen_tokens": 229.74875
+  },
+  "vl32b_subset": {
+   "B0 VL-32B": {
+    "n": 793,
+    "acc": 87.26355611601512,
+    "v2_same_subset": 94.57755359394704,
+    "delta_v2_minus": 7.3139974779319035,
+    "ci_img": [
+     4.557268247901679,
+     10.024752475247524
+    ],
+    "ci_twoway": [
+     1.1900828613383683,
+     14.301449176059473
+    ],
+    "p_twoway": 0.0166,
+    "discordant": [
+     87,
+     29
+    ]
+   },
+   "B1 VL-32B": {
+    "n": 793,
+    "acc": 93.44262295081968,
+    "v2_same_subset": 94.57755359394704,
+    "delta_v2_minus": 1.1349306431273645,
+    "ci_img": [
+     -1.139240506329114,
+     3.396333349175418
+    ],
+    "ci_twoway": [
+     -2.6315789473684212,
+     5.214633362876652
+    ],
+    "p_twoway": 0.5892,
+    "discordant": [
+     37,
+     28
+    ]
+   },
+   "B1-c VL-32B": {
+    "n": 793,
+    "acc": 94.19924337957126,
+    "v2_same_subset": 94.57755359394704,
+    "delta_v2_minus": 0.37831021437578816,
+    "ci_img": [
+     -1.394169835234474,
+     2.138364779874214
+    ],
+    "ci_twoway": [
+     -2.4836601307189543,
+     3.3334492350486773
+    ],
+    "p_twoway": 0.8324,
+    "discordant": [
+     25,
+     22
+    ]
+   },
+   "Direct CoT VL-32B": {
+    "n": 793,
+    "acc": 93.19041614123581,
+    "v2_same_subset": 94.57755359394704,
+    "delta_v2_minus": 1.3871374527112232,
+    "ci_img": [
+     -0.6345177664974619,
+     3.4352154772002086
+    ],
+    "ci_twoway": [
+     -1.9802268688407303,
+     5.043236796004321
+    ],
+    "p_twoway": 0.4528,
+    "discordant": [
+     34,
+     23
+    ]
+   }
+  },
   "methods": {
    "GROUND-ONTO V2": {
     "acc": 93.54575163398692,
@@ -393,6 +688,34 @@
      44,
      31
     ]
+   },
+   "GROUND-ONTO V2, plain margin only (post-review)": {
+    "acc": 92.56535947712419,
+    "fpr": 4.084967320261438,
+    "fnr": 10.784313725490197,
+    "by_family": {
+     "RETAIL": 92.56535947712419
+    },
+    "delta_v2_minus": 0.9803921568627451,
+    "ci_img": [
+     -0.08432416546111858,
+     2.0933977455716586
+    ],
+    "ci_twoway": [
+     -0.790522517140535,
+     3.0258800828597474
+    ],
+    "ci90_twoway": [
+     -0.5042806139796958,
+     2.60934915109165
+    ],
+    "p_img": 0.088,
+    "p_twoway": 0.3056,
+    "mcnemar": 0.07295138851623051,
+    "discordant": [
+     25,
+     13
+    ]
    }
   },
   "open_reading_H3": {
@@ -546,6 +869,18 @@
     ],
     "p_img": 0.0001
    },
+   "GROUND-ONTO V2, plain margin only (post-review) (forced binary)": {
+    "unjustified_no_pct": 53.349673202614376,
+    "open_acc": 44.6078431372549,
+    "yes_recall_on_present": 89.2156862745098,
+    "yes_precision": 95.6217162872154,
+    "delta_no_vs_v2": 53.349673202614376,
+    "ci_img": [
+     51.71009771986971,
+     55.083333333333336
+    ],
+    "p_img": 0.0001
+   },
    "B1-c (compiled definition in context) (NO read as UNKNOWN; reference)": {
     "unjustified_no_pct": 0.0,
     "open_acc": 91.58496732026144,
@@ -689,6 +1024,421 @@
    "unparsed": 1,
    "sec_per_q": 5.451392481774848,
    "gen_tokens": 208.8210659898477
+  },
+  "selective_matched": {
+   "v2_coverage": 92.15029761904762,
+   "v2_selective_acc": 93.90391602745257,
+   "B1-c (compiled definition in context)": 81.1869196608801,
+   "B1 (rules in context)": 71.6188938231732
+  },
+  "per_category": {
+   "kulosath": {
+    "GROUND-ONTO V2": 95.4954954954955,
+    "B2-7B + same evidence and rule": 95.4954954954955,
+    "B2-32B + same evidence and rule": 95.4954954954955,
+    "B2-32B-CoT + same evidence and rule": 95.4954954954955,
+    "GROUND-ONTO V2, plain margin only (post-review)": 95.4954954954955
+   },
+   "kusaloth": {
+    "GROUND-ONTO V2": 89.02439024390245,
+    "B2-7B + same evidence and rule": 30.48780487804878,
+    "B2-32B + same evidence and rule": 56.09756097560976,
+    "B2-32B-CoT + same evidence and rule": 89.02439024390245,
+    "GROUND-ONTO V2, plain margin only (post-review)": 87.8048780487805
+   },
+   "kutaneq": {
+    "GROUND-ONTO V2": 83.09859154929578,
+    "B2-7B + same evidence and rule": 30.985915492957744,
+    "B2-32B + same evidence and rule": 80.28169014084507,
+    "B2-32B-CoT + same evidence and rule": 83.09859154929578,
+    "GROUND-ONTO V2, plain margin only (post-review)": 81.69014084507043
+   },
+   "kutasath": {
+    "GROUND-ONTO V2": 86.74698795180723,
+    "B2-7B + same evidence and rule": 36.144578313253014,
+    "B2-32B + same evidence and rule": 91.56626506024097,
+    "B2-32B-CoT + same evidence and rule": 86.74698795180723,
+    "GROUND-ONTO V2, plain margin only (post-review)": 83.13253012048193
+   },
+   "losaveth": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 68.0,
+    "B2-32B + same evidence and rule": 68.0,
+    "B2-32B-CoT + same evidence and rule": 68.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 98.0
+   },
+   "losazuth": {
+    "GROUND-ONTO V2": 98.14814814814815,
+    "B2-7B + same evidence and rule": 74.07407407407408,
+    "B2-32B + same evidence and rule": 94.44444444444444,
+    "B2-32B-CoT + same evidence and rule": 98.14814814814815,
+    "GROUND-ONTO V2, plain margin only (post-review)": 88.88888888888889
+   },
+   "loverix": {
+    "GROUND-ONTO V2": 86.36363636363636,
+    "B2-7B + same evidence and rule": 40.909090909090914,
+    "B2-32B + same evidence and rule": 85.22727272727273,
+    "B2-32B-CoT + same evidence and rule": 86.36363636363636,
+    "GROUND-ONTO V2, plain margin only (post-review)": 86.36363636363636
+   },
+   "molomoq": {
+    "GROUND-ONTO V2": 94.02985074626866,
+    "B2-7B + same evidence and rule": 53.73134328358209,
+    "B2-32B + same evidence and rule": 91.04477611940298,
+    "B2-32B-CoT + same evidence and rule": 94.02985074626866,
+    "GROUND-ONTO V2, plain margin only (post-review)": 92.53731343283582
+   },
+   "monesax": {
+    "GROUND-ONTO V2": 98.46153846153847,
+    "B2-7B + same evidence and rule": 98.46153846153847,
+    "B2-32B + same evidence and rule": 98.46153846153847,
+    "B2-32B-CoT + same evidence and rule": 98.46153846153847,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "moneveth": {
+    "GROUND-ONTO V2": 94.64285714285714,
+    "B2-7B + same evidence and rule": 57.14285714285714,
+    "B2-32B + same evidence and rule": 76.78571428571429,
+    "B2-32B-CoT + same evidence and rule": 94.64285714285714,
+    "GROUND-ONTO V2, plain margin only (post-review)": 87.5
+   },
+   "morikuq": {
+    "GROUND-ONTO V2": 90.12345679012346,
+    "B2-7B + same evidence and rule": 23.456790123456788,
+    "B2-32B + same evidence and rule": 88.88888888888889,
+    "B2-32B-CoT + same evidence and rule": 90.12345679012346,
+    "GROUND-ONTO V2, plain margin only (post-review)": 90.12345679012346
+   },
+   "moriveth": {
+    "GROUND-ONTO V2": 85.18518518518519,
+    "B2-7B + same evidence and rule": 43.20987654320987,
+    "B2-32B + same evidence and rule": 82.71604938271605,
+    "B2-32B-CoT + same evidence and rule": 85.18518518518519,
+    "GROUND-ONTO V2, plain margin only (post-review)": 90.12345679012346
+   },
+   "mosamox": {
+    "GROUND-ONTO V2": 93.93939393939394,
+    "B2-7B + same evidence and rule": 57.57575757575758,
+    "B2-32B + same evidence and rule": 90.9090909090909,
+    "B2-32B-CoT + same evidence and rule": 89.39393939393939,
+    "GROUND-ONTO V2, plain margin only (post-review)": 92.42424242424242
+   },
+   "nemoloth": {
+    "GROUND-ONTO V2": 93.22033898305084,
+    "B2-7B + same evidence and rule": 59.32203389830508,
+    "B2-32B + same evidence and rule": 93.22033898305084,
+    "B2-32B-CoT + same evidence and rule": 93.22033898305084,
+    "GROUND-ONTO V2, plain margin only (post-review)": 89.83050847457628
+   },
+   "nemoveth": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 64.1025641025641,
+    "B2-32B + same evidence and rule": 98.71794871794873,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "nerimoth": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 66.66666666666666,
+    "B2-32B + same evidence and rule": 97.91666666666666,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 95.83333333333334
+   },
+   "pinepiq": {
+    "GROUND-ONTO V2": 96.29629629629629,
+    "B2-7B + same evidence and rule": 64.81481481481481,
+    "B2-32B + same evidence and rule": 96.29629629629629,
+    "B2-32B-CoT + same evidence and rule": 96.29629629629629,
+    "GROUND-ONTO V2, plain margin only (post-review)": 96.29629629629629
+   },
+   "pipineth": {
+    "GROUND-ONTO V2": 92.45283018867924,
+    "B2-7B + same evidence and rule": 66.0377358490566,
+    "B2-32B + same evidence and rule": 90.56603773584906,
+    "B2-32B-CoT + same evidence and rule": 92.45283018867924,
+    "GROUND-ONTO V2, plain margin only (post-review)": 84.90566037735849
+   },
+   "pisakuq": {
+    "GROUND-ONTO V2": 96.66666666666667,
+    "B2-7B + same evidence and rule": 98.33333333333333,
+    "B2-32B + same evidence and rule": 98.33333333333333,
+    "B2-32B-CoT + same evidence and rule": 96.66666666666667,
+    "GROUND-ONTO V2, plain margin only (post-review)": 95.0
+   },
+   "pisaloq": {
+    "GROUND-ONTO V2": 98.52941176470588,
+    "B2-7B + same evidence and rule": 98.52941176470588,
+    "B2-32B + same evidence and rule": 98.52941176470588,
+    "B2-32B-CoT + same evidence and rule": 98.52941176470588,
+    "GROUND-ONTO V2, plain margin only (post-review)": 95.58823529411765
+   },
+   "riloveq": {
+    "GROUND-ONTO V2": 100.0,
+    "B2-7B + same evidence and rule": 100.0,
+    "B2-32B + same evidence and rule": 100.0,
+    "B2-32B-CoT + same evidence and rule": 100.0,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "ririloq": {
+    "GROUND-ONTO V2": 94.91525423728814,
+    "B2-7B + same evidence and rule": 57.6271186440678,
+    "B2-32B + same evidence and rule": 96.61016949152543,
+    "B2-32B-CoT + same evidence and rule": 94.91525423728814,
+    "GROUND-ONTO V2, plain margin only (post-review)": 100.0
+   },
+   "risaneq": {
+    "GROUND-ONTO V2": 90.81081081081082,
+    "B2-7B + same evidence and rule": 9.72972972972973,
+    "B2-32B + same evidence and rule": 9.72972972972973,
+    "B2-32B-CoT + same evidence and rule": 90.81081081081082,
+    "GROUND-ONTO V2, plain margin only (post-review)": 91.8918918918919
+   },
+   "ritaloth": {
+    "GROUND-ONTO V2": 87.5,
+    "B2-7B + same evidence and rule": 64.0625,
+    "B2-32B + same evidence and rule": 85.9375,
+    "B2-32B-CoT + same evidence and rule": 87.5,
+    "GROUND-ONTO V2, plain margin only (post-review)": 84.375
+   },
+   "rivelox": {
+    "GROUND-ONTO V2": 94.54545454545455,
+    "B2-7B + same evidence and rule": 54.54545454545454,
+    "B2-32B + same evidence and rule": 92.72727272727272,
+    "B2-32B-CoT + same evidence and rule": 94.54545454545455,
+    "GROUND-ONTO V2, plain margin only (post-review)": 89.0909090909091
+   },
+   "samotax": {
+    "GROUND-ONTO V2": 91.48936170212765,
+    "B2-7B + same evidence and rule": 74.46808510638297,
+    "B2-32B + same evidence and rule": 74.46808510638297,
+    "B2-32B-CoT + same evidence and rule": 91.48936170212765,
+    "GROUND-ONTO V2, plain margin only (post-review)": 93.61702127659575
+   },
+   "sanesath": {
+    "GROUND-ONTO V2": 96.22641509433963,
+    "B2-7B + same evidence and rule": 69.81132075471697,
+    "B2-32B + same evidence and rule": 96.22641509433963,
+    "B2-32B-CoT + same evidence and rule": 96.22641509433963,
+    "GROUND-ONTO V2, plain margin only (post-review)": 94.33962264150944
+   },
+   "savetath": {
+    "GROUND-ONTO V2": 96.49122807017544,
+    "B2-7B + same evidence and rule": 78.94736842105263,
+    "B2-32B + same evidence and rule": 96.49122807017544,
+    "B2-32B-CoT + same evidence and rule": 96.49122807017544,
+    "GROUND-ONTO V2, plain margin only (post-review)": 89.47368421052632
+   },
+   "takutax": {
+    "GROUND-ONTO V2": 98.61111111111111,
+    "B2-7B + same evidence and rule": 34.72222222222222,
+    "B2-32B + same evidence and rule": 93.05555555555556,
+    "B2-32B-CoT + same evidence and rule": 95.83333333333334,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.22222222222221
+   },
+   "tanesaq": {
+    "GROUND-ONTO V2": 83.05084745762711,
+    "B2-7B + same evidence and rule": 55.932203389830505,
+    "B2-32B + same evidence and rule": 55.932203389830505,
+    "B2-32B-CoT + same evidence and rule": 83.05084745762711,
+    "GROUND-ONTO V2, plain margin only (post-review)": 81.35593220338984
+   },
+   "tapizux": {
+    "GROUND-ONTO V2": 92.1875,
+    "B2-7B + same evidence and rule": 59.375,
+    "B2-32B + same evidence and rule": 93.75,
+    "B2-32B-CoT + same evidence and rule": 92.1875,
+    "GROUND-ONTO V2, plain margin only (post-review)": 93.75
+   },
+   "tatazux": {
+    "GROUND-ONTO V2": 86.79245283018868,
+    "B2-7B + same evidence and rule": 67.9245283018868,
+    "B2-32B + same evidence and rule": 66.0377358490566,
+    "B2-32B-CoT + same evidence and rule": 86.79245283018868,
+    "GROUND-ONTO V2, plain margin only (post-review)": 92.45283018867924
+   },
+   "vekuloq": {
+    "GROUND-ONTO V2": 95.34883720930233,
+    "B2-7B + same evidence and rule": 65.11627906976744,
+    "B2-32B + same evidence and rule": 93.02325581395348,
+    "B2-32B-CoT + same evidence and rule": 95.34883720930233,
+    "GROUND-ONTO V2, plain margin only (post-review)": 93.02325581395348
+   },
+   "vesamox": {
+    "GROUND-ONTO V2": 94.20289855072464,
+    "B2-7B + same evidence and rule": 55.072463768115945,
+    "B2-32B + same evidence and rule": 91.30434782608695,
+    "B2-32B-CoT + same evidence and rule": 94.20289855072464,
+    "GROUND-ONTO V2, plain margin only (post-review)": 94.20289855072464
+   },
+   "vesaneth": {
+    "GROUND-ONTO V2": 92.22222222222223,
+    "B2-7B + same evidence and rule": 40.0,
+    "B2-32B + same evidence and rule": 92.22222222222223,
+    "B2-32B-CoT + same evidence and rule": 92.22222222222223,
+    "GROUND-ONTO V2, plain margin only (post-review)": 93.33333333333333
+   },
+   "vezuneth": {
+    "GROUND-ONTO V2": 90.32258064516128,
+    "B2-7B + same evidence and rule": 69.35483870967742,
+    "B2-32B + same evidence and rule": 85.48387096774194,
+    "B2-32B-CoT + same evidence and rule": 90.32258064516128,
+    "GROUND-ONTO V2, plain margin only (post-review)": 90.32258064516128
+   },
+   "zupimoth": {
+    "GROUND-ONTO V2": 90.19607843137256,
+    "B2-7B + same evidence and rule": 88.23529411764706,
+    "B2-32B + same evidence and rule": 88.23529411764706,
+    "B2-32B-CoT + same evidence and rule": 90.19607843137256,
+    "GROUND-ONTO V2, plain margin only (post-review)": 86.27450980392157
+   },
+   "zusakuq": {
+    "GROUND-ONTO V2": 97.87234042553192,
+    "B2-7B + same evidence and rule": 95.74468085106383,
+    "B2-32B + same evidence and rule": 95.74468085106383,
+    "B2-32B-CoT + same evidence and rule": 95.74468085106383,
+    "GROUND-ONTO V2, plain margin only (post-review)": 97.87234042553192
+   },
+   "zuveveq": {
+    "GROUND-ONTO V2": 86.20689655172413,
+    "B2-7B + same evidence and rule": 62.06896551724138,
+    "B2-32B + same evidence and rule": 84.48275862068965,
+    "B2-32B-CoT + same evidence and rule": 84.48275862068965,
+    "GROUND-ONTO V2, plain margin only (post-review)": 84.48275862068965
+   },
+   "zuzumox": {
+    "GROUND-ONTO V2": 86.20689655172413,
+    "B2-7B + same evidence and rule": 62.06896551724138,
+    "B2-32B + same evidence and rule": 87.93103448275862,
+    "B2-32B-CoT + same evidence and rule": 86.20689655172413,
+    "GROUND-ONTO V2, plain margin only (post-review)": 86.20689655172413
+   }
+  },
+  "per_category_n": {
+   "kulosath": 111,
+   "kusaloth": 82,
+   "kutaneq": 71,
+   "kutasath": 83,
+   "losaveth": 50,
+   "losazuth": 54,
+   "loverix": 88,
+   "molomoq": 67,
+   "monesax": 65,
+   "moneveth": 56,
+   "morikuq": 81,
+   "moriveth": 81,
+   "mosamox": 66,
+   "nemoloth": 59,
+   "nemoveth": 78,
+   "nerimoth": 48,
+   "pinepiq": 54,
+   "pipineth": 53,
+   "pisakuq": 60,
+   "pisaloq": 68,
+   "riloveq": 67,
+   "ririloq": 59,
+   "risaneq": 185,
+   "ritaloth": 64,
+   "rivelox": 55,
+   "samotax": 47,
+   "sanesath": 53,
+   "savetath": 57,
+   "takutax": 72,
+   "tanesaq": 59,
+   "tapizux": 64,
+   "tatazux": 53,
+   "vekuloq": 43,
+   "vesamox": 69,
+   "vesaneth": 90,
+   "vezuneth": 62,
+   "zupimoth": 51,
+   "zusakuq": 47,
+   "zuveveq": 58,
+   "zuzumox": 58
+  },
+  "direct_cot_vl32b_meta": {
+   "n": 788,
+   "unparsed": 0,
+   "at_1024": 14,
+   "sec_per_q": 42.584857707321646,
+   "gen_tokens": 440.9225
+  },
+  "vl32b_subset": {
+   "B0 VL-32B": {
+    "n": 788,
+    "acc": 49.36548223350254,
+    "v2_same_subset": 93.2741116751269,
+    "delta_v2_minus": 43.90862944162436,
+    "ci_img": [
+     40.20221246829579,
+     47.57774124142411
+    ],
+    "ci_twoway": [
+     35.18723462395426,
+     51.989869792137505
+    ],
+    "p_twoway": 0.0001,
+    "discordant": [
+     370,
+     24
+    ]
+   },
+   "B1 VL-32B": {
+    "n": 788,
+    "acc": 77.15736040609137,
+    "v2_same_subset": 93.2741116751269,
+    "delta_v2_minus": 16.116751269035532,
+    "ci_img": [
+     12.781749080731025,
+     19.39163498098859
+    ],
+    "ci_twoway": [
+     9.113886600254663,
+     23.72886733201411
+    ],
+    "p_twoway": 0.0001,
+    "discordant": [
+     158,
+     31
+    ]
+   },
+   "B1-c VL-32B": {
+    "n": 788,
+    "acc": 86.16751269035532,
+    "v2_same_subset": 93.2741116751269,
+    "delta_v2_minus": 7.1065989847715745,
+    "ci_img": [
+     4.567772144768343,
+     9.64161118884629
+    ],
+    "ci_twoway": [
+     2.7027027027027026,
+     11.898623690148678
+    ],
+    "p_twoway": 0.0034,
+    "discordant": [
+     81,
+     25
+    ]
+   },
+   "Direct CoT VL-32B": {
+    "n": 788,
+    "acc": 82.36040609137056,
+    "v2_same_subset": 93.2741116751269,
+    "delta_v2_minus": 10.913705583756345,
+    "ci_img": [
+     7.901152063363485,
+     13.896457765667575
+    ],
+    "ci_twoway": [
+     5.378706018454927,
+     16.937794521257313
+    ],
+    "p_twoway": 0.0002,
+    "discordant": [
+     116,
+     30
+    ]
+   }
   },
   "methods": {
    "GROUND-ONTO V2": {
@@ -925,6 +1675,38 @@
     "discordant": [
      24,
      1
+    ]
+   },
+   "GROUND-ONTO V2, plain margin only (post-review)": {
+    "acc": 91.59226190476191,
+    "fpr": 8.482142857142858,
+    "fnr": 8.333333333333332,
+    "by_family": {
+     "T4": 90.06896551724138,
+     "T5": 91.3135593220339,
+     "T6": 94.12915851272015,
+     "T7": 92.11538461538461,
+     "T8": 90.8695652173913
+    },
+    "delta_v2_minus": 1.0416666666666665,
+    "ci_img": [
+     0.07462408523700424,
+     2.001483279546895
+    ],
+    "ci_twoway": [
+     -0.47256187949707523,
+     2.6820266074476176
+    ],
+    "ci90_twoway": [
+     -0.22659466606380718,
+     2.407830761589898
+    ],
+    "p_img": 0.0372,
+    "p_twoway": 0.1824,
+    "mcnemar": 0.019336848213766553,
+    "discordant": [
+     81,
+     53
     ]
    }
   },

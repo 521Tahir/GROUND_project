@@ -184,6 +184,16 @@ for bm, tag in (("Retail-CLOSED", "Retail"), ("Bool-V2", "BoolVTwo")):
         mac(f"h{tag}{nm}Correct", f"{cp[t_]['correct']}/{cp[t_]['n']}" if t_ in cp else None, "{}")
     mac(f"h{tag}DcAcc", g(R, "direct_cot_7b", "acc"), "{:.1f}"); mac(f"h{tag}DcN", g(R, "direct_cot_7b", "n"), "{:d}")
     for t_, nm in (("B2-7B", "Seven"), ("B2-32B", "Big"), ("B2-32B-CoT", "Cot")): mac(f"h{tag}{nm}Parsed", g(cp, t_, "parsed"), "{:d}"); mac(f"h{tag}DcVtwo", g(R, "direct_cot_7b", "v2_same_subset"), "{:.1f}")
+lines = ["\\begin{tabular}{llrrrll}\\toprule Benchmark & Method (VL-32B, fixed subset) & $n$ & Acc. & \\ontovv{} same Qs & $\\Delta$ [95\\% CI images] & 95\\% CI images$\\times$categories \\\\ \\midrule"]
+for bm, tag in (("Retail-CLOSED", "Retail"), ("Bool-V2", "BoolVTwo")):
+    VS = g(h, bm, "vl32b_subset") or {}
+    if not VS: lines.append(f"{bm} & \\multicolumn{{6}}{{l}}{{pending}} \\\\")
+    for m, nm in (("B0 VL-32B", "Bzero"), ("B1 VL-32B", "Bone"), ("B1-c VL-32B", "Bonec"), ("Direct CoT VL-32B", "Dc")):
+        r = VS.get(m, {})
+        if "acc" in r: lines.append(f"{bm} & {m} & {r['n']} & {f(r['acc'])} & {f(r['v2_same_subset'])} & {sg(r['delta_v2_minus'])} {ci(r['ci_img'])} & {ci(r['ci_twoway'])} \\\\")
+        mac(f"vl{tag}{nm}Acc", r.get("acc"), "{:.1f}"); mac(f"vl{tag}{nm}Vtwo", r.get("v2_same_subset"), "{:.1f}"); mac(f"vl{tag}{nm}D", r.get("delta_v2_minus"), "{:+.1f}")
+        c_ = r.get("ci_twoway"); mac(f"vl{tag}{nm}Lo", c_[0] if c_ else None, "{:+.1f}"); mac(f"vl{tag}{nm}Hi", c_[1] if c_ else None, "{:+.1f}")
+lines.append("\\bottomrule\\end{tabular}"); wtab("vl32b", lines)
 H3 = g(h, "Retail-CLOSED", "open_reading_H3") or {}
 lines = ["\\begin{tabular}{lrrrrl}\\toprule Method (Retail, OPEN reading) & Unjustified NO (\\%) & Open acc. & YES recall & YES precision & $\\Delta$NO vs \\ontovv{} [95\\% CI] \\\\ \\midrule"]
 if not H3: lines.append("\\multicolumn{6}{l}{pending} \\\\")

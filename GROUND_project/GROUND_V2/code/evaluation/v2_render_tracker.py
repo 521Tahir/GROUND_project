@@ -24,8 +24,8 @@ item("M1", "Limited technical novelty", "Compile-then-verify with max aggregatio
      "M3 analysis, certificates-at-scale, edit streams, CHiLS-style baseline",
      f"certificates verified {sum(r['verified'] for r in (ce or {}).values() if isinstance(r, dict))}/{sum(r['n'] for r in (ce or {}).values() if isinstance(r, dict))}; incremental = full on every edit of {len([b for b in (ed or {}) if 'summary' in ed[b]])} bases",
      "n/a (structural properties, proved and tested)", "paper §3, §5, §6, §14.5–14.6",
-     "RESOLVED" if ce and ed and ch and all("methods" in r for r in ch.values()) else "PARTIALLY RESOLVED",
-     "The components are individually known (Kleene/supervaluation, incremental reasoning, proof-carrying code); the novelty is their specification, proof and coupling to cached visual evidence. A reviewer may still judge this incremental.")
+     "PARTIALLY RESOLVED",
+     "Both independent reviewers judged the novelty limited: on flat definitions the decision equals CHiLS given the true hierarchy, and the semantics rarely changes an answer (exact differs from Kleene on a handful of questions). The validated contribution is the verified integration (semantics + certificates + versioning) and its Boolean/partial-definition behaviour; this is a scientific judgment we cannot settle by more experiments. The components are individually known (Kleene/supervaluation, incremental reasoning, proof-carrying code); the novelty is their specification, proof and coupling to cached visual evidence. A reviewer may still judge this incremental.")
 # M2
 import subprocess, re as _re
 _pt = subprocess.run(["python3", "-m", "pytest", "-q", V2 + "/code/tests"], capture_output=True, text=True); _m = _re.search(r"(\d+) passed", _pt.stdout); _f = _re.search(r"(\d+) failed", _pt.stdout)
@@ -64,8 +64,8 @@ item("M6", "Near-equivalence with strongest compiler", "On flat definitions a 32
      "code/evaluation/v2_heldout.py, v2_edits.py, scripts/vnext/oc_v2_edit_compile.py", "P3, P7, P10, P11", "V2Gr, V2Tr, V2Gb, V2Tb, V2E",
      f"H2 Retail TOST: {pre.get('H2_Retail_TOST')}; Holm p: {pre.get('holm_p')}" if pre else "pending",
      "TOST (90% two-way interval), Holm over H1–H3", "paper §10, §14",
-     "RESOLVED" if pre and all(g(ed, b_, "summary", "llm_calls_after_v0") is not None for b_ in ("o1", "o2", "WordNet")) else "PARTIALLY RESOLVED",
-     "Accuracy parity on flat definitions remains; the claimed value is semantic and operational, not accuracy.")
+     "PARTIALLY RESOLVED",
+     "Under the pre-registered tests, formula correctness vs the 32B-CoT compiler is significantly better on Bool-V2, but the ACCURACY difference is not significant (Holm p from heldout.json), and on Retail the two are identical by construction. Practical value is shown in correctness, certificates, change cost and invariance, not accuracy.")
 # M7
 a4 = g(m7, "test_leaf", "A4") or {}
 item("M7", "Weak positive-class calibration", f"Positive-class ECE {f1(g(m7, 'test_leaf', 'A4', 'all', 'ece_pos'), 2)} presented as a weakness of the evidence.", "Positive-class ECE = 1 − mean positive probability; it measures recall on small objects.",
@@ -85,7 +85,7 @@ item("M9", "Low ontology-level independence", "Few independent structures; renam
      "Bool-V2: 64 new concepts from o2/WordNet/COCO operands, five TEST templates never seen on DEV; Retail as a separate ontology; units separated; two-way image × category bootstrap.",
      "scripts/vnext/build_v2_heldout.py; code/evaluation/v2_heldout.py", "n/a", "V2Bb, V2Cb, V2Gb, V2Tb, V2Db",
      f"Bool-V2 TEST n={B.get('n_test')} over {B.get('n_categories_test')} concepts; V2 {f1(g(B, 'methods', 'GROUND-ONTO V2', 'acc'))}%" if B else "pending",
-     "two-way bootstrap", "paper §7, §14", "RESOLVED" if B.get("methods") else "PARTIALLY RESOLVED", "Still COCO-vocabulary operands; 40 TEST concepts.")
+     "two-way bootstrap", "paper §7, §14", "PARTIALLY RESOLVED", "One new generated Boolean population (40 TEST concepts, five held-out templates) and one external taxonomy; operands remain COCO-vocabulary and the templates are synthetic. Reviewers judged independence improved but still limited.")
 # M10
 item("M10", "Trained GROUND underperforms", "CHAIR, AMBER, GQA, MuSLR below baselines.", "Caption length/recall (CHAIR), ontology-inert benchmark (AMBER), task adaptation (GQA/MuSLR/MMMU).",
      "Diagnosis with controlled runs (G06, G07, R2VAL, E29, E35, E37, length control); no change met the no-regression bar; scope revised: GROUND MLLM is a supporting system; no GROUND component in any V2 confirmatory result.",
