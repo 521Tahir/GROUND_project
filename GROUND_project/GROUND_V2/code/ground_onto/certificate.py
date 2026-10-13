@@ -83,13 +83,28 @@ def _expand(tbox, V, q, stack=()):
     if "formula" in d:
         def ex(p):
             k = next(iter(p))
-            if k == "has": return _expand(tbox, V, p["has"], stack + (q,))
-            if k == "scene": return _expand(tbox, V, p["scene"], stack + (q,))
+            if k == "has":
+                if "formula" in tbox.get(p["has"], {}): raise ValueError("has() applied to a scene concept")
+                return _expand(tbox, V, p["has"], stack + (q,))
+            if k == "scene":
+                if p["scene"] in tbox and "formula" not in tbox[p["scene"]]: raise ValueError("scene() applied to an object concept")
+                return _expand(tbox, V, p["scene"], stack + (q,))
             if k == "not": return {"not": ex(p["not"])}
-            return {k: [ex(x) for x in p[k]]}
+            if k in ("and", "or"):
+                if not p[k]: raise ValueError("empty connective")
+                return {k: [ex(x) for x in p[k]]}
+            raise ValueError("unknown formula node")
         return ex(d["formula"])
-    rem = {x for r in d["rules"] if r["type"] == "remove" for x in r["of"]}; add = {x for r in d["rules"] if r["type"] == "add" for x in r["of"]}
-    if rem & add or any(r["type"] not in ("union", "add", "remove") for r in d["rules"]): raise ValueError("outside fragment")
+    rules = d.get("rules", [])
+    rem = {x for r in rules if r["type"] == "remove" for x in r["of"]}; add = {x for r in rules if r["type"] == "add" for x in r["of"]}
+    if any(r["type"] not in ("union", "add", "remove") for r in rules): raise ValueError("unsupported rule type")
+    if not any(r["type"] == "union" for r in rules): raise ValueError("no union axiom")
+    if rem & add: raise ValueError("edit both adds and removes a leaf")
+    if (rem | add) - set(V): raise ValueError("edit operand outside V")
+    for r in rules:
+        if r["type"] == "union":
+            for o in r["of"]:
+                if "formula" in tbox.get(o, {}): raise ValueError("object concept uses a scene concept")
     kids = [_expand(tbox, V, o, stack + (q,)) for r in d["rules"] if r["type"] == "union" for o in r["of"]]
     def prune(f):
         k = next(iter(f))
@@ -115,8 +130,15 @@ def verify(cert, tbox, V, dec, tau=None, scores=None):
     if cert["ontology_version"] != ontology_hash(tbox): return False
     if not all(_rec_consistent(r, scores) for r in cert.get("witness", []) + cert.get("known", [])): return False
     try: f = _expand(tbox, set(V), cert["concept"])
-    except ValueError: return cert["answer"] == "REJECTED"
+    except ValueError: return cert["answer"] == "REJECTED" and cert.get("compile_status") == "rejected"
     if cert["answer"] == "REJECTED": return False
+    def _has_missing(h):
+        k = next(iter(h))
+        if k == "missing": return True
+        if k == "leaf": return False
+        if k == "not": return _has_missing(h["not"])
+        return any(_has_missing(x) for x in h[k])
+    if cert.get("compile_status") != ("partial" if _has_missing(f) else "ok"): return False      # the certified compile status must match the raw definitions
     if cert["answer"] in ("YES", "NO"):
         for w in cert["witness"]:
             if dec.get(w["leaf"], U) != w["value"]: return False

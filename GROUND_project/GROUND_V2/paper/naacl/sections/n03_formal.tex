@@ -1,5 +1,5 @@
 \section{Guarantees}\label{sec:formal}
-Full statements and proofs are in \cref{app:proofs}. Each statement is checked by a randomised property test against an independent oracle; the 15 tests all pass. (U) marks unconditional statements and (C) statements conditional on the leaf decisions.
+Full statements and proofs are in \cref{app:proofs}. Each statement is checked by a randomised property test against an independent oracle; the \nTests{} tests all pass. (U) marks unconditional statements and (C) statements conditional on the leaf decisions.
 \begin{itemize}
 \item \textbf{Exact compilation (U).} For \textsc{ok} concepts, the compiled leaf set $L(Q)$ equals the entailed leaf set. For partial concepts it is a lower bound, and every input outside the language is \textsc{rejected} with a reason.
 \item \textbf{Conformance (C).} With complete and correct leaf decisions, the answer equals the gold answer. Every remaining error is therefore a perception error.
@@ -10,10 +10,10 @@ Full statements and proofs are in \cref{app:proofs}. Each statement is checked b
 \item \emph{Information (U):} refining $U$ decisions never flips a YES or a NO.
 \item \emph{Edits:} ontology edits are not monotone.
 \end{itemize}
-\item \textbf{UNKNOWN (U).} The answer is UNKNOWN exactly when two completions consistent with the observations disagree. A partial concept without a positive witness is never NO.
+\item \textbf{UNKNOWN (U).} The answer is UNKNOWN exactly when two completions consistent with the observations disagree. A partial concept without a positive witness is never NO. The implementation is exact up to 16 undetermined leaves in a non-unate formula and falls back to sound Kleene beyond that; the fallback never occurred on our TEST sets (\efFallbackBool{} and \efFallbackBoolV{}). Exact and Kleene values differed on only \efDiffBool{} and \efDiffBoolV{} questions.
 \item \textbf{Strong Kleene logic (U).} It is sound, and it is complete on unate formulas. It is incomplete in general: for $\mathrm{has}(a)\vee\neg\mathrm{has}(a)$ with $a$ undetermined it returns $U$, although every completion is true.
-\item \textbf{V1's rule as a special case (U).} Thresholding the Gödel min/max score at $t<\tfrac12$ equals banded Kleene with band $[t,1-t]$ accepting $T$ and $U$.
-\item \textbf{Sequential evaluation (U).} Short-circuit evaluation returns $\mathrm{val}$ exactly and visits at most $|L(Q)|$ leaves.
+\item \textbf{V1's rule inside the family (U).} Thresholding the Gödel min/max score at $t<\tfrac12$ equals banded \emph{strong-Kleene} evaluation with band $[t,1-t]$ accepting $T$ and $U$ (barring ties at $p=1-t$). This matches the exact value only on unate formulas, and the deployed V2 band is selected on DEV and need not be symmetric.
+\item \textbf{Sequential evaluation (U).} Short-circuit evaluation returns $\mathrm{val}$ exactly; evidence look-ups are bounded by the leaf occurrences in $f$ ($|L(Q)|$ for flat concepts).
 \item \textbf{Incremental compilation (U).} Recompiling the reverse-dependency closure equals full recompilation.
 \item \textbf{Certificates (U).} An accepted certificate is sound, and any change to a certified decision or definition makes verification fail.
 \end{itemize}

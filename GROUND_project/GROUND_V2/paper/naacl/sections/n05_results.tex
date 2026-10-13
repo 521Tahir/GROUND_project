@@ -9,14 +9,14 @@
 \caption{Retail under the open reading: a NO answer is never justified.}\label{tab:h3}\end{table}
 \paragraph{Boolean definitions (\cref{tab:boolv2,fig:confirm}).} \ontovv{} reaches \hBoolVTwoVtwoAcc\%.
 \begin{itemize}
-\item In-context answering lags far behind: B1-c, with the exact member list, reaches \hBoolVTwoBonecAcc\% (H1, Holm $p=\pHoneBool$).
+\item In-context answering lags far behind: B1-c, with the compiled definition, reaches \hBoolVTwoBonecAcc\% (H1, Holm $p=\pHoneBool$).
 \item Direct chain-of-thought reaches \hBoolVTwoDcAcc\%.
 \item Compilers must write a formula. Only \hBoolVTwoCotCorrect{} formulas from the 32B chain-of-thought compiler are exactly correct. With \ontovv{}'s evidence and semantics it reaches \hBoolVTwoCotAcc\%, and \ontovv{} leads by $\hBoolVTwoCotD$ points, two-way interval $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$ (H2, $p=\pHtwoBool$). The advantage is small but consistent.
 \end{itemize}
 
 \paragraph{An independently authored taxonomy (closed reading).} On Retail, \ontovv{} reaches \hRetailVtwoAcc\%, against \hRetailBonecAcc\% for B1-c.
 \begin{itemize}
-\item The B1-c lead of $\hRetailBonecD$ points holds when images are resampled ($p=\pHoneRetail$), but its interval includes zero once the \mRetailNCat{} categories are resampled too.
+\item \ontovv{}'s lead over B1-c, $\hRetailBonecD$ points, holds when images are resampled ($p=\pHoneRetail$), but its interval includes zero once the \mRetailNCat{} categories are resampled too.
 \item The 32B chain-of-thought compiler compiles every category exactly and gives identical answers, which is equivalence within the pre-stated $\pm1$ point (H2).
 \item A 32B compiler \emph{without} chain-of-thought is more accurate ($\hRetailBigD$). It compiles one category differently from the taxonomy's own definition, and we report this as a loss.
 \item CHiLS-style name expansion reaches \hRetailChNameAcc\%: product names do not tell a model which objects count.
@@ -45,7 +45,7 @@
 
 \subsection{Certificates, change and cost}
 \begin{itemize}
-\item \emph{Certificates.} All \ceAllN{} certificates produced on four benchmarks verify. A YES/NO certificate names \ceBoolWit{} of \ceBoolLeaves{} formula leaves on average.
+\item \emph{Certificates.} All \ceAllN{} certificates produced on four benchmarks verify. A YES/NO certificate names on average \ceBoolWit{} of \ceBoolLeaves{} formula leaves on o1-Bool and \ceBoolVWit{} of \ceBoolVLeaves{} on Bool-V2.
 \item \emph{Change.} Over $4\times30$ seeded edits, incremental recompilation equals full recompilation (\edAllEqual). An image needs at most \edMaxNew{} new leaf queries over a whole stream. The 32B chain-of-thought compiler needs \edOneLlmS\,s of generation on o1 and leaves at least one wrong category in \edOneLlmErrV{} of 31 versions.
 \item \emph{Cost (measured end to end).}
 \begin{itemize}

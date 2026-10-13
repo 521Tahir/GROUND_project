@@ -41,7 +41,7 @@ The same function produces primary accuracy, missing-evidence answers, sequentia
 
 \paragraph{Certificates.} Each certificate carries the ontology hash and the compile status. Its content depends on the answer:
 \begin{itemize}
-\item YES or NO: a greedily minimised set of leaf decisions $W$, each with its score and threshold, such that $\mathrm{val}(f,W)$ equals the answer;
+\item YES or NO: a greedily minimised set of leaf decisions $W$ (locally minimal whenever the exact value is computed without fallback), each with its score and threshold, such that $\mathrm{val}(f,W)$ equals the answer;
 \item UNKNOWN: two completions that disagree;
 \item REJECTED: the compiler's reason.
 \end{itemize}

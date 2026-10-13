@@ -11,15 +11,15 @@ We study how a multimodal system can follow such an ontology \emph{by constructi
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{A single decision semantics, with corrected proofs.} UNKNOWN is returned exactly when the evidence cannot decide the answer. V1's fuzzy Boolean rule is a special case.
+\item \textbf{A single decision semantics, with corrected proofs.} UNKNOWN is returned exactly when the evidence cannot decide the answer. V1's fuzzy Boolean rule is a banded strong-Kleene rule inside the same family.
 \item \textbf{Certificates and versioned ontologies} with evidence reuse.
-\item \textbf{A confirmatory evaluation, frozen before any output existed,} on fresh images. It uses an independently authored product taxonomy and new Boolean concepts built from held-out templates.
+\item \textbf{A confirmatory evaluation, frozen before any output was inspected,} on fresh images. It uses an independently authored product taxonomy and new Boolean concepts built from held-out templates.
 \item \textbf{Complete strong baselines.} We compare against direct multimodal chain-of-thought with no truncation, a CHiLS-style baseline, and 32B compilers given identical evidence.
 \end{itemize}
 
 \paragraph{Main findings.}
 \begin{itemize}
-\item \emph{Boolean definitions.} \ontovv{} reaches \hBoolVTwoVtwoAcc\%, against \hBoolVTwoBonecAcc\% for the exact member list in context and \hBoolVTwoCotAcc\% for a 32B chain-of-thought compiler.
+\item \emph{Boolean definitions.} \ontovv{} reaches \hBoolVTwoVtwoAcc\%, against \hBoolVTwoBonecAcc\% for the compiled definition in context and \hBoolVTwoCotAcc\% for a 32B chain-of-thought compiler.
 \item \emph{Flat taxonomy categories.} That compiler gives identical answers.
 \item \emph{Open reading.} Under the taxonomy's open reading, \ontovv{} never answers an unjustified NO.
 \end{itemize}

@@ -35,7 +35,7 @@ None of the confirmatory \ontovv{} results uses a trained \ours{} component.
 \begin{itemize}
 \item Banded leaf decisions followed by the exact supervaluation value.
 \item Strong Kleene logic is sound, and it is exact on unate formulas.
-\item V1's fuzzy Boolean rule is a special case: a symmetric band with UNKNOWN resolved as YES (\cref{prop:goedel}). It agrees with that special case on \mFuzzyKleeneEq{} historical questions.
+\item V1's fuzzy Boolean rule equals banded \emph{strong-Kleene} evaluation with a symmetric band and UNKNOWN resolved as YES (\cref{prop:goedel}); it therefore lies inside the family V2 selects from, and coincides with the exact value on unate formulas. The two agree on \mFuzzyKleeneEq{} historical questions.
 \item Eleven propositions are corrected to match the code, each checked by randomised property tests.
 \end{itemize}
 \item \textbf{Certified and versioned answers} (\cref{sec:certs,sec:edits_res}).
@@ -48,7 +48,7 @@ None of the confirmatory \ontovv{} results uses a trained \ours{} component.
 \begin{itemize}
 \item An independently authored product taxonomy (Google Product Taxonomy), mapped to COCO without any model.
 \item A new Boolean formula population whose TEST uses only templates never seen on DEV.
-\item Fresh images, with the protocol frozen before any output existed.
+\item Fresh images, with the protocol frozen before any output was inspected.
 \end{itemize}
 \item \textbf{Complete strong comparisons} (\cref{sec:strong}).
 \begin{itemize}
@@ -67,9 +67,9 @@ V1's diagnostic framework (\cref{sec:problem}) is kept unchanged: three error no
 \item The trained \ours{} MLLM does not outperform the strongest decoding-time baselines on CHAIR, AMBER, GQA or MuSLR (\cref{sec:mllm}).
 \end{itemize}
 The value of \ontovv{} lies in semantic guarantees, explicit UNKNOWN, certificates, invariance to names, and incremental change. We measure each of these directly, together with accuracy on Boolean, partial and adversarially named definitions (\cref{sec:confirm}).
-\paragraph{Main findings (confirmatory).} The analysis was frozen before any output existed.
+\paragraph{Main findings (confirmatory).} The analysis was frozen before any output was inspected.
 \begin{enumerate}
-\item \emph{Boolean definitions.} \ontovv{} reaches \hBoolVTwoVtwoAcc\%. In-context answering with the exact member list reaches \hBoolVTwoBonecAcc\%, direct chain-of-thought \hBoolVTwoDcAcc\% on its subset, and a 32B chain-of-thought compiler with the same evidence \hBoolVTwoCotAcc\%. That compiler writes an exactly correct formula for only \hBoolVTwoCotCorrect{} concepts.
+\item \emph{Boolean definitions.} \ontovv{} reaches \hBoolVTwoVtwoAcc\%. In-context answering with the compiled definition reaches \hBoolVTwoBonecAcc\%, direct chain-of-thought \hBoolVTwoDcAcc\% on its subset, and a 32B chain-of-thought compiler with the same evidence \hBoolVTwoCotAcc\%. That compiler writes an exactly correct formula for only \hBoolVTwoCotCorrect{} concepts.
 \item \emph{An independently authored product taxonomy (closed reading).} The same compiler compiles every category correctly and gives identical answers. \ontovv{}'s lead over in-context answering ($\hRetailBonecD$ points) does not survive resampling categories, and a 32B compiler without chain-of-thought is more accurate ($\hRetailBigD$).
 \item \emph{The taxonomy's open reading.} \ontovv{} never answers an unjustified NO, while every forced-binary method does so on \hOpenNoMin--\hOpenNoMax\% of questions.
 \end{enumerate}

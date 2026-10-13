@@ -73,7 +73,7 @@ This is the counterexample to V1's unconditional P4 (`test_P4_old_statement_coun
 - partial concepts;
 - Boolean formulas.
 
-The procedure short-circuits OR at the first T and AND at the first F; non-unate formulas whose Kleene value is U get the exact check of Def. 4. The number of leaves visited is at most `|L(Q)|`.
+The procedure short-circuits OR at the first T and AND at the first F; non-unate formulas whose Kleene value is U get the exact check of Def. 4. The number of evidence look-ups is at most the number of leaf occurrences in `f`. For a flat concept that is `|L(Q)|`; missing operands and repeated subformulas add occurrences. With memoised look-ups the bound is the number of distinct leaves of `f`. *(Corrected after review: the earlier bound `|L(Q)|` was false for those cases.)*
 
 *Proof.*
 - An absorbing value fixes the output of its connective (L2), so skipping the remaining operands cannot change the Kleene value.
@@ -129,7 +129,30 @@ After any sequence of set/delete edits, the incremental compiler's results and s
 ### P11 (U) Certificate soundness and tamper-evidence
 - **Soundness.** If `verify(cert, T, V, δ)` accepts a YES/NO certificate, then `val_T(Q, δ') = answer` for every decision store `δ'` that agrees with the certified witness decisions. An accepted UNKNOWN certificate exhibits two completions with different values.
 - **Tamper-evidence.** Changing a witness decision or the ontology (hash) makes verification fail (`test_certificates_sound_and_tamper_evident`).
-- *Proof.* Directly from Def. 4 and the verifier's re-evaluation on the raw definitions. □
+- **Consistency of the recorded evidence (added after review).** The verifier also checks three things:
+  - every recorded leaf decision follows from its recorded score and band;
+  - the recorded scores equal the evidence store, when one is given;
+  - the certified compile status equals the status implied by the raw definitions.
+
+  REJECTED certificates verify for every rejection reason of the compiler (`test_rejected_certificates_verify_for_every_reason`).
+- **Independence.** The verifier does not use the compiler. It shares the three-valued evaluator (`eval3`), which is tested separately against brute-force completion enumeration (P8 tests).
+- **Exactness bound.** `eval3` is exact for unate formulas and for at most 16 undetermined leaves. Beyond that it returns the sound Kleene value, so P7 and P8(d) hold *as implemented* only within that bound (the fallback count is in `exact_fallback.json`). Witness minimisation inherits the bound: a witness is always sound, and locally minimal whenever no fallback occurs.
+- *Proof.* Soundness follows directly from Def. 4 and the verifier's re-evaluation on the raw definitions. □
+
+### P12 (U) V1's fuzzy rule is a banded strong-Kleene rule
+**Statement.** Let `t < 1/2` and `fz(f, p)` be the Gödel min/max score with `¬p = 1 − p`. Assume no leaf probability equals `1 − t`. Then `fz(f, p) > t` iff the strong-Kleene value of `f` under the band `τ_lo = t`, `τ_hi = 1 − t` is T or U.
+
+*Proof.* By induction on `f`:
+- Leaf: `p > t` iff the decision is T or U.
+- Negation: `1 − p > t` iff `p < 1 − t` iff the decision is F or U (using `p ≠ 1 − t`), iff the negated literal is T or U.
+- Conjunction: `min > t` iff no conjunct is ≤ t, iff no conjunct is F, iff the Kleene AND is T or U.
+- Disjunction is symmetric. □
+
+**Scope (added after review).**
+- The equivalence is with banded *Kleene*, not with the exact value (Def. 4). They coincide on unate formulas (P8c) but not in general: for `has(a) ∧ ¬has(a)` with `a` undetermined, V1 accepts and the exact value is F.
+- At `p = 1 − t` the two rules can differ.
+- The deployed V2 band is chosen on DEV and need not be symmetric, so V1's rule lies inside V2's search family, not necessarily at V2's operating point.
+- Empirically, the two rules agree on 1,974/1,974 o1-Bool TEST questions (`m3_semantics.json`).
 
 ---
 **Not claimed anywhere:**

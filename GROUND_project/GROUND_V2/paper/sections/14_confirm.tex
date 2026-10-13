@@ -63,7 +63,7 @@ The Retail H1 result is the weakest. A second Retail-like taxonomy would be need
 \caption{Certificates produced for every TEST question and checked by the independent verifier. Witness: number of certified leaf decisions in a YES/NO certificate, against the number of leaves in the compiled formula. Tamper: (i) one certified leaf decision flipped in the decision store; (ii) the queried concept's definition altered. Both are detected by construction (decision check and ontology hash); the column confirms that the implementation does what \cref{prop:cert} states.}\label{tab:certs}\end{table*}
 Every certificate produced was accepted by the verifier, which re-derives the formula from the raw definitions without the compiler (\ceAllVer{} of \ceAllN{}).
 \begin{itemize}
-\item \emph{YES/NO certificates.} On o1-Bool a YES/NO certificate names \ceBoolWit{} leaf decisions on average, out of \ceBoolLeaves{} leaves in the formula. A reader therefore checks a handful of decisions, not the whole formula.
+\item \emph{YES/NO certificates.} A YES/NO certificate names on average \ceBoolWit{} of the formula's \ceBoolLeaves{} leaves on o1-Bool, and \ceBoolVWit{} of \ceBoolVLeaves{} on Bool-V2. A reader therefore checks a handful of decisions, not the whole formula.
 \item \emph{UNKNOWN certificates.} Every one exhibits two completions that disagree, so an UNKNOWN is never an unexplained abstention.
 \item \emph{Cost.} Producing and verifying a certificate takes \ceBoolMs{} ms in our unoptimised Python implementation.
 \end{itemize}

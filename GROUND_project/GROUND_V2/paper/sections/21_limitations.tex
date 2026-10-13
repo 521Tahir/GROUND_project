@@ -17,6 +17,8 @@
 \item \textbf{Accuracy is not where \onto{} wins on flat definitions.} A 32B chain-of-thought compiler with the same evidence is about as accurate on flat member-list definitions (\cref{sec:strong}).
 \item \textbf{Certificates certify entailment, not perception.} A certificate shows that an answer follows from a stated ontology version and stated leaf decisions. Wrong leaf decisions produce wrong but validly certified answers.
 \item \textbf{Calibration is per leaf.} Positive-class probabilities are low for small objects, which is a recall shortfall (\cref{sec:calib}). There is no concept-level or distribution-free guarantee.
+\item \textbf{The Retail mapping is conservative.} Exact name matching misses some taxonomy members that do have a COCO class (e.g.\ \emph{Televisions}$\rightarrow$tv). Under the closed reading the gold labels follow the mapped definitions, so evaluation remains consistent, but the closed categories are narrower than the taxonomy intends.
+\item \textbf{Retail equivalence is nearly by construction.} Once the 32B compiler reproduces the taxonomy's definitions exactly, it and \ontovv{} perform the same computation, so the H2 equivalence on Retail is a check, not evidence of an advantage.
 \item \textbf{Vocabulary and labels.}
 \begin{itemize}
 \item Evidence exists only for the 80 COCO or 866 LVIS leaves.
@@ -26,7 +28,14 @@
 \item \textbf{Evaluation history.}
 \begin{itemize}
 \item The historical TEST splits were examined during V1, and several V1 baselines were added afterwards.
-\item The confirmatory protocol was frozen before any fresh output existed. Three data or protocol corrections and one early aggregate exposure (a single edit-stream accuracy computed on partial evidence) are disclosed in the released protocol, and none of them led to an analysis change.
+\item The confirmatory protocol was frozen before any fresh output was inspected. The released protocol discloses every later event:
+\begin{itemize}
+\item three data or protocol corrections;
+\item one early aggregate exposure (a single edit-stream accuracy computed on partial evidence);
+\item a re-generated truncated baseline compile;
+\item a crash fix during the first run.
+\end{itemize}
+\item An independent review found that our first analysis tested H2 on Bool-V2 with an image-only bootstrap. The protocol specified a two-way bootstrap and a separate formula-correctness test. The image-only test favoured \ontovv{}, and every conclusion reported here uses the pre-registered tests.
 \item The direct-CoT truncation was found after \onto{}'s scores had been seen, and its fix only helped the baseline.
 \end{itemize}
 \item \textbf{Quantisation and subsets.}

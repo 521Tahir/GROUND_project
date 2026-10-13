@@ -232,3 +232,30 @@ def test_certificate_checks_score_against_band():
     bad = {**cert, "witness": [dict(w, score=0.5) for w in cert["witness"]]}          # score inside the band cannot justify T
     assert not verify(bad, tbox, V, dec)
     assert not verify(cert, tbox, V, dec, scores={**scores, "a": 0.95})              # recorded score differs from the evidence store
+
+
+def test_rejected_certificates_verify_for_every_reason():
+    """Added after review: the verifier must accept a REJECTED certificate for every rejection reason of the compiler, and must reject a
+    certificate whose compile status was altered."""
+    from ground_onto.certificate import make_certificate, verify
+    from ground_onto.compiler import Compiler
+    from ground_onto.semantics import T, F, U
+    V = ["a", "b", "c"]
+    cases = {
+        "cycle": {"x": {"rules": [{"type": "union", "of": ["y", "a"]}]}, "y": {"rules": [{"type": "union", "of": ["x"]}]}},
+        "contradictory edit": {"x": {"rules": [{"type": "union", "of": ["a"]}, {"type": "add", "of": ["b"]}, {"type": "remove", "of": ["b"]}]}},
+        "edit outside V": {"x": {"rules": [{"type": "union", "of": ["a"]}, {"type": "add", "of": ["zzz"]}]}},
+        "unknown rule": {"x": {"rules": [{"type": "union", "of": ["a"]}, {"type": "attribute", "of": ["red"]}]}},
+        "no union": {"x": {"rules": [{"type": "add", "of": ["a"]}]}},
+        "depends on rejected": {"x": {"rules": [{"type": "union", "of": ["y"]}]}, "y": {"rules": [{"type": "add", "of": ["a"]}]}},
+        "has(scene)": {"s": {"formula": {"has": "a"}}, "x": {"formula": {"has": "s"}}},
+        "empty connective": {"x": {"formula": {"and": []}}},
+    }
+    dec = {c: F for c in V}
+    for name, tbox in cases.items():
+        C = Compiler(tbox, V); cert = make_certificate(C, "x", dec)
+        assert cert["answer"] == "REJECTED", name
+        assert verify(cert, tbox, V, dec), name
+    tbox = {"x": {"rules": [{"type": "union", "of": ["a", "ext"]}]}}; C = Compiler(tbox, V); cert = make_certificate(C, "x", {**dec, "a": T})
+    assert cert["compile_status"] == "partial" and verify(cert, tbox, V, {**dec, "a": T})
+    assert not verify({**cert, "compile_status": "ok"}, tbox, V, {**dec, "a": T})

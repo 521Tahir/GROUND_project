@@ -94,7 +94,7 @@ Every certificate carries the ontology hash. `verify()` re-derives the formula f
 ## Changelog
 
 - **2.0 (2026-10-13).** First V2 specification. Relative to V1:
-  - Boolean rule replaced by banded leaf decisions + exact value (P12 shows that V1's rule is a special case);
+  - Boolean rule replaced by banded leaf decisions + exact value (P12: V1's rule is banded strong-Kleene with a symmetric band; it equals the exact value on unate formulas);
   - strict `> τ_hi` threshold everywhere;
   - compiler statuses with reasons;
   - partial concepts;

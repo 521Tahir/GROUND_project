@@ -1,6 +1,6 @@
 """Generates every V2 LaTeX table (paper/tables/v2/*.tex) and the macro file paper/v2_numbers.tex from GROUND_V2/results/TABLE_DATA/*.json
 (and COST_MEASURED.json). A missing source renders as TBD. Never edit the outputs by hand."""
-import json, os, math
+import json, os, math, sys
 V2 = "/home/tahirahmad/GROUND_project/GROUND_V2"; TD = V2 + "/results/TABLE_DATA"; TB = V2 + "/paper/tables/v2"; os.makedirs(TB, exist_ok=True)
 COSTP = "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/ontocontrol/v2/COST_MEASURED.json"
 def J(n):
@@ -141,7 +141,8 @@ for bm in ("o1", "o2", "WordNet", "OpenImages", "o1-misleading", "o2-misleading"
                  f"{sg(M[best]['delta_ground_minus'])} {ci(M[best]['ci'])} \\\\")
 lines.append("\\bottomrule\\end{tabular}"); wtab("chils", lines)
 if ch and all("methods" in r for r in ch.values()):
-    dd = [r["methods"]["CHiLS-name"]["delta_ground_minus"] for r in ch.values()]; mac("chNameDeltaMin", min(dd), "{:.1f}"); mac("chNameDeltaMax", max(dd), "{:.1f}")
+    dd = [ch[b_]["methods"]["CHiLS-name"]["delta_ground_minus"] for b_ in ("o1", "o2", "o1-misleading", "o2-misleading")]; mac("chNameDeltaMin", min(dd), "{:.1f}"); mac("chNameDeltaMax", max(dd), "{:.1f}")   # generated ontologies only
+    da = [r["methods"]["CHiLS-name"]["delta_ground_minus"] for r in ch.values()]; mac("chNameDeltaAllMin", min(da), "{:.1f}"); mac("chNameDeltaAllMax", max(da), "{:.1f}")
     dr = [r["methods"]["CHiLS-hier+rw"]["delta_ground_minus"] for r in ch.values()]; mac("chRwDeltaMin", min(dr), "{:.1f}"); mac("chRwDeltaMax", max(dr), "{:.1f}")
     ex = [r["name_only_exact_sets"] for r in ch.values()]; mac("chExactOne", ch["o1"]["name_only_exact_sets"], "{}"); mac("chExactMisOne", ch["o1-misleading"]["name_only_exact_sets"], "{}")
 else:
@@ -201,6 +202,14 @@ to = pre.get("H2_Retail_TOST") or {}
 mac("tostLo", (to.get("ci90_twoway") or [None])[0], "{:+.2f}"); mac("tostHi", (to.get("ci90_twoway") or [None, None])[1], "{:+.2f}")
 mac("tostEq", None if not to else ("equivalent" if to["equivalent"] else "not equivalent"), "{}"); mac("tostD", to.get("delta"), "{:+.2f}")
 
+# ---------------- property tests (count from an actual pytest run) ----------------
+import subprocess as _sp, re as _re2
+_pt = _sp.run([sys.executable, "-m", "pytest", "-q", V2 + "/code/tests"], capture_output=True, text=True); _mt = _re2.search(r"(\d+) passed", _pt.stdout)
+mac("nTests", int(_mt.group(1)) if (_mt and _pt.returncode == 0) else None, "{:d}")
+# ---------------- exact vs Kleene ----------------
+ef = J("exact_fallback") or {}
+mac("efFallbackBool", g(ef, "o1-Bool", "fallback_to_kleene"), "{:d}"); mac("efFallbackBoolV", g(ef, "Bool-V2", "fallback_to_kleene"), "{:d}")
+mac("efDiffBool", g(ef, "o1-Bool", "exact_differs_from_kleene"), "{:d}"); mac("efDiffBoolV", g(ef, "Bool-V2", "exact_differs_from_kleene"), "{:d}")
 # ---------------- certificates ----------------
 ce = J("certificates") or {}
 lines = ["\\begin{tabular}{lrrrrrrr}\\toprule Benchmark & Questions & Verified & YES/NO/UNK & Witness (mean, max) & Formula leaves & UNK with 2 completions & Tamper detected \\\\ \\midrule"]
@@ -212,6 +221,8 @@ lines.append("\\bottomrule\\end{tabular}"); wtab("certificates", lines)
 cb = ce.get("o1-Bool (historical)", {}) if isinstance(ce.get("o1-Bool (historical)"), dict) else {}
 mac("ceBoolN", cb.get("n"), "{:,}"); mac("ceBoolVer", cb.get("verified"), "{:,}"); mac("ceBoolWit", cb.get("mean_witness"), "{:.1f}"); mac("ceBoolLeaves", cb.get("mean_formula_leaves"), "{:.1f}")
 mac("ceBoolMs", cb.get("ms_per_cert_mean"), "{:.0f}")
+cv2 = ce.get("Bool-V2", {}) if isinstance(ce.get("Bool-V2"), dict) else {}
+mac("ceBoolVWit", cv2.get("mean_witness"), "{:.1f}"); mac("ceBoolVLeaves", cv2.get("mean_formula_leaves"), "{:.1f}")
 allc = [r for r in ce.values() if isinstance(r, dict)]
 mac("ceAllN", sum(r["n"] for r in allc) if allc else None, "{:,}"); mac("ceAllVer", sum(r["verified"] for r in allc) if allc else None, "{:,}")
 

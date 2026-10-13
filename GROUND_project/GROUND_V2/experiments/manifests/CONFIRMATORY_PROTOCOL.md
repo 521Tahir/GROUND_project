@@ -49,3 +49,14 @@
   - The first runs entered the *image-clustered* p-value for H2 on Bool-V2 into the Holm family. The protocol specifies a **two-way (image × category) bootstrap** for accuracy, and a separate **category-level bootstrap for formula correctness**. The image-only p favoured GROUND-ONTO V2.
   - `v2_heldout.py` now computes both pre-registered H2 Bool-V2 tests exactly as written, and the Holm family contains them. All reported H2 conclusions use the corrected tests; the earlier image-only p is not used.
   - Also added after review, as a *reference* (not a hypothesis): forced-binary methods with NO read as UNKNOWN under the open reading, to show that H3 holds by construction for any rule that never answers NO.
+- **Corrections to earlier errata (2026-10-13, prompted by independent review).**
+  - *"No file under `ontocontrol/v2/` contained predictions"* (LVIS-overlap erratum) is inaccurate. The fresh evidence jobs V2L and V2W had started writing leaf scores minutes earlier. The accurate statement: no model output had been *inspected*, and no baseline or comparison existed.
+  - *"Nothing in `v2_heldout.py` … was changed after this point"* (first-exposure note) is inaccurate. Later changes were:
+    - the overlay of the re-generated truncated 32B-CoT Bool-V2 compile (helps the baseline);
+    - the `re` import crash fix;
+    - a corrected truncation flag;
+    - the corrected H2 tests;
+    - post-review reference rows (H3 "NO read as UNKNOWN") and VL-32B subset baselines (clearly labelled as not pre-registered).
+
+    Each change is logged and committed.
+  - The phrase "frozen before any output existed" in the manuscript is replaced by "frozen before any output was inspected".

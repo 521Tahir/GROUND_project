@@ -47,13 +47,13 @@ This is the supervaluation reading \citep{vanfraassen1966}.
 \end{itemize}
 \paragraph{One rule everywhere.} Primary accuracy, missing-evidence experiments, sequential evaluation and certificates all use this single rule.
 
-\paragraph{Relation to V1.} For a flat concept with complete evidence and $\tau_{lo}=\tau_{hi}=\tau$, the rule is exactly V1's $\ind[\max_{c\in L(Q)}p(c)>\tau]$. For Boolean concepts, V1 thresholded a min/max score. \Cref{prop:goedel} shows that this score is a special case of the banded rule: the symmetric band $[t,1-t]$ with UNKNOWN resolved as YES.
+\paragraph{Relation to V1.} For a flat concept with complete evidence and $\tau_{lo}=\tau_{hi}=\tau$, the rule is exactly V1's $\ind[\max_{c\in L(Q)}p(c)>\tau]$. For Boolean concepts, V1 thresholded a min/max score. \Cref{prop:goedel} shows that thresholding this score equals banded strong-Kleene evaluation with the symmetric band $[t,1-t]$ and UNKNOWN resolved as YES. This coincides with the exact value on unate formulas but not on non-unate ones.
 
 \subsection{Certificates}\label{sec:certs}
 Every answer carries the following information:
 \begin{itemize}
 \item the ontology version (a hash of the definitions), the compile status and the answer;
-\item for YES/NO, a minimal set $W$ of leaf decisions, each with its score, source and threshold, such that $\mathrm{val}(f,W)$ equals the answer whatever the other leaves are;
+\item for YES/NO, a greedily minimised set $W$ of leaf decisions (locally minimal whenever the exact value is computed without fallback), each with its score, source and threshold, such that $\mathrm{val}(f,W)$ equals the answer whatever the other leaves are;
 \item for UNKNOWN, the undetermined leaves and missing operands, together with two completions that make $f$ true and false respectively;
 \item for REJECTED, the compiler's reason.
 \end{itemize}

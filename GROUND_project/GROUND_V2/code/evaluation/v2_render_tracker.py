@@ -37,7 +37,7 @@ item("M2", "Incorrect mathematical propositions", "P1 ignored invalid input; P4 
 # M3
 b = g(m3, "o1-Bool") or {}
 item("M3", "Inconsistent Boolean semantics", "Fuzzy min/max for accuracy, crisp Kleene for missing evidence.", "Two rules introduced at different times.",
-     "One rule: banded leaf decisions + exact value everywhere; P12 shows V1's fuzzy rule is the symmetric-band special case.", "code/ground_onto/decide.py; code/evaluation/v2_m3_semantics.py",
+     "One rule: banded leaf decisions + exact value everywhere; P12: V1's fuzzy rule is banded strong-Kleene with a symmetric band (equal to the exact value on unate formulas).", "code/ground_onto/decide.py; code/evaluation/v2_m3_semantics.py",
      "P8, P12", "M3 (o1-Bool historical)", f"fuzzy {f1(g(b, 'fuzzy', 'acc'), 2)} / crisp {f1(g(b, 'crisp', 'acc'), 2)} / V2 banded {f1(g(b, 'v2_banded', 'acc'), 2)} (determinate {f1(g(b, 'v2_banded', 'coverage_determinate'))}% at {f1(g(b, 'v2_banded', 'acc_determinate'), 2)}%); fuzzy = banded Kleene on {g(b, 'fuzzy_equals_kleene_band_accept_TU')}; sequential = exhaustive on {g(b, 'sequential_equals_exhaustive')}",
      "historical TEST, descriptive", "paper §12", "RESOLVED" if m3 else "PARTIALLY RESOLVED",
      "The unified rule is slightly below V1's fuzzy rule in forced accuracy on o1-Bool (reported as a loss).")
