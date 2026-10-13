@@ -52,7 +52,7 @@ Then for all decisions `δ`, `val_{π(T)}(π(Q), δ) = val_T(Q, δ)`, and status
 **Proof.** The compiler only uses the definition graph, and `π` is a graph isomorphism fixing `V`. External names are not renamed. □
 
 ### P4 Monotonicity — three distinct statements (replaces V1 P4)
-**(a) (U) Truth-monotonicity of the max rule under complete evidence.** For a flat concept with complete evidence, increasing a leaf probability can only change NO to YES.
+**(a) (U) Truth-monotonicity of the max rule under complete evidence.** For a flat concept with complete evidence, increasing a leaf probability can only move the answer upward in NO < UNKNOWN < YES (with a band it can turn NO into UNKNOWN; with τ_lo = τ_hi only NO → YES). Original wording: increasing a leaf probability can only change NO to YES.
 *Proof.* `max` is non-decreasing. □
 It is **false** for scene concepts with negation: `¬has(l1)` turns YES into NO when `p(l1)` rises (`test_P4_old_statement_counterexample`).
 

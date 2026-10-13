@@ -23,7 +23,7 @@ Here the correct answer is fixed by a user-supplied ontology. What the model kno
 \begin{itemize}
 \item one exact three-valued decision semantics that covers flat, Boolean, partial and missing-evidence cases;
 \item a validating compiler with explicit statuses;
-\item answer certificates checked by an independent verifier;
+\item answer certificates checked by a verifier that works from the raw definitions without the compiler;
 \item incremental recompilation across ontology versions, with cached evidence reused.
 \end{itemize}
 \end{itemize}
@@ -35,13 +35,13 @@ None of the confirmatory \ontovv{} results uses a trained \ours{} component.
 \begin{itemize}
 \item Banded leaf decisions followed by the exact supervaluation value.
 \item Strong Kleene logic is sound, and it is exact on unate formulas.
-\item V1's fuzzy Boolean rule equals banded \emph{strong-Kleene} evaluation with a symmetric band and UNKNOWN resolved as YES (\cref{prop:goedel}); it therefore lies inside the family V2 selects from, and coincides with the exact value on unate formulas. The two agree on \mFuzzyKleeneEq{} historical questions.
+\item V1's fuzzy Boolean rule equals banded \emph{strong-Kleene} evaluation with a symmetric band and UNKNOWN resolved as YES (\cref{prop:goedel}); its band is one point of V2's search grid, but V2 evaluates with the exact value, so the two coincide only on unate formulas. V1's rule and banded strong-Kleene evaluation agree on \mFuzzyKleeneEq{} historical questions.
 \item Eleven propositions are corrected to match the code, each checked by randomised property tests.
 \end{itemize}
 \item \textbf{Certified and versioned answers} (\cref{sec:certs,sec:edits_res}).
 \begin{itemize}
 \item Each answer carries a certificate: a minimal witness for YES or NO, and two disagreeing completions for UNKNOWN.
-\item An independent verifier re-derives the answer from the raw definitions.
+\item A verifier re-derives the answer from the raw definitions without the compiler (it shares only the evaluator, which is tested separately).
 \item Incremental recompilation is proved equal to full recompilation. Cached evidence remains valid across ontology versions, which we measure on edit streams over four ontologies.
 \end{itemize}
 \item \textbf{An independent, confirmatory evaluation} (\cref{sec:bench,sec:confirm}).
@@ -52,7 +52,7 @@ None of the confirmatory \ontovv{} results uses a trained \ours{} component.
 \end{itemize}
 \item \textbf{Complete strong comparisons} (\cref{sec:strong}).
 \begin{itemize}
-\item Direct multimodal chain-of-thought with a 32B MLLM, now with no truncated outputs.
+\item Direct multimodal chain-of-thought with a 32B MLLM; every output truncated at the token budget was re-generated with a larger budget, and none remains truncated.
 \item A CHiLS-style hierarchical label-set baseline on identical evidence.
 \item 32B compilers with chain-of-thought on identical evidence.
 \item A component-replacement analysis that separates perception, compilation, calibration and abstention.
@@ -71,5 +71,5 @@ The value of \ontovv{} lies in semantic guarantees, explicit UNKNOWN, certificat
 \begin{enumerate}
 \item \emph{Boolean definitions.} \ontovv{} reaches \hBoolVTwoVtwoAcc\%. In-context answering with the compiled definition reaches \hBoolVTwoBonecAcc\%, direct chain-of-thought \hBoolVTwoDcAcc\% on its subset, and a 32B chain-of-thought compiler with the same evidence \hBoolVTwoCotAcc\%. That compiler's formula is correct for only \hFormCot{} TEST concepts (\ontovv{}: \hFormVtwo{}, pre-registered test $p=\pHtwoBoolForm$), but the accuracy difference to it is not significant under the pre-registered two-way test (Holm $p=\pHtwoBool$).
 \item \emph{An independently authored product taxonomy (closed reading).} The same compiler compiles every category correctly and gives identical answers. \ontovv{}'s lead over in-context answering ($\hRetailBonecD$ points) is not significant after Holm correction ($p=\pHoneRetail$), and a 32B compiler without chain-of-thought is more accurate ($\hRetailBigD$).
-\item \emph{The taxonomy's open reading.} \ontovv{} never answers an unjustified NO, while every forced-binary method does so on \hOpenNoMin--\hOpenNoMax\% of questions. This holds by construction for any rule that never answers NO, and we report it as a verified property, not as a learned advantage.
+\item \emph{The taxonomy's open reading.} \ontovv{} never answers an unjustified NO, while every forced-binary method does so on \hOpenNoMin--\hOpenNoMax\% of questions. This holds by construction for any rule that never answers NO, and we report it as a verified property, not as a learned advantage. On the same questions, \ontovv{}'s own forced answers with NO read as UNKNOWN even reach a higher open-reading accuracy (\hOpenCotUnkAcc\% against \hOpenVtwoAcc\%), because the open mode leaves undetermined leaves UNKNOWN instead of resolving them as YES.
 \end{enumerate}

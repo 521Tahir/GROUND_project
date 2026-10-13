@@ -34,7 +34,7 @@
 \item \emph{Without the detector and calibrator.} \ontovv{} on the plain margin alone still reaches \hBoolVTwoPlainAcc\% on Bool-V2, against \hBoolVTwoBonecAcc\% for B1-c.
 \item \emph{Abstention at matched coverage.} Confidence-abstaining B1-c reaches \hBoolVTwoSelBonec\%, against \hBoolVTwoSelVtwo\% for \ontovv{} (Bool-V2). On Retail they are essentially equal (\hRetailSelBonec\% vs.\ \hRetailSelVtwo\%).
 \item \emph{A 4.5$\times$ larger MLLM.} On Bool-V2, VL-32B with the compiled definition in context reaches \vlBoolVTwoBonecAcc\% against \vlBoolVTwoBonecVtwo\% for \ontovv{} (two-way $[\vlBoolVTwoBonecLo,\vlBoolVTwoBonecHi]$), and with direct chain-of-thought \vlBoolVTwoDcAcc\%. On Retail it ties (\vlRetailBonecAcc\% vs.\ \vlRetailBonecVtwo\%).
-\item \emph{The 32B compiler on Retail.} Its advantage is spread over \hRetailBigBetterCats{} of the 25 categories. This points to its separately selected band, not to its one deviating compile.
+\item \emph{The 32B compiler on Retail.} Its advantage is spread over \hRetailBigBetterCats{} of the 25 categories. This is consistent with its separately selected band (not recorded, so this is an interpretation) rather than its one deviating compile.
 \end{itemize}
 \subsection{Strong baselines and names (historical)}
 \begin{itemize}
@@ -53,7 +53,7 @@
 \subsection{Certificates, change and cost}
 \begin{itemize}
 \item \emph{Certificates.} All \ceAllN{} certificates produced on four benchmarks verify. A YES/NO certificate names on average \ceBoolWit{} of \ceBoolLeaves{} formula leaves on o1-Bool and \ceBoolVWit{} of \ceBoolVLeaves{} on Bool-V2.
-\item \emph{Change.} Over $4\times30$ seeded edits, incremental recompilation equals full recompilation (\edAllEqual). An image needs at most \edMaxNew{} new leaf queries over a whole stream. The 32B chain-of-thought compiler needs \edOneLlmS\,s of generation on o1 and leaves at least one wrong category in \edOneLlmErrV{} of 31 versions.
+\item \emph{Change.} Over $4\times30$ seeded edits, incremental recompilation equals full recompilation after every edit. An image needs at most \edMaxNew{} new leaf queries over a whole stream. The 32B chain-of-thought compiler needs \edOneLlmS\,s of generation on o1 and leaves at least one wrong category in \edOneLlmErrV{} of 31 versions.
 \item \emph{Cost (measured end to end).}
 \begin{itemize}
 \item For one ontology, in-context answering is cheaper: \kWoneBonec\,s against \kWoneOnto\,s per image for one question.

@@ -119,7 +119,8 @@ def _rec_consistent(r, scores):
     """A recorded leaf decision must follow from its recorded score and threshold (when both are recorded), and the recorded score must
     equal the evidence store's score (when one is given)."""
     s, thr = r.get("score"), r.get("threshold")
-    if scores is not None and s is not None and r["leaf"] in scores and abs(scores[r["leaf"]] - s) > 1e-12: return False
+    if scores is not None and r["leaf"] in scores:      # with an evidence store, every certified decision must carry its score and threshold
+        if s is None or thr is None or abs(scores[r["leaf"]] - s) > 1e-12: return False
     if s is None or thr is None: return True
     if isinstance(thr, (list, tuple)): lo, hi = thr; want = T if s > hi else F if s <= lo else U
     else: want = T if s > thr else F

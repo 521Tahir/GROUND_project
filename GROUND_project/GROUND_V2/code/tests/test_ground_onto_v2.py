@@ -232,6 +232,8 @@ def test_certificate_checks_score_against_band():
     bad = {**cert, "witness": [dict(w, score=0.5) for w in cert["witness"]]}          # score inside the band cannot justify T
     assert not verify(bad, tbox, V, dec)
     assert not verify(cert, tbox, V, dec, scores={**scores, "a": 0.95})              # recorded score differs from the evidence store
+    stripped = {**cert, "witness": [{k: v for k, v in w.items() if k not in ("score", "threshold")} for w in cert["witness"]]}
+    assert not verify(stripped, tbox, V, dec, scores=scores)                         # score/threshold fields deleted
 
 
 def test_rejected_certificates_verify_for_every_reason():

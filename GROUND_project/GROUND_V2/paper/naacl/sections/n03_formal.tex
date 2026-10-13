@@ -6,14 +6,14 @@ Full statements and proofs are in \cref{app:proofs}. Each statement is checked b
 \item \textbf{Renaming invariance (U).} A bijection on user names changes no answer, compile status or missing set.
 \item \textbf{Monotonicity: three separate statements.} These replace V1's statement, whose clause on adding a member fails once evidence can be missing.
 \begin{itemize}
-\item \emph{Flat concepts (U):} raising a leaf probability can only turn NO into YES.
+\item \emph{Flat concepts (U):} raising a leaf probability can only move the answer upward in the order NO $<$ UNKNOWN $<$ YES.
 \item \emph{Information (U):} refining $U$ decisions never flips a YES or a NO.
 \item \emph{Edits:} ontology edits are not monotone.
 \end{itemize}
 \item \textbf{UNKNOWN (U).} The answer is UNKNOWN exactly when two completions consistent with the observations disagree. A partial concept without a positive witness is never NO. The implementation is exact up to 16 undetermined leaves in a non-unate formula and falls back to sound Kleene beyond that; the fallback never occurred on our TEST sets (\efFallbackBool{} and \efFallbackBoolV{}). Exact and Kleene values differed on only \efDiffBool{} and \efDiffBoolV{} questions.
 \item \textbf{Strong Kleene logic (U).} It is sound, and it is complete on unate formulas. It is incomplete in general: for $\mathrm{has}(a)\vee\neg\mathrm{has}(a)$ with $a$ undetermined it returns $U$, although every completion is true.
-\item \textbf{V1's rule inside the family (U).} Thresholding the Gödel min/max score at $t<\tfrac12$ equals banded \emph{strong-Kleene} evaluation with band $[t,1-t]$ accepting $T$ and $U$ (barring ties at $p=1-t$). This matches the exact value only on unate formulas, and the deployed V2 band is selected on DEV and need not be symmetric.
-\item \textbf{Sequential evaluation (U).} Short-circuit evaluation returns $\mathrm{val}$ exactly; evidence look-ups are bounded by the leaf occurrences in $f$ ($|L(Q)|$ for flat concepts).
+\item \textbf{V1's rule as banded Kleene (U).} Thresholding the Gödel min/max score at $t<\tfrac12$ equals banded \emph{strong-Kleene} evaluation with band $[t,1-t]$ accepting $T$ and $U$ (barring ties at $p=1-t$). This matches the exact value only on unate formulas, and the deployed V2 band is selected on DEV and need not be symmetric.
+\item \textbf{Sequential evaluation (U).} Short-circuit evaluation returns $\mathrm{val}$ exactly; evidence look-ups are bounded by the leaf occurrences in $f$ ($|L(Q)|$ for flat \textsc{ok} concepts; missing operands and repeated subformulas add occurrences).
 \item \textbf{Incremental compilation (U).} Recompiling the reverse-dependency closure equals full recompilation.
 \item \textbf{Certificates (U).} An accepted certificate is sound, and any change to a certified decision or definition makes verification fail.
 \end{itemize}

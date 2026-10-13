@@ -41,7 +41,7 @@ The remaining rows are ablations of \onto{}:
 \paragraph{Fairness.}
 \begin{itemize}
 \item B1 and B1-c receive oracle information.
-\item Every thresholded method gets its own DEV threshold, and every banded method its own DEV band and UNKNOWN policy. Direct CoT has none.
+\item Every thresholded method gets its own DEV threshold, and every banded method its own DEV band and UNKNOWN policy. Band grid: $\tau_{lo}$ ranges over 25 quantiles of the DEV leaf probabilities; $\tau_{hi}$ ranges over $\{0.5,0.6,0.7,0.8,0.9,0.95,1-\tau_{lo}\}$, so it is never below 0.5 unless $\tau_{lo}>0.5$. The grid was fixed in the protocol and not tuned. Direct CoT has none.
 \item Direct CoT and VL-32B are evaluated on an 800-question TEST subset per historical benchmark, fixed in advance by a seed string in the code and identical for every method compared on it.
 \item All generation is greedy.
 \item Direct CoT now has a 1{,}024-token budget everywhere. In V1, 281 of 800 (o1) and 265 of 800 (o1-misleading) VL-32B outputs were truncated at 320 tokens and scored wrong. They were re-generated, which under greedy decoding equals a full re-run, and no output remains truncated (\cref{sec:strong}).

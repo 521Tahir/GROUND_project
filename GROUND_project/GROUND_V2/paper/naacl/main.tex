@@ -50,24 +50,32 @@
 \appendix
 \input{sections/a_proofs}
 \section{Additional results}\label{app:more}
-\subsection{Retail and the open reading}\label{sec:boolinc}
-\begin{table*}[H]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/confirm_retail}}\caption{Retail-CLOSED, fresh TEST.}\end{table*}
-\begin{table*}[H]\centering\small\resizebox{0.85\textwidth}{!}{\input{../tables/v2/h3_open}}\caption{Retail, open reading.}\end{table*}
-\subsection{VL-32B on the confirmatory benchmarks}
-\begin{table*}[H]\centering\small\resizebox{0.95\textwidth}{!}{\input{../tables/v2/vl32b}}\caption{Qwen2.5-VL-32B baselines on fixed confirmatory subsets (post-review).}\end{table*}
-\subsection{Completed direct-CoT audit and CHiLS-style baseline}\label{sec:strong}
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/m4_directcot}}\caption{Direct CoT completion audit (historical 800-question subsets).}\end{table*}
-\begin{table*}[H]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/chils}}\caption{CHiLS-style baseline, historical benchmarks.}\end{table*}
-\subsection{Component replacement, certificates, edits, cost, calibration}\label{sec:calib}
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/ablation}}\caption{Component replacement (historical TEST).}\end{table*}
-\begin{table*}[H]\centering\small\resizebox{0.95\textwidth}{!}{\input{../tables/v2/certificates}}\caption{Certificates at scale.}\end{table*}
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/edits}}\caption{Edit streams.}\end{table*}
-\begin{table}[H]\centering\small\resizebox{\columnwidth}{!}{\input{../tables/v2/cost_measured}}\caption{Measured cost per image.}\end{table}
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/calibration}}\caption{Leaf calibration.}\end{table*}
-\subsection{The trained \ours{} MLLM}\label{sec:mllm}
+\subsection{One semantics on o1-Bool (historical)}\label{sec:boolinc} Results: \cref{tab:app1}.
+
+\begin{table*}[!t]\centering\small\input{../tables/v2/m3_bool}\caption{o1-Bool: V1 fuzzy rule, crisp decisions and the V2 banded rule.}\label{tab:app1}\end{table*}
+\subsection{Retail and the open reading}\label{app:retail} Results: \cref{tab:app2}, \cref{tab:app3}.
+
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/confirm_retail}}\caption{Retail-CLOSED, fresh TEST.}\label{tab:app2}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{0.85\textwidth}{!}{\input{../tables/v2/h3_open}}\caption{Retail, open reading.}\label{tab:app3}\end{table*}
+\subsection{VL-32B on the confirmatory benchmarks} Results: \cref{tab:app4}.
+
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{../tables/v2/vl32b}}\caption{Qwen2.5-VL-32B baselines on fixed confirmatory subsets (post-review).}\label{tab:app4}\end{table*}
+\subsection{Completed direct-CoT audit and CHiLS-style baseline}\label{sec:strong} Results: \cref{tab:app5}, \cref{tab:app6}.
+
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/m4_directcot}}\caption{Direct CoT completion audit (historical 800-question subsets).}\label{tab:app5}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\input{../tables/v2/chils}}\caption{CHiLS-style baseline, historical benchmarks.}\label{tab:app6}\end{table*}
+\subsection{Component replacement, certificates, edits, cost, calibration}\label{sec:calib} Results: \cref{tab:app7}, \cref{tab:app8}, \cref{tab:app9}, \cref{tab:app10}, \cref{tab:app11}.
+
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/ablation}}\caption{Component replacement (historical TEST).}\label{tab:app7}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{../tables/v2/certificates}}\caption{Certificates at scale.}\label{tab:app8}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/edits}}\caption{Edit streams.}\label{tab:app9}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{../tables/v2/cost_measured}}\caption{Measured cost per image.}\label{tab:app10}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{../tables/v2/calibration}}\caption{Leaf calibration.}\label{tab:app11}\end{table*}
+\subsection{The trained \ours{} MLLM}\label{sec:mllm} Results: \cref{tab:app12}.
 The trained \ours{} MLLM is a separate, supporting system, and no \ontovv{} result uses it. Against the strongest decoding baselines it does not lead CHAIR (OPERA, \nChairsOpera{} vs.\ \nChairsG{} CHAIR$_s$) or AMBER (VTI, \nAmberVti{} vs.\ \nAmberG{}). The diagnosed causes are caption length and recall, an ontology-inert benchmark, and task adaptation.
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\TR{main_hallucination}}\caption{Hallucination benchmarks for the trained \ours{} MLLM (V1 runs).}\end{table*}
-\subsection{Historical results (V1)}
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\TT{v1/main_accuracy}}\caption{Historical main results.}\end{table*}
-\begin{table*}[H]\centering\small\resizebox{\textwidth}{!}{\TT{v1/name_intervention}}\caption{Renaming intervention.}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TR{main_hallucination}}\caption{Hallucination benchmarks for the trained \ours{} MLLM (V1 runs).}\label{tab:app12}\end{table*}
+\subsection{Historical results (V1)} Results: \cref{tab:app13}, \cref{tab:app14}.
+
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{v1/main_accuracy}}\caption{Historical main results.}\label{tab:app13}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{v1/name_intervention}}\caption{Renaming intervention.}\label{tab:app14}\end{table*}
 \end{document}

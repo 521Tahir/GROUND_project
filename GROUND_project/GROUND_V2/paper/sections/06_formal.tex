@@ -46,7 +46,7 @@ For a bijection $\pi$ on $\mathcal{N}_u$ with leaves fixed, applied to definitio
 
 \begin{proposition}[Three monotonicity statements; replaces V1's P4]\label{prop:mono}
 \begin{enumerate}
-\item[(a)] (U) For a flat concept with complete evidence, raising a leaf probability can only change NO to YES. This fails for scene concepts with negation.
+\item[(a)] (U) For a flat concept with complete evidence, raising a leaf probability can only move the answer upward in the order NO $<$ UNKNOWN $<$ YES. With the band it can turn NO into UNKNOWN, and with $\tau_{lo}=\tau_{hi}$ it can only turn NO into YES. This fails for scene concepts with negation.
 \item[(b)] (U) If $\delta'$ refines some $U$ leaves of $\delta$, every YES or NO answer is preserved.
 \item[(c)] Ontology edits are not monotone. Adding a member \emph{without evidence} turns NO into UNKNOWN; adding one with evidence can turn NO into YES; removing one can turn YES into NO or UNKNOWN.
 \end{enumerate}
@@ -89,7 +89,7 @@ Kleene is incomplete in general: $\mathrm{has}(a)\vee\neg\mathrm{has}(a)$ with $
 \begin{proposition}[V1's fuzzy rule is a banded Kleene rule, U]\label{prop:goedel}
 Let $t<\frac12$ and let $\mathrm{fz}(f,p)$ be the Gödel min/max score with $\neg p=1-p$. Suppose no leaf probability equals $1-t$. Then $\mathrm{fz}(f,p)>t$ iff the \emph{strong-Kleene} value of $f$ under the band $\tau_{lo}=t$, $\tau_{hi}=1-t$ is $T$ or $U$.
 \end{proposition}
-\emph{Scope.} The statement links V1's rule to banded \emph{Kleene} evaluation, not to the exact value. The two coincide on unate formulas (\cref{prop:bool}c) but can differ on non-unate ones. For example, $\mathrm{has}(a)\wedge\neg\mathrm{has}(a)$ with $a$ undetermined is accepted by V1 but is NO under the exact value. The boundary condition matters: at $p=1-t$ the leaf decision is $U$ while $\neg p=t$ is not $>t$. Such a tie did not occur on our data, and both rules agree on \mFuzzyKleeneEq{} questions. Finally, the deployed V2 band is selected on DEV and need not be symmetric. V1's rule therefore lies inside the family V2 searches over, not necessarily at V2's selected operating point.
+\emph{Scope.} The statement links V1's rule to banded \emph{Kleene} evaluation, not to the exact value. The two coincide on unate formulas (\cref{prop:bool}c) but can differ on non-unate ones. For example, $\mathrm{has}(a)\wedge\neg\mathrm{has}(a)$ with $a$ undetermined is accepted by V1 but is NO under the exact value. The boundary condition matters: at $p=1-t$ the leaf decision is $U$ while $\neg p=t$ is not $>t$. Such a tie did not occur on our data, and both rules agree on \mFuzzyKleeneEq{} questions. Finally, the deployed V2 band is selected on DEV and need not be symmetric. V1's symmetric band is therefore one point of the band grid that V2 searches. V2, however, evaluates with the exact value, so the two rules coincide only on unate formulas and only when V2 selects that band.
 \emph{Proof.} By induction on $f$:
 \begin{itemize}
 \item A leaf has $p>t$ iff its banded decision is $T$ or $U$.

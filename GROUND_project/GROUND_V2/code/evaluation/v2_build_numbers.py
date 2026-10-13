@@ -178,6 +178,7 @@ for bm, tag in (("Retail-CLOSED", "Retail"), ("Bool-V2", "BoolVTwo")):
     pc = R.get("per_category", {})
     mac(f"h{tag}BigBetterCats", sum(v.get("B2-32B + same evidence and rule", 0) > v.get("GROUND-ONTO V2", 0) + 1e-9 for v in pc.values()) if pc else None, "{:d}")
     mac(f"h{tag}BigWorseCats", sum(v.get("B2-32B + same evidence and rule", 0) < v.get("GROUND-ONTO V2", 0) - 1e-9 for v in pc.values()) if pc else None, "{:d}")
+    mac(f"h{tag}BigAbs", abs(M["B2-32B + same evidence and rule"]["delta_v2_minus"]) if "B2-32B + same evidence and rule" in M else None, "{:.1f}")
     vr = R.get("v2_rule", {}); mac(f"h{tag}Det", vr.get("determinate_pct"), "{:.1f}"); mac(f"h{tag}DetAcc", vr.get("acc_determinate"), "{:.1f}"); mac(f"h{tag}Pol", vr.get("u_policy"), "{}")
     cp = R.get("compilers", {})
     for t_, nm in (("B2-7B", "Seven"), ("B2-32B", "Big"), ("B2-32B-CoT", "Cot")):

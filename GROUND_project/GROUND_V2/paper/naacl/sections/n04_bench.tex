@@ -23,7 +23,7 @@ Gold labels equal the compiled ontology applied to the exhaustive labels. We che
 \begin{itemize}
 \item \textbf{B0}: the category name only;
 \item \textbf{B1}: oracle-retrieved rules in context;
-\item \textbf{B1-c}: the exact compiled member list in context;
+\item \textbf{B1-c}: the reasoner's compiled definition in context (a member list for object concepts, a Boolean description for scene concepts);
 \item \textbf{B2}: an LLM compiler (7B, 32B, or 32B with chain-of-thought) whose output is scored with \emph{our} evidence and decision procedure;
 \item \textbf{CHiLS-style} \citep{novack2023chils}: subclasses generated from the name only, or the compiled leaves with name reweighting;
 \item \textbf{direct multimodal chain-of-thought} (7B and VL-32B, with 1{,}024 tokens).
