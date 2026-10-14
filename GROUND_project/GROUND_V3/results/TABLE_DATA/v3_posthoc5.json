@@ -16,7 +16,7 @@
   "n_test": 199,
   "unparsed": 0,
   "v3_same_questions": 94.9748743718593,
-  "at_budget": 7,
+  "at_budget": 0,
   "vs_v3": {
    "delta": 23.115577889447238,
    "ci95": [
@@ -30,7 +30,7 @@
   "n_test": 200,
   "acc": 80.5,
   "unparsed": 2,
-  "at_budget": 25,
+  "at_budget": 2,
   "v3_same_questions": 92.5,
   "vs_v3": {
    "delta": 12.0,
@@ -39,6 +39,23 @@
     25.1282722513089
    ],
    "p_one_sided": 0.0227
+  },
+  "split_by_v3_value": {
+   "determinate_F": {
+    "n": 95,
+    "cot_acc": 88.42105263157895,
+    "v3_acc": 94.73684210526316
+   },
+   "determinate_T": {
+    "n": 86,
+    "cot_acc": 73.25581395348837,
+    "v3_acc": 94.18604651162791
+   },
+   "undetermined": {
+    "n": 19,
+    "cot_acc": 73.6842105263158,
+    "v3_acc": 73.6842105263158
+   }
   }
  },
  "BoolV3_misleading": {

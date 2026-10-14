@@ -155,13 +155,14 @@ BVROWS = [("GROUND-ONTO V3", "\\ontovvv{}", "Vthree"), ("B0", "B0 (name only, 7B
           ("B2-32B-CoT (independently tuned)", "B2-32B-CoT, independently tuned", "CotInd"), ("Direct CoT 7B (subset)", "Direct CoT 7B (subset)", "Dc")]
 NB3 = g(h3, "Bool-V3", "n_test")
 lines = ["\\begin{tabular}{lrrrl}\\toprule Method (Bool-V3 TEST) & $n$ & Acc. & Ours & $\\Delta$ [95\\% CI] \\\\ \\midrule"]
-SHORT = {"Vthree": "\\ontovvv{}", "Bzero": "B0: name only", "Bone": "B1: rules in context", "Bonec": "B1-c: compiled definition", "CotCtl": "B2-32B-CoT, controlled",
+SHORT = {"Vthree": "\\ontovvv{}", "Bzero": "B0: name only", "Bone": "B1: rules in context", "Bonec": "B1-c: compiled definition", "CotCtl": "B2-32B-CoT (own band = ours)",
          "CotInd": "B2-32B-CoT, own band", "Dc": "Direct CoT"}
 v3acc = g(bv, "GROUND-ONTO V3", "acc")
 for k, lab, nm in BVROWS:
     r = bv.get(k, {}); mac(f"bv{nm}Acc", r.get("acc")); mac(f"bv{nm}D", r.get("delta"), "{:+.1f}")
     c_ = r.get("ci95"); mac(f"bv{nm}Lo", c_[0] if c_ else None, "{:+.1f}"); mac(f"bv{nm}Hi", c_[1] if c_ else None, "{:+.1f}")
     if not r: lines.append(f"{SHORT[nm]} & & \\textbf{{TBD}} & & \\\\"); continue
+    if nm == "CotInd" and r.get("band") and g(bv, "B2-32B-CoT (controlled: V3 band and evaluator)", "acc") == r.get("acc"): continue   # own band == controlled band: one row
     n_ = r.get("n", NB3); same = r.get("v3_same_subset", v3acc)
     lines.append(f"{SHORT[nm]} & {n_:,} & {f(r['acc'])} & {f(same) if nm != 'Vthree' else ''} & " + (f"{sg(r['delta'], 2)} {ci(r['ci95'], 2)}" if "delta" in r else "") + " \\\\")
 lines.append("\\midrule \\multicolumn{5}{l}{\\emph{Exploratory}$^\\dagger$} \\\\")
@@ -203,6 +204,12 @@ mac("coSpeedThree", md("W3_b1c") / md("W3_onto_full") if md("W3_b1c") and md("W3
 mac("coSpeedFour", md("W4_b1c") / md("W4_onto_full") if md("W4_b1c") and md("W4_onto_full") else None, "{:.0f}")
 mac("coWarmMs", 1000 * md("W5_warm_query") if md("W5_warm_query") is not None else None, "{:.0f}")
 mac("coTenSave", 100 * (1 - md("W10_proof") / md("W10_prevalence")) if md("W10_proof") else None, "{:.0f}")
+_rw = co.get("raw", {}) if isinstance(co.get("raw"), dict) else {}
+if _rw.get("W10_proof") and _rw.get("W10_prevalence"):
+    import numpy as _np
+    _a, _b = _np.array(_rw["W10_prevalence"]), _np.array(_rw["W10_proof"]); _rg = _np.random.default_rng(0); _ix = _rg.integers(0, len(_a), (10000, len(_a)))
+    _bs = 100 * (1 - _b[_ix].sum(1) / _a[_ix].sum(1)); mac("coTenSaveLo", float(_np.percentile(_bs, 2.5)), "{:.0f}"); mac("coTenSaveHi", float(_np.percentile(_bs, 97.5)), "{:.0f}")
+else: mac("coTenSaveLo", None); mac("coTenSaveHi", None)
 mac("coImgs", len(co.get("raw", {}).get("W1_onto_full", [])) if isinstance(co.get("raw"), dict) and co.get("raw", {}).get("W1_onto_full") else g(S_, "W1_onto_full", "n"), "{}")
 COSTROWS = [("1 image, 1 question", "W1_onto_full", "W1_onto_mllm", "W1_b1c"), ("1 image, 10 questions", "W2_onto_full", "W2_onto_mllm", "W2_b1c"),
             ("5 ontologies $\\times$ 10 questions", "W3_onto_full", "W3_onto_mllm", "W3_b1c"), ("30 versions $\\times$ 10 questions", "W4_onto_full", None, "W4_b1c")]
@@ -307,5 +314,78 @@ for k, nm in (("decision_yesno", "Dec"), ("decision_unknown", "DecU"), ("score",
     t = tsum(k); mac(f"tv{nm}", f"{t[0]:,}/{t[1]:,}" if t else None, "{}")
 mac("mlBonecDrop", (g(ml, "B1-c original", "acc") - g(ml, "B1-c misleading", "acc")) if ml else None, "{:.1f}")
 mac("rsCotBvBudget", g(P5, "BoolV3_reasoning_cot_32b", "at_budget"), "{}"); mac("rsCotPmBudget", g(P5, "PartialMix_reasoning_cot_32b", "at_budget"), "{}")
+# ---------------- benchmark statistics (from the frozen question files) ----------------
+import collections as _c
+def _ld(n): return [json.loads(l) for l in open(f"{OV3}/{n}")] if os.path.exists(f"{OV3}/{n}") else []
+st_rows = []
+for b, fn, key in (("PartialMix", "partialmix", "gold3"), ("Bool-V3", "boolv3", "gold")):
+    for sp in ("dev", "test"):
+        qs = _ld(f"{sp}_user_{fn}.jsonl"); cnt = _c.Counter(str(q[key]) for q in qs); fam = sorted({q["family"] for q in qs}); cats = len({q["category"] for q in qs}); im = len({q["image_id"] for q in qs})
+        st_rows.append((b, sp.upper(), im, cats, len(qs), cnt, ", ".join(fam)))
+        tag = ("Pm" if b == "PartialMix" else "Bv") + sp.capitalize()
+        mac(f"st{tag}Q", len(qs), "{:,}"); mac(f"st{tag}Cat", cats, "{:,}"); mac(f"st{tag}Img", im, "{:,}")
+        for k, v in cnt.items(): mac(f"st{tag}{ {'YES':'Yes','NO':'No','UNKNOWN':'Unk','True':'Yes','False':'No'}[k] }", v, "{:,}")
+lines = ["\\begin{tabular}{lllrrrl}\\toprule Benchmark & Split & Gold distribution & Images & Concepts & Questions & Templates \\\\ \\midrule"]
+for b, sp, im, cats, n, cnt, fam in st_rows:
+    dist = " / ".join(f"{k} {v:,}" for k, v in sorted(cnt.items()))
+    lines.append(f"{b} & {sp} & {dist} & {im:,} & {cats:,} & {n:,} & {fam} \\\\")
+lines.append("\\bottomrule\\end{tabular}"); wtab("bench_stats", lines)
+# ---------------- reasoning-gap table (same-question comparisons) ----------------
+lines = ["\\begin{tabular}{llrrrl}\\toprule Benchmark & Method (receives) & $n$ & Acc. & Ours & $\\Delta$ [95\\% CI] \\\\ \\midrule"]
+def _row(b, lab, r, acc, same):
+    return f"{b} & {lab} & {r['n_test']:,} & {f(acc)} & {f(same)} & {sg(r['vs_v3']['delta'], 2)} {ci(r['vs_v3']['ci95'], 2)} \\\\"
+for key, lab in (("PartialMix_reasoning_only_vl7b", "7B, our leaf decisions (text)"), ("PartialMix_reasoning_only_32b", "32B, our leaf decisions (text)")):
+    d = P3.get(key) or {}
+    if d: bk = max(d, key=lambda k: d[k]["acc3"]); r = d[bk]; lines.append(_row("PartialMix", lab + f", {bk}", r, r["acc3"], r.get("v3_same_questions", g(pm, "GROUND-ONTO V3 (exact, three-state)", "acc3"))) if "n_test" in r else _row("PartialMix", lab + f", {bk}", dict(r, n_test=g(h3, "PartialMix", "n_test")), r["acc3"], g(pm, "GROUND-ONTO V3 (exact, three-state)", "acc3")))
+r = P5.get("PartialMix_reasoning_cot_32b")
+if r: lines.append(_row("PartialMix", "32B CoT, our leaf decisions (text)", r, r["acc3"], r["v3_same_questions"]))
+d = P3.get("PartialMix_vl32b_incontext") or {}
+if d: bk = max(d, key=lambda k: d[k]["acc3"]); r = d[bk]; lines.append(_row("PartialMix", f"VL-32B, image + definitions, {bk}", r, r["acc3"], r["v3_same_questions"]))
+lines.append("\\midrule")
+for key, fld, lab in (("BoolV3_reasoning_only_vl7b", "m_bin", "7B, our leaf decisions (text)"), ("BoolV3_reasoning_only_32b", "m_bin", "32B, our leaf decisions (text)"), ("BoolV3_vl32b_incontext", "m_B1_compiled", "VL-32B, image + compiled definition")):
+    d = P3.get(key) or {}
+    if d and fld in d: lines.append(_row("Bool-V3", lab, dict(d[fld], n_test=d["n_test"]), d[fld]["acc"], d["v3_same_questions"]))
+r = P5.get("BoolV3_reasoning_cot_32b")
+if r: lines.append(_row("Bool-V3", "32B CoT, our leaf decisions + compiled definition", r, r["acc"], r["v3_same_questions"]))
+lines.append("\\bottomrule\\end{tabular}"); wtab("reasoning_gap", lines)
+# ---------------- misleading names table ----------------
+if ml:
+    lines = ["\\begin{tabular}{lrrr}\\toprule Method (Bool-V3 TEST, 7B) & Nonce names & Misleading real names & Change \\\\ \\midrule"]
+    for k in ("B0", "B1", "B1-c"):
+        o, m_ = g(ml, f"{k} original", "acc"), g(ml, f"{k} misleading", "acc"); lines.append(f"{k} & {f(o)} & {f(m_)} & {sg(m_ - o)} \\\\")
+    lines.append(f"\\ontovvv{{}} & {f(g(bv, 'GROUND-ONTO V3', 'acc'))} & {f(g(bv, 'GROUND-ONTO V3', 'acc'))} & {sg(0.0)} \\\\ \\bottomrule\\end{{tabular}}")
+    wtab("misleading", lines)
+# ---------------- exact-evaluator compatibility table ----------------
+if ec:
+    lines = ["\\begin{tabular}{lrrrrrrr}\\toprule Benchmark (DEV+TEST) & Questions & Non-unate & Max.\\ undet. & V2 cap reached & V3 $\\neq$ reference & V3 $\\neq$ V2 & Kleene $\\neq$ exact \\\\ \\midrule"]
+    for b, r in ec.items():
+        if isinstance(r, dict): lines.append(f"{b} & {r['n']:,} & {r['non_unate']:,} & {r['max_undetermined']} & {r['v2_cap_reached']} & {r['v3_ne_ref']} & {r['n_v3_ne_v2']} & {r['kleene_ne_v3']} \\\\")
+    lines.append("\\bottomrule\\end{tabular}"); wtab("exact_compat", lines)
+    mac("exNonUnate", sum(r["non_unate"] for r in ec.values() if isinstance(r, dict)), "{:,}")
+# ---------------- Retail open reading (post-review) ----------------
+if ro:
+    lines = ["\\begin{tabular}{lrrr}\\toprule Method (Retail-OPEN, post-review) & Open acc. & YES recall & Unjustified NO (\\%) \\\\ \\midrule"]
+    for k, lab in (("GROUND-ONTO V3 exact (open ontology)", "\\ontovvv{}, three-state"), ("GROUND-ONTO V3 forced closed answer, NO read as UNKNOWN", "\\ontovvv{} forced, NO read as UNKNOWN"),
+                   ("B1-c forced", "B1-c forced"), ("B1-c, NO read as UNKNOWN", "B1-c, NO read as UNKNOWN"), ("B1-c confidence abstention at V3 open coverage", "B1-c, confidence abstention")):
+        r = ro.get(k)
+        if r: lines.append(f"{lab} & {f(r['open_acc'])} & {f(r['yes_recall'])} & {f(r['unjustified_no_pct'])} \\\\")
+    lines.append("\\bottomrule\\end{tabular}"); wtab("retail_open", lines)
+# ---------------- fair cost (B1-c with cached image prefix + memoisation), same process ----------------
+cf = J(f"{OV3}/COST_V3_FAIR.json"); CF_SMOKE = False
+if not cf: cf = J(f"{OV3}/COST_V3_FAIR_smoke.json"); CF_SMOKE = bool(cf)      # full run blocked by other users' GPU memory -> report the smoke run, labelled
+SF = cf.get("summary_seconds", {}); mac("cfNote", ("a two-image measurement, indicative only; the 20-image run could not obtain GPU memory" if CF_SMOKE else "20 images") if cf else None, "{}")
+for k, nm in (("W1_onto_full", "cfWoneG"), ("W2_onto_full", "cfWtwoG"), ("W3_onto_full", "cfWthreeG"), ("W4_onto_full", "cfWfourG"),
+              ("W1_b1c_cached", "cfWoneB"), ("W2_b1c_cached", "cfWtwoB"), ("W3_b1c_cached", "cfWthreeB"), ("W4_b1c_cached_memo", "cfWfourB")):
+    mac(nm, g(SF, k, "median"), "{:.2f}"); mac(nm + "P", g(SF, k, "p95"), "{:.2f}")
+mac("cfAsks", g(SF, "W4_b1c_asks", "median"), "{:.0f}"); mac("cfImgs", cf.get("images"), "{}")
+if SF:
+    lines = ["\\begin{tabular}{lrrr}\\toprule Workload (median s per image; p95 in parentheses) & \\ontovvv{} two-source & B1-c, re-encoding & B1-c, cached prefix (+memo) \\\\ \\midrule"]
+    for lab, a, b, c in (("1 image, 1 question", "W1_onto_full", "W1_b1c", "W1_b1c_cached"), ("1 image, 10 questions", "W2_onto_full", "W2_b1c", "W2_b1c_cached"),
+                         ("5 ontologies $\\times$ 10 questions", "W3_onto_full", "W3_b1c", "W3_b1c_cached"), ("31 versions $\\times$ 10 questions", "W4_onto_full", "W4_b1c", "W4_b1c_cached_memo")):
+        lines.append(f"{lab} & {f(g(SF, a, 'median'), 2)} ({f(g(SF, a, 'p95'), 2)}) & {f(g(S_, b, 'median'), 2)} & {f(g(SF, c, 'median'), 2)} ({f(g(SF, c, 'p95'), 2)}) \\\\")
+    lines.append("\\bottomrule\\end{tabular}"); wtab("cost_fair", lines)
+spl = g(P5, "BoolV3_reasoning_cot_32b", "split_by_v3_value") or {}
+for k, nm in (("determinate_T", "DetT"), ("determinate_F", "DetF"), ("undetermined", "Und")):
+    mac(f"cs{nm}N", g(spl, k, "n"), "{}"); mac(f"cs{nm}Cot", g(spl, k, "cot_acc")); mac(f"cs{nm}V", g(spl, k, "v3_acc"))
 open(V3 + "/paper/v3_numbers.tex", "w").write("% AUTO-GENERATED by code/evaluation/v3_build_numbers.py from result JSON\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(MAC.items())))
 tbd = [k for k, v in MAC.items() if "TBD" in v]; print(len(MAC), "macros;", len(tbd), "TBD:", tbd[:40])

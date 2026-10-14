@@ -59,7 +59,7 @@ if os.path.exists(pdf):
     if not lim or lim[0] > 9 or not conc or conc[0] > 8: fails.append(f"main content exceeds 8 pages (Conclusion on page {conc[:1]}, Limitations on page {lim[:1]})")
     elif lim[0] == 9:   # the Conclusion must end on page 8: page 9 may not start with conclusion text
         head = re.sub(r"\s*\d+\s*\n", "\n", txt[8]).strip().split("Limitations")[0]
-        if len(head) > 40: fails.append("Conclusion runs onto page 9")
+        if len(head) > 0: fails.append("Conclusion runs onto page 9")
     if pdfinfo["unresolved"]: fails.append(f"{pdfinfo['unresolved']} unresolved references in PDF")
     if pdfinfo["tbd"] and not ALLOW_TBD: fails.append(f"{pdfinfo['tbd']} TBD in PDF")
     for ident in ("Tahir", "Ahmad", "tahirahmad", "gmail", "/home/", "ceph"):

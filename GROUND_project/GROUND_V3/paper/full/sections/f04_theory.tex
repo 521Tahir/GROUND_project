@@ -1,0 +1,75 @@
+\section{Guarantees}\label{sec:theory}
+This section states what \ontovvv{} guarantees and proves each statement. We separate \emph{unconditional} statements, which hold for any evidence, from \emph{conditional} ones, which assume that the leaf decisions are correct. Throughout, $f$ is a formula over variables $x_c$, one per distinct leaf or external name, and $\delta$ maps every variable to $T$, $F$ or $U$; external names are always $U$. A completion $\sigma$ of $\delta$ agrees with $\delta$ on determined variables. Every statement is also checked by a randomised property test against an oracle that shares no code with the implementation (\cref{tab:tests}); all \nTestsV{} tests pass.
+
+\subsection{Compositional evaluation is sound but not exact}
+Strong Kleene evaluation $K(f,\delta)$ computes a three-valued value bottom-up: $\neg U=U$; a conjunction is $F$ if some conjunct is $F$, $T$ if all are $T$, and $U$ otherwise; disjunction is dual.
+
+\begin{lemma}[Kleene is sound]\label{lem:kleene-sound} If $K(f,\delta)=T$ (resp.\ $F$), every completion of $\delta$ satisfies (resp.\ falsifies) $f$.\end{lemma}
+\begin{proof} By induction on $f$. A determined literal has the same value under every completion. For $\neg g$, a determinate $K(\neg g)$ comes from a determinate $K(g)$. For $g\wedge h$, $K=T$ requires $K(g)=K(h)=T$ and $K=F$ requires one conjunct to be $F$, and both conditions transfer to every completion by the induction hypothesis; disjunction is dual.\end{proof}
+
+\begin{lemma}[Kleene is complete on unate formulas]\label{lem:kleene-unate} If every variable occurs in $f$ with only one polarity, $K(f,\delta)=\val(f,\delta)$.\end{lemma}
+\begin{proof} Let $\sigma^+$ set every undetermined variable so that its literals are true, and $\sigma^-$ so that they are false. Because $f$ is monotone in each literal, $\sigma^+$ maximises and $\sigma^-$ minimises $f$ over completions. Strong Kleene logic propagates exactly these extremes: $K(f,\delta)=T$ iff $f(\sigma^-)=T$, and $K(f,\delta)=F$ iff $f(\sigma^+)=F$, which are precisely the conditions for $\val=T$ and $\val=F$.\end{proof}
+
+\begin{proposition}[Compositional and capped evaluation are incomplete]\label{prop:incomplete} There are non-unate formulas on which $K(f,\delta)=U$ but $\val(f,\delta)\in\{T,F\}$. In particular, V2's evaluator, which enumerated completions of at most 16 undetermined variables and otherwise returned $K(f,\delta)$, returns UNKNOWN for $\bigwedge_{i=1}^{17}(x_i\vee\neg x_i)$ with every $x_i$ undetermined, whose value is $T$.\end{proposition}
+\begin{proof} Each conjunct has Kleene value $U$, so the conjunction does; every completion satisfies every conjunct.\end{proof}
+
+\begin{proposition}[V1's rule is banded strong Kleene]\label{prop:v1} Let $g(f,p)$ be the G\"odel min/max score of $f$ under leaf probabilities $p$ ($\min$ for $\wedge$, $\max$ for $\vee$, $1-x$ for $\neg$). For $t<\tfrac12$ and barring ties at $p=1-t$, $g(f,p)>t$ holds iff $K(f,\delta_t)\in\{T,U\}$, where $\delta_t$ is the banded decision with $\tau_{lo}=t$, $\tau_{hi}=1-t$.\end{proposition}
+\begin{proof} Map each score to $T$ if it exceeds $1-t$, $F$ if it is at most $t$, and $U$ otherwise. This map commutes with $\min$, $\max$ and $1-x$ in the order $F<U<T$, because the band is symmetric around $\tfrac12$; by induction the image of $g(f,p)$ is $K(f,\delta_t)$. Hence $g(f,p)>t$ iff its image is not $F$.\end{proof}
+V1's rule therefore inherits the incompleteness of \cref{prop:incomplete}, and it treats $U$ as acceptance, which is the U-policy YES of a forced answer.
+
+\subsection{Exact evaluation}
+\begin{theorem}[Exactness]\label{thm:exact} For every formula $f$ and decision store $\delta$, \cref{alg:exact} returns $\val(f,\delta)$, or ERROR if a SAT call exceeds its budget. It never returns UNKNOWN in place of a determinate value.\end{theorem}
+\begin{proof} If $K(f,\delta)\in\{T,F\}$, it equals $\val$ by \cref{lem:kleene-sound}; if $f$ is unate, $K=\val$ by \cref{lem:kleene-unate}. Otherwise the Tseitin CNF $\Phi$ with output variable $o$ is equisatisfiable with $f$, and its models restricted to the original variables are exactly the models of $f$ \citep{tseitin1983}. Adding unit clauses for the determined variables restricts these models to completions of $\delta$. Hence $\Phi\wedge o$ is satisfiable iff some completion satisfies $f$, and $\Phi\wedge\neg o$ is satisfiable iff some completion falsifies it. At least one of the two holds, because $\delta$ has a completion. Returning $T$ when only the first holds, $F$ when only the second holds and $U$ when both hold is exactly \cref{def:val}. A budget overrun returns ERROR before any value is produced.\end{proof}
+
+\subsection{Answer-preserving acquisition}
+\begin{lemma}[Information monotonicity]\label{lem:mono} If $\delta'$ refines $\delta$ (some $U$ variables become $T$ or $F$) and $\val(f,\delta)\in\{T,F\}$, then $\val(f,\delta')=\val(f,\delta)$.\end{lemma}
+\begin{proof} Every completion of $\delta'$ is a completion of $\delta$.\end{proof}
+
+\begin{theorem}[Exact early stopping]\label{thm:acq} For every policy $\pi$, \cref{alg:acq} returns $\val(f,\delta_\ast)$, where $\delta_\ast$ is the store obtained by querying every observable leaf of $f$.\end{theorem}
+\begin{proof} Let $\delta_t$ be the store after $t$ queries; $\delta_\ast$ refines every $\delta_t$ because both contain the same oracle answers on the queried leaves. If the loop stops because $\val(f,\delta_t)\in\{T,F\}$, then $\val(f,\delta_\ast)=\val(f,\delta_t)$ by \cref{lem:mono}. If it stops because every observable leaf has been queried, then $\delta_t=\delta_\ast$ on all variables of $f$.\end{proof}
+
+\begin{lemma}[The proof-guided choice exists]\label{lem:choice} If $\val(f,\delta)=U$, any model $m_T$ of $f\wedge\delta$ and any model $m_F$ of $\neg f\wedge\delta$ differ on some variable that is undetermined in $\delta$.\end{lemma}
+\begin{proof} Both agree with $\delta$ on every determined variable. If they also agreed on every undetermined one they would be the same assignment, yet one satisfies $f$ and the other does not.\end{proof}
+The differing variable may be an external name, which cannot be observed; the policy then falls back to prevalence order, and if no observable leaf remains it stops with $U$, which by \cref{thm:acq} is the full-evidence value. On PartialMix this fallback is used on \fbQ{} of \fbN{} questions (\cref{sec:res-acq}).
+
+\subsection{Compilation and the ontology}
+\begin{proposition}[Exact compilation]\label{prop:compile} For an \textsc{ok} object concept, $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$; for a \textsc{partial} concept, $L(Q)$ is the set of leaves entailed to be members, and membership of no other leaf is entailed.\end{proposition}
+\begin{proof} By induction on definition depth, which is finite because definitions are acyclic. ($\subseteq$) Every leaf in the union of the operands' compiled sets is below an operand and hence below $Q$, unless removed; added leaves are below $Q$ by axiom. ($\supseteq$) Consider the interpretation that maps every leaf to a distinct non-empty set (satisfying A0), every external name to a fresh non-empty set disjoint from all leaves, and every object concept to the union of the interpretations of its compiled leaves and external names. It satisfies $\mathcal{T}_u$, and in it every leaf outside $L(Q)$ is disjoint from $Q$; hence no such leaf is entailed to be a member.\end{proof}
+
+\begin{proposition}[Renaming invariance]\label{prop:rename} If $\rho$ is a bijection on user concept names, applied to the ontology and the query, every answer, compile status and certificate (up to $\rho$) is unchanged.\end{proposition}
+\begin{proof} Compilation reads names only to look up definitions, so the compiled formula is the same formula over the same leaves and external names; decisions do not depend on user names.\end{proof}
+
+\begin{proposition}[Incremental equals full recompilation]\label{prop:incr} After an edit to concept $Q$, recompiling the reverse-dependency closure of $Q$ in topological order yields the same compiled state as recompiling the whole ontology.\end{proposition}
+\begin{proof} The compiled result of a concept is a function of its own definition and of the compiled results of the names its definition mentions. A concept outside the reverse-dependency closure mentions, transitively, no edited name, so its inputs and result are unchanged; concepts inside are recomputed from inputs that are correct by induction in topological order.\end{proof}
+
+\begin{proposition}[Partial concepts are never NO]\label{prop:partial} If $Q$ is a partial object concept, $\val(f_{\mathrm{has}(Q)},\delta)\neq F$ for every $\delta$.\end{proposition}
+\begin{proof} $f_{\mathrm{has}(Q)}$ is a disjunction containing a free external variable; the completion that sets it true satisfies the formula.\end{proof}
+
+\subsection{Conformance: every remaining error is perceptual}
+\begin{theorem}[Conformance]\label{thm:conform} If every leaf decision equals the oracle decision $\delta^\ast$, then \ontovvv{}'s answer equals the gold label, both for three-state answers and for forced answers to determinate questions.\end{theorem}
+\begin{proof} By \cref{prop:compile} the compiled formula is the formula that defines gold, and by \cref{thm:exact} the decision is $\val(f_Q,\delta)$. With $\delta=\delta^\ast$ this is the gold label by definition.\end{proof}
+\begin{corollary}\label{cor:perceptual} Every error of \ontovvv{} involves a leaf decision that differs from the oracle decision on a variable of $f_Q$: a wrong determinate decision, or an undetermined decision where the oracle is determinate.\end{corollary}
+Corollary~\ref{cor:perceptual} is what licenses the error taxonomy of \cref{sec:res-errors}: \ontovvv{} has no interpretation errors by construction, and its determinacy errors are perception errors in disguise.
+
+\subsection{Certificates}
+\begin{theorem}[Certificate soundness]\label{thm:cert} If \cref{alg:verify} accepts a certificate for $Q$, given raw definitions $\mathcal{T}_u$, decision store $\delta$, evidence store $s$ and deployed band $b$, then: (i) the certificate is bound to the current definitions of $Q$'s dependency closure; (ii) every certified decision equals the stored decision and follows from the stored score under $b$; and (iii) a YES (NO) witness entails (refutes) the formula re-derived from $\mathcal{T}_u$; an UNKNOWN certificate lists all determined decisions of the formula, under which the formula is neither entailed nor refuted, and exhibits two completions that disagree; and a REJECTED reason is confirmed by independent re-derivation.\end{theorem}
+\begin{proof} Each clause is checked literally by \cref{alg:verify}: (i) by recomputing the closure hash with the verifier's own traversal; (ii) by comparing each record with the decision and evidence stores and recomputing its decision from the score and the band; (iii) by Z3 entailment queries on the re-derived formula, by checking the completions' coverage and values with a two-valued evaluator, and by re-deriving the rejection. Soundness of the accepted answer then follows from the soundness of Z3 and of two-valued evaluation.\end{proof}
+
+\begin{proposition}[Closure locality]\label{prop:closure} An edit to a definition outside the dependency closure of $Q$ leaves every certificate for $Q$ valid; an edit to a definition inside it, or one that defines or undefines a name in it, makes every such certificate fail verification.\end{proposition}
+\begin{proof} The closure hash is a hash of exactly the definitions of the names in the closure (with undefined names recorded as absent). An edit outside leaves the hashed content, the re-derived formula and every record unchanged; an edit inside changes the hashed content.\end{proof}
+Witnesses are greedily minimised and therefore \emph{locally} minimal: no single certified decision can be dropped. Global minimality is not claimed.
+
+\subsection{Complexity}
+Compilation is $\Theta(|E|+\sum_Q|L(Q)|)$, linear in the size of the definitions plus the size of the output. An edit costs $O\big(\sum_{K\in R(Q)}(\deg K+|L(K)|)\big)$ over the reverse-dependency closure $R(Q)$. Kleene evaluation and the unate test are $O(|f|)$. The SAT stage builds a CNF of size $O(|f|)$ and is exponential in the worst case, since deciding $\val$ for an arbitrary formula is coNP-hard (it subsumes tautology checking); on every formula in our data it takes \exMs{} ms per question on average and well under a millisecond in the worst observed case. Certificate generation makes at most one exact evaluation per determined leaf of the formula, and verification at most two Z3 calls.
+
+\begin{table*}[!t]\centering\small
+\begin{tabular}{p{0.32\textwidth}p{0.25\textwidth}p{0.36\textwidth}}\toprule
+Statement & Oracle & Test (randomised unless stated) \\ \midrule
+\Cref{thm:exact} (exactness) & brute-force enumeration; Z3 & 1{,}500 random formulas with missing operands; 120 non-unate formulas with 17--40 undetermined variables; 17-tautology counterexample; contradictions with repeated variables; double negation; nested scene definitions \\
+\Cref{lem:kleene-unate} & exact value & unate shortcut equals exact on random unate formulas \\
+\Cref{thm:acq}, \cref{lem:choice} & full-evidence value & 400 random formulas $\times$ three policies; existence of a differing variable whenever the value is $U$ \\
+\Cref{prop:compile,prop:incr,prop:partial} & raw re-derivation & edits introducing new dependencies; cyclic and unsupported definitions rejected; missing operands; sequential vs.\ exhaustive evaluation beyond 16 leaves \\
+\Cref{thm:cert,prop:closure} & Z3 verifier & valid certificates for every answer type; tampered decision, score, threshold, completion, witness; edits inside vs.\ outside the closure; changed leaf set; flipped answer; malformed certificates; stale certificates after an edit; self-contained UNKNOWN certificates; producer and verifier closure hashes agree on 200 random ontologies \\
+Exact formula equivalence (harness) & truth tables & 300 random formula pairs; 30-variable pair differing on one assignment \\ \bottomrule
+\end{tabular}
+\caption{Property tests (\nTestsV{}, all passing). Each test compares an implementation against an oracle that shares no code with it.}\label{tab:tests}\end{table*}

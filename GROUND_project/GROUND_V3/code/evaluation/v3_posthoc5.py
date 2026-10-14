@@ -16,17 +16,31 @@ OUT = {"status": "post-hoc round 3 GPU baselines (after the second internal revi
 if os.path.exists(f"{DONE_Q}/V3Rcot_b83203f4b5_s0.json"):
     R = {}
     for l in open(f"{OV}/reason_32b_cot.jsonl"): r = json.loads(l); R[(r["bench"], r["image_id"], r["category"])] = r
+    # the job's gen_tokens counted <|im_end|> padding of finished sequences; recount from the decoded text with the model's tokenizer
+    os.environ.setdefault("HF_HUB_CACHE", "/ceph_data/tahirahmad/GROUND_v2/data/hf/hub")
+    from transformers import AutoTokenizer
+    _tk = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-32B-Instruct")
+    for r in R.values(): r["gen_tokens"] = len(_tk(r["text"], add_special_tokens=False)["input_ids"]); r["max_tokens"] = r.get("max_tokens", 512)
     ti = [i for i, q in enumerate(qt) if ("partialmix",) + K(q) in R]; tq = [qt[i] for i in ti]
     pred = [{"yes": "YES", "no": "NO", "unknown": "UNKNOWN"}.get(R[("partialmix",) + K(q)]["answer"], "NONE") for q in tq]
     ref = np.array([pm_v3[i] == qt[i]["gold3"] for i in ti], float); c = np.array([a == q["gold3"] for a, q in zip(pred, tq)], float)
     OUT["PartialMix_reasoning_cot_32b"] = {**metrics(pred, tq), "n_test": len(tq), "unparsed": pred.count("NONE"), "v3_same_questions": 100 * float(ref.mean()),
-                                           "at_budget": sum(R[("partialmix",) + K(q)]["gen_tokens"] >= R[("partialmix",) + K(q)].get("max_tokens", 640) for q in tq),
+                                           "at_budget": sum(R[("partialmix",) + K(q)]["gen_tokens"] >= R[("partialmix",) + K(q)]["max_tokens"] - 1 for q in tq),
                                            "vs_v3": pboot(ref - c, [q["image_id"] for q in tq], [q["category"] for q in tq])}
     bi = [i for i, q in enumerate(bt) if ("boolv3",) + K(q) in R]
     pb = np.array([R[("boolv3",) + K(bt[i])]["answer"] == "yes" if R[("boolv3",) + K(bt[i])]["answer"] in ("yes", "no") else (not bt[i]["gold"]) for i in bi])
     g_ = gb[bi]; OUT["BoolV3_reasoning_cot_32b"] = {"n_test": len(bi), "acc": 100 * float(np.mean(pb == g_)), "unparsed": sum(R[("boolv3",) + K(bt[i])]["answer"] not in ("yes", "no") for i in bi),
-                                                     "at_budget": sum(R[("boolv3",) + K(bt[i])]["gen_tokens"] >= R[("boolv3",) + K(bt[i])].get("max_tokens", 640) for i in bi), "v3_same_questions": 100 * float(np.mean(pv3[bi] == g_)),
+                                                     "at_budget": sum(R[("boolv3",) + K(bt[i])]["gen_tokens"] >= R[("boolv3",) + K(bt[i])]["max_tokens"] - 1 for i in bi), "v3_same_questions": 100 * float(np.mean(pv3[bi] == g_)),
                                                      "vs_v3": pboot((pv3[bi] == g_).astype(float) - (pb == g_).astype(float), [bt[i]["image_id"] for i in bi], [bt[i]["category"] for i in bi])}
+    # split the Bool-V3 CoT subset by the exact value under GROUND-ONTO V3's own leaf decisions (determinate T / determinate F / U)
+    from ground_onto.decide import eval3
+    from ground_onto.semantics import T as _T, F as _F, U as _U
+    split = {}
+    for i in bi:
+        q = bt[i]; v = eval3(G["REF"][q["category"]], G["DEC"](q["image_id"], G["blo"], G["bhi"]), "exact"); key = {_T: "determinate_T", _F: "determinate_F", _U: "undetermined"}[v]
+        a = R[("boolv3",) + K(q)]["answer"]; ok = (a in ("yes", "no")) and ((a == "yes") == q["gold"])
+        d = split.setdefault(key, {"n": 0, "cot_correct": 0, "v3_correct": 0}); d["n"] += 1; d["cot_correct"] += ok; d["v3_correct"] += bool(pv3[i] == gb[i])
+    OUT["BoolV3_reasoning_cot_32b"]["split_by_v3_value"] = {k: {"n": d["n"], "cot_acc": 100 * d["cot_correct"] / d["n"], "v3_acc": 100 * d["v3_correct"] / d["n"]} for k, d in split.items()}
 if os.path.exists(f"{DONE_Q}/V3Bmisl_b83203f4b5_s0.json"):
     MAP = json.load(open(f"{OV}/boolv3misl_name_map.json")); INV = {v: k for k, v in MAP.items()}
     BL = {sp: {(r["image_id"], INV[r["category"]]): r for r in map(json.loads, open(f"{OV}/baselines_{sp}_user_boolv3misl.jsonl"))} for sp in ("dev", "test")}

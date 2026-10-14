@@ -1,0 +1,79 @@
+\section{The \ontovvv{} System}\label{sec:fmethod}
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{fig_v3_method.pdf}
+\caption{\ontovvv{}. Ontology-independent evidence is cached per image and leaf. The compiler produces a formula per concept and recompiles only the dependency closure after an edit. Exact supervaluation (Kleene, then two SAT calls) either settles the answer or names, through its two models, the leaf to query next. Every answer carries a certificate that a separate verifier re-checks against the raw definitions with a different solver.}\label{fig:method}\end{figure*}
+\Cref{fig:method} shows the architecture. Its central design decision is a strict separation between what depends on the image and what depends on the ontology. Visual evidence is computed per image and per leaf, independently of any ontology, and cached; compilation depends only on the ontology; the decision combines the two by exact logical evaluation. This separation is what makes names irrelevant to the answer, makes evidence reusable across ontologies and versions, and makes every answer checkable.
+
+\subsection{Evidence layer}
+For each leaf $c$ the evidence layer computes two scores. The first is the yes/no margin of a frozen MLLM (Qwen2.5-VL-7B; \citealt{bai2025qwen25vl}) for the prompt ``Is there a/an $c$ in the image? Answer yes or no.'', defined as the log-sum-exp of the first-token logits for \emph{yes} variants minus that for \emph{no} variants. The image is encoded once: its prefill is cached as a key--value prefix, and every leaf query is a short suffix forward pass over that prefix. The second score is the maximum box confidence of OWLv2 \citep{minderer2023owlv2} for the text ``a photo of a $c$'', computed for all 80 leaves in one pass. A pooled logistic calibrator with per-leaf offsets maps the two scores to $p(c\mid I)$:
+\[ z=w_1\,m_c+w_2\,s_c+w_0,\qquad p(c\mid I)=\sigma\big(a_c z+b_c\big), \]
+where $(a_c,b_c)=(1,0)$ for leaves without enough data. The calibrator was fitted once, on leaf labels of the historical development images, and is never refitted; no trained component of the earlier \ours{} model is used. An MLLM-only variant drops the detector and uses $p=\sigma(m_c)$. Scores are cached per image, leaf and source, so no ontology change ever invalidates them.
+
+\subsection{Validating, incremental compiler}
+The compiler implements \cref{def:compile}. It processes definitions in topological order, memoises $L(\cdot)$ and $M(\cdot)$ per concept, and assigns each concept a status (\textsc{ok}, \textsc{partial} or \textsc{rejected} with a reason). Rejection reasons are: a cycle, an edit that both adds and removes a leaf, an edit operand outside $\mathcal{V}$, an object concept with a scene operand, a scene operator applied to an object concept, an empty connective, and an unsupported rule type. After an edit to concept $Q$, only the reverse-dependency closure of $Q$, the concepts whose definitions transitively mention $Q$, is recompiled; all other memoised results are reused. Compilation never inspects the spelling of a name.
+
+\subsection{Exact supervaluation}
+\begin{algorithm*}[!t]\caption{Exact supervaluation $\val(f,\delta)$}\label{alg:exact}
+\begin{algorithmic}[1]
+\Require formula $f$ over leaves and external names; decisions $\delta$ (external names $U$); conflict budget $B$
+\State $k\gets\textsc{Kleene}(f,\delta)$ \Comment{strong Kleene, linear}
+\If{$k\in\{T,F\}$} \Return $k$ \Comment{sound (Lemma A)} \EndIf
+\If{$f$ is unate} \Return $k$ \Comment{complete on unate formulas (Lemma B)} \EndIf
+\State $(\Phi,o)\gets\textsc{Tseitin}(f)$ with one variable per distinct name; add unit clauses for determined variables of $\delta$
+\State $s_T\gets\textsc{SAT}(\Phi\wedge o;B)$, \quad $s_F\gets\textsc{SAT}(\Phi\wedge\neg o;B)$ \Comment{CaDiCaL}
+\If{either call exceeds $B$} \Return ERROR \EndIf
+\If{$s_T\wedge\neg s_F$} \Return $T$ \ElsIf{$\neg s_T\wedge s_F$} \Return $F$ \Else\ \Return $U$ \EndIf
+\end{algorithmic}\end{algorithm*}
+\Cref{alg:exact} computes $\val$ in three stages. Strong Kleene evaluation is linear and its determinate values are always correct. If the formula is unate (no variable occurs with both polarities), Kleene evaluation is also complete. Otherwise the value is decided by two satisfiability calls on a Tseitin encoding \citep{tseitin1983} with the determined variables fixed by unit clauses: whether some completion makes $f$ true, and whether some completion makes it false. Both calls use CaDiCaL 1.5.3 through PySAT \citep{ignatiev2018pysat}. There is no limit on the number of undetermined leaves. If the solver exhausts its conflict budget the answer is ERROR, never UNKNOWN: an operational failure is never presented as a semantic judgement. The earlier versions computed the value differently. V1 thresholded a G\"odel min/max score, which is equivalent to banded strong-Kleene evaluation; V2 enumerated completions of at most 16 undetermined leaves and fell back to Kleene logic beyond. Both are sound but incomplete on non-unate formulas (\cref{sec:theory}).
+
+\subsection{Answer-preserving evidence acquisition}
+\begin{algorithm*}[!t]\caption{Evidence acquisition with exact early stopping}\label{alg:acq}
+\begin{algorithmic}[1]
+\Require formula $f$; evidence oracle $\textsc{Query}(c)\in\{T,F,U\}$; policy $\pi$
+\State $\delta\gets$ all variables $U$; $A\gets\emptyset$ \Comment{acquired leaves}
+\While{$\val(f,\delta)=U$ \textbf{and} some observable leaf of $f$ is not in $A$}
+  \State $c\gets\pi(f,\delta,A)$; \ $\delta(c)\gets\textsc{Query}(c)$; \ $A\gets A\cup\{c\}$
+\EndWhile
+\State \Return $\val(f,\delta)$ \Comment{equals the full-evidence value (\cref{thm:acq})}
+\Statex \textbf{Policies:} \emph{prevalence}: most frequent leaf on DEV first. \emph{Proof-guided}: take the models $m_T\models f\wedge\delta$, $m_F\models\neg f\wedge\delta$ returned by \cref{alg:exact}; query the most prevalent unacquired observable leaf on which they differ; if they differ only on external names, fall back to prevalence. \emph{Information gain}: query the leaf whose outcome most reduces the entropy of $f$'s value under independent DEV-prevalence priors, computed by weighted model counting.
+\end{algorithmic}\end{algorithm*}
+Evidence is the expensive part of the pipeline, and an answer is often settled before every leaf of the formula has been looked at. \Cref{alg:acq} queries one leaf at a time and stops as soon as the exact value is determinate. Because refining undetermined decisions never changes a determinate value, every policy returns the full-evidence answer (\cref{thm:acq}); policies differ only in cost. The \emph{proof-guided} policy needs no prior: while the value is $U$, the two satisfiability calls of \cref{alg:exact} have already produced a model $m_T$ of $f\wedge\delta$ and a model $m_F$ of $\neg f\wedge\delta$, and only a variable on which they differ can rule one of them out. Such a variable always exists (\cref{lem:choice}). When a prior over leaves is available, a greedy \emph{information-gain} policy is the natural alternative \citep{unluyurt2004sequential,deshpande2014sbfe}. Neither policy is claimed to be optimal; minimising the expected number of tests for an arbitrary Boolean function is intractable in general.
+
+\subsection{Certificates and an independent verifier}
+\begin{algorithm*}[!t]\caption{Certificate production}\label{alg:cert}
+\begin{algorithmic}[1]
+\Require compiler state, query $Q$, decisions $\delta$, scores $s$, deployed band $b$
+\State $C\gets\{Q,\ \textsc{ClosureHash}(\mathcal{T}_u,Q),\ \text{status},\ \text{vars}(f_Q)\}$
+\If{status $=$ \textsc{rejected}} \State \Return $C\cup\{\text{REJECTED},\ \text{reason}\}$ \EndIf
+\State $v\gets\val(f_Q,\delta)$ \Comment{\cref{alg:exact}; ERROR $\Rightarrow$ no certificate}
+\If{$v\in\{T,F\}$}
+  \State $W\gets$ determined leaves of $f_Q$; \textbf{for} $c\in W$: \textbf{if} $\val(f_Q,\delta|_{W\setminus\{c\}})=v$ \textbf{then} $W\gets W\setminus\{c\}$
+  \State \Return $C\cup\{v,\ \text{witness}=\{(c,\delta(c),s_c,b):c\in W\}\}$ \Comment{locally minimal}
+\Else
+  \State \Return $C\cup\{U,\ \text{known}=\{(c,\delta(c),s_c,b):\delta(c)\neq U\},\ m_T|_{U\text{-vars}},\ m_F|_{U\text{-vars}}\}$
+\EndIf
+\end{algorithmic}\end{algorithm*}
+\begin{algorithm*}[!t]\caption{Independent verification}\label{alg:verify}
+\begin{algorithmic}[1]
+\Require certificate $C$; raw definitions $\mathcal{T}_u$; decision store $\delta$; evidence store $s$; deployed band $b$
+\State reject unless $C.\text{closure} = \textsc{ClosureHash}'(\mathcal{T}_u,Q)$ \Comment{verifier's own traversal}
+\State reject unless every record $(c,v,s_c,b_c)$ has $b_c=b$, $s_c=s(c)$, $v=\delta(c)$ and $v$ follows from $s_c$ and $b$
+\State $f\gets\textsc{Expand}(\mathcal{T}_u,Q)$ \Comment{re-derived from raw definitions, no compiler}
+\State reject unless the status and $\text{vars}(f)$ match $C$
+\If{YES / NO} accept iff witness $\models_{Z3} f$ / witness $\models_{Z3}\neg f$
+\ElsIf{UNKNOWN} accept iff known $=$ determined decisions of $f$ in $\delta$, known $\not\models_{Z3} f$, known $\not\models_{Z3}\neg f$, and the two completions assign every undetermined variable and evaluate to true and false
+\Else\ accept iff the re-derivation fails for the recorded reason
+\EndIf
+\end{algorithmic}\end{algorithm*}
+A certificate records why an answer follows from the definitions and the evidence (\cref{alg:cert}). For YES and NO it contains a witness: a greedily minimised set of leaf decisions that alone entails or refutes the formula, each with its score and the deployed band. For UNKNOWN it contains every determined decision of the formula together with two completions that disagree, taken from the SAT models. For REJECTED it contains the compiler's reason. Certificates follow the certifying-algorithm pattern \citep{mcconnell2011certifying,necula1997pcc}: the verifier (\cref{alg:verify}) shares no compiler or SAT code with the producer. It re-derives the formula from the raw definitions by its own recursive expansion, recomputes the closure hash with its own traversal, recomputes every decision from its recorded score and the deployed band, and decides entailment and refutation with Z3 5.1 \citep{demoura2008z3}, a different solver behind separately written encoding code. Completions are checked with a plain two-valued evaluator.
+
+Certificates are bound to the hash of the definitions in the query concept's dependency closure: the concept itself and every name its definition reaches, including undefined external names, whose absence is part of the semantics. An edit inside the closure invalidates the certificate; an edit elsewhere does not. A certificate establishes that the answer follows from the stated definitions and the stated leaf decisions. It does not establish that the leaf decisions are visually correct, and no certificate can.
+
+\subsection{Probabilistic variants}\label{sec:wmc}
+The supervaluation semantics determines \emph{when} an answer is forced. The evidence is probabilistic, and two variants use the probabilities directly; we evaluate both as exploratory alternatives.
+\begin{itemize}
+\item \emph{Weighted model counting (WMC).} Under independent leaf probabilities $p(c\mid I)$, the probability that $f$ holds is a weighted model count \citep{chavira2008wmc}, which we compute exactly by Shannon expansion on repeated variables and product rules elsewhere. External names are free, so we compute lower and upper bounds $P_{\min},P_{\max}$ over their assignments. The three-state rule answers YES if $P_{\min}>a$, NO if $P_{\max}\le b$, and UNKNOWN otherwise, with $a\ge b$ chosen on DEV; the forced rule answers YES iff $P>t$.
+\item \emph{Determinacy with probabilistic resolution (hybrid).} Keep every determinate answer of \ontovvv{}, which is certified, and resolve only its UNKNOWN answers with the WMC rule. The hybrid's YES and NO answers that come from the exact semantics retain their certificates; the resolved ones are explicitly probabilistic.
+\end{itemize}
+
+\subsection{Implementation}
+The reasoning core (compiler, exact evaluator, certificates, verifier) is about 630 lines of Python. Exact evaluation uses PySAT 1.9 (CaDiCaL 1.5.3); verification uses Z3 5.1. Leaf queries reuse one cached image prefix per image. The 37 property tests compare every component against an independent oracle (\cref{sec:theory}). The evidence models run in bf16 on one 48\,GB GPU; 32B baselines run in 4-bit NF4.

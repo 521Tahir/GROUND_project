@@ -1,0 +1,39 @@
+\section{Experimental Setup}\label{sec:fsetup}
+\subsection{Models and evidence}
+All methods that look at images use the same frozen Qwen2.5-VL-7B-Instruct \citep{bai2025qwen25vl} in bf16, unless stated otherwise. Language-only baselines use Qwen2.5-32B-Instruct \citep{qwen2024qwen25} in 4-bit NF4; larger multimodal baselines use Qwen2.5-VL-32B-Instruct in 4-bit NF4. Evidence for \ontovvv{} on the confirmatory benchmarks is the MLLM margin plus OWLv2, calibrated with the calibrator fitted on historical DEV leaf labels (\cref{sec:fmethod}); no trained \ours{} component is used. Decoding is greedy everywhere.
+
+\subsection{Operating points}
+Every thresholded method selects its operating point on DEV only. \ontovvv{}'s band $(\tau_{lo},\tau_{hi})$ is selected by DEV accuracy over a fixed grid: $\tau_{lo}$ ranges over 25 quantiles (0.80 to 0.99) of the DEV leaf probabilities and $\tau_{hi}\in\{0.5,0.6,0.7,0.8,0.9,0.95,1-\tau_{lo}\}$. On Bool-V3, where answers are forced, a U-policy (map UNKNOWN to YES or to NO) is selected jointly; on PartialMix answers are three-state and the band is selected by three-state accuracy. The selected bands are $(\pmBandLo,\pmBandHi)$ on PartialMix and $(\bvLo,0.5)$ with U-policy \bvPol{} on Bool-V3. Each in-context baseline gets its own DEV threshold on its yes/no margin.
+
+\subsection{Baselines and variants}
+\paragraph{In-context answering (pre-registered).} The 7B MLLM sees the image and the question, and either only the category name (B0), the definitions of the queried concept and every concept it references (B1, rules retrieved by an oracle), or the reasoner's own compiled definition written out in natural language (B1-c). On PartialMix, B1-c sees the open and closed definitions (``includes these product types \dots, and also other kinds of $X$ that are not listed here'') and is scored in four ways: (a) forced yes/no with a DEV threshold; (b) as (a) with every NO read as UNKNOWN; (c) a three-way prompt that offers ``unknown'', scored by the argmax of the three first-token logits; and (d) as (a) with confidence abstention, turning the questions whose margin is closest to the threshold into UNKNOWN at exactly \ontovvv{}'s coverage.
+
+\paragraph{Direct multimodal chain-of-thought (pre-registered).} The 7B MLLM receives the B1 definitions and reasons step by step to a final yes/no line, with a 1{,}024-token budget, on a template-stratified Bool-V3 TEST subset fixed in advance (\bvDcN{} questions after per-template rounding).
+
+\paragraph{LLM translators (B2; pre-registered as descriptive).} Qwen2.5-32B-Instruct with chain-of-thought (2{,}400 tokens) writes each Bool-V3 concept as a formula over the 80-class vocabulary from the B1 definitions, in the style of program-generating systems \citep{gupta2023visprog,pan2023logiclm}. The formula is answered with \ontovvv{}'s evidence. B2 is also the natural-language mode of our own pipeline: when definitions exist only as text, a translator must produce the formal fragment. We report B2 in a \emph{controlled} setting, with \ontovvv{}'s band and evaluator so that only the formula differs, and an \emph{independently tuned} setting, with its own DEV band and U-policy. Formula correctness is decided by exact SAT equivalence with the reference formula.
+
+\paragraph{Exploratory baselines added after the confirmatory run.} After the pre-registered analysis had been run once, we added controls that probe where the gap comes from. They are reported as exploratory and marked $\dagger$ throughout.
+\begin{itemize}
+\item \emph{Status-aware hybrid}: B1-c with NO read as UNKNOWN only for concepts that the compiler marks partial.
+\item \emph{Reasoning-only}: a language model receives no image, only \ontovvv{}'s own banded leaf decisions as text (``present: \dots; uncertain: \dots; every other object type is absent'') plus the definitions, so perception is identical to \ontovvv{} and only the reasoning differs. Variants: Qwen2.5-VL-7B used text-only; Qwen2.5-32B-Instruct on fixed stratified subsets; and Qwen2.5-32B-Instruct with chain-of-thought over the \emph{compiled} definitions (512 tokens, 200 TEST questions per benchmark).
+\item \emph{Larger MLLM}: Qwen2.5-VL-32B with B0, B1 and B1-c on fixed stratified subsets.
+\item \emph{Probabilistic logic}: weighted model counting over the same calibrated evidence, and the determinacy hybrid of \cref{sec:wmc}.
+\item \emph{Operating points}: a crisp threshold and an unrestricted band grid ($\tau_{lo}\le\tau_{hi}$ over 49 quantiles), both selected on DEV.
+\item \emph{Acquisition orders}: random, prior-uncertainty, and greedy information gain with DEV-prevalence priors.
+\item \emph{Misleading names}: B0, B1 and B1-c re-run on the renamed Bool-V3.
+\end{itemize}
+
+\subsection{Pre-registered hypotheses}
+The protocol, its five hypotheses and the analysis script were committed before any GPU job ran on the new images, and the analysis was run exactly once after all outputs existed.
+\begin{itemize}
+\item \textbf{HV3-1} (acquisition). On Bool-V3 TEST, proof-guided acquisition uses fewer leaf queries than DEV-prevalence order, with 100\% agreement with the full-evidence answer.
+\item \textbf{HV3-2a/b/c} (three-state answers). On PartialMix TEST, \ontovvv{}'s three-state accuracy exceeds that of controls (b), (c) and (d).
+\item \textbf{HV3-3} (Boolean definitions). On Bool-V3 TEST, \ontovvv{} is more accurate than B1-c.
+\end{itemize}
+Comparisons with B2 and direct chain-of-thought were pre-registered as descriptive, without an equivalence or superiority claim. No new equivalence margin was set.
+
+\subsection{Statistics}
+Accuracy differences are tested with a one-sided paired bootstrap that resamples images and concepts jointly (two-way), because questions share both; the acquisition saving is resampled over images. All bootstraps use 10{,}000 resamples with a fixed seed, so the smallest reportable one-sided $p$-value is $10^{-4}$. Holm correction is applied over the five pre-registered tests. Intervals are two-sided 95\% percentile intervals. Every method is deterministic, so seed variance does not arise; uncertainty comes from the sample of images and concepts, which the two-way bootstrap captures.
+
+\subsection{Compute}
+All experiments ran on two shared 48\,GB A6000 GPUs, each also carrying another user's job that we did not control; timings include that contention, and both pipelines in every cost comparison were measured in the same process, interleaved per image. Each GPU job ran through a queue that records its command, environment, start and end times and log.

@@ -46,8 +46,7 @@ if aq3:
     if p2: d3.update({"eig": p2["acquisition_BoolV3_baselines"]["eig"]["mean_queries"], "uncertainty": p2["acquisition_BoolV3_baselines"]["uncertainty"]["mean_queries"]})
     rows.append(("Bool-V3 (confirmatory)", d3))
 if rows:
-    fig, ax = plt.subplots(figsize=(3.3, 2.5)); S = [("exhaustive", "all leaves of the formula", "o"), ("random", "random order", "^"), ("uncertainty", "prior-uncertainty order", "v"),
-                                                     ("prevalence", "prevalence order (V2)", "s"), ("eig", "information gain (WMC)", "P"), ("proof", "proof-guided (ours)", "D")]
+    fig, ax = plt.subplots(figsize=(3.3, 2.5)); S = [("exhaustive", "all leaves of the formula", "o"), ("random", "random order", "^"),                                                      ("prevalence", "prevalence order (V2)", "s"), ("eig", "information gain (WMC)", "P"), ("proof", "proof-guided (ours)", "D")]
     y = np.arange(len(rows))[::-1]
     for yy, r in zip(y, rows): ax.plot([min(r[1].values()), max(r[1].values())], [yy, yy], color=GRID, lw=2, zorder=1)
     for k, (s_, lab, mk) in enumerate(S):
@@ -72,4 +71,50 @@ if pm:
         ax.set_title(title, fontsize=7); ax.set_xlim(0, 112); ax.grid(axis="y", visible=False)
     axs[0].set_yticks(np.arange(len(order))[::-1]); axs[0].set_yticklabels([o[1] for o in order], fontsize=6.5); save(fig, "fig_v3_partialmix")
 else: skipped.append("fig_v3_partialmix")
+
+# ---- Fig. cost: per-image latency by workload (log scale; one axis) ----
+co = json.load(open("/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/ontocontrol/v3/COST_V3.json")) if os.path.exists("/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/ontocontrol/v3/COST_V3.json") else None
+if co:
+    S_ = co["summary_seconds"]; W_ = [("1 q.", "W1"), ("10 q.", "W2"), ("5 ontol.\n x 10 q.", "W3"), ("30 vers.\n x 10 q.", "W4")]
+    fig, ax = plt.subplots(figsize=(3.3, 2.3)); x = np.arange(len(W_))
+    for k, (key, lab, mk) in enumerate((("onto_full", "ours, two-source", "o"), ("onto_mllm", "ours, MLLM-only", "s"), ("b1c", "B1-c in context", "^"))):
+        ys = [S_.get(f"{w}_{key}", {}).get("median") for _, w in W_]; xs = [i for i, y in zip(x, ys) if y is not None]; ys = [y for y in ys if y is not None]
+        ax.plot(xs, ys, marker=mk, color=C[[0, 2, 1][k]], lw=2, ms=6, label=lab)
+    ax.set_yscale("log"); ax.set_xticks(x); ax.set_xticklabels([w for w, _ in W_], fontsize=7); ax.set_ylabel("median seconds per image (log)"); ax.legend(fontsize=6.5, frameon=False)
+    save(fig, "fig_v3_cost")
+else: skipped.append("fig_v3_cost")
+# ---- Fig. reasoning gap: same-question accuracy of language-model reasoners vs ours ----
+p3 = J("v3_posthoc3"); p5 = J("v3_posthoc5")
+rows = []
+if p3 or p5:
+    def add_(lab, acc, ours): rows.append((lab, acc, ours))
+    for key, lab in (("PartialMix_reasoning_only_vl7b", "PM: 7B, our decisions"), ("PartialMix_reasoning_only_32b", "PM: 32B, our decisions"), ("PartialMix_vl32b_incontext", "PM: VL-32B, image")):
+        d = (p3 or {}).get(key)
+        if d: bk = max(d, key=lambda k: d[k]["acc3"]); add_(lab, d[bk]["acc3"], d[bk].get("v3_same_questions"))
+    r = (p5 or {}).get("PartialMix_reasoning_cot_32b")
+    if r: add_("PM: 32B CoT, our decisions", r["acc3"], r["v3_same_questions"])
+    for key, fld, lab in (("BoolV3_reasoning_only_vl7b", "m_bin", "BV: 7B, our decisions"), ("BoolV3_reasoning_only_32b", "m_bin", "BV: 32B, our decisions"), ("BoolV3_vl32b_incontext", "m_B1_compiled", "BV: VL-32B, image")):
+        d = (p3 or {}).get(key)
+        if d and fld in d: add_(lab, d[fld]["acc"], d["v3_same_questions"])
+    r = (p5 or {}).get("BoolV3_reasoning_cot_32b")
+    if r: add_("BV: 32B CoT, our decisions", r["acc"], r["v3_same_questions"])
+    rows = [r_ for r_ in rows if r_[2] is not None]
+if rows:
+    fig, ax = plt.subplots(figsize=(3.3, 2.6)); y = np.arange(len(rows))[::-1]
+    for yy, (lab, a, o) in zip(y, rows): ax.plot([a, o], [yy, yy], color=GRID, lw=2.5, zorder=1)
+    ax.scatter([r_[1] for r_ in rows], y, marker="o", s=30, color=C[1], zorder=3, label="language-model reasoner")
+    ax.scatter([r_[2] for r_ in rows], y, marker="D", s=30, color=C[0], zorder=3, label="ours, same questions")
+    ax.set_yticks(y); ax.set_yticklabels([r_[0] for r_ in rows], fontsize=6.5); ax.set_xlabel("accuracy (%)"); ax.set_xlim(40, 100); ax.grid(axis="y", visible=False)
+    ax.legend(fontsize=6.3, frameon=False, loc="upper center", bbox_to_anchor=(0.35, -0.2), ncol=2); save(fig, "fig_v3_reasoning_gap")
+else: skipped.append("fig_v3_reasoning_gap")
+# ---- Fig. templates: Bool-V3 accuracy per held-out template ----
+ph = J("v3_posthoc")
+if ph and ph.get("BoolV3_per_template"):
+    pt = ph["BoolV3_per_template"]; ts = sorted(pt, key=lambda t: int(t[1:])); x = np.arange(len(ts)); w = 0.26
+    fig, ax = plt.subplots(figsize=(6.6, 2.0))
+    for k, (key, lab) in enumerate((("v3", "ours"), ("b2cot", "B2-32B-CoT (controlled)"), ("b1c", "B1-c in context"))):
+        ax.bar(x + (k - 1) * w, [pt[t][key] for t in ts], width=w - 0.02, color=C[k], label=lab, edgecolor="white", linewidth=1)
+    ax.set_xticks(x); ax.set_xticklabels([f"{t}\n{pt[t]['b2cot_correct_formulas']} correct" for t in ts], fontsize=6.5); ax.set_ylabel("accuracy (%)"); ax.set_ylim(40, 101)
+    ax.legend(fontsize=6.5, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.25)); ax.grid(axis="x", visible=False); save(fig, "fig_v3_templates")
+else: skipped.append("fig_v3_templates")
 print("made", made, "skipped", skipped)

@@ -1,0 +1,49 @@
+\section{Problem Formulation}\label{sec:problem}
+\subsection{Vocabulary, ontologies and the supported fragment}
+\paragraph{Groundable vocabulary.} Visual evidence is available for a fixed finite set $\mathcal{V}$ of \emph{leaf} classes. In all experiments $\mathcal{V}$ is the set of 80 COCO object classes \citep{lin2014coco}; historical experiments also use the 866 LVIS classes \citep{gupta2019lvis}. We assume, as axiom A0, that leaves are pairwise disjoint concepts: no object is both a fork and a knife. A0 is what makes membership of a leaf in a user concept decidable from the definitions alone.
+
+\begin{definition}[Ontology language]\label{def:lang}
+A user ontology $\mathcal{T}_u$ is a finite set of definitions, one per user concept name, of two kinds.
+\begin{itemize}
+\item An \emph{object concept} $Q$ is defined by a union axiom $Q\equiv O_1\sqcup\dots\sqcup O_n$ whose operands are leaves, other object concepts, or \emph{external} names that have no definition and are not leaves, optionally followed by membership edits $\mathrm{remove}(Q,R)$ and $\mathrm{add}(Q,A)$ with $R,A\subseteq\mathcal{V}$.
+\item A \emph{scene concept} $S$ is defined by a Boolean formula built from $\wedge$, $\vee$, $\neg$, atoms $\mathrm{has}(O)$ for object concepts or leaves $O$, and references to other scene concepts.
+\end{itemize}
+The definition graph must be acyclic. Anything else (a cycle, $R\cap A\neq\emptyset$, an edit outside $\mathcal{V}$, a scene concept used as an object, attributes, relations, counting) is outside the fragment.
+\end{definition}
+
+In description-logic terms \citep{baader2003dlhandbook}, object concepts are unions of atomic concepts with nominal-free edits, and scene concepts are Boolean combinations of existential conditions ``the image contains an instance of $O$''. The fragment is deliberately small. It is large enough to express product taxonomies, inventory policies with exclusions, and compliance rules over the presence and absence of object categories, and small enough for compilation to be exact and linear.
+
+\subsection{Compilation}
+\begin{definition}[Compiled extension and formula]\label{def:compile}
+For an object concept $Q$, the compiled extension is $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$, and $M(Q)$ is the set of external names reachable from $Q$ through union operands. The formula for $\mathrm{has}(Q)$ is
+\[ f_{\mathrm{has}(Q)}=\bigvee_{c\in L(Q)}x_c\;\vee\bigvee_{m\in M(Q)}x_m, \]
+with one propositional variable per leaf and per external name. A scene concept compiles to the formula obtained by substituting compiled formulas for its atoms and references. Repeated names are the same variable.
+\end{definition}
+A concept is \textsc{ok} if $M(Q)=\emptyset$, \textsc{partial} if not, and \textsc{rejected} if its definition is outside the fragment. \textsc{Rejected} means \emph{unsupported}, not inconsistent: the compiler reports a reason and never guesses. For a partial concept, $L(Q)$ is a lower bound on the leaves that belong to $Q$: every compiled leaf is entailed to be a member, but the vocabulary cannot show that a member outside it is absent.
+
+\subsection{Evidence and three-valued leaf decisions}
+For an image $I$ and a leaf $c$, an evidence source produces a calibrated probability $p(c\mid I)$. A band $0\le\tau_{lo}\le\tau_{hi}\le 1$, chosen on development data, turns it into a three-valued decision
+\[ \delta(c)=\begin{cases}T & p(c\mid I)>\tau_{hi},\\ F & p(c\mid I)\le\tau_{lo},\\ U & \text{otherwise, or if no evidence was collected.}\end{cases} \]
+External names are always $U$: no evidence about them can exist. With $\tau_{lo}=\tau_{hi}$ the band degenerates to a crisp threshold, and $U$ arises only from missing evidence and external names.
+
+\subsection{Supervaluation}
+\begin{definition}[Completion and supervaluation value]\label{def:val}
+A \emph{completion} $\sigma$ of $\delta$ assigns $T$ or $F$ to every variable, agreeing with $\delta$ wherever $\delta$ is determinate. The supervaluation value of a formula $f$ is
+\[ \val(f,\delta)=\begin{cases}T&\text{if } \sigma\models f \text{ for every completion } \sigma,\\ F&\text{if } \sigma\not\models f \text{ for every completion } \sigma,\\ U&\text{otherwise.}\end{cases} \]
+The answer to query $Q$ on image $I$ is YES, NO or UNKNOWN for $\val(f_Q,\delta)=T,F,U$; REJECTED if $Q$ is outside the fragment; and ERROR if the decision procedure exhausts its resource budget.
+\end{definition}
+
+Supervaluation \citep{vanfraassen1966} answers a question exactly when every way of filling in what is not known gives the same answer. Two features of the definition matter in practice. Because a repeated name is one variable, $\mathrm{has}(a)\vee\neg\mathrm{has}(a)$ is YES even when $a$ is undetermined, and $\mathrm{has}(a)\wedge\neg\mathrm{has}(a)$ is NO. And because external names are free, a partial object concept can be shown present by a positive leaf but can never be shown absent.
+
+\begin{example}[Open and closed definitions]\label{ex:decor}
+Let \emph{Decor} $\equiv$ clock $\sqcup$ vase $\sqcup$ OtherDecor, with OtherDecor external, and \emph{Electronics} $\equiv$ cell phone $\sqcup$ keyboard $\sqcup$ laptop $\sqcup$ remote. For an image where a laptop and a clock are clearly present and nothing else is, $\mathrm{has}(\textit{Decor})$ is YES (witness: clock) and $\mathrm{has}(\textit{Electronics})$ is YES (witness: laptop). For an image with neither, $\mathrm{has}(\textit{Electronics})$ is NO, but $\mathrm{has}(\textit{Decor})$ is UNKNOWN: setting OtherDecor to true makes it true. The scene concept $\mathrm{has}(\textit{Electronics})\wedge\neg\mathrm{has}(\textit{Decor})$ is NO on the first image (the clock refutes the second conjunct) and UNKNOWN on the second. A system that answers NO to the second image's Decor question has made a definitional error, even if it is perfectly certain about what the image shows.
+\end{example}
+
+\subsection{Gold labels and error types}
+Given exhaustive object labels for an image, the \emph{oracle} decision $\delta^\ast$ sets every leaf to its labelled value and every external name to $U$. The three-state gold label of a question is $\val(f_Q,\delta^\ast)$. For closed concepts this is YES or NO; for partial ones it may be UNKNOWN. When a forced yes/no answer is required, gold is defined only for questions whose oracle value is determinate. With this definition, every error a system can make falls into one of three classes.
+\begin{itemize}
+\item An \emph{interpretation error} answers according to a formula that is not equivalent to $f_Q$, for example because a member list was misread or a name's conventional meaning was used.
+\item A \emph{perception error} uses a leaf decision that differs from $\delta^\ast$ on a leaf that matters.
+\item A \emph{determinacy error} answers YES or NO when the value is $U$, or UNKNOWN when it is determinate.
+\end{itemize}
+In-context answering can make all three. \Cref{sec:theory} shows that \ontovvv{} makes only perception errors, and that a determinacy error can arise only through a perception error.
