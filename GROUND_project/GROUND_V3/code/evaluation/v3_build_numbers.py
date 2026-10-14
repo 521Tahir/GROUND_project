@@ -373,7 +373,7 @@ if ro:
 # ---------------- fair cost (B1-c with cached image prefix + memoisation), same process ----------------
 cf = J(f"{OV3}/COST_V3_FAIR.json"); CF_SMOKE = False
 if not cf: cf = J(f"{OV3}/COST_V3_FAIR_smoke.json"); CF_SMOKE = bool(cf)      # full run blocked by other users' GPU memory -> report the smoke run, labelled
-SF = cf.get("summary_seconds", {}); mac("cfNote", ("a two-image measurement, indicative only; the 20-image run could not obtain GPU memory" if CF_SMOKE else "20 images") if cf else None, "{}")
+SF = cf.get("summary_seconds", {}); mac("cfNote", ("a two-image measurement, indicative only; the 20-image run could not obtain GPU memory" if CF_SMOKE else "20 images, both pipelines in the same process") if cf else None, "{}")
 for k, nm in (("W1_onto_full", "cfWoneG"), ("W2_onto_full", "cfWtwoG"), ("W3_onto_full", "cfWthreeG"), ("W4_onto_full", "cfWfourG"),
               ("W1_b1c_cached", "cfWoneB"), ("W2_b1c_cached", "cfWtwoB"), ("W3_b1c_cached", "cfWthreeB"), ("W4_b1c_cached_memo", "cfWfourB")):
     mac(nm, g(SF, k, "median"), "{:.2f}"); mac(nm + "P", g(SF, k, "p95"), "{:.2f}")

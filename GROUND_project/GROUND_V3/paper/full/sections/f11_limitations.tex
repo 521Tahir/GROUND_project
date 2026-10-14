@@ -13,7 +13,7 @@
 
 \paragraph{Acquisition orders are heuristics.} Every order is answer-preserving, but none is optimal. The proof-guided order is outperformed by an information-gain order where a prior is available, uses more queries than prevalence order on a minority of questions, and falls back to prevalence order when only external names separate its two models. Query counts are measured on cached evidence; the wall-clock benefit depends on the cost of one evidence query relative to the image prefill.
 
-\paragraph{Cost.} Latencies were measured on GPUs shared with other users' jobs, with model loading excluded. Under equal caching an in-context baseline is cheaper per image at every workload we measured; the equal-caching comparison is \cfNote{}. We do not claim efficiency as a contribution.
+\paragraph{Cost.} Latencies were measured on GPUs shared with other users' jobs, with model loading excluded. Under equal caching an in-context baseline is cheaper per image at every workload we measured; measured over \cfNote{}. We do not claim efficiency as a contribution.
 
 \paragraph{Data overlap.} COCO images may occur in the pre-training data of the MLLM and the detector; this cannot be verified, and it affects all methods alike.
 
