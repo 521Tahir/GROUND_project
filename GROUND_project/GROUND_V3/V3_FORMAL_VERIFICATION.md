@@ -8,7 +8,7 @@ Code: `GROUND_V3/code/ground_onto/`:
 - `certificate.py`
 - `verify_z3.py` (new)
 
-Tests: `GROUND_V3/code/tests/`, 34 passing. These are the 17 V2 tests, updated where V3 deliberately changes semantics, plus 17 new V3 tests in `test_v3_exact_and_certificates.py`. Failing randomised examples are written to `tests/failing_examples_v3.jsonl`. At the time of writing that file does not exist, because no failure occurred.
+Tests: `GROUND_V3/code/tests/`, 35 passing. These are the 17 V2 tests, updated where V3 deliberately changes semantics, plus 18 new V3 tests in `test_v3_exact_and_certificates.py`. Failing randomised examples are written to `tests/failing_examples_v3.jsonl`. At the time of writing that file does not exist, because no failure occurred.
 
 Throughout: `f` is a leaf-level formula. `δ` maps leaves to {T, F, U}; missing (external) operands are always U. A *completion* replaces every U variable by T or F. Repeated occurrences of a name are one variable.
 
@@ -87,6 +87,7 @@ Sequential evaluation returns `val`. Evidence look-ups are bounded by the number
 - a guaranteed saving on every question: it is measured, and it is worse than prevalence ordering on a minority of questions.
 
 *Tests and evidence:*
+- `test_acquisition_early_stop_is_exact_and_proof_choice_exists`: Theorem 2 and Lemma 3 on 400 random formulas × 3 policies.
 - `v3_acquisition.json`: exploratory, on inspected data. 100% answer agreement for every policy. Proof-guided acquisition uses fewer queries than prevalence order on o1-Bool and Bool-V2, and is identical to it on flat Retail.
 - The confirmatory test HV3-1 is on Bool-V3.
 
