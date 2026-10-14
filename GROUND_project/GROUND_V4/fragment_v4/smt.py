@@ -100,3 +100,13 @@ def thorough_value(tbox, V, formula, evidence, attr_evidence=None, closed=frozen
     if can_false and not can_true: return "NO"
     if can_true and can_false: return "UNKNOWN"
     return "ERROR"     # inconsistent evidence (no completion at all)
+
+def equivalent_smt(tbox, V, f, g, timeout_ms=20000):
+    """exact equivalence of two scene formulas of the fragment under the T-box, over ALL integer completions (no evidence): True iff
+    (f AND NOT g) OR (NOT f AND g) is UNSAT. Unknown atoms / cycles / solver timeout -> False (counted as not equivalent)."""
+    try:
+        e = Encoder(tbox, V, {}); a, b = e.enc(f), e.enc(g)
+        s = z3.Solver(); s.set("timeout", timeout_ms); s.add(*e.cons); s.add(z3.Xor(a, b)); r = s.check()
+    except (SMTError, KeyError, TypeError, StopIteration, AttributeError):
+        return False
+    return r == z3.unsat

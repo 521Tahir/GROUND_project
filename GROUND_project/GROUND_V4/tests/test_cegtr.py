@@ -61,3 +61,17 @@ def test_category_expansion_from_text():
     pol = mentions(text, V); assert pol["clock"] == {"+"} and pol["sink"] == {"-"} and "apple" not in pol
     ref = {"or": [{"leaf": "clock"}, {"leaf": "parking meter"}, {"not": {"or": [{"leaf": "toothbrush"}, {"leaf": "sink"}]}}]}
     assert check(ref, text, V)[1] == []
+
+
+def test_v4_phrasing_polarity_and_definitions():
+    from cegtr.cegtr import mentions, check
+    V = ["cup", "bowl", "dog", "cat", "car"]
+    text = ('In this task, an image shows "zuk" exactly when (there is at least one "dish" and it is not the case that '
+            '(there is at least one "pet" or there is at least one "car")). "dish" consists exactly of: cup, bowl. '
+            '"pet" includes: dog, cat, and also other kinds of pet that are not listed. In this task, the following do NOT count as "pet": cat.')
+    pol = mentions(text, V)
+    assert pol == {"cup": {"+"}, "bowl": {"+"}, "dog": {"-"}, "car": {"-"}}
+    good = {"and": [{"or": [{"leaf": "cup"}, {"leaf": "bowl"}]}, {"not": {"or": [{"leaf": "dog"}, {"leaf": "car"}]}}]}
+    bad = {"and": [{"or": [{"leaf": "cup"}, {"leaf": "bowl"}]}, {"or": [{"leaf": "dog"}, {"leaf": "car"}]}]}
+    assert not check(good, text, V)[1]
+    assert any(k.startswith("D3") for k, _, _ in check(bad, text, V)[1])

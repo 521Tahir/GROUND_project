@@ -1,0 +1,3242 @@
+{
+ "ontology": {
+  "Clothing Accessories": {
+   "family": "GPT-COCO",
+   "path": "Apparel & Accessories > Clothing Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Neckties",
+      "other kinds of Clothing Accessories not listed"
+     ]
+    }
+   ],
+   "members": [
+    "tie"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Clothing Accessories\" includes these product types: Neckties, and also other kinds of Clothing Accessories that are not listed here."
+  },
+  "Neckties": {
+   "family": "GPT-COCO",
+   "path": "Apparel & Accessories > Clothing Accessories > Neckties",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "tie"
+     ]
+    }
+   ],
+   "members": [
+    "tie"
+   ],
+   "declared": "closed",
+   "depth": 3,
+   "nl": "In this task, the category \"Neckties\" consists exactly of these product types: tie."
+  },
+  "Handbags, Wallets & Cases": {
+   "family": "GPT-COCO",
+   "path": "Apparel & Accessories > Handbags, Wallets & Cases",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Handbags",
+      "other kinds of Handbags, Wallets & Cases not listed"
+     ]
+    }
+   ],
+   "members": [
+    "handbag"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Handbags, Wallets & Cases\" includes these product types: Handbags, and also other kinds of Handbags, Wallets & Cases that are not listed here."
+  },
+  "Handbags": {
+   "family": "GPT-COCO",
+   "path": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "handbag"
+     ]
+    }
+   ],
+   "members": [
+    "handbag"
+   ],
+   "declared": "closed",
+   "depth": 3,
+   "nl": "In this task, the category \"Handbags\" consists exactly of these product types: handbag."
+  },
+  "Communications": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Communications",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Telephony",
+      "other kinds of Communications not listed"
+     ]
+    }
+   ],
+   "members": [
+    "cell phone"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Communications\" includes these product types: Telephony, and also other kinds of Communications that are not listed here."
+  },
+  "Telephony": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Communications > Telephony",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Mobile Phones",
+      "other kinds of Telephony not listed"
+     ]
+    }
+   ],
+   "members": [
+    "cell phone"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Telephony\" includes these product types: Mobile Phones, and also other kinds of Telephony that are not listed here."
+  },
+  "Mobile Phones": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Communications > Telephony > Mobile Phones",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "cell phone",
+      "other kinds of Mobile Phones not listed"
+     ]
+    }
+   ],
+   "members": [
+    "cell phone"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Mobile Phones\" includes these product types: cell phone, and also other kinds of Mobile Phones that are not listed here."
+  },
+  "Computers": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Computers",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Laptops",
+      "other kinds of Computers not listed"
+     ]
+    }
+   ],
+   "members": [
+    "laptop"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Computers\" includes these product types: Laptops, and also other kinds of Computers that are not listed here."
+  },
+  "Laptops": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Computers > Laptops",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "laptop"
+     ]
+    }
+   ],
+   "members": [
+    "laptop"
+   ],
+   "declared": "closed",
+   "depth": 3,
+   "nl": "In this task, the category \"Laptops\" consists exactly of these product types: laptop."
+  },
+  "Electronics Accessories": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Electronics Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Computer Components",
+      "Remote Controls",
+      "other kinds of Electronics Accessories not listed"
+     ]
+    }
+   ],
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Electronics Accessories\" includes these product types: Computer Components, Remote Controls, and also other kinds of Electronics Accessories that are not listed here."
+  },
+  "Computer Components": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Electronics Accessories > Computer Components",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Input Devices",
+      "other kinds of Computer Components not listed"
+     ]
+    }
+   ],
+   "members": [
+    "keyboard"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Computer Components\" includes these product types: Input Devices, and also other kinds of Computer Components that are not listed here."
+  },
+  "Input Devices": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Electronics Accessories > Computer Components > Input Devices",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "keyboard",
+      "other kinds of Input Devices not listed"
+     ]
+    }
+   ],
+   "members": [
+    "keyboard"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here."
+  },
+  "Remote Controls": {
+   "family": "GPT-COCO",
+   "path": "Electronics > Electronics Accessories > Remote Controls",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "remote"
+     ]
+    }
+   ],
+   "members": [
+    "remote"
+   ],
+   "declared": "closed",
+   "depth": 3,
+   "nl": "In this task, the category \"Remote Controls\" consists exactly of these product types: remote."
+  },
+  "Food Items": {
+   "family": "GPT-COCO",
+   "path": "Food, Beverages & Tobacco > Food Items",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Bakery",
+      "Fruits & Vegetables",
+      "other kinds of Food Items not listed"
+     ]
+    }
+   ],
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Food Items\" includes these product types: Bakery, Fruits & Vegetables, and also other kinds of Food Items that are not listed here."
+  },
+  "Bakery": {
+   "family": "GPT-COCO",
+   "path": "Food, Beverages & Tobacco > Food Items > Bakery",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Donuts",
+      "other kinds of Bakery not listed"
+     ]
+    }
+   ],
+   "members": [
+    "donut"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Bakery\" includes these product types: Donuts, and also other kinds of Bakery that are not listed here."
+  },
+  "Donuts": {
+   "family": "GPT-COCO",
+   "path": "Food, Beverages & Tobacco > Food Items > Bakery > Donuts",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "donut"
+     ]
+    }
+   ],
+   "members": [
+    "donut"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Donuts\" consists exactly of these product types: donut."
+  },
+  "Fruits & Vegetables": {
+   "family": "GPT-COCO",
+   "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Fresh & Frozen Fruits",
+      "Fresh & Frozen Vegetables",
+      "other kinds of Fruits & Vegetables not listed"
+     ]
+    }
+   ],
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Fruits & Vegetables\" includes these product types: Fresh & Frozen Fruits, Fresh & Frozen Vegetables, and also other kinds of Fruits & Vegetables that are not listed here."
+  },
+  "Fresh & Frozen Fruits": {
+   "family": "GPT-COCO",
+   "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "apple",
+      "banana",
+      "orange",
+      "other kinds of Fresh & Frozen Fruits not listed"
+     ]
+    }
+   ],
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Fresh & Frozen Fruits\" includes these product types: apple, banana, orange, and also other kinds of Fresh & Frozen Fruits that are not listed here."
+  },
+  "Fresh & Frozen Vegetables": {
+   "family": "GPT-COCO",
+   "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Vegetables",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "broccoli",
+      "carrot",
+      "other kinds of Fresh & Frozen Vegetables not listed"
+     ]
+    }
+   ],
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Fresh & Frozen Vegetables\" includes these product types: broccoli, carrot, and also other kinds of Fresh & Frozen Vegetables that are not listed here."
+  },
+  "Benches": {
+   "family": "GPT-COCO",
+   "path": "Furniture > Benches",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bench",
+      "other kinds of Benches not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bench"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Benches\" includes these product types: bench, and also other kinds of Benches that are not listed here."
+  },
+  "Chairs": {
+   "family": "GPT-COCO",
+   "path": "Furniture > Chairs",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chair",
+      "other kinds of Chairs not listed"
+     ]
+    }
+   ],
+   "members": [
+    "chair"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Chairs\" includes these product types: chair, and also other kinds of Chairs that are not listed here."
+  },
+  "Sofas": {
+   "family": "GPT-COCO",
+   "path": "Furniture > Sofas",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "couch"
+     ]
+    }
+   ],
+   "members": [
+    "couch"
+   ],
+   "declared": "closed",
+   "depth": 2,
+   "nl": "In this task, the category \"Sofas\" consists exactly of these product types: couch."
+  },
+  "Plumbing": {
+   "family": "GPT-COCO",
+   "path": "Hardware > Plumbing",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Plumbing Fixtures",
+      "other kinds of Plumbing not listed"
+     ]
+    }
+   ],
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Plumbing\" includes these product types: Plumbing Fixtures, and also other kinds of Plumbing that are not listed here."
+  },
+  "Plumbing Fixtures": {
+   "family": "GPT-COCO",
+   "path": "Hardware > Plumbing > Plumbing Fixtures",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Sinks",
+      "Toilets & Bidets",
+      "other kinds of Plumbing Fixtures not listed"
+     ]
+    }
+   ],
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Plumbing Fixtures\" includes these product types: Sinks, Toilets & Bidets, and also other kinds of Plumbing Fixtures that are not listed here."
+  },
+  "Sinks": {
+   "family": "GPT-COCO",
+   "path": "Hardware > Plumbing > Plumbing Fixtures > Sinks",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Sinks not listed",
+      "sink"
+     ]
+    }
+   ],
+   "members": [
+    "sink"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Sinks\" includes these product types: sink, and also other kinds of Sinks that are not listed here."
+  },
+  "Toilets & Bidets": {
+   "family": "GPT-COCO",
+   "path": "Hardware > Plumbing > Plumbing Fixtures > Toilets & Bidets",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Toilets & Bidets not listed",
+      "toilet"
+     ]
+    }
+   ],
+   "members": [
+    "toilet"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Toilets & Bidets\" includes these product types: toilet, and also other kinds of Toilets & Bidets that are not listed here."
+  },
+  "Personal Care": {
+   "family": "GPT-COCO",
+   "path": "Health & Beauty > Personal Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Hair Care",
+      "Oral Care",
+      "other kinds of Personal Care not listed"
+     ]
+    }
+   ],
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Personal Care\" includes these product types: Hair Care, Oral Care, and also other kinds of Personal Care that are not listed here."
+  },
+  "Hair Care": {
+   "family": "GPT-COCO",
+   "path": "Health & Beauty > Personal Care > Hair Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Hair Styling Tools",
+      "other kinds of Hair Care not listed"
+     ]
+    }
+   ],
+   "members": [
+    "hair drier"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Hair Care\" includes these product types: Hair Styling Tools, and also other kinds of Hair Care that are not listed here."
+  },
+  "Hair Styling Tools": {
+   "family": "GPT-COCO",
+   "path": "Health & Beauty > Personal Care > Hair Care > Hair Styling Tools",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "hair drier",
+      "other kinds of Hair Styling Tools not listed"
+     ]
+    }
+   ],
+   "members": [
+    "hair drier"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Hair Styling Tools\" includes these product types: hair drier, and also other kinds of Hair Styling Tools that are not listed here."
+  },
+  "Oral Care": {
+   "family": "GPT-COCO",
+   "path": "Health & Beauty > Personal Care > Oral Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Toothbrushes",
+      "other kinds of Oral Care not listed"
+     ]
+    }
+   ],
+   "members": [
+    "toothbrush"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Oral Care\" includes these product types: Toothbrushes, and also other kinds of Oral Care that are not listed here."
+  },
+  "Toothbrushes": {
+   "family": "GPT-COCO",
+   "path": "Health & Beauty > Personal Care > Oral Care > Toothbrushes",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "toothbrush"
+     ]
+    }
+   ],
+   "members": [
+    "toothbrush"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Toothbrushes\" consists exactly of these product types: toothbrush."
+  },
+  "Decor": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Decor",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Clocks",
+      "Vases",
+      "other kinds of Decor not listed"
+     ]
+    }
+   ],
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Decor\" includes these product types: Clocks, Vases, and also other kinds of Decor that are not listed here."
+  },
+  "Clocks": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Decor > Clocks",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "clock",
+      "other kinds of Clocks not listed"
+     ]
+    }
+   ],
+   "members": [
+    "clock"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Clocks\" includes these product types: clock, and also other kinds of Clocks that are not listed here."
+  },
+  "Vases": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Decor > Vases",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "vase"
+     ]
+    }
+   ],
+   "members": [
+    "vase"
+   ],
+   "declared": "closed",
+   "depth": 3,
+   "nl": "In this task, the category \"Vases\" consists exactly of these product types: vase."
+  },
+  "Kitchen & Dining": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Kitchen Appliances",
+      "Tableware",
+      "other kinds of Kitchen & Dining not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Kitchen & Dining\" includes these product types: Kitchen Appliances, Tableware, and also other kinds of Kitchen & Dining that are not listed here."
+  },
+  "Kitchen Appliances": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Microwave Ovens",
+      "Ovens",
+      "Refrigerators",
+      "Toasters & Grills",
+      "other kinds of Kitchen Appliances not listed"
+     ]
+    }
+   ],
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Kitchen Appliances\" includes these product types: Microwave Ovens, Ovens, Refrigerators, Toasters & Grills, and also other kinds of Kitchen Appliances that are not listed here."
+  },
+  "Microwave Ovens": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Microwave Ovens",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "microwave"
+     ]
+    }
+   ],
+   "members": [
+    "microwave"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Microwave Ovens\" consists exactly of these product types: microwave."
+  },
+  "Ovens": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Ovens",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "oven"
+     ]
+    }
+   ],
+   "members": [
+    "oven"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Ovens\" consists exactly of these product types: oven."
+  },
+  "Refrigerators": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Refrigerators",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "refrigerator"
+     ]
+    }
+   ],
+   "members": [
+    "refrigerator"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Refrigerators\" consists exactly of these product types: refrigerator."
+  },
+  "Toasters & Grills": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Toasters & Grills",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Toasters & Grills not listed",
+      "toaster"
+     ]
+    }
+   ],
+   "members": [
+    "toaster"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Toasters & Grills\" includes these product types: toaster, and also other kinds of Toasters & Grills that are not listed here."
+  },
+  "Tableware": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Tableware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Dinnerware",
+      "Flatware",
+      "other kinds of Tableware not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bowl",
+    "fork",
+    "spoon"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Tableware\" includes these product types: Dinnerware, Flatware, and also other kinds of Tableware that are not listed here."
+  },
+  "Dinnerware": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Tableware > Dinnerware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bowl",
+      "other kinds of Dinnerware not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bowl"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Dinnerware\" includes these product types: bowl, and also other kinds of Dinnerware that are not listed here."
+  },
+  "Flatware": {
+   "family": "GPT-COCO",
+   "path": "Home & Garden > Kitchen & Dining > Tableware > Flatware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "fork",
+      "other kinds of Flatware not listed",
+      "spoon"
+     ]
+    }
+   ],
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Flatware\" includes these product types: fork, spoon, and also other kinds of Flatware that are not listed here."
+  },
+  "Backpacks": {
+   "family": "GPT-COCO",
+   "path": "Luggage & Bags > Backpacks",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "backpack"
+     ]
+    }
+   ],
+   "members": [
+    "backpack"
+   ],
+   "declared": "closed",
+   "depth": 2,
+   "nl": "In this task, the category \"Backpacks\" consists exactly of these product types: backpack."
+  },
+  "Suitcases": {
+   "family": "GPT-COCO",
+   "path": "Luggage & Bags > Suitcases",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "suitcase"
+     ]
+    }
+   ],
+   "members": [
+    "suitcase"
+   ],
+   "declared": "closed",
+   "depth": 2,
+   "nl": "In this task, the category \"Suitcases\" consists exactly of these product types: suitcase."
+  },
+  "Books": {
+   "family": "GPT-COCO",
+   "path": "Media > Books",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "book",
+      "other kinds of Books not listed"
+     ]
+    }
+   ],
+   "members": [
+    "book"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Books\" includes these product types: book, and also other kinds of Books that are not listed here."
+  },
+  "Athletics": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Athletics",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Baseball & Softball",
+      "other kinds of Athletics not listed"
+     ]
+    }
+   ],
+   "members": [
+    "baseball bat"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Athletics\" includes these product types: Baseball & Softball, and also other kinds of Athletics that are not listed here."
+  },
+  "Baseball & Softball": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Athletics > Baseball & Softball",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Baseball Bats",
+      "other kinds of Baseball & Softball not listed"
+     ]
+    }
+   ],
+   "members": [
+    "baseball bat"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Baseball & Softball\" includes these product types: Baseball Bats, and also other kinds of Baseball & Softball that are not listed here."
+  },
+  "Baseball Bats": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Athletics > Baseball & Softball > Baseball Bats",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "baseball bat"
+     ]
+    }
+   ],
+   "members": [
+    "baseball bat"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Baseball Bats\" consists exactly of these product types: baseball bat."
+  },
+  "Outdoor Recreation": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Boating & Water Sports",
+      "Cycling",
+      "Skateboarding",
+      "Winter Sports & Activities",
+      "other kinds of Outdoor Recreation not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Outdoor Recreation\" includes these product types: Boating & Water Sports, Cycling, Skateboarding, Winter Sports & Activities, and also other kinds of Outdoor Recreation that are not listed here."
+  },
+  "Boating & Water Sports": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Boating & Water Sports",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Surfing",
+      "other kinds of Boating & Water Sports not listed"
+     ]
+    }
+   ],
+   "members": [
+    "surfboard"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Boating & Water Sports\" includes these product types: Surfing, and also other kinds of Boating & Water Sports that are not listed here."
+  },
+  "Surfing": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Surfing",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Surfing not listed",
+      "surfboard"
+     ]
+    }
+   ],
+   "members": [
+    "surfboard"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Surfing\" includes these product types: surfboard, and also other kinds of Surfing that are not listed here."
+  },
+  "Cycling": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Cycling",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Bicycles",
+      "other kinds of Cycling not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bicycle"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Cycling\" includes these product types: Bicycles, and also other kinds of Cycling that are not listed here."
+  },
+  "Bicycles": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bicycle"
+     ]
+    }
+   ],
+   "members": [
+    "bicycle"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Bicycles\" consists exactly of these product types: bicycle."
+  },
+  "Skateboarding": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Skateboarding",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Skateboards",
+      "other kinds of Skateboarding not listed"
+     ]
+    }
+   ],
+   "members": [
+    "skateboard"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Skateboarding\" includes these product types: Skateboards, and also other kinds of Skateboarding that are not listed here."
+  },
+  "Skateboards": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Skateboarding > Skateboards",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "skateboard"
+     ]
+    }
+   ],
+   "members": [
+    "skateboard"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Skateboards\" consists exactly of these product types: skateboard."
+  },
+  "Winter Sports & Activities": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Skiing & Snowboarding",
+      "other kinds of Winter Sports & Activities not listed"
+     ]
+    }
+   ],
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Winter Sports & Activities\" includes these product types: Skiing & Snowboarding, and also other kinds of Winter Sports & Activities that are not listed here."
+  },
+  "Skiing & Snowboarding": {
+   "family": "GPT-COCO",
+   "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Skiing & Snowboarding not listed",
+      "skis",
+      "snowboard"
+     ]
+    }
+   ],
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Skiing & Snowboarding\" includes these product types: skis, snowboard, and also other kinds of Skiing & Snowboarding that are not listed here."
+  },
+  "Toys": {
+   "family": "GPT-COCO",
+   "path": "Toys & Games > Toys",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Flying Toys",
+      "other kinds of Toys not listed"
+     ]
+    }
+   ],
+   "members": [
+    "kite"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Toys\" includes these product types: Flying Toys, and also other kinds of Toys that are not listed here."
+  },
+  "Flying Toys": {
+   "family": "GPT-COCO",
+   "path": "Toys & Games > Toys > Flying Toys",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Kites",
+      "other kinds of Flying Toys not listed"
+     ]
+    }
+   ],
+   "members": [
+    "kite"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Flying Toys\" includes these product types: Kites, and also other kinds of Flying Toys that are not listed here."
+  },
+  "Kites": {
+   "family": "GPT-COCO",
+   "path": "Toys & Games > Toys > Flying Toys > Kites",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "kite"
+     ]
+    }
+   ],
+   "members": [
+    "kite"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Kites\" consists exactly of these product types: kite."
+  },
+  "sharp tools": {
+   "family": "POLICY-OBJ",
+   "nl": "Sharp tools are knives and scissors.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "knife",
+      "scissors"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "ignition sources": {
+   "family": "POLICY-OBJ",
+   "nl": "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "oven",
+      "microwave",
+      "toaster",
+      "other kinds of ignition sources not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "powered vehicles": {
+   "family": "POLICY-OBJ",
+   "nl": "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "car",
+      "truck",
+      "bus",
+      "motorcycle",
+      "train",
+      "other kinds of powered vehicles not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "animals": {
+   "family": "POLICY-OBJ",
+   "nl": "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "dog",
+      "cat",
+      "bird",
+      "horse",
+      "sheep",
+      "cow",
+      "elephant",
+      "bear",
+      "zebra",
+      "giraffe"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "food": {
+   "family": "POLICY-OBJ",
+   "nl": "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "banana",
+      "apple",
+      "sandwich",
+      "orange",
+      "broccoli",
+      "carrot",
+      "hot dog",
+      "pizza",
+      "donut",
+      "cake",
+      "other kinds of food not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "tripping hazards": {
+   "family": "POLICY-OBJ",
+   "nl": "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "backpack",
+      "handbag",
+      "suitcase",
+      "sports ball",
+      "other kinds of tripping hazards not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "electrical devices": {
+   "family": "POLICY-OBJ",
+   "nl": "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "tv",
+      "laptop",
+      "cell phone",
+      "keyboard",
+      "remote",
+      "mouse",
+      "hair drier",
+      "other kinds of electrical devices not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "water fixtures": {
+   "family": "POLICY-OBJ",
+   "nl": "Water fixtures are sinks and toilets.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "sink",
+      "toilet"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "seating": {
+   "family": "POLICY-OBJ",
+   "nl": "Seating is chairs, couches and benches.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chair",
+      "couch",
+      "bench"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "people": {
+   "family": "POLICY-OBJ",
+   "nl": "People means persons.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "person"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "glassware": {
+   "family": "POLICY-OBJ",
+   "nl": "Glassware is wine glasses and bottles.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "wine glass",
+      "bottle"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "sports equipment": {
+   "family": "POLICY-OBJ",
+   "nl": "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "skis",
+      "snowboard",
+      "surfboard",
+      "skateboard",
+      "tennis racket",
+      "baseball bat",
+      "baseball glove",
+      "other kinds of sports equipment not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "food hygiene violation": {
+   "family": "POLICY-RULE",
+   "nl": "A scene is a food hygiene violation if it contains food and an animal.",
+   "formula": {
+    "and": [
+     {
+      "has": "food"
+     },
+     {
+      "has": "animals"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "unattended cooking": {
+   "family": "POLICY-RULE",
+   "nl": "A scene shows unattended cooking if it contains an ignition source and no person.",
+   "formula": {
+    "and": [
+     {
+      "has": "ignition sources"
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "unattended sharp tools": {
+   "family": "POLICY-RULE",
+   "nl": "Sharp tools are left unattended if a sharp tool is visible and no person is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "sharp tools"
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "electrical hazard near water": {
+   "family": "POLICY-RULE",
+   "nl": "There is an electrical hazard near water if an electrical device and a water fixture are both present.",
+   "formula": {
+    "and": [
+     {
+      "has": "electrical devices"
+     },
+     {
+      "has": "water fixtures"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "pedestrian vehicle conflict": {
+   "family": "POLICY-RULE",
+   "nl": "There is a pedestrian-vehicle conflict if a person and a powered vehicle are both present.",
+   "formula": {
+    "and": [
+     {
+      "has": "people"
+     },
+     {
+      "has": "powered vehicles"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "clear walkway": {
+   "family": "POLICY-RULE",
+   "nl": "A walkway is clear if it contains no tripping hazard.",
+   "formula": {
+    "not": {
+     "has": "tripping hazards"
+    }
+   },
+   "scene": true
+  },
+  "safe dining area": {
+   "family": "POLICY-RULE",
+   "nl": "A dining area is safe if it contains seating and food and contains no sharp tool.",
+   "formula": {
+    "and": [
+     {
+      "has": "seating"
+     },
+     {
+      "has": "food"
+     },
+     {
+      "not": {
+       "has": "sharp tools"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "animal in kitchen": {
+   "family": "POLICY-RULE",
+   "nl": "An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
+   "formula": {
+    "and": [
+     {
+      "has": "animals"
+     },
+     {
+      "or": [
+       {
+        "has": "ignition sources"
+       },
+       {
+        "has": "water fixtures"
+       }
+      ]
+     }
+    ]
+   },
+   "scene": true
+  },
+  "glass near sports": {
+   "family": "POLICY-RULE",
+   "nl": "Glassware is at risk if glassware and sports equipment are both present.",
+   "formula": {
+    "and": [
+     {
+      "has": "glassware"
+     },
+     {
+      "has": "sports equipment"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "supervised sports": {
+   "family": "POLICY-RULE",
+   "nl": "A sports scene is supervised if sports equipment is present and a person is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "sports equipment"
+     },
+     {
+      "has": "people"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "unsupervised sports equipment": {
+   "family": "POLICY-RULE",
+   "nl": "Sports equipment is unsupervised if sports equipment is present and no person is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "sports equipment"
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "food near electronics": {
+   "family": "POLICY-RULE",
+   "nl": "Food is near electronics if food and an electrical device are both present.",
+   "formula": {
+    "and": [
+     {
+      "has": "food"
+     },
+     {
+      "has": "electrical devices"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "vehicle area without pedestrians": {
+   "family": "POLICY-RULE",
+   "nl": "A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "powered vehicles"
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "kitchen hazard": {
+   "family": "POLICY-RULE",
+   "nl": "A kitchen hazard is present if an ignition source is present together with a sharp tool or glassware.",
+   "formula": {
+    "and": [
+     {
+      "has": "ignition sources"
+     },
+     {
+      "or": [
+       {
+        "has": "sharp tools"
+       },
+       {
+        "has": "glassware"
+       }
+      ]
+     }
+    ]
+   },
+   "scene": true
+  },
+  "pet-free food area": {
+   "family": "POLICY-RULE",
+   "nl": "A food area is pet-free if food is present and no animal is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "food"
+     },
+     {
+      "not": {
+       "has": "animals"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "cluttered seating area": {
+   "family": "POLICY-RULE",
+   "nl": "A seating area is cluttered if seating and a tripping hazard are both present.",
+   "formula": {
+    "and": [
+     {
+      "has": "seating"
+     },
+     {
+      "has": "tripping hazards"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "bathroom electrical risk": {
+   "family": "POLICY-RULE",
+   "nl": "There is a bathroom electrical risk if a toilet is present and an electrical device is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "toilet"
+     },
+     {
+      "has": "electrical devices"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "livestock near road": {
+   "family": "POLICY-RULE",
+   "nl": "Livestock is near a road if a horse, a cow or a sheep is present together with a powered vehicle.",
+   "formula": {
+    "and": [
+     {
+      "or": [
+       {
+        "has": "horse"
+       },
+       {
+        "has": "cow"
+       },
+       {
+        "has": "sheep"
+       }
+      ]
+     },
+     {
+      "has": "powered vehicles"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "empty kitchen": {
+   "family": "POLICY-RULE",
+   "nl": "A kitchen is empty if a water fixture or an ignition source is present and no person and no animal is present.",
+   "formula": {
+    "and": [
+     {
+      "or": [
+       {
+        "has": "water fixtures"
+       },
+       {
+        "has": "ignition sources"
+       }
+      ]
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     },
+     {
+      "not": {
+       "has": "animals"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "hazard-free room": {
+   "family": "POLICY-RULE",
+   "nl": "A room is hazard-free if it contains no sharp tool, no ignition source and no tripping hazard.",
+   "formula": {
+    "and": [
+     {
+      "not": {
+       "has": "sharp tools"
+      }
+     },
+     {
+      "not": {
+       "has": "ignition sources"
+      }
+     },
+     {
+      "not": {
+       "has": "tripping hazards"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "unsafe workspace": {
+   "family": "POLICY-RULE",
+   "nl": "A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
+   "formula": {
+    "and": [
+     {
+      "or": [
+       {
+        "has": "sharp tools"
+       },
+       {
+        "has": "ignition sources"
+       }
+      ]
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "food storage breach": {
+   "family": "POLICY-RULE",
+   "nl": "Food storage is breached if food is present together with a toilet or a tripping hazard.",
+   "formula": {
+    "and": [
+     {
+      "has": "food"
+     },
+     {
+      "or": [
+       {
+        "has": "toilet"
+       },
+       {
+        "has": "tripping hazards"
+       }
+      ]
+     }
+    ]
+   },
+   "scene": true
+  },
+  "wildlife encounter": {
+   "family": "POLICY-RULE",
+   "nl": "There is a wildlife encounter if an elephant, a bear, a zebra or a giraffe is present together with a person.",
+   "formula": {
+    "and": [
+     {
+      "or": [
+       {
+        "has": "elephant"
+       },
+       {
+        "has": "bear"
+       },
+       {
+        "has": "zebra"
+       },
+       {
+        "has": "giraffe"
+       }
+      ]
+     },
+     {
+      "has": "people"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "electronics without seating": {
+   "family": "POLICY-RULE",
+   "nl": "Electronics are set up without seating if an electrical device is present and no seating is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "electrical devices"
+     },
+     {
+      "not": {
+       "has": "seating"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "safe play area": {
+   "family": "POLICY-RULE",
+   "nl": "A play area is safe if sports equipment is present and there is no powered vehicle and no sharp tool.",
+   "formula": {
+    "and": [
+     {
+      "has": "sports equipment"
+     },
+     {
+      "not": {
+       "has": "powered vehicles"
+      }
+     },
+     {
+      "not": {
+       "has": "sharp tools"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "mixed hazard": {
+   "family": "POLICY-RULE",
+   "nl": "A mixed hazard exists if there is an animal and either a powered vehicle or an ignition source, but no person.",
+   "formula": {
+    "and": [
+     {
+      "has": "animals"
+     },
+     {
+      "or": [
+       {
+        "has": "powered vehicles"
+       },
+       {
+        "has": "ignition sources"
+       }
+      ]
+     },
+     {
+      "not": {
+       "has": "people"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "resale furniture": {
+   "family": "POLICY-OBJ",
+   "nl": "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chair",
+      "couch",
+      "bed",
+      "dining table",
+      "bench"
+     ]
+    },
+    {
+     "type": "remove",
+     "of": [
+      "bench"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "small electronics": {
+   "family": "POLICY-OBJ",
+   "nl": "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "cell phone",
+      "remote",
+      "mouse",
+      "keyboard",
+      "laptop",
+      "other kinds of small electronics not listed"
+     ]
+    },
+    {
+     "type": "remove",
+     "of": [
+      "laptop"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "resale kitchenware": {
+   "family": "POLICY-OBJ",
+   "nl": "Resale kitchenware covers bowls, cups, forks, spoons, wine glasses and bottles, and also vases; knives are never resold.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bowl",
+      "cup",
+      "fork",
+      "spoon",
+      "wine glass",
+      "bottle",
+      "knife"
+     ]
+    },
+    {
+     "type": "remove",
+     "of": [
+      "knife"
+     ]
+    },
+    {
+     "type": "add",
+     "of": [
+      "vase"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "sporting goods": {
+   "family": "POLICY-OBJ",
+   "nl": "Sporting goods include balls, baseball bats, baseball gloves, tennis rackets, skateboards, surfboards, skis, snowboards, frisbees and kites, and also other sporting goods that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "sports ball",
+      "baseball bat",
+      "baseball glove",
+      "tennis racket",
+      "skateboard",
+      "surfboard",
+      "skis",
+      "snowboard",
+      "frisbee",
+      "kite",
+      "other kinds of sporting goods not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "luggage": {
+   "family": "POLICY-OBJ",
+   "nl": "Luggage is backpacks, handbags and suitcases.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "backpack",
+      "handbag",
+      "suitcase"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "perishables": {
+   "family": "POLICY-OBJ",
+   "nl": "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "banana",
+      "apple",
+      "sandwich",
+      "orange",
+      "broccoli",
+      "carrot",
+      "hot dog",
+      "pizza",
+      "donut",
+      "cake",
+      "other kinds of perishables not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "large appliances": {
+   "family": "POLICY-OBJ",
+   "nl": "Large appliances are ovens, refrigerators and sinks; microwaves and toasters are not large appliances.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "oven",
+      "refrigerator",
+      "sink"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "home decor": {
+   "family": "POLICY-OBJ",
+   "nl": "Home decor includes clocks, vases and potted plants, and also other decor that is not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "clock",
+      "vase",
+      "potted plant",
+      "other kinds of home decor not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "mixed lot needing inspection": {
+   "family": "POLICY-RULE",
+   "nl": "A lot needs inspection if it contains resale kitchenware and small electronics.",
+   "formula": {
+    "and": [
+     {
+      "has": "resale kitchenware"
+     },
+     {
+      "has": "small electronics"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "furniture-only lot": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
+   "formula": {
+    "and": [
+     {
+      "has": "resale furniture"
+     },
+     {
+      "not": {
+       "has": "small electronics"
+      }
+     },
+     {
+      "not": {
+       "has": "perishables"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "perishables with luggage": {
+   "family": "POLICY-RULE",
+   "nl": "Perishables are packed with luggage if perishables and luggage are both present.",
+   "formula": {
+    "and": [
+     {
+      "has": "perishables"
+     },
+     {
+      "has": "luggage"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "sports bundle": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is a sports bundle if it contains sporting goods and luggage.",
+   "formula": {
+    "and": [
+     {
+      "has": "sporting goods"
+     },
+     {
+      "has": "luggage"
+     }
+    ]
+   },
+   "scene": true
+  },
+  "decor or kitchen lot": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is a decor or kitchen lot if it contains home decor or resale kitchenware, and no large appliance.",
+   "formula": {
+    "and": [
+     {
+      "or": [
+       {
+        "has": "home decor"
+       },
+       {
+        "has": "resale kitchenware"
+       }
+      ]
+     },
+     {
+      "not": {
+       "has": "large appliances"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "electronics without accessories": {
+   "family": "POLICY-RULE",
+   "nl": "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "formula": {
+    "and": [
+     {
+      "has": "small electronics"
+     },
+     {
+      "not": {
+       "has": "luggage"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "appliance lot": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is an appliance lot if it contains a large appliance and no perishables.",
+   "formula": {
+    "and": [
+     {
+      "has": "large appliances"
+     },
+     {
+      "not": {
+       "has": "perishables"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "non-food lot": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is non-food if it contains no perishables.",
+   "formula": {
+    "not": {
+     "has": "perishables"
+    }
+   },
+   "scene": true
+  },
+  "living room set": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is a living room set if it contains a couch and a television, or resale furniture and home decor.",
+   "formula": {
+    "or": [
+     {
+      "and": [
+       {
+        "has": "couch"
+       },
+       {
+        "has": "tv"
+       }
+      ]
+     },
+     {
+      "and": [
+       {
+        "has": "resale furniture"
+       },
+       {
+        "has": "home decor"
+       }
+      ]
+     }
+    ]
+   },
+   "scene": true
+  },
+  "kitchen starter set": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is a kitchen starter set if it contains resale kitchenware and either a large appliance or a dining table.",
+   "formula": {
+    "and": [
+     {
+      "has": "resale kitchenware"
+     },
+     {
+      "or": [
+       {
+        "has": "large appliances"
+       },
+       {
+        "has": "dining table"
+       }
+      ]
+     }
+    ]
+   },
+   "scene": true
+  },
+  "travel bundle": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is a travel bundle if it contains luggage and small electronics but no sporting goods.",
+   "formula": {
+    "and": [
+     {
+      "has": "luggage"
+     },
+     {
+      "has": "small electronics"
+     },
+     {
+      "not": {
+       "has": "sporting goods"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "clearance lot": {
+   "family": "POLICY-RULE",
+   "nl": "A lot is a clearance lot if it contains home decor and no resale furniture.",
+   "formula": {
+    "and": [
+     {
+      "has": "home decor"
+     },
+     {
+      "not": {
+       "has": "resale furniture"
+      }
+     }
+    ]
+   },
+   "scene": true
+  },
+  "GPT-P1-0": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Hair Styling Tools"
+     },
+     {
+      "not": {
+       "has": "Winter Sports & Activities"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Hair Styling Tools without Winter Sports & Activities"
+  },
+  "GPT-P1-1": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Skateboards"
+     },
+     {
+      "not": {
+       "has": "Personal Care"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Skateboards without Personal Care"
+  },
+  "GPT-P1-2": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Personal Care"
+     },
+     {
+      "not": {
+       "has": "Electronics Accessories"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Personal Care without Electronics Accessories"
+  },
+  "GPT-P1-3": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Suitcases"
+     },
+     {
+      "not": {
+       "has": "Chairs"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Suitcases without Chairs"
+  },
+  "GPT-P1-4": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Toilets & Bidets"
+     },
+     {
+      "not": {
+       "has": "Dinnerware"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Toilets & Bidets without Dinnerware"
+  },
+  "GPT-P1-5": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Vases"
+     },
+     {
+      "not": {
+       "has": "Personal Care"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Vases without Personal Care"
+  },
+  "GPT-P1-6": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Donuts"
+     },
+     {
+      "not": {
+       "has": "Fresh & Frozen Fruits"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Donuts without Fresh & Frozen Fruits"
+  },
+  "GPT-P1-7": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Computers"
+     },
+     {
+      "not": {
+       "has": "Donuts"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Computers without Donuts"
+  },
+  "GPT-P2-0": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Sofas"
+     },
+     {
+      "has": "Toothbrushes"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Sofas or Toothbrushes"
+  },
+  "GPT-P2-1": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Suitcases"
+     },
+     {
+      "has": "Refrigerators"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Suitcases or Refrigerators"
+  },
+  "GPT-P2-2": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Electronics Accessories"
+     },
+     {
+      "has": "Telephony"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Electronics Accessories or Telephony"
+  },
+  "GPT-P2-3": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Toothbrushes"
+     },
+     {
+      "has": "Ovens"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Toothbrushes or Ovens"
+  },
+  "GPT-P2-4": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Kitchen Appliances"
+     },
+     {
+      "has": "Electronics Accessories"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Kitchen Appliances or Electronics Accessories"
+  },
+  "GPT-P2-5": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Skateboards"
+     },
+     {
+      "has": "Fruits & Vegetables"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Skateboards or Fruits & Vegetables"
+  },
+  "GPT-P2-6": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Suitcases"
+     },
+     {
+      "has": "Tableware"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Suitcases or Tableware"
+  },
+  "GPT-P2-7": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Plumbing Fixtures"
+     },
+     {
+      "has": "Donuts"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Plumbing Fixtures or Donuts"
+  },
+  "GPT-P3-0": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Neckties"
+     },
+     {
+      "has": "Cycling"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Neckties with Cycling"
+  },
+  "GPT-P3-1": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Flatware"
+     },
+     {
+      "has": "Microwave Ovens"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Flatware with Microwave Ovens"
+  },
+  "GPT-P3-2": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Vases"
+     },
+     {
+      "has": "Skateboarding"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Vases with Skateboarding"
+  },
+  "GPT-P3-3": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Microwave Ovens"
+     },
+     {
+      "has": "Input Devices"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Microwave Ovens with Input Devices"
+  },
+  "GPT-P3-4": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Tableware"
+     },
+     {
+      "has": "Toothbrushes"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Tableware with Toothbrushes"
+  },
+  "GPT-P3-5": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Skateboarding"
+     },
+     {
+      "has": "Backpacks"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Skateboarding with Backpacks"
+  },
+  "GPT-P3-6": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Chairs"
+     },
+     {
+      "has": "Laptops"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Chairs with Laptops"
+  },
+  "GPT-P3-7": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Flatware"
+     },
+     {
+      "has": "Ovens"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Flatware with Ovens"
+  },
+  "GPT-P4-0": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Outdoor Recreation"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Outdoor Recreation"
+  },
+  "GPT-P4-1": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Toys"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Toys"
+  },
+  "GPT-P4-2": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Kitchen & Dining"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Kitchen & Dining"
+  },
+  "GPT-P4-3": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Kitchen Appliances"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Kitchen Appliances"
+  },
+  "GPT-P4-4": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Neckties"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Neckties"
+  },
+  "GPT-P4-5": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Winter Sports & Activities"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Winter Sports & Activities"
+  },
+  "GPT-P4-6": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Computers"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Computers"
+  },
+  "GPT-P4-7": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Hair Styling Tools"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Hair Styling Tools"
+  },
+  "GPT-P5-0": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Computers"
+     },
+     {
+      "not": {
+       "has": "Input Devices"
+      }
+     },
+     {
+      "not": {
+       "has": "Decor"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Computers without Input Devices or Decor"
+  },
+  "GPT-P5-1": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Electronics Accessories"
+     },
+     {
+      "not": {
+       "has": "Fresh & Frozen Vegetables"
+      }
+     },
+     {
+      "not": {
+       "has": "Refrigerators"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Electronics Accessories without Fresh & Frozen Vegetables or Refrigerators"
+  },
+  "GPT-P5-2": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Toilets & Bidets"
+     },
+     {
+      "not": {
+       "has": "Bicycles"
+      }
+     },
+     {
+      "not": {
+       "has": "Neckties"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Toilets & Bidets without Bicycles or Neckties"
+  },
+  "GPT-P5-3": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Surfing"
+     },
+     {
+      "not": {
+       "has": "Donuts"
+      }
+     },
+     {
+      "not": {
+       "has": "Plumbing"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Surfing without Donuts or Plumbing"
+  },
+  "GPT-P5-4": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Toys"
+     },
+     {
+      "not": {
+       "has": "Flatware"
+      }
+     },
+     {
+      "not": {
+       "has": "Sinks"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Toys without Flatware or Sinks"
+  },
+  "GPT-P5-5": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Hair Styling Tools"
+     },
+     {
+      "not": {
+       "has": "Chairs"
+      }
+     },
+     {
+      "not": {
+       "has": "Ovens"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Hair Styling Tools without Chairs or Ovens"
+  },
+  "GPT-P5-6": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Neckties"
+     },
+     {
+      "not": {
+       "has": "Surfing"
+      }
+     },
+     {
+      "not": {
+       "has": "Donuts"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Neckties without Surfing or Donuts"
+  },
+  "GPT-P5-7": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Mobile Phones"
+     },
+     {
+      "not": {
+       "has": "Winter Sports & Activities"
+      }
+     },
+     {
+      "not": {
+       "has": "Kitchen & Dining"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Mobile Phones without Winter Sports & Activities or Kitchen & Dining"
+  }
+ },
+ "names": {
+  "GPT-P1-2": [
+   "Personal Care without Electronics Accessories",
+   "neutral"
+  ],
+  "GPT-P1-3": [
+   "Suitcases without Chairs",
+   "neutral"
+  ],
+  "GPT-P1-4": [
+   "Toilets & Bidets without Dinnerware",
+   "neutral"
+  ],
+  "GPT-P1-6": [
+   "Donuts without Fresh & Frozen Fruits",
+   "neutral"
+  ],
+  "GPT-P1-7": [
+   "Computers without Donuts",
+   "neutral"
+  ],
+  "GPT-P2-0": [
+   "Sofas or Toothbrushes",
+   "neutral"
+  ],
+  "GPT-P2-3": [
+   "Toothbrushes or Ovens",
+   "neutral"
+  ],
+  "GPT-P2-4": [
+   "Kitchen Appliances or Electronics Accessories",
+   "neutral"
+  ],
+  "GPT-P2-7": [
+   "Plumbing Fixtures or Donuts",
+   "neutral"
+  ],
+  "GPT-P3-2": [
+   "Vases with Skateboarding",
+   "neutral"
+  ],
+  "GPT-P3-4": [
+   "Tableware with Toothbrushes",
+   "neutral"
+  ],
+  "GPT-P3-5": [
+   "Skateboarding with Backpacks",
+   "neutral"
+  ],
+  "GPT-P3-6": [
+   "Chairs with Laptops",
+   "neutral"
+  ],
+  "GPT-P4-3": [
+   "no Kitchen Appliances",
+   "neutral"
+  ],
+  "GPT-P4-7": [
+   "no Hair Styling Tools",
+   "neutral"
+  ],
+  "GPT-P5-4": [
+   "Toys without Flatware or Sinks",
+   "neutral"
+  ],
+  "GPT-P5-7": [
+   "Mobile Phones without Winter Sports & Activities or Kitchen & Dining",
+   "neutral"
+  ],
+  "GPT-P2-5": [
+   "Hair Styling Tools without Chairs or Ovens",
+   "misleading"
+  ],
+  "GPT-P3-0": [
+   "Computers without Input Devices or Decor",
+   "misleading"
+  ],
+  "GPT-P3-3": [
+   "Suitcases or Refrigerators",
+   "misleading"
+  ],
+  "GPT-P3-7": [
+   "no Toys",
+   "misleading"
+  ],
+  "GPT-P4-0": [
+   "Toilets & Bidets without Bicycles or Neckties",
+   "misleading"
+  ],
+  "GPT-P4-1": [
+   "no Neckties",
+   "misleading"
+  ],
+  "GPT-P4-2": [
+   "Surfing without Donuts or Plumbing",
+   "misleading"
+  ],
+  "GPT-P4-4": [
+   "no Computers",
+   "misleading"
+  ],
+  "GPT-P4-5": [
+   "Vases without Personal Care",
+   "misleading"
+  ],
+  "GPT-P5-0": [
+   "Suitcases or Tableware",
+   "misleading"
+  ],
+  "GPT-P5-2": [
+   "Skateboards without Personal Care",
+   "misleading"
+  ],
+  "GPT-P5-3": [
+   "Skateboards or Fruits & Vegetables",
+   "misleading"
+  ],
+  "GPT-P5-6": [
+   "Neckties with Cycling",
+   "misleading"
+  ],
+  "GPT-P1-0": [
+   "sidarak",
+   "nonce"
+  ],
+  "GPT-P1-1": [
+   "zesidan",
+   "nonce"
+  ],
+  "GPT-P1-5": [
+   "lofitosh",
+   "nonce"
+  ],
+  "GPT-P2-1": [
+   "nolokex",
+   "nonce"
+  ],
+  "GPT-P2-2": [
+   "lodarax",
+   "nonce"
+  ],
+  "GPT-P2-6": [
+   "dazedan",
+   "nonce"
+  ],
+  "GPT-P3-1": [
+   "firavush",
+   "nonce"
+  ],
+  "GPT-P4-6": [
+   "daramix",
+   "nonce"
+  ],
+  "GPT-P5-1": [
+   "sifirak",
+   "nonce"
+  ],
+  "GPT-P5-5": [
+   "sidapun",
+   "nonce"
+  ],
+  "cluttered seating area": [
+   "cluttered seating area",
+   "neutral"
+  ],
+  "electrical hazard near water": [
+   "electrical hazard near water",
+   "neutral"
+  ],
+  "electronics without seating": [
+   "electronics without seating",
+   "neutral"
+  ],
+  "empty kitchen": [
+   "empty kitchen",
+   "neutral"
+  ],
+  "food storage breach": [
+   "food storage breach",
+   "neutral"
+  ],
+  "pedestrian vehicle conflict": [
+   "pedestrian vehicle conflict",
+   "neutral"
+  ],
+  "safe play area": [
+   "safe play area",
+   "neutral"
+  ],
+  "unattended cooking": [
+   "unattended cooking",
+   "neutral"
+  ],
+  "unattended sharp tools": [
+   "unattended sharp tools",
+   "neutral"
+  ],
+  "wildlife encounter": [
+   "wildlife encounter",
+   "neutral"
+  ],
+  "bathroom electrical risk": [
+   "supervised sports",
+   "misleading"
+  ],
+  "clear walkway": [
+   "mixed hazard",
+   "misleading"
+  ],
+  "food hygiene violation": [
+   "vehicle area without pedestrians",
+   "misleading"
+  ],
+  "food near electronics": [
+   "kitchen hazard",
+   "misleading"
+  ],
+  "glass near sports": [
+   "pet-free food area",
+   "misleading"
+  ],
+  "hazard-free room": [
+   "safe dining area",
+   "misleading"
+  ],
+  "livestock near road": [
+   "food near electronics",
+   "misleading"
+  ],
+  "pet-free food area": [
+   "animal in kitchen",
+   "misleading"
+  ],
+  "safe dining area": [
+   "food hygiene violation",
+   "misleading"
+  ],
+  "unsafe workspace": [
+   "unsupervised sports equipment",
+   "misleading"
+  ],
+  "animal in kitchen": [
+   "sidalon",
+   "nonce"
+  ],
+  "kitchen hazard": [
+   "midaran",
+   "nonce"
+  ],
+  "mixed hazard": [
+   "rarapush",
+   "nonce"
+  ],
+  "supervised sports": [
+   "nosivun",
+   "nonce"
+  ],
+  "unsupervised sports equipment": [
+   "daraton",
+   "nonce"
+  ],
+  "vehicle area without pedestrians": [
+   "fimifik",
+   "nonce"
+  ],
+  "clearance lot": [
+   "clearance lot",
+   "neutral"
+  ],
+  "kitchen starter set": [
+   "kitchen starter set",
+   "neutral"
+  ],
+  "living room set": [
+   "living room set",
+   "neutral"
+  ],
+  "perishables with luggage": [
+   "perishables with luggage",
+   "neutral"
+  ],
+  "sports bundle": [
+   "sports bundle",
+   "neutral"
+  ],
+  "appliance lot": [
+   "travel bundle",
+   "misleading"
+  ],
+  "electronics without accessories": [
+   "appliance lot",
+   "misleading"
+  ],
+  "furniture-only lot": [
+   "decor or kitchen lot",
+   "misleading"
+  ],
+  "decor or kitchen lot": [
+   "ralodax",
+   "nonce"
+  ],
+  "mixed lot needing inspection": [
+   "pulonok",
+   "nonce"
+  ],
+  "non-food lot": [
+   "zezelosh",
+   "nonce"
+  ],
+  "travel bundle": [
+   "zenonok",
+   "nonce"
+  ]
+ }
+}

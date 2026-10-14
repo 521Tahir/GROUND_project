@@ -61,18 +61,26 @@ def _isotonic_fit_predict(x, y, xq):
     o = np.argsort(x, kind="mergesort"); xs = np.asarray(x)[o]; ys = np.asarray(y, float)[o]
     # PAV on blocks of tied x first
     ux, inv = np.unique(xs, return_inverse=True); sums = np.bincount(inv, weights=ys); cnts = np.bincount(inv)
-    vals = list(sums / cnts); w = list(cnts.astype(float)); xb = [[i] for i in range(len(ux))]
-    i = 0
-    while i < len(vals) - 1:
-        if vals[i] > vals[i + 1]:
-            nv = (vals[i] * w[i] + vals[i + 1] * w[i + 1]) / (w[i] + w[i + 1]); vals[i] = nv; w[i] += w[i + 1]; xb[i] += xb[i + 1]
-            del vals[i + 1], w[i + 1], xb[i + 1]
-            if i > 0: i -= 1
-        else: i += 1
-    fit = np.empty(len(ux))
-    for v, idx in zip(vals, xb): fit[idx] = v
+    fit = _pav(sums / cnts, cnts.astype(float))
     j = np.searchsorted(ux, xq, side="right") - 1
     return float(fit[max(j, 0)])
+
+def _pav(vals, w):
+    """weighted pool-adjacent-violators on tie-pooled block means (compiled implementation when available; identical result)."""
+    try:
+        from sklearn.isotonic import isotonic_regression
+        return np.asarray(isotonic_regression(vals, sample_weight=w, increasing=True), float)
+    except ImportError:
+        vals = list(vals); w = list(w); xb = [[i] for i in range(len(vals))]; n = len(vals); i = 0
+        while i < len(vals) - 1:
+            if vals[i] > vals[i + 1]:
+                vals[i] = (vals[i] * w[i] + vals[i + 1] * w[i + 1]) / (w[i] + w[i + 1]); w[i] += w[i + 1]; xb[i] += xb[i + 1]
+                del vals[i + 1], w[i + 1], xb[i + 1]
+                if i > 0: i -= 1
+            else: i += 1
+        fit = np.empty(n)
+        for v, idx in zip(vals, xb): fit[idx] = v
+        return fit
 
 def venn_abers(cal_scores, cal_labels, s):
     """[p0, p1]: isotonic calibration of the calibration set augmented with (s, 0) and with (s, 1), evaluated at s (Vovk & Petej 2014)."""
@@ -81,9 +89,11 @@ def venn_abers(cal_scores, cal_labels, s):
     p1 = _isotonic_fit_predict(x, np.append(np.asarray(cal_labels, float), 1.0), s)
     return min(p0, p1), max(p0, p1)
 
+_VA_CACHE = {}
 def venn_abers_table(cal_scores, cal_labels, test_scores, decimals=4):
-    """vectorised convenience: cache intervals per rounded test score."""
-    cache = {}; out = []
+    """vectorised convenience: cache intervals per rounded test score (persistent across calls, keyed by the calibration set's content)."""
+    cs = np.asarray(cal_scores, float); cl = np.asarray(cal_labels, float)
+    ck = (len(cs), hash(cs.tobytes()), hash(cl.tobytes()), decimals); cache = _VA_CACHE.setdefault(ck, {}); out = []
     for s in test_scores:
         k = round(float(s), decimals)
         if k not in cache: cache[k] = venn_abers(cal_scores, cal_labels, k)

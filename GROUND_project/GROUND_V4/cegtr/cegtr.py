@@ -85,7 +85,36 @@ def category_definitions(text):
     for m in re.finditer(r'the following DO count as "([^"]+)": ([^.]+)\.', text): get(m.group(1))["add"] += _items(m.group(2))
     for m in re.finditer(r'the category "([^"]+)" (includes these product types|consists exactly of these product types): ([^.]+?)(, and also other kinds of [^.]+ that are not listed here)?\.', text):
         d = get(m.group(1)); d["of"] += _items(m.group(3)); d["open"] = d["open"] or bool(m.group(4))
+    # V4 phrasing (v4_prompts.category_text)
+    for m in re.finditer(r'(?<!category )"([^"]+)" consists exactly of: ([^.]+)\.', text): get(m.group(1))["of"] += _items(m.group(2))
+    for m in re.finditer(r'(?<!category )"([^"]+)" includes: ([^.]+?)(, and also other kinds of [^.]+ that are not listed)?\.', text):
+        d = get(m.group(1)); d["of"] += _items(m.group(2)); d["open"] = d["open"] or bool(m.group(3))
     return D
+
+_V4_ATOM = re.compile(r'there (?:is at least one|is an? ([^"]+?)|are (at least|at most) (\d+)(?: ([^"]+?))?) "([^"]+)"')
+def _v4_polarities(r):
+    """atoms of a V4 rendered scene formula (v4_prompts.render_formula) with the parity of the negations that scope them. Only negation
+    scope is read (not the and/or structure): every occurrence under an even number of negations is positive, odd is negative; an
+    'at most' cardinality atom flips the polarity of its category."""
+    out = []; i = 0
+    def unit(neg):
+        nonlocal i
+        if r.startswith("it is not the case that ", i): i += len("it is not the case that "); unit(not neg); return
+        if r.startswith("the image shows ", i):
+            m = re.compile(r'the image shows "([^"]+)"').match(r, i); i = m.end(); out.append((m.group(1), "?")); return
+        if r.startswith("(", i):
+            i += 1; unit(neg)
+            while True:
+                if r.startswith(" and ", i): i += 5; unit(neg)
+                elif r.startswith(" or ", i): i += 4; unit(neg)
+                else: break
+            if r.startswith(")", i): i += 1
+            return
+        m = _V4_ATOM.match(r, i)
+        if not m: raise ValueError(f"unparsed scene text at {i}: {r[i:i + 40]}")
+        i = m.end(); flip = m.group(2) == "at most"; out.append((m.group(5), "-" if (neg != flip) else "+"))
+    unit(False)
+    return out
 
 def expand(name, D, vocab, stack=()):
     if name in vocab: return {name}
@@ -110,6 +139,10 @@ def mentions(text, vocab):
         s2 = re.sub(r'does not contain any "?[^",;()]+?"?(?=,| or | and |\)|$)', " ", sent); s2 = re.sub(r'contains no item of the category "[^"]+"', " ", s2)
         for m in re.finditer(r'contains an? "?([^",;()]+?)"?(?=,| or | and |\)|$)', s2): add(m.group(1), "+" if not nested else "?")
         for m in re.finditer(r'contains an item of the category "([^"]+)"', s2): add(m.group(1), "+" if not nested else "?")
+    for m in re.finditer(r'an image shows "[^"]+" exactly when (.+?)\.(?= |$)', text):          # V4 phrasing
+        try: atoms = _v4_polarities(m.group(1))
+        except ValueError: atoms = []
+        for name, p in atoms: add(name, p)
     for x in pol:
         if "?" in pol[x]: pol[x] = {"+", "-"}
     return pol

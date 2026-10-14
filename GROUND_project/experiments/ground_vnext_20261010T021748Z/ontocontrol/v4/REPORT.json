@@ -1,0 +1,117 @@
+{
+ "images": {
+  "dev": 300,
+  "test": 600
+ },
+ "n_candidates": 5602,
+ "n_excluded_ids": 4975,
+ "ext_lvis": {
+  "open_gpt_concepts": 44,
+  "with_lvis_extension": 32
+ },
+ "partialmix_w": {
+  "dev": {
+   "YES": 100,
+   "UNKNOWN": 600,
+   "NO": 63,
+   "n": 763
+  },
+  "test": {
+   "YES": 186,
+   "NO": 114,
+   "UNKNOWN": 1200,
+   "n": 1500
+  }
+ },
+ "partialmix_h": {
+  "dev": {
+   "YES": 599,
+   "NO": 600,
+   "UNKNOWN": 600,
+   "n": 1799
+  },
+  "test": {
+   "YES": 1200,
+   "NO": 1200,
+   "UNKNOWN": 1200,
+   "n": 3600
+  }
+ },
+ "partialmix_h_world": {
+  "dev": {
+   "YES": 601,
+   "NO": 602,
+   "UNKNOWN": 596
+  },
+  "test": {
+   "YES": 1200,
+   "NO": 1202,
+   "UNKNOWN": 1198
+  }
+ },
+ "formal_vs_world_changed": {
+  "dev": 4,
+  "test": 2
+ },
+ "gpt_coco": {
+  "concepts": 61,
+  "open": 44,
+  "closed": 17
+ },
+ "partialmix_lvis": {
+  "dev": {
+   "YES": 301,
+   "UNKNOWN": 600,
+   "NO": 59,
+   "n": 960
+  },
+  "test": {
+   "YES": 641,
+   "UNKNOWN": 1200,
+   "NO": 128,
+   "n": 1969
+  }
+ },
+ "gpt_lvis": {
+  "concepts": 107,
+  "open": 104
+ },
+ "bool_v4": {
+  "dev": {
+   "n": 1632,
+   "concepts": 24
+  },
+  "test": {
+   "n": 4800,
+   "concepts": 48
+  }
+ },
+ "count_v4": {
+  "dev": {
+   "YES": 600,
+   "NO": 600,
+   "UNKNOWN": 600,
+   "n": 1800
+  },
+  "test": {
+   "YES": 1200,
+   "NO": 1200,
+   "UNKNOWN": 1200,
+   "n": 3600
+  }
+ },
+ "attr_v4": {
+  "dev": {
+   "NO": 600,
+   "UNKNOWN": 600,
+   "YES": 108,
+   "n": 1308
+  },
+  "test": {
+   "NO": 1200,
+   "UNKNOWN": 1200,
+   "YES": 198,
+   "n": 2598
+  }
+ }
+}

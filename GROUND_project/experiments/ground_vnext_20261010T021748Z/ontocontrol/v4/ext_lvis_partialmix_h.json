@@ -1,0 +1,336 @@
+{
+ "Clothing Accessories": [
+  "bandanna",
+  "barrette",
+  "belt",
+  "belt_buckle",
+  "cincture",
+  "cufflink",
+  "handkerchief",
+  "hat",
+  "headband",
+  "shawl",
+  "sunglasses",
+  "suspenders",
+  "tiara",
+  "turban",
+  "wig",
+  "wristband"
+ ],
+ "Handbags, Wallets & Cases": [],
+ "Communications": [
+  "beeper"
+ ],
+ "Telephony": [],
+ "Mobile Phones": [],
+ "Computers": [],
+ "Electronics Accessories": [
+  "antenna",
+  "battery"
+ ],
+ "Computer Components": [],
+ "Input Devices": [],
+ "Food Items": [
+  "apricot",
+  "artichoke",
+  "asparagus",
+  "avocado",
+  "bagel",
+  "bean_curd",
+  "cauliflower",
+  "celery",
+  "cherry",
+  "coconut",
+  "cookie",
+  "cracker",
+  "crouton",
+  "cucumber",
+  "cupcake",
+  "edible_corn",
+  "egg",
+  "eggplant",
+  "fudge",
+  "garlic",
+  "grape",
+  "honey",
+  "hot_sauce",
+  "hummus",
+  "lemon",
+  "lettuce",
+  "lime",
+  "melon",
+  "muffin",
+  "mushroom",
+  "onion",
+  "papaya",
+  "pear",
+  "pepper",
+  "persimmon",
+  "pineapple",
+  "potato",
+  "pretzel",
+  "radish",
+  "salsa",
+  "sour_cream",
+  "sweet_potato",
+  "tomato",
+  "vinegar",
+  "whipped_cream",
+  "yogurt"
+ ],
+ "Bakery": [
+  "bagel",
+  "cookie",
+  "cupcake",
+  "fudge",
+  "muffin"
+ ],
+ "Fruits & Vegetables": [
+  "apricot",
+  "artichoke",
+  "asparagus",
+  "avocado",
+  "cauliflower",
+  "celery",
+  "cherry",
+  "coconut",
+  "cucumber",
+  "edible_corn",
+  "eggplant",
+  "garlic",
+  "grape",
+  "lemon",
+  "lettuce",
+  "lime",
+  "melon",
+  "mushroom",
+  "onion",
+  "papaya",
+  "pear",
+  "pepper",
+  "persimmon",
+  "pineapple",
+  "potato",
+  "radish",
+  "sweet_potato",
+  "tomato"
+ ],
+ "Fresh & Frozen Fruits": [
+  "apricot",
+  "avocado",
+  "cherry",
+  "coconut",
+  "grape",
+  "lemon",
+  "lime",
+  "melon",
+  "papaya",
+  "pear",
+  "persimmon",
+  "pineapple"
+ ],
+ "Fresh & Frozen Vegetables": [
+  "artichoke",
+  "asparagus",
+  "cauliflower",
+  "celery",
+  "cucumber",
+  "edible_corn",
+  "eggplant",
+  "garlic",
+  "lettuce",
+  "mushroom",
+  "onion",
+  "pepper",
+  "potato",
+  "radish",
+  "sweet_potato",
+  "tomato"
+ ],
+ "Benches": [],
+ "Chairs": [
+  "chaise_longue",
+  "rocking_chair"
+ ],
+ "Plumbing": [
+  "bathtub",
+  "faucet",
+  "shower_head",
+  "urinal"
+ ],
+ "Plumbing Fixtures": [
+  "bathtub",
+  "faucet",
+  "urinal"
+ ],
+ "Sinks": [],
+ "Toilets & Bidets": [
+  "urinal"
+ ],
+ "Personal Care": [
+  "curling_iron",
+  "dental_floss",
+  "earplug",
+  "gargle",
+  "hair_curler",
+  "lip_balm",
+  "shampoo",
+  "shaver_(electric)",
+  "shaving_cream",
+  "shower_cap",
+  "spectacles",
+  "toothpaste",
+  "toothpick"
+ ],
+ "Hair Care": [
+  "curling_iron",
+  "hair_curler",
+  "shampoo"
+ ],
+ "Hair Styling Tools": [
+  "curling_iron",
+  "hair_curler"
+ ],
+ "Oral Care": [
+  "dental_floss",
+  "gargle",
+  "toothpaste",
+  "toothpick"
+ ],
+ "Decor": [
+  "alarm_clock",
+  "basket",
+  "birdhouse",
+  "candle",
+  "candle_holder",
+  "figurine",
+  "freshener",
+  "hourglass",
+  "mail_slot",
+  "mirror",
+  "trunk",
+  "wall_clock",
+  "wind_chime"
+ ],
+ "Clocks": [
+  "alarm_clock",
+  "wall_clock"
+ ],
+ "Kitchen & Dining": [
+  "apron",
+  "bottle_cap",
+  "bottle_opener",
+  "can_opener",
+  "canteen",
+  "chopping_board",
+  "chopstick",
+  "coaster",
+  "corkscrew",
+  "dishwasher",
+  "funnel",
+  "gravy_boat",
+  "ice_maker",
+  "ladle",
+  "masher",
+  "mug",
+  "nutcracker",
+  "plate",
+  "reamer_(juicer)",
+  "rolling_pin",
+  "saucepan",
+  "shot_glass",
+  "spatula",
+  "tongs",
+  "waffle_iron",
+  "water_bottle",
+  "water_cooler",
+  "wok"
+ ],
+ "Kitchen Appliances": [
+  "dishwasher",
+  "ice_maker",
+  "reamer_(juicer)",
+  "waffle_iron",
+  "water_cooler"
+ ],
+ "Toasters & Grills": [
+  "waffle_iron"
+ ],
+ "Tableware": [
+  "chopstick",
+  "gravy_boat",
+  "mug",
+  "plate",
+  "shot_glass"
+ ],
+ "Dinnerware": [
+  "plate"
+ ],
+ "Flatware": [
+  "chopstick"
+ ],
+ "Books": [],
+ "Athletics": [
+  "baseball",
+  "basketball",
+  "basketball_backboard",
+  "hockey_stick",
+  "ice_skate",
+  "mat_(gym_equipment)",
+  "scoreboard",
+  "soccer_ball",
+  "softball",
+  "tennis_ball",
+  "volleyball"
+ ],
+ "Baseball & Softball": [
+  "baseball",
+  "softball"
+ ],
+ "Outdoor Recreation": [
+  "canoe",
+  "crib",
+  "fishing_rod",
+  "golf_club",
+  "kayak",
+  "life_jacket",
+  "parachute",
+  "roller_skate",
+  "ski_boot",
+  "ski_pole",
+  "sled",
+  "sleeping_bag",
+  "stirrup",
+  "tricycle",
+  "unicycle",
+  "water_ski"
+ ],
+ "Boating & Water Sports": [
+  "canoe",
+  "kayak",
+  "life_jacket",
+  "water_ski"
+ ],
+ "Surfing": [],
+ "Cycling": [
+  "tricycle",
+  "unicycle"
+ ],
+ "Skateboarding": [],
+ "Winter Sports & Activities": [
+  "ski_boot",
+  "ski_pole",
+  "sled"
+ ],
+ "Skiing & Snowboarding": [
+  "ski_boot",
+  "ski_pole"
+ ],
+ "Toys": [
+  "doll",
+  "dollhouse",
+  "toy",
+  "wagon"
+ ],
+ "Flying Toys": []
+}

@@ -1,0 +1,784 @@
+[
+ {
+  "item_id": "partialmix_h|22154|Sofas",
+  "bench": "partialmix_h",
+  "image_id": 22154,
+  "file": "COCO_train2014_000000022154.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Sofas\"?",
+  "definitions": [
+   "In this task, the category \"Sofas\" consists exactly of these product types: couch."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|284758|BOOL-T9-2",
+  "bench": "bool_v4",
+  "image_id": 284758,
+  "file": "COCO_train2014_000000284758.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"conveyance and placental\"?",
+  "definitions": [
+   "In this task, an image shows \"conveyance and placental\" exactly when ((there is at least one \"electronic\" or it is not the case that there is at least one \"kitchenware\") and (there is at least one \"edge tool\" or it is not the case that there is at least one \"craft\") and (there is at least one \"dining table\" or it is not the case that there is at least one \"public transport\") and (there is at least one \"scissors\" or it is not the case that there is at least one \"self-propelled vehicle\")).",
+   "\"craft\" consists exactly of: airplane, boat.",
+   "\"edge tool\" consists exactly of: knife, scissors.",
+   "\"electronic\" consists exactly of: cell phone, keyboard, laptop, mouse, remote, tv.",
+   "In this task, the following do NOT count as \"electronic\": laptop, cell phone.",
+   "In this task, the following DO count as \"electronic\": horse, hair drier.",
+   "\"kitchenware\" consists exactly of: bottle, bowl, cup, fork, knife, spoon, wine glass.",
+   "In this task, the following do NOT count as \"kitchenware\": cup, fork.",
+   "In this task, the following DO count as \"kitchenware\": chair, vase.",
+   "\"public transport\" consists exactly of: bus, train.",
+   "\"self-propelled vehicle\" consists exactly of: car, motorcycle, truck."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|211325|Neckties",
+  "bench": "partialmix_h",
+  "image_id": 211325,
+  "file": "COCO_train2014_000000211325.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Neckties\"?",
+  "definitions": [
+   "In this task, the category \"Neckties\" consists exactly of these product types: tie."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|257896|decor or kitchen lot",
+  "bench": "partialmix_h",
+  "image_id": 257896,
+  "file": "COCO_val2014_000000257896.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"ralodax\"?",
+  "definitions": [
+   "A lot is a ralodax if it contains home decor or resale kitchenware, and no large appliance.",
+   "Home decor includes clocks, vases and potted plants, and also other decor that is not listed here.",
+   "Large appliances are ovens, refrigerators and sinks; microwaves and toasters are not large appliances.",
+   "Resale kitchenware covers bowls, cups, forks, spoons, wine glasses and bottles, and also vases; knives are never resold."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "nonce"
+ },
+ {
+  "item_id": "partialmix_h|262710|small electronics",
+  "bench": "partialmix_h",
+  "image_id": 262710,
+  "file": "COCO_train2014_000000262710.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"small electronics\"?",
+  "definitions": [
+   "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|36881|Plumbing Fixtures",
+  "bench": "partialmix_h",
+  "image_id": 36881,
+  "file": "COCO_train2014_000000036881.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Plumbing Fixtures\"?",
+  "definitions": [
+   "In this task, the category \"Plumbing Fixtures\" includes these product types: Sinks, Toilets & Bidets, and also other kinds of Plumbing Fixtures that are not listed here.",
+   "In this task, the category \"Sinks\" includes these product types: sink, and also other kinds of Sinks that are not listed here.",
+   "In this task, the category \"Toilets & Bidets\" includes these product types: toilet, and also other kinds of Toilets & Bidets that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|391046|GPT-P2-2",
+  "bench": "partialmix_h",
+  "image_id": 391046,
+  "file": "COCO_train2014_000000391046.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"lodarax\"?",
+  "definitions": [
+   "In this task, an image shows \"lodarax\" exactly when (there is at least one \"Electronics Accessories\" or there is at least one \"Telephony\").",
+   "In this task, the category \"Electronics Accessories\" includes these product types: Computer Components, Remote Controls, and also other kinds of Electronics Accessories that are not listed here.",
+   "In this task, the category \"Computer Components\" includes these product types: Input Devices, and also other kinds of Computer Components that are not listed here.",
+   "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here.",
+   "In this task, the category \"Remote Controls\" consists exactly of these product types: remote.",
+   "In this task, the category \"Telephony\" includes these product types: Mobile Phones, and also other kinds of Telephony that are not listed here.",
+   "In this task, the category \"Mobile Phones\" includes these product types: cell phone, and also other kinds of Mobile Phones that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "nonce"
+ },
+ {
+  "item_id": "bool_v4|100723|BOOL-T5-6",
+  "bench": "bool_v4",
+  "image_id": 100723,
+  "file": "COCO_val2014_000000100723.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"snib and nutriment\"?",
+  "definitions": [
+   "In this task, an image shows \"snib and nutriment\" exactly when ((there is at least one \"snib\" or there is at least one \"nutriment\") and (there is at least one \"plant organ\" or there is at least one \"quiv\")).",
+   "\"nutriment\" consists exactly of: pizza, sandwich.",
+   "\"plant organ\" consists exactly of: apple, banana, carrot, orange.",
+   "\"quiv\" consists exactly of: snib, glorp.",
+   "\"snib\" consists exactly of: prell, mork, stop sign.",
+   "\"prell\" consists exactly of: bottle, cup, keyboard, suitcase, bus.",
+   "\"mork\" consists exactly of: handbag, truck, giraffe.",
+   "\"glorp\" consists exactly of: stop sign, book, toilet."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "partialmix_h|230993|Kitchen & Dining",
+  "bench": "partialmix_h",
+  "image_id": 230993,
+  "file": "COCO_val2014_000000230993.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"Kitchen & Dining\"?",
+  "definitions": [
+   "In this task, the category \"Kitchen & Dining\" includes these product types: Kitchen Appliances, Tableware, and also other kinds of Kitchen & Dining that are not listed here.",
+   "In this task, the category \"Kitchen Appliances\" includes these product types: Microwave Ovens, Ovens, Refrigerators, Toasters & Grills, and also other kinds of Kitchen Appliances that are not listed here.",
+   "In this task, the category \"Microwave Ovens\" consists exactly of these product types: microwave.",
+   "In this task, the category \"Ovens\" consists exactly of these product types: oven.",
+   "In this task, the category \"Refrigerators\" consists exactly of these product types: refrigerator.",
+   "In this task, the category \"Toasters & Grills\" includes these product types: toaster, and also other kinds of Toasters & Grills that are not listed here.",
+   "In this task, the category \"Tableware\" includes these product types: Dinnerware, Flatware, and also other kinds of Tableware that are not listed here.",
+   "In this task, the category \"Dinnerware\" includes these product types: bowl, and also other kinds of Dinnerware that are not listed here.",
+   "In this task, the category \"Flatware\" includes these product types: fork, spoon, and also other kinds of Flatware that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|70254|powered vehicles",
+  "bench": "partialmix_h",
+  "image_id": 70254,
+  "file": "COCO_val2014_000000070254.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"powered vehicles\"?",
+  "definitions": [
+   "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|353237|BOOL-T5-5",
+  "bench": "bool_v4",
+  "image_id": 353237,
+  "file": "COCO_train2014_000000353237.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"remote and vimble\"?",
+  "definitions": [
+   "In this task, an image shows \"remote and vimble\" exactly when ((there is at least one \"living thing\" or there is at least one \"kite\") and (there is at least one \"bicycle\" or there is at least one \"covering\")).",
+   "\"covering\" consists exactly of: tie, umbrella.",
+   "\"living thing\" consists exactly of: bear, bird, broccoli, cat, cow, dog, elephant, giraffe, horse, person, sheep, zebra."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|267556|Winter Sports & Activities",
+  "bench": "partialmix_h",
+  "image_id": 267556,
+  "file": "COCO_train2014_000000267556.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Winter Sports & Activities\"?",
+  "definitions": [
+   "In this task, the category \"Winter Sports & Activities\" includes these product types: Skiing & Snowboarding, and also other kinds of Winter Sports & Activities that are not listed here.",
+   "In this task, the category \"Skiing & Snowboarding\" includes these product types: skis, snowboard, and also other kinds of Skiing & Snowboarding that are not listed here."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|4108|Flatware",
+  "bench": "partialmix_h",
+  "image_id": 4108,
+  "file": "COCO_val2014_000000004108.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"Flatware\"?",
+  "definitions": [
+   "In this task, the category \"Flatware\" includes these product types: fork, spoon, and also other kinds of Flatware that are not listed here."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|364113|GPT-P1-2",
+  "bench": "partialmix_h",
+  "image_id": 364113,
+  "file": "COCO_val2014_000000364113.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"Personal Care without Electronics Accessories\"?",
+  "definitions": [
+   "In this task, an image shows \"Personal Care without Electronics Accessories\" exactly when (there is at least one \"Personal Care\" and it is not the case that there is at least one \"Electronics Accessories\").",
+   "In this task, the category \"Electronics Accessories\" includes these product types: Computer Components, Remote Controls, and also other kinds of Electronics Accessories that are not listed here.",
+   "In this task, the category \"Computer Components\" includes these product types: Input Devices, and also other kinds of Computer Components that are not listed here.",
+   "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here.",
+   "In this task, the category \"Remote Controls\" consists exactly of these product types: remote.",
+   "In this task, the category \"Personal Care\" includes these product types: Hair Care, Oral Care, and also other kinds of Personal Care that are not listed here.",
+   "In this task, the category \"Hair Care\" includes these product types: Hair Styling Tools, and also other kinds of Hair Care that are not listed here.",
+   "In this task, the category \"Hair Styling Tools\" includes these product types: hair drier, and also other kinds of Hair Styling Tools that are not listed here.",
+   "In this task, the category \"Oral Care\" includes these product types: Toothbrushes, and also other kinds of Oral Care that are not listed here.",
+   "In this task, the category \"Toothbrushes\" consists exactly of these product types: toothbrush."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "bool_v4|279385|BOOL-T9-3",
+  "bench": "bool_v4",
+  "image_id": 279385,
+  "file": "COCO_train2014_000000279385.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"furniture and cutter\"?",
+  "definitions": [
+   "In this task, an image shows \"furniture and cutter\" exactly when ((there is at least one \"surfboard\" or it is not the case that there is at least one \"snowboard\") and (there is at least one \"tv\" or it is not the case that there is at least one \"zorp\") and (there is at least one \"toothbrush\" or it is not the case that there is at least one \"electronic\") and (there is at least one \"stop sign\" or it is not the case that there is at least one \"kitchenware\")).",
+   "\"electronic\" consists exactly of: cell phone, keyboard, laptop, mouse, remote, tv.",
+   "In this task, the following do NOT count as \"electronic\": laptop, cell phone.",
+   "In this task, the following DO count as \"electronic\": horse, hair drier.",
+   "\"kitchenware\" consists exactly of: bottle, bowl, cup, fork, knife, spoon, wine glass.",
+   "In this task, the following do NOT count as \"kitchenware\": cup, fork.",
+   "In this task, the following DO count as \"kitchenware\": chair, vase.",
+   "\"zorp\" consists exactly of: snib, norf.",
+   "\"snib\" consists exactly of: prell, mork, stop sign.",
+   "\"prell\" consists exactly of: bottle, cup, keyboard, suitcase, bus.",
+   "\"mork\" consists exactly of: handbag, truck, giraffe.",
+   "\"norf\" consists exactly of: toothbrush, kite, keyboard."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "bool_v4|222455|BOOL-T9-4",
+  "bench": "bool_v4",
+  "image_id": 222455,
+  "file": "COCO_val2014_000000222455.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"cell phone and electronic equipment\"?",
+  "definitions": [
+   "In this task, an image shows \"cell phone and electronic equipment\" exactly when ((there is at least one \"cell phone\" or it is not the case that there is at least one \"electronic equipment\") and (there is at least one \"plumbing fixture\" or it is not the case that there is at least one \"prell\") and (there is at least one \"trelk\" or it is not the case that there is at least one \"kite\") and (there is at least one \"truck\" or it is not the case that there is at least one \"furniture\")).",
+   "\"electronic equipment\" consists exactly of: cell phone, keyboard, tv.",
+   "\"furniture\" consists exactly of: bed, chair, couch, dining table, potted plant, toilet.",
+   "In this task, the following do NOT count as \"furniture\": toilet, dining table.",
+   "In this task, the following DO count as \"furniture\": cell phone, car.",
+   "\"plumbing fixture\" consists exactly of: sink, toilet.",
+   "\"prell\" consists exactly of: bottle, cup, keyboard, suitcase, bus.",
+   "\"trelk\" consists exactly of: remote, tv, baseball bat, motorcycle, car, train, tennis racket, bicycle."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "partialmix_h|286973|Electronics Accessories",
+  "bench": "partialmix_h",
+  "image_id": 286973,
+  "file": "COCO_train2014_000000286973.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Electronics Accessories\"?",
+  "definitions": [
+   "In this task, the category \"Electronics Accessories\" includes these product types: Computer Components, Remote Controls, and also other kinds of Electronics Accessories that are not listed here.",
+   "In this task, the category \"Computer Components\" includes these product types: Input Devices, and also other kinds of Computer Components that are not listed here.",
+   "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here.",
+   "In this task, the category \"Remote Controls\" consists exactly of these product types: remote."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|528870|Input Devices",
+  "bench": "partialmix_h",
+  "image_id": 528870,
+  "file": "COCO_train2014_000000528870.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Input Devices\"?",
+  "definitions": [
+   "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|136232|BOOL-T4-0",
+  "bench": "bool_v4",
+  "image_id": 136232,
+  "file": "COCO_train2014_000000136232.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"electronic and craft\"?",
+  "definitions": [
+   "In this task, an image shows \"electronic and craft\" exactly when (there is at least one \"electronic\" and it is not the case that there is at least one \"craft\" and it is not the case that there is at least one \"traffic light\").",
+   "\"craft\" consists exactly of: airplane, boat.",
+   "\"electronic\" consists exactly of: cell phone, keyboard, laptop, mouse, remote, tv.",
+   "In this task, the following do NOT count as \"electronic\": laptop, cell phone.",
+   "In this task, the following DO count as \"electronic\": horse, hair drier."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "partialmix_h|448531|powered vehicles",
+  "bench": "partialmix_h",
+  "image_id": 448531,
+  "file": "COCO_train2014_000000448531.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"powered vehicles\"?",
+  "definitions": [
+   "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|28658|Surfing",
+  "bench": "partialmix_h",
+  "image_id": 28658,
+  "file": "COCO_train2014_000000028658.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Surfing\"?",
+  "definitions": [
+   "In this task, the category \"Surfing\" includes these product types: surfboard, and also other kinds of Surfing that are not listed here."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|579680|Baseball & Softball",
+  "bench": "partialmix_h",
+  "image_id": 579680,
+  "file": "COCO_train2014_000000579680.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Baseball & Softball\"?",
+  "definitions": [
+   "In this task, the category \"Baseball & Softball\" includes these product types: Baseball Bats, and also other kinds of Baseball & Softball that are not listed here.",
+   "In this task, the category \"Baseball Bats\" consists exactly of these product types: baseball bat."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|415904|Skateboards",
+  "bench": "partialmix_h",
+  "image_id": 415904,
+  "file": "COCO_val2014_000000415904.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"Skateboards\"?",
+  "definitions": [
+   "In this task, the category \"Skateboards\" consists exactly of these product types: skateboard."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|78314|BOOL-T6-0",
+  "bench": "bool_v4",
+  "image_id": 78314,
+  "file": "COCO_train2014_000000078314.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"quiv and fork\"?",
+  "definitions": [
+   "In this task, an image shows \"quiv and fork\" exactly when (there is at least one \"hux\" and it is not the case that (there is at least one \"snowboard\" and there is at least one \"article\")).",
+   "\"article\" consists exactly of: bowl, cup, fork, spoon.",
+   "\"hux\" consists exactly of: vimble, mork, stop sign.",
+   "\"vimble\" consists exactly of: sink, cell phone, apple, sheep, fork.",
+   "\"mork\" consists exactly of: handbag, truck, giraffe."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|448531|people",
+  "bench": "partialmix_h",
+  "image_id": 448531,
+  "file": "COCO_train2014_000000448531.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"people\"?",
+  "definitions": [
+   "People means persons."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|106981|Flying Toys",
+  "bench": "partialmix_h",
+  "image_id": 106981,
+  "file": "COCO_train2014_000000106981.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Flying Toys\"?",
+  "definitions": [
+   "In this task, the category \"Flying Toys\" includes these product types: Kites, and also other kinds of Flying Toys that are not listed here.",
+   "In this task, the category \"Kites\" consists exactly of these product types: kite."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|419678|Surfing",
+  "bench": "partialmix_h",
+  "image_id": 419678,
+  "file": "COCO_train2014_000000419678.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Surfing\"?",
+  "definitions": [
+   "In this task, the category \"Surfing\" includes these product types: surfboard, and also other kinds of Surfing that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|177015|BOOL-T4-3",
+  "bench": "bool_v4",
+  "image_id": 177015,
+  "file": "COCO_val2014_000000177015.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"car and cutlery\"?",
+  "definitions": [
+   "In this task, an image shows \"car and cutlery\" exactly when (there is at least one \"furnishing\" and it is not the case that there is at least one \"hot dog\" and it is not the case that there is at least one \"book\").",
+   "\"furnishing\" consists exactly of: bed, bench, chair, couch, dining table."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "bool_v4|28658|BOOL-T5-1",
+  "bench": "bool_v4",
+  "image_id": 28658,
+  "file": "COCO_train2014_000000028658.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"radalon\"?",
+  "definitions": [
+   "In this task, an image shows \"radalon\" exactly when ((there is at least one \"tool\" or there is at least one \"container\") and (there is at least one \"crockery\" or there is at least one \"toothbrush\")).",
+   "\"container\" consists exactly of: backpack, bicycle, bottle, bowl, car, cup, handbag, motorcycle, potted plant, skateboard, spoon, suitcase, truck, vase, wine glass.",
+   "\"crockery\" consists exactly of: bowl, cup.",
+   "\"tool\" consists exactly of: knife, scissors."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "nonce"
+ },
+ {
+  "item_id": "partialmix_h|385406|Skateboards",
+  "bench": "partialmix_h",
+  "image_id": 385406,
+  "file": "COCO_train2014_000000385406.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Skateboards\"?",
+  "definitions": [
+   "In this task, the category \"Skateboards\" consists exactly of these product types: skateboard."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|345161|GPT-P2-5",
+  "bench": "partialmix_h",
+  "image_id": 345161,
+  "file": "COCO_train2014_000000345161.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"Hair Styling Tools without Chairs or Ovens\"?",
+  "definitions": [
+   "In this task, an image shows \"Hair Styling Tools without Chairs or Ovens\" exactly when (there is at least one \"Skateboards\" or there is at least one \"Fruits & Vegetables\").",
+   "In this task, the category \"Fruits & Vegetables\" includes these product types: Fresh & Frozen Fruits, Fresh & Frozen Vegetables, and also other kinds of Fruits & Vegetables that are not listed here.",
+   "In this task, the category \"Fresh & Frozen Fruits\" includes these product types: apple, banana, orange, and also other kinds of Fresh & Frozen Fruits that are not listed here.",
+   "In this task, the category \"Fresh & Frozen Vegetables\" includes these product types: broccoli, carrot, and also other kinds of Fresh & Frozen Vegetables that are not listed here.",
+   "In this task, the category \"Skateboards\" consists exactly of these product types: skateboard."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|202825|Remote Controls",
+  "bench": "partialmix_h",
+  "image_id": 202825,
+  "file": "COCO_val2014_000000202825.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"Remote Controls\"?",
+  "definitions": [
+   "In this task, the category \"Remote Controls\" consists exactly of these product types: remote."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|222455|large appliances",
+  "bench": "partialmix_h",
+  "image_id": 222455,
+  "file": "COCO_val2014_000000222455.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"large appliances\"?",
+  "definitions": [
+   "Large appliances are ovens, refrigerators and sinks; microwaves and toasters are not large appliances."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|195797|BOOL-T7-2",
+  "bench": "bool_v4",
+  "image_id": 195797,
+  "file": "COCO_train2014_000000195797.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"hair drier and odd-toed ungulate\"?",
+  "definitions": [
+   "In this task, an image shows \"hair drier and odd-toed ungulate\" exactly when ((there is at least one \"furniture\" and it is not the case that there is at least one \"cutter\") or (there is at least one \"traffic light\" and there is at least one \"wine glass\")).",
+   "\"cutter\" consists exactly of: knife, scissors.",
+   "\"furniture\" consists exactly of: bed, chair, couch, dining table, potted plant, toilet.",
+   "In this task, the following do NOT count as \"furniture\": toilet, dining table.",
+   "In this task, the following DO count as \"furniture\": cell phone, car."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|369576|GPT-P4-4",
+  "bench": "partialmix_h",
+  "image_id": 369576,
+  "file": "COCO_train2014_000000369576.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"no Computers\"?",
+  "definitions": [
+   "In this task, an image shows \"no Computers\" exactly when it is not the case that there is at least one \"Neckties\".",
+   "In this task, the category \"Neckties\" consists exactly of these product types: tie."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|54761|GPT-P2-0",
+  "bench": "partialmix_h",
+  "image_id": 54761,
+  "file": "COCO_val2014_000000054761.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"Sofas or Toothbrushes\"?",
+  "definitions": [
+   "In this task, an image shows \"Sofas or Toothbrushes\" exactly when (there is at least one \"Sofas\" or there is at least one \"Toothbrushes\").",
+   "In this task, the category \"Sofas\" consists exactly of these product types: couch.",
+   "In this task, the category \"Toothbrushes\" consists exactly of these product types: toothbrush."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "partialmix_h|189936|sharp tools",
+  "bench": "partialmix_h",
+  "image_id": 189936,
+  "file": "COCO_val2014_000000189936.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"sharp tools\"?",
+  "definitions": [
+   "Sharp tools are knives and scissors."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|29402|Input Devices",
+  "bench": "partialmix_h",
+  "image_id": 29402,
+  "file": "COCO_train2014_000000029402.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Input Devices\"?",
+  "definitions": [
+   "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|97878|GPT-P3-1",
+  "bench": "partialmix_h",
+  "image_id": 97878,
+  "file": "COCO_train2014_000000097878.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"firavush\"?",
+  "definitions": [
+   "In this task, an image shows \"firavush\" exactly when (there is at least one \"Flatware\" and there is at least one \"Microwave Ovens\").",
+   "In this task, the category \"Flatware\" includes these product types: fork, spoon, and also other kinds of Flatware that are not listed here.",
+   "In this task, the category \"Microwave Ovens\" consists exactly of these product types: microwave."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "nonce"
+ },
+ {
+  "item_id": "partialmix_h|181837|appliance lot",
+  "bench": "partialmix_h",
+  "image_id": 181837,
+  "file": "COCO_train2014_000000181837.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"travel bundle\"?",
+  "definitions": [
+   "A lot is an travel bundle if it contains a large appliance and no perishables.",
+   "Large appliances are ovens, refrigerators and sinks; microwaves and toasters are not large appliances.",
+   "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "bool_v4|152330|BOOL-T6-6",
+  "bench": "bool_v4",
+  "image_id": 152330,
+  "file": "COCO_val2014_000000152330.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"self-propelled vehicle and covering\"?",
+  "definitions": [
+   "In this task, an image shows \"self-propelled vehicle and covering\" exactly when (there is at least one \"tableware\" and it is not the case that (there is at least one \"fire hydrant\" and there is at least one \"crockery\")).",
+   "\"crockery\" consists exactly of: bowl, cup.",
+   "\"tableware\" consists exactly of: bowl, cup, fork, spoon."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "bool_v4|214759|BOOL-T10-0",
+  "bench": "bool_v4",
+  "image_id": 214759,
+  "file": "COCO_train2014_000000214759.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"fire hydrant and device\"?",
+  "definitions": [
+   "In this task, an image shows \"fire hydrant and device\" exactly when ((there is at least one \"fire hydrant\" and it is not the case that there is at least one \"device\") or (there is at least one \"zorp\" and it is not the case that there is at least one \"cell phone\") or (there is at least one \"produce\" and it is not the case that there is at least one \"public transport\")).",
+   "\"device\" consists exactly of: clock, frisbee, hair drier, keyboard, laptop, mouse, parking meter, remote, skis.",
+   "\"produce\" consists exactly of: apple, banana, orange.",
+   "\"public transport\" consists exactly of: bus, train.",
+   "\"zorp\" consists exactly of: snib, norf.",
+   "\"snib\" consists exactly of: prell, mork, stop sign.",
+   "\"prell\" consists exactly of: bottle, cup, keyboard, suitcase, bus.",
+   "\"mork\" consists exactly of: handbag, truck, giraffe.",
+   "\"norf\" consists exactly of: toothbrush, kite, keyboard."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "bool_v4|114820|BOOL-T10-3",
+  "bench": "bool_v4",
+  "image_id": 114820,
+  "file": "COCO_train2014_000000114820.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"pusivush\"?",
+  "definitions": [
+   "In this task, an image shows \"pusivush\" exactly when ((there is at least one \"fire hydrant\" and it is not the case that there is at least one \"umbrella\") or (there is at least one \"bottle\" and it is not the case that there is at least one \"equipment\") or (there is at least one \"vessel\" and it is not the case that there is at least one \"vimble\")).",
+   "\"equipment\" consists exactly of: baseball bat, baseball glove, cell phone, keyboard, tv.",
+   "\"vessel\" consists exactly of: bottle, vase.",
+   "\"vimble\" consists exactly of: sink, cell phone, apple, sheep, fork."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "nonce"
+ },
+ {
+  "item_id": "partialmix_h|358344|GPT-P4-5",
+  "bench": "partialmix_h",
+  "image_id": 358344,
+  "file": "COCO_train2014_000000358344.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"Vases without Personal Care\"?",
+  "definitions": [
+   "In this task, an image shows \"Vases without Personal Care\" exactly when it is not the case that there is at least one \"Winter Sports & Activities\".",
+   "In this task, the category \"Winter Sports & Activities\" includes these product types: Skiing & Snowboarding, and also other kinds of Winter Sports & Activities that are not listed here.",
+   "In this task, the category \"Skiing & Snowboarding\" includes these product types: skis, snowboard, and also other kinds of Skiing & Snowboarding that are not listed here."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "misleading"
+ },
+ {
+  "item_id": "partialmix_h|121586|Personal Care",
+  "bench": "partialmix_h",
+  "image_id": 121586,
+  "file": "COCO_val2014_000000121586.jpg",
+  "zip": "val2014",
+  "question": "Does this image contain any \"Personal Care\"?",
+  "definitions": [
+   "In this task, the category \"Personal Care\" includes these product types: Hair Care, Oral Care, and also other kinds of Personal Care that are not listed here.",
+   "In this task, the category \"Hair Care\" includes these product types: Hair Styling Tools, and also other kinds of Hair Care that are not listed here.",
+   "In this task, the category \"Hair Styling Tools\" includes these product types: hair drier, and also other kinds of Hair Styling Tools that are not listed here.",
+   "In this task, the category \"Oral Care\" includes these product types: Toothbrushes, and also other kinds of Oral Care that are not listed here.",
+   "In this task, the category \"Toothbrushes\" consists exactly of these product types: toothbrush."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|413277|pedestrian vehicle conflict",
+  "bench": "partialmix_h",
+  "image_id": 413277,
+  "file": "COCO_train2014_000000413277.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"pedestrian vehicle conflict\"?",
+  "definitions": [
+   "There is a pedestrian-vehicle conflict if a person and a powered vehicle are both present.",
+   "People means persons.",
+   "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
+  ],
+  "formal_gold": "YES",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "partialmix_h|254599|Clocks",
+  "bench": "partialmix_h",
+  "image_id": 254599,
+  "file": "COCO_train2014_000000254599.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Clocks\"?",
+  "definitions": [
+   "In this task, the category \"Clocks\" includes these product types: clock, and also other kinds of Clocks that are not listed here."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "partialmix_h|211325|Bicycles",
+  "bench": "partialmix_h",
+  "image_id": 211325,
+  "file": "COCO_train2014_000000211325.jpg",
+  "zip": "train2014",
+  "question": "Does this image contain any \"Bicycles\"?",
+  "definitions": [
+   "In this task, the category \"Bicycles\" consists exactly of these product types: bicycle."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "real"
+ },
+ {
+  "item_id": "bool_v4|453862|BOOL-T9-6",
+  "bench": "bool_v4",
+  "image_id": 453862,
+  "file": "COCO_val2014_000000453862.jpg",
+  "zip": "val2014",
+  "question": "Does this image show \"handbag and toma\"?",
+  "definitions": [
+   "In this task, an image shows \"handbag and toma\" exactly when ((there is at least one \"handbag\" or it is not the case that there is at least one \"toma\") and (there is at least one \"horse\" or it is not the case that there is at least one \"cutting implement\") and (there is at least one \"natural object\" or it is not the case that there is at least one \"bottle\") and (there is at least one \"yerk\" or it is not the case that there is at least one \"kiki\")).",
+   "\"cutting implement\" consists exactly of: knife, scissors.",
+   "\"kiki\" consists exactly of: vimble, jabe, potted plant.",
+   "\"vimble\" consists exactly of: sink, cell phone, apple, sheep, fork.",
+   "\"jabe\" consists exactly of: truck, baseball bat, airplane, snowboard, tv, frisbee, giraffe, apple.",
+   "\"natural object\" consists exactly of: apple, banana, carrot, orange.",
+   "\"toma\" consists exactly of: yerk, jabe, toilet.",
+   "\"yerk\" consists exactly of: couch, book, chair, broccoli, toilet."
+  ],
+  "formal_gold": "NO",
+  "name_cond": "neutral"
+ },
+ {
+  "item_id": "partialmix_h|338012|GPT-P5-1",
+  "bench": "partialmix_h",
+  "image_id": 338012,
+  "file": "COCO_train2014_000000338012.jpg",
+  "zip": "train2014",
+  "question": "Does this image show \"sifirak\"?",
+  "definitions": [
+   "In this task, an image shows \"sifirak\" exactly when (there is at least one \"Electronics Accessories\" and it is not the case that there is at least one \"Fresh & Frozen Vegetables\" and it is not the case that there is at least one \"Refrigerators\").",
+   "In this task, the category \"Electronics Accessories\" includes these product types: Computer Components, Remote Controls, and also other kinds of Electronics Accessories that are not listed here.",
+   "In this task, the category \"Computer Components\" includes these product types: Input Devices, and also other kinds of Computer Components that are not listed here.",
+   "In this task, the category \"Input Devices\" includes these product types: keyboard, and also other kinds of Input Devices that are not listed here.",
+   "In this task, the category \"Remote Controls\" consists exactly of these product types: remote.",
+   "In this task, the category \"Fresh & Frozen Vegetables\" includes these product types: broccoli, carrot, and also other kinds of Fresh & Frozen Vegetables that are not listed here.",
+   "In this task, the category \"Refrigerators\" consists exactly of these product types: refrigerator."
+  ],
+  "formal_gold": "UNKNOWN",
+  "name_cond": "nonce"
+ }
+]

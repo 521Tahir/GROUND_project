@@ -1,0 +1,3473 @@
+{
+ "ontology": {
+  "Clothing": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Clothing",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Outerwear",
+      "Sleepwear & Loungewear",
+      "Underwear & Socks",
+      "bridal_gown",
+      "dress",
+      "kimono",
+      "other kinds of Clothing not listed",
+      "skirt",
+      "sportswear",
+      "swimsuit",
+      "tux"
+     ]
+    }
+   ],
+   "members": [
+    "brassiere",
+    "bridal_gown",
+    "chap",
+    "dress",
+    "kimono",
+    "pajamas",
+    "robe",
+    "skirt",
+    "sock",
+    "sportswear",
+    "swimsuit",
+    "tux",
+    "underwear",
+    "vest"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Clothing\" includes these product types: Outerwear, Sleepwear & Loungewear, Underwear & Socks, bridal_gown, dress, kimono, skirt, sportswear, swimsuit, tux, and also other kinds of Clothing that are not listed here."
+  },
+  "Outerwear": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Clothing > Outerwear",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chap",
+      "other kinds of Outerwear not listed",
+      "vest"
+     ]
+    }
+   ],
+   "members": [
+    "chap",
+    "vest"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Outerwear\" includes these product types: chap, vest, and also other kinds of Outerwear that are not listed here."
+  },
+  "Sleepwear & Loungewear": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Clothing > Sleepwear & Loungewear",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Sleepwear & Loungewear not listed",
+      "pajamas",
+      "robe"
+     ]
+    }
+   ],
+   "members": [
+    "pajamas",
+    "robe"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Sleepwear & Loungewear\" includes these product types: pajamas, robe, and also other kinds of Sleepwear & Loungewear that are not listed here."
+  },
+  "Underwear & Socks": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Clothing > Underwear & Socks",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "brassiere",
+      "other kinds of Underwear & Socks not listed",
+      "sock",
+      "underwear"
+     ]
+    }
+   ],
+   "members": [
+    "brassiere",
+    "sock",
+    "underwear"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Underwear & Socks\" includes these product types: brassiere, sock, underwear, and also other kinds of Underwear & Socks that are not listed here."
+  },
+  "Clothing Accessories": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Clothing Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Hair Accessories",
+      "bandanna",
+      "belt",
+      "belt_buckle",
+      "cincture",
+      "cufflink",
+      "handkerchief",
+      "hat",
+      "necktie",
+      "other kinds of Clothing Accessories not listed",
+      "shawl",
+      "sunglasses",
+      "suspenders",
+      "turban",
+      "wristband"
+     ]
+    }
+   ],
+   "members": [
+    "bandanna",
+    "barrette",
+    "belt",
+    "belt_buckle",
+    "cincture",
+    "cufflink",
+    "handkerchief",
+    "hat",
+    "headband",
+    "necktie",
+    "shawl",
+    "sunglasses",
+    "suspenders",
+    "tiara",
+    "turban",
+    "wig",
+    "wristband"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Clothing Accessories\" includes these product types: Hair Accessories, bandanna, belt, belt_buckle, cincture, cufflink, handkerchief, hat, necktie, shawl, sunglasses, suspenders, turban, wristband, and also other kinds of Clothing Accessories that are not listed here."
+  },
+  "Hair Accessories": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Clothing Accessories > Hair Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "barrette",
+      "headband",
+      "other kinds of Hair Accessories not listed",
+      "tiara",
+      "wig"
+     ]
+    }
+   ],
+   "members": [
+    "barrette",
+    "headband",
+    "tiara",
+    "wig"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Hair Accessories\" includes these product types: barrette, headband, tiara, wig, and also other kinds of Hair Accessories that are not listed here."
+  },
+  "Costumes & Accessories": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Costumes & Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "costume",
+      "mask",
+      "other kinds of Costumes & Accessories not listed"
+     ]
+    }
+   ],
+   "members": [
+    "costume",
+    "mask"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Costumes & Accessories\" includes these product types: costume, mask, and also other kinds of Costumes & Accessories that are not listed here."
+  },
+  "Jewelry": {
+   "family": "GPT-LVIS",
+   "path": "Apparel & Accessories > Jewelry",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "anklet",
+      "bracelet",
+      "earring",
+      "jewelry",
+      "necklace",
+      "other kinds of Jewelry not listed",
+      "ring",
+      "watch"
+     ]
+    }
+   ],
+   "members": [
+    "anklet",
+    "bracelet",
+    "earring",
+    "jewelry",
+    "necklace",
+    "ring",
+    "watch"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Jewelry\" includes these product types: anklet, bracelet, earring, jewelry, necklace, ring, watch, and also other kinds of Jewelry that are not listed here."
+  },
+  "Hobbies & Creative Arts": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Arts & Crafts",
+      "Musical Instruments",
+      "other kinds of Hobbies & Creative Arts not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bagpipe",
+    "bass_horn",
+    "bead",
+    "chime",
+    "clarinet",
+    "cymbal",
+    "guitar",
+    "knitting_needle",
+    "musical_instrument",
+    "palette",
+    "piano",
+    "safety_pin",
+    "saxophone",
+    "sewing_machine",
+    "tambourine",
+    "thimble",
+    "thread",
+    "violin"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Hobbies & Creative Arts\" includes these product types: Arts & Crafts, Musical Instruments, and also other kinds of Hobbies & Creative Arts that are not listed here."
+  },
+  "Arts & Crafts": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Art & Crafting Materials",
+      "Art & Crafting Tools",
+      "other kinds of Arts & Crafts not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bead",
+    "knitting_needle",
+    "palette",
+    "safety_pin",
+    "sewing_machine",
+    "thimble",
+    "thread"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Arts & Crafts\" includes these product types: Art & Crafting Materials, Art & Crafting Tools, and also other kinds of Arts & Crafts that are not listed here."
+  },
+  "Art & Crafting Materials": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts > Art & Crafting Materials",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bead",
+      "other kinds of Art & Crafting Materials not listed",
+      "thread"
+     ]
+    }
+   ],
+   "members": [
+    "bead",
+    "thread"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Art & Crafting Materials\" includes these product types: bead, thread, and also other kinds of Art & Crafting Materials that are not listed here."
+  },
+  "Art & Crafting Tools": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts > Art & Crafting Tools",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "knitting_needle",
+      "other kinds of Art & Crafting Tools not listed",
+      "palette",
+      "safety_pin",
+      "sewing_machine",
+      "thimble"
+     ]
+    }
+   ],
+   "members": [
+    "knitting_needle",
+    "palette",
+    "safety_pin",
+    "sewing_machine",
+    "thimble"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Art & Crafting Tools\" includes these product types: knitting_needle, palette, safety_pin, sewing_machine, thimble, and also other kinds of Art & Crafting Tools that are not listed here."
+  },
+  "Musical Instruments": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Percussion",
+      "String Instruments",
+      "Woodwinds",
+      "bagpipe",
+      "bass_horn",
+      "musical_instrument",
+      "other kinds of Musical Instruments not listed",
+      "piano"
+     ]
+    }
+   ],
+   "members": [
+    "bagpipe",
+    "bass_horn",
+    "chime",
+    "clarinet",
+    "cymbal",
+    "guitar",
+    "musical_instrument",
+    "piano",
+    "saxophone",
+    "tambourine",
+    "violin"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Musical Instruments\" includes these product types: Percussion, String Instruments, Woodwinds, bagpipe, bass_horn, musical_instrument, piano, and also other kinds of Musical Instruments that are not listed here."
+  },
+  "Percussion": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > Percussion",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chime",
+      "cymbal",
+      "other kinds of Percussion not listed",
+      "tambourine"
+     ]
+    }
+   ],
+   "members": [
+    "chime",
+    "cymbal",
+    "tambourine"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Percussion\" includes these product types: chime, cymbal, tambourine, and also other kinds of Percussion that are not listed here."
+  },
+  "String Instruments": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > String Instruments",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "guitar",
+      "other kinds of String Instruments not listed",
+      "violin"
+     ]
+    }
+   ],
+   "members": [
+    "guitar",
+    "violin"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"String Instruments\" includes these product types: guitar, violin, and also other kinds of String Instruments that are not listed here."
+  },
+  "Woodwinds": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > Woodwinds",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "clarinet",
+      "other kinds of Woodwinds not listed",
+      "saxophone"
+     ]
+    }
+   ],
+   "members": [
+    "clarinet",
+    "saxophone"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Woodwinds\" includes these product types: clarinet, saxophone, and also other kinds of Woodwinds that are not listed here."
+  },
+  "Party & Celebration": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Party & Celebration",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Party Supplies",
+      "other kinds of Party & Celebration not listed",
+      "tissue_paper"
+     ]
+    }
+   ],
+   "members": [
+    "balloon",
+    "banner",
+    "tissue_paper"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Party & Celebration\" includes these product types: Party Supplies, tissue_paper, and also other kinds of Party & Celebration that are not listed here."
+  },
+  "Party Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Arts & Entertainment > Party & Celebration > Party Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "balloon",
+      "banner",
+      "other kinds of Party Supplies not listed"
+     ]
+    }
+   ],
+   "members": [
+    "balloon",
+    "banner"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Party Supplies\" includes these product types: balloon, banner, and also other kinds of Party Supplies that are not listed here."
+  },
+  "Cameras": {
+   "family": "GPT-LVIS",
+   "path": "Cameras & Optics > Cameras",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "camera",
+      "other kinds of Cameras not listed",
+      "webcam"
+     ]
+    }
+   ],
+   "members": [
+    "camera",
+    "webcam"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Cameras\" includes these product types: camera, webcam, and also other kinds of Cameras that are not listed here."
+  },
+  "Audio": {
+   "family": "GPT-LVIS",
+   "path": "Electronics > Audio",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Audio Components",
+      "bullhorn",
+      "other kinds of Audio not listed",
+      "radio_receiver"
+     ]
+    }
+   ],
+   "members": [
+    "bullhorn",
+    "earphone",
+    "headset",
+    "microphone",
+    "radio_receiver"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Audio\" includes these product types: Audio Components, bullhorn, radio_receiver, and also other kinds of Audio that are not listed here."
+  },
+  "Audio Components": {
+   "family": "GPT-LVIS",
+   "path": "Electronics > Audio > Audio Components",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Headphones & Headsets",
+      "microphone",
+      "other kinds of Audio Components not listed"
+     ]
+    }
+   ],
+   "members": [
+    "earphone",
+    "headset",
+    "microphone"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Audio Components\" includes these product types: Headphones & Headsets, microphone, and also other kinds of Audio Components that are not listed here."
+  },
+  "Headphones & Headsets": {
+   "family": "GPT-LVIS",
+   "path": "Electronics > Audio > Audio Components > Headphones & Headsets",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "earphone",
+      "headset"
+     ]
+    }
+   ],
+   "members": [
+    "earphone",
+    "headset"
+   ],
+   "declared": "closed",
+   "depth": 4,
+   "nl": "In this task, the category \"Headphones & Headsets\" consists exactly of these product types: earphone, headset."
+  },
+  "Communications": {
+   "family": "GPT-LVIS",
+   "path": "Electronics > Communications",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "beeper",
+      "cellular_telephone",
+      "other kinds of Communications not listed"
+     ]
+    }
+   ],
+   "members": [
+    "beeper",
+    "cellular_telephone"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Communications\" includes these product types: beeper, cellular_telephone, and also other kinds of Communications that are not listed here."
+  },
+  "Electronics Accessories": {
+   "family": "GPT-LVIS",
+   "path": "Electronics > Electronics Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "antenna",
+      "battery",
+      "other kinds of Electronics Accessories not listed",
+      "remote_control"
+     ]
+    }
+   ],
+   "members": [
+    "antenna",
+    "battery",
+    "remote_control"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Electronics Accessories\" includes these product types: antenna, battery, remote_control, and also other kinds of Electronics Accessories that are not listed here."
+  },
+  "Beverages": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Beverages",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Alcoholic Beverages",
+      "milk",
+      "other kinds of Beverages not listed"
+     ]
+    }
+   ],
+   "members": [
+    "alcohol",
+    "liquor",
+    "milk",
+    "tequila",
+    "vodka"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Beverages\" includes these product types: Alcoholic Beverages, milk, and also other kinds of Beverages that are not listed here."
+  },
+  "Alcoholic Beverages": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Beverages > Alcoholic Beverages",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Liquor & Spirits",
+      "alcohol",
+      "other kinds of Alcoholic Beverages not listed"
+     ]
+    }
+   ],
+   "members": [
+    "alcohol",
+    "liquor",
+    "tequila",
+    "vodka"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Alcoholic Beverages\" includes these product types: Liquor & Spirits, alcohol, and also other kinds of Alcoholic Beverages that are not listed here."
+  },
+  "Liquor & Spirits": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Beverages > Alcoholic Beverages > Liquor & Spirits",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "liquor",
+      "other kinds of Liquor & Spirits not listed",
+      "tequila",
+      "vodka"
+     ]
+    }
+   ],
+   "members": [
+    "liquor",
+    "tequila",
+    "vodka"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Liquor & Spirits\" includes these product types: liquor, tequila, vodka, and also other kinds of Liquor & Spirits that are not listed here."
+  },
+  "Bakery": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Bakery",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bagel",
+      "cookie",
+      "cupcake",
+      "doughnut",
+      "fudge",
+      "muffin",
+      "other kinds of Bakery not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bagel",
+    "cookie",
+    "cupcake",
+    "doughnut",
+    "fudge",
+    "muffin"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Bakery\" includes these product types: bagel, cookie, cupcake, doughnut, fudge, muffin, and also other kinds of Bakery that are not listed here."
+  },
+  "Condiments & Sauces": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Condiments & Sauces",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "honey",
+      "hot_sauce",
+      "other kinds of Condiments & Sauces not listed"
+     ]
+    }
+   ],
+   "members": [
+    "honey",
+    "hot_sauce"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Condiments & Sauces\" includes these product types: honey, hot_sauce, and also other kinds of Condiments & Sauces that are not listed here."
+  },
+  "Dairy Products": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Dairy Products",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Dairy Products not listed",
+      "sour_cream",
+      "whipped_cream",
+      "yogurt"
+     ]
+    }
+   ],
+   "members": [
+    "sour_cream",
+    "whipped_cream",
+    "yogurt"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Dairy Products\" includes these product types: sour_cream, whipped_cream, yogurt, and also other kinds of Dairy Products that are not listed here."
+  },
+  "Dips & Spreads": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Dips & Spreads",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "hummus",
+      "other kinds of Dips & Spreads not listed",
+      "salsa"
+     ]
+    }
+   ],
+   "members": [
+    "hummus",
+    "salsa"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Dips & Spreads\" includes these product types: hummus, salsa, and also other kinds of Dips & Spreads that are not listed here."
+  },
+  "Fresh & Frozen Fruits": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "apple",
+      "apricot",
+      "avocado",
+      "banana",
+      "cherry",
+      "coconut",
+      "grape",
+      "lemon",
+      "lime",
+      "melon",
+      "other kinds of Fresh & Frozen Fruits not listed",
+      "papaya",
+      "pear",
+      "persimmon",
+      "pineapple"
+     ]
+    }
+   ],
+   "members": [
+    "apple",
+    "apricot",
+    "avocado",
+    "banana",
+    "cherry",
+    "coconut",
+    "grape",
+    "lemon",
+    "lime",
+    "melon",
+    "papaya",
+    "pear",
+    "persimmon",
+    "pineapple"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Fresh & Frozen Fruits\" includes these product types: apple, apricot, avocado, banana, cherry, coconut, grape, lemon, lime, melon, papaya, pear, persimmon, pineapple, and also other kinds of Fresh & Frozen Fruits that are not listed here."
+  },
+  "Fresh & Frozen Vegetables": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Vegetables",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "artichoke",
+      "asparagus",
+      "broccoli",
+      "carrot",
+      "cauliflower",
+      "celery",
+      "cucumber",
+      "edible_corn",
+      "eggplant",
+      "garlic",
+      "lettuce",
+      "mushroom",
+      "onion",
+      "other kinds of Fresh & Frozen Vegetables not listed",
+      "pepper",
+      "potato",
+      "radish",
+      "sweet_potato",
+      "tomato"
+     ]
+    }
+   ],
+   "members": [
+    "artichoke",
+    "asparagus",
+    "broccoli",
+    "carrot",
+    "cauliflower",
+    "celery",
+    "cucumber",
+    "edible_corn",
+    "eggplant",
+    "garlic",
+    "lettuce",
+    "mushroom",
+    "onion",
+    "pepper",
+    "potato",
+    "radish",
+    "sweet_potato",
+    "tomato"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Fresh & Frozen Vegetables\" includes these product types: artichoke, asparagus, broccoli, carrot, cauliflower, celery, cucumber, edible_corn, eggplant, garlic, lettuce, mushroom, onion, pepper, potato, radish, sweet_potato, tomato, and also other kinds of Fresh & Frozen Vegetables that are not listed here."
+  },
+  "Snack Foods": {
+   "family": "GPT-LVIS",
+   "path": "Food, Beverages & Tobacco > Food Items > Snack Foods",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "cracker",
+      "crouton",
+      "other kinds of Snack Foods not listed",
+      "pretzel"
+     ]
+    }
+   ],
+   "members": [
+    "cracker",
+    "crouton",
+    "pretzel"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Snack Foods\" includes these product types: cracker, crouton, pretzel, and also other kinds of Snack Foods that are not listed here."
+  },
+  "Cabinets & Storage": {
+   "family": "GPT-LVIS",
+   "path": "Furniture > Cabinets & Storage",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "dresser",
+      "file_cabinet",
+      "other kinds of Cabinets & Storage not listed"
+     ]
+    }
+   ],
+   "members": [
+    "dresser",
+    "file_cabinet"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Cabinets & Storage\" includes these product types: dresser, file_cabinet, and also other kinds of Cabinets & Storage that are not listed here."
+  },
+  "Chairs": {
+   "family": "GPT-LVIS",
+   "path": "Furniture > Chairs",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chair",
+      "chaise_longue",
+      "other kinds of Chairs not listed",
+      "rocking_chair"
+     ]
+    }
+   ],
+   "members": [
+    "chair",
+    "chaise_longue",
+    "rocking_chair"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Chairs\" includes these product types: chair, chaise_longue, rocking_chair, and also other kinds of Chairs that are not listed here."
+  },
+  "Tables": {
+   "family": "GPT-LVIS",
+   "path": "Furniture > Tables",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "coffee_table",
+      "other kinds of Tables not listed",
+      "table"
+     ]
+    }
+   ],
+   "members": [
+    "coffee_table",
+    "table"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Tables\" includes these product types: coffee_table, table, and also other kinds of Tables that are not listed here."
+  },
+  "Hardware Accessories": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Hardware Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "coil",
+      "hinge",
+      "other kinds of Hardware Accessories not listed",
+      "tarp"
+     ]
+    }
+   ],
+   "members": [
+    "coil",
+    "hinge",
+    "tarp"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Hardware Accessories\" includes these product types: coil, hinge, tarp, and also other kinds of Hardware Accessories that are not listed here."
+  },
+  "Plumbing": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Plumbing",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Plumbing Fixtures",
+      "other kinds of Plumbing not listed",
+      "shower_head"
+     ]
+    }
+   ],
+   "members": [
+    "bathtub",
+    "faucet",
+    "shower_head",
+    "sink",
+    "toilet",
+    "urinal"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Plumbing\" includes these product types: Plumbing Fixtures, shower_head, and also other kinds of Plumbing that are not listed here."
+  },
+  "Plumbing Fixtures": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Plumbing > Plumbing Fixtures",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Toilets & Bidets",
+      "bathtub",
+      "faucet",
+      "other kinds of Plumbing Fixtures not listed",
+      "sink"
+     ]
+    }
+   ],
+   "members": [
+    "bathtub",
+    "faucet",
+    "sink",
+    "toilet",
+    "urinal"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Plumbing Fixtures\" includes these product types: Toilets & Bidets, bathtub, faucet, sink, and also other kinds of Plumbing Fixtures that are not listed here."
+  },
+  "Toilets & Bidets": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Plumbing > Plumbing Fixtures > Toilets & Bidets",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Toilets & Bidets not listed",
+      "toilet",
+      "urinal"
+     ]
+    }
+   ],
+   "members": [
+    "toilet",
+    "urinal"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Toilets & Bidets\" includes these product types: toilet, urinal, and also other kinds of Toilets & Bidets that are not listed here."
+  },
+  "Power & Electrical Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Power & Electrical Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "generator",
+      "other kinds of Power & Electrical Supplies not listed",
+      "solar_array"
+     ]
+    }
+   ],
+   "members": [
+    "generator",
+    "solar_array"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Power & Electrical Supplies\" includes these product types: generator, solar_array, and also other kinds of Power & Electrical Supplies that are not listed here."
+  },
+  "Tools": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Tools",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Flashlights & Headlamps",
+      "Ladders & Scaffolding",
+      "ax",
+      "crowbar",
+      "drill",
+      "hammer",
+      "handle",
+      "other kinds of Tools not listed",
+      "pliers",
+      "screwdriver",
+      "sharpener",
+      "tape_measure",
+      "wrench"
+     ]
+    }
+   ],
+   "members": [
+    "ax",
+    "crowbar",
+    "drill",
+    "flashlight",
+    "hammer",
+    "handle",
+    "headlight",
+    "ladder",
+    "pliers",
+    "screwdriver",
+    "sharpener",
+    "step_stool",
+    "tape_measure",
+    "wrench"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Tools\" includes these product types: Flashlights & Headlamps, Ladders & Scaffolding, ax, crowbar, drill, hammer, handle, pliers, screwdriver, sharpener, tape_measure, wrench, and also other kinds of Tools that are not listed here."
+  },
+  "Flashlights & Headlamps": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Tools > Flashlights & Headlamps",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "flashlight",
+      "headlight"
+     ]
+    }
+   ],
+   "members": [
+    "flashlight",
+    "headlight"
+   ],
+   "declared": "closed",
+   "depth": 3,
+   "nl": "In this task, the category \"Flashlights & Headlamps\" consists exactly of these product types: flashlight, headlight."
+  },
+  "Ladders & Scaffolding": {
+   "family": "GPT-LVIS",
+   "path": "Hardware > Tools > Ladders & Scaffolding",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "ladder",
+      "other kinds of Ladders & Scaffolding not listed",
+      "step_stool"
+     ]
+    }
+   ],
+   "members": [
+    "ladder",
+    "step_stool"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Ladders & Scaffolding\" includes these product types: ladder, step_stool, and also other kinds of Ladders & Scaffolding that are not listed here."
+  },
+  "Health Care": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Health Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Mobility & Accessibility",
+      "atomizer",
+      "ice_pack",
+      "other kinds of Health Care not listed"
+     ]
+    }
+   ],
+   "members": [
+    "atomizer",
+    "crutch",
+    "ice_pack",
+    "wheelchair"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Health Care\" includes these product types: Mobility & Accessibility, atomizer, ice_pack, and also other kinds of Health Care that are not listed here."
+  },
+  "Mobility & Accessibility": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Health Care > Mobility & Accessibility",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "crutch",
+      "other kinds of Mobility & Accessibility not listed",
+      "wheelchair"
+     ]
+    }
+   ],
+   "members": [
+    "crutch",
+    "wheelchair"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Mobility & Accessibility\" includes these product types: crutch, wheelchair, and also other kinds of Mobility & Accessibility that are not listed here."
+  },
+  "Personal Care": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Personal Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Cosmetics",
+      "Hair Care",
+      "Oral Care",
+      "Shaving & Grooming",
+      "earplug",
+      "other kinds of Personal Care not listed",
+      "spectacles"
+     ]
+    }
+   ],
+   "members": [
+    "curling_iron",
+    "dental_floss",
+    "earplug",
+    "gargle",
+    "hair_curler",
+    "hair_dryer",
+    "lip_balm",
+    "shampoo",
+    "shaver_(electric)",
+    "shaving_cream",
+    "shower_cap",
+    "spectacles",
+    "toothbrush",
+    "toothpaste",
+    "toothpick"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Personal Care\" includes these product types: Cosmetics, Hair Care, Oral Care, Shaving & Grooming, earplug, spectacles, and also other kinds of Personal Care that are not listed here."
+  },
+  "Cosmetics": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Personal Care > Cosmetics",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "lip_balm",
+      "other kinds of Cosmetics not listed",
+      "shower_cap"
+     ]
+    }
+   ],
+   "members": [
+    "lip_balm",
+    "shower_cap"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Cosmetics\" includes these product types: lip_balm, shower_cap, and also other kinds of Cosmetics that are not listed here."
+  },
+  "Hair Care": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Personal Care > Hair Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Hair Styling Tools",
+      "other kinds of Hair Care not listed",
+      "shampoo"
+     ]
+    }
+   ],
+   "members": [
+    "curling_iron",
+    "hair_curler",
+    "hair_dryer",
+    "shampoo"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Hair Care\" includes these product types: Hair Styling Tools, shampoo, and also other kinds of Hair Care that are not listed here."
+  },
+  "Hair Styling Tools": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Personal Care > Hair Care > Hair Styling Tools",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "curling_iron",
+      "hair_curler",
+      "hair_dryer",
+      "other kinds of Hair Styling Tools not listed"
+     ]
+    }
+   ],
+   "members": [
+    "curling_iron",
+    "hair_curler",
+    "hair_dryer"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Hair Styling Tools\" includes these product types: curling_iron, hair_curler, hair_dryer, and also other kinds of Hair Styling Tools that are not listed here."
+  },
+  "Oral Care": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Personal Care > Oral Care",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "dental_floss",
+      "gargle",
+      "other kinds of Oral Care not listed",
+      "toothbrush",
+      "toothpaste",
+      "toothpick"
+     ]
+    }
+   ],
+   "members": [
+    "dental_floss",
+    "gargle",
+    "toothbrush",
+    "toothpaste",
+    "toothpick"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Oral Care\" includes these product types: dental_floss, gargle, toothbrush, toothpaste, toothpick, and also other kinds of Oral Care that are not listed here."
+  },
+  "Shaving & Grooming": {
+   "family": "GPT-LVIS",
+   "path": "Health & Beauty > Personal Care > Shaving & Grooming",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Shaving & Grooming not listed",
+      "shaver_(electric)",
+      "shaving_cream"
+     ]
+    }
+   ],
+   "members": [
+    "shaver_(electric)",
+    "shaving_cream"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Shaving & Grooming\" includes these product types: shaver_(electric), shaving_cream, and also other kinds of Shaving & Grooming that are not listed here."
+  },
+  "Decor": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Decor",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Clocks",
+      "Home Fragrances",
+      "basket",
+      "birdhouse",
+      "candle_holder",
+      "figurine",
+      "hourglass",
+      "mail_slot",
+      "mirror",
+      "other kinds of Decor not listed",
+      "trunk",
+      "vase",
+      "wind_chime"
+     ]
+    }
+   ],
+   "members": [
+    "alarm_clock",
+    "basket",
+    "birdhouse",
+    "candle",
+    "candle_holder",
+    "clock",
+    "figurine",
+    "freshener",
+    "hourglass",
+    "mail_slot",
+    "mirror",
+    "trunk",
+    "vase",
+    "wall_clock",
+    "wind_chime"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Decor\" includes these product types: Clocks, Home Fragrances, basket, birdhouse, candle_holder, figurine, hourglass, mail_slot, mirror, trunk, vase, wind_chime, and also other kinds of Decor that are not listed here."
+  },
+  "Clocks": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Decor > Clocks",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "alarm_clock",
+      "clock",
+      "other kinds of Clocks not listed",
+      "wall_clock"
+     ]
+    }
+   ],
+   "members": [
+    "alarm_clock",
+    "clock",
+    "wall_clock"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Clocks\" includes these product types: alarm_clock, clock, wall_clock, and also other kinds of Clocks that are not listed here."
+  },
+  "Home Fragrances": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Decor > Home Fragrances",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "candle",
+      "freshener",
+      "other kinds of Home Fragrances not listed"
+     ]
+    }
+   ],
+   "members": [
+    "candle",
+    "freshener"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Home Fragrances\" includes these product types: candle, freshener, and also other kinds of Home Fragrances that are not listed here."
+  },
+  "Flood, Fire & Gas Safety": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Flood, Fire & Gas Safety",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "fire_alarm",
+      "fire_extinguisher",
+      "other kinds of Flood, Fire & Gas Safety not listed"
+     ]
+    }
+   ],
+   "members": [
+    "fire_alarm",
+    "fire_extinguisher"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Flood, Fire & Gas Safety\" includes these product types: fire_alarm, fire_extinguisher, and also other kinds of Flood, Fire & Gas Safety that are not listed here."
+  },
+  "Household Appliances": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Household Appliances",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Climate Control Appliances",
+      "automatic_washer",
+      "other kinds of Household Appliances not listed",
+      "water_heater"
+     ]
+    }
+   ],
+   "members": [
+    "air_conditioner",
+    "automatic_washer",
+    "fan",
+    "water_heater"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Household Appliances\" includes these product types: Climate Control Appliances, automatic_washer, water_heater, and also other kinds of Household Appliances that are not listed here."
+  },
+  "Climate Control Appliances": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Household Appliances > Climate Control Appliances",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "air_conditioner",
+      "fan",
+      "other kinds of Climate Control Appliances not listed"
+     ]
+    }
+   ],
+   "members": [
+    "air_conditioner",
+    "fan"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Climate Control Appliances\" includes these product types: air_conditioner, fan, and also other kinds of Climate Control Appliances that are not listed here."
+  },
+  "Household Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Household Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Household Cleaning Supplies",
+      "Household Paper Products",
+      "Laundry Supplies",
+      "dumpster",
+      "other kinds of Household Supplies not listed"
+     ]
+    }
+   ],
+   "members": [
+    "broom",
+    "bucket",
+    "clothes_hamper",
+    "clothespin",
+    "dumpster",
+    "dustpan",
+    "ironing_board",
+    "mop",
+    "paper_towel",
+    "toilet_tissue"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Household Supplies\" includes these product types: Household Cleaning Supplies, Household Paper Products, Laundry Supplies, dumpster, and also other kinds of Household Supplies that are not listed here."
+  },
+  "Household Cleaning Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Household Supplies > Household Cleaning Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "broom",
+      "bucket",
+      "dustpan",
+      "mop",
+      "other kinds of Household Cleaning Supplies not listed"
+     ]
+    }
+   ],
+   "members": [
+    "broom",
+    "bucket",
+    "dustpan",
+    "mop"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Household Cleaning Supplies\" includes these product types: broom, bucket, dustpan, mop, and also other kinds of Household Cleaning Supplies that are not listed here."
+  },
+  "Household Paper Products": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Household Supplies > Household Paper Products",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Household Paper Products not listed",
+      "paper_towel",
+      "toilet_tissue"
+     ]
+    }
+   ],
+   "members": [
+    "paper_towel",
+    "toilet_tissue"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Household Paper Products\" includes these product types: paper_towel, toilet_tissue, and also other kinds of Household Paper Products that are not listed here."
+  },
+  "Laundry Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Household Supplies > Laundry Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "clothes_hamper",
+      "clothespin",
+      "ironing_board",
+      "other kinds of Laundry Supplies not listed"
+     ]
+    }
+   ],
+   "members": [
+    "clothes_hamper",
+    "clothespin",
+    "ironing_board"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Laundry Supplies\" includes these product types: clothes_hamper, clothespin, ironing_board, and also other kinds of Laundry Supplies that are not listed here."
+  },
+  "Barware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Barware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bottle_cap",
+      "bottle_opener",
+      "coaster",
+      "corkscrew",
+      "other kinds of Barware not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bottle_cap",
+    "bottle_opener",
+    "coaster",
+    "corkscrew"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Barware\" includes these product types: bottle_cap, bottle_opener, coaster, corkscrew, and also other kinds of Barware that are not listed here."
+  },
+  "Cookware & Bakeware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Cookware & Bakeware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Cookware",
+      "other kinds of Cookware & Bakeware not listed"
+     ]
+    }
+   ],
+   "members": [
+    "saucepan",
+    "wok"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Cookware & Bakeware\" includes these product types: Cookware, and also other kinds of Cookware & Bakeware that are not listed here."
+  },
+  "Cookware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Cookware & Bakeware > Cookware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Cookware not listed",
+      "saucepan",
+      "wok"
+     ]
+    }
+   ],
+   "members": [
+    "saucepan",
+    "wok"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Cookware\" includes these product types: saucepan, wok, and also other kinds of Cookware that are not listed here."
+  },
+  "Food & Beverage Carriers": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Food & Beverage Carriers",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "canteen",
+      "other kinds of Food & Beverage Carriers not listed",
+      "water_bottle"
+     ]
+    }
+   ],
+   "members": [
+    "canteen",
+    "water_bottle"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Food & Beverage Carriers\" includes these product types: canteen, water_bottle, and also other kinds of Food & Beverage Carriers that are not listed here."
+  },
+  "Kitchen Appliances": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Toasters & Grills",
+      "dishwasher",
+      "ice_maker",
+      "microwave_oven",
+      "other kinds of Kitchen Appliances not listed",
+      "oven",
+      "reamer_(juicer)",
+      "refrigerator",
+      "water_cooler"
+     ]
+    }
+   ],
+   "members": [
+    "dishwasher",
+    "ice_maker",
+    "microwave_oven",
+    "oven",
+    "reamer_(juicer)",
+    "refrigerator",
+    "toaster",
+    "waffle_iron",
+    "water_cooler"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Kitchen Appliances\" includes these product types: Toasters & Grills, dishwasher, ice_maker, microwave_oven, oven, reamer_(juicer), refrigerator, water_cooler, and also other kinds of Kitchen Appliances that are not listed here."
+  },
+  "Toasters & Grills": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Toasters & Grills",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Toasters & Grills not listed",
+      "toaster",
+      "waffle_iron"
+     ]
+    }
+   ],
+   "members": [
+    "toaster",
+    "waffle_iron"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Toasters & Grills\" includes these product types: toaster, waffle_iron, and also other kinds of Toasters & Grills that are not listed here."
+  },
+  "Kitchen Tools & Utensils": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "apron",
+      "can_opener",
+      "chopping_board",
+      "funnel",
+      "ladle",
+      "masher",
+      "nutcracker",
+      "other kinds of Kitchen Tools & Utensils not listed",
+      "rolling_pin",
+      "spatula",
+      "tongs"
+     ]
+    }
+   ],
+   "members": [
+    "apron",
+    "can_opener",
+    "chopping_board",
+    "funnel",
+    "ladle",
+    "masher",
+    "nutcracker",
+    "rolling_pin",
+    "spatula",
+    "tongs"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Kitchen Tools & Utensils\" includes these product types: apron, can_opener, chopping_board, funnel, ladle, masher, nutcracker, rolling_pin, spatula, tongs, and also other kinds of Kitchen Tools & Utensils that are not listed here."
+  },
+  "Tableware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Tableware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Dinnerware",
+      "Drinkware",
+      "Flatware",
+      "gravy_boat",
+      "other kinds of Tableware not listed"
+     ]
+    }
+   ],
+   "members": [
+    "bowl",
+    "chopstick",
+    "fork",
+    "gravy_boat",
+    "mug",
+    "plate",
+    "shot_glass",
+    "spoon"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Tableware\" includes these product types: Dinnerware, Drinkware, Flatware, gravy_boat, and also other kinds of Tableware that are not listed here."
+  },
+  "Dinnerware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Tableware > Dinnerware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bowl",
+      "other kinds of Dinnerware not listed",
+      "plate"
+     ]
+    }
+   ],
+   "members": [
+    "bowl",
+    "plate"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Dinnerware\" includes these product types: bowl, plate, and also other kinds of Dinnerware that are not listed here."
+  },
+  "Drinkware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Tableware > Drinkware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "mug",
+      "other kinds of Drinkware not listed",
+      "shot_glass"
+     ]
+    }
+   ],
+   "members": [
+    "mug",
+    "shot_glass"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Drinkware\" includes these product types: mug, shot_glass, and also other kinds of Drinkware that are not listed here."
+  },
+  "Flatware": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Kitchen & Dining > Tableware > Flatware",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chopstick",
+      "fork",
+      "other kinds of Flatware not listed",
+      "spoon"
+     ]
+    }
+   ],
+   "members": [
+    "chopstick",
+    "fork",
+    "spoon"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Flatware\" includes these product types: chopstick, fork, spoon, and also other kinds of Flatware that are not listed here."
+  },
+  "Lawn & Garden": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Lawn & Garden",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Outdoor Living",
+      "Watering & Irrigation",
+      "barrow",
+      "lawn_mower",
+      "other kinds of Lawn & Garden not listed"
+     ]
+    }
+   ],
+   "members": [
+    "awning",
+    "barrow",
+    "garden_hose",
+    "hammock",
+    "lawn_mower",
+    "watering_can"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Lawn & Garden\" includes these product types: Outdoor Living, Watering & Irrigation, barrow, lawn_mower, and also other kinds of Lawn & Garden that are not listed here."
+  },
+  "Outdoor Living": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Lawn & Garden > Outdoor Living",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "awning",
+      "hammock",
+      "other kinds of Outdoor Living not listed"
+     ]
+    }
+   ],
+   "members": [
+    "awning",
+    "hammock"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Outdoor Living\" includes these product types: awning, hammock, and also other kinds of Outdoor Living that are not listed here."
+  },
+  "Watering & Irrigation": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Lawn & Garden > Watering & Irrigation",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "garden_hose",
+      "other kinds of Watering & Irrigation not listed",
+      "watering_can"
+     ]
+    }
+   ],
+   "members": [
+    "garden_hose",
+    "watering_can"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Watering & Irrigation\" includes these product types: garden_hose, watering_can, and also other kinds of Watering & Irrigation that are not listed here."
+  },
+  "Lighting": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Lighting",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chandelier",
+      "lamp",
+      "other kinds of Lighting not listed"
+     ]
+    }
+   ],
+   "members": [
+    "chandelier",
+    "lamp"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Lighting\" includes these product types: chandelier, lamp, and also other kinds of Lighting that are not listed here."
+  },
+  "Linens & Bedding": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Linens & Bedding",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Bedding",
+      "other kinds of Linens & Bedding not listed",
+      "tablecloth",
+      "towel"
+     ]
+    }
+   ],
+   "members": [
+    "blanket",
+    "pillow",
+    "tablecloth",
+    "towel"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Linens & Bedding\" includes these product types: Bedding, tablecloth, towel, and also other kinds of Linens & Bedding that are not listed here."
+  },
+  "Bedding": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Linens & Bedding > Bedding",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "blanket",
+      "other kinds of Bedding not listed",
+      "pillow"
+     ]
+    }
+   ],
+   "members": [
+    "blanket",
+    "pillow"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Bedding\" includes these product types: blanket, pillow, and also other kinds of Bedding that are not listed here."
+  },
+  "Smoking Accessories": {
+   "family": "GPT-LVIS",
+   "path": "Home & Garden > Smoking Accessories",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "ashtray",
+      "cigarette_case",
+      "other kinds of Smoking Accessories not listed"
+     ]
+    }
+   ],
+   "members": [
+    "ashtray",
+    "cigarette_case"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Smoking Accessories\" includes these product types: ashtray, cigarette_case, and also other kinds of Smoking Accessories that are not listed here."
+  },
+  "Weapons": {
+   "family": "GPT-LVIS",
+   "path": "Mature > Weapons",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "gun",
+      "other kinds of Weapons not listed",
+      "spear",
+      "sword"
+     ]
+    }
+   ],
+   "members": [
+    "gun",
+    "spear",
+    "sword"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Weapons\" includes these product types: gun, spear, sword, and also other kinds of Weapons that are not listed here."
+  },
+  "Magazines & Newspapers": {
+   "family": "GPT-LVIS",
+   "path": "Media > Magazines & Newspapers",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "magazine",
+      "newspaper"
+     ]
+    }
+   ],
+   "members": [
+    "magazine",
+    "newspaper"
+   ],
+   "declared": "closed",
+   "depth": 2,
+   "nl": "In this task, the category \"Magazines & Newspapers\" consists exactly of these product types: magazine, newspaper."
+  },
+  "General Office Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > General Office Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Paper Products",
+      "eraser",
+      "other kinds of General Office Supplies not listed",
+      "rubber_band"
+     ]
+    }
+   ],
+   "members": [
+    "business_card",
+    "envelope",
+    "eraser",
+    "rubber_band"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"General Office Supplies\" includes these product types: Paper Products, eraser, rubber_band, and also other kinds of General Office Supplies that are not listed here."
+  },
+  "Paper Products": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > General Office Supplies > Paper Products",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "business_card",
+      "envelope",
+      "other kinds of Paper Products not listed"
+     ]
+    }
+   ],
+   "members": [
+    "business_card",
+    "envelope"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Paper Products\" includes these product types: business_card, envelope, and also other kinds of Paper Products that are not listed here."
+  },
+  "Office Equipment": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > Office Equipment",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "calculator",
+      "other kinds of Office Equipment not listed",
+      "typewriter"
+     ]
+    }
+   ],
+   "members": [
+    "calculator",
+    "typewriter"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Office Equipment\" includes these product types: calculator, typewriter, and also other kinds of Office Equipment that are not listed here."
+  },
+  "Office Instruments": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > Office Instruments",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Writing & Drawing Instruments",
+      "clipboard",
+      "other kinds of Office Instruments not listed",
+      "pencil_sharpener"
+     ]
+    }
+   ],
+   "members": [
+    "clipboard",
+    "crayon",
+    "marker",
+    "pen",
+    "pencil",
+    "pencil_sharpener"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Office Instruments\" includes these product types: Writing & Drawing Instruments, clipboard, pencil_sharpener, and also other kinds of Office Instruments that are not listed here."
+  },
+  "Writing & Drawing Instruments": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > Office Instruments > Writing & Drawing Instruments",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Pens & Pencils",
+      "crayon",
+      "marker",
+      "other kinds of Writing & Drawing Instruments not listed"
+     ]
+    }
+   ],
+   "members": [
+    "crayon",
+    "marker",
+    "pen",
+    "pencil"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Writing & Drawing Instruments\" includes these product types: Pens & Pencils, crayon, marker, and also other kinds of Writing & Drawing Instruments that are not listed here."
+  },
+  "Pens & Pencils": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > Office Instruments > Writing & Drawing Instruments > Pens & Pencils",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Pens & Pencils not listed",
+      "pen",
+      "pencil"
+     ]
+    }
+   ],
+   "members": [
+    "pen",
+    "pencil"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Pens & Pencils\" includes these product types: pen, pencil, and also other kinds of Pens & Pencils that are not listed here."
+  },
+  "Presentation Supplies": {
+   "family": "GPT-LVIS",
+   "path": "Office Supplies > Presentation Supplies",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "blackboard",
+      "bulletin_board",
+      "easel",
+      "other kinds of Presentation Supplies not listed"
+     ]
+    }
+   ],
+   "members": [
+    "blackboard",
+    "bulletin_board",
+    "easel"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Presentation Supplies\" includes these product types: blackboard, bulletin_board, easel, and also other kinds of Presentation Supplies that are not listed here."
+  },
+  "Athletics": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Athletics",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Baseball & Softball",
+      "Basketball",
+      "Figure Skating & Hockey",
+      "mat_(gym_equipment)",
+      "other kinds of Athletics not listed",
+      "scoreboard",
+      "soccer_ball",
+      "tennis_ball",
+      "volleyball"
+     ]
+    }
+   ],
+   "members": [
+    "baseball",
+    "baseball_bat",
+    "basketball",
+    "basketball_backboard",
+    "hockey_stick",
+    "ice_skate",
+    "mat_(gym_equipment)",
+    "scoreboard",
+    "soccer_ball",
+    "softball",
+    "tennis_ball",
+    "volleyball"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Athletics\" includes these product types: Baseball & Softball, Basketball, Figure Skating & Hockey, mat_(gym_equipment), scoreboard, soccer_ball, tennis_ball, volleyball, and also other kinds of Athletics that are not listed here."
+  },
+  "Baseball & Softball": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Athletics > Baseball & Softball",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "baseball",
+      "baseball_bat",
+      "other kinds of Baseball & Softball not listed",
+      "softball"
+     ]
+    }
+   ],
+   "members": [
+    "baseball",
+    "baseball_bat",
+    "softball"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Baseball & Softball\" includes these product types: baseball, baseball_bat, softball, and also other kinds of Baseball & Softball that are not listed here."
+  },
+  "Basketball": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Athletics > Basketball",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "basketball",
+      "basketball_backboard",
+      "other kinds of Basketball not listed"
+     ]
+    }
+   ],
+   "members": [
+    "basketball",
+    "basketball_backboard"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Basketball\" includes these product types: basketball, basketball_backboard, and also other kinds of Basketball that are not listed here."
+  },
+  "Figure Skating & Hockey": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Athletics > Figure Skating & Hockey",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "hockey_stick",
+      "ice_skate",
+      "other kinds of Figure Skating & Hockey not listed"
+     ]
+    }
+   ],
+   "members": [
+    "hockey_stick",
+    "ice_skate"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Figure Skating & Hockey\" includes these product types: hockey_stick, ice_skate, and also other kinds of Figure Skating & Hockey that are not listed here."
+  },
+  "Indoor Games": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Indoor Games",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bowling_ball",
+      "dartboard",
+      "other kinds of Indoor Games not listed",
+      "pool_table"
+     ]
+    }
+   ],
+   "members": [
+    "bowling_ball",
+    "dartboard",
+    "pool_table"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Indoor Games\" includes these product types: bowling_ball, dartboard, pool_table, and also other kinds of Indoor Games that are not listed here."
+  },
+  "Outdoor Recreation": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Boating & Water Sports",
+      "Camping & Hiking",
+      "Cycling",
+      "Winter Sports & Activities",
+      "fishing_rod",
+      "golf_club",
+      "other kinds of Outdoor Recreation not listed",
+      "parachute",
+      "roller_skate",
+      "skateboard",
+      "stirrup"
+     ]
+    }
+   ],
+   "members": [
+    "bicycle",
+    "canoe",
+    "crib",
+    "fishing_rod",
+    "golf_club",
+    "kayak",
+    "life_jacket",
+    "parachute",
+    "roller_skate",
+    "skateboard",
+    "ski",
+    "ski_boot",
+    "ski_pole",
+    "sled",
+    "sleeping_bag",
+    "snowboard",
+    "stirrup",
+    "surfboard",
+    "tricycle",
+    "unicycle",
+    "water_ski"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Outdoor Recreation\" includes these product types: Boating & Water Sports, Camping & Hiking, Cycling, Winter Sports & Activities, fishing_rod, golf_club, parachute, roller_skate, skateboard, stirrup, and also other kinds of Outdoor Recreation that are not listed here."
+  },
+  "Boating & Water Sports": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation > Boating & Water Sports",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Boating & Rafting",
+      "life_jacket",
+      "other kinds of Boating & Water Sports not listed",
+      "surfboard",
+      "water_ski"
+     ]
+    }
+   ],
+   "members": [
+    "canoe",
+    "kayak",
+    "life_jacket",
+    "surfboard",
+    "water_ski"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Boating & Water Sports\" includes these product types: Boating & Rafting, life_jacket, surfboard, water_ski, and also other kinds of Boating & Water Sports that are not listed here."
+  },
+  "Boating & Rafting": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Boating & Rafting",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "canoe",
+      "kayak",
+      "other kinds of Boating & Rafting not listed"
+     ]
+    }
+   ],
+   "members": [
+    "canoe",
+    "kayak"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Boating & Rafting\" includes these product types: canoe, kayak, and also other kinds of Boating & Rafting that are not listed here."
+  },
+  "Camping & Hiking": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation > Camping & Hiking",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "crib",
+      "other kinds of Camping & Hiking not listed",
+      "sleeping_bag"
+     ]
+    }
+   ],
+   "members": [
+    "crib",
+    "sleeping_bag"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Camping & Hiking\" includes these product types: crib, sleeping_bag, and also other kinds of Camping & Hiking that are not listed here."
+  },
+  "Cycling": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation > Cycling",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bicycle",
+      "other kinds of Cycling not listed",
+      "tricycle",
+      "unicycle"
+     ]
+    }
+   ],
+   "members": [
+    "bicycle",
+    "tricycle",
+    "unicycle"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Cycling\" includes these product types: bicycle, tricycle, unicycle, and also other kinds of Cycling that are not listed here."
+  },
+  "Winter Sports & Activities": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Skiing & Snowboarding",
+      "other kinds of Winter Sports & Activities not listed",
+      "sled"
+     ]
+    }
+   ],
+   "members": [
+    "ski",
+    "ski_boot",
+    "ski_pole",
+    "sled",
+    "snowboard"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Winter Sports & Activities\" includes these product types: Skiing & Snowboarding, sled, and also other kinds of Winter Sports & Activities that are not listed here."
+  },
+  "Skiing & Snowboarding": {
+   "family": "GPT-LVIS",
+   "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Skiing & Snowboarding not listed",
+      "ski",
+      "ski_boot",
+      "ski_pole",
+      "snowboard"
+     ]
+    }
+   ],
+   "members": [
+    "ski",
+    "ski_boot",
+    "ski_pole",
+    "snowboard"
+   ],
+   "declared": "open",
+   "depth": 4,
+   "nl": "In this task, the category \"Skiing & Snowboarding\" includes these product types: ski, ski_boot, ski_pole, snowboard, and also other kinds of Skiing & Snowboarding that are not listed here."
+  },
+  "Outdoor Play Equipment": {
+   "family": "GPT-LVIS",
+   "path": "Toys & Games > Outdoor Play Equipment",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "other kinds of Outdoor Play Equipment not listed",
+      "slide",
+      "trampoline"
+     ]
+    }
+   ],
+   "members": [
+    "slide",
+    "trampoline"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Outdoor Play Equipment\" includes these product types: slide, trampoline, and also other kinds of Outdoor Play Equipment that are not listed here."
+  },
+  "Toys": {
+   "family": "GPT-LVIS",
+   "path": "Toys & Games > Toys",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Dolls, Playsets & Toy Figures",
+      "kite",
+      "other kinds of Toys not listed",
+      "toy",
+      "wagon"
+     ]
+    }
+   ],
+   "members": [
+    "doll",
+    "dollhouse",
+    "kite",
+    "toy",
+    "wagon"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Toys\" includes these product types: Dolls, Playsets & Toy Figures, kite, toy, wagon, and also other kinds of Toys that are not listed here."
+  },
+  "Dolls, Playsets & Toy Figures": {
+   "family": "GPT-LVIS",
+   "path": "Toys & Games > Toys > Dolls, Playsets & Toy Figures",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "doll",
+      "dollhouse",
+      "other kinds of Dolls, Playsets & Toy Figures not listed"
+     ]
+    }
+   ],
+   "members": [
+    "doll",
+    "dollhouse"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Dolls, Playsets & Toy Figures\" includes these product types: doll, dollhouse, and also other kinds of Dolls, Playsets & Toy Figures that are not listed here."
+  },
+  "Vehicles": {
+   "family": "GPT-LVIS",
+   "path": "Vehicles & Parts > Vehicles",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "Motor Vehicles",
+      "other kinds of Vehicles not listed",
+      "yacht"
+     ]
+    }
+   ],
+   "members": [
+    "motor_vehicle",
+    "snowmobile",
+    "yacht"
+   ],
+   "declared": "open",
+   "depth": 2,
+   "nl": "In this task, the category \"Vehicles\" includes these product types: Motor Vehicles, yacht, and also other kinds of Vehicles that are not listed here."
+  },
+  "Motor Vehicles": {
+   "family": "GPT-LVIS",
+   "path": "Vehicles & Parts > Vehicles > Motor Vehicles",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "motor_vehicle",
+      "other kinds of Motor Vehicles not listed",
+      "snowmobile"
+     ]
+    }
+   ],
+   "members": [
+    "motor_vehicle",
+    "snowmobile"
+   ],
+   "declared": "open",
+   "depth": 3,
+   "nl": "In this task, the category \"Motor Vehicles\" includes these product types: motor_vehicle, snowmobile, and also other kinds of Motor Vehicles that are not listed here."
+  },
+  "GPT-P1-0": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Audio Components"
+     },
+     {
+      "not": {
+       "has": "Beverages"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Audio Components without Beverages"
+  },
+  "GPT-P1-1": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Hobbies & Creative Arts"
+     },
+     {
+      "not": {
+       "has": "Hair Accessories"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Hobbies & Creative Arts without Hair Accessories"
+  },
+  "GPT-P1-2": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Beverages"
+     },
+     {
+      "not": {
+       "has": "Musical Instruments"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Beverages without Musical Instruments"
+  },
+  "GPT-P1-3": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Condiments & Sauces"
+     },
+     {
+      "not": {
+       "has": "Liquor & Spirits"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Condiments & Sauces without Liquor & Spirits"
+  },
+  "GPT-P1-4": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Motor Vehicles"
+     },
+     {
+      "not": {
+       "has": "Dairy Products"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Motor Vehicles without Dairy Products"
+  },
+  "GPT-P1-5": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Home Fragrances"
+     },
+     {
+      "not": {
+       "has": "Shaving & Grooming"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Home Fragrances without Shaving & Grooming"
+  },
+  "GPT-P1-6": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Boating & Water Sports"
+     },
+     {
+      "not": {
+       "has": "Basketball"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Boating & Water Sports without Basketball"
+  },
+  "GPT-P1-7": {
+   "family": "P1",
+   "formula": {
+    "and": [
+     {
+      "has": "Ladders & Scaffolding"
+     },
+     {
+      "not": {
+       "has": "Percussion"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Ladders & Scaffolding without Percussion"
+  },
+  "GPT-P2-0": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Cookware"
+     },
+     {
+      "has": "Climate Control Appliances"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Cookware or Climate Control Appliances"
+  },
+  "GPT-P2-1": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Basketball"
+     },
+     {
+      "has": "General Office Supplies"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Basketball or General Office Supplies"
+  },
+  "GPT-P2-2": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Baseball & Softball"
+     },
+     {
+      "has": "Power & Electrical Supplies"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Baseball & Softball or Power & Electrical Supplies"
+  },
+  "GPT-P2-3": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Winter Sports & Activities"
+     },
+     {
+      "has": "Plumbing Fixtures"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Winter Sports & Activities or Plumbing Fixtures"
+  },
+  "GPT-P2-4": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Dips & Spreads"
+     },
+     {
+      "has": "Percussion"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Dips & Spreads or Percussion"
+  },
+  "GPT-P2-5": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Electronics Accessories"
+     },
+     {
+      "has": "Outdoor Play Equipment"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Electronics Accessories or Outdoor Play Equipment"
+  },
+  "GPT-P2-6": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Baseball & Softball"
+     },
+     {
+      "has": "Dairy Products"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Baseball & Softball or Dairy Products"
+  },
+  "GPT-P2-7": {
+   "family": "P2",
+   "formula": {
+    "or": [
+     {
+      "has": "Percussion"
+     },
+     {
+      "has": "Ladders & Scaffolding"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Percussion or Ladders & Scaffolding"
+  },
+  "GPT-P3-0": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Linens & Bedding"
+     },
+     {
+      "has": "Beverages"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Linens & Bedding with Beverages"
+  },
+  "GPT-P3-1": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Communications"
+     },
+     {
+      "has": "Indoor Games"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Communications with Indoor Games"
+  },
+  "GPT-P3-2": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Food & Beverage Carriers"
+     },
+     {
+      "has": "Cookware"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Food & Beverage Carriers with Cookware"
+  },
+  "GPT-P3-3": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Watering & Irrigation"
+     },
+     {
+      "has": "Dinnerware"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Watering & Irrigation with Dinnerware"
+  },
+  "GPT-P3-4": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Audio"
+     },
+     {
+      "has": "Party & Celebration"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Audio with Party & Celebration"
+  },
+  "GPT-P3-5": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Audio"
+     },
+     {
+      "has": "Office Equipment"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Audio with Office Equipment"
+  },
+  "GPT-P3-6": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Winter Sports & Activities"
+     },
+     {
+      "has": "Linens & Bedding"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Winter Sports & Activities with Linens & Bedding"
+  },
+  "GPT-P3-7": {
+   "family": "P3",
+   "formula": {
+    "and": [
+     {
+      "has": "Barware"
+     },
+     {
+      "has": "Bedding"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Barware with Bedding"
+  },
+  "GPT-P4-0": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Smoking Accessories"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Smoking Accessories"
+  },
+  "GPT-P4-1": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Fresh & Frozen Vegetables"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Fresh & Frozen Vegetables"
+  },
+  "GPT-P4-2": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Drinkware"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Drinkware"
+  },
+  "GPT-P4-3": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Camping & Hiking"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Camping & Hiking"
+  },
+  "GPT-P4-4": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Baseball & Softball"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Baseball & Softball"
+  },
+  "GPT-P4-5": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Woodwinds"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Woodwinds"
+  },
+  "GPT-P4-6": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Musical Instruments"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Musical Instruments"
+  },
+  "GPT-P4-7": {
+   "family": "P4",
+   "formula": {
+    "not": {
+     "has": "Electronics Accessories"
+    }
+   },
+   "scene": true,
+   "descriptive": "no Electronics Accessories"
+  },
+  "GPT-P5-0": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Bakery"
+     },
+     {
+      "not": {
+       "has": "String Instruments"
+      }
+     },
+     {
+      "not": {
+       "has": "Tools"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Bakery without String Instruments or Tools"
+  },
+  "GPT-P5-1": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Office Instruments"
+     },
+     {
+      "not": {
+       "has": "Audio"
+      }
+     },
+     {
+      "not": {
+       "has": "Household Cleaning Supplies"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Office Instruments without Audio or Household Cleaning Supplies"
+  },
+  "GPT-P5-2": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Party Supplies"
+     },
+     {
+      "not": {
+       "has": "Boating & Water Sports"
+      }
+     },
+     {
+      "not": {
+       "has": "Decor"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Party Supplies without Boating & Water Sports or Decor"
+  },
+  "GPT-P5-3": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Underwear & Socks"
+     },
+     {
+      "not": {
+       "has": "Office Instruments"
+      }
+     },
+     {
+      "not": {
+       "has": "Party Supplies"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Underwear & Socks without Office Instruments or Party Supplies"
+  },
+  "GPT-P5-4": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Hair Care"
+     },
+     {
+      "not": {
+       "has": "Household Supplies"
+      }
+     },
+     {
+      "not": {
+       "has": "Lawn & Garden"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Hair Care without Household Supplies or Lawn & Garden"
+  },
+  "GPT-P5-5": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Hobbies & Creative Arts"
+     },
+     {
+      "not": {
+       "has": "Smoking Accessories"
+      }
+     },
+     {
+      "not": {
+       "has": "Cabinets & Storage"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Hobbies & Creative Arts without Smoking Accessories or Cabinets & Storage"
+  },
+  "GPT-P5-6": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Costumes & Accessories"
+     },
+     {
+      "not": {
+       "has": "Household Appliances"
+      }
+     },
+     {
+      "not": {
+       "has": "Underwear & Socks"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Costumes & Accessories without Household Appliances or Underwear & Socks"
+  },
+  "GPT-P5-7": {
+   "family": "P5",
+   "formula": {
+    "and": [
+     {
+      "has": "Snack Foods"
+     },
+     {
+      "not": {
+       "has": "Winter Sports & Activities"
+      }
+     },
+     {
+      "not": {
+       "has": "Lighting"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "Snack Foods without Winter Sports & Activities or Lighting"
+  }
+ },
+ "names": {
+  "GPT-P1-0": [
+   "sidarak",
+   "nonce"
+  ],
+  "GPT-P1-1": [
+   "zesidan",
+   "nonce"
+  ],
+  "GPT-P1-2": [
+   "Personal Care without Electronics Accessories",
+   "neutral"
+  ],
+  "GPT-P1-3": [
+   "Suitcases without Chairs",
+   "neutral"
+  ],
+  "GPT-P1-4": [
+   "Toilets & Bidets without Dinnerware",
+   "neutral"
+  ],
+  "GPT-P1-5": [
+   "lofitosh",
+   "nonce"
+  ],
+  "GPT-P1-6": [
+   "Donuts without Fresh & Frozen Fruits",
+   "neutral"
+  ],
+  "GPT-P1-7": [
+   "Computers without Donuts",
+   "neutral"
+  ],
+  "GPT-P2-0": [
+   "Sofas or Toothbrushes",
+   "neutral"
+  ],
+  "GPT-P2-1": [
+   "nolokex",
+   "nonce"
+  ],
+  "GPT-P2-2": [
+   "lodarax",
+   "nonce"
+  ],
+  "GPT-P2-3": [
+   "Toothbrushes or Ovens",
+   "neutral"
+  ],
+  "GPT-P2-4": [
+   "Kitchen Appliances or Electronics Accessories",
+   "neutral"
+  ],
+  "GPT-P2-5": [
+   "Hair Styling Tools without Chairs or Ovens",
+   "misleading"
+  ],
+  "GPT-P2-6": [
+   "dazedan",
+   "nonce"
+  ],
+  "GPT-P2-7": [
+   "Plumbing Fixtures or Donuts",
+   "neutral"
+  ],
+  "GPT-P3-0": [
+   "Computers without Input Devices or Decor",
+   "misleading"
+  ],
+  "GPT-P3-1": [
+   "firavush",
+   "nonce"
+  ],
+  "GPT-P3-2": [
+   "Vases with Skateboarding",
+   "neutral"
+  ],
+  "GPT-P3-3": [
+   "Suitcases or Refrigerators",
+   "misleading"
+  ],
+  "GPT-P3-4": [
+   "Tableware with Toothbrushes",
+   "neutral"
+  ],
+  "GPT-P3-5": [
+   "Skateboarding with Backpacks",
+   "neutral"
+  ],
+  "GPT-P3-6": [
+   "Chairs with Laptops",
+   "neutral"
+  ],
+  "GPT-P3-7": [
+   "no Toys",
+   "misleading"
+  ],
+  "GPT-P4-0": [
+   "Toilets & Bidets without Bicycles or Neckties",
+   "misleading"
+  ],
+  "GPT-P4-1": [
+   "no Neckties",
+   "misleading"
+  ],
+  "GPT-P4-2": [
+   "Surfing without Donuts or Plumbing",
+   "misleading"
+  ],
+  "GPT-P4-3": [
+   "no Kitchen Appliances",
+   "neutral"
+  ],
+  "GPT-P4-4": [
+   "no Computers",
+   "misleading"
+  ],
+  "GPT-P4-5": [
+   "Vases without Personal Care",
+   "misleading"
+  ],
+  "GPT-P4-6": [
+   "daramix",
+   "nonce"
+  ],
+  "GPT-P4-7": [
+   "no Hair Styling Tools",
+   "neutral"
+  ],
+  "GPT-P5-0": [
+   "Suitcases or Tableware",
+   "misleading"
+  ],
+  "GPT-P5-1": [
+   "sifirak",
+   "nonce"
+  ],
+  "GPT-P5-2": [
+   "Skateboards without Personal Care",
+   "misleading"
+  ],
+  "GPT-P5-3": [
+   "Skateboards or Fruits & Vegetables",
+   "misleading"
+  ],
+  "GPT-P5-4": [
+   "Toys without Flatware or Sinks",
+   "neutral"
+  ],
+  "GPT-P5-5": [
+   "sidapun",
+   "nonce"
+  ],
+  "GPT-P5-6": [
+   "Neckties with Cycling",
+   "misleading"
+  ],
+  "GPT-P5-7": [
+   "Mobile Phones without Winter Sports & Activities or Kitchen & Dining",
+   "neutral"
+  ]
+ }
+}

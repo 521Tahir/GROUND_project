@@ -1,0 +1,1142 @@
+{
+ "ontology": {
+  "sharp tools": {
+   "family": "POLICY-OBJ",
+   "nl": "Sharp tools are knives and scissors.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "knife",
+      "scissors"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "ignition sources": {
+   "family": "POLICY-OBJ",
+   "nl": "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "oven",
+      "microwave",
+      "toaster",
+      "other kinds of ignition sources not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "powered vehicles": {
+   "family": "POLICY-OBJ",
+   "nl": "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "car",
+      "truck",
+      "bus",
+      "motorcycle",
+      "train",
+      "other kinds of powered vehicles not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "animals": {
+   "family": "POLICY-OBJ",
+   "nl": "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "dog",
+      "cat",
+      "bird",
+      "horse",
+      "sheep",
+      "cow",
+      "elephant",
+      "bear",
+      "zebra",
+      "giraffe"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "food": {
+   "family": "POLICY-OBJ",
+   "nl": "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "banana",
+      "apple",
+      "sandwich",
+      "orange",
+      "broccoli",
+      "carrot",
+      "hot dog",
+      "pizza",
+      "donut",
+      "cake",
+      "other kinds of food not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "tripping hazards": {
+   "family": "POLICY-OBJ",
+   "nl": "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "backpack",
+      "handbag",
+      "suitcase",
+      "sports ball",
+      "other kinds of tripping hazards not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "electrical devices": {
+   "family": "POLICY-OBJ",
+   "nl": "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "tv",
+      "laptop",
+      "cell phone",
+      "keyboard",
+      "remote",
+      "mouse",
+      "hair drier",
+      "other kinds of electrical devices not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "water fixtures": {
+   "family": "POLICY-OBJ",
+   "nl": "Water fixtures are sinks and toilets.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "sink",
+      "toilet"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "seating": {
+   "family": "POLICY-OBJ",
+   "nl": "Seating is chairs, couches and benches.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chair",
+      "couch",
+      "bench"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "people": {
+   "family": "POLICY-OBJ",
+   "nl": "People means persons.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "person"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "glassware": {
+   "family": "POLICY-OBJ",
+   "nl": "Glassware is wine glasses and bottles.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "wine glass",
+      "bottle"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "sports equipment": {
+   "family": "POLICY-OBJ",
+   "nl": "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "skis",
+      "snowboard",
+      "surfboard",
+      "skateboard",
+      "tennis racket",
+      "baseball bat",
+      "baseball glove",
+      "other kinds of sports equipment not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "resale furniture": {
+   "family": "POLICY-OBJ",
+   "nl": "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "chair",
+      "couch",
+      "bed",
+      "dining table",
+      "bench"
+     ]
+    },
+    {
+     "type": "remove",
+     "of": [
+      "bench"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "small electronics": {
+   "family": "POLICY-OBJ",
+   "nl": "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "cell phone",
+      "remote",
+      "mouse",
+      "keyboard",
+      "laptop",
+      "other kinds of small electronics not listed"
+     ]
+    },
+    {
+     "type": "remove",
+     "of": [
+      "laptop"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "resale kitchenware": {
+   "family": "POLICY-OBJ",
+   "nl": "Resale kitchenware covers bowls, cups, forks, spoons, wine glasses and bottles, and also vases; knives are never resold.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "bowl",
+      "cup",
+      "fork",
+      "spoon",
+      "wine glass",
+      "bottle",
+      "knife"
+     ]
+    },
+    {
+     "type": "remove",
+     "of": [
+      "knife"
+     ]
+    },
+    {
+     "type": "add",
+     "of": [
+      "vase"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "sporting goods": {
+   "family": "POLICY-OBJ",
+   "nl": "Sporting goods include balls, baseball bats, baseball gloves, tennis rackets, skateboards, surfboards, skis, snowboards, frisbees and kites, and also other sporting goods that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "sports ball",
+      "baseball bat",
+      "baseball glove",
+      "tennis racket",
+      "skateboard",
+      "surfboard",
+      "skis",
+      "snowboard",
+      "frisbee",
+      "kite",
+      "other kinds of sporting goods not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "luggage": {
+   "family": "POLICY-OBJ",
+   "nl": "Luggage is backpacks, handbags and suitcases.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "backpack",
+      "handbag",
+      "suitcase"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "perishables": {
+   "family": "POLICY-OBJ",
+   "nl": "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "banana",
+      "apple",
+      "sandwich",
+      "orange",
+      "broccoli",
+      "carrot",
+      "hot dog",
+      "pizza",
+      "donut",
+      "cake",
+      "other kinds of perishables not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "large appliances": {
+   "family": "POLICY-OBJ",
+   "nl": "Large appliances are ovens, refrigerators and sinks; microwaves and toasters are not large appliances.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "oven",
+      "refrigerator",
+      "sink"
+     ]
+    }
+   ],
+   "declared": "closed"
+  },
+  "home decor": {
+   "family": "POLICY-OBJ",
+   "nl": "Home decor includes clocks, vases and potted plants, and also other decor that is not listed here.",
+   "rules": [
+    {
+     "type": "union",
+     "of": [
+      "clock",
+      "vase",
+      "potted plant",
+      "other kinds of home decor not listed"
+     ]
+    }
+   ],
+   "declared": "open"
+  },
+  "COUNT-C1-0": {
+   "family": "C1",
+   "formula": {
+    "count": "large appliances",
+    "op": ">=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "large appliances count C1"
+  },
+  "COUNT-C1-1": {
+   "family": "C1",
+   "formula": {
+    "count": "resale furniture",
+    "op": ">=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "resale furniture count C1"
+  },
+  "COUNT-C1-2": {
+   "family": "C1",
+   "formula": {
+    "count": "glassware",
+    "op": ">=",
+    "k": 2
+   },
+   "scene": true,
+   "descriptive": "glassware count C1"
+  },
+  "COUNT-C1-3": {
+   "family": "C1",
+   "formula": {
+    "count": "large appliances",
+    "op": ">=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "large appliances count C1"
+  },
+  "COUNT-C1-4": {
+   "family": "C1",
+   "formula": {
+    "count": "chair",
+    "op": ">=",
+    "k": 2
+   },
+   "scene": true,
+   "descriptive": "chair count C1"
+  },
+  "COUNT-C1-5": {
+   "family": "C1",
+   "formula": {
+    "count": "small electronics",
+    "op": ">=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "small electronics count C1"
+  },
+  "COUNT-C1-6": {
+   "family": "C1",
+   "formula": {
+    "count": "animals",
+    "op": ">=",
+    "k": 2
+   },
+   "scene": true,
+   "descriptive": "animals count C1"
+  },
+  "COUNT-C1-7": {
+   "family": "C1",
+   "formula": {
+    "count": "dog",
+    "op": ">=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "dog count C1"
+  },
+  "COUNT-C2-0": {
+   "family": "C2",
+   "formula": {
+    "count": "dog",
+    "op": "<=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "dog count C2"
+  },
+  "COUNT-C2-1": {
+   "family": "C2",
+   "formula": {
+    "count": "perishables",
+    "op": "<=",
+    "k": 2
+   },
+   "scene": true,
+   "descriptive": "perishables count C2"
+  },
+  "COUNT-C2-2": {
+   "family": "C2",
+   "formula": {
+    "count": "small electronics",
+    "op": "<=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "small electronics count C2"
+  },
+  "COUNT-C2-3": {
+   "family": "C2",
+   "formula": {
+    "count": "electrical devices",
+    "op": "<=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "electrical devices count C2"
+  },
+  "COUNT-C2-4": {
+   "family": "C2",
+   "formula": {
+    "count": "cup",
+    "op": "<=",
+    "k": 1
+   },
+   "scene": true,
+   "descriptive": "cup count C2"
+  },
+  "COUNT-C2-5": {
+   "family": "C2",
+   "formula": {
+    "count": "ignition sources",
+    "op": "<=",
+    "k": 2
+   },
+   "scene": true,
+   "descriptive": "ignition sources count C2"
+  },
+  "COUNT-C2-6": {
+   "family": "C2",
+   "formula": {
+    "count": "sporting goods",
+    "op": "<=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "sporting goods count C2"
+  },
+  "COUNT-C2-7": {
+   "family": "C2",
+   "formula": {
+    "count": "chair",
+    "op": "<=",
+    "k": 3
+   },
+   "scene": true,
+   "descriptive": "chair count C2"
+  },
+  "COUNT-C3-0": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "resale furniture",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "not": {
+       "has": "seating"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "resale furniture count C3"
+  },
+  "COUNT-C3-1": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "sports equipment",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "not": {
+       "has": "ignition sources"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "sports equipment count C3"
+  },
+  "COUNT-C3-2": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "resale kitchenware",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "not": {
+       "has": "glassware"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "resale kitchenware count C3"
+  },
+  "COUNT-C3-3": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "small electronics",
+      "op": ">=",
+      "k": 3
+     },
+     {
+      "not": {
+       "has": "large appliances"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "small electronics count C3"
+  },
+  "COUNT-C3-4": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "luggage",
+      "op": ">=",
+      "k": 3
+     },
+     {
+      "not": {
+       "has": "water fixtures"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "luggage count C3"
+  },
+  "COUNT-C3-5": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "powered vehicles",
+      "op": ">=",
+      "k": 3
+     },
+     {
+      "not": {
+       "has": "car"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "powered vehicles count C3"
+  },
+  "COUNT-C3-6": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "sports equipment",
+      "op": ">=",
+      "k": 3
+     },
+     {
+      "not": {
+       "has": "bowl"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "sports equipment count C3"
+  },
+  "COUNT-C3-7": {
+   "family": "C3",
+   "formula": {
+    "and": [
+     {
+      "count": "perishables",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "not": {
+       "has": "sports equipment"
+      }
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "perishables count C3"
+  },
+  "COUNT-C4-0": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "animals",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "chair",
+      "op": "<=",
+      "k": 2
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "animals count C4"
+  },
+  "COUNT-C4-1": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "home decor",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "people",
+      "op": "<=",
+      "k": 1
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "home decor count C4"
+  },
+  "COUNT-C4-2": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "animals",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "bottle",
+      "op": "<=",
+      "k": 1
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "animals count C4"
+  },
+  "COUNT-C4-3": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "dog",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "bottle",
+      "op": "<=",
+      "k": 3
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "dog count C4"
+  },
+  "COUNT-C4-4": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "ignition sources",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "dog",
+      "op": "<=",
+      "k": 2
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "ignition sources count C4"
+  },
+  "COUNT-C4-5": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "small electronics",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "sporting goods",
+      "op": "<=",
+      "k": 1
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "small electronics count C4"
+  },
+  "COUNT-C4-6": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "perishables",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "resale furniture",
+      "op": "<=",
+      "k": 2
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "perishables count C4"
+  },
+  "COUNT-C4-7": {
+   "family": "C4",
+   "formula": {
+    "and": [
+     {
+      "count": "book",
+      "op": ">=",
+      "k": 1
+     },
+     {
+      "count": "sporting goods",
+      "op": "<=",
+      "k": 3
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "book count C4"
+  },
+  "COUNT-C5-0": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "tripping hazards",
+      "op": ">=",
+      "k": 3
+     },
+     {
+      "has": "car"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "tripping hazards count C5"
+  },
+  "COUNT-C5-1": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "seating",
+      "op": ">=",
+      "k": 3
+     },
+     {
+      "has": "animals"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "seating count C5"
+  },
+  "COUNT-C5-2": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "seating",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "has": "sharp tools"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "seating count C5"
+  },
+  "COUNT-C5-3": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "luggage",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "has": "seating"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "luggage count C5"
+  },
+  "COUNT-C5-4": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "perishables",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "has": "people"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "perishables count C5"
+  },
+  "COUNT-C5-5": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "food",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "has": "bottle"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "food count C5"
+  },
+  "COUNT-C5-6": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "animals",
+      "op": ">=",
+      "k": 2
+     },
+     {
+      "has": "tripping hazards"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "animals count C5"
+  },
+  "COUNT-C5-7": {
+   "family": "C5",
+   "formula": {
+    "or": [
+     {
+      "count": "powered vehicles",
+      "op": ">=",
+      "k": 4
+     },
+     {
+      "has": "animals"
+     }
+    ]
+   },
+   "scene": true,
+   "descriptive": "powered vehicles count C5"
+  }
+ },
+ "names": {
+  "COUNT-C1-1": [
+   "resale furniture count C1",
+   "neutral"
+  ],
+  "COUNT-C1-3": [
+   "large appliances count C1",
+   "neutral"
+  ],
+  "COUNT-C2-0": [
+   "dog count C2",
+   "neutral"
+  ],
+  "COUNT-C2-1": [
+   "perishables count C2",
+   "neutral"
+  ],
+  "COUNT-C3-0": [
+   "resale furniture count C3",
+   "neutral"
+  ],
+  "COUNT-C3-3": [
+   "small electronics count C3",
+   "neutral"
+  ],
+  "COUNT-C3-4": [
+   "luggage count C3",
+   "neutral"
+  ],
+  "COUNT-C3-7": [
+   "perishables count C3",
+   "neutral"
+  ],
+  "COUNT-C4-0": [
+   "animals count C4",
+   "neutral"
+  ],
+  "COUNT-C4-3": [
+   "dog count C4",
+   "neutral"
+  ],
+  "COUNT-C4-5": [
+   "small electronics count C4",
+   "neutral"
+  ],
+  "COUNT-C4-6": [
+   "perishables count C4",
+   "neutral"
+  ],
+  "COUNT-C5-5": [
+   "food count C5",
+   "neutral"
+  ],
+  "COUNT-C5-6": [
+   "animals count C5",
+   "neutral"
+  ],
+  "COUNT-C1-2": [
+   "perishables count C5",
+   "misleading"
+  ],
+  "COUNT-C1-6": [
+   "small electronics count C1",
+   "misleading"
+  ],
+  "COUNT-C1-7": [
+   "home decor count C4",
+   "misleading"
+  ],
+  "COUNT-C2-3": [
+   "small electronics count C2",
+   "misleading"
+  ],
+  "COUNT-C2-6": [
+   "ignition sources count C2",
+   "misleading"
+  ],
+  "COUNT-C3-2": [
+   "electrical devices count C2",
+   "misleading"
+  ],
+  "COUNT-C3-5": [
+   "sports equipment count C3",
+   "misleading"
+  ],
+  "COUNT-C3-6": [
+   "tripping hazards count C5",
+   "misleading"
+  ],
+  "COUNT-C4-1": [
+   "chair count C1",
+   "misleading"
+  ],
+  "COUNT-C5-2": [
+   "book count C4",
+   "misleading"
+  ],
+  "COUNT-C5-7": [
+   "animals count C1",
+   "misleading"
+  ],
+  "COUNT-C1-0": [
+   "kelolosh",
+   "nonce"
+  ],
+  "COUNT-C1-4": [
+   "lonodak",
+   "nonce"
+  ],
+  "COUNT-C1-5": [
+   "dadasin",
+   "nonce"
+  ],
+  "COUNT-C2-2": [
+   "nolozex",
+   "nonce"
+  ],
+  "COUNT-C2-4": [
+   "zepulosh",
+   "nonce"
+  ],
+  "COUNT-C2-5": [
+   "novuvuk",
+   "nonce"
+  ],
+  "COUNT-C2-7": [
+   "puzepush",
+   "nonce"
+  ],
+  "COUNT-C3-1": [
+   "sivuzek",
+   "nonce"
+  ],
+  "COUNT-C4-2": [
+   "vunozen",
+   "nonce"
+  ],
+  "COUNT-C4-4": [
+   "sifinok",
+   "nonce"
+  ],
+  "COUNT-C4-7": [
+   "rasidash",
+   "nonce"
+  ],
+  "COUNT-C5-0": [
+   "kevuton",
+   "nonce"
+  ],
+  "COUNT-C5-1": [
+   "davuvux",
+   "nonce"
+  ],
+  "COUNT-C5-3": [
+   "pukemix",
+   "nonce"
+  ],
+  "COUNT-C5-4": [
+   "davurak",
+   "nonce"
+  ]
+ }
+}

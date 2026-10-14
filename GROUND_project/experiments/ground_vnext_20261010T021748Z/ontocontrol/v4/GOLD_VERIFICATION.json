@@ -1,0 +1,29 @@
+{
+ "partialmix_h": {
+  "ok": 5399
+ },
+ "partialmix_lvis": {
+  "ok": 2929
+ },
+ "bool_v4": {
+  "ok": 6432
+ },
+ "partialmix_h_world": {
+  "ok": 5399
+ },
+ "partialmix_h_world_strict": {
+  "ok": 5399
+ },
+ "partialmix_w_world": {
+  "ok": 2263
+ },
+ "partialmix_w_world_strict": {
+  "ok": 2263
+ },
+ "count_v4": {
+  "ok": 5400
+ },
+ "attr_v4": {
+  "ok": 3906
+ }
+}

@@ -91,3 +91,16 @@ def test_intersection_concept():
 def test_inconsistent_evidence_is_error_not_unknown():
     ev = {"chair": (2, 1)}
     assert thorough_value(TBOX, V, {"has": "Seating"}, ev) == "ERROR"
+
+
+def test_equivalent_smt():
+    from fragment_v4.smt import equivalent_smt
+    V = ["cup", "bowl", "dog"]
+    tb = {"dish": {"rules": [{"type": "union", "of": ["cup", "bowl"]}]}, "odish": {"rules": [{"type": "union", "of": ["cup", "bowl", "other dish"]}]}}
+    assert equivalent_smt(tb, V, {"count": "dish", "op": ">=", "k": 2}, {"not": {"count": "dish", "op": "<=", "k": 1}})
+    assert not equivalent_smt(tb, V, {"count": "dish", "op": ">=", "k": 2}, {"count": "dish", "op": ">=", "k": 1})
+    assert equivalent_smt(tb, V, {"has": "dish"}, {"or": [{"has": "cup"}, {"has": "bowl"}]})
+    assert not equivalent_smt(tb, V, {"has": "odish"}, {"or": [{"has": "cup"}, {"has": "bowl"}]})      # external count matters
+    assert equivalent_smt(tb, V, {"has_attr": "dish", "attr": "red"}, {"count_attr": "dish", "attr": "red", "op": ">=", "k": 1})
+    assert not equivalent_smt(tb, V, {"has_attr": "dish", "attr": "red"}, {"has": "dish"})
+    assert not equivalent_smt(tb, V, {"bogus": 1}, {"has": "dish"})
