@@ -1,0 +1,297 @@
+{
+ "protocol": "V3_CONFIRMATORY_PROTOCOL.md (lock 9fba6f8)",
+ "n_ready_images": 600,
+ "n_images": 600,
+ "PartialMix": {
+  "n_test": 2273,
+  "n_dev": 1139,
+  "v3_band": [
+   0.3244,
+   0.5
+  ],
+  "incontext_threshold_dev": -1.3669,
+  "methods": {
+   "GROUND-ONTO V3 (exact, three-state)": {
+    "acc3": 94.45666520017598,
+    "yes_precision": 98.47715736040608,
+    "yes_recall": 86.47845468053492,
+    "no_precision": 98.21656050955414,
+    "justified_no_recall": 96.375,
+    "unknown_precision": 88.51727982162765,
+    "unknown_recall": 99.25,
+    "unjustified_no_pct": 0.6159260888693356,
+    "unknown_freq": 39.46326440827101,
+    "coverage": 60.53673559172899,
+    "selective_acc": 98.32848837209302,
+    "macro_f1": 94.31752475116205
+   },
+   "GROUND-ONTO V3 with strong-Kleene only (ablation)": {
+    "acc3": 94.41267047954246,
+    "yes_precision": 98.47715736040608,
+    "yes_recall": 86.47845468053492,
+    "no_precision": 98.21428571428571,
+    "justified_no_recall": 96.25,
+    "unknown_precision": 88.41870824053451,
+    "unknown_recall": 99.25,
+    "unjustified_no_pct": 0.6159260888693356,
+    "unknown_freq": 39.50725912890453,
+    "coverage": 60.49274087109547,
+    "selective_acc": 98.32727272727273,
+    "macro_f1": 94.27754005291244
+   },
+   "(a) B1-c-open binary (forced)": {
+    "acc3": 59.12890453145623,
+    "yes_precision": 74.73958333333334,
+    "yes_recall": 85.28974739970282,
+    "no_precision": 51.162790697674424,
+    "justified_no_recall": 96.25,
+    "unknown_precision": null,
+    "unknown_recall": 0.0,
+    "unjustified_no_pct": 32.336119665640126,
+    "unknown_freq": 0.0,
+    "coverage": 100.0,
+    "selective_acc": 59.12890453145623,
+    "macro_f1": 48.82605927132429
+   },
+   "(b) (a) with NO read as UNKNOWN": {
+    "acc3": 53.23361196656401,
+    "yes_precision": 74.73958333333334,
+    "yes_recall": 85.28974739970282,
+    "no_precision": null,
+    "justified_no_recall": 0.0,
+    "unknown_precision": 42.25913621262459,
+    "unknown_recall": 79.5,
+    "unjustified_no_pct": 0.0,
+    "unknown_freq": 66.21205455345358,
+    "coverage": 33.787945446546416,
+    "selective_acc": 74.73958333333334,
+    "macro_f1": 44.95042658875018,
+    "vs_v3": {
+     "delta": 41.223053233611964,
+     "ci95": [
+      30.00540765391015,
+      53.33944975658388
+     ],
+     "p_one_sided": 0.0001
+    }
+   },
+   "(c) three-way prompt (argmax)": {
+    "acc3": 46.15046194456665,
+    "yes_precision": 88.10289389067523,
+    "yes_recall": 40.713224368499255,
+    "no_precision": 47.05882352941176,
+    "justified_no_recall": 2.0,
+    "unknown_precision": 39.36721991701245,
+    "unknown_recall": 94.875,
+    "unjustified_no_pct": 0.7919049714034315,
+    "unknown_freq": 84.82182138143423,
+    "coverage": 15.178178618565772,
+    "selective_acc": 84.05797101449275,
+    "macro_f1": 38.39104955217572,
+    "vs_v3": {
+     "delta": 48.306203255609326,
+     "ci95": [
+      33.62448460945583,
+      61.44442700328215
+     ],
+     "p_one_sided": 0.0001
+    }
+   },
+   "(d) (a) + confidence abstention at V3 coverage": {
+    "acc3": 52.30972283326001,
+    "yes_precision": 91.13924050632912,
+    "yes_recall": 32.09509658246657,
+    "no_precision": 58.296751536435465,
+    "justified_no_recall": 83.0,
+    "unknown_precision": 34.448160535117054,
+    "unknown_recall": 38.625,
+    "unjustified_no_pct": 20.89749230092389,
+    "unknown_freq": 39.46326440827101,
+    "coverage": 60.53673559172899,
+    "selective_acc": 63.95348837209303,
+    "macro_f1": 50.79288203944372,
+    "vs_v3": {
+     "delta": 42.146942366915965,
+     "ci95": [
+      29.788821971860237,
+      55.98175858884332
+     ],
+     "p_one_sided": 0.0001
+    }
+   }
+  },
+  "by_gold_state": {
+   "YES": {
+    "GROUND-ONTO V3 (exact, three-state)": 86.47845468053492,
+    "GROUND-ONTO V3 with strong-Kleene only (ablation)": 86.47845468053492,
+    "(a) B1-c-open binary (forced)": 85.28974739970282,
+    "(b) (a) with NO read as UNKNOWN": 85.28974739970282,
+    "(c) three-way prompt (argmax)": 40.713224368499255,
+    "(d) (a) + confidence abstention at V3 coverage": 32.09509658246657
+   },
+   "NO": {
+    "GROUND-ONTO V3 (exact, three-state)": 96.375,
+    "GROUND-ONTO V3 with strong-Kleene only (ablation)": 96.25,
+    "(a) B1-c-open binary (forced)": 96.25,
+    "(b) (a) with NO read as UNKNOWN": 0.0,
+    "(c) three-way prompt (argmax)": 2.0,
+    "(d) (a) + confidence abstention at V3 coverage": 83.0
+   },
+   "UNKNOWN": {
+    "GROUND-ONTO V3 (exact, three-state)": 99.25,
+    "GROUND-ONTO V3 with strong-Kleene only (ablation)": 99.25,
+    "(a) B1-c-open binary (forced)": 0.0,
+    "(b) (a) with NO read as UNKNOWN": 79.5,
+    "(c) three-way prompt (argmax)": 94.875,
+    "(d) (a) + confidence abstention at V3 coverage": 38.625
+   }
+  }
+ },
+ "Bool-V3": {
+  "n_test": 3196,
+  "n_dev": 1040,
+  "v3_rule": {
+   "lo": 0.1114,
+   "hi": 0.5,
+   "u_policy": "YES"
+  },
+  "methods": {
+   "GROUND-ONTO V3": {
+    "acc": 90.33166458072591
+   },
+   "B0": {
+    "acc": 49.906132665832295,
+    "delta": 40.42553191489361,
+    "ci95": [
+     35.45369828536283,
+     45.40772235257096
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B1 (rules in context)": {
+    "acc": 61.201501877346686,
+    "delta": 29.130162703379227,
+    "ci95": [
+     24.072789310579047,
+     34.139417178171534
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B1-c (compiled definition in context)": {
+    "acc": 70.74468085106383,
+    "delta": 19.586983729662077,
+    "ci95": [
+     14.061079578820172,
+     25.420109975161424
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B2-32B-CoT (independently tuned)": {
+    "acc": 86.95244055068837,
+    "band": [
+     0.1114,
+     0.5,
+     "YES"
+    ],
+    "delta": 3.379224030037547,
+    "ci95": [
+     0.6079607034566404,
+     6.952809138590091
+    ],
+    "p_one_sided": 0.0016
+   },
+   "B2-32B-CoT (controlled: V3 band and evaluator)": {
+    "acc": 86.95244055068837,
+    "delta": 3.379224030037547,
+    "ci95": [
+     0.6079607034566404,
+     6.952809138590091
+    ],
+    "p_one_sided": 0.0016
+   },
+   "Direct CoT 7B (subset)": {
+    "n": 799,
+    "acc": 64.33041301627034,
+    "v3_same_subset": 90.98873591989988,
+    "unparsed": 0,
+    "at_1024": 0,
+    "delta": 26.65832290362954,
+    "ci95": [
+     20.262127019029222,
+     33.219030230193205
+    ],
+    "p_one_sided": 0.0001
+   }
+  },
+  "formula_correct_test": {
+   "reference": "56/56",
+   "B2-32B-CoT": "39/56",
+   "parsed": 55,
+   "wrong": [
+    "dadavush",
+    "datodak",
+    "dazezek",
+    "minovun",
+    "nokemik",
+    "nomikek",
+    "putosik",
+    "radanok",
+    "ramidan",
+    "rapuzesh",
+    "rasiken",
+    "rasisin",
+    "ratotok",
+    "ratovush",
+    "tomimik",
+    "zeminok",
+    "zesiton"
+   ],
+   "at_cap": 0
+  }
+ },
+ "acquisition_Bool-V3": {
+  "exhaustive": {
+   "mean_queries": 18.72496871088861,
+   "agree_with_full_evidence": "3196/3196"
+  },
+  "prevalence": {
+   "mean_queries": 15.141113892365457,
+   "agree_with_full_evidence": "3196/3196"
+  },
+  "random": {
+   "mean_queries": 16.13078848560701,
+   "agree_with_full_evidence": "3196/3196"
+  },
+  "proof": {
+   "mean_queries": 13.003441802252816,
+   "agree_with_full_evidence": "3196/3196"
+  },
+  "saving_proof_vs_prevalence": {
+   "mean": 2.1376720901126407,
+   "ci95_images": [
+    1.9668537653774538,
+    2.312814465347309
+   ],
+   "p_one_sided": 0.0001,
+   "questions_fewer": 1517,
+   "questions_more": 520
+  }
+ },
+ "preregistered": {
+  "raw_p_one_sided": {
+   "HV3-2a: V3 > (b) (a) with NO read as UNKNOWN": 0.0001,
+   "HV3-2b: V3 > (c) three-way prompt (argmax)": 0.0001,
+   "HV3-2c: V3 > (d) (a) + confidence abstention at V3 coverage": 0.0001,
+   "HV3-3: V3 > B1-c on Bool-V3": 0.0001,
+   "HV3-1: proof-guided < prevalence queries (Bool-V3)": 0.0001
+  },
+  "holm_p": {
+   "HV3-2a: V3 > (b) (a) with NO read as UNKNOWN": 0.0005,
+   "HV3-2b: V3 > (c) three-way prompt (argmax)": 0.0005,
+   "HV3-2c: V3 > (d) (a) + confidence abstention at V3 coverage": 0.0005,
+   "HV3-3: V3 > B1-c on Bool-V3": 0.0005,
+   "HV3-1: proof-guided < prevalence queries (Bool-V3)": 0.0005
+  },
+  "family_size": 5
+ }
+}
