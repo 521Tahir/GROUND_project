@@ -46,6 +46,10 @@ content is rendered to `preregistration_v4.pdf` for upload to a public timestamp
 6. **Counting / attributes** (Count-V4, Attr-V4): count intervals from detector box counts (OWLv2-large and G-DINO at their CAL-FIT-selected
    thresholds) widened by conformal count residual quantiles on CAL-CONF at α; attribute existence from MLLM colour probes calibrated on
    CAL-FIT and decided by CRC on CAL-CONF; exact decision by the two-SMT-query fragment.
+7. **PartialMix-LVIS** (1,203 LVIS leaves, too many for per-leaf calibration): one pooled logistic calibrator on (Qwen2.5-VL-7B margin,
+   OWLv2-large score) fitted on CAL-FIT pairs carrying a federated LVIS label (positive or verified negative; unlabelled pairs unused);
+   pooled CRC thresholds and pooled Venn–Abers on the labelled CAL-CONF pairs; external names at ρ = 1; (a, b) selected on PartialMix-LVIS
+   CAL-CONF by three-state accuracy.
 Ablations (not primary): V3 band, crisp threshold, WMC, strong Kleene, ρ = 1, ρ sensitivity, α ∈ {0.01, 0.02, 0.05, 0.1}, evidence-source
 subsets, tiling on/off, Fréchet (dependence-robust) bounds.
 

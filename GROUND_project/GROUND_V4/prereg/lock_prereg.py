@@ -42,8 +42,8 @@ if inlist: out.append("\\end{itemize}")
 out.append("\\subsection*{File hashes (sha256)}\\begin{footnotesize}\\begin{itemize}")
 out += ["\\item \\texttt{" + tex_inline(k) + "}: \\texttt{" + v + "}" for k, v in H["files"].items()]
 out.append("\\end{itemize}\\end{footnotesize}")
-doc = ("\\documentclass[10pt]{article}\\usepackage[margin=2cm]{geometry}\\usepackage{fontspec}\\usepackage{unicode-math}"
-       "\\setmainfont{Latin Modern Roman}\\usepackage[hidelinks]{hyperref}\\sloppy\\begin{document}\n" + "\n".join(out) + "\n\\end{document}\n")
+doc = ("\\documentclass[10pt]{article}\\usepackage[margin=2cm]{geometry}\\usepackage{fontspec}"
+       "\\setmainfont{DejaVu Serif}\\setmonofont{DejaVu Sans Mono}[Scale=0.85]\\usepackage[hidelinks]{hyperref}\\sloppy\\begin{document}\n" + "\n".join(out) + "\n\\end{document}\n")
 os.makedirs(f"{ROOT}/GROUND_V4/prereg/build", exist_ok=True); open(f"{ROOT}/GROUND_V4/prereg/build/preregistration_v4.tex", "w").write(doc)
 subprocess.check_call([TECTONIC, "-o", f"{ROOT}/GROUND_V4/prereg/build", f"{ROOT}/GROUND_V4/prereg/build/preregistration_v4.tex"])
 os.replace(f"{ROOT}/GROUND_V4/prereg/build/preregistration_v4.pdf", f"{ROOT}/preregistration_v4.pdf")
