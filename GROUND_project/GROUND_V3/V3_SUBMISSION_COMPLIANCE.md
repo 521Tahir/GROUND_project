@@ -18,7 +18,7 @@
 | Rule | Requirement | V3 build |
 |---|---|---|
 | Template | official ACL style (`acl.sty`, review mode) | `GROUND_V3/paper/main.tex` uses `\usepackage[review]{acl}` with the unmodified `acl.sty` |
-| Length | long paper: ≤ 8 pages of content | checked by `build_v3.sh` (page of the Limitations heading must be ≤ 9) |
+| Length | long paper: ≤ 8 pages of content | checked by `build_v3.sh` (the Conclusion must end by page 8; checked on the rendered PDF) |
 | After the content | unlimited: Limitations (required), Ethical considerations (optional), references | present |
 | Limitations | required; desk rejection if missing; no new results in it | present; no results |
 | Appendices | allowed, **double-column format**; reviewers are not required to read them; the paper must be self-contained | double-column; the main text is self-contained |

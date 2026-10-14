@@ -1,0 +1,12 @@
+{
+ "fails": [
+  "unreviewed numeric literal ('04_setup.tex', '450')"
+ ],
+ "pdf": {
+  "pages": 16,
+  "limitations_page": 9,
+  "unresolved": 0,
+  "tbd": 31
+ },
+ "n_results_json": 10
+}

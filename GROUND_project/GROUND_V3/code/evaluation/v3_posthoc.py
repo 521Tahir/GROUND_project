@@ -79,5 +79,23 @@ def tax(forms, qs, lo, hi, pol, three=False):
     return {"n": len(qs), "errors": dict(cnt), "error_rate_pct": 100 * sum(cnt.values()) / len(qs)}
 OUT["error_taxonomy_V3_TEST"] = {"Bool-V3 GROUND-ONTO V3": tax(lambda c: REF[c], bt, blo, bhi, bpol), "Bool-V3 B2-32B-CoT (controlled)": tax(lambda c: FORM.get(c), bt, blo, bhi, bpol),
                                  "PartialMix GROUND-ONTO V3": tax(lambda c: concept_formula(CPM, c), qt, best[0], best[1], None, three=True)}
+# 6. evidence-source ablation: MLLM margin only, p = sigmoid(margin) (no detector, no calibrator), band/policy re-selected on DEV with the same grid
+PQ = G["PQ"]; sigm = lambda z: 1 / (1 + np.exp(-z))
+def pm_(i, c): return float(sigm(PQ[i][c]))
+def DECm(i, lo, hi): return {c: (T if pm_(i, c) > hi else F if pm_(i, c) <= lo else U) for c in LEAVES}
+allm = np.array([pm_(i, c) for i in G["devimgs"] for c in LEAVES]); LOWm = sorted(set(np.quantile(allm, np.linspace(0.80, 0.99, 25)).round(4)))
+GRIDm = [(lo, hi) for lo in LOWm for hi in sorted({0.5, 0.6, 0.7, 0.8, 0.9, 0.95, round(1 - lo, 4)}) if hi > lo]
+three = lambda qs, lo, hi: [decide(CPM, q["category"], DECm(q["image_id"], lo, hi))[0] for q in qs]
+bm = max(GRIDm, key=lambda b: (acc3(three(qd, *b), qd), -b[0])); OUT["PartialMix_mllm_only"] = {"band": list(bm), **metrics(three(qt, *bm), qt)}
+def ansm(qs, lo, hi): return [{T: "YES", F: "NO", U: "UNKNOWN"}[eval3(REF[q["category"]], DECm(q["image_id"], lo, hi), "exact")] for q in qs]
+bbm = None
+for lo, hi in GRIDm:
+    a_ = ansm(bd, lo, hi)
+    for pol in ("YES", "NO"):
+        acc = np.mean([((a == "YES") or (a == "UNKNOWN" and pol == "YES")) == q["gold"] for a, q in zip(a_, bd)])
+        if bbm is None or acc > bbm[0] + 1e-12: bbm = (acc, lo, hi, pol)
+pm_b = force(ansm(bt, bbm[1], bbm[2]), bbm[3]); OUT["BoolV3_mllm_only"] = {"band": [bbm[1], bbm[2], bbm[3]], "acc": 100 * float(np.mean(pm_b == gb))}
+pk = np.array([((a == T) or (a == U and bpol == "YES")) for a in (eval3(REF[q["category"]], DEC(q["image_id"], blo, bhi), "kleene") for q in bt)])
+OUT["BoolV3_kleene"] = {"acc": 100 * float(np.mean(pk == gb)), "answers_differ_from_exact": int(sum(pk != G["pv3"]))}
 print(json.dumps(OUT, indent=1, default=float)[:4000])
 json.dump(OUT, open(V3 + "/results/TABLE_DATA/v3_posthoc.json", "w"), indent=1, default=float)

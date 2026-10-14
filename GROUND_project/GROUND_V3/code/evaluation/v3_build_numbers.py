@@ -114,13 +114,17 @@ pm = g(h3, "PartialMix", "methods") or {}
 PMROWS = [("GROUND-ONTO V3 (exact, three-state)", "\\ontovvv{} (exact, three-state)", "Vthree"), ("GROUND-ONTO V3 with strong-Kleene only (ablation)", "\\ontovvv{}, strong Kleene only", "Kleene"),
           ("(a) B1-c-open binary (forced)", "B1-c-open, forced yes/no", "Bin"), ("(b) (a) with NO read as UNKNOWN", "B1-c-open, NO read as UNKNOWN", "Conv"),
           ("(c) three-way prompt (argmax)", "B1-c-open, three-way prompt", "Tri"), ("(d) (a) + confidence abstention at V3 coverage", "B1-c-open + confidence abstention", "Abst")]
-lines = ["\\begin{tabular}{lrrrrrrl}\\toprule Method (PartialMix TEST) & 3-state acc. & YES rec. & Justified-NO rec. & UNKNOWN rec. & Unjust.\\ NO (\\%) & Macro-F1 & $\\Delta$ vs \\ontovvv{} [95\\% CI] \\\\ \\midrule"]
+lines = ["\\begin{tabular}{lrrrrrrl}\\toprule Method (PartialMix TEST) & Acc. & YES rec. & NO rec. & UNK.\\ rec. & Unjust.\\ NO & Macro-F1 & $\\Delta$ (\\ontovvv{} $-$ method) [95\\% CI] \\\\ \\midrule"]
 for k, lab, nm in PMROWS:
     r = pm.get(k, {})
     mac(f"pm{nm}Acc", r.get("acc3")); mac(f"pm{nm}No", r.get("unjustified_no_pct")); mac(f"pm{nm}JNo", r.get("justified_no_recall")); mac(f"pm{nm}Unk", r.get("unknown_recall"))
     mac(f"pm{nm}Yes", r.get("yes_recall")); mac(f"pm{nm}Fone", r.get("macro_f1")); vs_ = r.get("vs_v3") or {}; mac(f"pm{nm}D", vs_.get("delta"), "{:+.1f}")
     if not r: lines.append(f"{lab} & \\multicolumn{{7}}{{l}}{{\\textbf{{TBD}}}} \\\\"); continue
-    lines.append(f"{lab} & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & " + (f"{sg(-vs_['delta'])} {ci([-vs_['ci95'][1], -vs_['ci95'][0]])}" if vs_ else "--") + " \\\\")
+    lines.append(f"{lab} & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & " + (f"{sg(vs_['delta'])} {ci(vs_['ci95'])}" if vs_ else "--") + " \\\\")
+PH = J(f"{T3}/v3_posthoc.json")
+for key, lab in (("PartialMix_status_hybrid", "B1-c-open, NO$\\rightarrow$UNK.\\ if compiled partial$^\\dagger$"), ("PartialMix_crisp", "\\ontovvv{}, crisp threshold$^\\dagger$")):
+    r = PH.get(key)
+    if r: vs_ = r.get("vs_v3"); lines.append(f"{lab} & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & " + (f"{sg(vs_['delta'])} {ci(vs_['ci95'])}" if vs_ else "--") + " \\\\")
 lines.append("\\bottomrule\\end{tabular}"); wtab("partialmix", lines)
 mac("pmN", g(h3, "PartialMix", "n_test"), "{:,}")
 bv = g(h3, "Bool-V3", "methods") or {}
@@ -156,7 +160,7 @@ mac("coWtenPrevQ", g(S_, "W10_prev_queries", "median"), "{:.0f}"); mac("coWtenPr
 mac("coLoadSeven", g(co, "load_s", "qwen2.5-vl-7b"), "{:.0f}"); mac("coLoadOwl", g(co, "load_s", "owlv2"), "{:.0f}"); mac("coLoadBig", g(co, "load_s", "qwen2.5-32b-instruct"), "{:.0f}")
 mac("coPeakSeven", g(co, "peak_mem_gb", "7b+owlv2"), "{:.1f}"); mac("coPeakBig", g(co, "peak_mem_gb", "32b"), "{:.1f}")
 COSTROWS = [("1 image, 1 question", "W1_onto_full", "W1_onto_mllm", "W1_b1c"), ("1 image, 10 questions", "W2_onto_full", "W2_onto_mllm", "W2_b1c"),
-            ("5 ontologies $\\times$ 10 questions", "W3_onto_full", "W3_onto_mllm", "W3_b1c"), ("31 versions $\\times$ 10 questions", "W4_onto_full", None, "W4_b1c")]
+            ("5 ontologies $\\times$ 10 questions", "W3_onto_full", "W3_onto_mllm", "W3_b1c"), ("30 versions $\\times$ 10 questions", "W4_onto_full", None, "W4_b1c")]
 lines = ["\\begin{tabular}{lrrr}\\toprule Workload (per image; median s) & \\ontovvv{} two-source & \\ontovvv{} MLLM-only & B1-c (7B) \\\\ \\midrule"]
 for lab, a, b, c in COSTROWS: lines.append(f"{lab} & {f(g(S_, a, 'median'), 2)} & {f(g(S_, b, 'median'), 2) if b else '--'} & {f(g(S_, c, 'median'), 2)} \\\\")
 lines.append(f"\\midrule Direct CoT 7B, 1 question & \\multicolumn{{3}}{{r}}{{{f(g(S_, 'W1_cot', 'median'), 2)}}} \\\\")
@@ -164,5 +168,53 @@ lines.append(f"B2-32B-CoT compilation, per category & \\multicolumn{{3}}{{r}}{{{
 lines.append(f"Cold cache, all 80 leaves (two-source) & \\multicolumn{{3}}{{r}}{{{f(g(S_, 'W5_cold80_full', 'median'), 2)}}} \\\\")
 lines.append(f"50 certificates (generate + verify) & \\multicolumn{{3}}{{r}}{{{f(g(S_, 'W9_50certs', 'median'), 2)}}} \\\\ \\bottomrule\\end{{tabular}}")
 wtab("cost", lines)
+
+# ---------------- post-hoc (V3 TEST, exploratory) ----------------
+PH = J(f"{T3}/v3_posthoc.json"); hy = PH.get("PartialMix_status_hybrid") or {}; cr = PH.get("PartialMix_crisp") or {}; bc = PH.get("BoolV3_crisp") or {}
+mac("phHybAcc", hy.get("acc3")); mac("phHybNo", hy.get("unjustified_no_pct")); mac("phHybJNo", hy.get("justified_no_recall")); mac("phHybD", g(hy, "vs_v3", "delta"), "{:+.1f}")
+c_ = g(hy, "vs_v3", "ci95"); mac("phHybLo", c_[0] if c_ else None, "{:+.1f}"); mac("phHybHi", c_[1] if c_ else None, "{:+.1f}")
+mac("phCrispPmAcc", cr.get("acc3")); mac("phCrispPmTau", cr.get("tau"), "{:.2f}"); mac("phCrispPmYes", cr.get("yes_recall")); mac("phCrispPmNo", cr.get("unjustified_no_pct"))
+mac("phCrispBvAcc", bc.get("acc")); mac("phCrispBvTau", bc.get("tau"), "{:.2f}")
+cv = PH.get("certificates_V3_TEST") or {}
+mac("cvN", sum(r["n"] for r in cv.values()) if cv else None, "{:,}"); mac("cvVer", sum(r["verified"] for r in cv.values()) if cv else None, "{:,}"); mac("cvErr", sum(r["answers_error"] for r in cv.values()) if cv else None, "{:d}")
+mac("cvGenMed", max(r["gen_ms_median"] for r in cv.values()) if cv else None, "{:.1f}"); mac("cvVerMed", max(r["ver_ms_median"] for r in cv.values()) if cv else None, "{:.1f}")
+mac("cvVerPnf", max(r["ver_ms_p95"] for r in cv.values()) if cv else None, "{:.1f}"); mac("cvWitBool", g(cv, "Bool-V3", "mean_witness"), "{:.1f}")
+pt = PH.get("BoolV3_per_template") or {}
+lines = ["\\begin{tabular}{lrrrrrl}\\toprule Template & Concepts & Questions & \\ontovvv{} & B1-c (7B) & B2-32B-CoT (ctrl.) & B2 formulas correct \\\\ \\midrule"]
+for t in sorted(pt, key=lambda x: int(x[1:])): r = pt[t]; lines.append(f"{t} & {r['n_concepts']} & {r['n']:,} & {f(r['v3'])} & {f(r['b1c'])} & {f(r['b2cot'])} & {r['b2cot_correct_formulas']} \\\\")
+lines.append("\\bottomrule\\end{tabular}"); wtab("boolv3_templates", lines)
+for t in ("T9", "T10"):
+    r = pt.get(t) or {}; nm = {"T9": "Nine", "T10": "Ten"}[t]
+    mac(f"tp{nm}Vthree", r.get("v3")); mac(f"tp{nm}Bonec", r.get("b1c")); mac(f"tp{nm}Cot", r.get("b2cot")); mac(f"tp{nm}Form", r.get("b2cot_correct_formulas"), "{}")
+tx = PH.get("error_taxonomy_V3_TEST") or {}
+def E(k, sub): return sum(v for kk, v in (g(tx, k, "errors") or {}).items() if kk.startswith(sub)) if tx else None
+mac("txBvEv", E("Bool-V3 GROUND-ONTO V3", "evidence"), "{:d}"); mac("txBvUnd", E("Bool-V3 GROUND-ONTO V3", "undetermined"), "{:d}")
+mac("txBvInterp", E("Bool-V3 GROUND-ONTO V3", "ontology"), "{:d}"); mac("txCotInterp", E("Bool-V3 B2-32B-CoT (controlled)", "ontology"), "{:d}")
+mac("txCotEv", E("Bool-V3 B2-32B-CoT (controlled)", "evidence"), "{:d}"); mac("txPmEv", E("PartialMix GROUND-ONTO V3", "evidence"), "{:d}"); mac("txPmUnd", E("PartialMix GROUND-ONTO V3", "undetermined"), "{:d}")
+lines = ["\\begin{tabular}{lrrrrr}\\toprule Pipeline (V3 TEST) & Questions & Interpretation & Evidence & Undetermined & Error (\\%) \\\\ \\midrule"]
+for k, r in tx.items():
+    lines.append(f"{k.replace('GROUND-ONTO V3', '\\ontovvv{}')} & {r['n']:,} & {E(k, 'ontology')} & {E(k, 'evidence')} & {E(k, 'undetermined')} & {f(r['error_rate_pct'])} \\\\")
+lines.append("\\bottomrule\\end{tabular}"); wtab("taxonomy_v3", lines)
+lines = ["\\begin{tabular}{lrrrrrr}\\toprule Benchmark (V3 TEST) & Certificates & Verified & Solver errors & Mean witness & Gen.\\ ms (med.) & Ver.\\ ms (med./p95) \\\\ \\midrule"]
+for b, r in cv.items(): lines.append(f"{b} & {r['n']:,} & {r['verified']:,} & {r['answers_error']} & {f(r['mean_witness'])} & {f(r['gen_ms_median'], 2)} & {f(r['ver_ms_median'], 2)}/{f(r['ver_ms_p95'], 2)} \\\\")
+lines.append("\\bottomrule\\end{tabular}"); wtab("certificates_v3", lines)
+pm2 = g(h3, "PartialMix") or {}; mac("pmBandLo", (pm2.get("v3_band") or [None])[0], "{:.2f}"); mac("pmBandHi", (pm2.get("v3_band") or [None, None])[1], "{:.2f}")
+mac("pmVthreeCov", g(pm, "GROUND-ONTO V3 (exact, three-state)", "coverage")); mac("pmVthreeSel", g(pm, "GROUND-ONTO V3 (exact, three-state)", "selective_acc"))
+mac("pmVthreeYesPrec", g(pm, "GROUND-ONTO V3 (exact, three-state)", "yes_precision")); mac("pmBinNoPrec", g(pm, "(a) B1-c-open binary (forced)", "no_precision"))
+mac("pmTriNoRec", g(pm, "(c) three-way prompt (argmax)", "justified_no_recall")); mac("pmAbstSel", g(pm, "(d) (a) + confidence abstention at V3 coverage", "selective_acc"))
+bvr = g(h3, "Bool-V3", "v3_rule") or {}; mac("bvLo", bvr.get("lo"), "{:.3f}"); mac("bvPol", bvr.get("u_policy"), "{}")
+mac("bvCotIndBand", "identical" if g(bv, "B2-32B-CoT (independently tuned)", "band") and g(bv, "B2-32B-CoT (independently tuned)", "band")[:2] == [bvr.get("lo"), bvr.get("hi")] else "different", "{}")
+mac("bvFormParsed", fc.get("parsed"), "{}"); mac("bvDcAtCap", g(bv, "Direct CoT 7B (subset)", "at_1024"), "{}")
+mac("aqThreeExhQ", g(aq3, "exhaustive", "mean_queries"), "{:.1f}"); mac("aqThreeRedExh", (1 - g(aq3, "proof", "mean_queries") / g(aq3, "exhaustive", "mean_queries")) * 100 if aq3 else None, "{:.0f}")
+mac("aqThreeRedPrev", (1 - g(aq3, "proof", "mean_queries") / g(aq3, "prevalence", "mean_queries")) * 100 if aq3 else None, "{:.0f}")
+mo = PH.get("PartialMix_mllm_only") or {}; mb = PH.get("BoolV3_mllm_only") or {}
+mac("phMllmPmAcc", mo.get("acc3")); mac("phKleeneBvAcc", g(PH, "BoolV3_kleene", "acc")); mac("phKleeneBvDiff", g(PH, "BoolV3_kleene", "answers_differ_from_exact"), "{:d}"); mac("phMllmBvAcc", mb.get("acc"))
+kb = None   # Kleene-only on Bool-V3 is not separately computed; exact and Kleene differ only on non-unate undetermined cases
+lines = ["\\begin{tabular}{lrr}\\toprule Variant (operating points from DEV) & PartialMix (3-state) & Bool-V3 (forced) \\\\ \\midrule",
+         f"\\ontovvv{{}}: two-source evidence, band, exact & {f(g(pm, 'GROUND-ONTO V3 (exact, three-state)', 'acc3'))} & {f(g(bv, 'GROUND-ONTO V3', 'acc'))} \\\\",
+         f"strong Kleene instead of exact (same band) & {f(g(pm, 'GROUND-ONTO V3 with strong-Kleene only (ablation)', 'acc3'))} & {f(g(PH, 'BoolV3_kleene', 'acc'))} \\\\",
+         f"crisp threshold instead of band & {f(cr.get('acc3'))} & {f(bc.get('acc'))} \\\\",
+         f"MLLM margin only (no detector, no calibrator) & {f(mo.get('acc3'))} & {f(mb.get('acc'))} \\\\ \\bottomrule\\end{{tabular}}"]
+wtab("ablation_v3", lines)
 open(V3 + "/paper/v3_numbers.tex", "w").write("% AUTO-GENERATED by code/evaluation/v3_build_numbers.py from result JSON\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(MAC.items())))
 tbd = [k for k, v in MAC.items() if "TBD" in v]; print(len(MAC), "macros;", len(tbd), "TBD:", tbd[:40])

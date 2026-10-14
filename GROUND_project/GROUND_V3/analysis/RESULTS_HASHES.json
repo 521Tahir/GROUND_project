@@ -1,0 +1,12 @@
+{
+ "results/TABLE_DATA/v2_ablation_reproduced.json": "347f8dd21ad617dda5e95f3c957363ccfc5717ef6245d47b5a989d6cd3f939db",
+ "results/TABLE_DATA/v2_reproduction_compare.json": "2d9f517a402244d9a70c193d96192535fbbf30676079c8f7ebbe336fa81d0ab0",
+ "results/TABLE_DATA/v3_acquisition.json": "0fdc218629179fb56d4bfb4f4c5801b780121ada5bfc30ae540a5910b72c3fff",
+ "results/TABLE_DATA/v3_certificates.json": "5c3a9843854ae9fb221b5ebfdc0db928d7ce8f94ffb14cf3ab1f16055c624724",
+ "results/TABLE_DATA/v3_compiler_matched.json": "441774c36abc62bf28872b22098c58f07e1cedc75db5360e4604573e268894b7",
+ "results/TABLE_DATA/v3_exact_compat.json": "fecf622bf11df349a22ad99bee284f85bc377888a302206b6ca300fa70ae410e",
+ "results/TABLE_DATA/v3_heldout.json": "862092f39a2479765733cf1394ad14238f0f4cb86facd2b77b8ecdce650e200f",
+ "results/TABLE_DATA/v3_open_and_failures.json": "c0f3b196781fce275dd08ab0d7e9201500a04e98bf793643fd9a9e9f2aeb49b7",
+ "results/TABLE_DATA/v3_posthoc.json": "5b63f820bd3e83aa479ac79a8cae17c952737d3db62bffadcf414058fce485ef",
+ "results/TABLE_DATA/v3_real_versions.json": "0a3c07a37433185500cac80740d2724013acf263c7cb6882ce120835e27da1ec"
+}
