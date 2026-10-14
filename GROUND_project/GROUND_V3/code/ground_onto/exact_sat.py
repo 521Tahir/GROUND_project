@@ -75,3 +75,13 @@ def exact_value(f, dec, budget=1_000_000, want_models=False):
     if not want_models: return v
     dm = lambda m: None if m is None else {n: (T if m[var[n] - 1] > 0 else F) for n in names}
     return v, dm(mt), dm(mf)
+
+def equivalent(f, g, budget=1_000_000):
+    """Exact logical equivalence of two leaf-level formulas over shared variable names (missing operands '?name' are free variables):
+    True iff (f and not g) or (not f and g) is unsatisfiable. Replaces the V2 harness check, which sampled 50,000 random assignments above 16
+    variables and could therefore declare non-equivalent formulas equivalent."""
+    names = sorted(_vars_of(f, set()) | _vars_of(g, set())); var = {n: i + 1 for i, n in enumerate(names)}; nxt = [len(names)]
+    def fresh(): nxt[0] += 1; return nxt[0]
+    cl = []; a = _tseitin(f, var, cl, fresh); b = _tseitin(g, var, cl, fresh)
+    s1, _ = _sat(cl, [a, -b], budget); s2, _ = _sat(cl, [-a, b], budget)
+    return not s1 and not s2

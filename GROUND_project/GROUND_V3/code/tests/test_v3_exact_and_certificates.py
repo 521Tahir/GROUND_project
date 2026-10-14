@@ -211,3 +211,17 @@ def test_large_nonunate_unknown_certificate_has_real_completions():
     dec2 = {c: U for c in V}; cert2 = make_certificate(C, "Big", dec2)
     assert cert2["answer"] == "UNKNOWN" and verify(cert2, tbox, V, dec2)
     assert len(cert2["undetermined"]) > 16                                                               # beyond the former enumeration cap
+
+def test_exact_equivalence_beyond_sampling():
+    """formulas over 30 variables that differ on exactly one assignment: the V2 sampling check is very unlikely to see the difference,
+    the exact check must."""
+    from ground_onto.exact_sat import equivalent
+    names = [f"v{i}" for i in range(30)]
+    f = {"or": [{"leaf": n} for n in names]}
+    g = {"and": [f, {"not": {"and": [{"not": {"leaf": n}} for n in names[:-1]] + [{"leaf": names[-1]}]}}]}   # f minus one satisfying assignment
+    assert not equivalent(f, g) and equivalent(f, {"or": list(reversed(f["or"]))})
+    rng = random.Random(4)
+    for _ in range(300):
+        nm = [f"w{i}" for i in range(rng.randint(2, 8))]; a = rand_formula(rng, nm, 3); b = rand_formula(rng, nm, 3)
+        tot_eq = all(Z.evaluate(a, dict(zip(nm, bits))) == Z.evaluate(b, dict(zip(nm, bits))) for bits in itertools.product((True, False), repeat=len(nm)))
+        assert equivalent(a, b) == tot_eq
