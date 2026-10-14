@@ -32,7 +32,18 @@ HV3-1 additionally required 100% agreement with the full-evidence answer: proof-
 - PartialMix status-aware hybrid: 73.69; V3 minus hybrid +20.77 [+12.40, +31.13].
 - Crisp threshold: PartialMix 96.61 (tau 0.182), Bool-V3 86.76.
 - MLLM-only evidence: PartialMix 94.76, Bool-V3 89.33.
-- Strong Kleene with the same band: PartialMix 94.41, Bool-V3 n/a.
+- Strong Kleene with the same band: PartialMix 94.41, Bool-V3 90.30.
+
+## Post-hoc round 2 (added after an internal independent review; exploratory)
+
+- Probabilistic logic (WMC, same evidence), Bool-V3: 91.58; V3 minus WMC -1.25 [-2.57, -0.03] (WMC better).
+- Probabilistic logic (WMC, external names free), PartialMix: 95.82; V3 minus WMC -1.36 [-3.28, +0.40]; untuned thresholds 0.5: 95.34.
+- Acquisition (Bool-V3): information gain 10.72, prior-uncertainty 15.14, proof-guided 13.00, prevalence 15.14 queries; proof minus EIG saving -2.29 [-2.48, -2.10] (EIG better).
+- Proof-guided fallback on PartialMix: 345/2273 questions, 1259/11127 query steps.
+- PartialMix_reasoning_only_vl7b [forced yes/no]: 56.62; V3 minus baseline +37.84 [+28.17, +50.05].
+- PartialMix_reasoning_only_vl7b [NO read as UNKNOWN]: 55.96; V3 minus baseline +38.50 [+26.70, +51.09].
+- PartialMix_reasoning_only_vl7b [three-way prompt]: 43.99; V3 minus baseline +50.46 [+35.79, +63.12].
+- BoolV3_reasoning_only_vl7b [m_bin] (n_test = 3196): 66.49 vs V3 90.33 on the same questions; difference +23.84 [+19.36, +28.81].
 
 ## Notes on interpretation
 - Seed variance is not applicable: every method is deterministic (greedy decoding, fixed calibrator); uncertainty comes from the sample of images and concepts, which the two-way bootstrap captures.

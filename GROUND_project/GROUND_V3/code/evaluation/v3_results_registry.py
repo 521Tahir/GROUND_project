@@ -71,6 +71,24 @@ for k in (OF.get("Retail-OPEN") or {}):
     row(f"RO-{k[:30]}", f"Retail-OPEN {k}: open accuracy", "v3_open_and_failures.json", ["Retail-OPEN", k, "open_acc"], "code/evaluation/v3_open_and_failures.py", PR)
 for k in (CO.get("summary_seconds") or {}):
     for m in ("median", "p95"): row(f"COST-{k}-{m}", f"cost {k}: {m}", "COST_V3.json", ["summary_seconds", k, m], "scripts/vnext/oc_v3_cost.py", "measured (V2 fresh DEV images)", "V3COSTc")
+P2 = J(f"{T}/v3_posthoc2.json"); P3 = J(f"{T}/v3_posthoc3.json"); PH2 = "post-hoc round 2 (after internal review; exploratory)"
+def row2(rid, desc, d, path, script, runs=""):
+    v = g(d, path); R.append({"id": rid, "description": desc, "value": json.dumps(v) if not isinstance(v, (int, float, str)) else v, "source": script.split("/")[-1].replace(".py", ".json") if "posthoc" in script else script,
+                              "json_path": "/".join(map(str, path)), "script": script, "status": PH2, "gpu_runs": runs})
+if P2:
+    row2("WMC-BoolV3-acc", "Bool-V3 probabilistic logic (WMC) accuracy", P2, ["BoolV3_WMC", "acc"], "code/evaluation/v3_posthoc2.py")
+    row2("WMC-BoolV3-delta", "Bool-V3 V3 minus WMC", P2, ["BoolV3_WMC", "vs_v3", "delta"], "code/evaluation/v3_posthoc2.py")
+    row2("WMC-PM-acc3", "PartialMix WMC three-state accuracy", P2, ["PartialMix_WMC", "acc3"], "code/evaluation/v3_posthoc2.py")
+    row2("WMC-PM-delta", "PartialMix V3 minus WMC", P2, ["PartialMix_WMC", "vs_v3", "delta"], "code/evaluation/v3_posthoc2.py")
+    for s_ in ("prevalence", "uncertainty", "eig", "proof"): row2(f"AQ3b-{s_}", f"Bool-V3 mean queries {s_}", P2, ["acquisition_BoolV3_baselines", s_, "mean_queries"], "code/evaluation/v3_posthoc2.py")
+    row2("FB-PM", "PartialMix proof-guided fallback questions", P2, ["PartialMix_proof_fallback", "questions_with_fallback"], "code/evaluation/v3_posthoc2.py")
+for k, v in P3.items():
+    if k == "status": continue
+    for kk, r in v.items():
+        if isinstance(r, dict):
+            m = "acc3" if k.startswith("PartialMix") else "acc"
+            row2(f"{k}-{kk}-{m}", f"{k} [{kk}] {m}", P3, [k, kk, m], "code/evaluation/v3_posthoc3.py", {"vl7b": "V3R7", "32b": "V3R32"}.get(k.split("_")[-1], "V3Bv32/V3Pv32"))
+            row2(f"{k}-{kk}-delta", f"{k} [{kk}] V3 minus baseline", P3, [k, kk, "vs_v3", "delta"], "code/evaluation/v3_posthoc3.py")
 with open(V3 + "/V3_RESULTS_REGISTRY.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(R[0])); w.writeheader(); w.writerows(R)
 print(len(R), "rows;", sum(r["value"] in (None, "null") for r in R), "missing")

@@ -12,14 +12,17 @@ qt, qd, bt, bd, OV = G["qt"], G["qd"], G["bt"], G["bd"], G["OV"]; metrics, pboot
 pm_v3 = G["pm_v3"]; pv3 = G["pv3"]; OUT = {"status": "post-hoc round 2 GPU baselines (after internal review); exploratory"}
 K = lambda q: (q["image_id"], q["category"])
 def pm_rows(R, tag):
-    if not all(K(q) in R for q in qd + qt): return
-    tau = fit_tau([R[K(q)]["m_bin"] for q in qd], [q["gold3"] == "YES" for q in qd]); binp = ["YES" if R[K(q)]["m_bin"] > tau else "NO" for q in qt]
+    dq = [q for q in qd if K(q) in R]; ti = [i for i, q in enumerate(qt) if K(q) in R]
+    if not dq or not ti: return
+    tq = [qt[i] for i in ti]; v3 = [pm_v3[i] for i in ti]
+    tau = fit_tau([R[K(q)]["m_bin"] for q in dq], [q["gold3"] == "YES" for q in dq]); binp = ["YES" if R[K(q)]["m_bin"] > tau else "NO" for q in tq]
     rows = {"forced yes/no": binp, "NO read as UNKNOWN": ["YES" if a == "YES" else "UNKNOWN" for a in binp],
-            "three-way prompt": [max(("YES", "NO", "UNKNOWN"), key=lambda k: R[K(q)]["tri"][k.lower()]) for q in qt]}
-    ref = np.array([a == q["gold3"] for a, q in zip(pm_v3, qt)], float); out = {}
+            "three-way prompt": [max(("YES", "NO", "UNKNOWN"), key=lambda k: R[K(q)]["tri"][k.lower()]) for q in tq]}
+    ref = np.array([a == q["gold3"] for a, q in zip(v3, tq)], float); out = {}
     for k, pred in rows.items():
-        c = np.array([a == q["gold3"] for a, q in zip(pred, qt)], float)
-        out[k] = {**metrics(pred, qt), "vs_v3": pboot(ref - c, [q["image_id"] for q in qt], [q["category"] for q in qt])}
+        c = np.array([a == q["gold3"] for a, q in zip(pred, tq)], float)
+        out[k] = {**metrics(pred, tq), "n_test": len(tq), "n_dev": len(dq), "v3_same_questions": 100 * float(ref.mean()),
+                  "vs_v3": pboot(ref - c, [q["image_id"] for q in tq], [q["category"] for q in tq])}
     OUT[f"PartialMix_{tag}"] = out
 def bv_rows(R, tag, fields=("m_bin",)):
     dq = [q for q in bd if K(q) in R]; tq = [i for i, q in enumerate(bt) if K(q) in R]
@@ -39,10 +42,13 @@ def load(p, bench=None):
 for m in ("vl7b", "32b"):
     p = f"{OV}/reason_{m}.jsonl"; pm_rows(load(p, "partialmix"), f"reasoning_only_{m}")
     Rb = load(p, "boolv3")
-    if Rb and all(K(q) in Rb for q in bd + bt): bv_rows(Rb, f"reasoning_only_{m}")
-pm_rows(load(f"{OV}/partialmix_incontext_vl32b.jsonl"), "vl32b_incontext")
+    if Rb: bv_rows(Rb, f"reasoning_only_{m}")
+DONE_Q = "/ceph_data/tahirahmad/GROUND_v2/queue_vn89/done"     # only analyse runs whose queue job completed (no partial outputs)
+if os.path.exists(f"{DONE_Q}/V3Pv32_b83203f4b5_s0.json"): pm_rows(load(f"{OV}/partialmix_incontext_vl32b.jsonl"), "vl32b_incontext")
 Rv = {}
-for sp in ("dev", "test"): Rv.update(load(f"{OV}/baselines_{sp}_user_boolv3_vl32b.jsonl"))
+if not os.path.exists(f"{DONE_Q}/V3Bv32_b83203f4b5_s0.json"): Rv = None
+for sp in ("dev", "test"):
+    if Rv is not None: Rv.update(load(f"{OV}/baselines_{sp}_user_boolv3_vl32b.jsonl"))
 if Rv: bv_rows(Rv, "vl32b_incontext", ("m_B0", "m_B1_rules", "m_B1_compiled"))
 print(json.dumps({k: ({kk: (round(vv.get("acc3", vv.get("acc", 0)), 2) if isinstance(vv, dict) else vv) for kk, vv in v.items()} if isinstance(v, dict) else v) for k, v in OUT.items()}, indent=1))
 json.dump(OUT, open(V3 + "/results/TABLE_DATA/v3_posthoc3.json", "w"), indent=1, default=float)

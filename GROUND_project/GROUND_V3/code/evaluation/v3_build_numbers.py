@@ -131,6 +131,7 @@ def best_variant(d):
 for key, lab in (("PartialMix_reasoning_only_vl7b", "Reasoning-only 7B (our leaf decisions as text)"), ("PartialMix_reasoning_only_32b", "Reasoning-only 32B (subset)"),
                  ("PartialMix_vl32b_incontext", "VL-32B B1-c-open (subset)")):
     k_, r = best_variant(P3.get(key) or {})
+    if r and r.get("n_test", 0) < (g(h3, "PartialMix", "n_test") or 0): lab = lab.replace(" (subset)", "") + f" (subset; \\ontovvv{{}} {f(r['v3_same_questions'])})"
     if r: vs_ = r["vs_v3"]; lines.append(f"{lab}, {k_}$^\\dagger$ & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & {sg(vs_['delta'])} {ci(vs_['ci95'])} \\\\")
 r = P2.get("PartialMix_WMC")
 if r: vs_ = r["vs_v3"]; lines.append(f"Probabilistic logic (WMC, same evidence)$^\\dagger$ & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & {sg(vs_['delta'])} {ci(vs_['ci95'])} \\\\")
@@ -177,6 +178,12 @@ mac("coWeightSat", g(S_, "W8_sat_eval_ms", "median"), "{:.2f}"); mac("coWeightCe
 mac("coWtenPrevQ", g(S_, "W10_prev_queries", "median"), "{:.0f}"); mac("coWtenProofQ", g(S_, "W10_proof_queries", "median"), "{:.0f}")
 mac("coLoadSeven", g(co, "load_s", "qwen2.5-vl-7b"), "{:.0f}"); mac("coLoadOwl", g(co, "load_s", "owlv2"), "{:.0f}"); mac("coLoadBig", g(co, "load_s", "qwen2.5-32b-instruct"), "{:.0f}")
 mac("coPeakSeven", g(co, "peak_mem_gb", "7b+owlv2"), "{:.1f}"); mac("coPeakBig", g(co, "peak_mem_gb", "32b"), "{:.1f}")
+md = lambda k: g(S_, k, "median")
+mac("coSpeedThree", md("W3_b1c") / md("W3_onto_full") if md("W3_b1c") and md("W3_onto_full") else None, "{:.1f}")
+mac("coSpeedFour", md("W4_b1c") / md("W4_onto_full") if md("W4_b1c") and md("W4_onto_full") else None, "{:.0f}")
+mac("coWarmMs", 1000 * md("W5_warm_query") if md("W5_warm_query") is not None else None, "{:.0f}")
+mac("coTenSave", 100 * (1 - md("W10_proof") / md("W10_prevalence")) if md("W10_proof") else None, "{:.0f}")
+mac("coImgs", len(co.get("raw", {}).get("W1_onto_full", [])) if isinstance(co.get("raw"), dict) and co.get("raw", {}).get("W1_onto_full") else g(S_, "W1_onto_full", "n"), "{}")
 COSTROWS = [("1 image, 1 question", "W1_onto_full", "W1_onto_mllm", "W1_b1c"), ("1 image, 10 questions", "W2_onto_full", "W2_onto_mllm", "W2_b1c"),
             ("5 ontologies $\\times$ 10 questions", "W3_onto_full", "W3_onto_mllm", "W3_b1c"), ("30 versions $\\times$ 10 questions", "W4_onto_full", None, "W4_b1c")]
 lines = ["\\begin{tabular}{lrrr}\\toprule Workload (per image; median s) & \\ontovvv{} two-source & \\ontovvv{} MLLM-only & B1-c (7B) \\\\ \\midrule"]
@@ -248,7 +255,7 @@ mac("fbPct", 100 * fb["fallback_steps"] / fb["total_queries"] if fb else None, "
 for key, nm in (("PartialMix_reasoning_only_vl7b", "RsPmSeven"), ("PartialMix_reasoning_only_32b", "RsPmBig"), ("PartialMix_vl32b_incontext", "VlPm")):
     d = P3.get(key) or {}; bk = max(d, key=lambda k: d[k]["acc3"]) if d else None
     mac(f"{nm}Acc", d[bk]["acc3"] if bk else None); mac(f"{nm}Var", bk, "{}")
-    mac(f"{nm}D", g(d, bk, "vs_v3", "delta") if bk else None, "{:+.1f}")
+    mac(f"{nm}D", g(d, bk, "vs_v3", "delta") if bk else None, "{:+.1f}"); mac(f"{nm}Vthree", g(d, bk, "v3_same_questions") if bk else None)
 for key, fld, nm in (("BoolV3_reasoning_only_vl7b", "m_bin", "RsBvSeven"), ("BoolV3_reasoning_only_32b", "m_bin", "RsBvBig"), ("BoolV3_vl32b_incontext", "m_B1_compiled", "VlBv")):
     d = P3.get(key) or {}; mac(f"{nm}Acc", g(d, fld, "acc")); mac(f"{nm}D", g(d, fld, "vs_v3", "delta"), "{:+.1f}"); mac(f"{nm}Vthree", d.get("v3_same_questions"))
     c_ = g(d, fld, "vs_v3", "ci95"); mac(f"{nm}Lo", c_[0] if c_ else None, "{:+.1f}"); mac(f"{nm}Hi", c_[1] if c_ else None, "{:+.1f}")

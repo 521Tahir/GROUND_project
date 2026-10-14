@@ -31,6 +31,22 @@ if P:
           f"- Crisp threshold: PartialMix {f(P['PartialMix_crisp']['acc3'])} (tau {P['PartialMix_crisp']['tau']}), Bool-V3 {f(P['BoolV3_crisp']['acc'])}.",
           f"- MLLM-only evidence: PartialMix {f(P.get('PartialMix_mllm_only', {}).get('acc3'))}, Bool-V3 {f(P.get('BoolV3_mllm_only', {}).get('acc'))}.",
           f"- Strong Kleene with the same band: PartialMix {f(pm['GROUND-ONTO V3 with strong-Kleene only (ablation)']['acc3'])}, Bool-V3 {f(P.get('BoolV3_kleene', {}).get('acc'))}."]
+P2 = json.load(open(f"{T}/v3_posthoc2.json")) if os.path.exists(f"{T}/v3_posthoc2.json") else {}
+P3 = json.load(open(f"{T}/v3_posthoc3.json")) if os.path.exists(f"{T}/v3_posthoc3.json") else {}
+if P2 or P3:
+    L += ["", "## Post-hoc round 2 (added after an internal independent review; exploratory)", ""]
+    if P2:
+        w = P2["BoolV3_WMC"]; L.append(f"- Probabilistic logic (WMC, same evidence), Bool-V3: {f(w['acc'])}; V3 minus WMC {w['vs_v3']['delta']:+.2f} {ci(w['vs_v3']['ci95'])} (WMC better).")
+        w = P2["PartialMix_WMC"]; L.append(f"- Probabilistic logic (WMC, external names free), PartialMix: {f(w['acc3'])}; V3 minus WMC {w['vs_v3']['delta']:+.2f} {ci(w['vs_v3']['ci95'])}; untuned thresholds 0.5: {f(P2['PartialMix_WMC_fixed_0.5']['acc3'])}.")
+        a = P2["acquisition_BoolV3_baselines"]; L.append(f"- Acquisition (Bool-V3): information gain {f(a['eig']['mean_queries'])}, prior-uncertainty {f(a['uncertainty']['mean_queries'])}, proof-guided {f(a['proof']['mean_queries'])}, prevalence {f(a['prevalence']['mean_queries'])} queries; proof minus EIG saving {a['proof_vs_eig']['mean_saving']:+.2f} {ci(a['proof_vs_eig']['ci95_images'])} (EIG better).")
+        fb = P2["PartialMix_proof_fallback"]; L.append(f"- Proof-guided fallback on PartialMix: {fb['questions_with_fallback']}/{fb['questions']} questions, {fb['fallback_steps']}/{fb['total_queries']} query steps.")
+    for k, v in P3.items():
+        if k == "status": continue
+        if k.startswith("PartialMix"):
+            for kk, r in v.items(): L.append(f"- {k} [{kk}]: {f(r['acc3'])}; V3 minus baseline {r['vs_v3']['delta']:+.2f} {ci(r['vs_v3']['ci95'])}.")
+        else:
+            for kk, r in v.items():
+                if isinstance(r, dict): L.append(f"- {k} [{kk}] (n_test = {v['n_test']}): {f(r['acc'])} vs V3 {f(v['v3_same_questions'])} on the same questions; difference {r['vs_v3']['delta']:+.2f} {ci(r['vs_v3']['ci95'])}.")
 L += ["", "## Notes on interpretation", "- Seed variance is not applicable: every method is deterministic (greedy decoding, fixed calibrator); uncertainty comes from the sample of images and concepts, which the two-way bootstrap captures.",
       "- The concept-level resampling makes intervals wide when few concepts drive a difference (e.g. compiler comparisons); we report them rather than image-only intervals.",
       "- Analyses on the V2 fresh data (Retail, Bool-V2) are post-review because those TEST outputs were inspected during the V2 review; they are not part of any V3 confirmatory claim."]
