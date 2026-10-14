@@ -56,6 +56,7 @@ zimg = zipfile.ZipFile(f"{D}/coco/val2014.zip")
 out_p = f"{OV}/partialmix_incontext" + ("_vl32b" if V32 else "") + ".jsonl"
 done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
 qs = [dict(q, _split=sp) for sp in ("dev", "test") for q in (json.loads(l) for l in open(f"{OV}/{sp}_user_partialmix.jsonl"))]
+if os.environ.get("OC_SMOKE"): qs = qs[:6]; out_p = out_p.replace(".jsonl", "_smoke.jsonl"); done = set()   # smoke test: 6 DEV questions
 cur = None
 with open(out_p, "a") as fh:
     for k, q in enumerate(qs):
