@@ -1,0 +1,590 @@
+{
+ "n_concepts": 56,
+ "parsed": 55,
+ "wrong": 16,
+ "wrong_detected": 0,
+ "correct": 39,
+ "false_alarms_on_correct": 0,
+ "reference_violations": 0,
+ "wrong_flagged_any": 10,
+ "correct_flagged_advisory": 3,
+ "reference_advisory": 4,
+ "rows": [
+  {
+   "concept": "dadadash",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "dadanon",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "dadavuk",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "dadavush",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "potted plant",
+    "sports ball"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "dakekek",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "dapunosh",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "datodak",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "stop sign",
+    "truck"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "dazezek",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "train"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "kedapuk",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "kevutok",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "kezezen",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "mikepuk",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "mikepush",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "bench",
+    "couch"
+   ],
+   "ref_advisory": [
+    "bench",
+    "couch"
+   ]
+  },
+  {
+   "concept": "minosin",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "cell phone",
+    "keyboard",
+    "tv"
+   ],
+   "ref_advisory": [
+    "cell phone",
+    "keyboard",
+    "tv"
+   ]
+  },
+  {
+   "concept": "minovun",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "misimik",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "misizesh",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "mitosish",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "mivukesh",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "airplane",
+    "apple",
+    "baseball bat",
+    "frisbee",
+    "giraffe",
+    "snowboard",
+    "truck",
+    "tv"
+   ],
+   "ref_advisory": [
+    "airplane",
+    "apple",
+    "baseball bat",
+    "frisbee",
+    "giraffe",
+    "snowboard",
+    "truck",
+    "tv"
+   ]
+  },
+  {
+   "concept": "nokemik",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "stop sign"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "nomikek",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "train"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "nominon",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "nosivuk",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "novunok",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "nozerash",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "pudasish",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "pukedash",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "purapun",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "putosik",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "radanok",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "ramidan",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "rapuzesh",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "raratok",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "rasiken",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "keyboard",
+    "kite",
+    "toothbrush"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "rasisin",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "ratotok",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "potted plant"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "ratovush",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "airplane",
+    "apple",
+    "baseball bat",
+    "giraffe",
+    "horse",
+    "pizza",
+    "snowboard",
+    "tie",
+    "truck",
+    "tv",
+    "zebra"
+   ],
+   "ref_advisory": [
+    "airplane",
+    "apple",
+    "baseball bat",
+    "giraffe",
+    "pizza",
+    "snowboard",
+    "tie",
+    "truck",
+    "tv"
+   ]
+  },
+  {
+   "concept": "ravuvush",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "razetok",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "simikesh",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "siratok",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "sirazen",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "sisizen",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "sitozen",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "sizesish",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "todamin",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "tomimik",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "surfboard",
+    "train"
+   ],
+   "ref_advisory": []
+  },
+  {
+   "concept": "tominon",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "toradash",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "vuzezesh",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "zeminok",
+   "parsed": false
+  },
+  {
+   "concept": "zenodan",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "zenorak",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "zepumik",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "zesimish",
+   "parsed": true,
+   "correct": true,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [],
+   "ref_advisory": []
+  },
+  {
+   "concept": "zesiton",
+   "parsed": true,
+   "correct": false,
+   "violations": [],
+   "ref_violations": [],
+   "advisory": [
+    "tv"
+   ],
+   "ref_advisory": []
+  }
+ ]
+}
