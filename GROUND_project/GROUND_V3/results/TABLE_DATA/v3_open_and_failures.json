@@ -1,0 +1,180 @@
+{
+ "status": "post-review analyses on V2 fresh data (inspected); not confirmatory",
+ "Retail-OPEN": {
+  "GROUND-ONTO V3 exact (open ontology)": {
+   "open_acc": 89.86928104575163,
+   "unjustified_no_pct": 0.0,
+   "unknown_freq": 58.98692810457516,
+   "yes_precision": 98.60557768924303,
+   "yes_recall": 80.88235294117648
+  },
+  "GROUND-ONTO V3 forced closed answer, NO read as UNKNOWN": {
+   "open_acc": 93.54575163398692,
+   "unjustified_no_pct": 0.0,
+   "unknown_freq": 53.51307189542484,
+   "yes_precision": 96.8365553602812,
+   "yes_recall": 90.0326797385621
+  },
+  "B1-c forced": {
+   "open_acc": 45.99673202614379,
+   "unjustified_no_pct": 49.591503267973856,
+   "unknown_freq": 0.0,
+   "yes_precision": 91.24797406807131,
+   "yes_recall": 91.99346405228758
+  },
+  "B1-c, NO read as UNKNOWN": {
+   "open_acc": 91.58496732026144,
+   "unjustified_no_pct": 0.0,
+   "unknown_freq": 49.591503267973856,
+   "yes_precision": 91.24797406807131,
+   "yes_recall": 91.99346405228758
+  },
+  "B1-c confidence abstention at V3 open coverage": {
+   "open_acc": 46.568627450980394,
+   "unjustified_no_pct": 22.22222222222222,
+   "unknown_freq": 58.98692810457516,
+   "yes_precision": 100.0,
+   "yes_recall": 37.58169934640523
+  }
+ },
+ "Retail-CLOSED_risk_coverage": {
+  "B1-c (abstain closest to threshold)": [
+   {
+    "coverage": 100.0,
+    "selective_acc": 91.58496732026144
+   },
+   {
+    "coverage": 95.0,
+    "selective_acc": 93.7231298366294
+   },
+   {
+    "coverage": 90.0,
+    "selective_acc": 95.6442831215971
+   },
+   {
+    "coverage": 80.0,
+    "selective_acc": 97.44637385086823
+   },
+   {
+    "coverage": 70.0,
+    "selective_acc": 98.48308051341891
+   },
+   {
+    "coverage": 60.0,
+    "selective_acc": 99.31880108991825
+   },
+   {
+    "coverage": 50.0,
+    "selective_acc": 100.0
+   }
+  ],
+  "GROUND-ONTO V3 (band widened around DEV band)": [
+   {
+    "band": [
+     0.2169,
+     0.5
+    ],
+    "coverage": 94.52614379084967,
+    "selective_acc": 94.12273120138289
+   },
+   {
+    "band": [
+     0.1669,
+     0.55
+    ],
+    "coverage": 91.99346405228758,
+    "selective_acc": 95.47069271758437
+   },
+   {
+    "band": [
+     0.1169,
+     0.6
+    ],
+    "coverage": 90.11437908496733,
+    "selective_acc": 96.46418857660925
+   },
+   {
+    "band": [
+     0.0169,
+     0.7
+    ],
+    "coverage": 79.00326797385621,
+    "selective_acc": 98.75904860392967
+   },
+   {
+    "band": [
+     0.0,
+     0.8
+    ],
+    "coverage": 33.98692810457516,
+    "selective_acc": 99.51923076923077
+   }
+  ]
+ },
+ "error_taxonomy": {
+  "Retail-CLOSED": {
+   "GROUND-ONTO V3 (reference compiler)": {
+    "n": 1224,
+    "errors": {
+     "evidence error": 68,
+     "decision-policy error (UNKNOWN resolved wrongly)": 11
+    },
+    "error_rate_pct": 6.454248366013072,
+    "verification_failures": 0,
+    "operational_failures": 0,
+    "unsupported_inputs": 0,
+    "coverage_failures": 0
+   },
+   "B2-32B": {
+    "n": 1224,
+    "errors": {
+     "ontology-interpretation error (wrong formula)": 8,
+     "evidence error": 61,
+     "decision-policy error (UNKNOWN resolved wrongly)": 10
+    },
+    "error_rate_pct": 6.454248366013072
+   },
+   "B2-32B-CoT": {
+    "n": 1224,
+    "errors": {
+     "evidence error": 68,
+     "decision-policy error (UNKNOWN resolved wrongly)": 11
+    },
+    "error_rate_pct": 6.454248366013072
+   }
+  },
+  "Bool-V2": {
+   "GROUND-ONTO V3 (reference compiler)": {
+    "n": 2688,
+    "errors": {
+     "evidence error": 160,
+     "decision-policy error (UNKNOWN resolved wrongly)": 38
+    },
+    "error_rate_pct": 7.366071428571429,
+    "verification_failures": 0,
+    "operational_failures": 0,
+    "unsupported_inputs": 0,
+    "coverage_failures": 0
+   },
+   "B2-32B": {
+    "n": 2688,
+    "errors": {
+     "ontology-interpretation error (no parsable compilation)": 193,
+     "ontology-interpretation error (wrong formula)": 188,
+     "evidence error": 62,
+     "decision-policy error (UNKNOWN resolved wrongly)": 16
+    },
+    "error_rate_pct": 17.075892857142858
+   },
+   "B2-32B-CoT": {
+    "n": 2688,
+    "errors": {
+     "evidence error": 113,
+     "ontology-interpretation error (wrong formula)": 83,
+     "decision-policy error (UNKNOWN resolved wrongly)": 25
+    },
+    "error_rate_pct": 8.22172619047619
+   }
+  }
+ }
+}
