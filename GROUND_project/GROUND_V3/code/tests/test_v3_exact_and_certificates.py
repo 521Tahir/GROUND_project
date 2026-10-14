@@ -230,3 +230,27 @@ def test_exact_equivalence_beyond_sampling():
         nm = [f"w{i}" for i in range(rng.randint(2, 8))]; a = rand_formula(rng, nm, 3); b = rand_formula(rng, nm, 3)
         tot_eq = all(Z.evaluate(a, dict(zip(nm, bits))) == Z.evaluate(b, dict(zip(nm, bits))) for bits in itertools.product((True, False), repeat=len(nm)))
         assert equivalent(a, b) == tot_eq
+
+def test_acquisition_early_stop_is_exact_and_proof_choice_exists():
+    """Theorem 2 / Lemma 3 (V3_FORMAL_VERIFICATION.md): every acquisition policy that stops when the exact value is determinate returns the
+    full-evidence value; whenever the value is U, the SAT models of f and not-f differ on an undetermined variable."""
+    rng = random.Random(2026)
+    for it in range(400):
+        names = [f"z{i}" for i in range(rng.randint(2, 20))]
+        f = rand_formula(rng, names, rng.randint(1, 5), p_missing=0.1); g = f
+        full = {n: rng.choice((T, F, U)) for n in names}; ref = eval3(f, full, "exact")
+        for strat in ("prevalence", "random", "proof"):
+            order = rng.sample(names, len(names)); acq = {}
+            st = lambda: {c: acq.get(c, U) for c in names}
+            v = eval3(f, st(), "exact")
+            while v == U and len(acq) < len(names):
+                if strat == "proof":
+                    from ground_onto.decide import _miss_leaf
+                    gg = _miss_leaf(f); _, mt, mf = exact_value(gg, st(), want_models=True)
+                    und = [c for c in _vars(gg) if st().get(c, U) == U]
+                    assert any(mt[c] != mf[c] for c in und)                                   # Lemma 3
+                    diff = [c for c in names if c not in acq and mt.get(c) != mf.get(c)]
+                    nxt = diff[0] if diff else next(c for c in order if c not in acq)
+                else: nxt = next(c for c in order if c not in acq)
+                acq[nxt] = full[nxt]; v = eval3(f, st(), "exact")
+            assert v == ref, (it, strat)                                                     # Theorem 2
