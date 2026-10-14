@@ -1,0 +1,111 @@
+{
+ "status": "post-hoc round 3 (after the second internal review); exploratory",
+ "PartialMix_unrestricted_band": {
+  "band": [
+   0.0971,
+   0.0971
+  ],
+  "acc3": 95.99648042234932,
+  "yes_precision": 95.32428355957768,
+  "yes_recall": 93.9078751857355,
+  "no_precision": 95.48780487804878,
+  "justified_no_recall": 97.875,
+  "unknown_precision": 97.0886075949367,
+  "unknown_recall": 95.875,
+  "unjustified_no_pct": 1.627804663440387,
+  "unknown_freq": 34.75582930048394,
+  "coverage": 65.24417069951606,
+  "selective_acc": 95.4146999325691,
+  "macro_f1": 95.91847751038802,
+  "vs_v3": {
+   "delta": -1.5398152221733392,
+   "ci95": [
+    -4.114707368247592,
+    0.7705364831883624
+   ],
+   "p_one_sided": 0.9107
+  }
+ },
+ "BoolV3_unrestricted_band": {
+  "band": [
+   0.0971,
+   0.3743,
+   "YES"
+  ],
+  "acc": 89.08010012515645,
+  "vs_v3": {
+   "delta": 1.2515644555694618,
+   "ci95": [
+    0.47527764600495576,
+    2.161825259667003
+   ],
+   "p_one_sided": 0.0006
+  }
+ },
+ "PartialMix_hybrid": {
+  "a_b": [
+   0.1814,
+   -0.01
+  ],
+  "acc3": 96.3484381874175,
+  "yes_precision": 96.36363636363636,
+  "yes_recall": 94.50222882615155,
+  "no_precision": 98.21656050955414,
+  "justified_no_recall": 96.375,
+  "unknown_precision": 94.56521739130434,
+  "unknown_recall": 97.875,
+  "unjustified_no_pct": 0.6159260888693356,
+  "unknown_freq": 36.42762868455785,
+  "coverage": 63.57237131544215,
+  "selective_acc": 97.37024221453288,
+  "macro_f1": 96.300856133898,
+  "vs_v3": {
+   "delta": -1.8917729872415312,
+   "ci95": [
+    -3.4306907742234585,
+    -0.648053140793602
+   ],
+   "p_one_sided": 0.9993
+  },
+  "changed_vs_v3": 69
+ },
+ "BoolV3_hybrid": {
+  "t": 0.2548,
+  "acc": 91.36420525657071,
+  "vs_v3": {
+   "delta": -1.032540675844806,
+   "ci95": [
+    -2.26007655517776,
+    0.09961396301506069
+   ],
+   "p_one_sided": 0.9662
+  },
+  "unknown_resolved": 425
+ },
+ "tamper_V3_TEST": {
+  "PartialMix": {
+   "n": 2273,
+   "verified": 2273,
+   "decision_yesno_applicable": 1322,
+   "decision_yesno_detected": 1322,
+   "score_applicable": 2219,
+   "score_detected": 2219,
+   "ontology_applicable": 2273,
+   "ontology_detected": 2273,
+   "decision_unknown_applicable": 897,
+   "decision_unknown_detected": 897
+  },
+  "Bool-V3": {
+   "n": 3196,
+   "verified": 3196,
+   "decision_yesno_applicable": 2771,
+   "decision_yesno_detected": 2771,
+   "score_applicable": 3196,
+   "score_detected": 3196,
+   "ontology_applicable": 3196,
+   "ontology_detected": 3196,
+   "decision_unknown_applicable": 425,
+   "decision_unknown_detected": 425
+  }
+ }
+}
