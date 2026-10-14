@@ -418,3 +418,8 @@ decoding makes this identical to a full re-run) and overlay them in all analyses
 
 ## 2026-10-13 — Bool-V2 VL-32B direct CoT: 14 outputs truncated at 1,024 tokens (baseline; found BEFORE its comparison was computed)
 - 14 of 800 outputs were still reasoning when they reached 1,024 tokens; none is a repetition loop. They are re-generated with 2,048 tokens (`OC_RETRY_TRUNC_AT=1024`; greedy decoding, so identical to a full re-run) into `direct_cot_boolv2_vl32b_retry.jsonl`. This helps the baseline only.
+
+## 2026-10-14 — Formula-equivalence check was approximate above 16 variables (V2 harness; found in V3 AFTER the V2 results were known)
+- `equivalent_ref` in `v2_heldout.py` sampled 50,000 random assignments when two formulas had more than 16 variables, so it could declare non-equivalent formulas equivalent. The bias favours the baselines: it overstates their formula correctness.
+- V3 uses an exact SAT equivalence test (`ground_onto/exact_sat.equivalent`; property-tested).
+- Corrected Bool-V2 TEST formula correctness: B2-32B-CoT 31/40 (V2 reported 32/40; `risaneq` was wrong); B2-32B 20/40 (V2: 24/40). Answers and accuracies are unaffected, since they never used this check. Only the correctness counts and the H2 formula-correctness test change.
