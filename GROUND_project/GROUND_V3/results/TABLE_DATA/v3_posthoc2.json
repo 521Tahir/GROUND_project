@@ -1,0 +1,89 @@
+{
+ "status": "post-hoc round 2 (after internal review); exploratory",
+ "BoolV3_WMC": {
+  "t": 0.2502,
+  "acc": 91.58322903629536,
+  "vs_v3": {
+   "delta": -1.2515644555694618,
+   "ci95": [
+    -2.5657108804753808,
+    -0.030542048338511475
+   ],
+   "p_one_sided": 0.9779
+  }
+ },
+ "PartialMix_WMC": {
+  "a_b": [
+   0.1289,
+   0.1289
+  ],
+  "acc3": 95.82050153981521,
+  "yes_precision": 94.75218658892129,
+  "yes_recall": 96.58246656760772,
+  "no_precision": 99.20634920634922,
+  "justified_no_recall": 93.75,
+  "unknown_precision": 93.62214199759326,
+  "unknown_recall": 97.25,
+  "unjustified_no_pct": 0.2639683238011439,
+  "unknown_freq": 36.55961284645843,
+  "coverage": 63.44038715354157,
+  "selective_acc": 97.0873786407767,
+  "macro_f1": 95.82039829047999,
+  "vs_v3": {
+   "delta": -1.3638363396392434,
+   "ci95": [
+    -3.2835031436659325,
+    0.39645179481980913
+   ],
+   "p_one_sided": 0.9359
+  }
+ },
+ "PartialMix_WMC_fixed_0.5": {
+  "acc3": 95.33655961284646,
+  "yes_precision": 98.34983498349835,
+  "yes_recall": 88.55869242199108,
+  "no_precision": 97.73584905660377,
+  "justified_no_recall": 97.125,
+  "unknown_precision": 91.05504587155964,
+  "unknown_recall": 99.25,
+  "unjustified_no_pct": 0.7919049714034315,
+  "unknown_freq": 38.36339639243291,
+  "coverage": 61.63660360756709,
+  "selective_acc": 98.00142755174875,
+  "macro_f1": 95.20111814311429
+ },
+ "acquisition_BoolV3_baselines": {
+  "prevalence": {
+   "mean_queries": 15.141113892365457,
+   "agree": "3196/3196"
+  },
+  "uncertainty": {
+   "mean_queries": 15.141113892365457,
+   "agree": "3196/3196"
+  },
+  "eig": {
+   "mean_queries": 10.716207759699625,
+   "agree": "3196/3196"
+  },
+  "proof": {
+   "mean_queries": 13.003441802252816,
+   "agree": "3196/3196"
+  },
+  "proof_vs_eig": {
+   "mean_saving": -2.2872340425531914,
+   "ci95_images": [
+    -2.4790522579036804,
+    -2.0960575719649563
+   ],
+   "questions_fewer": 333,
+   "questions_more": 1686
+  }
+ },
+ "PartialMix_proof_fallback": {
+  "questions": 2273,
+  "questions_with_fallback": 345,
+  "fallback_steps": 1259,
+  "total_queries": 11127,
+  "agree": "2273/2273"
+ }
+}

@@ -254,3 +254,32 @@ def test_acquisition_early_stop_is_exact_and_proof_choice_exists():
                 else: nxt = next(c for c in order if c not in acq)
                 acq[nxt] = full[nxt]; v = eval3(f, st(), "exact")
             assert v == ref, (it, strat)                                                     # Theorem 2
+
+def test_unknown_certificate_is_self_contained():
+    """(review round 1) an UNKNOWN certificate must list every determined decision of the formula; tampering with or deleting those records is
+    rejected even when no evidence store (scores) is passed to the verifier."""
+    V = [f"c{i}" for i in range(6)]
+    tbox = {"S": {"formula": {"or": [{"and": [{"has": "c0"}, {"not": {"has": "c1"}}]}, {"and": [{"has": "c2"}, {"has": "c3"}]}]}, "scene": True}}
+    C = Compiler(tbox, V); dec = {c: U for c in V}; dec["c0"] = T; dec["c3"] = F
+    cert = make_certificate(C, "S", dec); assert cert["answer"] == "UNKNOWN" and verify(cert, tbox, V, dec)
+    bad = copy.deepcopy(cert); bad["known"][0]["value"] = F if bad["known"][0]["value"] == T else T
+    assert not verify(bad, tbox, V, dec)
+    bad = copy.deepcopy(cert); del bad["known"]; assert not verify(bad, tbox, V, dec)
+    bad = copy.deepcopy(cert); bad["known"] = bad["known"][1:]; assert not verify(bad, tbox, V, dec)
+    bad = copy.deepcopy(cert); bad["known"].append(dict(bad["known"][0])); assert not verify(bad, tbox, V, dec)
+
+def test_verifier_closure_hash_is_independent_and_agrees():
+    """the verifier's own closure traversal yields the same hash as the producer's on random ontologies, and changes exactly when a
+    definition inside the closure changes."""
+    from ground_onto.certificate import closure_hash, _v_closure_hash
+    rng = random.Random(11); V = [f"c{i}" for i in range(10)]
+    for _ in range(200):
+        tbox = {}
+        for j in range(6):
+            ops = rng.sample(V + [f"O{k}" for k in range(j)] + ["ext"], rng.randint(1, 3)); tbox[f"O{j}"] = {"rules": [{"type": "union", "of": ops}]}
+        tbox["S"] = {"formula": {"and": [{"has": "O5"}, {"not": {"has": rng.choice(["O1", "O2", "c3"])}}]}, "scene": True}
+        for q in tbox: assert closure_hash(tbox, q) == _v_closure_hash(tbox, q)
+        out = [n for n in tbox if n != "S" and n not in __import__("ground_onto.certificate", fromlist=["_v_closure_names"])._v_closure_names(tbox, "S")]
+        if out:
+            t2 = copy.deepcopy(tbox); t2[out[0]]["rules"][0]["of"].append("c9"); assert _v_closure_hash(t2, "S") == _v_closure_hash(tbox, "S")
+        t3 = copy.deepcopy(tbox); t3["O5"]["rules"][0]["of"].append("c9"); assert _v_closure_hash(t3, "S") != _v_closure_hash(tbox, "S")

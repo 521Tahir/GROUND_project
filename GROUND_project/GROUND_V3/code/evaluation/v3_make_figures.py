@@ -15,7 +15,7 @@ made, skipped = [], []
 def save(fig, name): fig.savefig(f"{OUTD}/{name}.pdf", bbox_inches="tight"); plt.close(fig); made.append(name)
 
 # ---- Fig. 1: architecture with the acquisition loop and closure-bound certificates ----
-fig, ax = plt.subplots(figsize=(7.2, 2.9)); ax.set_axis_off(); ax.set_xlim(0, 160); ax.set_ylim(0, 48)
+fig, ax = plt.subplots(figsize=(7.2, 3.2)); ax.set_axis_off(); ax.set_xlim(0, 160); ax.set_ylim(0, 56)
 def box(x, y, w, h, title, body, col, dashed=False):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", fc="white", ec=col, lw=1.6, ls="--" if dashed else "-"))
     ax.text(x + w / 2, y + h - 2.2, title, ha="center", va="top", fontsize=7.2, weight="bold", color=INK)
@@ -31,25 +31,31 @@ box(121, 27, 38, 19, "Answer + certificate", "YES/NO: minimal witness\nUNKNOWN: 
 box(121, 1, 38, 19, "Independent verifier", "re-derives $f_Q$ from the\nraw definitions\nchecks scores vs. band\nZ3; no producer code", C[5], dashed=True)
 arrow(35.6, 36.5, 41.4, 36.5); arrow(71.6, 34, 78.4, 30); arrow(35.6, 10.5, 78.4, 19); arrow(113.6, 31, 120.4, 35)
 arrow(140, 26.4, 140, 20.6, "checked by", tx=148, ty=22.6)
-arrow(96, 13.4, 18, 26.4, "while $U$: query a leaf on which the two SAT models differ", rad=-0.2, tx=70, ty=3.6)
+arrow(96, 36.6, 18, 46.6, "while $U$: query a leaf on which the two SAT models differ", rad=0.32, tx=58, ty=53.0)
 save(fig, "fig_v3_method")
 
 # ---- Fig. 2: evidence acquisition (mean leaf queries per question) ----
-aq = J("v3_acquisition"); h3 = J("v3_heldout")
+aq = J("v3_acquisition"); h3 = J("v3_heldout"); p2 = J("v3_posthoc2")
 rows = []
 if aq:
     for b, lab in (("o1-Bool", "o1-Bool (hist.)"), ("Bool-V2", "Bool-V2 (post-review)"), ("Retail-CLOSED", "Retail (post-review)")):
-        rows.append((lab, {s: aq[b]["strategies"][s]["mean_queries"] for s in ("exhaustive", "prevalence", "random", "proof")}))
+        rows.append((lab, {s: aq[b]["strategies"][s]["mean_queries"] for s in ("exhaustive", "prevalence", "random", "uncertainty", "proof")}))
 aq3 = (h3 or {}).get("acquisition_Bool-V3")
-if aq3: rows.append(("Bool-V3 (confirmatory)", {s: aq3[s]["mean_queries"] for s in ("exhaustive", "prevalence", "random", "proof")}))
+if aq3:
+    d3 = {s: aq3[s]["mean_queries"] for s in ("exhaustive", "prevalence", "random", "proof")}
+    if p2: d3.update({"eig": p2["acquisition_BoolV3_baselines"]["eig"]["mean_queries"], "uncertainty": p2["acquisition_BoolV3_baselines"]["uncertainty"]["mean_queries"]})
+    rows.append(("Bool-V3 (confirmatory)", d3))
 if rows:
-    fig, ax = plt.subplots(figsize=(3.3, 2.1)); S = [("exhaustive", "all leaves", "o"), ("random", "random order", "^"), ("prevalence", "prevalence order (V2)", "s"), ("proof", "proof-guided (V3)", "D")]
+    fig, ax = plt.subplots(figsize=(3.3, 2.5)); S = [("exhaustive", "all leaves of the formula", "o"), ("random", "random order", "^"), ("uncertainty", "prior-uncertainty order", "v"),
+                                                     ("prevalence", "prevalence order (V2)", "s"), ("eig", "information gain (WMC)", "P"), ("proof", "proof-guided (ours)", "D")]
     y = np.arange(len(rows))[::-1]
-    for k, (s, lab, mk) in enumerate(S):
-        ax.scatter([r[1][s] for r in rows], y, marker=mk, s=30, color=C[k], edgecolor="white", linewidth=0.8, zorder=3, label=lab)
-    for yy, r in zip(y, rows): ax.plot([r[1]["proof"], r[1]["exhaustive"]], [yy, yy], color=GRID, lw=2, zorder=1)
-    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlabel("mean leaf queries per question (same answers)"); ax.grid(axis="y", visible=False)
-    ax.legend(fontsize=6, frameon=False, loc="lower right"); ax.set_xlim(0, None); save(fig, "fig_v3_acquisition")
+    for yy, r in zip(y, rows): ax.plot([min(r[1].values()), max(r[1].values())], [yy, yy], color=GRID, lw=2, zorder=1)
+    for k, (s_, lab, mk) in enumerate(S):
+        pts = [(r[1][s_], yy) for r, yy in zip(rows, y) if s_ in r[1]]
+        if pts: ax.scatter([a for a, _ in pts], [b for _, b in pts], marker=mk, s=34, color=C[k], edgecolor="white", linewidth=0.8, zorder=3, label=lab)
+    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=7.5); ax.set_xlabel("mean leaf queries per question (identical answers)", fontsize=7.5); ax.grid(axis="y", visible=False)
+    ax.legend(fontsize=6.6, frameon=False, loc="upper center", bbox_to_anchor=(0.42, -0.24), ncol=2, columnspacing=0.8, handletextpad=0.3); ax.set_xlim(0, None)
+    save(fig, "fig_v3_acquisition")
 else: skipped.append("fig_v3_acquisition")
 
 # ---- Fig. 3: PartialMix three-state outcomes (stacked share of gold states answered correctly / as NO / ...) ----

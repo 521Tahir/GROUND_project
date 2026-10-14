@@ -111,9 +111,9 @@ for k, nm in (("H1 Retail-CLOSED: V2 > B1-c", "HoneRetail"), ("H1 Bool-V2: V2 > 
 # ---------------- V3 confirmatory (new data) ----------------
 h3 = J(f"{T3}/v3_heldout.json")
 pm = g(h3, "PartialMix", "methods") or {}
-PMROWS = [("GROUND-ONTO V3 (exact, three-state)", "\\ontovvv{} (exact, three-state)", "Vthree"), ("GROUND-ONTO V3 with strong-Kleene only (ablation)", "\\ontovvv{}, strong Kleene only", "Kleene"),
-          ("(a) B1-c-open binary (forced)", "B1-c-open, forced yes/no", "Bin"), ("(b) (a) with NO read as UNKNOWN", "B1-c-open, NO read as UNKNOWN", "Conv"),
-          ("(c) three-way prompt (argmax)", "B1-c-open, three-way prompt", "Tri"), ("(d) (a) + confidence abstention at V3 coverage", "B1-c-open + confidence abstention", "Abst")]
+PMROWS = [("GROUND-ONTO V3 (exact, three-state)", "\\ontovvv{} (exact, three-state)", "Vthree"), ("GROUND-ONTO V3 with strong-Kleene only (ablation)", "\\ontovvv{}, strong Kleene only$^\\dagger$", "Kleene"),
+          ("(a) B1-c-open binary (forced)", "(a) B1-c-open, forced yes/no", "Bin"), ("(b) (a) with NO read as UNKNOWN", "(b) B1-c-open, NO read as UNKNOWN", "Conv"),
+          ("(c) three-way prompt (argmax)", "(c) B1-c-open, three-way prompt", "Tri"), ("(d) (a) + confidence abstention at V3 coverage", "(d) B1-c-open + confidence abstention", "Abst")]
 lines = ["\\begin{tabular}{lrrrrrrl}\\toprule Method (PartialMix TEST) & Acc. & YES rec. & NO rec. & UNK.\\ rec. & Unjust.\\ NO & Macro-F1 & $\\Delta$ (\\ontovvv{} $-$ method) [95\\% CI] \\\\ \\midrule"]
 for k, lab, nm in PMROWS:
     r = pm.get(k, {})
@@ -125,6 +125,15 @@ PH = J(f"{T3}/v3_posthoc.json")
 for key, lab in (("PartialMix_status_hybrid", "B1-c-open, NO$\\rightarrow$UNK.\\ if compiled partial$^\\dagger$"), ("PartialMix_crisp", "\\ontovvv{}, crisp threshold$^\\dagger$")):
     r = PH.get(key)
     if r: vs_ = r.get("vs_v3"); lines.append(f"{lab} & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & " + (f"{sg(vs_['delta'])} {ci(vs_['ci95'])}" if vs_ else "--") + " \\\\")
+P2 = J(f"{T3}/v3_posthoc2.json"); P3 = J(f"{T3}/v3_posthoc3.json")
+def best_variant(d):
+    return max(d.items(), key=lambda kv: kv[1]["acc3"]) if d else (None, None)
+for key, lab in (("PartialMix_reasoning_only_vl7b", "Reasoning-only 7B (our leaf decisions as text)"), ("PartialMix_reasoning_only_32b", "Reasoning-only 32B (subset)"),
+                 ("PartialMix_vl32b_incontext", "VL-32B B1-c-open (subset)")):
+    k_, r = best_variant(P3.get(key) or {})
+    if r: vs_ = r["vs_v3"]; lines.append(f"{lab}, {k_}$^\\dagger$ & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & {sg(vs_['delta'])} {ci(vs_['ci95'])} \\\\")
+r = P2.get("PartialMix_WMC")
+if r: vs_ = r["vs_v3"]; lines.append(f"Probabilistic logic (WMC, same evidence)$^\\dagger$ & {f(r['acc3'])} & {f(r['yes_recall'])} & {f(r['justified_no_recall'])} & {f(r['unknown_recall'])} & {f(r['unjustified_no_pct'])} & {f(r['macro_f1'])} & {sg(vs_['delta'])} {ci(vs_['ci95'])} \\\\")
 lines.append("\\bottomrule\\end{tabular}"); wtab("partialmix", lines)
 mac("pmN", g(h3, "PartialMix", "n_test"), "{:,}")
 bv = g(h3, "Bool-V3", "methods") or {}
@@ -137,6 +146,15 @@ for k, lab, nm in BVROWS:
     c_ = r.get("ci95"); mac(f"bv{nm}Lo", c_[0] if c_ else None, "{:+.1f}"); mac(f"bv{nm}Hi", c_[1] if c_ else None, "{:+.1f}")
     if not r: lines.append(f"{lab} & \\textbf{{TBD}} & \\\\"); continue
     lines.append(f"{lab} & {f(r['acc'])} & " + (f"{sg(r['delta'])} {ci(r['ci95'])}" if "delta" in r else "--") + " \\\\")
+P2 = J(f"{T3}/v3_posthoc2.json"); P3 = J(f"{T3}/v3_posthoc3.json")
+r = P2.get("BoolV3_WMC")
+if r: lines.append(f"Probabilistic logic (WMC, same evidence)$^\\dagger$ & {f(r['acc'])} & {sg(r['vs_v3']['delta'], 2)} {ci(r['vs_v3']['ci95'], 2)} \\\\")
+for key, fld, lab in (("BoolV3_reasoning_only_vl7b", "m_bin", "Reasoning-only 7B (our leaf decisions)"), ("BoolV3_reasoning_only_32b", "m_bin", "Reasoning-only 32B"),
+                      ("BoolV3_vl32b_incontext", "m_B1_compiled", "VL-32B B1-c")):
+    r = P3.get(key)
+    if r and fld in r:
+        sub = f" (subset; \\ontovvv{{}} {f(r['v3_same_questions'])})" if r["n_test"] < (g(h3, "Bool-V3", "n_test") or 0) else ""
+        lines.append(f"{lab}{sub}$^\\dagger$ & {f(r[fld]['acc'])} & {sg(r[fld]['vs_v3']['delta'])} {ci(r[fld]['vs_v3']['ci95'])} \\\\")
 lines.append("\\bottomrule\\end{tabular}"); wtab("boolv3", lines)
 mac("bvN", g(h3, "Bool-V3", "n_test"), "{:,}"); mac("bvDcVthree", g(bv, "Direct CoT 7B (subset)", "v3_same_subset")); mac("bvDcN", g(bv, "Direct CoT 7B (subset)", "n"), "{:,}")
 fc = g(h3, "Bool-V3", "formula_correct_test") or {}; mac("bvFormRef", fc.get("reference"), "{}"); mac("bvFormCot", fc.get("B2-32B-CoT"), "{}")
@@ -216,5 +234,23 @@ lines = ["\\begin{tabular}{lrr}\\toprule Variant (operating points from DEV) & P
          f"crisp threshold instead of band & {f(cr.get('acc3'))} & {f(bc.get('acc'))} \\\\",
          f"MLLM margin only (no detector, no calibrator) & {f(mo.get('acc3'))} & {f(mb.get('acc'))} \\\\ \\bottomrule\\end{{tabular}}"]
 wtab("ablation_v3", lines)
+
+# ---------------- round-2 post-hoc macros ----------------
+w = P2.get("BoolV3_WMC") or {}; mac("wmBvAcc", w.get("acc")); mac("wmBvD", g(w, "vs_v3", "delta"), "{:+.2f}"); c_ = g(w, "vs_v3", "ci95"); mac("wmBvLo", c_[0] if c_ else None, "{:+.2f}"); mac("wmBvHi", c_[1] if c_ else None, "{:+.2f}")
+w = P2.get("PartialMix_WMC") or {}; mac("wmPmAcc", w.get("acc3")); mac("wmPmD", g(w, "vs_v3", "delta"), "{:+.1f}"); c_ = g(w, "vs_v3", "ci95"); mac("wmPmLo", c_[0] if c_ else None, "{:+.1f}"); mac("wmPmHi", c_[1] if c_ else None, "{:+.1f}")
+mac("wmPmFixed", g(P2, "PartialMix_WMC_fixed_0.5", "acc3")); mac("wmPmNo", w.get("unjustified_no_pct"))
+ab = P2.get("acquisition_BoolV3_baselines") or {}
+mac("aqEig", g(ab, "eig", "mean_queries"), "{:.1f}"); mac("aqUnc", g(ab, "uncertainty", "mean_queries"), "{:.1f}"); mac("aqEigAgree", g(ab, "eig", "agree"), "{}")
+mac("aqEigMore", g(ab, "proof_vs_eig", "questions_more"), "{:,}"); mac("aqEigFewer", g(ab, "proof_vs_eig", "questions_fewer"), "{:,}")
+fb = P2.get("PartialMix_proof_fallback") or {}; mac("fbQ", fb.get("questions_with_fallback"), "{:,}"); mac("fbN", fb.get("questions"), "{:,}")
+mac("aqEigRedPrev", (1 - g(ab, "eig", "mean_queries") / g(aq3, "prevalence", "mean_queries")) * 100 if ab and aq3 else None, "{:.0f}")
+mac("fbPct", 100 * fb["fallback_steps"] / fb["total_queries"] if fb else None, "{:.0f}")
+for key, nm in (("PartialMix_reasoning_only_vl7b", "RsPmSeven"), ("PartialMix_reasoning_only_32b", "RsPmBig"), ("PartialMix_vl32b_incontext", "VlPm")):
+    d = P3.get(key) or {}; bk = max(d, key=lambda k: d[k]["acc3"]) if d else None
+    mac(f"{nm}Acc", d[bk]["acc3"] if bk else None); mac(f"{nm}Var", bk, "{}")
+    mac(f"{nm}D", g(d, bk, "vs_v3", "delta") if bk else None, "{:+.1f}")
+for key, fld, nm in (("BoolV3_reasoning_only_vl7b", "m_bin", "RsBvSeven"), ("BoolV3_reasoning_only_32b", "m_bin", "RsBvBig"), ("BoolV3_vl32b_incontext", "m_B1_compiled", "VlBv")):
+    d = P3.get(key) or {}; mac(f"{nm}Acc", g(d, fld, "acc")); mac(f"{nm}D", g(d, fld, "vs_v3", "delta"), "{:+.1f}"); mac(f"{nm}Vthree", d.get("v3_same_questions"))
+    c_ = g(d, fld, "vs_v3", "ci95"); mac(f"{nm}Lo", c_[0] if c_ else None, "{:+.1f}"); mac(f"{nm}Hi", c_[1] if c_ else None, "{:+.1f}")
 open(V3 + "/paper/v3_numbers.tex", "w").write("% AUTO-GENERATED by code/evaluation/v3_build_numbers.py from result JSON\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(MAC.items())))
 tbd = [k for k, v in MAC.items() if "TBD" in v]; print(len(MAC), "macros;", len(tbd), "TBD:", tbd[:40])

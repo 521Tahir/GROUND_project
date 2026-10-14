@@ -1,0 +1,87 @@
+{
+ "status": "post-hoc round 2 GPU baselines (after internal review); exploratory",
+ "PartialMix_reasoning_only_vl7b": {
+  "forced yes/no": {
+   "acc3": 56.62120545534536,
+   "yes_precision": 93.76181474480151,
+   "yes_recall": 73.6998514115899,
+   "no_precision": 45.35550458715596,
+   "justified_no_recall": 98.875,
+   "unknown_precision": null,
+   "unknown_recall": 0.0,
+   "unjustified_no_pct": 41.92696876374835,
+   "unknown_freq": 0.0,
+   "coverage": 100.0,
+   "selective_acc": 56.62120545534536,
+   "macro_f1": 48.23821757587808,
+   "vs_v3": {
+    "delta": 37.835459744830615,
+    "ci95": [
+     28.173188831083568,
+     50.05337714027093
+    ],
+    "p_one_sided": 0.0001
+   }
+  },
+  "NO read as UNKNOWN": {
+   "acc3": 55.961284645842504,
+   "yes_precision": 93.76181474480151,
+   "yes_recall": 73.6998514115899,
+   "no_precision": null,
+   "justified_no_recall": 0.0,
+   "unknown_precision": 44.4954128440367,
+   "unknown_recall": 97.0,
+   "unjustified_no_pct": 0.0,
+   "unknown_freq": 76.72679278486582,
+   "coverage": 23.273207215134185,
+   "selective_acc": 93.76181474480151,
+   "macro_f1": 47.84513581487179,
+   "vs_v3": {
+    "delta": 38.49538055433348,
+    "ci95": [
+     26.700647438534357,
+     51.09232871493237
+    ],
+    "p_one_sided": 0.0001
+   }
+  },
+  "three-way prompt": {
+   "acc3": 43.994720633523976,
+   "yes_precision": 99.50248756218906,
+   "yes_recall": 29.71768202080238,
+   "no_precision": null,
+   "justified_no_recall": 0.0,
+   "unknown_precision": 38.61003861003861,
+   "unknown_recall": 100.0,
+   "unjustified_no_pct": 0.0,
+   "unknown_freq": 91.15706115266168,
+   "coverage": 8.842938847338319,
+   "selective_acc": 99.50248756218906,
+   "macro_f1": 33.82563226523376,
+   "vs_v3": {
+    "delta": 50.46194456665201,
+    "ci95": [
+     35.79082684411828,
+     63.11837918159453
+    ],
+    "p_one_sided": 0.0001
+   }
+  }
+ },
+ "BoolV3_reasoning_only_vl7b": {
+  "n_test": 3196,
+  "n_dev": 1040,
+  "v3_same_questions": 90.33166458072591,
+  "m_bin": {
+   "acc": 66.48936170212765,
+   "vs_v3": {
+    "delta": 23.842302878598247,
+    "ci95": [
+     19.364156743397537,
+     28.807854154793567
+    ],
+    "p_one_sided": 0.0001
+   }
+  }
+ }
+}

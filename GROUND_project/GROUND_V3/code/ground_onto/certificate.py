@@ -1,26 +1,18 @@
-"""Decision certificates for GROUND-ONTO V2 and an INDEPENDENT verifier.
+"""Decision certificates for GROUND-ONTO V3 and an independent verifier.
 
 A certificate is an evidence trace with precisely defined verification semantics. It does NOT prove that the image contains an object: it
-proves that the answer follows from (i) the stated ontology version and (ii) the stated leaf decisions, which are themselves fallible
-visual judgements with recorded provenance (source, score, threshold).
+proves that the answer follows from (i) the stated definitions of the query concept's dependency closure and (ii) the stated leaf decisions,
+which are themselves fallible visual judgements with recorded provenance (source, score, deployed band).
 
-Certificate fields:
-  concept, ontology_version (hash of the definition set), answer (YES/NO/UNKNOWN/REJECTED), compile_status,
-  YES      : witness = a minimal set W of leaf decisions (leaf, value, score, source, threshold) such that EVERY completion of all other leaves
-             makes the formula true; for a flat concept W is one leaf decided T together with a derivation path Q -> ... -> leaf.
-  NO       : a set W of leaf decisions such that every completion makes the formula false; for a flat concept W = all leaves of L(Q), all F,
-             and the compile status must be "ok" (a partial concept can never be certified NO).
-  UNKNOWN  : the undetermined leaves / missing operands whose values could change the answer, and a pair of completions witnessing that
-             both T and F are reachable.
+Fields: concept, closure_version (hash of the definitions in the concept's dependency closure), answer, compile_status, formula_vars, and
+  YES/NO   : witness = a locally minimal set of leaf decisions whose values alone entail (refute) the formula;
+  UNKNOWN  : known = EVERY determined leaf decision of the formula (with score and band), and two completions of the undetermined variables
+             that make the formula true and false respectively; the certificate is self-contained: entailment and refutation are checked
+             against the certified `known` set, and `known` must coincide with the decision store;
   REJECTED : the compiler's reason.
-verify(cert, tbox, V, decisions) re-derives membership from the RAW definitions (not from the compiler's output) by a separate recursive
-expansion, re-evaluates the formula on the certificate's partial assignment with every other leaf set to U, and checks that the result equals
-the certified answer (for UNKNOWN: that both completions in the certificate give T and F respectively). It also checks that every certified
-leaf decision matches the decision store and, when a score and threshold are recorded, that the decision follows from them
-(T iff score > tau_hi, F iff score <= tau_lo, U otherwise; with a single threshold tau: T iff score > tau, else F).
-Independence: the verifier does not use the compiler or its cached formulas; it re-derives the formula from the raw definitions. It does
-share the three-valued evaluator (decide.eval3 / eval_formula) with the producer, so an error in that evaluator would not be caught here; the
-evaluator is checked separately by the property tests against brute-force completion enumeration.
+Independence (V3): the verifier re-derives the formula from the RAW definitions (_expand, no compiler), recomputes the closure hash with its
+own traversal (_v_closure_names), checks entailment / refutation with Z3 (verify_z3) rather than the producer's SAT code, and checks
+completions with a separate two-valued evaluator. It shares no reasoning code with the producer.
 """
 import hashlib, json, itertools
 from .semantics import T, F, U
@@ -111,7 +103,27 @@ def _missing_as_leaves(f):
     if k == "not": return {"not": _missing_as_leaves(f["not"])}
     return {k: [_missing_as_leaves(x) for x in f[k]]}
 
-# ---------------- independent verifier (does not use compiler.py) ----------------
+# ---------------- independent verifier (does not use compiler.py or the producer's closure / SAT code) ----------------
+def _v_closure_names(tbox, q):
+    """verifier's own traversal of the dependency closure (iterative, written separately from _closure_names)."""
+    seen, todo = set(), [q]
+    while todo:
+        n = todo.pop()
+        if n in seen: continue
+        seen.add(n); d = tbox.get(n)
+        if not isinstance(d, dict): continue
+        stack = [d.get("formula")] if "formula" in d else []
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list): stack.extend(x)
+            elif isinstance(x, dict):
+                for k, v in x.items():
+                    if k in ("has", "scene") and isinstance(v, str): todo.append(v)
+                    else: stack.append(v)
+        for r in d.get("rules", []): todo.extend(r.get("of", []))
+    return seen
+def _v_closure_hash(tbox, q):
+    return hashlib.sha1(json.dumps({n: tbox.get(n) for n in sorted(_v_closure_names(tbox, q))}, sort_keys=True).encode()).hexdigest()[:16]
 def _expand(tbox, V, q, stack=()):
     """raw re-derivation of the leaf-level formula from definitions; raises on anything outside the fragment."""
     if q in V: return {"leaf": q}
@@ -171,7 +183,7 @@ def verify(cert, tbox, V, dec, tau=None, scores=None, band=None):
     from . import verify_z3 as Z
     if cert.get("answer") == "ERROR": return False                      # an operational failure is never a valid certificate
     if "closure_version" in cert:                                        # V3: bound to the concept's dependency closure
-        if cert["closure_version"] != closure_hash(tbox, cert["concept"]): return False
+        if cert["closure_version"] != _v_closure_hash(tbox, cert["concept"]): return False
     elif cert["ontology_version"] != ontology_hash(tbox): return False  # V2 certificates: bound to the whole ontology
     recs = cert.get("witness", []) + cert.get("known", [])
     if not all(_rec_consistent(r, scores) for r in recs): return False
@@ -194,7 +206,15 @@ def verify(cert, tbox, V, dec, tau=None, scores=None, band=None):
             if dec.get(w["leaf"], U) != w["value"] or w["value"] == U: return False
         part = {w["leaf"]: (w["value"] == T) for w in cert["witness"]}
         return Z.entailed(f, part) if cert["answer"] == "YES" else Z.refuted(f, part)
-    # UNKNOWN: under the stored decisions f is neither entailed nor refuted, and the two certified completions give true and false
+    # UNKNOWN: the certificate lists EVERY determined decision of the formula ('known'); they must coincide with the store, and under them
+    # f is neither entailed nor refuted (Z3), and the two certified completions give true and false
+    if not isinstance(cert.get("known"), list): return False
+    ck = {}
+    for r in cert["known"]:
+        if r.get("value") not in (T, F) or r["leaf"] in ck or dec.get(r["leaf"], U) != r["value"]: return False
+        ck[r["leaf"]] = r["value"]
+    if set(ck) != {c for c in _formula_vars(f) if known.get(c) in (T, F)}: return False
+    known = ck
     kb = {c: (v == T) for c, v in known.items()}
     if Z.entailed(f, kb) or Z.refuted(f, kb): return False
     cT, cF = cert.get("completion_true"), cert.get("completion_false")
