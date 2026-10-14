@@ -1,0 +1,164 @@
+{
+ "status": "post-hoc exploratory analyses on V3 TEST (after the single confirmatory run); not pre-registered",
+ "PartialMix_status_hybrid": {
+  "acc3": 73.69115706115265,
+  "yes_precision": 74.73958333333334,
+  "yes_recall": 85.28974739970282,
+  "no_precision": 90.11627906976744,
+  "justified_no_recall": 58.12500000000001,
+  "unknown_precision": 64.30738119312437,
+  "unknown_recall": 79.5,
+  "unjustified_no_pct": 2.2437307523097227,
+  "unknown_freq": 43.510778706555215,
+  "coverage": 56.489221293444785,
+  "selective_acc": 80.9190031152648,
+  "macro_f1": 73.81225494558713,
+  "vs_v3": {
+   "delta": 20.765508139023318,
+   "ci95": [
+    12.401593875810095,
+    31.126210754640155
+   ],
+   "p_one_sided": 0.0001
+  },
+  "share_partial_concepts": 0.8153846153846154
+ },
+ "PartialMix_crisp": {
+  "tau": 0.182,
+  "acc3": 96.61240651121865,
+  "yes_precision": 97.07692307692307,
+  "yes_recall": 93.7592867756315,
+  "no_precision": 97.02970297029702,
+  "justified_no_recall": 98.0,
+  "unknown_precision": 95.8282208588957,
+  "unknown_recall": 97.625,
+  "unjustified_no_pct": 1.0558732952045755,
+  "unknown_freq": 35.85569731632204,
+  "coverage": 64.14430268367796,
+  "selective_acc": 97.05075445816188,
+  "macro_f1": 96.53999029421783
+ },
+ "BoolV3_crisp": {
+  "tau": 0.1114,
+  "acc": 86.76470588235294,
+  "banded_acc": 90.33166458072591
+ },
+ "certificates_V3_TEST": {
+  "PartialMix": {
+   "n": 2273,
+   "verified": 2273,
+   "answers_error": 0,
+   "answers": {
+    "NO": 785,
+    "UNKNOWN": 897,
+    "YES": 591
+   },
+   "gen_ms_median": 0.2205241471529007,
+   "gen_ms_p95": 0.3835150040686131,
+   "ver_ms_median": 1.053802901878953,
+   "ver_ms_p95": 2.664225455373526,
+   "mean_witness": 3.4069767441860463
+  },
+  "Bool-V3": {
+   "n": 3196,
+   "verified": 3196,
+   "answers_error": 0,
+   "answers": {
+    "YES": 1266,
+    "UNKNOWN": 425,
+    "NO": 1505
+   },
+   "gen_ms_median": 1.055389060638845,
+   "gen_ms_p95": 5.669612786732614,
+   "ver_ms_median": 1.9314944511279464,
+   "ver_ms_p95": 5.140110442880541,
+   "mean_witness": 7.448935402381812
+  }
+ },
+ "BoolV3_per_template": {
+  "T10": {
+   "n": 476,
+   "n_concepts": 8,
+   "v3": 88.23529411764706,
+   "b1c": 68.4873949579832,
+   "b2cot": 81.5126050420168,
+   "b2cot_correct_formulas": "5/8"
+  },
+  "T4": {
+   "n": 460,
+   "n_concepts": 8,
+   "v3": 93.47826086956522,
+   "b1c": 76.30434782608695,
+   "b2cot": 92.3913043478261,
+   "b2cot_correct_formulas": "7/8"
+  },
+  "T5": {
+   "n": 384,
+   "n_concepts": 8,
+   "v3": 86.45833333333334,
+   "b1c": 74.47916666666666,
+   "b2cot": 86.45833333333334,
+   "b2cot_correct_formulas": "6/8"
+  },
+  "T6": {
+   "n": 396,
+   "n_concepts": 8,
+   "v3": 90.65656565656566,
+   "b1c": 84.84848484848484,
+   "b2cot": 90.65656565656566,
+   "b2cot_correct_formulas": "7/8"
+  },
+  "T7": {
+   "n": 409,
+   "n_concepts": 8,
+   "v3": 89.73105134474328,
+   "b1c": 75.55012224938875,
+   "b2cot": 85.81907090464547,
+   "b2cot_correct_formulas": "5/8"
+  },
+  "T8": {
+   "n": 354,
+   "n_concepts": 8,
+   "v3": 91.24293785310734,
+   "b1c": 79.37853107344633,
+   "b2cot": 91.24293785310734,
+   "b2cot_correct_formulas": "6/8"
+  },
+  "T9": {
+   "n": 717,
+   "n_concepts": 8,
+   "v3": 91.49232914923292,
+   "b1c": 51.88284518828452,
+   "b2cot": 83.82147838214784,
+   "b2cot_correct_formulas": "3/8"
+  }
+ },
+ "error_taxonomy_V3_TEST": {
+  "Bool-V3 GROUND-ONTO V3": {
+   "n": 3196,
+   "errors": {
+    "evidence error (wrong leaf decision)": 167,
+    "undetermined evidence (UNKNOWN / U-policy)": 142
+   },
+   "error_rate_pct": 9.668335419274092
+  },
+  "Bool-V3 B2-32B-CoT (controlled)": {
+   "n": 3196,
+   "errors": {
+    "ontology-interpretation (wrong formula)": 166,
+    "evidence error (wrong leaf decision)": 117,
+    "undetermined evidence (UNKNOWN / U-policy)": 89,
+    "ontology-interpretation (unparsable)": 45
+   },
+   "error_rate_pct": 13.04755944931164
+  },
+  "PartialMix GROUND-ONTO V3": {
+   "n": 2273,
+   "errors": {
+    "undetermined evidence (UNKNOWN / U-policy)": 39,
+    "evidence error (wrong leaf decision)": 87
+   },
+   "error_rate_pct": 5.543334799824021
+  }
+ }
+}
