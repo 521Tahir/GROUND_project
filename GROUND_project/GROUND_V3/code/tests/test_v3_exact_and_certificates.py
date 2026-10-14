@@ -182,7 +182,8 @@ def test_certificates_valid_and_tamper_rejected():
                 c5 = copy.deepcopy(cert); c5["completion_true"], c5["completion_false"] = cert["completion_false"], cert["completion_true"]
                 assert not verify(c5, tbox, V, dec, scores=sc)                                                                     # swapped completions
             t2 = copy.deepcopy(tbox); t2["Sub"] = {"rules": [{"type": "union", "of": ["c2"]}]}
-            if q in ("Obj", "Big"): assert not verify(cert, t2, V, dec, scores=sc)                                                  # ontology version changed
+            if q in ("Obj", "Big"): assert not verify(cert, t2, V, dec, scores=sc)                                                  # a definition in the closure changed
+            else: assert verify(cert, t2, V, dec, scores=sc, band=band)                                                             # edit outside the closure
             c6 = copy.deepcopy(cert); c6["formula_vars"] = cert["formula_vars"][:-1]; assert not verify(c6, tbox, V, dec, scores=sc)  # compiled leaf set changed
             c7 = copy.deepcopy(cert); c7["answer"] = "YES" if cert["answer"] != "YES" else "NO"
             assert not verify(c7, tbox, V, dec, scores=sc)                                                                           # answer flipped
@@ -191,7 +192,7 @@ def test_certificates_valid_and_tamper_rejected():
 def test_malformed_certificates_rejected():
     V, tbox, C = _setup(); rng = random.Random(5); sc, dec = _dec_scores(V, rng)
     cert = make_certificate(C, "Obj", dec, scores=sc, band=(0.3, 0.6))
-    for bad in ({**cert, "ontology_version": "0" * 16}, {**cert, "concept": "Nope"}, {**cert, "answer": "ERROR"}):
+    for bad in ({**cert, "closure_version": "0" * 16}, {**cert, "concept": "Nope"}, {**cert, "answer": "ERROR"}):
         try: ok = verify(bad, tbox, V, dec, scores=sc)
         except Exception: ok = False
         assert not ok
@@ -203,6 +204,10 @@ def test_stale_certificate_after_edit_with_cached_evidence():
     t2 = copy.deepcopy(tbox); t2["Sub"] = {"rules": [{"type": "union", "of": ["c2", "c3", "c9"]}]}
     assert not verify(cert, t2, V, dec, scores=sc)                                                     # stale certificate is detected
     new = make_certificate(C, "Obj", dec, scores=sc, band=(0.3, 0.6)); assert verify(new, t2, V, dec, scores=sc)   # same cached evidence, new version
+    cp = make_certificate(Compiler(copy.deepcopy(tbox), V), "Part", dec, scores=sc, band=(0.3, 0.6))
+    assert verify(cp, t2, V, dec, scores=sc)                                                           # unrelated edit: certificate stays valid
+    t3 = copy.deepcopy(tbox); t3["extX"] = {"rules": [{"type": "union", "of": ["c7"]}]}                  # a missing operand becomes defined
+    assert not verify(cp, t3, V, dec, scores=sc)
 
 def test_large_nonunate_unknown_certificate_has_real_completions():
     V, tbox, C = _setup(); dec = {c: U for c in V}; dec["c0"] = T

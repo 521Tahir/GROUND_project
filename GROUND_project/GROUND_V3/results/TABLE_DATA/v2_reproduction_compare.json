@@ -1,0 +1,69 @@
+{
+ "ablation.json": {
+  "identical_except_timing": false,
+  "n_diff": 36,
+  "examples": [
+   "/benchmarks/OpenImages/cells/CHiLS-name (32B, name only) | plain-Qwen margin",
+   "/benchmarks/OpenImages/cells/CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)",
+   "/benchmarks/OpenImages/cells/CHiLS-name (32B, name only) | A0 fused (GROUND lens)",
+   "/benchmarks/OpenImages/cells/CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)",
+   "/benchmarks/OpenImages/cells/CHiLS-name (32B, name only) | oracle labels"
+  ]
+ },
+ "certificates.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "chils.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "edits.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "exact_fallback.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "heldout.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "m3_semantics.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "m4_directcot.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "m7_calibration.json": {
+  "identical_except_timing": false,
+  "n_diff": 16,
+  "examples": [
+   "/test_leaf/A4/pos_small/mean_p_neg",
+   "/test_leaf/A4/pos_large/mean_p_neg",
+   "/test_leaf/A4/positive/mean_p_neg",
+   "/test_leaf/A4/pos_medium/mean_p_neg",
+   "/test_leaf/A4b/pos_small/mean_p_neg"
+  ]
+ },
+ "gold_check_v2.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ },
+ "leakage_v2.json": {
+  "identical_except_timing": true,
+  "n_diff": 0,
+  "examples": []
+ }
+}

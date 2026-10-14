@@ -1,0 +1,298 @@
+{
+ "versions": [
+  {
+   "version": "unversioned-20110321",
+   "file": "tax_20110321001301.txt",
+   "taxonomy_nodes": 4071,
+   "groundable_concepts": 17,
+   "groundable_classes": 30
+  },
+  {
+   "version": "unversioned-20110825",
+   "file": "tax_20110825004725.txt",
+   "taxonomy_nodes": 4647,
+   "groundable_concepts": 19,
+   "groundable_classes": 32
+  },
+  {
+   "version": "2011-10-21",
+   "file": "tax_20111101024836.txt",
+   "taxonomy_nodes": 4709,
+   "groundable_concepts": 19,
+   "groundable_classes": 32
+  },
+  {
+   "version": "2012-02-23",
+   "file": "tax_20120319054744.txt",
+   "taxonomy_nodes": 4746,
+   "groundable_concepts": 21,
+   "groundable_classes": 35
+  },
+  {
+   "version": "2013-01-17",
+   "file": "tax_20130529031634.txt",
+   "taxonomy_nodes": 5508,
+   "groundable_concepts": 25,
+   "groundable_classes": 41
+  },
+  {
+   "version": "2013-05-20",
+   "file": "tax_20130728164038.txt",
+   "taxonomy_nodes": 5666,
+   "groundable_concepts": 25,
+   "groundable_classes": 41
+  },
+  {
+   "version": "2013-07-15",
+   "file": "tax_20140105023643.txt",
+   "taxonomy_nodes": 5797,
+   "groundable_concepts": 25,
+   "groundable_classes": 41
+  },
+  {
+   "version": "2013-12-12",
+   "file": "tax_20141005013147.txt",
+   "taxonomy_nodes": 6216,
+   "groundable_concepts": 24,
+   "groundable_classes": 40
+  },
+  {
+   "version": "2015-02-19",
+   "file": "tax_20150818084200.txt",
+   "taxonomy_nodes": 5427,
+   "groundable_concepts": 25,
+   "groundable_classes": 36
+  },
+  {
+   "version": "2019-07-10",
+   "file": "tax_20190808025044.txt",
+   "taxonomy_nodes": 5582,
+   "groundable_concepts": 25,
+   "groundable_classes": 36
+  },
+  {
+   "version": "2021-09-21",
+   "file": "tax_20220121064022.txt",
+   "taxonomy_nodes": 5595,
+   "groundable_concepts": 25,
+   "groundable_classes": 36
+  }
+ ],
+ "transitions": [
+  {
+   "from": "unversioned-20110321",
+   "to": "unversioned-20110825",
+   "concepts_added": 4,
+   "concepts_removed": 2,
+   "definitions_changed": 1,
+   "membership_changed": 0,
+   "examples_added": [
+    "Apparel & Accessories",
+    "Home & Garden > Kitchen & Dining > Kitchen Appliances",
+    "Luggage & Bags",
+    "Luggage & Bags > Luggage"
+   ],
+   "examples_removed": [
+    "Home & Garden > Kitchen & Dining > Appliances",
+    "Luggage"
+   ],
+   "examples_membership_changed": [],
+   "incremental_equals_full": true,
+   "affected_concepts": 11,
+   "t_incremental_ms": 0.22354116663336754,
+   "t_full_ms": 0.22155698388814926,
+   "answers_compared": 5940,
+   "answers_changed": 0,
+   "new_leaf_queries_per_image": 2,
+   "new_leaves": [
+    "handbag",
+    "tie"
+   ],
+   "stale_certificates_detected": "792/792",
+   "unchanged_certificates_still_valid": "5148/5148"
+  },
+  {
+   "from": "unversioned-20110825",
+   "to": "2011-10-21",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0,
+   "membership_changed": 0,
+   "examples_added": [],
+   "examples_removed": [],
+   "examples_membership_changed": []
+  },
+  {
+   "from": "2011-10-21",
+   "to": "2012-02-23",
+   "concepts_added": 3,
+   "concepts_removed": 1,
+   "definitions_changed": 1,
+   "membership_changed": 0,
+   "examples_added": [
+    "Food, Beverages & Tobacco",
+    "Food, Beverages & Tobacco > Food Items",
+    "Food, Beverages & Tobacco > Food Items > Bakery"
+   ],
+   "examples_removed": [
+    "Luggage & Bags > Luggage"
+   ],
+   "examples_membership_changed": [],
+   "incremental_equals_full": true,
+   "affected_concepts": 9,
+   "t_incremental_ms": 0.1861080527305603,
+   "t_full_ms": 0.22622616961598396,
+   "answers_compared": 7128,
+   "answers_changed": 0,
+   "new_leaf_queries_per_image": 3,
+   "new_leaves": [
+    "cake",
+    "donut",
+    "pizza"
+   ],
+   "stale_certificates_detected": "396/396",
+   "unchanged_certificates_still_valid": "6732/6732"
+  },
+  {
+   "from": "2012-02-23",
+   "to": "2013-01-17",
+   "concepts_added": 4,
+   "concepts_removed": 0,
+   "definitions_changed": 2,
+   "membership_changed": 3,
+   "examples_added": [
+    "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables",
+    "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits",
+    "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Vegetables",
+    "Sporting Goods > Winter Sports"
+   ],
+   "examples_removed": [],
+   "examples_membership_changed": [
+    "Food, Beverages & Tobacco",
+    "Food, Beverages & Tobacco > Food Items",
+    "Sporting Goods"
+   ],
+   "incremental_equals_full": true,
+   "affected_concepts": 9,
+   "t_incremental_ms": 0.21544285118579865,
+   "t_full_ms": 0.2754859160631895,
+   "answers_compared": 8316,
+   "answers_changed": 73,
+   "new_leaf_queries_per_image": 6,
+   "new_leaves": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange",
+    "skis"
+   ],
+   "stale_certificates_detected": "1188/1188",
+   "unchanged_certificates_still_valid": "7128/7128"
+  },
+  {
+   "from": "2013-01-17",
+   "to": "2013-05-20",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0,
+   "membership_changed": 0,
+   "examples_added": [],
+   "examples_removed": [],
+   "examples_membership_changed": []
+  },
+  {
+   "from": "2013-05-20",
+   "to": "2013-07-15",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0,
+   "membership_changed": 0,
+   "examples_added": [],
+   "examples_removed": [],
+   "examples_membership_changed": []
+  },
+  {
+   "from": "2013-07-15",
+   "to": "2013-12-12",
+   "concepts_added": 0,
+   "concepts_removed": 1,
+   "definitions_changed": 1,
+   "membership_changed": 2,
+   "examples_added": [],
+   "examples_removed": [
+    "Food, Beverages & Tobacco > Food Items > Bakery"
+   ],
+   "examples_membership_changed": [
+    "Food, Beverages & Tobacco",
+    "Food, Beverages & Tobacco > Food Items"
+   ],
+   "incremental_equals_full": true,
+   "affected_concepts": 5,
+   "t_incremental_ms": 0.1032829750329256,
+   "t_full_ms": 0.2667300868779421,
+   "answers_compared": 9504,
+   "answers_changed": 24,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": "792/792",
+   "unchanged_certificates_still_valid": "8712/8712"
+  },
+  {
+   "from": "2013-12-12",
+   "to": "2015-02-19",
+   "concepts_added": 3,
+   "concepts_removed": 2,
+   "definitions_changed": 6,
+   "membership_changed": 8,
+   "examples_added": [
+    "Electronics > Electronics Accessories",
+    "Sporting Goods > Outdoor Recreation > Winter Sports & Activities",
+    "Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding"
+   ],
+   "examples_removed": [
+    "Electronics > Computers",
+    "Sporting Goods > Winter Sports"
+   ],
+   "examples_membership_changed": [
+    "Food, Beverages & Tobacco",
+    "Food, Beverages & Tobacco > Food Items",
+    "Furniture",
+    "Home & Garden",
+    "Home & Garden > Kitchen & Dining"
+   ],
+   "incremental_equals_full": true,
+   "affected_concepts": 18,
+   "t_incremental_ms": 0.41877711191773415,
+   "t_full_ms": 0.2797620836645365,
+   "answers_compared": 8712,
+   "answers_changed": 95,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": "3564/3564",
+   "unchanged_certificates_still_valid": "5148/5148"
+  },
+  {
+   "from": "2015-02-19",
+   "to": "2019-07-10",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0,
+   "membership_changed": 0,
+   "examples_added": [],
+   "examples_removed": [],
+   "examples_membership_changed": []
+  },
+  {
+   "from": "2019-07-10",
+   "to": "2021-09-21",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0,
+   "membership_changed": 0,
+   "examples_added": [],
+   "examples_removed": [],
+   "examples_membership_changed": []
+  }
+ ]
+}

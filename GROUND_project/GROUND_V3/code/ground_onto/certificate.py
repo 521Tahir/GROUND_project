@@ -29,6 +29,30 @@ from .exact_sat import exact_value, ExactSolverLimit
 
 def ontology_hash(tbox): return hashlib.sha1(json.dumps(tbox, sort_keys=True).encode()).hexdigest()[:16]
 
+def _closure_names(tbox, q, acc=None):
+    """q and every concept its definition depends on, transitively (object operands, has()/scene() references), read from the RAW definitions.
+    Undefined names are included (their absence is part of the semantics: they are external operands)."""
+    acc = set() if acc is None else acc
+    if q in acc: return acc
+    acc.add(q); d = tbox.get(q)
+    if d is None: return acc
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("has", "scene") and isinstance(v, str): _closure_names(tbox, v, acc)
+                else: walk(v)
+        elif isinstance(x, list): [walk(y) for y in x]
+    if "formula" in d: walk(d["formula"])
+    for r in d.get("rules", []):
+        for o in r.get("of", []): _closure_names(tbox, o, acc)
+    return acc
+
+def closure_hash(tbox, q):
+    """V3: a certificate is bound to the definitions its concept actually depends on (the dependency closure), so it stays valid across edits
+    that do not touch that closure and becomes stale exactly when one of those definitions changes (or a referenced name becomes (un)defined)."""
+    names = sorted(_closure_names(tbox, q))
+    return hashlib.sha1(json.dumps({n: tbox.get(n) for n in names}, sort_keys=True).encode()).hexdigest()[:16]
+
 def _leaves(f):
     k = next(iter(f))
     if k == "leaf": return [f["leaf"]]
@@ -50,7 +74,8 @@ def make_certificate(compiler, q, dec, scores=None, source="mllm+detector", tau=
     """V3 producer. YES/NO: greedily minimised witness (locally minimal: no single certified decision can be dropped), checked with the exact
     SAT evaluator. UNKNOWN: two completions taken from SAT models of f and of not-f. A solver resource limit yields answer "ERROR" (no
     certificate claim), never UNKNOWN."""
-    cert = {"concept": q, "ontology_version": ontology_hash(compiler.T), "compile_status": compiler.R[q].status if q in compiler.R else "undefined"}
+    cert = {"concept": q, "ontology_version": ontology_hash(compiler.T), "closure_version": closure_hash(compiler.T, q),
+            "compile_status": compiler.R[q].status if q in compiler.R else "undefined"}
     f = concept_formula(compiler, q) if q in compiler.R else None
     if f is None:
         cert.update(answer="REJECTED", reason=compiler.R[q].reason if q in compiler.R else "undefined concept"); return cert
@@ -145,7 +170,9 @@ def verify(cert, tbox, V, dec, tau=None, scores=None, band=None):
     the producer's SAT evaluator; completions are checked with a separate two-valued evaluator."""
     from . import verify_z3 as Z
     if cert.get("answer") == "ERROR": return False                      # an operational failure is never a valid certificate
-    if cert["ontology_version"] != ontology_hash(tbox): return False
+    if "closure_version" in cert:                                        # V3: bound to the concept's dependency closure
+        if cert["closure_version"] != closure_hash(tbox, cert["concept"]): return False
+    elif cert["ontology_version"] != ontology_hash(tbox): return False  # V2 certificates: bound to the whole ontology
     recs = cert.get("witness", []) + cert.get("known", [])
     if not all(_rec_consistent(r, scores) for r in recs): return False
     if band is not None and any(list(r.get("threshold") or []) != list(band) for r in recs): return False   # the deployed band is a verifier input

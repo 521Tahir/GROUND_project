@@ -1,0 +1,2394 @@
+{
+ "evidence_sources": [
+  "oracle labels",
+  "plain-Qwen margin",
+  "OWLv2 only",
+  "A0 fused (GROUND lens)",
+  "A4-plain (plain margin + OWLv2)",
+  "A4 (fused + OWLv2; V1 deployed)"
+ ],
+ "benchmarks": {
+  "o1": {
+   "n_test": 3271,
+   "n_dev": 1640,
+   "cells": {
+    "exact reasoner | oracle labels": {
+     "compiler": "exact reasoner",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "exact reasoner | plain-Qwen margin": {
+     "compiler": "exact reasoner",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.9033934576582,
+     "acc_v2": 95.9033934576582,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.9645368388872,
+     "v2_selective_acc": 96.97355845810768
+    },
+    "exact reasoner | OWLv2 only": {
+     "compiler": "exact reasoner",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.64108835218588,
+     "acc_v2": 93.39651482726995,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.11739529195965,
+     "v2_selective_acc": 94.46564885496184
+    },
+    "exact reasoner | A0 fused (GROUND lens)": {
+     "compiler": "exact reasoner",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.99510852950168,
+     "acc_v2": 96.02568022011617,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.08682360134515,
+     "v2_selective_acc": 97.07286032453071
+    },
+    "exact reasoner | A4-plain (plain margin + OWLv2)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.2613879547539,
+     "acc_v2": 95.41424640782635,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.51482726994803,
+     "v2_selective_acc": 96.61070636680392
+    },
+    "exact reasoner | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.9339651482727,
+     "acc_v2": 95.5976765515133,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.33139712626108,
+     "v2_selective_acc": 96.85814027292923
+    },
+    "B2-7B | oracle labels": {
+     "compiler": "B2-7B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 91.16478141241211,
+     "acc_v2": 91.16478141241211,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 91.16478141241211
+    },
+    "B2-7B | plain-Qwen margin": {
+     "compiler": "B2-7B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 86.7930296545399,
+     "acc_v2": 87.89361051666157,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.63711403240599,
+     "v2_selective_acc": 88.48465675419172
+    },
+    "B2-7B | OWLv2 only": {
+     "compiler": "B2-7B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 87.06817487007031,
+     "acc_v2": 86.7930296545399,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.10852950168143,
+     "v2_selective_acc": 87.94599807135968
+    },
+    "B2-7B | A0 fused (GROUND lens)": {
+     "compiler": "B2-7B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 87.92418220727606,
+     "acc_v2": 86.57902782023847,
+     "v2_band": [
+      0.4916,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 86.57902782023847
+    },
+    "B2-7B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-7B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 87.64903699174565,
+     "acc_v2": 87.89361051666157,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 97.15683277285234,
+     "v2_selective_acc": 88.60918816865954
+    },
+    "B2-7B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-7B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 87.55732191990218,
+     "acc_v2": 87.98532558850505,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 97.06511770100886,
+     "v2_selective_acc": 88.7244094488189
+    },
+    "B2-32B | oracle labels": {
+     "compiler": "B2-32B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 90.52277590950779,
+     "acc_v2": 90.52277590950779,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 90.52277590950779
+    },
+    "B2-32B | plain-Qwen margin": {
+     "compiler": "B2-32B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 87.40446346682972,
+     "acc_v2": 87.15988994191379,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.87282176704372,
+     "v2_selective_acc": 87.85076530612244
+    },
+    "B2-32B | OWLv2 only": {
+     "compiler": "B2-32B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 85.32558850504432,
+     "acc_v2": 85.26444512381535,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.06909202078874,
+     "v2_selective_acc": 86.54533636659083
+    },
+    "B2-32B | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 87.4656068480587,
+     "acc_v2": 87.40446346682972,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.87282176704372,
+     "v2_selective_acc": 88.0420918367347
+    },
+    "B2-32B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 87.22103332314278,
+     "acc_v2": 86.88474472638336,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.54539896056252,
+     "v2_selective_acc": 87.5870804306523
+    },
+    "B2-32B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 87.28217670437175,
+     "acc_v2": 86.94588810761235,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.48425557933354,
+     "v2_selective_acc": 87.70595690747783
+    },
+    "B2-32B-CoT | oracle labels": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 99.6331397126261,
+     "acc_v2": 99.6331397126261,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 99.6331397126261
+    },
+    "B2-32B-CoT | plain-Qwen margin": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.68939162335677,
+     "acc_v2": 95.65881993274228,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.08682360134515,
+     "v2_selective_acc": 96.7228762328985
+    },
+    "B2-32B-CoT | OWLv2 only": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.48822989911342,
+     "acc_v2": 93.24365637419749,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.17853867318863,
+     "v2_selective_acc": 94.27844882390337
+    },
+    "B2-32B-CoT | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.68939162335677,
+     "acc_v2": 95.78110669520025,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.23968205441761,
+     "v2_selective_acc": 96.79161372299873
+    },
+    "B2-32B-CoT | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.5976765515133,
+     "acc_v2": 95.2308162641394,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.6065423417915,
+     "v2_selective_acc": 96.42405063291139
+    },
+    "B2-32B-CoT | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.75053500458576,
+     "acc_v2": 95.41424640782635,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.45368388871904,
+     "v2_selective_acc": 96.64025356576862
+    },
+    "CHiLS-name (32B, name only) | oracle labels": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 60.86823601345155,
+     "acc_v2": 60.86823601345155,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 60.86823601345155
+    },
+    "CHiLS-name (32B, name only) | plain-Qwen margin": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 60.10394374808927,
+     "acc_v2": 59.798226841944356,
+     "v2_band": [
+      0.0096,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 91.92907367777437,
+     "v2_selective_acc": 58.59660791486532
+    },
+    "CHiLS-name (32B, name only) | OWLv2 only": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 59.88994191378784,
+     "acc_v2": 59.73708346071538,
+     "v2_band": [
+      0.0157,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.5533476001223,
+     "v2_selective_acc": 58.237677245104656
+    },
+    "CHiLS-name (32B, name only) | A0 fused (GROUND lens)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 60.13451543870376,
+     "acc_v2": 59.88994191378784,
+     "v2_band": [
+      0.0092,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 91.68450015285845,
+     "v2_selective_acc": 58.6862287429143
+    },
+    "CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 60.042800366860284,
+     "acc_v2": 59.95108529501682,
+     "v2_band": [
+      0.527,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 99.72485478446958,
+     "v2_selective_acc": 59.96321275291232
+    },
+    "CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 59.981656985631304,
+     "acc_v2": 59.981656985631304,
+     "v2_band": [
+      0.0077,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 92.14307551207582,
+     "v2_selective_acc": 58.79230258792303
+    }
+   },
+   "closed_form_checked_against_decide": true
+  },
+  "o2": {
+   "n_test": 3106,
+   "n_dev": 1613,
+   "cells": {
+    "exact reasoner | oracle labels": {
+     "compiler": "exact reasoner",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "exact reasoner | plain-Qwen margin": {
+     "compiler": "exact reasoner",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 92.5949774629749,
+     "acc_v2": 93.4642627173213,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.49259497746297,
+     "v2_selective_acc": 94.94268374915711
+    },
+    "exact reasoner | OWLv2 only": {
+     "compiler": "exact reasoner",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 91.53251770766259,
+     "acc_v2": 90.7598197037991,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.36381197681905,
+     "v2_selective_acc": 92.16745442268738
+    },
+    "exact reasoner | A0 fused (GROUND lens)": {
+     "compiler": "exact reasoner",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 92.98132646490663,
+     "acc_v2": 93.30328396651642,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.23502897617514,
+     "v2_selective_acc": 94.99661933739013
+    },
+    "exact reasoner | A4-plain (plain margin + OWLv2)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 92.88473921442369,
+     "acc_v2": 92.20862846104313,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.1120412105602,
+     "v2_selective_acc": 96.15519049283468
+    },
+    "exact reasoner | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 92.91693496458467,
+     "acc_v2": 92.33741146168705,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.17643271088217,
+     "v2_selective_acc": 96.08801955990221
+    },
+    "B2-7B | oracle labels": {
+     "compiler": "B2-7B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 90.50225370251127,
+     "acc_v2": 90.50225370251127,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 90.50225370251127
+    },
+    "B2-7B | plain-Qwen margin": {
+     "compiler": "B2-7B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 85.86606567933033,
+     "acc_v2": 85.96265292981326,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.07211848036059,
+     "v2_selective_acc": 86.99731903485255
+    },
+    "B2-7B | OWLv2 only": {
+     "compiler": "B2-7B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 84.48164842240824,
+     "acc_v2": 84.51384417256922,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.81841596909209,
+     "v2_selective_acc": 85.8270418668497
+    },
+    "B2-7B | A0 fused (GROUND lens)": {
+     "compiler": "B2-7B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 85.67289117836445,
+     "acc_v2": 85.83386992916935,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.84674822923374,
+     "v2_selective_acc": 87.06751763520323
+    },
+    "B2-7B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-7B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 85.54410817772055,
+     "acc_v2": 85.09336767546684,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.3354797166774,
+     "v2_selective_acc": 87.71990341497067
+    },
+    "B2-7B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-7B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 85.41532517707662,
+     "acc_v2": 85.22215067611076,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.23889246619447,
+     "v2_selective_acc": 87.77624309392266
+    },
+    "B2-32B | oracle labels": {
+     "compiler": "B2-32B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 98.93754024468771,
+     "acc_v2": 98.93754024468771,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 98.93754024468771
+    },
+    "B2-32B | plain-Qwen margin": {
+     "compiler": "B2-32B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 92.01545396007727,
+     "acc_v2": 92.85254346426271,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.55698647778493,
+     "v2_selective_acc": 94.2722371967655
+    },
+    "B2-32B | OWLv2 only": {
+     "compiler": "B2-32B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 91.30714745653574,
+     "acc_v2": 90.1481004507405,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.46039922730199,
+     "v2_selective_acc": 91.39966273187183
+    },
+    "B2-32B | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 92.46619446233098,
+     "acc_v2": 92.75595621377978,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.36381197681905,
+     "v2_selective_acc": 94.32815665091154
+    },
+    "B2-32B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 92.24082421120411,
+     "acc_v2": 91.69349645846748,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.43399871217,
+     "v2_selective_acc": 95.33263671194706
+    },
+    "B2-32B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 92.36960721184803,
+     "acc_v2": 91.85447520927238,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.36960721184803,
+     "v2_selective_acc": 95.3990937608923
+    },
+    "B2-32B-CoT | oracle labels": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 99.77462974887314,
+     "acc_v2": 99.77462974887314,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 99.77462974887314
+    },
+    "B2-32B-CoT | plain-Qwen margin": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 92.46619446233098,
+     "acc_v2": 93.3354797166774,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.52479072762395,
+     "v2_selective_acc": 94.80957195820694
+    },
+    "B2-32B-CoT | OWLv2 only": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 91.62910495814552,
+     "acc_v2": 90.82421120412106,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.55698647778493,
+     "v2_selective_acc": 92.04851752021564
+    },
+    "B2-32B-CoT | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 92.85254346426271,
+     "acc_v2": 93.17450096587251,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.26722472633612,
+     "v2_selective_acc": 94.86312943562014
+    },
+    "B2-32B-CoT | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 92.78815196394076,
+     "acc_v2": 92.14423696072119,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.2730199613651,
+     "v2_selective_acc": 95.95254710397766
+    },
+    "B2-32B-CoT | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 92.82034771410174,
+     "acc_v2": 92.24082421120411,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.30521571152607,
+     "v2_selective_acc": 95.88419951168468
+    },
+    "CHiLS-name (32B, name only) | oracle labels": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 62.62073406310367,
+     "acc_v2": 62.62073406310367,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 62.62073406310367
+    },
+    "CHiLS-name (32B, name only) | plain-Qwen margin": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 62.26658081133291,
+     "acc_v2": 62.20218931101095,
+     "v2_band": [
+      0.0096,
+      0.6
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.11590470057952,
+     "v2_selective_acc": 61.664880314398
+    },
+    "CHiLS-name (32B, name only) | OWLv2 only": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 62.13779781068899,
+     "acc_v2": 62.23438506117193,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 98.77656149388281,
+     "v2_selective_acc": 62.190352020860495
+    },
+    "CHiLS-name (32B, name only) | A0 fused (GROUND lens)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 62.29877656149389,
+     "acc_v2": 62.33097231165486,
+     "v2_band": [
+      0.0092,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.18029620090148,
+     "v2_selective_acc": 61.58514816137094
+    },
+    "CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 62.16999356084997,
+     "acc_v2": 62.16999356084997,
+     "v2_band": [
+      0.0079,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.66323245331617,
+     "v2_selective_acc": 61.57670454545454
+    },
+    "CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 62.20218931101095,
+     "acc_v2": 62.13779781068899,
+     "v2_band": [
+      0.0077,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.59884095299421,
+     "v2_selective_acc": 61.62046908315565
+    }
+   },
+   "closed_form_checked_against_decide": true
+  },
+  "WordNet": {
+   "n_test": 3121,
+   "n_dev": 1705,
+   "cells": {
+    "exact reasoner | oracle labels": {
+     "compiler": "exact reasoner",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "exact reasoner | plain-Qwen margin": {
+     "compiler": "exact reasoner",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 94.61710990067286,
+     "acc_v2": 94.3928228132009,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.83466837552066,
+     "v2_selective_acc": 94.91808759612171
+    },
+    "exact reasoner | OWLv2 only": {
+     "compiler": "exact reasoner",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 94.23261775072092,
+     "acc_v2": 94.71323293816084,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.66260813841717,
+     "v2_selective_acc": 95.4356846473029
+    },
+    "exact reasoner | A0 fused (GROUND lens)": {
+     "compiler": "exact reasoner",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.06568407561679,
+     "acc_v2": 94.10445370073694,
+     "v2_band": [
+      0.0785,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 90.06728612624158,
+     "v2_selective_acc": 97.72323016720028
+    },
+    "exact reasoner | A4-plain (plain margin + OWLv2)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.5783402755527,
+     "acc_v2": 95.48221723806472,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.719961550785,
+     "v2_selective_acc": 96.95726495726495
+    },
+    "exact reasoner | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.51425825056072,
+     "acc_v2": 95.54629926305671,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.59852611342518,
+     "v2_selective_acc": 97.57785467128028
+    },
+    "B2-7B | oracle labels": {
+     "compiler": "B2-7B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 93.784043575777,
+     "acc_v2": 93.784043575777,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 93.784043575777
+    },
+    "B2-7B | plain-Qwen margin": {
+     "compiler": "B2-7B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 89.39442486382569,
+     "acc_v2": 89.33034283883372,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.15507850048061,
+     "v2_selective_acc": 90.00333222259246
+    },
+    "B2-7B | OWLv2 only": {
+     "compiler": "B2-7B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 89.39442486382569,
+     "acc_v2": 89.74687600128163,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.1432233258571,
+     "v2_selective_acc": 90.54007567939456
+    },
+    "B2-7B | A0 fused (GROUND lens)": {
+     "compiler": "B2-7B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 89.36238385132971,
+     "acc_v2": 89.33034283883372,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.88016661326498,
+     "v2_selective_acc": 90.95563139931741
+    },
+    "B2-7B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-7B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 89.9391220762576,
+     "acc_v2": 89.87504005126561,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.16853572572893,
+     "v2_selective_acc": 91.52773052058524
+    },
+    "B2-7B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-7B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 89.65075296379365,
+     "acc_v2": 89.74687600128163,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.95097725088112,
+     "v2_selective_acc": 91.96828679765599
+    },
+    "B2-32B | oracle labels": {
+     "compiler": "B2-32B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 98.1095802627363,
+     "acc_v2": 98.1095802627363,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 98.1095802627363
+    },
+    "B2-32B | plain-Qwen margin": {
+     "compiler": "B2-32B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 93.17526433835309,
+     "acc_v2": 93.04710028836911,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.05895546299263,
+     "v2_selective_acc": 93.49566377585057
+    },
+    "B2-32B | OWLv2 only": {
+     "compiler": "B2-32B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 92.95097725088112,
+     "acc_v2": 91.66933675104133,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.5783402755527,
+     "v2_selective_acc": 91.92088501508549
+    },
+    "B2-32B | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 93.46363345081704,
+     "acc_v2": 92.59852611342518,
+     "v2_band": [
+      0.0785,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 90.41973726369753,
+     "v2_selective_acc": 96.03118355776046
+    },
+    "B2-32B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 94.00833066324896,
+     "acc_v2": 93.91220762576098,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.16853572572893,
+     "v2_selective_acc": 95.23647499149371
+    },
+    "B2-32B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 94.00833066324896,
+     "acc_v2": 94.16853572572893,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.94424863825697,
+     "v2_selective_acc": 95.49795361527967
+    },
+    "B2-32B-CoT | oracle labels": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 99.51938481256008,
+     "acc_v2": 99.51938481256008,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 99.51938481256008
+    },
+    "B2-32B-CoT | plain-Qwen margin": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 94.16853572572893,
+     "acc_v2": 93.94424863825697,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.86670938801666,
+     "v2_selective_acc": 94.41844919786097
+    },
+    "B2-32B-CoT | OWLv2 only": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 94.20057673822492,
+     "acc_v2": 94.3287407882089,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.75873117590517,
+     "v2_selective_acc": 94.95682210708118
+    },
+    "B2-32B-CoT | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 94.55302787568087,
+     "acc_v2": 93.752002563281,
+     "v2_band": [
+      0.0785,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 90.06728612624158,
+     "v2_selective_acc": 97.26076129491284
+    },
+    "B2-32B-CoT | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.19384812560077,
+     "acc_v2": 95.09772508811278,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.81608458827299,
+     "v2_selective_acc": 96.44808743169399
+    },
+    "B2-32B-CoT | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.16180711310479,
+     "acc_v2": 95.19384812560077,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.66260813841717,
+     "v2_selective_acc": 97.0954356846473
+    },
+    "CHiLS-name (32B, name only) | oracle labels": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 75.93719961550785,
+     "acc_v2": 75.93719961550785,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 75.93719961550785
+    },
+    "CHiLS-name (32B, name only) | plain-Qwen margin": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 73.98269785325216,
+     "acc_v2": 73.7263697532842,
+     "v2_band": [
+      0.1152,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.687920538289,
+     "v2_selective_acc": 74.52120383036936
+    },
+    "CHiLS-name (32B, name only) | OWLv2 only": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 73.34187760333226,
+     "acc_v2": 73.66228772829221,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.97628965075296,
+     "v2_selective_acc": 73.95158540743266
+    },
+    "CHiLS-name (32B, name only) | A0 fused (GROUND lens)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 73.88657481576418,
+     "acc_v2": 73.91861582826017,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.16180711310479,
+     "v2_selective_acc": 74.20875420875421
+    },
+    "CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 73.7584107657802,
+     "acc_v2": 73.79045177827619,
+     "v2_band": [
+      0.1018,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.23261775072092,
+     "v2_selective_acc": 74.73648418905134
+    },
+    "CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 73.7263697532842,
+     "acc_v2": 73.7263697532842,
+     "v2_band": [
+      0.0663,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.01505927587311,
+     "v2_selective_acc": 75.02583534274888
+    }
+   },
+   "closed_form_checked_against_decide": true
+  },
+  "OpenImages": {
+   "n_test": 1538,
+   "n_dev": 884,
+   "cells": {
+    "exact reasoner | oracle labels": {
+     "compiler": "exact reasoner",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "exact reasoner | plain-Qwen margin": {
+     "compiler": "exact reasoner",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.18855656697009,
+     "acc_v2": 95.05851755526658,
+     "v2_band": [
+      0.1723,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.32769830949285,
+     "v2_selective_acc": 96.7605633802817
+    },
+    "exact reasoner | OWLv2 only": {
+     "compiler": "exact reasoner",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.04291287386216,
+     "acc_v2": 93.49804941482445,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.15734720416124,
+     "v2_selective_acc": 94.29386590584879
+    },
+    "exact reasoner | A0 fused (GROUND lens)": {
+     "compiler": "exact reasoner",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.12353706111834,
+     "acc_v2": 95.12353706111834,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.71781534460338,
+     "v2_selective_acc": 96.56381486676017
+    },
+    "exact reasoner | A4-plain (plain margin + OWLv2)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.25357607282184,
+     "acc_v2": 95.51365409622888,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.23797139141743,
+     "v2_selective_acc": 97.00139470013947
+    },
+    "exact reasoner | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.83875162548765,
+     "acc_v2": 95.51365409622888,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.54746423927178,
+     "v2_selective_acc": 97.79829545454545
+    },
+    "B2-7B | oracle labels": {
+     "compiler": "B2-7B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 96.61898569570872,
+     "acc_v2": 96.61898569570872,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 96.61898569570872
+    },
+    "B2-7B | plain-Qwen margin": {
+     "compiler": "B2-7B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 91.74252275682704,
+     "acc_v2": 91.54746423927178,
+     "v2_band": [
+      0.1723,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.74252275682704,
+     "v2_selective_acc": 93.76328844790929
+    },
+    "B2-7B | OWLv2 only": {
+     "compiler": "B2-7B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 90.0520156046814,
+     "acc_v2": 90.44213263979194,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.28738621586476,
+     "v2_selective_acc": 91.31054131054131
+    },
+    "B2-7B | A0 fused (GROUND lens)": {
+     "compiler": "B2-7B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 91.67750325097529,
+     "acc_v2": 91.74252275682704,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.13263979193758,
+     "v2_selective_acc": 93.6485532815808
+    },
+    "B2-7B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-7B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 92.06762028608583,
+     "acc_v2": 92.00260078023406,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.45773732119635,
+     "v2_selective_acc": 94.02250351617441
+    },
+    "B2-7B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-7B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 92.52275682704811,
+     "acc_v2": 91.8075422626788,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 90.89726918075422,
+     "v2_selective_acc": 94.56366237482118
+    },
+    "B2-32B | oracle labels": {
+     "compiler": "B2-32B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "B2-32B | plain-Qwen margin": {
+     "compiler": "B2-32B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.18855656697009,
+     "acc_v2": 95.05851755526658,
+     "v2_band": [
+      0.1723,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.32769830949285,
+     "v2_selective_acc": 96.7605633802817
+    },
+    "B2-32B | OWLv2 only": {
+     "compiler": "B2-32B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.04291287386216,
+     "acc_v2": 93.49804941482445,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.15734720416124,
+     "v2_selective_acc": 94.29386590584879
+    },
+    "B2-32B | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.12353706111834,
+     "acc_v2": 95.12353706111834,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.71781534460338,
+     "v2_selective_acc": 96.56381486676017
+    },
+    "B2-32B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.25357607282184,
+     "acc_v2": 95.51365409622888,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.23797139141743,
+     "v2_selective_acc": 97.00139470013947
+    },
+    "B2-32B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.83875162548765,
+     "acc_v2": 95.51365409622888,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.54746423927178,
+     "v2_selective_acc": 97.79829545454545
+    },
+    "B2-32B-CoT | oracle labels": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "B2-32B-CoT | plain-Qwen margin": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.18855656697009,
+     "acc_v2": 95.05851755526658,
+     "v2_band": [
+      0.1723,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.32769830949285,
+     "v2_selective_acc": 96.7605633802817
+    },
+    "B2-32B-CoT | OWLv2 only": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.04291287386216,
+     "acc_v2": 93.49804941482445,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.15734720416124,
+     "v2_selective_acc": 94.29386590584879
+    },
+    "B2-32B-CoT | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.12353706111834,
+     "acc_v2": 95.12353706111834,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.71781534460338,
+     "v2_selective_acc": 96.56381486676017
+    },
+    "B2-32B-CoT | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.25357607282184,
+     "acc_v2": 95.51365409622888,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.23797139141743,
+     "v2_selective_acc": 97.00139470013947
+    },
+    "B2-32B-CoT | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.83875162548765,
+     "acc_v2": 95.51365409622888,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.54746423927178,
+     "v2_selective_acc": 97.79829545454545
+    },
+    "CHiLS-name (32B, name only) | oracle labels": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 94.148244473342,
+     "acc_v2": 94.148244473342,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 94.148244473342
+    },
+    "CHiLS-name (32B, name only) | plain-Qwen margin": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 88.7516254876463,
+     "acc_v2": 89.9219765929779,
+     "v2_band": [
+      0.0825,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 88.03641092327699,
+     "v2_selective_acc": 94.23929098966026
+    },
+    "CHiLS-name (32B, name only) | OWLv2 only": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 88.62158647594278,
+     "acc_v2": 88.8816644993498,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.02730819245774,
+     "v2_selective_acc": 89.64285714285715
+    },
+    "CHiLS-name (32B, name only) | A0 fused (GROUND lens)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 91.15734720416124,
+     "acc_v2": 91.15734720416124,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.74252275682704,
+     "v2_selective_acc": 92.84195605953225
+    },
+    "CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 91.222366710013,
+     "acc_v2": 91.48244473342002,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.32769830949285,
+     "v2_selective_acc": 93.2394366197183
+    },
+    "CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 91.87256176853056,
+     "acc_v2": 91.28738621586476,
+     "v2_band": [
+      0.1026,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 90.89726918075422,
+     "v2_selective_acc": 93.63376251788269
+    }
+   },
+   "closed_form_checked_against_decide": true
+  },
+  "o1-misleading": {
+   "n_test": 3271,
+   "n_dev": 1640,
+   "cells": {
+    "exact reasoner | oracle labels": {
+     "compiler": "exact reasoner",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "exact reasoner | plain-Qwen margin": {
+     "compiler": "exact reasoner",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.9033934576582,
+     "acc_v2": 95.9033934576582,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.9645368388872,
+     "v2_selective_acc": 96.97355845810768
+    },
+    "exact reasoner | OWLv2 only": {
+     "compiler": "exact reasoner",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.64108835218588,
+     "acc_v2": 93.39651482726995,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.11739529195965,
+     "v2_selective_acc": 94.46564885496184
+    },
+    "exact reasoner | A0 fused (GROUND lens)": {
+     "compiler": "exact reasoner",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.99510852950168,
+     "acc_v2": 96.02568022011617,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.08682360134515,
+     "v2_selective_acc": 97.07286032453071
+    },
+    "exact reasoner | A4-plain (plain margin + OWLv2)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.2613879547539,
+     "acc_v2": 95.41424640782635,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.51482726994803,
+     "v2_selective_acc": 96.61070636680392
+    },
+    "exact reasoner | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.9339651482727,
+     "acc_v2": 95.5976765515133,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.33139712626108,
+     "v2_selective_acc": 96.85814027292923
+    },
+    "B2-7B | oracle labels": {
+     "compiler": "B2-7B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 86.21216753286457,
+     "acc_v2": 86.21216753286457,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 86.21216753286457
+    },
+    "B2-7B | plain-Qwen margin": {
+     "compiler": "B2-7B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 82.29899113420971,
+     "acc_v2": 83.4301436869459,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.94283093855091,
+     "v2_selective_acc": 83.72753074739829
+    },
+    "B2-7B | OWLv2 only": {
+     "compiler": "B2-7B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 82.11556099052277,
+     "acc_v2": 81.80984408437787,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.82054417609294,
+     "v2_selective_acc": 82.22292390274708
+    },
+    "B2-7B | A0 fused (GROUND lens)": {
+     "compiler": "B2-7B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 83.49128706817487,
+     "acc_v2": 83.4301436869459,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 97.06511770100886,
+     "v2_selective_acc": 83.77952755905513
+    },
+    "B2-7B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-7B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 83.49128706817487,
+     "acc_v2": 83.27728523387343,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 97.18740446346683,
+     "v2_selective_acc": 83.70556778861277
+    },
+    "B2-7B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-7B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 83.58300214001835,
+     "acc_v2": 83.46071537756038,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 97.00397431977989,
+     "v2_selective_acc": 83.92688307595336
+    },
+    "B2-32B | oracle labels": {
+     "compiler": "B2-32B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 88.19932742280649,
+     "acc_v2": 88.19932742280649,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 88.19932742280649
+    },
+    "B2-32B | plain-Qwen margin": {
+     "compiler": "B2-32B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 85.17273005197188,
+     "acc_v2": 85.0810149801284,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.33139712626108,
+     "v2_selective_acc": 85.65534750872739
+    },
+    "B2-32B | OWLv2 only": {
+     "compiler": "B2-32B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 83.49128706817487,
+     "acc_v2": 83.09385509018648,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.63711403240599,
+     "v2_selective_acc": 83.42296741537488
+    },
+    "B2-32B | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 85.26444512381535,
+     "acc_v2": 85.26444512381535,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.36196881687557,
+     "v2_selective_acc": 85.81852791878173
+    },
+    "B2-32B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 85.23387343320086,
+     "acc_v2": 84.80586976459799,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.9122592479364,
+     "v2_selective_acc": 85.45741324921136
+    },
+    "B2-32B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 85.4173035768878,
+     "acc_v2": 84.98929990828493,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.63711403240599,
+     "v2_selective_acc": 85.73236317621006
+    },
+    "B2-32B-CoT | oracle labels": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 99.26627942525221,
+     "acc_v2": 99.26627942525221,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 99.26627942525221
+    },
+    "B2-32B-CoT | plain-Qwen margin": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 95.32253133598289,
+     "acc_v2": 95.29195964536838,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.08682360134515,
+     "v2_selective_acc": 96.34107540566337
+    },
+    "B2-32B-CoT | OWLv2 only": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 93.213084683583,
+     "acc_v2": 92.96851115866708,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.23968205441761,
+     "v2_selective_acc": 93.96442185514613
+    },
+    "B2-32B-CoT | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 95.32253133598289,
+     "acc_v2": 95.41424640782635,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.23968205441761,
+     "v2_selective_acc": 96.41041931385006
+    },
+    "B2-32B-CoT | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 95.2308162641394,
+     "acc_v2": 94.86395597676551,
+     "v2_band": [
+      0.2858,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.6065423417915,
+     "v2_selective_acc": 96.04430379746836
+    },
+    "B2-32B-CoT | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 95.38367471721186,
+     "acc_v2": 95.04738612045246,
+     "v2_band": [
+      0.2923,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.45368388871904,
+     "v2_selective_acc": 96.25990491283677
+    },
+    "CHiLS-name (32B, name only) | oracle labels": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 61.23509630082543,
+     "acc_v2": 61.23509630082543,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 61.23509630082543
+    },
+    "CHiLS-name (32B, name only) | plain-Qwen margin": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 60.47080403546317,
+     "acc_v2": 60.13451543870376,
+     "v2_band": [
+      0.0096,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.52277590950779,
+     "v2_selective_acc": 59.810874704491724
+    },
+    "CHiLS-name (32B, name only) | OWLv2 only": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 60.28737389177622,
+     "acc_v2": 60.10394374808927,
+     "v2_band": [
+      0.0157,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 89.63619688168755,
+     "v2_selective_acc": 59.276944065484315
+    },
+    "CHiLS-name (32B, name only) | A0 fused (GROUND lens)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 60.501375726077654,
+     "acc_v2": 60.22623051054723,
+     "v2_band": [
+      0.0092,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.40048914704984,
+     "v2_selective_acc": 59.89178221170105
+    },
+    "CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 60.40966065423417,
+     "acc_v2": 60.28737389177622,
+     "v2_band": [
+      0.527,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 99.69428309385509,
+     "v2_selective_acc": 60.28825513646121
+    },
+    "CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 60.317945582390706,
+     "acc_v2": 60.317945582390706,
+     "v2_band": [
+      0.0077,
+      0.5
+     ],
+     "v2_u_policy": "NO",
+     "v2_coverage": 90.79792112503821,
+     "v2_selective_acc": 59.966329966329965
+    }
+   },
+   "closed_form_checked_against_decide": true
+  },
+  "o2-misleading": {
+   "n_test": 3106,
+   "n_dev": 1613,
+   "cells": {
+    "exact reasoner | oracle labels": {
+     "compiler": "exact reasoner",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 100.0,
+     "acc_v2": 100.0,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 100.0
+    },
+    "exact reasoner | plain-Qwen margin": {
+     "compiler": "exact reasoner",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 92.5949774629749,
+     "acc_v2": 93.4642627173213,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.49259497746297,
+     "v2_selective_acc": 94.94268374915711
+    },
+    "exact reasoner | OWLv2 only": {
+     "compiler": "exact reasoner",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 91.53251770766259,
+     "acc_v2": 90.7598197037991,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.36381197681905,
+     "v2_selective_acc": 92.16745442268738
+    },
+    "exact reasoner | A0 fused (GROUND lens)": {
+     "compiler": "exact reasoner",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 92.98132646490663,
+     "acc_v2": 93.30328396651642,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.23502897617514,
+     "v2_selective_acc": 94.99661933739013
+    },
+    "exact reasoner | A4-plain (plain margin + OWLv2)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 92.88473921442369,
+     "acc_v2": 92.20862846104313,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.1120412105602,
+     "v2_selective_acc": 96.15519049283468
+    },
+    "exact reasoner | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "exact reasoner",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 92.91693496458467,
+     "acc_v2": 92.33741146168705,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.17643271088217,
+     "v2_selective_acc": 96.08801955990221
+    },
+    "B2-7B | oracle labels": {
+     "compiler": "B2-7B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 82.1313586606568,
+     "acc_v2": 82.1313586606568,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 82.1313586606568
+    },
+    "B2-7B | plain-Qwen margin": {
+     "compiler": "B2-7B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 77.7527366387637,
+     "acc_v2": 78.23567289117837,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.45846748229235,
+     "v2_selective_acc": 78.80507343124165
+    },
+    "B2-7B | OWLv2 only": {
+     "compiler": "B2-7B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 77.30199613650997,
+     "acc_v2": 77.20540888602704,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.33354797166774,
+     "v2_selective_acc": 77.78156996587032
+    },
+    "B2-7B | A0 fused (GROUND lens)": {
+     "compiler": "B2-7B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 78.04249839021249,
+     "acc_v2": 77.46297488731487,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.04571796522859,
+     "v2_selective_acc": 79.48096885813149
+    },
+    "B2-7B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-7B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 77.65614938828075,
+     "acc_v2": 77.81712813908564,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.56084996780424,
+     "v2_selective_acc": 79.69717825189264
+    },
+    "B2-7B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-7B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 78.20347714101739,
+     "acc_v2": 77.8815196394076,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.39987121699936,
+     "v2_selective_acc": 79.69665632540503
+    },
+    "B2-32B | oracle labels": {
+     "compiler": "B2-32B",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 93.20669671603349,
+     "acc_v2": 93.20669671603349,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 93.20669671603349
+    },
+    "B2-32B | plain-Qwen margin": {
+     "compiler": "B2-32B",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 86.76754668383774,
+     "acc_v2": 86.70315518351578,
+     "v2_band": [
+      0.1723,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.95106245975532,
+     "v2_selective_acc": 89.77591036414566
+    },
+    "B2-32B | OWLv2 only": {
+     "compiler": "B2-32B",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 86.31680618158403,
+     "acc_v2": 86.18802318094012,
+     "v2_band": [
+      0.177,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 93.04571796522859,
+     "v2_selective_acc": 87.61245674740485
+    },
+    "B2-32B | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 87.34707018673535,
+     "acc_v2": 86.50998068254991,
+     "v2_band": [
+      0.166,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.30521571152607,
+     "v2_selective_acc": 89.60585978374608
+    },
+    "B2-32B | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 86.6709594333548,
+     "acc_v2": 86.79974243399872,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.62717321313588,
+     "v2_selective_acc": 89.85053875564824
+    },
+    "B2-32B | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 87.02511268512556,
+     "acc_v2": 86.8319381841597,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.75595621377978,
+     "v2_selective_acc": 89.76049982644915
+    },
+    "B2-32B-CoT | oracle labels": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 99.87121699935608,
+     "acc_v2": 99.87121699935608,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 99.87121699935608
+    },
+    "B2-32B-CoT | plain-Qwen margin": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 92.56278171281392,
+     "acc_v2": 93.39987121699936,
+     "v2_band": [
+      0.281,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.49259497746297,
+     "v2_selective_acc": 94.87525286581254
+    },
+    "B2-32B-CoT | OWLv2 only": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 91.62910495814552,
+     "acc_v2": 90.82421120412106,
+     "v2_band": [
+      0.2843,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.42820347714101,
+     "v2_selective_acc": 92.1727395411606
+    },
+    "B2-32B-CoT | A0 fused (GROUND lens)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 92.98132646490663,
+     "acc_v2": 93.27108821635544,
+     "v2_band": [
+      0.2736,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 95.26722472633612,
+     "v2_selective_acc": 94.93071983778304
+    },
+    "B2-32B-CoT | A4-plain (plain margin + OWLv2)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 92.88473921442369,
+     "acc_v2": 92.20862846104313,
+     "v2_band": [
+      0.1597,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.30521571152607,
+     "v2_selective_acc": 96.02371817230555
+    },
+    "B2-32B-CoT | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "B2-32B-CoT",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 92.91693496458467,
+     "acc_v2": 92.33741146168705,
+     "v2_band": [
+      0.1548,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 92.33741146168705,
+     "v2_selective_acc": 95.99023709902372
+    },
+    "CHiLS-name (32B, name only) | oracle labels": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "oracle labels",
+     "acc_v1_rule": 63.1680618158403,
+     "acc_v2": 63.1680618158403,
+     "v2_band": [
+      0.5,
+      0.6
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 100.0,
+     "v2_selective_acc": 63.1680618158403
+    },
+    "CHiLS-name (32B, name only) | plain-Qwen margin": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "plain-Qwen margin",
+     "acc_v1_rule": 62.58853831294269,
+     "acc_v2": 62.55634256278171,
+     "v2_band": [
+      0.0647,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 96.0399227301996,
+     "v2_selective_acc": 63.05732484076433
+    },
+    "CHiLS-name (32B, name only) | OWLv2 only": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "OWLv2 only",
+     "acc_v1_rule": 62.55634256278171,
+     "acc_v2": 62.52414681262073,
+     "v2_band": [
+      0.0339,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.07598197037991,
+     "v2_selective_acc": 63.10746064339493
+    },
+    "CHiLS-name (32B, name only) | A0 fused (GROUND lens)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A0 fused (GROUND lens)",
+     "acc_v1_rule": 62.58853831294269,
+     "acc_v2": 62.39536381197682,
+     "v2_band": [
+      0.0325,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.49452672247264,
+     "v2_selective_acc": 63.202725724020446
+    },
+    "CHiLS-name (32B, name only) | A4-plain (plain margin + OWLv2)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4-plain (plain margin + OWLv2)",
+     "acc_v1_rule": 62.58853831294269,
+     "acc_v2": 62.81390856406954,
+     "v2_band": [
+      0.0132,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 91.17836445589182,
+     "v2_selective_acc": 63.91242937853108
+    },
+    "CHiLS-name (32B, name only) | A4 (fused + OWLv2; V1 deployed)": {
+     "compiler": "CHiLS-name (32B, name only)",
+     "evidence": "A4 (fused + OWLv2; V1 deployed)",
+     "acc_v1_rule": 62.26658081133291,
+     "acc_v2": 62.39536381197682,
+     "v2_band": [
+      0.0228,
+      0.5
+     ],
+     "v2_u_policy": "YES",
+     "v2_coverage": 94.10817772054088,
+     "v2_selective_acc": 63.22271638727335
+    }
+   },
+   "closed_form_checked_against_decide": true
+  }
+ }
+}

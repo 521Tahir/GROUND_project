@@ -171,8 +171,10 @@ def test_certificates_sound_and_tamper_evident():                    # P11
             if cert["answer"] in ("YES", "NO") and cert["witness"]:
                 bad = copy.deepcopy(dec); w = cert["witness"][0]["leaf"]; bad[w] = {T: F, F: T, U: T}[bad[w]]
                 assert not verify(cert, C.T, V, bad)                  # tampered evidence is detected
-            T_bad = copy.deepcopy(C.T); T_bad["__new"] = {"rules": [{"type": "union", "of": ["l0"]}]}
-            assert not verify(cert, T_bad, V, dec)                    # wrong ontology version is detected
+            T_new = copy.deepcopy(C.T); T_new["__new"] = {"rules": [{"type": "union", "of": ["l0"]}]}
+            if cert["answer"] != "REJECTED": assert verify(cert, T_new, V, dec)   # V3: an edit outside the concept's dependency closure keeps it valid
+            T_bad = copy.deepcopy(C.T); T_bad[q] = dict(T_bad[q], note="edited")
+            assert not verify(cert, T_bad, V, dec)                    # a changed definition in the closure is detected
     assert all(v > 0 for k, v in n.items() if k != "REJECTED")
 
 def test_leaf_decision_band():
