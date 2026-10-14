@@ -56,6 +56,13 @@ zimg = zipfile.ZipFile(f"{D}/coco/val2014.zip")
 out_p = f"{OV}/partialmix_incontext" + ("_vl32b" if V32 else "") + ".jsonl"
 done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(out_p)} if os.path.exists(out_p) else set()
 qs = [dict(q, _split=sp) for sp in ("dev", "test") for q in (json.loads(l) for l in open(f"{OV}/{sp}_user_partialmix.jsonl"))]
+if V32:   # post-hoc VL-32B run: fixed stratified subsets (DEV 500 / TEST 800 by gold state); the 7B confirmatory path is unchanged
+    import random, collections
+    def _strat(xs, n, seed):
+        st = collections.defaultdict(list)
+        for x in xs: st[x["gold3"]].append(x)
+        return [x for k_, v_ in sorted(st.items()) for x in random.Random(f"{seed}|{k_}").sample(v_, min(len(v_), round(n * len(v_) / len(xs))))]
+    qs = _strat([q for q in qs if q["_split"] == "dev"], 500, "pmv32|dev") + _strat([q for q in qs if q["_split"] == "test"], 800, "pmv32|test")
 if os.environ.get("OC_SMOKE"): qs = qs[:6]; out_p = out_p.replace(".jsonl", "_smoke.jsonl"); done = set()   # smoke test: 6 DEV questions
 cur = None
 with open(out_p, "a") as fh:
