@@ -1,13 +1,13 @@
 """GROUND V3 POST-HOC baseline (internal review round 2): REASONING-ONLY WITH CHAIN-OF-THOUGHT.
 Qwen2.5-32B-Instruct (4-bit NF4) receives NO image, only GROUND-ONTO V3's own banded leaf decisions as text plus the COMPILED definition
 (Bool-V3: the reasoner's compiled formula over COCO classes, as in B1-c; PartialMix: the B1-c-open definitions, which already list members),
-and reasons step by step, ending with 'Final answer: yes|no' (Bool-V3) or 'Final answer: yes|no|unknown' (PartialMix). Greedy, 640 new tokens,
-batched generation (left padding). Fixed TEST subsets: 400 questions per benchmark, stratified by gold, seed strings 'reasoncot|<bench>'.
+and reasons step by step, ending with 'Final answer: yes|no' (Bool-V3) or 'Final answer: yes|no|unknown' (PartialMix). Greedy, 512 new tokens,
+batched generation (left padding). Fixed TEST subsets: 200 questions per benchmark (OC_N), stratified by gold, seed strings 'reasoncot|<bench>'.
 Output ontocontrol/v3/reason_32b_cot.jsonl (resumable)."""
 import json, os, re, sys, time, random, collections
 sys.path.insert(0, os.environ["GROUND_ROOT"])
 import torch
-W = os.environ["VNEXT_W"]; OV = f"{W}/ontocontrol/v3"; t0 = time.time(); MAXTOK = int(os.environ.get("OC_MAXTOK", 640)); BS = int(os.environ.get("OC_BS", 8))
+W = os.environ["VNEXT_W"]; OV = f"{W}/ontocontrol/v3"; t0 = time.time(); MAXTOK = int(os.environ.get("OC_MAXTOK", 512)); BS = int(os.environ.get("OC_BS", 16)); NSUB = int(os.environ.get("OC_N", 200))
 os.environ.setdefault("OC_ODIR", OV); os.environ.setdefault("OC_BOOL_SFX", "boolv3"); os.environ.setdefault("OC_BOOL_MODE", "none")
 HERE = os.path.dirname(os.path.abspath(__file__))
 bsrc = open(f"{HERE}/oc_bool_gpu.py").read(); NB = {"__file__": f"{HERE}/oc_bool_gpu.py"}; exec(bsrc[:bsrc.index('if MODE == "baselines"')], NB)
@@ -21,8 +21,8 @@ def strat(qs, n, key, seed):
     st = collections.defaultdict(list)
     for x in qs: st[key(x)].append(x)
     return [x for k_, v_ in sorted(st.items()) for x in random.Random(f"{seed}|{k_}").sample(v_, min(len(v_), round(n * len(v_) / len(qs))))]
-Q = [("partialmix", q) for q in strat([json.loads(l) for l in open(f"{OV}/test_user_partialmix.jsonl")], 400, lambda q: q["gold3"], "reasoncot|partialmix")] + \
-    [("boolv3", q) for q in strat([json.loads(l) for l in open(f"{OV}/test_user_boolv3.jsonl")], 400, lambda q: str(q["gold"]), "reasoncot|boolv3")]
+Q = [("partialmix", q) for q in strat([json.loads(l) for l in open(f"{OV}/test_user_partialmix.jsonl")], NSUB, lambda q: q["gold3"], "reasoncot|partialmix")] + \
+    [("boolv3", q) for q in strat([json.loads(l) for l in open(f"{OV}/test_user_boolv3.jsonl")], NSUB, lambda q: str(q["gold"]), "reasoncot|boolv3")]
 def prompt(b, q):
     if b == "partialmix":
         dfn, ask = NP["definition"](q["category"]); ask = ask.replace("Does this image", "Does the image")
@@ -51,7 +51,7 @@ with open(out_p, "a") as fh, torch.inference_mode():
         o = mdl.generate(**enc, max_new_tokens=MAXTOK, do_sample=False, pad_token_id=tok.eos_token_id)
         for (b, q), row in zip(batch, o[:, enc["input_ids"].shape[1]:]):
             txt = tok.decode(row, skip_special_tokens=True); ntok = int((row != tok.pad_token_id).sum())
-            fh.write(json.dumps({"bench": b, "image_id": q["image_id"], "category": q["category"], "answer": parse(txt, b == "partialmix"), "gen_tokens": ntok,
+            fh.write(json.dumps({"bench": b, "image_id": q["image_id"], "category": q["category"], "answer": parse(txt, b == "partialmix"), "gen_tokens": ntok, "max_tokens": MAXTOK,
                                  "text": txt, "seconds_batch": time.time() - t1}) + "\n")
         fh.flush(); print(f"{s + len(batch)}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
 print("DONE", time.time() - t0)
