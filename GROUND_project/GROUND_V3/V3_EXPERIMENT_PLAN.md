@@ -20,3 +20,15 @@ Each experiment lists its hypothesis, data, controls, acceptance criterion and s
 | E11 | Error taxonomy and ablations (exact vs Kleene, banded vs crisp, evidence sources) | Retail, Bool-V2 (post-review); PartialMix, Bool-V3 (after HV3) | — | categories reported separately | `v3_open_and_failures.py`, `v3_posthoc.py` | DONE (V3 TEST taxonomy + ablations post-hoc) |
 | E12 | Additional independent ontology source | real taxonomy history (E9) | — | evaluated domain and coverage stated | E9 | DONE (same publisher, real versions); another publisher NOT FOUND, see W5 |
 | E13 | Natural-language-to-ontology translation | — | — | — | — | NOT RUN (out of scope; stated as a limitation) |
+
+## Exploratory analyses added after the confirmatory run (two internal review rounds)
+| ID | Question | Script | Result file | Status |
+|---|---|---|---|---|
+| X1 | Probabilistic logic (WMC) on the same evidence | `v3_posthoc2.py` | `v3_posthoc2.json` | DONE — slightly more accurate than the band (reported as a loss) |
+| X2 | Information-gain and prior-uncertainty acquisition orders; proof-guided fallback rate | `v3_posthoc2.py` | `v3_posthoc2.json` | DONE — information gain better than proof-guided (reported) |
+| X3 | Reasoning-only baselines (our leaf decisions as text), 7B / 32B / 32B CoT | `oc_v3_reason.py`, `oc_v3_reason_cot.py`, `v3_posthoc3.py`, `v3_posthoc5.py` | `v3_posthoc3.json`, `v3_posthoc5.json` | DONE |
+| X4 | Qwen2.5-VL-32B in context on V3 subsets | `oc_bool_gpu.py`, `oc_v3_partial.py` (OC_VLM32) | `v3_posthoc3.json` | DONE |
+| X5 | Unrestricted band grid; determinacy + WMC hybrid | `v3_posthoc4.py` | `v3_posthoc4.json` | DONE |
+| X6 | Certificate tampering on V3 TEST (incl. UNKNOWN certificates) | `v3_posthoc4.py` | `v3_posthoc4.json` | DONE — all rejected |
+| X7 | Misleading real names on Bool-V3 | `v3_build_misleading.py`, `oc_bool_gpu.py`, `v3_posthoc5.py` | `v3_posthoc5.json` | DONE |
+| X8 | B2 compilers on PartialMix; non-Qwen MLLM | — | — | NOT RUN (limitation) |

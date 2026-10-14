@@ -8,7 +8,7 @@ Code: `GROUND_V3/code/ground_onto/`:
 - `certificate.py`
 - `verify_z3.py` (new)
 
-Tests: `GROUND_V3/code/tests/`, 35 passing. These are the 17 V2 tests, updated where V3 deliberately changes semantics, plus 18 new V3 tests in `test_v3_exact_and_certificates.py`. Failing randomised examples are written to `tests/failing_examples_v3.jsonl`. At the time of writing that file does not exist, because no failure occurred.
+Tests: `GROUND_V3/code/tests/`, 37 passing. These are the 17 V2 tests, updated where V3 deliberately changes semantics, plus 20 new V3 tests (two added after internal review: self-contained UNKNOWN certificates; verifier-side closure hash) in `test_v3_exact_and_certificates.py`. Failing randomised examples are written to `tests/failing_examples_v3.jsonl`. At the time of writing that file does not exist, because no failure occurred.
 
 Throughout: `f` is a leaf-level formula. `δ` maps leaves to {T, F, U}; missing (external) operands are always U. A *completion* replaces every U variable by T or F. Repeated occurrences of a name are one variable.
 
@@ -100,7 +100,8 @@ In V3 the implementation satisfies P7 for **every** formula; the V2 16-leaf rest
 **Theorem 4 (soundness).** Suppose the verifier accepts certificate `c` for concept `Q`, raw definitions `𝒯`, decision store `δ`, evidence store `s` and deployed band `b`. Then:
 1. `c` is bound to the current definitions of `Q`'s dependency closure: its closure hash equals `closure_hash(𝒯, Q)`;
 2. every certified leaf decision equals `δ`, carries the deployed band `b`, and follows from its recorded score, which equals `s`;
-3. its answer depends on the case:
+3. for UNKNOWN certificates, the certified `known` records equal the store's determined decisions of the formula (the certificate is self-contained), and the closure hash is recomputed by the verifier's own traversal;
+4. its answer depends on the case:
    - YES (NO): the witness decisions entail (refute) the formula re-derived from `𝒯`, checked by Z3;
    - UNKNOWN: under `δ` the formula is neither entailed nor refuted (Z3), and the two completions assign every undetermined variable, keep every determined one, and evaluate to true and false;
    - REJECTED: the raw definitions are outside the fragment, by an independent re-derivation covering all compiler rejection reasons.

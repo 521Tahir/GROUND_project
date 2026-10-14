@@ -20,12 +20,12 @@ if os.path.exists(f"{DONE_Q}/V3Rcot_b83203f4b5_s0.json"):
     pred = [{"yes": "YES", "no": "NO", "unknown": "UNKNOWN"}.get(R[("partialmix",) + K(q)]["answer"], "NONE") for q in tq]
     ref = np.array([pm_v3[i] == qt[i]["gold3"] for i in ti], float); c = np.array([a == q["gold3"] for a, q in zip(pred, tq)], float)
     OUT["PartialMix_reasoning_cot_32b"] = {**metrics(pred, tq), "n_test": len(tq), "unparsed": pred.count("NONE"), "v3_same_questions": 100 * float(ref.mean()),
-                                           "at_budget": sum(R[("partialmix",) + K(q)]["gen_tokens"] >= 640 for q in tq),
+                                           "at_budget": sum(R[("partialmix",) + K(q)]["gen_tokens"] >= R[("partialmix",) + K(q)].get("max_tokens", 640) for q in tq),
                                            "vs_v3": pboot(ref - c, [q["image_id"] for q in tq], [q["category"] for q in tq])}
     bi = [i for i, q in enumerate(bt) if ("boolv3",) + K(q) in R]
     pb = np.array([R[("boolv3",) + K(bt[i])]["answer"] == "yes" if R[("boolv3",) + K(bt[i])]["answer"] in ("yes", "no") else (not bt[i]["gold"]) for i in bi])
     g_ = gb[bi]; OUT["BoolV3_reasoning_cot_32b"] = {"n_test": len(bi), "acc": 100 * float(np.mean(pb == g_)), "unparsed": sum(R[("boolv3",) + K(bt[i])]["answer"] not in ("yes", "no") for i in bi),
-                                                     "at_budget": sum(R[("boolv3",) + K(bt[i])]["gen_tokens"] >= 640 for i in bi), "v3_same_questions": 100 * float(np.mean(pv3[bi] == g_)),
+                                                     "at_budget": sum(R[("boolv3",) + K(bt[i])]["gen_tokens"] >= R[("boolv3",) + K(bt[i])].get("max_tokens", 640) for i in bi), "v3_same_questions": 100 * float(np.mean(pv3[bi] == g_)),
                                                      "vs_v3": pboot((pv3[bi] == g_).astype(float) - (pb == g_).astype(float), [bt[i]["image_id"] for i in bi], [bt[i]["category"] for i in bi])}
 if os.path.exists(f"{DONE_Q}/V3Bmisl_b83203f4b5_s0.json"):
     MAP = json.load(open(f"{OV}/boolv3misl_name_map.json")); INV = {v: k for k, v in MAP.items()}

@@ -89,6 +89,21 @@ for k, v in P3.items():
             m = "acc3" if k.startswith("PartialMix") else "acc"
             row2(f"{k}-{kk}-{m}", f"{k} [{kk}] {m}", P3, [k, kk, m], "code/evaluation/v3_posthoc3.py", {"vl7b": "V3R7", "32b": "V3R32"}.get(k.split("_")[-1], "V3Bv32/V3Pv32"))
             row2(f"{k}-{kk}-delta", f"{k} [{kk}] V3 minus baseline", P3, [k, kk, "vs_v3", "delta"], "code/evaluation/v3_posthoc3.py")
+P4 = J(f"{T}/v3_posthoc4.json"); P5 = J(f"{T}/v3_posthoc5.json"); PH3 = "post-hoc round 3 (after second internal review; exploratory)"
+def row3(rid, desc, d, path, script, runs=""):
+    v = g(d, path); R.append({"id": rid, "description": desc, "value": json.dumps(v) if not isinstance(v, (int, float, str)) else v, "source": script.split("/")[-1].replace(".py", ".json"),
+                              "json_path": "/".join(map(str, path)), "script": script, "status": PH3, "gpu_runs": runs})
+for k, m in (("PartialMix_unrestricted_band", "acc3"), ("BoolV3_unrestricted_band", "acc"), ("PartialMix_hybrid", "acc3"), ("BoolV3_hybrid", "acc")):
+    row3(f"P4-{k}", f"{k} {m}", P4, [k, m], "code/evaluation/v3_posthoc4.py"); row3(f"P4-{k}-delta", f"{k} V3 minus variant", P4, [k, "vs_v3", "delta"], "code/evaluation/v3_posthoc4.py")
+for b in ("PartialMix", "Bool-V3"):
+    for m in ("verified", "decision_yesno_detected", "decision_unknown_detected", "score_detected", "ontology_detected"): row3(f"TAMP3-{b}-{m}", f"V3 TEST tamper {b}: {m}", P4, ["tamper_V3_TEST", b, m], "code/evaluation/v3_posthoc4.py")
+row3("COT-PM-acc3", "PartialMix reasoning-only 32B CoT three-state accuracy", P5, ["PartialMix_reasoning_cot_32b", "acc3"], "code/evaluation/v3_posthoc5.py", "V3Rcot")
+row3("COT-PM-v3", "PartialMix V3 on the same questions", P5, ["PartialMix_reasoning_cot_32b", "v3_same_questions"], "code/evaluation/v3_posthoc5.py", "V3Rcot")
+row3("COT-BV-acc", "Bool-V3 reasoning-only 32B CoT accuracy", P5, ["BoolV3_reasoning_cot_32b", "acc"], "code/evaluation/v3_posthoc5.py", "V3Rcot")
+row3("COT-BV-v3", "Bool-V3 V3 on the same questions", P5, ["BoolV3_reasoning_cot_32b", "v3_same_questions"], "code/evaluation/v3_posthoc5.py", "V3Rcot")
+for k in ("B0", "B1", "B1-c"):
+    for t in ("original", "misleading"): row3(f"MISL-{k}-{t}", f"Bool-V3 {k} accuracy, {t} names", P5, ["BoolV3_misleading", f"{k} {t}", "acc"], "code/evaluation/v3_posthoc5.py", "V3Bmisl" if t == "misleading" else "V3Bb")
+row3("MISL-V3-identical", "GROUND-ONTO V3 formulas identical after renaming", P5, ["BoolV3_misleading", "v3_formulas_identical_after_renaming"], "code/evaluation/v3_posthoc5.py")
 with open(V3 + "/V3_RESULTS_REGISTRY.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(R[0])); w.writeheader(); w.writerows(R)
 print(len(R), "rows;", sum(r["value"] in (None, "null") for r in R), "missing")

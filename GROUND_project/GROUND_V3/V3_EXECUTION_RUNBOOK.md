@@ -46,19 +46,27 @@ All commands are verified, not reconstructed: each GPU job's exact command is st
 | V3Bb | Bool-V3 B0/B1/B1-c, 7B | `OC_ODIR=ontocontrol/v3 OC_BOOL_SFX=boolv3 OC_BOOL_MODE=baselines; python scripts/vnext/oc_bool_gpu.py` |
 | V3Tb | Bool-V3 B2-32B-CoT formula compilation (2,400 tokens) | `… OC_BOOL_MODE=compile OC_COMPILER=Qwen/Qwen2.5-32B-Instruct OC_COT=1 OC_MAXTOK=2400` |
 | V3Db | Bool-V3 direct CoT 7B (800-question subset, 1,024 tokens) | `… OC_BOOL_MODE=direct OC_MAXTOK=1024` |
-| V3COSTsmoke / V3COST | full-pipeline cost (2 / 20 images) | `[OC_SMOKE=1]; python scripts/vnext/oc_v3_cost.py` |
+| V3COSTsmoke / V3COSTc | full-pipeline cost (2 / 20 images); V3COST (exclusive-card variant) was cancelled before start because a foreign 17.5 GB job sat on both cards | `[OC_SMOKE=1]; python scripts/vnext/oc_v3_cost.py` |
+| V3Rsmoke / V3R7 / V3R32 | post-hoc reasoning-only (leaf decisions as text), 7B text-only (all) / 32B (500 DEV + 800 TEST subsets) | `OC_REASONER=vl7b|32b; python scripts/vnext/oc_v3_reason.py` |
+| V3Bv32 / V3Pv32 | post-hoc Qwen2.5-VL-32B in context, Bool-V3 and PartialMix subsets | `OC_VLM32=1 ...; python scripts/vnext/oc_bool_gpu.py` / `oc_v3_partial.py` |
+| V3RcotSmoke / V3Rcot | post-hoc 32B chain-of-thought reasoning-only, compiled definitions, 200+200 TEST | `python scripts/vnext/oc_v3_reason_cot.py` |
+| V3Bmisl | post-hoc misleading-name Bool-V3, 7B B0/B1/B1-c | `OC_BOOL_SFX=boolv3misl OC_BOOL_MODE=baselines; python scripts/vnext/oc_bool_gpu.py` |
 
 ## CPU analyses (order)
 ```
 cd /home/tahirahmad/GROUND_project/GROUND_V3
-python -m pytest -q code/tests                          # 35 tests
+python -m pytest -q code/tests                          # 37 tests
 python code/evaluation/v3_exact_compat.py               # Phase 1.4
 python code/evaluation/v3_certificates.py               # Phase 2
 python code/evaluation/v3_acquisition.py                # Phase 3 (exploratory)
 python code/evaluation/v3_compiler_matched.py           # Phase 4
 python code/evaluation/v3_open_and_failures.py          # Phase 5.1 / 10 (post-review data)
 python code/evaluation/v3_real_versions.py              # Phase 6.2
-python code/evaluation/v3_heldout.py                    # confirmatory (after the V3 GPU jobs)
+python code/evaluation/v3_heldout.py                    # confirmatory (after the V3 GPU jobs; run once)
+python code/evaluation/v3_posthoc.py; python code/evaluation/v3_posthoc2.py   # exploratory
+python code/evaluation/v3_export_decisions.py; python code/evaluation/v3_build_misleading.py   # inputs for post-hoc GPU runs
+python code/evaluation/v3_posthoc3.py; python code/evaluation/v3_posthoc4.py; python code/evaluation/v3_posthoc5.py
+python code/evaluation/v3_results_registry.py; python code/evaluation/v3_stat_report.py
 python code/evaluation/v3_build_numbers.py && (cd paper && tectonic -X compile main.tex)
 python code/verify_v3_numbers.py
 ```

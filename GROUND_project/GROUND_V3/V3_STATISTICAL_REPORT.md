@@ -44,6 +44,28 @@ HV3-1 additionally required 100% agreement with the full-evidence answer: proof-
 - PartialMix_reasoning_only_vl7b [NO read as UNKNOWN]: 55.96; V3 minus baseline +38.50 [+26.70, +51.09].
 - PartialMix_reasoning_only_vl7b [three-way prompt]: 43.99; V3 minus baseline +50.46 [+35.79, +63.12].
 - BoolV3_reasoning_only_vl7b [m_bin] (n_test = 3196): 66.49 vs V3 90.33 on the same questions; difference +23.84 [+19.36, +28.81].
+- PartialMix_reasoning_only_32b [forced yes/no]: 59.55; V3 minus baseline +34.58 [+24.73, +46.62].
+- PartialMix_reasoning_only_32b [NO read as UNKNOWN]: 56.18; V3 minus baseline +37.95 [+25.75, +51.05].
+- PartialMix_reasoning_only_32b [three-way prompt]: 61.05; V3 minus baseline +33.08 [+21.03, +46.64].
+- BoolV3_reasoning_only_32b [m_bin] (n_test = 800): 66.62 vs V3 90.12 on the same questions; difference +23.50 [+16.21, +31.56].
+- PartialMix_vl32b_incontext [forced yes/no]: 63.42; V3 minus baseline +31.21 [+20.86, +44.17].
+- PartialMix_vl32b_incontext [NO read as UNKNOWN]: 55.68; V3 minus baseline +38.95 [+25.70, +53.06].
+- PartialMix_vl32b_incontext [three-way prompt]: 63.55; V3 minus baseline +31.09 [+20.73, +44.07].
+- BoolV3_vl32b_incontext [m_B0] (n_test = 799): 49.81 vs V3 90.99 on the same questions; difference +41.18 [+34.29, +47.97].
+- BoolV3_vl32b_incontext [m_B1_rules] (n_test = 799): 70.09 vs V3 90.99 on the same questions; difference +20.90 [+12.80, +29.35].
+- BoolV3_vl32b_incontext [m_B1_compiled] (n_test = 799): 76.60 vs V3 90.99 on the same questions; difference +14.39 [+6.38, +23.13].
+
+## Post-hoc round 3 (after the second internal review; exploratory)
+
+- PartialMix_unrestricted_band: 96.00; V3 minus variant -1.54 [-4.11, +0.77].
+- PartialMix_hybrid: 96.35; V3 minus variant -1.89 [-3.43, -0.65].
+- BoolV3_unrestricted_band: 89.08; V3 minus variant +1.25 [+0.48, +2.16].
+- BoolV3_hybrid: 91.36; V3 minus variant -1.03 [-2.26, +0.10].
+- Tampering on PartialMix TEST: n 2273, verified 2273, decision_yesno_applicable 1322, decision_yesno_detected 1322, score_applicable 2219, score_detected 2219, ontology_applicable 2273, ontology_detected 2273, decision_unknown_applicable 897, decision_unknown_detected 897.
+- Tampering on Bool-V3 TEST: n 3196, verified 3196, decision_yesno_applicable 2771, decision_yesno_detected 2771, score_applicable 3196, score_detected 3196, ontology_applicable 3196, ontology_detected 3196, decision_unknown_applicable 425, decision_unknown_detected 425.
+- PartialMix_reasoning_cot_32b (n = 199, unparsed 0, at budget 7): 71.86 vs V3 94.97; difference +23.12 [+11.50, +37.29].
+- BoolV3_reasoning_cot_32b (n = 200, unparsed 2, at budget 25): 80.50 vs V3 92.50; difference +12.00 [+0.51, +25.13].
+- Misleading names (Bool-V3 TEST): B0 original: 49.91; B0 misleading: 49.37; B1 original: 61.20; B1 misleading: 55.69; B1-c original: 70.74; B1-c misleading: 58.51; V3 formulas identical after renaming: True.
 
 ## Notes on interpretation
 - Seed variance is not applicable: every method is deterministic (greedy decoding, fixed calibrator); uncertainty comes from the sample of images and concepts, which the two-way bootstrap captures.

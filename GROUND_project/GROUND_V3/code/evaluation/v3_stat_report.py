@@ -47,6 +47,17 @@ if P2 or P3:
         else:
             for kk, r in v.items():
                 if isinstance(r, dict): L.append(f"- {k} [{kk}] (n_test = {v['n_test']}): {f(r['acc'])} vs V3 {f(v['v3_same_questions'])} on the same questions; difference {r['vs_v3']['delta']:+.2f} {ci(r['vs_v3']['ci95'])}.")
+P4 = json.load(open(f"{T}/v3_posthoc4.json")) if os.path.exists(f"{T}/v3_posthoc4.json") else {}
+P5 = json.load(open(f"{T}/v3_posthoc5.json")) if os.path.exists(f"{T}/v3_posthoc5.json") else {}
+if P4 or P5:
+    L += ["", "## Post-hoc round 3 (after the second internal review; exploratory)", ""]
+    for k in ("PartialMix_unrestricted_band", "PartialMix_hybrid", "BoolV3_unrestricted_band", "BoolV3_hybrid"):
+        if k in P4: r = P4[k]; L.append(f"- {k}: {f(r.get('acc3', r.get('acc')))}; V3 minus variant {r['vs_v3']['delta']:+.2f} {ci(r['vs_v3']['ci95'])}.")
+    for b, r in (P4.get("tamper_V3_TEST") or {}).items(): L.append(f"- Tampering on {b} TEST: " + ", ".join(f"{k} {v}" for k, v in r.items()) + ".")
+    for k in ("PartialMix_reasoning_cot_32b", "BoolV3_reasoning_cot_32b"):
+        if k in P5: r = P5[k]; L.append(f"- {k} (n = {r['n_test']}, unparsed {r['unparsed']}, at budget {r['at_budget']}): {f(r.get('acc3', r.get('acc')))} vs V3 {f(r['v3_same_questions'])}; difference {r['vs_v3']['delta']:+.2f} {ci(r['vs_v3']['ci95'])}.")
+    ml = P5.get("BoolV3_misleading") or {}
+    if ml: L.append("- Misleading names (Bool-V3 TEST): " + "; ".join(f"{k}: {f(ml[k]['acc'])}" for k in ("B0 original", "B0 misleading", "B1 original", "B1 misleading", "B1-c original", "B1-c misleading")) + f"; V3 formulas identical after renaming: {ml['v3_formulas_identical_after_renaming']}.")
 L += ["", "## Notes on interpretation", "- Seed variance is not applicable: every method is deterministic (greedy decoding, fixed calibrator); uncertainty comes from the sample of images and concepts, which the two-way bootstrap captures.",
       "- The concept-level resampling makes intervals wide when few concepts drive a difference (e.g. compiler comparisons); we report them rather than image-only intervals.",
       "- Analyses on the V2 fresh data (Retail, Bool-V2) are post-review because those TEST outputs were inspected during the V2 review; they are not part of any V3 confirmatory claim."]

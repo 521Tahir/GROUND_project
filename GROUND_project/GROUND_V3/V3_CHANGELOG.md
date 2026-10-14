@@ -23,5 +23,10 @@ V3Psmoke, V3L, V3W, V3P, V3Bb, V3Tb, V3Db, V3COSTsmoke, V3COSTc (V3COST cancelle
 ## Manuscript
 Rewritten from scratch as an 8-page ACL long paper (`GROUND_V3/paper/main.tex`, `FINAL_GROUND_V3.pdf`): prose organised by research question, new architecture figure, acquisition figure, PartialMix and Bool-V3 tables, proofs and extended results in a double-column appendix. All numbers are macros generated from result JSON.
 
+## After two internal independent reviews
+- Verifier: UNKNOWN certificates are self-contained (certified determined decisions must equal the store); verifier-side closure hash with its own traversal; docstring updated. +2 tests.
+- New exploratory baselines/analyses: WMC, information-gain acquisition, reasoning-only (7B, 32B, 32B CoT), VL-32B in context, unrestricted band, determinacy + WMC hybrid, tampering on V3 TEST, misleading real names (see `V3_EXPERIMENT_PLAN.md`, X1–X8).
+- Manuscript: claims narrowed (gains from symbolic evaluation; exactness/band/order give guarantees, not accuracy); losses to WMC and information gain reported in the abstract; nonce names and gold derivation disclosed; full-pipeline cost section; proofs for all statements in the appendix; related work extended (thorough semantics, OWA, WMC, DeepProbLog, Scallop, SBFE, VQA abstention).
+
 ## Tests
-35 passing (17 V2 tests updated for closure semantics + 18 new).
+37 passing (17 V2 tests updated for closure semantics + 20 new).
