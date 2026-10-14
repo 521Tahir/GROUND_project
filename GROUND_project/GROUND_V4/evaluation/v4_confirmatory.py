@@ -239,6 +239,13 @@ def main():
                            "fixed_ab": {"rho_hat": metrics3(w_hat_fx, gw), "rho_one": metrics3(w_one_fx, gw)}}
     gws = [q["gold3_world_strict"] for q in W_]
     OUT["partialmix_w"]["strict_gold"] = {"rho_hat": metrics3(w_hat, gws), "rho_one": metrics3(w_one, gws), "wmc_matched": metrics3(wm, gws)}
+    # residual-openness sensitivity (pre-registered rho in {0, 0.5 rho_hat, rho_hat, 2 rho_hat, 1}) on PartialMix-W against world gold, at the
+    # rho_hat operating point selected above and at the fixed point (1 - alpha, alpha)
+    OUT["rho_sensitivity"] = {}
+    for lab, mode in (("0", 0.0), ("0.5x", 0.5), ("1x", 1.0), ("2x", 2.0), ("one", "one")):
+        for pt, (aa, bb) in (("selected", (ah, bh)), ("fixed", (1 - ALPHA, ALPHA))):
+            pr = [r[0] for r in run_bench("partialmix_w", ctx=ctx, rho_mode=mode, a=aa, b_=bb)]
+            OUT["rho_sensitivity"][f"{lab}|{pt}"] = metrics3(pr, gw)
     OUT["wmc_info"] = WMC_INFO
     OUT["H4"] = {"rho_hat_vs_one_world_macro": pdiff_macro(wi, wc, [x == g for x, g in zip(w_hat, gw)], [x == g for x, g in zip(w_one, gw)], gw),
                  "rho_hat_vs_one_world_acc": pdiff(wi, wc, [x == g for x, g in zip(w_hat, gw)], [x == g for x, g in zip(w_one, gw)]),
@@ -447,12 +454,39 @@ def wmc_three(b, ctx, target_cov):
     WMC_INFO[b] = {"d": best[2], "coverage": best[3], "target": float(target_cov)}
     return best[1]
 WMC_INFO = {}
+def leafwise(b, p, decide, semantics="exact", split="test", only=None):
+    """answers from per-leaf decisions decide(prob) in {T, F, U} (external names undetermined), evaluated with eval3(semantics)."""
+    o = onto(b)["ontology"]; C = Compiler(tb(o), COCO); out = []
+    for q in (only if only is not None else qs(b, split)):
+        f = concept_formula(C, q["category"])
+        if f is None: out.append("REJECTED"); continue
+        dec = {v: decide(p(q["image_id"], v)) for v in _vars(f) if not v.startswith("?")}
+        out.append({T: "YES", F: "NO", U: "UNKNOWN"}[eval3(f, dec, semantics)])
+    return out
+def leafwise_crc_kleene(ctx):
+    """certified tier with plain strong-Kleene evaluation instead of the exact supervaluation (same CRC leaf decisions)."""
+    o = onto("partialmix_h")["ontology"]; C = Compiler(tb(o), COCO); out = []
+    for q in qs("partialmix_h", "test"):
+        f = concept_formula(C, q["category"])
+        if f is None: out.append("REJECTED"); continue
+        dec = {v: {"T": T, "F": F, "U": U}[leaf_decision(ctx["p"](q["image_id"], v), ctx["thr"][v])] for v in _vars(f) if not v.startswith("?")}
+        out.append({T: "YES", F: "NO", U: "UNKNOWN"}[eval3(f, dec, "kleene")])
+    return out
 def run_ablations(ctx, a, b_, T_):
     gold = [q["gold3"] for q in T_]; out = {}
+    # pre-registered ablations implemented after the lock and before any model output (V4_PROGRESS, 2026-10-14)
+    out["crisp_0.5"] = metrics3(leafwise("partialmix_h", ctx["p"], lambda x: T if x > 0.5 else F), gold)
+    qd = [q for q in qs("partialmix_h", "dev") if q["image_id"] in set(CALCONF)]; best = None
+    for t in [k / 100 for k in range(5, 50, 5)]:   # V3-style symmetric band [t, 1 - t] on calibrated probabilities, t selected on CAL-CONF
+        acc = np.mean([x == q["gold3"] for x, q in zip(leafwise("partialmix_h", ctx["p"], lambda x, t=t: T if x >= 1 - t else (F if x <= t else U), only=qd), qd)])
+        if best is None or acc > best[0] + 1e-12: best = (acc, t)
+    out["v3_band"] = metrics3(leafwise("partialmix_h", ctx["p"], lambda x, t=best[1]: T if x >= 1 - t else (F if x <= t else U)), gold); out["v3_band"]["band_t"] = best[1]
+    out["strong_kleene"] = metrics3(leafwise_crc_kleene(ctx), gold)
+    out["rho_one"] = metrics3([r[0] for r in run_bench("partialmix_h", ctx=ctx, rho_mode="one", a=a, b_=b_)], gold)
+    cov = np.mean([r[0] in ("YES", "NO") for r in run_bench("partialmix_h", ctx=ctx, a=a, b_=b_)])
+    out["wmc_matched"] = metrics3(wmc_three("partialmix_h", ctx, cov), gold)
     out["certified_only"] = metrics3([r[0] for r in run_bench("partialmix_h", ctx=ctx, a=a, b_=b_, tier="certified")], gold)
     out["frechet"] = metrics3([r[0] for r in run_bench("partialmix_h", ctx=ctx, a=a, b_=b_, frechet=True)], gold)
-    for r_ in (0.0, 0.5, 2.0):
-        out[f"rho_x{r_}"] = metrics3([r[0] for r in run_bench("partialmix_h", ctx=ctx, rho_mode=r_, a=a, b_=b_)], [q.get("gold3_world") for q in T_])
     for al in (0.01, 0.02, 0.1):
         c2 = dict(ctx, thr=crc_per_leaf(ctx["p"], al)); out[f"alpha_{al}"] = metrics3([r[0] for r in run_bench("partialmix_h", ctx=c2, a=a, b_=b_)], gold)
     for srcs in (("m7",), ("m7", "owl"), ("m7", "owl", "gdino"), ("q3",)):
