@@ -4,6 +4,7 @@ the item's definitions and question. Greedy; the model writes a short reason and
 Results are reported as a labelled VLM panel, never as human agreement.
   OC_PANEL = qwen32 (Qwen2.5-VL-32B-Instruct, vLLM TP=2) | internvl8 (InternVL2.5-8B, vLLM) | llama11 (Llama-3.2-11B-Vision-Instruct, HF)
 Output: ontocontrol/v4/outputs/panel_<model>.jsonl {item_id, answer, raw_tail}. Resumable."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
 import json, os, re, sys, time, zipfile
 from io import BytesIO
 from PIL import Image
@@ -31,13 +32,13 @@ if PANEL in ("qwen32", "internvl8"):
     from vllm import LLM, SamplingParams
     if PANEL == "qwen32":
         HF = "Qwen/Qwen2.5-VL-32B-Instruct"; from transformers import AutoProcessor; proc = AutoProcessor.from_pretrained(HF)
-        llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.90, seed=0, limit_mm_per_prompt={"image": 1})
+        llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True, limit_mm_per_prompt={"image": 1})
         def req(it):
             t = proc.apply_chat_template([{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text(it)}]}], tokenize=False, add_generation_prompt=True)
             return {"prompt": t, "multi_modal_data": {"image": load_img(it)}}
     else:
         HF = os.environ.get("OC_INTERNVL", "OpenGVLab/InternVL2_5-8B")
-        llm = LLM(model=HF, trust_remote_code=True, dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.90, seed=0, limit_mm_per_prompt={"image": 1})
+        llm = LLM(model=HF, trust_remote_code=True, dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True, limit_mm_per_prompt={"image": 1})
         tok = llm.get_tokenizer()
         def req(it):
             t = tok.apply_chat_template([{"role": "user", "content": "<image>\n" + text(it)}], tokenize=False, add_generation_prompt=True)

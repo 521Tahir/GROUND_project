@@ -10,6 +10,7 @@ definitions (v4_prompts.py, fixed before any baseline output). Generation with a
 Questions: PartialMix-H DEV CAL-CONF + TEST (and PartialMix-W with OC_BENCHES). Output: ontocontrol/v4/outputs/
 reason[_sc]_<model>_<prompt>[_oracle]__<bench>.jsonl with {image_id, category, split, samples: [...], answer (first sample), n_tokens}; raw
 text tails on Ceph (OC_RAW_DIR). Resumable."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
 import hashlib, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v4_prompts as VP
@@ -39,7 +40,7 @@ def parse(txt):
     m = FINAL.findall(txt); return m[-1].upper() if m else None
 from vllm import LLM, SamplingParams
 llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=MAXTOK + 3072,
-          gpu_memory_utilization=0.90, seed=0, enable_prefix_caching=True)
+          gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True, enable_prefix_caching=True)
 tok = llm.get_tokenizer()
 def chat_text(p):
     kw = {"enable_thinking": True} if MODEL == "qwen3_32b" else {}

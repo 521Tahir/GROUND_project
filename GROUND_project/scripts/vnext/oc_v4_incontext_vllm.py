@@ -6,6 +6,7 @@ DEV CAL-FIT demonstrations). Variants (OC_VARIANTS):
   cot       B1 + "Think step by step ..." + the final-answer line instruction, greedy, 2,048 tokens (PartialMix-H and Bool-V4 only)
 Answers parsed by the first word (direct) or the last 'Final answer: ...' line (cot); anything else -> UNPARSED (counted wrong).
 Output: ontocontrol/v4/outputs/vl32b_<variant>__<bench>.jsonl {image_id, category, split, answer, gen_tokens}. Resumable."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
 import hashlib, json, os, random, re, sys, time, zipfile
 from io import BytesIO
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,7 +53,7 @@ def parse_cot(t, binary):
 from vllm import LLM, SamplingParams
 from transformers import AutoProcessor
 HF = "Qwen/Qwen2.5-VL-32B-Instruct"; proc = AutoProcessor.from_pretrained(HF)
-llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.90, seed=0,
+llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True,
           limit_mm_per_prompt={"image": 1}, enable_prefix_caching=True)
 def req(img, text):
     t = proc.apply_chat_template([{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text}]}], tokenize=False, add_generation_prompt=True)

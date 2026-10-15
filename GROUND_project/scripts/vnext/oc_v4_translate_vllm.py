@@ -9,6 +9,7 @@ definitions of a scene concept (v4_prompts.definitions, as given to every in-con
            (advisory) checked by SAT against the definitions text; mirrors GROUND_V4/cegtr/cegtr.py:repair_loop
 Bool-V4 (all 72 scene concepts): full compilation to a formula over the 80 vocabulary items -> outputs/translate_<model>_<method>.json.
 Count-V4 / Attr-V4 (b2, b2cot): formula of the counting/attribute fragment over the defined categories -> outputs/fragtranslate_<model>_<method>__<bench>.json."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, "/home/tahirahmad/GROUND_project/GROUND_V4")
 import v4_prompts as VP
@@ -20,7 +21,7 @@ METHODS = os.environ.get("OC_METHODS", "b2,b2cot,logiclm,viper,cegtr").split(","
 COCO = json.load(open(f"{OV}/vocab.json"))["COCO"]; SMOKE = bool(os.environ.get("OC_SMOKE"))
 THINK = MODEL == "qwen3_32b"; COT_TOK = 8192 if THINK else 2048
 from vllm import LLM, SamplingParams
-llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=COT_TOK + 6144, gpu_memory_utilization=0.90, seed=0)
+llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=COT_TOK + 6144, gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True)
 tok = llm.get_tokenizer()
 def gen(convs, cot):
     texts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True, **({"enable_thinking": cot} if THINK else {})) for c in convs]
