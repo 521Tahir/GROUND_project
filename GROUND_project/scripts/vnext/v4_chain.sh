@@ -16,7 +16,7 @@ gpus_free() { while true; do
 sub() { bash scripts/vnext/submit89.sh "$1" 0 P0 "$2" "$3" >> $LOG 2>&1; log "SUBMIT $1"; }
 two() { gpus_free; sub "$1" "$VENV $2;" "$PYV scripts/vnext/$3"; wait_job "$1"; }
 log "chain start"
-wait_job V4J1hypo_r3
+two V4J1hypo_r4 "" oc_v4_hyponyms.py
 # hyponym probes (resumable evidence: only m7_hypo / owl_hypo are missing)
 gpus_free
 sub V4J2ev_mllm_hypo "$CEPH OC_V4_MODE=mllm;" "python scripts/vnext/oc_v4_evidence.py"
