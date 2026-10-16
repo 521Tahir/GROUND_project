@@ -13,12 +13,14 @@ wait_job() { while [ ! -f $Q/done/$1_$H.json ] && [ ! -f $Q/failed/$1_$H.json ];
 gpus_free() { while true; do
     busy=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '($1==8||$1==9) && $2>1000' | wc -l)
     [ -z "$(ls $Q/running $Q/pending 2>/dev/null | grep json)" ] && [ "$busy" = 0 ] && return; sleep 60; done; }
-sub() { bash scripts/vnext/submit89.sh "$1" 0 P0 "$2" "$3" >> $LOG 2>&1; log "SUBMIT $1"; }
-two() { gpus_free; sub "$1" "$VENV $2;" "$PYV scripts/vnext/$3"; wait_job "$1"; }
+isdone() { [ -f $Q/done/$1_$H.json ]; }
+sub() { if isdone "$1"; then log "SKIP (already done) $1"; return; fi
+        bash scripts/vnext/submit89.sh "$1" 0 P0 "$2" "$3" >> $LOG 2>&1; log "SUBMIT $1"; }
+two() { if isdone "$1"; then log "SKIP (already done) $1"; return; fi; gpus_free; sub "$1" "$VENV $2;" "$PYV scripts/vnext/$3"; wait_job "$1"; }
 log "chain start"
 two V4J1hypo_r4 "" oc_v4_hyponyms.py
 # hyponym probes (resumable evidence: only m7_hypo / owl_hypo are missing)
-gpus_free
+isdone V4J2ev_mllm_hypo && isdone V4J2ev_det_hypo || gpus_free
 sub V4J2ev_mllm_hypo "$CEPH OC_V4_MODE=mllm;" "python scripts/vnext/oc_v4_evidence.py"
 sub V4J2ev_det_hypo "$CEPH OC_V4_MODE=det;" "python scripts/vnext/oc_v4_evidence.py"
 wait_job V4J2ev_mllm_hypo; wait_job V4J2ev_det_hypo
