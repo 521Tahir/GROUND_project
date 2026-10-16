@@ -16,3 +16,6 @@ fi
 if ! tmux has-session -t v4chain 2>/dev/null && ! grep -q "chain end" $L; then
   cd $C && tmux new-session -d -s v4chain "bash scripts/vnext/v4_chain.sh"
 fi
+if ! tmux has-session -t v4cost 2>/dev/null; then
+  cd $C && tmux new-session -d -s v4cost "bash scripts/vnext/v4_cost_after_chain.sh"
+fi
