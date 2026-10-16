@@ -4,7 +4,7 @@ gold COCO labels (OC_EVID=oracle: the oracle-leaves upper bound), plus the share
 definitions (v4_prompts.py, fixed before any baseline output). Generation with a final-answer line; answers parsed by the last
 'Final answer: YES|NO|UNKNOWN' line (anything else -> UNPARSED, counted wrong).
   OC_MODEL   qwen3_32b (thinking) | r1_32b (DeepSeek-R1-Distill-Qwen-32B) | qwen25_32b (Qwen2.5-32B-Instruct, no thinking)
-  OC_PROMPT  corrected (open-world evidence statement) | original (earlier closed-world statement)
+  OC_PROMPT  corrected (open-world evidence statement) | original (earlier closed-world statement) | corrected_cot (exploratory: corrected + step-by-step instruction)
   OC_SC      number of samples (1 = greedy; >1 = self-consistency, temperature 0.6 / top-p 0.95, per-request seed = sample index)
   OC_MAXTOK  generation budget (default 6144; >= 4096 thinking tokens)
 Questions: PartialMix-H DEV CAL-CONF + TEST (and PartialMix-W with OC_BENCHES). Output: ontocontrol/v4/outputs/
@@ -27,14 +27,19 @@ DEC = json.load(open(f"{OV}/leaf_decisions_v4.json"))["decisions"] if EVID == "g
 def evidence(i):
     if EVID == "oracle": pres, unc = [c for c in COCO if c in set(LB["coco_labels"][str(i)])], []
     else: d = DEC[str(i)]; pres, unc = [c for c in COCO if d[c] == "T"], [c for c in COCO if d[c] == "U"]
-    return (VP.evidence_corrected if PROMPT == "corrected" else VP.evidence_original)(pres, unc, len(COCO))
+    return (VP.evidence_corrected if PROMPT in ("corrected", "corrected_cot") else VP.evidence_original)(pres, unc, len(COCO))
 def build(b, q):
     o = json.load(open(f"{OV}/ontology_{'partialmix_h' if b == 'partialmix_w' else b}.json")) if b not in ON else ON[b]; ON[b] = o
     names = o.get("names", {}); nm = q.get("name") or q["category"]
     _, defs = VP.definitions(o["ontology"], {**names, q["category"]: [nm]}, q["category"])
     ask = VP.question(o["ontology"], q["category"], nm).replace("Does this image", "Does the image")
-    return f"{VP.SEMANTICS}\n{VP.EXAMPLES}\n{evidence(q['image_id'])}\nDefinitions: {' '.join(defs)}\n{ask}\n{VP.ANSWER_3}"
+    return f"{VP.SEMANTICS}\n{VP.EXAMPLES}\n{evidence(q['image_id'])}\nDefinitions: {' '.join(defs)}\n{ask}\n{COT}{VP.ANSWER_3}"
 ON = {}
+# corrected_cot (exploratory, added 2026-10-16 after Qwen2.5-32B-Instruct answered in one line under the corrected prompt): the same
+# prompt plus an explicit step-by-step instruction, for models without a thinking mode. Its file tag "_corrected_cot__" is outside the
+# locked H1 glob ("_corrected__"), so it is a descriptive row only.
+COT = ("Think step by step: for each definition, decide from the visible objects whether it is satisfied, violated or left open, "
+       "then answer.\n") if PROMPT == "corrected_cot" else ""
 FINAL = re.compile(r"final answer\s*[:：]\s*\**\s*(yes|no|unknown)\b", re.I)
 def parse(txt):
     txt = txt.split("</think>")[-1] if "</think>" in txt else txt
