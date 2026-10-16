@@ -1,0 +1,4 @@
+Visual evidence for this image, over the <N> COCO object
+types: present: <PRESENT>; uncertain: <UNCERTAIN>; every
+other object type is absent. Use only this evidence and the
+definitions below; the image itself is not shown.

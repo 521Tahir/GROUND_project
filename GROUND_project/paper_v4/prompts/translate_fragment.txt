@@ -1,0 +1,13 @@
+Direct: <DEFINITIONS> Using only these definitions, write
+the condition under which the image shows “<NAME>” as a
+formula. Write the formula as JSON using only these forms:
+{"has": C} (at least one object of category C), {"count": C,
+"op": ">=" or "<=", "k": n}, {"has_attr": C, "attr": A} (at
+least one object of category C with attribute A),
+{"count_attr": C, "attr": A, "op": ">=" or "<=", "k": n},
+{"not": F}, {"and": [F, ...]}, {"or": [F, ...]}, where C is
+a category or vocabulary item named in the definitions.
+Answer with one line of the form 'ANSWER: <json>' and
+nothing else.
+CoT ending: Think step by step, then finish with one line of
+the form 'ANSWER: <json>'.

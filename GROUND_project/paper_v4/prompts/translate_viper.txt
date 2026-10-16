@@ -1,0 +1,9 @@
+<DEFINITIONS> Using only these definitions (they may differ
+from the usual meaning of the words), write a Python
+function `def shows(exists):` that returns True exactly when
+the image shows "<NAME>". `exists(name)` returns True if the
+image contains at least one object of the vocabulary item
+`name`. Use only `exists` with vocabulary items, `and`,
+`or`, `not`, `if`, `any`, `all` and literals. Vocabulary:
+<VOCABULARY>. Answer with the function inside one ```python
+code block.

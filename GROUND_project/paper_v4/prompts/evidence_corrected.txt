@@ -1,0 +1,5 @@
+Visual evidence for this image, over the <N> vocabulary
+object types: present: <PRESENT>; uncertain: <UNCERTAIN>;
+every other vocabulary object type is absent. Objects
+outside this vocabulary may be present. The image itself is
+not shown.

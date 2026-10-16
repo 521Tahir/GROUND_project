@@ -1,0 +1,16 @@
+% Figure: pre-registered comparisons as a forest plot. Data: generated/forest.csv (label,delta,lo,hi), written by
+% GROUND_V4/evaluation/v4_tables.py. Differences in percentage points with 95% two-way (image x concept) bootstrap intervals.
+\IfFileExists{generated/forest.csv}{%
+\pgfplotstableread[col sep=comma]{generated/forest.csv}\gvForest
+\pgfplotstablegetrowsof{\gvForest}\pgfmathtruncatemacro{\gvForestN}{\pgfplotsretval-1}%
+\ifnum\gvForestN<0 \gvMissing{forest.csv (empty)}\else
+\begin{tikzpicture}
+\begin{axis}[gvaxis, height=0.45\linewidth,
+    xlabel={difference (percentage points), 95\% CI},
+    ytick={0,...,\gvForestN}, yticklabels from table={\gvForest}{label}, y dir=reverse,
+    ymin=-0.6, ymax=\gvForestN+0.6, ymajorgrids=false,
+    extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, grid style={gvBlack, thin}}]
+  \addplot[gvours, only marks, error bars/.cd, x dir=both, x explicit, error mark options={rotate=90, mark size=2pt}]
+    table[x=delta, y expr=\coordindex, x error plus expr=\thisrow{hi}-\thisrow{delta}, x error minus expr=\thisrow{delta}-\thisrow{lo}] {\gvForest};
+\end{axis}
+\end{tikzpicture}\fi}{\gvMissing{forest.csv}}

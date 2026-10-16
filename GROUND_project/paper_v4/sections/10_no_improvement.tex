@@ -1,0 +1,17 @@
+\section{What Does Not Improve}\label{sec:noimprove}
+
+This section collects every result in which the method, or one of its components, does not improve on an alternative. It is part of the pre-registered report, not a selection.
+
+\paragraph{Structural limits of what the credal tier can change.} Two facts follow from the definitions and hold before any result is seen. (i) Under formal gold external names are free, so a determinate answer to a question whose formal gold is \UNK{} is scored wrong. The credal tier, and residual openness below $1$ in particular, makes such answers possible; on \bench{PartialMix-H} the credal tier can therefore gain accuracy only on questions whose formal gold is determinate but whose leaf evidence the certified tier left undetermined. This is why the residual-openness hypothesis H4 is tested on \bench{PartialMix-W} against world gold. (ii) With $\rho_X=1$, \cref{prop:refute} rules out every \NO{} for an open concept, whatever the evidence; on \bench{PartialMix-LVIS}, where external names have no world grounding and receive $\rho=1$, residual openness cannot matter.
+
+% TODO-RESULTS: one paragraph per item, each with its macro numbers and CI, citing the table or figure. Candidates (keep every one that
+% applies, add any other row where the system or a component does not win):
+%  - pre-registered hypotheses that are not supported (H1--H4), stated plainly;
+%  - baselines that are better on some metric of T1/T2 (accuracy, macro-recall, coverage, unjustified NO, cost in T7);
+%  - ablation rows of T4 that match or beat the deployed system (crisp threshold, band, WMC at matched coverage, Kleene, Frechet,
+%    certified-only, alpha values, evidence subsets, the Qwen3-VL-8B source, 2x2 tiling);
+%  - the fixed operating point (1 - alpha, alpha) vs the selected one;
+%  - wrong formulas that CEGTR's hard conditions cannot detect (Theorem cegtr (iii)) and advisory false flags;
+%  - workloads in T7 where the cached in-context baseline is cheaper;
+%  - name conditions in T9 under which the system's accuracy drops;
+%  - pre-registered baselines that were not run, with the reason.

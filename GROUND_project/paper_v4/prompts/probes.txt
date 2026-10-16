@@ -1,0 +1,6 @@
+Leaf probe (Qwen2.5-VL-7B, COCO and LVIS leaves, hyponyms):
+Is there a/an <LEAF> in the image? Answer yes or no.
+Attribute probe: Is there a/an <COLOUR> <LEAF> in the image?
+Answer yes or no.
+(The margin is the log-sum-exp of the first-token logits of
+the yes forms minus that of the no forms.)

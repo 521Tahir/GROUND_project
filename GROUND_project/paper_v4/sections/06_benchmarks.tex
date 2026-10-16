@@ -1,0 +1,43 @@
+\section{Benchmarks}\label{sec:benchmarks}
+
+\paragraph{Images and splits.} We use 900 COCO images \citep{lin2014coco} that have LVIS v1 validation annotations \citep{gupta2019lvis} and Visual Genome attribute annotations \citep{krishna2017vg}, contain at least two COCO classes, and are disjoint from every image used while the system was developed. A hash of the image identifier assigns 300 images to \dev{} and 600 to \test; a second hash splits \dev{} into \calfit{} (calibrator fitting; \VNCalfit{} images) and \calconf{} (conformal calibration and operating-point selection; \VNCalconf{} images). No threshold, prompt, template, $\rho$ or $(a,b)$ is chosen on \test. Questions are sampled per image: for the three-state benchmarks, up to two questions per gold state and image; for \bench{Bool-V4}, equal numbers of true and false questions per image. This stratification fixes the gold-state composition of each benchmark (\cref{tab:benchmarks}).
+
+\paragraph{Ontologies.} All ontologies have a natural-language form, which every baseline and translator receives, and a formal form.
+\begin{itemize}
+\item \textbf{Google Product Taxonomy} (2021 release; \citealp{googletaxonomy}), mapped to the vocabulary without any model by full-name match of product nodes to COCO names or LVIS synonyms (``person'' excluded). A node is open if and only if some product node in its subtree maps to no vocabulary class---the taxonomy's own unlisted kinds---and closed otherwise. We keep nodes at depth 2--4 with 1--12 members (COCO) or 2--30 members (LVIS); \VNGptConcepts{} COCO-mapped concepts remain, \VNGptOpen{} of them open.
+\item \textbf{Safety policy}: 26 workplace and home safety rules over 12 hazard categories, written for this study after public OSHA/ANSI-style hazard practice (examples: ``A scene shows unattended cooking if it contains an ignition source and no person''; ``Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here'').
+\item \textbf{Inventory policy}: 12 resale and inventory rules over 8 categories, with exclusions and additions.
+\end{itemize}
+Both policies were written by the authors of this study together with their formal versions, not by end users (\cref{sec:limitations}).
+
+\paragraph{\bench{PartialMix-H}} (three-state). Scene concepts from five templates over taxonomy concepts (P1 $X\wedge\neg Y$, P2 $X\vee Y$, P3 $X\wedge Y$, P4 $\neg X$, P5 $X\wedge\neg Y\wedge\neg Z$, with pairwise member-disjoint arguments, eight concepts per template), all safety and inventory rules, and object queries $\has(O)$. Gold is the formal gold over exhaustive COCO labels.
+
+\paragraph{\bench{PartialMix-W}} (three-state, world gold; the H4 benchmark). Questions on open taxonomy concepts, and on templates that use them, whose formal gold is \UNK{} because of an external name, stratified by world gold (\cref{sec:problem}). Here the evidence about unlisted kinds can matter: under formal gold these questions are \UNK{} by construction.
+
+\paragraph{\bench{PartialMix-LVIS}} (three-state, 1{,}203 leaves). The same construction over the taxonomy mapped to LVIS classes; leaf gold from the federated LVIS labels (positive $T$, verified negative $F$, otherwise $U$).
+
+\paragraph{\bench{Bool-V4}} (Boolean). Scene concepts over COCO classes and object categories without unlisted members (a WordNet-derived and a hand-written category set), eight per template, with templates T1--T3 on \dev{} and T4--T7, T9 and T10 held out for \test{} (for example, T6: $A\wedge\neg(B\wedge C)$; T9: a conjunction of four clauses $A_j\vee\neg B_j$). Concepts are kept only if their positive rate on \dev{} images lies between 0.10 and 0.60, and no formula repeats one used during development.
+
+\paragraph{\bench{Count-V4}} (three-state). Cardinality templates C1--C5 over policy categories and frequent COCO classes (for example, C4: $\cnt(A)\ge1\wedge\cnt(B)\le k$), $k\in\{1,2,3\}$. Gold counts are COCO instance counts; a crowd annotation turns a count into $[n,\infty)$, and open categories add a free count for unlisted members.
+
+\paragraph{\bench{Attr-V4}} (three-state). Colour templates A1--A4 (for example, A2: $\has(A\text{ with colour})\wedge\neg\has(B)$). Attribute gold comes from Visual Genome, with COCO authoritative for presence: true if some member instance carries the colour; false if no member instance exists, or if every COCO instance of every present member class is matched by a coloured Visual Genome object and none carries the colour; undetermined otherwise.
+
+\paragraph{Names.} Each scene concept is assigned by hash to a \emph{nonce} name, a \emph{neutral} real name (its own descriptive name) or a \emph{misleading} real name (the descriptive name of a different concept of the same ontology). Object queries use their real names. The name condition is recorded per question, so the lexical failure mode is measured on the primary benchmarks (T9).
+
+\paragraph{Gold verification.} The benchmark builder computes every gold label with its own evaluator, a direct recursion over the definitions that does not use the system's compiler. A second program recomputes every label from the annotations alone with the system's compiler and exact three-valued evaluator (propositional benchmarks) or the SMT fragment (counting and attributes). Any disagreement is a bug in one of the two and blocked the pre-registration; the final benchmarks have \VGoldMismatches{} disagreements. The benchmark files, ontologies, labels and vocabulary were then hashed and the hashes locked with the pre-registration (\cref{sec:setup}).
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Benchmark & gold & \dev & \test \\
+\midrule
+\bench{PartialMix-H} & formal, 3-state & \VBenchPmhDevN & \VBenchPmhTestN \\
+\bench{PartialMix-W} & world, 3-state & \VBenchPmwDevN & \VBenchPmwTestN \\
+\bench{PartialMix-LVIS} & formal, 3-state & \VBenchLvisDevN & \VBenchLvisTestN \\
+\bench{Bool-V4} & Boolean & \VBenchBoolDevN & \VBenchBoolTestN \\
+\bench{Count-V4} & integer, 3-state & \VBenchCountDevN & \VBenchCountTestN \\
+\bench{Attr-V4} & attribute, 3-state & \VBenchAttrDevN & \VBenchAttrTestN \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark sizes (questions). The gold-state composition per split is listed in \cref{app:tables}. The human-validation sample (600 \bench{PartialMix-H} and 300 \bench{Bool-V4} \test{} items) is drawn from these questions.}\label{tab:benchmarks}
+\end{table}

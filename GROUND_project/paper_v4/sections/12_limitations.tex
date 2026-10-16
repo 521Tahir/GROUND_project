@@ -1,0 +1,19 @@
+\section{Limitations}\label{sec:limitations}
+
+\paragraph{Residual perception error.} The reasoner is exact with respect to its evidence; it cannot correct a wrong leaf decision. Certified answers bound the probability of perception error through the leaf decisions, but a credal answer carries no such bound, and the intervals of hyponyms rest on a calibrator fitted on COCO leaves, because hyponyms have no labels.
+
+\paragraph{Independence in credal bounds.} $\Pmin$ and $\Pmax$ assume independence across variables. Co-occurring objects (forks and knives, cars and trucks) violate it. The Fr\'echet variant is valid under any dependence but is generally loose; we report it as an ablation and do not deploy it.
+
+\paragraph{Exchangeability in conformal guarantees.} \Cref{thm:crc,thm:answerbound} assume that calibration and test images are exchangeable, which our hash split provides and deployment on a different image distribution does not. The answer-level bound is a union bound and is loose for long formulas; it bounds the joint probability of a determinate and wrong answer, not the error rate among certified answers (\cref{cor:conditional}). Benchmark questions are sampled conditionally on their gold state, which lies outside the theorem's assumptions, so the benchmark check of the bound is empirical. Count and attribute intervals have pooled, not per-leaf, coverage.
+
+\paragraph{Residual openness.} $\rhohat_X$ is estimated from LVIS, so ``the world'' is LVIS's vocabulary; kinds that LVIS does not name are taken as absent, and the world gold of \bench{PartialMix-W} shares this assumption. Under the strict world gold, which does not, no external name of our open concepts can be refuted. Policy categories have no such estimate and keep $\rho_X=1$.
+
+\paragraph{No human annotators.} The human-validation protocol, interface and instructions are complete, but no human labels were collected. The three-family VLM panel is a stand-in whose agreement with the formal gold reflects the panel models' perception and instruction following as well as their reading of the definitions; it is never reported as human agreement.
+
+\paragraph{Authored ontologies.} The two policy ontologies were written by the authors of this study, in natural language and formal form together; they are not end-user ontologies, and a second-author check of the formal versions belongs to the human study. Only the taxonomy's open/closed status is independent of us.
+
+\paragraph{Models and translation.} Frontier API models were not available and are absent from every table. CEGTR's conditions are necessary, not sufficient: wrong structure that respects dependence and polarity goes undetected (\cref{thm:cegtr}), and the conditions are defined for Boolean formulas only.
+
+\paragraph{Compute and timing.} All experiments ran on one pair of GPUs on a shared machine. Wall-clock timings are therefore affected by other users' load; they are comparable within T7, where pipelines are interleaved per image, but not as absolute dedicated-hardware latencies.
+
+\paragraph{Scope of the fragment.} Relations between objects, spatial constraints, negation over attributes of specific instances, and cyclic or recursive definitions are outside the fragment and are \REJ.

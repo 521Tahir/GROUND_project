@@ -1,0 +1,11 @@
+<DEFINITIONS> Using only these definitions (they may differ
+from the usual meaning of the words), rewrite the statement
+"the image shows “<NAME>”" as a logical formula over the
+following vocabulary, where an item name means "the image
+contains at least one such object". Use only vocabulary
+items, & (and), | (or), ! (not) and parentheses. Vocabulary:
+<VOCABULARY>. Think step by step: expand every category
+defined in terms of other categories, apply every removal
+and addition, then check the formula against each definition
+once more. Finish with one line of the form 'ANSWER:
+<formula>'.

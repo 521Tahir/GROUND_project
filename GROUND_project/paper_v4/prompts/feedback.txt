@@ -1,0 +1,22 @@
+Logic-LM-style solver feedback: The solver could not execute
+your formula: it is not a formula over the vocabulary using
+only &, |, ! and parentheses. Fix it and answer again with
+one line of the form 'ANSWER: <formula>'.
+CEGTR parse failure: Your answer could not be parsed. Answer
+with one line 'ANSWER: <formula>' using only vocabulary
+items, &, |, ! and parentheses.
+CEGTR D1 (advisory): The definition mentions "<ITEM>", but
+your formula never depends on it. Revise it so that "<ITEM>"
+plays the role the definition gives it.
+CEGTR D2: Your formula depends on "<ITEM>", which the
+definition never mentions (for example with only <OBJECT 1>,
+<OBJECT 2> present). Remove it.
+CEGTR D3+: With only <OBJECT 1>, <OBJECT 2> present, adding
+a "<ITEM>" makes your formula false, but the definition only
+ever requires "<ITEM>" to be present. Fix the formula.
+CEGTR D3-: With only <OBJECT 1>, <OBJECT 2> present, adding
+a "<ITEM>" makes your formula true, but the definition only
+ever excludes "<ITEM>". Fix the formula.
+(At most three feedback sentences are concatenated per
+round; with an empty counterexample the scene reads 'no
+listed objects present'.)

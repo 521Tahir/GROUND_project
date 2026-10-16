@@ -1,0 +1,23 @@
+% Figure: residual-openness sensitivity on PartialMix-W TEST (world gold). Data: generated/rho_sensitivity.csv
+% (rho,point,acc,macro,coverage,unj); rho is coded 0, 0.5, 1, 2 (multiples of rho-hat) and 3 (rho = 1); point is "selected" or "fixed".
+\IfFileExists{generated/rho_sensitivity.csv}{%
+\pgfplotstableread[col sep=comma]{generated/rho_sensitivity.csv}\gvRho
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=12mm},
+    gvaxis, width=0.47\linewidth, height=0.36\linewidth,
+    xtick={0,0.5,1,2,3}, xticklabels={$0$,$\frac{1}{2}\rhohat$,$\rhohat$,$2\rhohat$,$1$}, xlabel={residual openness $\rho_X$},
+    xmin=-0.2, xmax=3.2]
+  \nextgroupplot[ylabel={\%}, title={macro-recall and accuracy}, legend to name=gvRhoLegend, legend columns=4]
+    \addplot[gvcredalline] table[x=rho, y=macro, discard if not={point}{selected}] {\gvRho}; \addlegendentry{macro-recall, selected $(a,b)$}
+    \addplot[gvcredalline, dashed] table[x=rho, y=macro, discard if not={point}{fixed}] {\gvRho}; \addlegendentry{macro-recall, $(1-\alpha,\alpha)$}
+    \addplot[gvours] table[x=rho, y=acc, discard if not={point}{selected}] {\gvRho}; \addlegendentry{accuracy, selected}
+    \addplot[gvours, dashed] table[x=rho, y=acc, discard if not={point}{fixed}] {\gvRho}; \addlegendentry{accuracy, $(1-\alpha,\alpha)$}
+  \nextgroupplot[title={coverage and unjustified \NO}]
+    \addplot[gvabl] table[x=rho, y=coverage, discard if not={point}{selected}] {\gvRho};
+    \addplot[gvabl, dashed] table[x=rho, y=coverage, discard if not={point}{fixed}] {\gvRho};
+    \addplot[gvbound, solid, mark=x] table[x=rho, y=unj, discard if not={point}{selected}] {\gvRho};
+    \addplot[gvbound, mark=x] table[x=rho, y=unj, discard if not={point}{fixed}] {\gvRho};
+\end{groupplot}
+\end{tikzpicture}\\[1mm]
+{\footnotesize\ref*{gvRhoLegend}\\ grey: coverage; red: unjustified-\NO{} rate; solid: selected $(a,b)$; dashed: $(1-\alpha,\alpha)$.}%
+}{\gvMissing{rho_sensitivity.csv}}

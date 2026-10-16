@@ -1,0 +1,21 @@
+% Figure 3: the CEGTR loop (schematic; no data). Single-column layout.
+\begin{tikzpicture}[node distance=6mm and 5mm,
+    every node/.append style={font=\scriptsize},
+    gvbox/.append style={font=\scriptsize, text width=2.15cm, minimum height=0.95cm}]
+  \node[gvdata] (text) {NL definition of the query concept};
+  \node[gvtrans, right=of text] (llm) {LLM translator (B2-CoT prompt)};
+  \node[gvtrans, right=of llm] (parse) {shared parser + compiler check};
+  \node[gvdata, below=of text] (cond) {necessary conditions from the text only (definitions, negation scope)};
+  \node[gvtrans, below=of llm] (fb) {counterexample $\to$ NL feedback (${\le}3$ per round)};
+  \node[gvcert, below=of parse] (sat) {SAT checks: D2, D3 hard; D1 advisory};
+  \node[gvout, below=9mm of sat] (out) {formula $g$ + translation certificate};
+  \draw[gvarrow] (text) -- (llm);
+  \draw[gvarrow] (llm) -- node[gvlabel, above]{$g$} (parse);
+  \draw[gvarrow] (parse) -- node[gvlabel, right]{parsed} (sat);
+  \draw[gvarrow] (sat) -- node[gvlabel, below]{violation} (fb);
+  \draw[gvarrow] (fb) -- node[gvlabel, left]{next round} (llm);
+  \draw[gvarrow] (text) -- (cond);
+  \draw[gvarrow] (cond.south) -- ++(0,-3mm) -| node[gvlabel, below, pos=0.25]{checked on all assignments} ($(sat.south)+(-5mm,0)$);
+  \draw[gvarrow] ($(sat.south)+(5mm,0)$) -- node[gvlabel, right, align=left]{no violation,\\or round 5} ($(out.north)+(5mm,0)$);
+  \draw[gvdash] (parse.north) -- ++(0,3mm) -| node[gvlabel, above, pos=0.25]{unparseable: parse feedback} (llm.north);
+\end{tikzpicture}

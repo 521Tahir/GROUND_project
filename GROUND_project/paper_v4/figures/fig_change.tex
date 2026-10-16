@@ -1,0 +1,18 @@
+% Figure: ontology-change timeline. Data: generated/change.csv (idx,version,added,removed,changed,stale,valid): one row per transition
+% (official taxonomy releases, then the policy edits), counts of concepts added / removed / with changed definitions, and certificates
+% rejected as stale / still valid after the change.
+\IfFileExists{generated/change.csv}{%
+\pgfplotstableread[col sep=comma]{generated/change.csv}\gvCh
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=9mm, x descriptions at=edge bottom},
+    gvaxis, width=\linewidth, height=0.4\linewidth, xtick=data, xticklabels from table={\gvCh}{version},
+    xticklabel style={rotate=60, anchor=east, font=\tiny}, ymin=0]
+  \nextgroupplot[ylabel={concepts}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=3}]
+    \addplot[gvours] table[x=idx, y=added] {\gvCh}; \addlegendentry{added}
+    \addplot[gvbase] table[x=idx, y=removed] {\gvCh}; \addlegendentry{removed}
+    \addplot[gvcredalline] table[x=idx, y=changed] {\gvCh}; \addlegendentry{changed}
+  \nextgroupplot[ylabel={certificates}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}]
+    \addplot[gvbound, solid, mark=x] table[x=idx, y=stale] {\gvCh}; \addlegendentry{stale, rejected}
+    \addplot[gvabl] table[x=idx, y=valid] {\gvCh}; \addlegendentry{unchanged, still valid}
+\end{groupplot}
+\end{tikzpicture}}{\gvMissing{change.csv}}

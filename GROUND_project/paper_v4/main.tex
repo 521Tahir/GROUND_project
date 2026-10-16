@@ -1,0 +1,121 @@
+% GROUND-V4 Claude -- main file. Build with build.sh (tectonic, as for the previous paper builds in this repository).
+% Every numeric result in this paper is a macro written by GROUND_V4/evaluation/v4_tables.py into generated/macros.tex.
+% Missing macros fall back to \TBD (macro_fallbacks.tex), so the skeleton compiles before any result exists.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,graphicx,xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{adjustbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepgfplotslibrary{groupplots}
+\usepackage{cleveref}
+\usepackage{newunicodechar}
+\newunicodechar{“}{\textquotedblleft}
+\newunicodechar{”}{\textquotedblright}
+\newunicodechar{—}{\textemdash}
+% property-test names: typewriter, breakable after underscores
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\testname}[1]{\nolinkurl{#1}}
+\setlist{nosep,leftmargin=*}
+
+% ---------------- theorem environments ----------------
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{example}{Example}{Examples}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}
+
+% ---------------- generated numbers ----------------
+\providecommand{\TBD}{\textbf{TBD}}
+\IfFileExists{generated/macros.tex}{\input{generated/macros.tex}}{}
+\input{macro_fallbacks.tex}
+% Registry URL of the public pre-registration: to be filled in by the authors after upload.
+\providecommand{\RegistryURL}{\textit{[registry URL to be inserted by the authors]}}
+\newcommand{\PreregCommit}{\texttt{3d4bd46}}
+% generated table: \GenTable{T1_main} inputs generated/T1_main.tex if it exists
+\newcommand{\GenTable}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\fbox{\parbox{0.9\linewidth}{\centering\TBD{}: \texttt{generated/\detokenize{#1}.tex} not yet generated}}}}
+
+% generated table scaled down (never up) to the given width: \GenTableFit{T1_main}{\textwidth}
+\newcommand{\GenTableFit}[2]{\begin{adjustbox}{max width=#2}\GenTable{#1}\end{adjustbox}}
+
+% design constants fixed by the pre-registration (not results); macros keep result sections free of typed numerals
+\newcommand{\CIlevel}{95\%}
+\newcommand{\TOSTlevel}{90\%}
+\newcommand{\alphadep}{0.05}
+
+% ---------------- notation ----------------
+\newcommand{\ours}{\textsc{GROUND-V4 Claude}}
+\newcommand{\oursshort}{\textsc{GROUND-V4}}
+\newcommand{\val}{\mathrm{val}}
+\newcommand{\Pmin}{\underline{P}}
+\newcommand{\Pmax}{\overline{P}}
+\newcommand{\leaves}{\mathrm{leaves}}
+\newcommand{\has}{\mathrm{has}}
+\newcommand{\cnt}{\mathrm{count}}
+\newcommand{\rhohat}{\hat\rho}
+\newcommand{\YES}{\textsc{yes}}
+\newcommand{\NO}{\textsc{no}}
+\newcommand{\UNK}{\textsc{unknown}}
+\newcommand{\REJ}{\textsc{rejected}}
+\newcommand{\ERR}{\textsc{error}}
+\newcommand{\calfit}{\textsc{cal-fit}}
+\newcommand{\calconf}{\textsc{cal-conf}}
+\newcommand{\dev}{\textsc{dev}}
+\newcommand{\test}{\textsc{test}}
+\newcommand{\bench}[1]{\textsc{#1}}
+
+\input{figures/style.tex}
+
+\title{GROUND-V4 Claude: Credal Supervaluation with Risk-Certified Answers\\under Open Ontologies}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\input{sections/01_abstract}
+\input{sections/02_introduction}
+\input{sections/03_problem}
+\input{sections/04_method}
+\input{sections/05_guarantees}
+\input{sections/06_benchmarks}
+\input{sections/07_setup}
+\input{sections/08_results}
+\input{sections/09_analysis}
+\input{sections/10_no_improvement}
+\input{sections/11_related}
+\input{sections/12_limitations}
+\input{sections/13_ethics_reproducibility}
+\bibliography{main}
+\appendix
+\input{sections/14_appendix}
+\end{document}

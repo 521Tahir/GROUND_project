@@ -1,0 +1,151 @@
+\section{Results}\label{sec:results}
+% ============================================================================================================
+% RESULT PROSE IS WRITTEN ONLY AFTER generated/ EXISTS. Every number must be a macro from generated/macros.tex.
+% Every comparison cites a table or figure and carries its CI. Negative results stay in this section and in Section 10.
+% ============================================================================================================
+
+Results are organised by research question. Unless stated otherwise, numbers are on \test, differences are in percentage points with \CIlevel{} two-way bootstrap intervals, and every operating point was fixed on \dev. \Cref{tab:hypotheses} summarises the pre-registered tests.
+
+\begin{table*}[!t]\centering\small
+\begin{tabular}{@{}lp{0.38\textwidth}lll@{}}
+\toprule
+& Pre-registered comparison & estimate [\CIlevel{} CI] & $p$ (one-sided) & Holm \\
+\midrule
+H1 & \oursshort{} $-$ best reasoning-only 32B, corrected prompt, SC$\times$5 (\VHOneAgainst), \bench{PartialMix-H}, accuracy & \VHOneDelta{} [\VHOneLo, \VHOneHi] & \VHOneP & \VHolmHOne \\
+H2 & certified error rate vs mean bound $|\leaves(f)|\alpha$, $\alpha=\alphadep$ & \VHTwoRealised{} vs \VHTwoBound{} (\VHTwoErr/\VHTwoN) & \VHTwoPBelow & \VHolmHTwo \\
+H3 & CEGTR vs B2-CoT (Qwen2.5-32B), exactly correct formulas & \VHThreeCegtrCorrect{} vs \VHThreeBTwoCotCorrect{} of \VHThreeN & \VHThreeP & \VHolmHThree \\
+   & \oursshort{} with CEGTR $-$ with reference formulas, \bench{Bool-V4}, TOST $\pm1$ & \VHThreeTostDelta{} [\VHThreeTostLo, \VHThreeTostHi]$_{90}$ & equivalent: \VHThreeTostEq & \\
+H4 & $\rhohat$ $-$ ($\rho=1$), \bench{PartialMix-W}, macro-recall & \VHFourMacroDelta{} [\VHFourMacroLo, \VHFourMacroHi] & \VHFourMacroP & \VHolmHFour \\
+   & WMC $-$ \oursshort{}, unjustified-\NO{} rate at matched coverage & \VHFourUnjDelta{} [\VHFourUnjLo, \VHFourUnjHi] & \VHFourUnjP & \\
+H5 & panel majority vs formal gold: $\kappa$ (determinate) / agreement on \UNK & \VHFivePanelKappaDet{} / \VHFivePanelAgreeUnk & descriptive & \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered hypotheses. H2 reports realised error and mean bound in percent with errors/certified answers; its $p$-value is the exact binomial test of ``below the bound''. H3's TOST interval is the \TOSTlevel{} two-way interval. H4's Holm entry uses the larger of its two $p$-values. H5 uses the VLM panel stand-in, not human annotators.}\label{tab:hypotheses}
+\end{table*}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ1: Does the semantics agree with readers of the definitions?}\label{sec:results:rq1}
+RQ1 asks whether the formal gold matches how readers interpret the definitions: agreement of the formal gold with the VLM panel (H5; \cref{tab:panel}) and the secondary H1 comparison against panel gold. The panel is a stand-in, not a human study (\cref{sec:problem}).
+% TODO-RESULTS: report H5 from T8 (panel models and panel majority): kappa on determinate items, agreement on UNKNOWN, per-state confusion,
+% pairwise kappa between panel models; state explicitly that these are VLM judgements, not human agreement. Point to Section 9 for the
+% disagreement-by-pattern analysis. Report the secondary H1 comparison against panel gold (T1 panel-gold column).
+
+\begin{table}[t]\centering\small
+\GenTableFit{T8_panel}{\linewidth}
+\caption{Agreement of the VLM panel (stand-in for human annotators) with the formal gold on the 900 validation items: confusion, Cohen's $\kappa$ on all and on determinate items, agreement on \UNK, and pairwise $\kappa$ between panel models.}\label{tab:panel}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ2: Three-state accuracy against strong baselines}\label{sec:results:rq2}
+RQ2 compares three-state accuracy, macro-recall, coverage and the unjustified-\NO{} rate of the system with every baseline on every benchmark (\cref{tab:main}), the reasoning-only controls (\cref{tab:reasoning}), the pre-registered H1 (\cref{tab:hypotheses,fig:forest}) and risk--coverage behaviour (\cref{fig:riskcov}).
+% TODO-RESULTS: T1 per benchmark (accuracy, macro-recall, coverage, unjustified-NO, with CIs from the posthoc analysis), T2 reasoning-only
+% controls (original vs corrected evidence statement; greedy vs SC x5; oracle-leaves upper bound). State H1's outcome from Table hypotheses
+% and Figure forest. Where a baseline is better on a metric, say so with its number and CI. Discuss risk-coverage curves (Figure riskcov).
+
+\begin{table*}[t]\centering\small
+\GenTableFit{T1_main}{\textwidth}
+\caption{Main results on all benchmarks (\test). Accuracy, macro-averaged recall, coverage and unjustified-\NO{} rate in percent; \CIlevel{} image-cluster bootstrap intervals in \cref{app:tables}. \bench{PartialMix-W} is scored against world gold, all other three-state benchmarks against formal gold; the panel-gold column covers the validation items. Methods whose outputs do not cover every \test{} question are marked incomplete and not scored.}\label{tab:main}
+\end{table*}
+
+\begin{table}[t]\centering\small
+\GenTableFit{T2_reasoning}{\linewidth}
+\caption{Reasoning-only controls on \bench{PartialMix-H} (formal gold): the system's leaf decisions as text with the original (closed-world) and the corrected (open-world) evidence statement, greedy and self-consistency ($\times$5), and the oracle-leaves upper bound.}\label{tab:reasoning}
+\end{table}
+
+\begin{figure}[t]\centering
+\input{figures/fig_forest}
+\caption{Pre-registered comparisons (H1, H4): differences in percentage points with \CIlevel{} two-way (image $\times$ concept) bootstrap intervals.}\label{fig:forest}
+\end{figure}
+
+\begin{figure}[t]\centering
+\input{figures/fig_riskcov}
+\caption{Risk--coverage curves on \bench{PartialMix-H} (formal gold): error among answered questions against coverage, for the system's operating points and for the baselines that admit a coverage parameter.}\label{fig:riskcov}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ3: Open vocabulary and residual openness}\label{sec:results:rq3}
+RQ3 tests whether evidence about unlisted kinds helps: H4 on \bench{PartialMix-W}, the residual-openness sensitivity (\cref{fig:rho}), the estimated $\rhohat_X$ (\cref{tab:rhohat}) and the 1{,}203-leaf \bench{PartialMix-LVIS}.
+% TODO-RESULTS: H4 (macro-recall rho-hat vs rho=1; unjustified-NO vs WMC at matched coverage) with CIs; accuracy as secondary; strict
+% world gold column; estimated rho-hat values with Wilson intervals (appendix table); sensitivity over {0, 0.5, 1, 2} x rho-hat and rho = 1 at
+% the selected and the fixed operating point (Figure rho). PartialMix-LVIS: how the UNKNOWN rate and accuracy change with 1,203 leaves.
+
+\begin{figure*}[t]\centering
+\input{figures/fig_rho}
+\caption{Residual-openness sensitivity on \bench{PartialMix-W} (world gold): macro-recall, accuracy, coverage and unjustified-\NO{} rate for $\rho_X\in\{0,\tfrac12\rhohat_X,\rhohat_X,2\rhohat_X,1\}$, at the operating point selected for $\rhohat$ (solid) and at $(1-\alpha,\alpha)$ (dashed).}\label{fig:rho}
+\end{figure*}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ4: Translators and CEGTR}\label{sec:results:rq4}
+RQ4 compares translators by exact formula correctness and by the accuracy their formulas reach with the system's evidence (\cref{tab:translators,fig:translators}), with H3 as the confirmatory test.
+% TODO-RESULTS: T3 (exactly correct formulas, parsed outputs, mean rounds, generated tokens, accuracy with the system's evidence at the
+% controlled operating point) for B2 / B2-CoT / Logic-LM-style / ViperGPT-style / CEGTR, both models; H3 McNemar and TOST; per-template
+% accuracy (Figure translators); how many wrong formulas the hard conditions detect and how many only the advisory condition flags; descriptive
+% Count-V4 / Attr-V4 fragment translation.
+
+\begin{table*}[t]\centering\small
+\GenTableFit{T3_translators}{\textwidth}
+\caption{Translators on \bench{Bool-V4} (all scene concepts): formulas exactly equivalent to the reference, parseable outputs, mean repair rounds, generated tokens, and \test{} accuracy of the system with each translator's formulas. Count/attribute fragment translation (descriptive) in the lower block.}\label{tab:translators}
+\end{table*}
+
+\begin{figure}[t]\centering
+\input{figures/fig_translators}
+\caption{Per-template \bench{Bool-V4} \test{} accuracy of the system with each translator's formulas (held-out templates).}\label{fig:translators}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ5: Risk certification}\label{sec:results:rq5}
+RQ5 checks the answer-level bound against realised errors (H2; \cref{tab:certificates,fig:conformal}), reporting both the error rate among certified answers and the joint rate that \cref{thm:answerbound} bounds.
+% TODO-RESULTS: H2 (conditional rate vs mean bound; both one-sided binomial tests), the joint rate (wrong certified answers / all questions:
+% \VHTwoJointRealised) against the mean bound over all questions (\VHTwoJointBound), per-alpha bound vs realised (Figure conformal, T5),
+% bound under independence, witness sizes, producer and verifier time per certificate. Tamper detection is one line: it holds by construction.
+% Recall that the benchmarks' question sampling lies outside Theorem answerbound's assumptions (Section 5).
+
+\begin{table}[t]\centering\small
+\GenTableFit{T5_certificates}{\linewidth}
+\caption{Risk-certified answers on \bench{PartialMix-H} (formal gold) per $\alpha$: certified determinate answers, realised error, mean bound $|\leaves(f)|\alpha$ and its independence variant, witness sizes, producer and verifier time. The tamper line records whether each manipulation is rejected.}\label{tab:certificates}
+\end{table}
+
+\begin{figure}[t]\centering
+\input{figures/fig_conformal}
+\caption{Answer-level bound (\cref{thm:answerbound}; dashed: union bound, dotted: under independence) and realised error of certified determinate answers against the leaf risk level $\alpha$, \bench{PartialMix-H}, formal gold.}\label{fig:conformal}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ6: Ablations}\label{sec:results:rq6}
+RQ6 removes or replaces one component at a time (\cref{tab:ablations}).
+% TODO-RESULTS: T4 rows vs the deployed system with CIs: crisp 0.5, symmetric band, strong Kleene, certified only, rho = 1, Frechet, alpha sweep,
+% evidence-source subsets (incl. Qwen3-VL-8B), tiling. Rows that are better than the deployed system on some metric are named here and in
+% Section 10.
+
+\begin{table}[t]\centering\small
+\GenTableFit{T4_ablations}{\linewidth}
+\caption{Ablations on \bench{PartialMix-H} (\test, formal gold), each at the deployed operating point unless its own rule selects one.}\label{tab:ablations}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------------------
+\subsection{RQ7: Ontology change and cost}\label{sec:results:rq7}
+RQ7 measures what ontology edits cost and invalidate (\cref{tab:change,fig:change}) and the per-image cost of the system against the cached in-context baseline (\cref{tab:cost}); the name-condition breakdown is in \cref{tab:renaming}.
+% TODO-RESULTS: T6 / Figure change: per taxonomy release and policy edit, concepts added/removed/changed, incremental = full recompilation,
+% answers changed, new leaf queries, stale certificates rejected, unchanged certificates still valid. T7: equal-caching cost on >= 100
+% images, p50/p95 per workload, with and without detectors; state plainly where the cached in-context baseline is cheaper.
+
+\begin{table}[t]\centering\small
+\GenTableFit{T6_change}{\linewidth}
+\caption{Ontology change: official taxonomy releases and policy edits applied to \bench{PartialMix-H} on 100 \test{} images.}\label{tab:change}
+\end{table}
+
+\begin{figure}[t]\centering
+\input{figures/fig_change}
+\caption{Ontology-change timeline: concepts added, removed and redefined per transition (top); certificates rejected as stale and unchanged certificates that remain valid (bottom).}\label{fig:change}
+\end{figure}
+
+\begin{table*}[t]\centering\small
+\GenTableFit{T7_cost}{\textwidth}
+\caption{Cost per image with equal caching (one cached image prefix for every pipeline), 100 \test{} images, p50/p95 wall clock for four workloads, with and without detectors. Measured on a shared machine.}\label{tab:cost}
+\end{table*}
+
+\begin{table*}[t]\centering\small
+\GenTableFit{T9_renaming}{\textwidth}
+\caption{Accuracy by name condition (nonce, neutral, misleading, real) on \bench{PartialMix-H}, \bench{PartialMix-W} and \bench{Bool-V4}, all complete methods, with \CIlevel{} image-cluster bootstrap intervals.}\label{tab:renaming}
+\end{table*}
+% TODO-RESULTS: discuss T9 under RQ2 (lexical failure mode on the primary benchmarks): whether misleading names change any method's accuracy.

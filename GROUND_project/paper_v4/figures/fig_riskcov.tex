@@ -1,0 +1,12 @@
+% Figure: risk-coverage curves on PartialMix-H TEST (formal gold). Data: generated/riskcov.csv (method,coverage,risk), one row per
+% operating point, rows of a method ordered by coverage. Methods plotted: \gvRiskCovMethods (redefinable in generated/macros.tex).
+\providecommand{\gvRiskCovMethods}{GROUND-V4,WMC,Confidence}
+\IfFileExists{generated/riskcov.csv}{%
+\pgfplotstableread[col sep=comma]{generated/riskcov.csv}\gvRC
+\begin{tikzpicture}
+\begin{axis}[gvaxis, gvcycle, height=0.6\linewidth, xlabel={coverage (\%)}, ylabel={risk: error among answered (\%)},
+    legend pos=north west, ymin=0, xmin=0, xmax=100]
+  \expandafter\pgfplotsinvokeforeach\expandafter{\gvRiskCovMethods}{%
+    \gvIfPresent{\gvRC}{method}{##1}{\addplot+[discard if not={method}{##1}, mark size=1.2pt] table[x=coverage, y=risk] {\gvRC}; \addlegendentry{##1}}}
+\end{axis}
+\end{tikzpicture}}{\gvMissing{riskcov.csv}}

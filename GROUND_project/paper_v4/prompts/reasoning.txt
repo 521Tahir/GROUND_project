@@ -1,0 +1,28 @@
+How to answer. Use only the definitions given in this task,
+even if they differ from the usual meaning of the words.
+Answer YES if the definitions together with what is visible
+make the statement true no matter what any unlisted or
+unseen kind might be. Answer NO if they make it false no
+matter what. Answer UNKNOWN if the answer depends on
+something the definitions leave open, for example whether
+some kind of thing that a category includes but does not
+list is present.
+Worked example 1. Definitions: "Decor" includes clocks and
+vases, and also other kinds of decor that are not listed.
+Visible: a clock. Question: is there Decor? Answer: YES (the
+clock is listed decor).
+Worked example 2. Definitions: "Electronics" consists
+exactly of cell phones, keyboards, laptops and remotes.
+Visible: a dog and a chair. Question: is there Electronics?
+Answer: NO (none of the listed kinds is present and the
+category is closed).
+Worked example 3. Definitions: "Decor" includes clocks and
+vases, and also other kinds of decor that are not listed.
+Visible: a dog and a chair, no clock and no vase. Question:
+is there Decor? Answer: UNKNOWN (an unlisted kind of decor
+could be present; the definitions do not let us decide).
+<EVIDENCE STATEMENT (corrected or original)>
+Definitions: <DEFINITIONS>
+Does the image show "<NAME>"?
+Finish with exactly one line: 'Final answer: YES', 'Final
+answer: NO' or 'Final answer: UNKNOWN'.

@@ -1,0 +1,34 @@
+\section{Analysis}\label{sec:analysis}
+
+\paragraph{Error taxonomy.} Every wrong answer of every method is assigned to exactly one of four classes, in this order of precedence.
+\begin{itemize}
+\item \textbf{Translation}: the method's formula is not equivalent to the reference formula (translators and CEGTR only).
+\item \textbf{Perception}: the method's leaf evidence contradicts the annotations on a leaf of the question's formula---for the system, some certified leaf decision is false-determinate, or some credal leaf interval lies entirely on the wrong side of $\tfrac12$; for reasoning-only baselines, the leaf decisions they receive are wrong on a leaf of the formula.
+\item \textbf{Determinacy}: the evidence on the formula's leaves is correct or undetermined, but the answer's determinacy differs from the gold's---a determinate answer where the gold is \UNK, or \UNK{} where the gold is determinate.
+\item \textbf{Interpretation}: none of the above; the method misreads the definitions (for in-context and reasoning-only baselines, this includes errors that persist with oracle leaves).
+\end{itemize}
+For in-context MLLMs, which expose no leaf evidence, perception and interpretation cannot be separated; their errors are split only into determinacy errors and other errors.
+
+\begin{table}[t]\centering\small
+\GenTableFit{TA_error_taxonomy}{\linewidth}
+\caption{Error taxonomy per method on \bench{PartialMix-H} \test{} (formal gold): share of errors in each class.}\label{tab:errors}
+\end{table}
+% TODO-RESULTS: describe which class dominates for each method family, with numbers from TA_error_taxonomy only.
+
+\paragraph{Where the panel and the semantics disagree.} % TODO-RESULTS: from T8 disagreement_by_pattern (template family x formal state):
+% which patterns carry the disagreements (e.g. UNKNOWN items read as NO, misleading names), with counts; whether the disagreement is a
+% property of the semantics (a reading people do not share) or of the panel models (perception or instruction following). Do not present
+% panel behaviour as human behaviour.
+The formal gold reads ``other kinds not listed'' as a genuine open possibility. A reader who assumes that the unlisted kinds are absent when nothing suggests them reproduces the closed-world reading, and disagreements concentrated on formally \UNK{} items whose listed members are absent would indicate this. We report the disagreement by item pattern and formal state for each panel model and for the panel majority.
+
+\paragraph{Failure cases.} % TODO-RESULTS: choose failure cases ONLY by a rule fixed before looking (e.g. the first k TEST errors of the
+% system in each error class, by question id). Place the images in figures/cases/ (case1.jpg, ...), and give for each the formula, the leaf
+% decisions or intervals, the answer, the gold and the class. TikZ overlays mark the relevant boxes.
+\begin{figure*}[t]\centering
+\IfFileExists{figures/cases/case1.jpg}{%
+\begin{tikzpicture}
+  \node[anchor=south west, inner sep=0] (im) at (0,0) {\includegraphics[width=0.3\textwidth]{figures/cases/case1.jpg}};
+  % overlays are added once the case is selected: \draw[gvBound, thick] ($(im.south west)!0.2!(im.south east)$) rectangle ...;
+\end{tikzpicture}}{\gvMissing{figures/cases (failure cases not yet selected)}}
+\caption{Failure cases of the system, one per error class, selected by a fixed rule (first \test{} error of each class by question identifier). Boxes mark the objects that determine the answer.}\label{fig:cases}
+\end{figure*}

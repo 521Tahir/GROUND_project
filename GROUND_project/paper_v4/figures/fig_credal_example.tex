@@ -1,0 +1,35 @@
+% Figure 2: ILLUSTRATIVE credal interval propagation (pedagogical intervals, not measured values).
+% Arithmetic checked with GROUND_V4/credal/credal.py (credal_bounds, external_interval).
+% Formula f = (clock OR vase OR m_Decor) AND NOT dog;  m_Decor expanded into hyponyms {picture frame, candle}.
+\begin{tikzpicture}[
+    op/.style={circle, draw=gvBlack, fill=white, inner sep=1pt, minimum size=6mm, font=\footnotesize},
+    lf/.style={gvbox, minimum height=0.55cm, inner sep=2pt},
+    iv/.style={font=\scriptsize, align=center, inner sep=1pt}]
+  \node[op] (and) at (0,0) {$\wedge$};
+  \node[op] (or) at (-1.9,-1.1) {$\vee$};
+  \node[op] (not) at (3.1,-1.1) {$\neg$};
+  \node[lf, fill=gvEvidence!20] (clock) at (-3.2,-2.3) {clock};
+  \node[lf, fill=gvEvidence!20] (vase) at (-1.9,-2.3) {vase};
+  \node[lf, fill=gvCredal!15] (m) at (-0.5,-2.3) {$m_{\text{Decor}}$};
+  \node[lf, fill=gvEvidence!20] (dog) at (3.1,-2.3) {dog};
+  \node[lf, fill=gvEvidence!10, font=\scriptsize] (h1) at (-1.35,-3.55) {picture frame};
+  \node[lf, fill=gvEvidence!10, font=\scriptsize] (h2) at (0.35,-3.55) {candle};
+  \draw (and) -- (or); \draw (and) -- (not); \draw (or) -- (clock); \draw (or) -- (vase); \draw (or) -- (m); \draw (not) -- (dog);
+  \draw[gvdash] (h1) -- (m); \draw[gvdash] (h2) -- (m);
+  % leaf intervals (Venn--Abers style)
+  \node[iv, below=0.5mm of clock] {$[.01,.03]$};
+  \node[iv, below=0.5mm of vase] {$[.00,.02]$};
+  \node[iv, below=0.5mm of dog] {$[.02,.05]$};
+  \node[iv, below=0.5mm of h1] {$[.00,.02]$};
+  \node[iv, below=0.5mm of h2] {$[.00,.01]$};
+  % external interval
+  \node[iv, right=1mm of m, text=gvCredal, anchor=west] {$\rho_X{=}.02$: $[.00,.050]$\\\textcolor{gvGrey}{$\rho_X{=}1$: $[0,1]$}};
+  % internal nodes
+  \node[iv, left=0.5mm of or, text=gvCredal] {$[.010,.097]$\\\textcolor{gvGrey}{$[.010,1]$}};
+  \node[iv, right=0.5mm of not] {$[.95,.98]$};
+  \node[iv, right=0.5mm of and, text=gvCredal, anchor=west] {$[.0095,.095]$\\\textcolor{gvGrey}{$[.0095,.98]$}};
+  % decisions
+  \node[iv, align=left, anchor=north west] at (-3.7,-4.25) {%
+    \textcolor{gvCredal}{$\rho_X{=}.02$: $\Pmax(f)=.095\le b=.10$ $\Rightarrow$ \NO}\\
+    \textcolor{gvGrey}{$\rho_X{=}1$: $\Pmax(f)=.98>b$, $\Pmin(f)=.0095\le a=.90$ $\Rightarrow$ \UNK}};
+\end{tikzpicture}

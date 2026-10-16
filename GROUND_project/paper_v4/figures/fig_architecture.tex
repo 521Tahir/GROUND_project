@@ -1,0 +1,43 @@
+% Figure 1: architecture of GROUND-V4 Claude (schematic; no data).
+\begin{tikzpicture}[node distance=4mm and 5mm]
+  % inputs
+  \node[gvdata, minimum width=2.3cm] (img) {image $I$};
+  \node[gvdata, minimum width=2.3cm, below=6mm of img] (onto) {ontology $\mathcal{T}$\\(NL and/or formal)};
+  \node[gvdata, minimum width=2.3cm, below=6mm of onto] (q) {question $Q$};
+  % evidence layer
+  \node[gvevid, right=8mm of img, minimum width=3.6cm] (evid) {evidence per leaf / hyponym\\Qwen2.5-VL-7B margin, OWLv2-L,\\G-DINO, OWLv2-L $2{\times}2$ tiles};
+  \node[gvevid, right=5mm of evid, minimum width=2.5cm] (calib) {calibrator\\$p(c\mid I)$\\(fit on \calfit)};
+  % translation / compilation
+  \node[gvtrans, right=8mm of onto, minimum width=3.6cm] (cegtr) {CEGTR translator\\NL $\to$ formula, SAT\\counterexamples (C4)};
+  \node[gvtrans, right=5mm of cegtr, minimum width=2.5cm] (comp) {compiler\\$f_Q$ or \REJ\\(C2 fragment)};
+  % certified tier
+  \node[gvcert, right=7mm of calib, minimum width=3.3cm] (crc) {Mondrian CRC\\thresholds (\calconf, $\alpha$)\\leaf decisions $\delta$};
+  \node[gvcert, below=5mm of crc, minimum width=3.3cm] (sv) {exact supervaluation\\$\val(f_Q,\delta)$: Kleene /\\2 SAT or 2 SMT queries};
+  \node[gvout, right=13mm of sv, minimum width=3.1cm] (certout) {\textbf{certified} \YES/\NO\\certificate: $\alpha$, $|\leaves(f_Q)|$,\\bound, witness, hash};
+  \node[gvcert, above=5mm of certout, minimum width=3.1cm] (verif) {independent\\verifier (Z3)};
+  % credal tier
+  \node[gvcred, below=9mm of sv, minimum width=3.3cm] (cred) {exact credal bounds\\$[\Pmin(f_Q),\Pmax(f_Q)]$\\(C1)};
+  \node[gvcred, left=5mm of cred, minimum width=2.9cm] (va) {Venn--Abers leaf intervals;\\hyponyms $H(m)$ + $\rhohat_X$\\(LVIS, \dev)};
+  \node[gvout, right=13mm of cred, minimum width=3.1cm] (credout) {\textbf{credal} \YES/\NO/\UNK\\$\Pmin>a$ / $\Pmax\le b$};
+  % arrows
+  \draw[gvarrow] (img) -- (evid);
+  \draw[gvarrow] (evid) -- (calib);
+  \draw[gvarrow] (calib) -- (crc);
+  \draw[gvarrow] (onto) -- (cegtr);
+  \draw[gvarrow] (cegtr) -- (comp);
+  \draw[gvarrow] (q.east) -| ($(comp.south)+(0,0)$);
+  \draw[gvarrow] (comp.east) -- ++(4mm,0) |- (sv.west);
+  \draw[gvarrow] (crc) -- (sv);
+  \draw[gvarrow] (sv) -- node[gvlabel, above]{determinate} (certout);
+  \draw[gvarrow] (certout) -- (verif);
+  \draw[gvarrow] (sv) -- node[gvlabel, right]{\UNK} (cred);
+  \draw[gvarrow] (va) -- (cred);
+  \draw[gvarrow] (cred) -- (credout);
+  \coordinate (cm) at ($(calib.east)!0.5!(crc.west)$);
+  \draw[gvdash] (cm) -- ($(cm |- va.north)+(0,4mm)$) -| node[gvlabel, above, pos=0.25]{calibrated scores} (va.north);
+  % tier labels
+  \begin{scope}[on background layer]
+    \node[fit=(crc)(sv)(certout)(verif), draw=gvCertified, rounded corners=3pt, inner sep=3pt, label={[gvlabel, text=gvCertified]above:certified tier (C3)}] {};
+    \node[fit=(va)(cred)(credout), draw=gvCredal, rounded corners=3pt, inner sep=3pt, label={[gvlabel, text=gvCredal]below:credal tier (C1)}] {};
+  \end{scope}
+\end{tikzpicture}

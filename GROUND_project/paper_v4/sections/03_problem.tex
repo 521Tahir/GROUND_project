@@ -1,0 +1,42 @@
+\section{Problem Formulation}\label{sec:problem}
+
+\paragraph{Vocabulary and ontology.} A vocabulary $\mathcal{V}$ is a finite set of visual leaf classes (the 80 COCO classes, or the 1{,}203 LVIS classes for \bench{PartialMix-LVIS}). Leaves denote pairwise disjoint classes: no object instance belongs to two leaves (assumption A0). An ontology $\mathcal{T}$ defines two kinds of concepts.
+\begin{itemize}
+\item An \emph{object concept} $O$ is a union of operands---leaves, other object concepts and \emph{external names}---optionally edited by removing or adding leaves, or an intersection $O_1\sqcap O_2$ of object concepts. An external name, such as ``other kinds of decor not listed'', denotes the members of a concept that the vocabulary does not enumerate. A concept whose expansion contains an external name is \emph{open}; otherwise it is \emph{closed}.
+\item A \emph{scene concept} is a formula built with $\neg,\wedge,\vee$ and references to other scene concepts from the atoms $\has(O)$ (at least one instance of $O$), $\cnt(O)\ge k$ and $\cnt(O)\le k$, $\has(O \text{ with } A)$ (some instance of $O$ carries the open-vocabulary attribute $A$) and $\cnt(O \text{ with } A)\bowtie k$.
+\end{itemize}
+Definitions must be acyclic. Any input outside this fragment (a cycle, an unknown atom, an inconsistent edit) is \REJ{} with a reason; \REJ{} means unsupported, not false.
+
+\paragraph{Compilation.} An object concept compiles to a leaf set $L(O)\subseteq\mathcal{V}$ and a set $E(O)$ of external names (\cref{sec:method}). In the propositional part of the fragment, $\has(O)$ compiles to $\bigvee_{c\in L(O)} x_c\vee\bigvee_{m\in E(O)} x_m$, with one Boolean variable $x_c$ per leaf (``$c$ is present'') and one variable $x_m$ per external name (``some unlisted member is present''). A query concept $Q$ compiles to a formula $f_Q$; $\leaves(f_Q)$ denotes its observable (leaf) variables. Counting and attribute atoms compile to linear integer constraints (\cref{sec:method:smt}).
+
+\paragraph{Leaf decisions and supervaluation.} A leaf decision $\delta$ maps each leaf variable to $T$, $F$ or $U$ (undetermined); external variables are always $U$. A \emph{completion} of $\delta$ assigns $T$ or $F$ to every undetermined variable.
+\begin{definition}[supervaluation value]\label{def:sv}
+$\val(f,\delta)=T$ if every completion of $\delta$ satisfies $f$, $F$ if none does, and $U$ otherwise.
+\end{definition}
+
+\paragraph{Credal intervals.} A credal assignment $\mathcal{I}$ maps each variable $x$ of $f$ to an interval $[l_x,u_x]\subseteq[0,1]$, a set of admissible values for $p_x=\Pr(x\text{ is true in the image})$. Let $\mathcal{K}(\mathcal{I})$ be the set of product distributions over the variables whose marginals satisfy $p_x\in[l_x,u_x]$ for all $x$.
+\begin{definition}[credal supervaluation]\label{def:credal}
+The credal value of $f$ is the pair
+\[\Pmin(f)=\min_{P\in\mathcal{K}(\mathcal{I})} P(f),\qquad \Pmax(f)=\max_{P\in\mathcal{K}(\mathcal{I})} P(f).\]
+For thresholds $0\le b\le a<1$ the credal decision is \YES{} if $\Pmin(f)>a$, \NO{} if $\Pmax(f)\le b$, and \UNK{} otherwise.
+\end{definition}
+The independence of $\mathcal{K}$ across variables is an assumption; \cref{sec:method:credal} gives a dependence-robust variant based on Fr\'echet bounds \citep{frechet1951,hailperin1965}, which we report as an ablation.
+
+\paragraph{Open-vocabulary expansion and residual openness.} For an external name $m$ of an open concept $X$, a language model proposes a set $H(m)$ of hyponyms---kinds of $X$ that are not among its listed members. Each hyponym $h$ is grounded in the image like a leaf and receives an interval $[p_{\mathrm{lo}}(h),p_{\mathrm{hi}}(h)]$. The \emph{residual openness} $\rho_X\in[0,1]$ is the probability that an image contains a member of $X$ that is neither listed nor in $H(m)$. The interval of $m$ is
+\begin{align}
+l_m&=1-\prod_{h\in H(m)}\bigl(1-p_{\mathrm{lo}}(h)\bigr),\nonumber\\
+u_m&=\min\Bigl(1,\;1-\prod_{h\in H(m)}\bigl(1-p_{\mathrm{hi}}(h)\bigr)+\rho_X\Bigr).\label{eq:ext}
+\end{align}
+The lower end counts only hyponyms that are seen. The upper end adds the residual openness to the probability that some hyponym is present, a union bound on ``some hyponym or some unenumerated member is present''. With $\rho_X=1$, $u_m=1$ and $m$ can never support a \NO; with $H(m)=\emptyset$ and $\rho_X=1$ the interval is $[0,1]$, the unconstrained external name of the three-valued reading.
+
+\paragraph{Answers.} The system returns \YES, \NO, \UNK, \REJ{} or \ERR{} (an evaluation budget or solver timeout was exceeded; never silently mapped to \UNK), and labels each determinate answer \emph{certified} or \emph{credal} (\cref{sec:method:hybrid}). Benchmarks with Boolean gold require a \emph{forced} yes/no answer; the forcing rule is part of the system and is fixed on development data.
+
+\paragraph{Gold.} Gold labels are functions of the definitions and the dataset annotations only, never of model outputs. Let $\delta^\star$ be the annotated leaf state of an image: for COCO leaves, $T$ if the class is annotated and $F$ otherwise (COCO annotations are exhaustive over the 80 classes); for LVIS leaves, $T$ for a positive label, $F$ for a verified negative, and $U$ otherwise (LVIS labels are federated; \citealp{gupta2019lvis}).
+\begin{itemize}
+\item The \emph{formal gold} is $\val(f_Q,\delta^\star)$ with every external name free. It states what the definitions and the annotated objects determine.
+\item The \emph{world gold} (for \bench{PartialMix-W}) additionally resolves an external name ``other kinds of $X$ not listed'' from LVIS: true if an LVIS-positive object is an unlisted kind of $X$; false if every LVIS class that is an unlisted kind of $X$ is a verified negative (kinds outside the LVIS vocabulary are taken as absent, the same world in which $\rhohat_X$ is estimated); undetermined otherwise. A \emph{strict} world gold, false only if in addition $X$'s taxonomy subtree is fully covered by LVIS classes, is reported as a secondary column.
+\item For \bench{Count-V4} and \bench{Attr-V4} the gold is the thorough value over all integer completions consistent with the annotated instance counts and Visual Genome attributes (\cref{sec:benchmarks}).
+\end{itemize}
+Every gold label is computed by the benchmark builder's own evaluator, which does not use the system's compiler, and recomputed independently with the system's reasoning code (\cref{sec:benchmarks}).
+
+\paragraph{External validity of the gold: the human-validation protocol.} The formal gold encodes one reading of the definitions: an unlisted kind may be present unless the definitions exclude it. Whether people read definitions this way is an empirical question, and a gold label that only the system's own semantics endorses would make the evaluation circular. We therefore fixed, before any model output existed, a validation protocol. A stratified sample of 600 \bench{PartialMix-H} test items (200 per formal gold state) and 300 \bench{Bool-V4} test items is shown, one item per page of a static HTML interface, with the image, the definitions in plain English, the question, three buttons---\YES, \NO, \textsc{cannot be decided from the definitions and the image}---and a free-text reason box. The annotator instructions (\cref{app:annotation}) state the reading of ``not listed'' in plain words and do not mention the system. A pilot of 50 items precedes collection. Agreement between the formal gold and the annotators is measured by Cohen's $\kappa$ \citep{cohen1960} on determinate states and on \UNK, with per-state confusion matrices, and every method is scored against both gold standards. The package is part of the released artefact; human collection had not taken place when the experiments were run. As a labelled stand-in, three VLMs from different families answer the same 900 items under the same instructions (\cref{sec:setup}); their agreement is never reported as human agreement.

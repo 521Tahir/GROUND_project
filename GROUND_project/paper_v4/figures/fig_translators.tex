@@ -1,0 +1,16 @@
+% Figure: per-template accuracy on Bool-V4 TEST of GROUND-V4 with each translator's formulas.
+% Data: generated/translators.csv (template,method,acc). The method strings plotted are \gvTranslatorMethods, which the
+% generator may redefine in generated/macros.tex; templates are the held-out Bool-V4 templates. Methods absent from the CSV are skipped
+% (\gvIfPresent), so legend entries never shift onto another method's bars.
+\providecommand{\gvTranslatorMethods}{B2,B2-CoT,Logic-LM,ViperGPT,CEGTR,Reference}
+\IfFileExists{generated/translators.csv}{%
+\pgfplotstableread[col sep=comma]{generated/translators.csv}\gvTr
+\begin{tikzpicture}
+\begin{axis}[gvaxis, height=0.55\linewidth, ybar, bar width=2.2pt, gvbarcycle,
+    symbolic x coords={T4,T5,T6,T7,T9,T10}, xtick=data, enlarge x limits=0.1,
+    ylabel={accuracy (\%)}, xlabel={held-out template}, ymin=0,
+    legend style={at={(0.5,1.02)}, anchor=south, legend columns=3}]
+  \expandafter\pgfplotsinvokeforeach\expandafter{\gvTranslatorMethods}{%
+    \gvIfPresent{\gvTr}{method}{##1}{\addplot+[discard if not={method}{##1}] table[x=template, y=acc] {\gvTr}; \addlegendentry{##1}}}
+\end{axis}
+\end{tikzpicture}}{\gvMissing{translators.csv}}

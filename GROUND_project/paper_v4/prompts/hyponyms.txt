@@ -1,0 +1,5 @@
+The category "<CONCEPT>" includes these kinds: <LISTED
+MEMBERS>, and also other kinds that are not listed. List up
+to 20 other common, concrete, visually recognisable kinds of
+<CONCEPT> that are NOT in the list above. Use short singular
+nouns. Answer with one line: KINDS: kind1; kind2; ...

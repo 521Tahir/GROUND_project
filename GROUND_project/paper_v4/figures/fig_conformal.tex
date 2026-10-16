@@ -1,0 +1,14 @@
+% Figure: answer-level risk bound vs realised error of certified determinate answers, PartialMix-H TEST, formal gold.
+% Data: generated/conformal_bound.csv (alpha,realised,bound,bound_ind), all on the same scale (rates in percent).
+\IfFileExists{generated/conformal_bound.csv}{%
+\pgfplotstableread[col sep=comma]{generated/conformal_bound.csv}\gvConf
+\begin{tikzpicture}
+\begin{axis}[gvaxis, height=0.6\linewidth, xmode=log, log basis x=10,
+    xtick={0.01,0.02,0.05,0.1,0.2}, xticklabels={$.01$,$.02$,$.05$,$.10$,$.20$},
+    xlabel={leaf risk level $\alpha$}, ylabel={error rate (\%)},
+    legend pos=north west, ymin=0]
+  \addplot[gvbound] table[x=alpha, y=bound] {\gvConf}; \addlegendentry{bound $|\leaves(f)|\alpha$ (mean)}
+  \addplot[gvboundind] table[x=alpha, y=bound_ind] {\gvConf}; \addlegendentry{bound under independence}
+  \addplot[gvours] table[x=alpha, y=realised] {\gvConf}; \addlegendentry{realised (certified answers)}
+\end{axis}
+\end{tikzpicture}}{\gvMissing{conformal_bound.csv}}

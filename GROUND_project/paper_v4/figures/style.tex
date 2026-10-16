@@ -1,0 +1,80 @@
+% ============================================================================
+% GROUND-V4 figure style: one colour scheme for every TikZ / pgfplots figure.
+% Okabe--Ito palette (colour-blind safe). Defined once; figures use only these names.
+% ============================================================================
+\definecolor{gvBlack}{RGB}{0,0,0}
+\definecolor{gvOrange}{RGB}{230,159,0}
+\definecolor{gvSky}{RGB}{86,180,233}
+\definecolor{gvGreen}{RGB}{0,158,115}
+\definecolor{gvYellow}{RGB}{240,228,66}
+\definecolor{gvBlue}{RGB}{0,114,178}
+\definecolor{gvVermillion}{RGB}{213,94,0}
+\definecolor{gvPurple}{RGB}{204,121,167}
+\definecolor{gvGrey}{RGB}{153,153,153}
+
+% semantic roles (change a role here, never inside a figure)
+\colorlet{gvOurs}{gvBlue}          % GROUND-V4 (deployed hybrid)
+\colorlet{gvCertified}{gvBlue}     % certified tier
+\colorlet{gvCredal}{gvGreen}       % credal tier
+\colorlet{gvBaseline}{gvOrange}    % strongest baseline / competitor
+\colorlet{gvAblation}{gvGrey}      % ablations and reference rows
+\colorlet{gvBound}{gvVermillion}   % theoretical bounds
+\colorlet{gvTranslator}{gvPurple}  % translation / CEGTR
+\colorlet{gvEvidence}{gvSky}       % perception / evidence layer
+
+% ---------------- TikZ node styles ----------------
+\tikzset{
+  gvbox/.style={draw=gvBlack, rounded corners=2pt, align=center, inner sep=3pt, font=\footnotesize, minimum height=0.8cm},
+  gvevid/.style={gvbox, fill=gvEvidence!20},
+  gvcert/.style={gvbox, fill=gvCertified!15},
+  gvcred/.style={gvbox, fill=gvCredal!15},
+  gvtrans/.style={gvbox, fill=gvTranslator!15},
+  gvdata/.style={gvbox, fill=gvGrey!12, rounded corners=0pt},
+  gvout/.style={gvbox, fill=gvYellow!35},
+  gvarrow/.style={-{Latex[length=2mm]}, thick},
+  gvdash/.style={-{Latex[length=2mm]}, thick, dashed},
+  gvlabel/.style={font=\scriptsize, align=center, inner sep=1pt},
+}
+
+% ---------------- pgfplots styles ----------------
+\pgfplotsset{
+  gvaxis/.style={
+    width=\linewidth, height=0.62\linewidth,
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=none, fill=none}, legend cell align=left,
+    title style={font=\footnotesize},
+    grid=major, grid style={gvGrey!30, very thin},
+    axis line style={gvBlack!80}, every axis plot/.append style={thick},
+  },
+  gvours/.style={color=gvOurs, mark=*, mark size=1.6pt},
+  gvbase/.style={color=gvBaseline, mark=square*, mark size=1.5pt},
+  gvabl/.style={color=gvAblation, mark=triangle*, mark size=1.7pt},
+  gvbound/.style={color=gvBound, dashed, mark=none},
+  gvboundind/.style={color=gvBound, dotted, mark=none},
+  gvcredalline/.style={color=gvCredal, mark=diamond*, mark size=1.8pt},
+  gvtransline/.style={color=gvTranslator, mark=pentagon*, mark size=1.7pt},
+  % cycle used when a figure plots several methods of one kind
+  gvcycle/.style={cycle list={
+    {gvBlue,mark=*},{gvOrange,mark=square*},{gvGreen,mark=diamond*},{gvVermillion,mark=triangle*},
+    {gvPurple,mark=pentagon*},{gvSky,mark=o},{gvGrey,mark=x},{gvBlack,mark=+}}},
+  gvbarcycle/.style={cycle list={
+    {fill=gvBlue,draw=gvBlack},{fill=gvOrange,draw=gvBlack},{fill=gvGreen,draw=gvBlack},
+    {fill=gvVermillion,draw=gvBlack},{fill=gvPurple,draw=gvBlack},{fill=gvSky,draw=gvBlack},{fill=gvGrey,draw=gvBlack}}},
+  % keep only rows whose column #1 equals the string #2 (long-format CSVs)
+  discard if not/.style 2 args={
+    x filter/.append code={\getthisrow{#1}\gvtempa\edef\gvtempa{\detokenize\expandafter{\gvtempa}}%
+      \edef\gvtempb{\detokenize{#2}}\ifx\gvtempa\gvtempb\else\def\pgfmathresult{inf}\fi}},
+}
+
+% placeholder shown while a data file has not been generated yet
+\newcommand{\gvMissing}[1]{\fbox{\parbox[c][2.5cm][c]{0.92\linewidth}{\centering\footnotesize\TBD: \texttt{generated/\detokenize{#1}} not yet generated}}}
+
+% run #4 only if column #2 of the pgfplotstable #1 contains the string #3 (so that methods absent from a long-format CSV
+% produce neither an empty plot nor a legend entry; legend entries can never shift onto another method's data)
+\newif\ifgvfound
+\newcommand{\gvIfPresent}[4]{%
+  \global\gvfoundfalse
+  \edef\gvtempb{\detokenize{#3}}%
+  \pgfplotstableforeachcolumnelement{#2}\of#1\as\gvcell{%
+    \edef\gvtempa{\detokenize\expandafter{\gvcell}}\ifx\gvtempa\gvtempb\global\gvfoundtrue\fi}%
+  \ifgvfound #4\fi}

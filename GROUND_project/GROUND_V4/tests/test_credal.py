@@ -67,7 +67,7 @@ def test_credal_bounds_dominate_interior_points():
             pt = {v: rng.uniform(*iv[v]) for v in iv}; x = brute_prob(f, pt)
             assert lo - 1e-9 <= x <= hi + 1e-9
 
-def test_banded_intervals_recover_v3_supervaluation():
+def test_banded_intervals_recover_crisp_supervaluation():
     """Proposition C1.3: with intervals {[1,1],[0,0],[0,1]} the credal rule (any a<1, b<1) equals V3's exact value."""
     rng = random.Random(44); names = [f"c{i}" for i in range(6)]
     for _ in range(600):

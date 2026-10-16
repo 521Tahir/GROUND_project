@@ -1,0 +1,100 @@
+\section{Guarantees}\label{sec:theory}
+
+All statements below are about the fragment of \cref{sec:problem}. Full proofs are in \cref{app:proofs}; every statement has a property test against an independent oracle (\cref{tab:tests} and \cref{app:tests}).
+
+\subsection{Credal supervaluation}
+For a formula $f$ over variables $x_1,\dots,x_n$ and a product distribution with marginals $p=(p_1,\dots,p_n)$, write $P_p(f)$ for the probability of $f$.
+
+\begin{lemma}[vertices]\label{lem:vertex}
+$P_p(f)$ is affine in each $p_i$ separately. Hence $\min$ and $\max$ of $P_p(f)$ over a box $\prod_i[l_i,u_i]$ are attained at vertices of the box.
+\end{lemma}
+\noindent\emph{Sketch.} $P_p(f)=p_i\,P_p(f\mid x_i)+(1-p_i)\,P_p(f\mid\neg x_i)$, and neither conditional depends on $p_i$. An affine function of one coordinate attains its extremes at the endpoints; fixing coordinates one at a time reaches a vertex without decreasing (or increasing) the objective.
+
+\begin{lemma}[single polarity]\label{lem:unate}
+If $x_i$ occurs in $f$ only under an even number of negations, $P_p(f)$ is non-decreasing in $p_i$; if only under an odd number, non-increasing.
+\end{lemma}
+\noindent\emph{Sketch.} By induction on $f$, $f[x_i{:=}\top]$ entails $f[x_i{:=}\bot]$ in the first case and is entailed by it in the second; the derivative of $P_p(f)$ in $p_i$ is $P_p(f[x_i{:=}\top])-P_p(f[x_i{:=}\bot])$.
+
+\begin{theorem}[exact credal evaluation]\label{thm:exact}
+Let $k$ be the number of variables that occur in $f$ with both polarities and have non-degenerate intervals, and $r$ the number of variables that occur more than once. The evaluator of \cref{sec:method:credal} returns $\Pmin(f)$ and $\Pmax(f)$ of \cref{def:credal} exactly, using $2^{k}$ vertex evaluations, each an exact weighted model count costing $O(2^{r}|f|)$. Above the vertex budget it returns \ERR.
+\end{theorem}
+\noindent\emph{Sketch.} By \cref{lem:vertex} the extremes are attained at vertices; by \cref{lem:unate} every single-polarity variable can be fixed at its optimal endpoint for the minimum and for the maximum separately, without loss; the remaining $2^{k}$ vertices are enumerated. Each evaluation is exact weighted model counting by Shannon expansion on the repeated variables \citep{chavira2008wmc}; once no variable repeats, the formula is read-once and its probability is computed bottom-up.
+
+\begin{proposition}[special cases]\label{prop:special}
+(i) If every leaf interval is $[1,1]$, $[0,0]$ or $[0,1]$ (decisions $T$, $F$, $U$) and every external interval is $[0,1]$, then for all $0\le b\le a<1$ the credal decision equals $\val(f,\delta)$ of \cref{def:sv}. (ii) If every interval is a point, $\Pmin(f)=\Pmax(f)$ is the weighted model count of $f$. (iii) If $\rho_X=1$ and $H(m)=\emptyset$, the interval of $m$ is $[0,1]$, the free external name of the three-valued reading; for $\rho_X=1$ and any $H(m)$, $u_m=1$.
+\end{proposition}
+\noindent\emph{Sketch.} (i) With degenerate intervals the vertices are exactly the completions of $\delta$, so $\Pmin(f)\in\{0,1\}$ equals $1$ iff every completion satisfies $f$, and $\Pmax(f)\in\{0,1\}$ equals $0$ iff none does; the thresholds separate $0$ from $1$. (ii) The box is a single point. (iii) Substitute into \cref{eq:ext}.
+
+\begin{proposition}[refuting an open concept]\label{prop:refute}
+Let $X$ be open with listed leaf set $L(X)$ and one external name $m$. The credal decision for $\has(X)$ is \NO{} if and only if $1-\prod_{c\in L(X)}(1-u_c)\,(1-u_m)\le b$. In particular \NO{} requires $u_m\le b$ and hence $\rho_X\le b$; with $\rho_X=1$ an open concept is never refuted.
+\end{proposition}
+\noindent\emph{Sketch.} $\has(X)$ is a disjunction of distinct single-polarity variables, so $\Pmax$ is attained at the upper endpoints and equals $1-\prod_{c}(1-u_c)(1-u_m)\ge u_m\ge\rho_X$.
+
+\Cref{prop:refute} is the precise sense in which credal supervaluation ``makes \NO{} possible for open concepts exactly when the residual openness is small'': refutation needs the listed members, the searched hyponyms and the unsearched remainder all to be improbable.
+
+\begin{lemma}[monotonicity in information]\label{lem:acq}
+If $\delta'$ agrees with $\delta$ on every leaf that $\delta$ decides and $\val(f,\delta)\in\{T,F\}$, then $\val(f,\delta')=\val(f,\delta)$. If $\mathcal{I}'\subseteq\mathcal{I}$ componentwise, then $[\Pmin'(f),\Pmax'(f)]\subseteq[\Pmin(f),\Pmax(f)]$, so a determinate credal decision is preserved.
+\end{lemma}
+\noindent\emph{Sketch.} Completions of $\delta'$ are completions of $\delta$; $\mathcal{K}(\mathcal{I}')\subseteq\mathcal{K}(\mathcal{I})$.
+
+\subsection{Counting and attributes}
+\begin{theorem}[exactness of the SMT fragment]\label{thm:smt}
+Call an assignment of non-negative integers to the variables $N_c$, $N_{c,A}$, $M_O$, $M_{O,A}$ an integer completion if it satisfies the evidence intervals, $N_{c,A}\le N_c$, $M_{O,A}\le M_O$, and $M_O=0$ for concepts declared closed. The two-query procedure of \cref{sec:method:smt} returns \YES{} iff every integer completion satisfies $\phi$, \NO{} iff none does, \UNK{} iff some do and some do not, and \ERR{} iff there is no completion or the solver times out.
+\end{theorem}
+\noindent\emph{Sketch.} The encoding has one integer variable per count and only linear constraints; its models are exactly the integer completions, and the encoded atom $\sum_{c\in L(O)}N_c+M_O\bowtie k$ is true in a model iff the corresponding count atom is true in the completion (A0 makes the sum count instances). Linear integer arithmetic is decidable \citep{presburger1929}, so both satisfiability questions are answered exactly unless the solver times out.
+
+\subsection{Risk-certified answers}
+Fix $\alpha$ and a leaf $c$. Let the \calconf{} images and a test image be exchangeable, and let $D_c$ be the CRC decision of \cref{sec:method:certified} for $c$ on the test image.
+\begin{theorem}[leaf guarantee; after \citealp{angelopoulos2024crc}]\label{thm:crc}
+$\Pr(D_c\text{ is false-determinate})\le\alpha$, where the probability is over the calibration images and the test image.
+\end{theorem}
+\noindent\emph{Sketch.} The loss $\mathbf{1}[y=0,s>t]$ is bounded by $1$ and non-increasing in $t$, and $t_{\mathrm{hi}}$ is the conformal risk control choice at level $\alpha/2$; the same holds for $\mathbf{1}[y=1,s\le t]$ with the order of $t$ reversed. The two errors are disjoint events. Lowering $t_{\mathrm{lo}}$ to avoid crossing, or abstaining when no threshold is feasible, can only reduce either loss.
+
+\begin{theorem}[answer-level bound]\label{thm:answerbound}
+Let $f$ be a formula chosen independently of the test image, $\delta$ the CRC decisions of its leaves at level $\alpha$, and $w^\star$ the true state of the image (all leaves and external names). Then
+\begin{multline*}
+\Pr\bigl(\val(f,\delta)\in\{T,F\}\ \text{and}\ \val(f,\delta)\ne f(w^\star)\bigr)\\
+\le\sum_{c\in\leaves(f)}\alpha=|\leaves(f)|\cdot\alpha .
+\end{multline*}
+If the leaf decision errors are independent, the bound improves to $1-(1-\alpha)^{|\leaves(f)|}$.
+\end{theorem}
+\noindent\emph{Sketch.} If every determinate decision in $\delta$ is correct, $w^\star$ is a completion of $\delta$, so a determinate $\val(f,\delta)$ equals $f(w^\star)$. A wrong determinate answer therefore implies that some leaf of $f$ is false-determinate; apply the union bound and \cref{thm:crc}.
+
+\begin{corollary}[conditional error]\label{cor:conditional}
+The error rate among determinate answers satisfies $\Pr(\text{wrong}\mid\text{determinate})\le|\leaves(f)|\cdot\alpha/\Pr(\text{determinate})$.
+\end{corollary}
+\Cref{thm:answerbound} bounds the joint event; it does not by itself bound the error rate among certified answers, which can exceed $|\leaves(f)|\alpha$ when few answers are certified. The pre-registered test H2 compares the realised error rate among certified answers with the mean bound, which is a stronger empirical requirement than the theorem; we report the joint rate as well (\cref{sec:results:rq5}). Benchmark questions are sampled per image conditionally on their gold state (\cref{sec:benchmarks}), so the pairing of formulas and images in the benchmarks is not independent of the image, as \cref{thm:answerbound} assumes. On the benchmarks the bound is therefore checked empirically, outside the theorem's assumptions.
+
+\begin{proposition}[the witness bound is invalid]\label{prop:witness}
+There is a formula and a distribution satisfying the hypotheses of \cref{thm:answerbound} for which the minimal witness of every certified \YES{} has size $1$ while $\Pr(\text{certified \YES{} is wrong})>\alpha$.
+\end{proposition}
+\noindent\emph{Sketch.} Take $f=x_1\vee\dots\vee x_k$, images in which all $k$ leaves are absent, and leaf decisions that are false-$T$ independently with probability $\varepsilon\le\alpha$. A \YES{} needs one leaf decided $T$, so its minimal witness has size $1$, but $\Pr(\text{wrong \YES})=1-(1-\varepsilon)^k$, which exceeds $\alpha$ for $\varepsilon=\alpha$ and $k\ge2$. The witness is selected after the decisions are seen; a union bound over a data-dependent set does not hold.
+
+\subsection{Translation repair}
+\begin{theorem}[CEGTR soundness]\label{thm:cegtr}
+(i) Every condition that a translation certificate lists as satisfied holds on all assignments of the vocabulary. (ii) If the extracted mentions and polarities are those of a reference formula $f^\star$ for the text---every mentioned item's occurrences in $f^\star$ have the extracted negation parity, and $f^\star$ mentions no other item---then every formula equivalent to $f^\star$ satisfies all hard conditions; hence a hard violation proves that a translation is wrong. (iii) The converse does not hold: a formula can satisfy D1--D3 and be inequivalent to $f^\star$.
+\end{theorem}
+\noindent\emph{Sketch.} (i) Each check is a satisfiability query over the full Tseitin encoding, so an unsatisfiable query covers every assignment. (ii) Dependence and monotonicity are semantic properties, preserved under equivalence; $f^\star$ has them by \cref{lem:unate} and by construction. (iii) $f^\star=a\wedge\neg b$ and $g=a\vee\neg b$ have the same dependences and polarities.
+
+\Cref{thm:cegtr} makes the checker's precision a theorem, conditional on correct extraction, and leaves its recall an empirical question (RQ4). Extraction is checked directly: on the reference formulas of all \bench{Bool-V4} scene concepts the extracted conditions report \VCegtrRefHard{} hard violations and \VCegtrRefAdvisory{} advisory warnings.
+
+\begin{table}[!tbp]\centering\scriptsize
+\begin{tabular}{@{}p{0.3\linewidth}p{0.63\linewidth}@{}}
+\toprule
+Statement & Property test (oracle) \\
+\midrule
+\Cref{lem:vertex,thm:exact} & \testname{test_credal_bounds_equal_vertex_enumeration}, \testname{test_credal_bounds_dominate_interior_points} (all vertices; random interior points) \\
+\Cref{prop:special} (i), (ii) & \testname{test_banded_intervals_recover_crisp_supervaluation} (independent exact three-valued evaluator), \testname{test_point_intervals_are_wmc}, \testname{test_wmc_equals_truth_table} \\
+\Cref{prop:special} (iii), \cref{prop:refute} & \testname{test_external_interval_properties}, \testname{test_open_concept_can_be_no_only_with_small_openness} \\
+Fr\'echet variant & \testname{test_frechet_bounds_contain_every_joint_distribution} (random joint distributions) \\
+Budget $\to$ \ERR & \testname{test_budget_error_not_unknown}; \testname{test_inconsistent_evidence_is_error_not_unknown} \\
+\Cref{thm:smt} & \testname{test_thorough_value_matches_bruteforce} (integer enumeration), \testname{test_exact_counts_are_determinate}, \testname{test_intersection_concept}, \testname{test_equivalent_smt} \\
+\Cref{thm:crc} & \testname{test_crc_controls_false_determinate_risk_on_average}, \testname{test_mondrian_per_group_control}, \testname{test_crc_infeasible_means_always_undetermined}, \testname{test_thresholds_never_cross} (simulation) \\
+\Cref{thm:answerbound} & \testname{test_answer_bound_holds_for_random_formulas} (simulation over random formulas) \\
+Venn--Abers intervals & \testname{test_venn_abers_interval_and_isotonic_oracle}, \testname{test_venn_abers_calibration_in_simulation} \\
+\Cref{thm:cegtr} & \testname{test_depends_and_monotone_match_truth_tables}, \testname{test_counterexample_is_real}, \testname{test_check_on_templated_text}, \testname{test_repair_loop_converges_with_oracle_translator}, \testname{test_category_expansion_from_text}, \testname{test_v4_phrasing_polarity_and_definitions} \\
+Shared parsing & \testname{test_parse_bool_longest_match_and_precedence}, \testname{test_parse_fragment}, \testname{test_program_to_formula} \\
+\bottomrule
+\end{tabular}
+\caption{Statements and the property tests that check them against independent oracles. Each test is described in \cref{app:tests}. The exact three-valued evaluator, certificate producer and verifier that the system reuses have their own property tests, also listed there.}\label{tab:tests}
+\end{table}

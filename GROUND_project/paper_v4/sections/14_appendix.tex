@@ -1,0 +1,178 @@
+% ============================================================================================================
+% Appendices
+% ============================================================================================================
+\fvset{fontsize=\scriptsize, frame=single, framesep=1.5mm, rulecolor=\color{gvGrey}}
+
+\section{Prompts}\label{app:prompts}
+All prompts are reproduced verbatim from the code that ran the experiments; line breaks were inserted for display, and text in angle brackets stands for per-item content. Every baseline prompt contains the semantics block of \cref{app:prompt:semantics}.
+
+\subsection{Three-state semantics and worked examples}\label{app:prompt:semantics}
+\VerbatimInput{prompts/semantics.txt}
+
+\subsection{In-context MLLM prompts (B0, B1, B1f)}
+\VerbatimInput{prompts/incontext.txt}
+\noindent Answer endings (scored on the first answer token, generated, or after step-by-step reasoning):
+\VerbatimInput{prompts/endings.txt}
+
+\subsection{Reasoning-only prompts}
+\VerbatimInput{prompts/reasoning.txt}
+\noindent Corrected (open-world) evidence statement:
+\VerbatimInput{prompts/evidence_corrected.txt}
+\noindent Original (closed-world) evidence statement, reported as a separate row:
+\VerbatimInput{prompts/evidence_original.txt}
+
+\subsection{Translators}
+B2 (one-shot):
+\VerbatimInput{prompts/translate_b2.txt}
+B2-CoT, the first round of Logic-LM-style refinement and of CEGTR:
+\VerbatimInput{prompts/translate_b2cot.txt}
+ViperGPT-style program:
+\VerbatimInput{prompts/translate_viper.txt}
+Counting and attribute fragment (\bench{Count-V4}, \bench{Attr-V4}):
+\VerbatimInput{prompts/translate_fragment.txt}
+Feedback messages (Logic-LM-style refinement and CEGTR):
+\VerbatimInput{prompts/feedback.txt}
+
+\subsection{Evidence probes and hyponym expansion}
+\VerbatimInput{prompts/probes.txt}
+Hyponym expansion (Qwen2.5-32B-Instruct, one call per open concept, greedy):
+\VerbatimInput{prompts/hyponyms.txt}
+
+\subsection{VLM panel (stand-in for human validation)}
+The panel receives the annotator instructions of \cref{app:annotation} without the consent paragraph, the item's definitions and its question:
+\VerbatimInput{prompts/panel.txt}
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Notation.} For a formula $f$ over variables $x_1,\dots,x_n$ and $p\in[0,1]^n$, $P_p(f)$ is the probability of $f$ under the product distribution with $\Pr(x_i)=p_i$. $f[x{:=}\top]$ and $f[x{:=}\bot]$ substitute constants. An occurrence of $x$ is positive if it lies under an even number of negations and negative otherwise.
+
+\begin{proof}[Proof of \cref{lem:vertex}]
+Conditioning on $x_i$ gives $P_p(f)=p_i\,A_i+(1-p_i)\,B_i$ with $A_i=P_p(f[x_i{:=}\top])$ and $B_i=P_p(f[x_i{:=}\bot])$; by independence neither $A_i$ nor $B_i$ depends on $p_i$. So $P_p(f)$ is affine in $p_i$ for fixed $p_{-i}$. Let $p^\ast$ minimise $P_p(f)$ over the box (the box is compact and $P_p(f)$ is continuous). Replacing $p^\ast_1$ by whichever endpoint of $[l_1,u_1]$ gives the smaller value of the affine function does not increase $P$; repeating for $i=2,\dots,n$ yields a vertex with value at most $P_{p^\ast}(f)$, hence equal to the minimum. The maximum is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:unate}]
+We show by induction on $g$: if all occurrences of $x$ in $g$ are positive then $g[x{:=}\bot]\models g[x{:=}\top]$, and if all are negative then $g[x{:=}\top]\models g[x{:=}\bot]$. For $g=x$ the claim is $\bot\models\top$; for any other variable both sides coincide. For $g=\neg h$, occurrences of $x$ in $h$ have the opposite parity, so the claim for $h$ reverses under negation. For $g=h_1\wedge h_2$ or $h_1\vee h_2$, both connectives are monotone, so entailment between the substituted operands carries over. Then $\partial P_p(f)/\partial p_i=A_i-B_i\ge0$ in the positive case, because $f[x_i{:=}\bot]\models f[x_i{:=}\top]$ implies $B_i\le A_i$; the negative case is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:exact}]
+Partition the variables into $S$ (single polarity, non-degenerate interval), $D$ (degenerate interval) and $M$ (both polarities, non-degenerate), $|M|=k$. By \cref{lem:vertex} some vertex minimises $P_p(f)$. By \cref{lem:unate}, for every $x\in S$, $P_p(f)$ is monotone in $p_x$ for every fixed value of the other coordinates, so setting $p_x$ to $l_x$ (positive occurrences) or $u_x$ (negative occurrences) does not increase $P_p(f)$; doing so for all $x\in S$ keeps a minimising vertex. Variables in $D$ have one value. Hence the minimum over the $2^k$ vertices that vary only the coordinates in $M$ equals $\Pmin(f)$; the maximum is symmetric with the opposite endpoints for $S$. Each vertex is evaluated by Shannon expansion: $P_p(f)=p_x P_p(f[x{:=}\top])+(1-p_x)P_p(f[x{:=}\bot])$ for a variable $x$ that occurs more than once, recursively, until no variable repeats. A formula in which every variable occurs at most once has operands with disjoint variable sets, which are independent under a product distribution, so $P(\neg g)=1-P(g)$, $P(\bigwedge_i g_i)=\prod_i P(g_i)$ and $P(\bigvee_i g_i)=1-\prod_i(1-P(g_i))$ are exact. The expansion tree has at most $2^{r}$ leaves, each evaluated in $O(|f|)$. If $2^k$ exceeds the budget, the evaluator raises an exception, which the decision procedure maps to \ERR.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:special}]
+(i) With intervals in $\{[1,1],[0,0],[0,1]\}$, the vertices of the box are the Boolean assignments that agree with $\delta$ on its decided leaves, i.e.\ the completions of $\delta$, and at a vertex $P_p(f)\in\{0,1\}$ is $1$ iff the completion satisfies $f$. By \cref{lem:vertex}, $\Pmin(f)=1$ iff every completion satisfies $f$ and $\Pmax(f)=0$ iff none does. For $0\le b\le a<1$: $\Pmin(f)>a$ iff $\Pmin(f)=1$, and $\Pmax(f)\le b$ iff $\Pmax(f)=0$. So the decision is \YES{} iff $\val(f,\delta)=T$, \NO{} iff $\val(f,\delta)=F$, and \UNK{} otherwise. (ii) A box with $l=u$ is one point $p$, and $\Pmin=\Pmax=P_p(f)$, the weighted model count. (iii) With $H(m)=\emptyset$ both products in \cref{eq:ext} are empty, so $l_m=0$ and $u_m=\min(1,0+\rho_X)$, which is $1$ for $\rho_X=1$. For any $H(m)$, $\rho_X=1$ gives $u_m=\min(1,\cdot+1)=1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:refute}]
+$\has(X)$ compiles to $\bigvee_{c\in L(X)}x_c\vee x_m$, a disjunction of distinct variables, each with one positive occurrence. By \cref{lem:unate} $\Pmax$ is attained at the upper endpoints, and for a read-once disjunction $\Pmax=1-\prod_{c\in L(X)}(1-u_c)\,(1-u_m)$. The decision is \NO{} iff this is at most $b$. Since $1-\prod_c(1-u_c)(1-u_m)\ge u_m$ and $u_m\ge\min(1,\rho_X)=\rho_X$ by \cref{eq:ext}, \NO{} implies $\rho_X\le u_m\le b$. With $\rho_X=1$, $u_m=1>b$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:acq}]
+If $\delta'$ agrees with $\delta$ on $\delta$'s decided leaves, every completion of $\delta'$ is a completion of $\delta$. If all completions of $\delta$ satisfy $f$ (or none does), the same holds for the subset. For intervals, $\mathcal{I}'\subseteq\mathcal{I}$ implies $\mathcal{K}(\mathcal{I}')\subseteq\mathcal{K}(\mathcal{I})$, so the minimum over the smaller set is at least $\Pmin(f)$ and the maximum at most $\Pmax(f)$; $\Pmin>a$ and $\Pmax\le b$ are preserved.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:smt}]
+The encoder introduces one integer variable for each leaf count $N_c$ that the formula or the evidence store mentions, for each attribute count $N_{c,A}$, and for each external count $M_O$, $M_{O,A}$, with the constraints $N\ge0$, the store's interval bounds, $N_{c,A}\le N_c$, $M_{O,A}\le M_O$, and $M_O=0$ for closed concepts. Leaves that neither the formula nor the store mentions do not affect any atom, so the models of these constraints, restricted to the encoded variables, are exactly the integer completions. Each atom is encoded as a linear constraint on $\sum_{c\in L(O)}N_c+M_O$ (or the attribute analogue); under A0 the instances of different leaves are distinct, so this sum is the number of instances of $O$, and the encoded atom is true in a model iff the atom is true in the completion. For an intersection the leaf set is $L(O_1)\cap L(O_2)$, which under A0 contains exactly the leaves whose instances belong to both concepts; an external count is included only for an external name shared by both operands. Boolean connectives are encoded directly. Therefore $\text{store}\wedge\neg\phi$ is unsatisfiable iff every completion satisfies $\phi$, and $\text{store}\wedge\phi$ is unsatisfiable iff none does; if both are unsatisfiable, the store has no completion. Quantifier-free linear integer arithmetic is decidable \citep{presburger1929} and Z3 decides it; the only other outcome is a timeout, mapped to \ERR.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:crc}]
+Fix leaf $c$. The calibration instances $(s_j,y_j)$, $j=1,\dots,n$, are the leaf's scores and labels on the \calconf{} images, and $(s_{n+1},y_{n+1})$ is the test instance; the calibrator was fitted on \calfit, so exchangeability of the images makes the $n+1$ pairs exchangeable. Consider the false-$T$ loss $L_j(t)=\mathbf{1}[y_j=0,s_j>t]\in\{0,1\}$, non-increasing and right-continuous in $t$. The feasible set $\{t:(\sum_{j\le n}L_j(t)+1)/(n+1)\le\alpha/2\}$ is an interval $[t^\star,1]$ whose left end is a calibration score or $0$, because the left-hand side is a right-continuous step function with jumps only at calibration scores; the minimum over the candidate grid (calibration scores and $\{0,1\}$) is therefore $t^\star=t_{\mathrm{hi}}$. Let $t'=\min\{t:\frac1{n+1}\sum_{j\le n+1}L_j(t)\le\alpha/2\}$, a symmetric function of the $n+1$ pairs. Since $L_{n+1}\le1$, every $t$ feasible for $t_{\mathrm{hi}}$ is feasible for $t'$, so $t'\le t_{\mathrm{hi}}$ and $L_{n+1}(t_{\mathrm{hi}})\le L_{n+1}(t')$. By exchangeability $\mathbb{E}[L_{n+1}(t')]=\mathbb{E}[\frac1{n+1}\sum_{j\le n+1}L_j(t')]\le\alpha/2$. This is the argument of \citet{angelopoulos2024crc} for losses bounded by $1$. The false-$F$ loss $\mathbf{1}[y=1,s\le t]$ is non-decreasing in $t$, and the same argument with the order reversed gives $\mathbb{E}[\text{false-}F]\le\alpha/2$ for the largest feasible $t_{\mathrm{lo}}$ (the oracle threshold is taken just below the first infeasible score of the $n+1$ points, again a symmetric function). If a constraint is infeasible, the decision is never made and its loss is $0$. Lowering $t_{\mathrm{lo}}$ to $t_{\mathrm{hi}}$ when they cross only removes $F$ decisions. False-$T$ and false-$F$ are disjoint events (one needs $y=0$, the other $y=1$), so the false-determinate probability is at most $\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:answerbound}]
+Let $E_c$ be the event that the decision on leaf $c$ of the test image is false-determinate. Suppose no $E_c$, $c\in\leaves(f)$, occurs. Then every decided leaf of $f$ agrees with $w^\star$, and undetermined leaves and external names are free in $\delta$, so the restriction of $w^\star$ to the variables of $f$ is a completion of $\delta$. If $\val(f,\delta)=T$ every completion satisfies $f$, so $f(w^\star)$ is true; likewise for $F$. Hence $\{\val(f,\delta)\in\{T,F\},\val(f,\delta)\ne f(w^\star)\}\subseteq\bigcup_{c\in\leaves(f)}E_c$. Because $f$ is fixed independently of the test image, \cref{thm:crc} applies to each leaf of $f$ on the same test image, and the union bound gives $\sum_c\Pr(E_c)\le|\leaves(f)|\alpha$. If the events $E_c$ are independent, $\Pr(\bigcup_cE_c)=1-\prod_c(1-\Pr(E_c))\le1-(1-\alpha)^{|\leaves(f)|}$. \Cref{cor:conditional} follows by dividing by $\Pr(\val(f,\delta)\in\{T,F\})$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:witness}]
+Let every image contain none of the leaves $x_1,\dots,x_k$, and let each leaf decision be $T$ independently with probability $\varepsilon$ and $U$ otherwise. Each decision is false-determinate with probability $\varepsilon\le\alpha$, so the hypothesis of \cref{thm:answerbound} holds. For $f=\bigvee_i x_i$, $\val(f,\delta)=T$ iff some leaf is decided $T$, and any single such leaf entails $f$, so the minimal witness has size $1$. The certified \YES{} is always wrong, and $\Pr(\text{certified \YES})=1-(1-\varepsilon)^k$. For $\varepsilon=\alpha\in(0,1)$ and $k\ge2$, $1-(1-\alpha)^k\ge2\alpha-\alpha^2>\alpha$. With the deployed split (false-$T$ at most $\alpha/2$), $\varepsilon=\alpha/2$ and $k\ge3$ give $1-(1-\alpha/2)^k>\alpha$ for every $\alpha\in(0,1)$. The quantity $|W|\alpha=\alpha$ is therefore not a bound. Theorem~\ref{thm:answerbound} gives $k\alpha$, which holds.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cegtr}]
+(i) The dependence check asks whether $g[x{:=}\top]\oplus g[x{:=}\bot]$ is satisfiable over the other variables; the monotonicity check asks whether $\neg g[x{:=}\top]\wedge g[x{:=}\bot]$ (non-decreasing) or $g[x{:=}\top]\wedge\neg g[x{:=}\bot]$ (non-increasing) is satisfiable. Both copies are Tseitin encodings with both implication directions for every gate, so their models projected to the vocabulary are exactly the assignments and the gate variables equal the subformula values. An unsatisfiable answer therefore covers every assignment. (ii) Dependence on $x$ and monotonicity in $x$ are properties of the Boolean function, so they coincide for equivalent formulas. Under the stated assumption, $f^\star$ mentions only mentioned items, so it does not depend on an unmentioned item (D2), and by the Boolean version of \cref{lem:unate} it is monotone in the direction of the extracted parity of each item mentioned with one parity (D3). A formula equivalent to $f^\star$ inherits both properties. Contrapositively, a hard violation implies inequivalence. (iii) $f^\star=a\wedge\neg b$ and $g=a\vee\neg b$ depend on $a$ and $b$, are non-decreasing in $a$ and non-increasing in $b$, and differ on $a=b=\bot$.
+\end{proof}
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Annotation Instructions}\label{app:annotation}
+Annotators see one item per page of a static HTML page: the image, the definitions in plain English, the question, three answer buttons and a reason box. The instructions are reproduced verbatim (Markdown source):
+\VerbatimInput{prompts/annotation_instructions.txt}
+The sample has 600 \bench{PartialMix-H} \test{} items (200 per formal gold state) and 300 \bench{Bool-V4} \test{} items; a pilot of 50 items precedes collection. For \bench{Bool-V4}, whose gold is Boolean, the third button is expected never to be correct; its use is reported as disagreement.
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Property Tests}\label{app:tests}
+\Cref{tab:alltests} lists every property test of the method modules, the statement it checks and its oracle. Randomised tests use fixed seeds. The reasoning core that the system reuses (compiler, exact three-valued evaluator, certificate producer and verifier, incremental compilation) has a further suite of property tests in the artefact. All tests pass on the artefact.
+
+\begin{table*}[p]\centering\scriptsize
+\begin{tabular}{@{}p{0.07\textwidth}p{0.37\textwidth}p{0.5\textwidth}@{}}
+\toprule
+Module & Test & What it asserts \\
+\midrule
+credal & \testname{test_wmc_equals_truth_table} & Exact WMC by Shannon expansion equals truth-table enumeration of $P(f)$ on random formulas with repeated variables. \\
+credal & \testname{test_credal_bounds_equal_vertex_enumeration} & $\Pmin,\Pmax$ equal the minimum and maximum of $P(f)$ over all vertices of the box, for unate and non-unate formulas and mixed degenerate/non-degenerate intervals (\cref{thm:exact}). \\
+credal & \testname{test_credal_bounds_dominate_interior_points} & $P(f)$ at random interior points of the box lies in $[\Pmin,\Pmax]$. \\
+credal & \testname{test_banded_intervals_recover_crisp_supervaluation} & With intervals $\{[1,1],[0,0],[0,1]\}$ and free external names, the credal decision for random $0\le b\le a<1$ equals the exact three-valued value of the independent evaluator (\cref{prop:special}(i)). \\
+credal & \testname{test_point_intervals_are_wmc} & Point intervals give $\Pmin=\Pmax=$ the truth-table probability (\cref{prop:special}(ii)). \\
+credal & \testname{test_frechet_bounds_contain_every_joint_distribution} & For random joint distributions with arbitrary dependence, $P(f)$ lies within the Fr\'echet bounds computed from the marginals. \\
+credal & \testname{test_external_interval_properties} & No hyponyms and $\rho=1$ give $[0,1]$; \cref{eq:ext} in closed form; $u_m$ is non-decreasing in $\rho$ and $l_m$ does not depend on $\rho$. \\
+credal & \testname{test_open_concept_can_be_no_only_with_small_openness} & An open concept with improbable members and hyponyms is \UNK{} at $\rho=1$ and \NO{} at small $\rho$ (\cref{prop:refute}). \\
+credal & \testname{test_budget_error_not_unknown} & Exceeding the vertex budget raises an error and the decision is \ERR, not \UNK. \\
+\midrule
+smt & \testname{test_thorough_value_matches_bruteforce} & The two-query value equals brute-force enumeration of integer completions on random formulas with counts, attributes, intersection and open/closed concepts (\cref{thm:smt}). \\
+smt & \testname{test_exact_counts_are_determinate} & Exact counts give determinate cardinality answers; an open concept with no visible members is \UNK{} for $\cnt\le0$, a closed one \YES. \\
+smt & \testname{test_intersection_concept} & The leaf set of an intersection concept is the intersection of the operands' leaf sets. \\
+smt & \testname{test_inconsistent_evidence_is_error_not_unknown} & An empty count interval yields \ERR, not \UNK. \\
+smt & \testname{test_equivalent_smt} & SMT equivalence under the T-box accepts equivalent fragment formulas, rejects inequivalent ones (including through an external count) and rejects unknown atoms. \\
+\midrule
+conformal & \testname{test_crc_controls_false_determinate_risk_on_average} & In simulation, the mean test false-determinate rate over calibration draws is at most $\alpha$ for three values of $\alpha$ (\cref{thm:crc}). \\
+conformal & \testname{test_crc_infeasible_means_always_undetermined} & With too few calibration instances no threshold is feasible and every decision is $U$. \\
+conformal & \testname{test_thresholds_never_cross} & $t_{\mathrm{lo}}\le t_{\mathrm{hi}}$ on random calibration sets. \\
+conformal & \testname{test_mondrian_per_group_control} & Per-group (Mondrian) thresholds control the false-determinate rate within each group of a two-group simulation. \\
+conformal & \testname{test_answer_bound_holds_for_random_formulas} & In simulation over random formulas, the probability of a determinate and wrong answer is at most $|\leaves(f)|\alpha$ (\cref{thm:answerbound}). \\
+conformal & \testname{test_venn_abers_interval_and_isotonic_oracle} & Venn--Abers intervals satisfy $0\le p_0\le p_1\le1$; the isotonic fit equals scikit-learn's isotonic regression. \\
+conformal & \testname{test_venn_abers_calibration_in_simulation} & In simulation, the realised positive rate within bins of test points lies within the bin's averaged interval up to a tolerance. \\
+\midrule
+cegtr & \testname{test_depends_and_monotone_match_truth_tables} & The SAT dependence and monotonicity checks agree with truth tables on random formulas. \\
+cegtr & \testname{test_counterexample_is_real} & A returned counterexample scene actually flips the formula as reported. \\
+cegtr & \testname{test_check_on_templated_text} & A correct translation passes; a polarity error (D3) and a dependence on an unmentioned item (D2) are detected. \\
+cegtr & \testname{test_repair_loop_converges_with_oracle_translator} & With a scripted translator that fixes the reported error, the loop stops after one repair with no unsatisfied condition. \\
+cegtr & \testname{test_category_expansion_from_text} & Category definitions with nesting and removals are expanded from the text; polarities are extracted; the reference formula passes. \\
+cegtr & \testname{test_v4_phrasing_polarity_and_definitions} & Negation-scope polarity on the rendered definition phrasing, including open categories and removals; a correct formula passes and a polarity error is detected. \\
+\midrule
+parse & \testname{test_parse_bool_longest_match_and_precedence} & Longest-match vocabulary tokens, operator precedence, word operators; unknown items and unbalanced parentheses are rejected. \\
+parse & \testname{test_parse_fragment} & Valid fragment JSON is accepted; invalid operators and non-JSON answers are rejected. \\
+parse & \testname{test_program_to_formula} & A ViperGPT-style program converts to an equivalent formula by exhaustive execution; imports and unknown items are rejected. \\
+\bottomrule
+\end{tabular}
+\caption{Property tests of the method modules.}\label{tab:alltests}
+\end{table*}
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Additional Tables}\label{app:tables}
+\begin{table}[h]\centering\small
+\GenTableFit{TA_benchmark_states}{\linewidth}
+\caption{Gold-state composition of each benchmark per split.}\label{tab:states}
+\end{table}
+
+\begin{table}[h]\centering\small
+\GenTableFit{TA_operating_points}{\linewidth}
+\caption{Every operating point selected on \calconf: $(a,b)$ for \bench{PartialMix-H}, for \bench{PartialMix-W} with $\rhohat$ and with $\rho=1$, and for \bench{PartialMix-LVIS}; the forcing threshold $t$; the symmetric-band $t$ of the ablation; the WMC margin $d$ at matched coverage; the count box threshold and residual quantiles.}\label{tab:oppoints}
+\end{table}
+
+\begin{table}[h]\centering\small
+\GenTableFit{TA_rho_hat}{\linewidth}
+\caption{Estimated residual openness $\rhohat_X$ per open taxonomy concept with Wilson 95\% intervals (\dev{} images, LVIS positives).}\label{tab:rhohat}
+\end{table}
+
+\begin{table*}[h]\centering\small
+\GenTableFit{TA_ci}{\textwidth}
+\caption{Accuracy of every method per benchmark with 95\% image-cluster bootstrap intervals, and the system's paired difference to each method with 95\% two-way intervals.}\label{tab:ci}
+\end{table*}
+
+\section{CEGTR Traces}\label{app:traces}
+\GenTableFit{TA_cegtr_traces}{\linewidth}
+
+\noindent The traces are selected by a fixed rule (the first concepts, by identifier, with at least one repair round) and show each round's violated conditions, the feedback sent and the final certificate.
+
+\section{Extended Cost Tables}\label{app:cost}
+\GenTableFit{TA_cost_extended}{\linewidth}
+
+\noindent Per-workload and per-component timings (MLLM prefill, leaf queries, detectors, calibration, reasoning, certificate generation and verification), p50 and p95, and the one-off costs (model loading, calibration fits).

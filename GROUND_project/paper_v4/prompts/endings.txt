@@ -1,0 +1,15 @@
+Three-state generation ending: Finish with exactly one line:
+'Final answer: YES', 'Final answer: NO' or 'Final answer:
+UNKNOWN'.
+Binary generation ending: Finish with exactly one line:
+'Final answer: YES' or 'Final answer: NO'.
+Three-way scored ending: Answer with one word: yes, no, or
+unknown.
+Binary scored ending: Answer with one word: yes or no.
+Direct chain-of-thought ending (three-state): Think step by
+step about which defined categories are visible, then finish
+with exactly one line: 'Final answer: YES', 'Final answer:
+NO' or 'Final answer: UNKNOWN'.
+Direct chain-of-thought ending (binary): Think step by step
+about which defined categories are visible, then finish with
+exactly one line: 'Final answer: YES' or 'Final answer: NO'.
