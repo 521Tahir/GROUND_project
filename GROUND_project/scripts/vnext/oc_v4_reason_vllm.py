@@ -11,6 +11,7 @@ Questions: PartialMix-H DEV CAL-CONF + TEST (and PartialMix-W with OC_BENCHES). 
 reason[_sc]_<model>_<prompt>[_oracle]__<bench>.jsonl with {image_id, category, split, samples: [...], answer (first sample), n_tokens}; raw
 text tails on Ceph (OC_RAW_DIR). Resumable."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
+sys_path_dir = __import__("os").path.dirname(__import__("os").path.abspath(__file__)); __import__("sys").path.insert(0, sys_path_dir); import v4_jsonl
 import hashlib, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v4_prompts as VP
@@ -54,7 +55,7 @@ for b in BENCHES:
         [dict(json.loads(l), split="test") for l in open(f"{OV}/test_{b}.jsonl")]
     if os.environ.get("OC_SMOKE"): Q = Q[:3] + Q[-3:]
     tag = f"reason{'_sc' if SC > 1 else ''}_{MODEL}_{PROMPT}{'_oracle' if EVID == 'oracle' else ''}{'_smoke' if os.environ.get('OC_SMOKE') else ''}"
-    p_ = f"{OUTD}/{tag}__{b}.jsonl"; done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(p_)} if os.path.exists(p_) else set()
+    p_ = f"{OUTD}/{tag}__{b}.jsonl"; done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(v4_jsonl.repair(p_))} if os.path.exists(p_) else set()
     todo = [q for q in Q if (q["image_id"], q["category"]) not in done]; CH = 256
     with open(p_, "a") as fh, open(f"{RAWD}/{tag}__{b}.jsonl", "a") as fr:
         for s in range(0, len(todo), CH):

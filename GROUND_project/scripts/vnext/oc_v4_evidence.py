@@ -9,6 +9,7 @@
          Grounding-DINO-base (gdino_coco, per-class max score and box scores)
 Output: ontocontrol/v4/evidence/<name>.jsonl. Prompts identical across images; greedy-free logit scoring; seeds irrelevant (deterministic)."""
 import copy, json, os, sys, time, zipfile, collections
+sys_path_dir = __import__("os").path.dirname(__import__("os").path.abspath(__file__)); __import__("sys").path.insert(0, sys_path_dir); import v4_jsonl
 from io import BytesIO
 sys.path.insert(0, os.environ["GROUND_ROOT"])
 import numpy as np, torch
@@ -25,7 +26,7 @@ def load_img(i):
 def a_(w): return ("an " if w[0] in "aeiou" else "a ") + w
 def done_ids(name):
     p = f"{EVD}/{name}{'_smoke' if os.environ.get('OC_SMOKE') else ''}.jsonl"
-    return p, ({json.loads(l)["image_id"] for l in open(p)} if os.path.exists(p) else set())
+    return p, ({json.loads(l)["image_id"] for l in open(v4_jsonl.repair(p))} if os.path.exists(p) else set())
 # ---- needs per image (from the frozen question files) ----
 def qs(b): return [json.loads(l) for sp in ("dev", "test") for l in open(f"{OV}/{sp}_{b}.jsonl")]
 def leaves_of_formula(onto, f, vocab, acc):

@@ -5,6 +5,7 @@ Results are reported as a labelled VLM panel, never as human agreement.
   OC_PANEL = qwen32 (Qwen2.5-VL-32B-Instruct, vLLM TP=2) | internvl8 (InternVL2.5-8B, vLLM) | llama11 (Llama-3.2-11B-Vision-Instruct, HF)
 Output: ontocontrol/v4/outputs/panel_<model>.jsonl {item_id, answer, raw_tail}. Resumable."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
+sys_path_dir = __import__("os").path.dirname(__import__("os").path.abspath(__file__)); __import__("sys").path.insert(0, sys_path_dir); import v4_jsonl
 import json, os, re, sys, time, zipfile
 from io import BytesIO
 from PIL import Image
@@ -26,7 +27,7 @@ def parse(t):
     if not m: return "UNPARSED"
     a = m[-1].upper().replace(" ", "_"); return "CANNOT_DECIDE" if a.startswith("CANNOT") else a
 out_p = f"{OUTD}/panel_{PANEL}{'_smoke' if os.environ.get('OC_SMOKE') else ''}.jsonl"
-done = {json.loads(l)["item_id"] for l in open(out_p)} if os.path.exists(out_p) else set()
+done = {json.loads(l)["item_id"] for l in open(v4_jsonl.repair(out_p))} if os.path.exists(out_p) else set()
 todo = [it for it in ITEMS if it["item_id"] not in done]; t0 = time.time()
 if PANEL in ("qwen32", "internvl8"):
     from vllm import LLM, SamplingParams

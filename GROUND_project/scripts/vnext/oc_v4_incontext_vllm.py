@@ -7,6 +7,7 @@ DEV CAL-FIT demonstrations). Variants (OC_VARIANTS):
 Answers parsed by the first word (direct) or the last 'Final answer: ...' line (cot); anything else -> UNPARSED (counted wrong).
 Output: ontocontrol/v4/outputs/vl32b_<variant>__<bench>.jsonl {image_id, category, split, answer, gen_tokens}. Resumable."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import v4_vllm_guard; v4_vllm_guard.install()
+sys_path_dir = __import__("os").path.dirname(__import__("os").path.abspath(__file__)); __import__("sys").path.insert(0, sys_path_dir); import v4_jsonl
 import hashlib, json, os, random, re, sys, time, zipfile
 from io import BytesIO
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,7 +68,7 @@ for b in BENCHES:
     for variant in VARIANTS:
         if variant == "cot" and b not in ("partialmix_h", "bool_v4"): continue
         p_ = f"{OUTD}/vl32b_{variant}{'_smoke' if SMOKE else ''}__{b}.jsonl"
-        done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(p_)} if os.path.exists(p_) else set()
+        done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(v4_jsonl.repair(p_))} if os.path.exists(p_) else set()
         todo = [q for q in Qs if (q["image_id"], q["category"]) not in done]; CH = 512 if variant != "cot" else 256
         sp = SamplingParams(temperature=0.0, max_tokens=2048 if variant == "cot" else 8)
         with open(p_, "a") as fh:

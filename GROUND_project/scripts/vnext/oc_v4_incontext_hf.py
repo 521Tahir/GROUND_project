@@ -6,6 +6,7 @@ qwen3vl8b (Qwen3-VL-8B-Instruct). For every question (DEV + TEST) of every V4 be
 two prompt endings are scored on the first answer token: binary (" Answer with one word: yes or no." -> m_bin = lse(yes) - lse(no)) and three-way
 (" ... yes, no, or unknown." -> tri = {yes, no, unknown} log-sum-exp scores). Output: ontocontrol/v4/outputs/incontext_<model>_<variant>__<bench>.jsonl."""
 import copy, json, os, sys, time, zipfile, hashlib, random, collections
+sys_path_dir = __import__("os").path.dirname(__import__("os").path.abspath(__file__)); __import__("sys").path.insert(0, sys_path_dir); import v4_jsonl
 from io import BytesIO
 sys.path.insert(0, os.environ["GROUND_ROOT"]); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import torch
@@ -76,7 +77,7 @@ for b in BENCHES:
     for q in Qs: by_img[q["image_id"]].append(q)
     for variant in VARIANTS:
         p_ = f"{OUTD}/incontext_{MODEL}_{variant}{'_smoke' if os.environ.get('OC_SMOKE') else ''}__{b}.jsonl"
-        done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(p_)} if os.path.exists(p_) else set()
+        done = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(v4_jsonl.repair(p_))} if os.path.exists(p_) else set()
         with open(p_, "a") as fh:
             for i, qq in by_img.items():
                 todo = [q for q in qq if (i, q["category"]) not in done]
