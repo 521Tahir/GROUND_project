@@ -26,7 +26,7 @@ if MODEL == "qwen7b":
     vv = VLM("qwen2_5_vl_7b", device="cuda:0"); proc, M = vv.processor, vv.model
 else:
     from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
-    proc = AutoProcessor.from_pretrained("Qwen/Qwen3-VL-8B-Instruct"); M = Qwen3VLForConditionalGeneration.from_pretrained("Qwen/Qwen3-VL-8B-Instruct", torch_dtype=torch.bfloat16, device_map={"": "cuda:0"}).eval()
+    proc = AutoProcessor.from_pretrained("Qwen/Qwen3-VL-8B-Instruct"); M = Qwen3VLForConditionalGeneration.from_pretrained("Qwen/Qwen3-VL-8B-Instruct", torch_dtype=torch.bfloat16, device_map={"": "cuda:0"}).eval(); import v4_fast_patch_embed; v4_fast_patch_embed.install(M)
 tok = proc.tokenizer
 def first_ids(ws): return sorted({tok(w, add_special_tokens=False)["input_ids"][0] for w in ws})
 YS, NS, US = first_ids(("Yes", "yes", " Yes", " yes", "YES")), first_ids(("No", "no", " No", " no", "NO")), first_ids(("Unknown", "unknown", " Unknown", " unknown", "UNKNOWN"))
