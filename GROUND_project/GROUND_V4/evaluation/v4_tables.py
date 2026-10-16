@@ -76,6 +76,120 @@ def t4():
         L.append(row([k.replace("_", "\\_"), f1(m["acc"]), f1(m.get("macro_recall")), f1(m["coverage"]), f1(m["unjustified_no"])]))
     L += ["\\bottomrule", "\\end{tabular}"]; return "\n".join(L)
 open(f"{OUT}/T4_ablations.tex", "w").write(t4())
+
+# ---------------- optional inputs written by the descriptive scripts ----------------
+def opt(p):
+    return json.load(open(p)) if os.path.exists(p) else None
+RD = os.path.dirname(RES)
+COST, CC, PH = opt(f"{RD}/v4_cost.json"), opt(f"{RD}/v4_certificates_change.json"), opt(f"{RD}/v4_posthoc.json")
+def esc(s): return str(s).replace("_", "\\_")
+def tab(spec, head, rows):
+    return "\n".join([f"\\begin{{tabular}}{{{spec}}}", "\\toprule", row(head), "\\midrule"] + rows + ["\\bottomrule", "\\end{tabular}"])
+def cicell(d): return "--" if not d else f"{f1(d['ci95'][0])}--{f1(d['ci95'][1])}"
+def dcell(d): return "--" if not d else f"{f1(d['delta'], True)} [{f1(d['ci95'][0], True)}, {f1(d['ci95'][1], True)}]"
+CI1 = (PH or {}).get("T1_ci", {})
+# T1 with CIs (replaces the CI-free version when the post-hoc file exists)
+if PH:
+    L = []
+    for b, mm in CI1.items():
+        base = (R.get("baselines") or {}).get(b, {})
+        for k, meth in enumerate(sorted(mm, key=lambda m: (m != "GROUND-V4", m))):
+            d = mm[meth]; full = base.get(meth) or {}
+            if meth == "GROUND-V4":
+                full = {"partialmix_h": R["partialmix_h"]["formal"], "partialmix_w": R["partialmix_w"]["rho_hat"], "count_v4": R.get("count_v4"), "attr_v4": R.get("attr_v4"),
+                        "partialmix_lvis": (R.get("partialmix_lvis") or {}).get("hybrid"), "bool_v4": {}}.get(b) or {}
+            L.append(row([esc(b) if k == 0 else "", ("\\textbf{%s}" % meth) if meth == "GROUND-V4" else esc(meth), f1(d["acc"]), cicell(d),
+                          f1(full.get("macro_recall")), f1(full.get("coverage")), f1(full.get("unjustified_no")), dcell(d.get("ground_minus_method"))]))
+        L.append("\\midrule")
+    if L: L.pop()
+    open(f"{OUT}/T1_main.tex", "w").write(tab("llrrrrrr", ["Benchmark", "Method", "Acc.", "95\\% CI", "Macro-rec.", "Cov.", "Unj.\\ NO", "GROUND$-$method [95\\% CI]"], L))
+    for b, mm in (PH.get("T1_panel_gold") or {}).items():
+        for meth, d in mm.items(): mac(name("panelgold", b, meth), f1(d["acc"])); mac(name("panelgold", b, meth, "n"), str(d["n"]))
+# T2 reasoning-only controls (PartialMix-H TEST, formal gold)
+pm = (R.get("baselines") or {}).get("partialmix_h", {}); rows2 = []
+for meth in sorted(k for k in pm if k.startswith("reason") or k.startswith("vl32b") or k.startswith("incontext")):
+    m = pm[meth]
+    if not isinstance(m, dict) or "acc" not in m: rows2.append(row([esc(meth), "\\multicolumn{5}{c}{incomplete}"])); continue
+    d = (CI1.get("partialmix_h") or {}).get(meth, {})
+    rows2.append(row([esc(meth), f1(m["acc"]), cicell(d), f1(m.get("macro_recall")), f1(m["unjustified_no"]), dcell(d.get("ground_minus_method"))]))
+open(f"{OUT}/T2_reasoning.tex", "w").write(tab("lrrrrr", ["Method (PartialMix-H)", "Acc.", "95\\% CI", "Macro-rec.", "Unj.\\ NO", "GROUND$-$method"], rows2))
+# T3 translators (Bool-V4 formula correctness; fragment translations descriptive)
+h3 = R.get("H3") or {}; rows3 = []
+for k in sorted(k for k in h3 if k != "tost" and "_vs_" not in k):
+    v = h3[k]; tost = (h3.get("tost") or {}).get(k)
+    rows3.append(row([esc(k), f"{v['correct']}/{v['n']}", str(v.get("parsed", "--")), f"{v['mean_rounds']:.2f}" if "mean_rounds" in v else "--",
+                      f"{v['gen_tokens_mean']:.0f}" if "gen_tokens_mean" in v else "--", (f"{f1(tost['delta'], True)} [{f1(tost['ci90'][0], True)}, {f1(tost['ci90'][1], True)}]" if tost else "--")]))
+open(f"{OUT}/T3_translators.tex", "w").write(tab("lrrrrr", ["Translator", "Correct", "Parsed", "Rounds", "Tokens", "$\\Delta$acc vs ref.\\ [90\\% CI]"], rows3))
+with open(f"{OUT}/translators.csv", "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["template", "method", "acc"])
+    for k in sorted(k for k in h3 if k != "tost" and "_vs_" not in k):
+        tmpl = k.split(":")[1] if k.startswith("fragment:") else "bool_v4"; meth = k.split(":")[-1] if k.startswith("fragment:") else k
+        w.writerow([tmpl, meth, f"{100 * h3[k]['correct'] / max(1, h3[k]['n']):.2f}"])
+# T5 certificates
+if CC:
+    rows5 = []
+    for al, v in CC["T5"].items():
+        rows5.append(row([al, str(v["certified_determinate"]), str(v["errors"]), f1(100 * v["realised_error"]), f1(100 * v["mean_bound"]) if v["mean_bound"] is not None else "--",
+                          f1(100 * v["mean_bound_independent"]) if v["mean_bound_independent"] is not None else "--",
+                          f"{v['witness_size']['mean']:.2f}" if v["witness_size"]["mean"] is not None else "--",
+                          f"{v['verifier_ms']['p50']:.1f}" if v.get("verifier_ms") else "--"]))
+        for kk in ("certified_determinate", "errors"): mac(name("cert", al, kk), str(v[kk]))
+        mac(name("cert", al, "realised"), f1(100 * v["realised_error"]))
+        if v["mean_bound"] is not None: mac(name("cert", al, "bound"), f1(100 * v["mean_bound"]))
+    open(f"{OUT}/T5_certificates.tex", "w").write(tab("rrrrrrrr", ["$\\alpha$", "Certified", "Errors", "Realised (\\%)", "Bound (\\%)", "Bound indep.", "Witness", "Verify ms"], rows5))
+    tam = CC["T5"]["0.05"].get("tamper", {})
+    for k, v in tam.items(): mac(name("tamper", k), str(v))
+    with open(f"{OUT}/conformal_bound.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["alpha", "realised", "bound", "bound_ind"])
+        for al, v in CC["T5"].items():
+            if v["mean_bound"] is not None: w.writerow([al, f"{100 * v['realised_error']:.3f}", f"{100 * v['mean_bound']:.3f}", f"{100 * v['mean_bound_independent']:.3f}"])
+    rows6 = []
+    with open(f"{OUT}/change.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["idx", "version", "added", "removed", "changed", "stale", "valid"])
+        for k, tr in enumerate(CC["T6_real"] + CC["T6_policy"]):
+            lab = tr.get("to") or tr.get("edit"); st = tr.get("stale_certificates_detected"); va = tr.get("unchanged_certificates_still_valid")
+            rows6.append(row([esc(lab), str(tr["concepts_added"]), str(tr["concepts_removed"]), str(tr["definitions_changed"]),
+                              f"{st[0]}/{st[1]}" if st else "--", f"{va[0]}/{va[1]}" if va else "--", str(tr.get("answers_changed", "--")), str(tr.get("new_leaf_queries_per_image", "--")),
+                              ("yes" if tr["incremental_equals_full"] else "NO") if "incremental_equals_full" in tr else "--"]))
+            w.writerow([k, lab, tr["concepts_added"], tr["concepts_removed"], tr["definitions_changed"], st[0] if st else 0, va[0] if va else 0])
+    open(f"{OUT}/T6_change.tex", "w").write(tab("lrrrrrrrr", ["Change", "Added", "Removed", "Changed", "Stale rejected", "Unchanged valid", "Answers changed", "New leaves", "Incr.=full"], rows6))
+    mac("VCcImages", str(CC["n_images"]))
+# T7 cost
+if COST:
+    rows7 = []; S = COST["summary_seconds"]
+    for wl in ("W1", "W2", "W3", "W4"):
+        rows7.append(row([wl] + [f"{S[p_][wl]['p50']:.2f} / {S[p_][wl]['p95']:.2f}" for p_ in ("ground_full", "ground_nodet", "b1_cached")]))
+        for p_ in ("ground_full", "ground_nodet", "b1_cached"): mac(name("cost", wl, p_, "pfifty"), f"{S[p_][wl]['p50']:.2f}"); mac(name("cost", wl, p_, "pninetyfive"), f"{S[p_][wl]['p95']:.2f}")
+    open(f"{OUT}/T7_cost.tex", "w").write(tab("lrrr", ["Workload", "GROUND-V4 (p50 / p95 s)", "w/o detectors", "In-context B1, cached"], rows7))
+    mac("VCostImages", str(COST["images"])); mac("VCostPeakMem", f"{COST['peak_gpu_mem_gb']:.1f}")
+    for k, v in COST["fixed_costs_s"].items(): mac(name("cost fixed", k), f"{v:.1f}")
+# T8 panel
+if PH and PH.get("T8"):
+    rows8 = []
+    for nm, v in PH["T8"].items():
+        if nm == "pairwise_kappa": continue
+        rows8.append(row([esc(nm), str(v["n"]), f"{v['kappa_all']:.2f}" if v["kappa_all"] is not None else "--", f"{v['kappa_determinate']:.2f}" if v["kappa_determinate"] is not None else "--",
+                          f1(100 * v["agreement_unknown"]) if v["agreement_unknown"] is not None else "--"]))
+        if v["kappa_all"] is not None: mac(name("panel", nm, "kappa"), f"{v['kappa_all']:.2f}")
+    open(f"{OUT}/T8_panel.tex", "w").write(tab("lrrrr", ["Judge", "Items", "$\\kappa$ (all)", "$\\kappa$ (determinate)", "UNKNOWN agr.\\ (\\%)"], rows8))
+# T9 renaming
+if PH and PH.get("T9"):
+    rows9 = []
+    for b, mm in PH["T9"].items():
+        conds = sorted({c for v in mm.values() for c in v})
+        rows9.append("\\multicolumn{%d}{l}{\\textit{%s} (%s)} \\\\" % (1 + len(conds), esc(b), ", ".join(conds)))
+        for meth in sorted(mm, key=lambda m: (m != "GROUND-V4", m)):
+            rows9.append(row([esc(meth)] + [f"{f1(mm[meth][c]['acc'])} [{f1(mm[meth][c]['ci95'][0])}, {f1(mm[meth][c]['ci95'][1])}]" if c in mm[meth] else "--" for c in conds]))
+    open(f"{OUT}/T9_renaming.tex", "w").write(tab("l" + "r" * 4, ["Method", "\\multicolumn{4}{c}{accuracy by name condition [95\\% CI]}"], rows9))
+# risk-coverage curve: GROUND-V4 alpha sweep and baselines' single operating points
+with open(f"{OUT}/riskcov.csv", "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["method", "coverage", "risk"])
+    for k, m in sorted((R.get("ablations") or {}).items()):
+        if k.startswith("alpha_") and m.get("selective_acc") is not None: w.writerow(["GROUND-V4", f"{m['coverage']:.2f}", f"{100 - m['selective_acc']:.2f}"])
+    m = R["partialmix_h"]["formal"]
+    if m.get("selective_acc") is not None: w.writerow(["GROUND-V4", f"{m['coverage']:.2f}", f"{100 - m['selective_acc']:.2f}"])
+    for k, m in sorted(pm.items()):
+        if isinstance(m, dict) and m.get("selective_acc") is not None: w.writerow([k, f"{m['coverage']:.2f}", f"{100 - m['selective_acc']:.2f}"])
 # ---------------- figure data ----------------
 with open(f"{OUT}/rho_sensitivity.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["rho", "point", "acc", "macro", "coverage", "unj"])
