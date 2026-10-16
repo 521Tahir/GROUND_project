@@ -52,3 +52,12 @@ Neither change touches H1–H5, their gold, their operating-point rules or their
   `evaluation/v4_tables.py` extended to T1 (with CIs) – T9 and the figure CSVs; `evaluation/v4_check_paper.py` is the macro checker.
 - **Pre-registered baselines missing from the locked script, added to `v4_posthoc.py` (2026-10-16; descriptive, not in the Holm family):** noisy-OR (product / noisy-OR composition over the same point probabilities as the WMC comparator), top-k (k most probable leaves present, k on CAL-CONF), conformal selective prediction on the WMC point probability (CRC of the selective error at α), a trained three-way logistic head (CAL-FIT question features: WMC probability, credal bounds, #variables, open), and confidence abstention of the in-context B1 rows at GROUND-V4's TEST coverage. Thresholds/k/training on DEV only. Implemented after the 7B/8B in-context outputs existed but before any TEST analysis; dry-run on DEV with TEST reads redirected (`OC_V4_PH_DRY`). Also `H2_joint`: P(certified ∧ wrong) over all TEST questions vs the mean |leaves|·α — the quantity the theorem bounds (the locked H2 compares the conditional rate; both reported).
 - Test `test_banded_intervals_recover_v3_supervaluation` renamed `..._crisp_supervaluation` (anonymity); 30 V4 tests pass.
+
+### 2026-10-16 23:17 UTC — exploratory Qwen2.5-32B step-by-step row
+- V4J9rs_qwen25_32b (corrected prompt, SC x5, as pre-registered) finished in 617 s: Qwen2.5-32B-Instruct has no thinking mode and the
+  shared reasoning prompt does not ask for step-by-step reasoning, so it answered every question with a single "Final answer:" line
+  (mean 5.6 generated tokens vs 745 for Qwen3-32B thinking and 486 for R1-Distill). The pre-registered row is kept as run.
+- To avoid an under-powered baseline, an exploratory row V4J9rs_qwen25_32b_cot (OC_PROMPT=corrected_cot: the same prompt plus one
+  step-by-step instruction) is queued (tmux v4cot, scripts/vnext/v4_extra_cot.sh). Its file tag is outside the locked H1 glob, so it
+  never enters the confirmatory competitor selection; it is reported as a descriptive row and labelled exploratory in the paper.
+- V4J12tr_qwen25_r2 (translators) DONE after the python-sat fix.
