@@ -328,3 +328,26 @@ Per-generation fields `n_assertions, n_linked, eligible, local_pass, symbolic_co
 for the manuscript's verification-and-coverage table (C_ext, C_link, C_elig, P_local, P_joint|elig, P_joint,all).
 No existing metric (ccr, ccr_assertion, e32_*) changed; added after the deployed scores were known, purely to
 report coverage. Applies to every method the certificate is run on (GROUND only; baselines have no certificate).
+
+## 2026-10-17 — V4 translator runner: context-length guard and truncated-thinking history (all translator methods)
+`scripts/vnext/oc_v4_translate_vllm.py` (vnext worktree). V4J12tr_qwen3_r2 aborted in the Logic-LM-style loop with
+"decoder prompt (length 14389) is longer than the maximum model length of 14336": when Qwen3 thinking was cut off at
+8,192 tokens (no `</think>`), the unfinished reasoning was fed back as the assistant turn and the next round overflowed.
+Fixes (every method, both models): (1) an output cut off inside `<think>` has no visible answer and is fed back as an
+empty assistant turn; (2) each request's output budget is min(nominal, context left), and a prompt leaving < 256 tokens
+is not sent and counts as unparsed (never a crash). For Qwen2.5-32B (no thinking mode) (1) is a no-op and (2) matches
+vLLM's existing stop-at-context behaviour, so the completed V4J12tr_qwen25_r2 outputs are unaffected and not re-run.
+Discovered from a crash, before any translator accuracy was computed by the analysis scripts.
+
+## 2026-10-17 — V4 prompts: renamed rule concepts linked to their displayed name (all text-based methods)
+`scripts/vnext/v4_prompts.py:definitions` (vnext worktree). 24 PartialMix-H scene concepts carry a natural-language rule that paraphrases
+the concept (e.g. "A sports scene is supervised if ..." for `supervised sports`). Under renaming (nonce / neutral / misleading names) the
+old code replaced the key inside the rule text, which never matched, so the question asked about a name ("nosivun") that no definition
+mentioned. Found by reading Qwen2.5-32B step-by-step outputs ("'nosivun' is not defined"). Affects every method that reads the definitions
+as text (in-context B1/B1f, reasoning-only, the cost workload, later jobs); not GROUND-V4, which evaluates the formula, and not B0
+(name only). Fix: such a rule is introduced by 'In this task, an image shows "<name>" exactly when the following holds.' Real-name prompts
+are byte-identical. Re-run: `v4_namelink_patch.py` lists, per output file, the rows whose prompt text changes (406 per reasoning file,
+485 per in-context B1/B1f PartialMix-H file; demonstrations unchanged; all other benchmarks unaffected), moves each original file to
+`outputs/superseded_namelink_20261017/` (with sha256 manifest) and seeds the new file with the unaffected rows verbatim; the original jobs
+are re-submitted as `<job>_nl` and generate only those rows (`v4_namelink_rerun.sh`). Discovered before the confirmatory analysis was run
+and before any GROUND-vs-baseline comparison on V4 TEST was computed.

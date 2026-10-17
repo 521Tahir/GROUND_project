@@ -61,3 +61,12 @@ Neither change touches H1–H5, their gold, their operating-point rules or their
   step-by-step instruction) is queued (tmux v4cot, scripts/vnext/v4_extra_cot.sh). Its file tag is outside the locked H1 glob, so it
   never enters the confirmatory competitor selection; it is reported as a descriptive row and labelled exploratory in the paper.
 - V4J12tr_qwen25_r2 (translators) DONE after the python-sat fix.
+
+### 2026-10-17 07:40–08:00 UTC — two harness fixes (all methods), affected rows re-generated
+- V4J12tr_qwen3_r2 failed (prompt 14,389 > 14,336 tokens in the Logic-LM loop: truncated Qwen3 thinking fed back as the assistant turn).
+  Fixed in oc_v4_translate_vllm.py (truncated thinking dropped from history; per-request budget capped to the context left). Qwen2.5
+  translator outputs unaffected. Resubmitted as V4J12tr_qwen3_r3 (tmux v4tr).
+- Name-link bug in v4_prompts.definitions: 24 rule-type PartialMix-H concepts, under renaming, were asked about a name no definition
+  mentioned (text baselines only; GROUND-V4 and B0 unaffected). Fixed; v4_namelink_patch.py superseded the affected rows (406 per
+  reasoning file, 485 per in-context B1/B1f PartialMix-H file; originals in outputs/superseded_namelink_20261017/ with a sha256 manifest);
+  the eight affected jobs are re-submitted as <job>_nl (tmux v4nl) and generate only those rows. Both in docs/HARNESS_CHANGELOG.md.
