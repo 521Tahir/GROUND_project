@@ -8,7 +8,7 @@ VENV="export HF_HUB_CACHE=/ceph_data/tahirahmad/GROUND_v2/data/hf/hub PYTHONUNBU
 idle() { while true; do busy=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '($1==8||$1==9) && $2>1000' | wc -l)
     [ -z "$(ls $Q/running $Q/pending 2>/dev/null | grep json)" ] && [ "$busy" = 0 ] && return; sleep 30; done; }
 for m in qwen25 qwen3; do
-  J=V4J12tr_${m}_r2; [ -f $Q/done/${J}_$H.json ] && continue
+  J=V4J12tr_${m}_$([ $m = qwen3 ] && echo r3 || echo r2); [ -f $Q/done/${J}_$H.json ] && continue   # qwen3 r2 hit the context limit (fixed 2026-10-17)
   M=$([ $m = qwen25 ] && echo qwen25_32b || echo qwen3_32b)
   idle; bash scripts/vnext/submit89.sh $J 0 P0 "$VENV OC_MODEL=$M;" "$PYV scripts/vnext/oc_v4_translate_vllm.py" >> $LOG 2>&1; echo "[$(date -u +%FT%TZ)] SUBMIT $J (rerun)" >> $LOG
   while [ ! -f $Q/done/${J}_$H.json ] && [ ! -f $Q/failed/${J}_$H.json ]; do sleep 60; done
