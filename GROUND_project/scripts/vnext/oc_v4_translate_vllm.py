@@ -19,15 +19,24 @@ W = os.environ["VNEXT_W"]; OV = f"{W}/ontocontrol/v4"; OUTD = f"{OV}/outputs"; o
 MODEL = os.environ.get("OC_MODEL", "qwen25_32b"); HF = {"qwen25_32b": "Qwen/Qwen2.5-32B-Instruct", "qwen3_32b": "Qwen/Qwen3-32B"}[MODEL]
 METHODS = os.environ.get("OC_METHODS", "b2,b2cot,logiclm,viper,cegtr").split(","); ROUNDS = 5; LL_ROUNDS = 3
 COCO = json.load(open(f"{OV}/vocab.json"))["COCO"]; SMOKE = bool(os.environ.get("OC_SMOKE"))
-THINK = MODEL == "qwen3_32b"; COT_TOK = 8192 if THINK else 2048
+THINK = MODEL == "qwen3_32b"; COT_TOK = 8192 if THINK else 2048; MAXLEN_ = COT_TOK + 6144
 from vllm import LLM, SamplingParams
-llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=COT_TOK + 6144, gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True)
+llm = LLM(model=HF, tensor_parallel_size=int(os.environ.get("OC_TP", "2")), dtype="bfloat16", max_model_len=MAXLEN_, gpu_memory_utilization=0.92, seed=0, disable_custom_all_reduce=True, enforce_eager=True)
 tok = llm.get_tokenizer()
 def gen(convs, cot):
+    """Per-request output budget = min(nominal, context left); a prompt that leaves < 256 tokens is not sent and counts as unparsed
+    (harness fix 2026-10-17, all methods: a multi-round conversation could exceed max_model_len and abort the whole job)."""
     texts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True, **({"enable_thinking": cot} if THINK else {})) for c in convs]
-    outs = llm.generate(texts, SamplingParams(temperature=0.0, max_tokens=COT_TOK if cot else 512), use_tqdm=False)
-    return [(o.outputs[0].text, len(o.outputs[0].token_ids)) for o in outs]
-def strip_think(t): return t.split("</think>")[-1].strip()
+    lens = [len(tok(t, add_special_tokens=False).input_ids) for t in texts]; cap = COT_TOK if cot else 512
+    idx = [i for i, n in enumerate(lens) if MAXLEN_ - n - 16 >= 256]; res = [("", 0)] * len(texts)
+    outs = [] if not idx else llm.generate([texts[i] for i in idx], [SamplingParams(temperature=0.0, max_tokens=min(cap, MAXLEN_ - lens[i] - 16)) for i in idx], use_tqdm=False)
+    for i, o in zip(idx, outs): res[i] = (o.outputs[0].text, len(o.outputs[0].token_ids))
+    return res
+def strip_think(t):
+    """visible answer text; in thinking mode an output cut off inside <think> (no </think>) has no visible answer, so the unfinished
+    reasoning is not fed back as the assistant turn (harness fix 2026-10-17)."""
+    if THINK and "<think>" in t and "</think>" not in t: return ""
+    return t.split("</think>")[-1].strip()
 def texts_of(b):
     O = json.load(open(f"{OV}/ontology_{b}.json")); o, names = O["ontology"], O.get("names", {}); out = {}
     for k, v in o.items():
