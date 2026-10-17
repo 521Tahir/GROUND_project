@@ -25,3 +25,6 @@ fi
 if ! tmux has-session -t v4cot 2>/dev/null; then
   cd $C && tmux new-session -d -s v4cot "bash scripts/vnext/v4_extra_cot.sh"
 fi
+if ! tmux has-session -t v4nl 2>/dev/null && ! grep -q "namelink rerun end" $L; then
+  cd $C && tmux new-session -d -s v4nl "bash scripts/vnext/v4_namelink_rerun.sh"
+fi

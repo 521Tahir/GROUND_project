@@ -66,8 +66,11 @@ def category_text(onto, x, seen=None):
             if o in onto: out += category_text(onto, o, seen)
     return out
 
-def definitions(onto, names, k):
-    """(display name, list of definition sentences) for a question about concept k."""
+def definitions(onto, names, k, link=True):
+    """(display name, list of definition sentences) for a question about concept k. link (harness fix 2026-10-17, all methods): when a
+    renamed scene concept's natural-language rule does not contain its key (e.g. "A sports scene is supervised if ..." for "supervised
+    sports"), the rule is introduced by a sentence naming the displayed name; link=False reproduces the earlier text (used only to find
+    the affected prompts)."""
     v = onto[k]; disp = (names.get(k) or [k])[0] if isinstance(names.get(k), (list, tuple)) else k
     if "formula" in v:
         out = [v["nl"]] if v.get("nl") else [f'In this task, an image shows "{disp}" exactly when {render_formula(v["formula"], {kk: (vv[0] if isinstance(vv, (list, tuple)) else vv) for kk, vv in names.items()})}.']
@@ -80,7 +83,9 @@ def definitions(onto, names, k):
             else: [coll(y) for y in f[t]]
         coll(v["formula"]); seen = set()
         for c in sorted(cats): out += category_text(onto, c, seen)
-        if v.get("nl") and disp != k: out[0] = out[0].replace(k, disp)
+        if v.get("nl") and disp != k:
+            if k in out[0]: out[0] = out[0].replace(k, disp)
+            elif link: out[0] = f'In this task, an image shows "{disp}" exactly when the following holds. {out[0]}'
         return disp, out
     return k, category_text(onto, k)
 
