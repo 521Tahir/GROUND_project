@@ -1,0 +1,14 @@
+extra baselines partialmix_h ['conformal_selective', 'noisy_or', 'threeway_head', 'top_k']
+extra baselines partialmix_w ['conformal_selective', 'noisy_or', 'threeway_head', 'top_k']
+extra baselines bool_v4 ['noisy_or', 'top_k']
+CI partialmix_h 26
+CI partialmix_w 15
+CI partialmix_lvis 9
+CI bool_v4 12
+CI count_v4 9
+CI attr_v4 9
+error taxonomy 26 methods
+T9 partialmix_h 26 methods
+T9 partialmix_w 15 methods
+T9 bool_v4 12 methods
+wrote /home/tahirahmad/GROUND_project/GROUND_V4/results/v4_posthoc.json

@@ -82,6 +82,7 @@ def opt(p):
     return json.load(open(p)) if os.path.exists(p) else None
 RD = os.path.dirname(RES)
 COST, CC, PH = opt(f"{RD}/v4_cost.json"), opt(f"{RD}/v4_certificates_change.json"), opt(f"{RD}/v4_posthoc.json")
+BOOLM = opt(f"{RD}/v4_bool_metrics.json")   # descriptive Bool-V4 macro-recall/coverage/unjustified-NO for GROUND-V4 (v4_bool_metrics.py)
 def esc(s): return str(s).replace("_", "\\_")
 def tab(spec, head, rows):
     return "\n".join([f"\\begin{{tabular}}{{{spec}}}", "\\toprule", row(head), "\\midrule"] + rows + ["\\bottomrule", "\\end{tabular}"])
@@ -97,7 +98,7 @@ if PH:
             d = mm[meth]; full = base.get(meth) or (PH.get("extra_baselines") or {}).get(b, {}).get(meth) or {}
             if meth == "GROUND-V4":
                 full = {"partialmix_h": R["partialmix_h"]["formal"], "partialmix_w": R["partialmix_w"]["rho_hat"], "count_v4": R.get("count_v4"), "attr_v4": R.get("attr_v4"),
-                        "partialmix_lvis": (R.get("partialmix_lvis") or {}).get("hybrid"), "bool_v4": {}}.get(b) or {}
+                        "partialmix_lvis": (R.get("partialmix_lvis") or {}).get("hybrid"), "bool_v4": BOOLM}.get(b) or {}
             L.append(row([esc(b) if k == 0 else "", ("\\textbf{%s}" % meth) if meth == "GROUND-V4" else esc(meth), f1(d["acc"]), cicell(d),
                           f1(full.get("macro_recall")), f1(full.get("coverage")), f1(full.get("unjustified_no")), dcell(d.get("ground_minus_method"))]))
         L.append("\\midrule")

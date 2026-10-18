@@ -1,0 +1,27 @@
+\begin{tabular}{lllrrrr}
+\toprule
+Benchmark & Gold & Split & $N$ & YES (\%) & NO (\%) & UNKNOWN (\%) \\
+\midrule
+PartialMix-H & formal & DEV & 1799 & 599 (33.3) & 600 (33.4) & 600 (33.4) \\
+ & formal & TEST & 3600 & 1200 (33.3) & 1200 (33.3) & 1200 (33.3) \\
+\midrule
+PartialMix-W & world & DEV & 763 & 100 (13.1) & 63 (8.3) & 600 (78.6) \\
+ & world & TEST & 1500 & 186 (12.4) & 114 (7.6) & 1200 (80.0) \\
+ & world, strict & DEV & 763 & 100 (13.1) & 56 (7.3) & 607 (79.6) \\
+ & world, strict & TEST & 1500 & 185 (12.3) & 87 (5.8) & 1228 (81.9) \\
+ & formal & DEV & 763 & 0 (0.0) & 0 (0.0) & 763 (100.0) \\
+ & formal & TEST & 1500 & 0 (0.0) & 0 (0.0) & 1500 (100.0) \\
+\midrule
+PartialMix-LVIS & formal & DEV & 960 & 301 (31.4) & 59 (6.1) & 600 (62.5) \\
+ & formal & TEST & 1969 & 641 (32.6) & 128 (6.5) & 1200 (60.9) \\
+\midrule
+Bool-V4 & binary & DEV & 1632 & 816 (50.0) & 816 (50.0) & -- \\
+ & binary & TEST & 4800 & 2400 (50.0) & 2400 (50.0) & -- \\
+\midrule
+Count-V4 & formal & DEV & 1800 & 600 (33.3) & 600 (33.3) & 600 (33.3) \\
+ & formal & TEST & 3600 & 1200 (33.3) & 1200 (33.3) & 1200 (33.3) \\
+\midrule
+Attr-V4 & formal & DEV & 1308 & 108 (8.3) & 600 (45.9) & 600 (45.9) \\
+ & formal & TEST & 2598 & 198 (7.6) & 1200 (46.2) & 1200 (46.2) \\
+\bottomrule
+\end{tabular}

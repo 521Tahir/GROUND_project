@@ -1,0 +1,24 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Translator & Correct & Parsed & Rounds & Tokens & $\Delta$acc vs ref.\ [90\% CI] \\
+\midrule
+fragment:attr\_v4:qwen25\_32b\_b2 & 20/32 & 28 & -- & -- & -- \\
+fragment:attr\_v4:qwen25\_32b\_b2cot & 24/32 & 30 & -- & -- & -- \\
+fragment:attr\_v4:qwen3\_32b\_b2 & 17/32 & 29 & -- & -- & -- \\
+fragment:attr\_v4:qwen3\_32b\_b2cot & 28/32 & 32 & -- & -- & -- \\
+fragment:count\_v4:qwen25\_32b\_b2 & 35/40 & 39 & -- & -- & -- \\
+fragment:count\_v4:qwen25\_32b\_b2cot & 32/40 & 36 & -- & -- & -- \\
+fragment:count\_v4:qwen3\_32b\_b2 & 36/40 & 40 & -- & -- & -- \\
+fragment:count\_v4:qwen3\_32b\_b2cot & 27/40 & 35 & -- & -- & -- \\
+qwen25\_32b\_b2 & 21/72 & 46 & 0.00 & 48 & -- \\
+qwen25\_32b\_b2cot & 44/72 & 63 & 0.00 & 495 & -- \\
+qwen25\_32b\_cegtr & 54/72 & 70 & 0.46 & 641 & -4.3 [-7.7, -1.4] \\
+qwen25\_32b\_logiclm & 45/72 & 68 & 0.21 & 499 & -- \\
+qwen25\_32b\_viper & 29/72 & 37 & 0.00 & 140 & -- \\
+qwen3\_32b\_b2 & 24/72 & 45 & 0.00 & 51 & -- \\
+qwen3\_32b\_b2cot & 49/72 & 58 & 0.00 & 2462 & -- \\
+qwen3\_32b\_cegtr & 58/72 & 64 & 1.06 & 5833 & -5.9 [-10.2, -2.1] \\
+qwen3\_32b\_logiclm & 57/72 & 67 & 0.35 & 4486 & -- \\
+qwen3\_32b\_viper & 17/72 & 33 & 0.00 & 162 & -- \\
+\bottomrule
+\end{tabular}

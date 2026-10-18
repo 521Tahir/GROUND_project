@@ -1,0 +1,29 @@
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Pipeline & WL & p50 & p95 & Mean & Prefill & Queries (\#) & Detect. & Reason. & Cert.\ (ms) \\
+\midrule
+GROUND-V4 & W1 & 5.20 & 7.28 & 5.78 & 0.62 & 0.93 (29) & 4.20 & 0.02 & 0.2/0.5 \\
+ & W2 & 9.01 & 12.53 & 9.49 & 0.20 & 4.73 (144) & 4.49 & 0.07 & 1.6/3.8 \\
+ & W3 & 11.07 & 14.56 & 11.98 & 0.19 & 6.16 (190) & 5.01 & 0.59 & 11.8/17.1 \\
+ & W4 & 9.00 & 12.15 & 9.43 & 0.19 & 4.66 (144) & 4.46 & 0.07 & 13.6/29.3 \\
+\midrule
+w/o det. & W1 & 0.89 & 2.74 & 1.15 & 0.19 & 0.95 (29) & -- & 0.01 & 0.2/0.6 \\
+ & W2 & 4.50 & 7.87 & 4.91 & 0.19 & 4.68 (144) & -- & 0.04 & 1.5/3.6 \\
+ & W3 & 6.12 & 10.57 & 8.13 & 0.19 & 6.13 (190) & -- & 1.79 & 10.9/14.7 \\
+ & W4 & 4.59 & 7.73 & 4.97 & 0.18 & 4.66 (144) & -- & 0.08 & 13.6/29.4 \\
+\midrule
+B1 cached & W1 & 0.27 & 0.34 & 0.28 & 0.19 & 0.08 (1) & -- & -- & -- \\
+ & W2 & 0.66 & 0.78 & 0.66 & 0.19 & 0.47 (6) & -- & -- & -- \\
+ & W3 & 1.43 & 1.56 & 1.44 & 0.19 & 1.25 (14) & -- & -- & -- \\
+ & W4 & 4.75 & 5.42 & 4.85 & 0.19 & 4.66 (60) & -- & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{One-off costs (s); Cert.\ = certificate generation/verification}} \\
+\multicolumn{4}{l}{import, load stored evidence} & 22.88 & \multicolumn{5}{l}{} \\
+\multicolumn{4}{l}{calibration fits} & 2.69 & \multicolumn{5}{l}{} \\
+\multicolumn{4}{l}{ontology compilation} & 0.00 & \multicolumn{5}{l}{} \\
+\multicolumn{4}{l}{load Qwen2.5-VL-7B} & 73.55 & \multicolumn{5}{l}{} \\
+\multicolumn{4}{l}{load OWLv2-large} & 17.62 & \multicolumn{5}{l}{} \\
+\multicolumn{4}{l}{load Grounding-DINO} & 17.04 & \multicolumn{5}{l}{} \\
+\multicolumn{4}{l}{peak GPU memory (GB)} & 21.4 & \multicolumn{5}{l}{100 images, NVIDIA RTX A6000} \\
+\bottomrule
+\end{tabular}
