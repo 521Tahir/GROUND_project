@@ -321,7 +321,7 @@
   "zip": "train2014",
   "question": "Does this image show \"kitchen hazard\"?",
   "definitions": [
-   "Food is near electronics if food and an electrical device are both present.",
+   "In this task, an image shows \"kitchen hazard\" exactly when the following holds. Food is near electronics if food and an electrical device are both present.",
    "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -509,7 +509,7 @@
   "zip": "train2014",
   "question": "Does this image show \"zezelosh\"?",
   "definitions": [
-   "A lot is non-food if it contains no perishables.",
+   "In this task, an image shows \"zezelosh\" exactly when the following holds. A lot is non-food if it contains no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here."
   ],
   "formal_gold": "NO",
@@ -662,7 +662,7 @@
   "zip": "val2014",
   "question": "Does this image show \"pulonok\"?",
   "definitions": [
-   "A lot needs inspection if it contains resale kitchenware and small electronics.",
+   "In this task, an image shows \"pulonok\" exactly when the following holds. A lot needs inspection if it contains resale kitchenware and small electronics.",
    "Resale kitchenware covers bowls, cups, forks, spoons, wine glasses and bottles, and also vases; knives are never resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -677,7 +677,7 @@
   "zip": "train2014",
   "question": "Does this image show \"kitchen hazard\"?",
   "definitions": [
-   "Food is near electronics if food and an electrical device are both present.",
+   "In this task, an image shows \"kitchen hazard\" exactly when the following holds. Food is near electronics if food and an electrical device are both present.",
    "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -753,7 +753,7 @@
   "zip": "train2014",
   "question": "Does this image show \"unsupervised sports equipment\"?",
   "definitions": [
-   "A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
+   "In this task, an image shows \"unsupervised sports equipment\" exactly when the following holds. A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "People means persons.",
    "Sharp tools are knives and scissors."
@@ -995,7 +995,7 @@
   "zip": "train2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -1209,7 +1209,7 @@
   "zip": "val2014",
   "question": "Does this image show \"kitchen hazard\"?",
   "definitions": [
-   "Food is near electronics if food and an electrical device are both present.",
+   "In this task, an image shows \"kitchen hazard\" exactly when the following holds. Food is near electronics if food and an electrical device are both present.",
    "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -1237,7 +1237,7 @@
   "zip": "train2014",
   "question": "Does this image show \"decor or kitchen lot\"?",
   "definitions": [
-   "A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
+   "In this task, an image shows \"decor or kitchen lot\" exactly when the following holds. A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
    "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
@@ -1484,7 +1484,7 @@
   "zip": "val2014",
   "question": "Does this image show \"nosivun\"?",
   "definitions": [
-   "A sports scene is supervised if sports equipment is present and a person is present.",
+   "In this task, an image shows \"nosivun\" exactly when the following holds. A sports scene is supervised if sports equipment is present and a person is present.",
    "People means persons.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -1527,7 +1527,7 @@
   "zip": "train2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -1557,7 +1557,7 @@
   "zip": "train2014",
   "question": "Does this image show \"nosivun\"?",
   "definitions": [
-   "A sports scene is supervised if sports equipment is present and a person is present.",
+   "In this task, an image shows \"nosivun\" exactly when the following holds. A sports scene is supervised if sports equipment is present and a person is present.",
    "People means persons.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -1759,7 +1759,7 @@
   "zip": "val2014",
   "question": "Does this image show \"pet-free food area\"?",
   "definitions": [
-   "Glassware is at risk if glassware and sports equipment are both present.",
+   "In this task, an image shows \"pet-free food area\" exactly when the following holds. Glassware is at risk if glassware and sports equipment are both present.",
    "Glassware is wine glasses and bottles.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -1877,7 +1877,7 @@
   "zip": "val2014",
   "question": "Does this image show \"animal in kitchen\"?",
   "definitions": [
-   "A food area is pet-free if food is present and no animal is present.",
+   "In this task, an image shows \"animal in kitchen\" exactly when the following holds. A food area is pet-free if food is present and no animal is present.",
    "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -2356,7 +2356,7 @@
   "zip": "val2014",
   "question": "Does this image show \"unsupervised sports equipment\"?",
   "definitions": [
-   "A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
+   "In this task, an image shows \"unsupervised sports equipment\" exactly when the following holds. A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "People means persons.",
    "Sharp tools are knives and scissors."
@@ -2527,7 +2527,7 @@
   "zip": "train2014",
   "question": "Does this image show \"fimifik\"?",
   "definitions": [
-   "A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
+   "In this task, an image shows \"fimifik\" exactly when the following holds. A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
    "People means persons.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
@@ -2634,7 +2634,7 @@
   "zip": "val2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -2921,7 +2921,7 @@
   "zip": "val2014",
   "question": "Does this image show \"food near electronics\"?",
   "definitions": [
-   "Livestock is near a road if a horse, a cow or a sheep is present together with a powered vehicle.",
+   "In this task, an image shows \"food near electronics\" exactly when the following holds. Livestock is near a road if a horse, a cow or a sheep is present together with a powered vehicle.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
   "formal_gold": "NO",
@@ -3041,7 +3041,7 @@
   "zip": "val2014",
   "question": "Does this image show \"zezelosh\"?",
   "definitions": [
-   "A lot is non-food if it contains no perishables.",
+   "In this task, an image shows \"zezelosh\" exactly when the following holds. A lot is non-food if it contains no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -3438,7 +3438,7 @@
   "zip": "val2014",
   "question": "Does this image show \"food hygiene violation\"?",
   "definitions": [
-   "A dining area is safe if it contains seating and food and contains no sharp tool.",
+   "In this task, an image shows \"food hygiene violation\" exactly when the following holds. A dining area is safe if it contains seating and food and contains no sharp tool.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here.",
    "Seating is chairs, couches and benches.",
    "Sharp tools are knives and scissors."
@@ -4254,7 +4254,7 @@
   "zip": "val2014",
   "question": "Does this image show \"unsupervised sports equipment\"?",
   "definitions": [
-   "A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
+   "In this task, an image shows \"unsupervised sports equipment\" exactly when the following holds. A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "People means persons.",
    "Sharp tools are knives and scissors."
@@ -4434,7 +4434,7 @@
   "zip": "train2014",
   "question": "Does this image show \"unsupervised sports equipment\"?",
   "definitions": [
-   "A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
+   "In this task, an image shows \"unsupervised sports equipment\" exactly when the following holds. A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "People means persons.",
    "Sharp tools are knives and scissors."
@@ -4791,7 +4791,7 @@
   "zip": "train2014",
   "question": "Does this image show \"decor or kitchen lot\"?",
   "definitions": [
-   "A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
+   "In this task, an image shows \"decor or kitchen lot\" exactly when the following holds. A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
    "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
@@ -4821,7 +4821,7 @@
   "zip": "train2014",
   "question": "Does this image show \"fimifik\"?",
   "definitions": [
-   "A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
+   "In this task, an image shows \"fimifik\" exactly when the following holds. A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
    "People means persons.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
@@ -5060,7 +5060,7 @@
   "zip": "val2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -5226,7 +5226,7 @@
   "zip": "val2014",
   "question": "Does this image show \"daraton\"?",
   "definitions": [
-   "Sports equipment is unsupervised if sports equipment is present and no person is present.",
+   "In this task, an image shows \"daraton\" exactly when the following holds. Sports equipment is unsupervised if sports equipment is present and no person is present.",
    "People means persons.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -5456,7 +5456,7 @@
   "zip": "train2014",
   "question": "Does this image show \"mixed hazard\"?",
   "definitions": [
-   "A walkway is clear if it contains no tripping hazard.",
+   "In this task, an image shows \"mixed hazard\" exactly when the following holds. A walkway is clear if it contains no tripping hazard.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -5644,7 +5644,7 @@
   "zip": "val2014",
   "question": "Does this image show \"food hygiene violation\"?",
   "definitions": [
-   "A dining area is safe if it contains seating and food and contains no sharp tool.",
+   "In this task, an image shows \"food hygiene violation\" exactly when the following holds. A dining area is safe if it contains seating and food and contains no sharp tool.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here.",
    "Seating is chairs, couches and benches.",
    "Sharp tools are knives and scissors."
@@ -6256,7 +6256,7 @@
   "zip": "train2014",
   "question": "Does this image show \"fimifik\"?",
   "definitions": [
-   "A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
+   "In this task, an image shows \"fimifik\" exactly when the following holds. A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
    "People means persons.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
@@ -6286,7 +6286,7 @@
   "zip": "val2014",
   "question": "Does this image show \"kitchen hazard\"?",
   "definitions": [
-   "Food is near electronics if food and an electrical device are both present.",
+   "In this task, an image shows \"kitchen hazard\" exactly when the following holds. Food is near electronics if food and an electrical device are both present.",
    "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -6318,7 +6318,7 @@
   "zip": "train2014",
   "question": "Does this image show \"daraton\"?",
   "definitions": [
-   "Sports equipment is unsupervised if sports equipment is present and no person is present.",
+   "In this task, an image shows \"daraton\" exactly when the following holds. Sports equipment is unsupervised if sports equipment is present and no person is present.",
    "People means persons.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -6650,7 +6650,7 @@
   "zip": "train2014",
   "question": "Does this image show \"food hygiene violation\"?",
   "definitions": [
-   "A dining area is safe if it contains seating and food and contains no sharp tool.",
+   "In this task, an image shows \"food hygiene violation\" exactly when the following holds. A dining area is safe if it contains seating and food and contains no sharp tool.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here.",
    "Seating is chairs, couches and benches.",
    "Sharp tools are knives and scissors."
@@ -6739,7 +6739,7 @@
   "zip": "train2014",
   "question": "Does this image show \"nosivun\"?",
   "definitions": [
-   "A sports scene is supervised if sports equipment is present and a person is present.",
+   "In this task, an image shows \"nosivun\" exactly when the following holds. A sports scene is supervised if sports equipment is present and a person is present.",
    "People means persons.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -7000,7 +7000,7 @@
   "zip": "train2014",
   "question": "Does this image show \"zezelosh\"?",
   "definitions": [
-   "A lot is non-food if it contains no perishables.",
+   "In this task, an image shows \"zezelosh\" exactly when the following holds. A lot is non-food if it contains no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -7146,7 +7146,7 @@
   "zip": "val2014",
   "question": "Does this image show \"mixed hazard\"?",
   "definitions": [
-   "A walkway is clear if it contains no tripping hazard.",
+   "In this task, an image shows \"mixed hazard\" exactly when the following holds. A walkway is clear if it contains no tripping hazard.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -7311,7 +7311,7 @@
   "zip": "train2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -7427,7 +7427,7 @@
   "zip": "val2014",
   "question": "Does this image show \"sidalon\"?",
   "definitions": [
-   "An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
+   "In this task, an image shows \"sidalon\" exactly when the following holds. An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
    "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "Water fixtures are sinks and toilets."
@@ -7476,7 +7476,7 @@
   "zip": "train2014",
   "question": "Does this image show \"mixed hazard\"?",
   "definitions": [
-   "A walkway is clear if it contains no tripping hazard.",
+   "In this task, an image shows \"mixed hazard\" exactly when the following holds. A walkway is clear if it contains no tripping hazard.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
   ],
   "formal_gold": "NO",
@@ -7693,7 +7693,7 @@
   "zip": "train2014",
   "question": "Does this image show \"sidalon\"?",
   "definitions": [
-   "An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
+   "In this task, an image shows \"sidalon\" exactly when the following holds. An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
    "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "Water fixtures are sinks and toilets."
@@ -8047,7 +8047,7 @@
   "zip": "train2014",
   "question": "Does this image show \"unsupervised sports equipment\"?",
   "definitions": [
-   "A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
+   "In this task, an image shows \"unsupervised sports equipment\" exactly when the following holds. A workspace is unsafe if it contains a sharp tool or an ignition source, unless a person is present.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "People means persons.",
    "Sharp tools are knives and scissors."
@@ -8110,7 +8110,7 @@
   "zip": "val2014",
   "question": "Does this image show \"mixed hazard\"?",
   "definitions": [
-   "A walkway is clear if it contains no tripping hazard.",
+   "In this task, an image shows \"mixed hazard\" exactly when the following holds. A walkway is clear if it contains no tripping hazard.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -8180,7 +8180,7 @@
   "zip": "val2014",
   "question": "Does this image show \"mixed hazard\"?",
   "definitions": [
-   "A walkway is clear if it contains no tripping hazard.",
+   "In this task, an image shows \"mixed hazard\" exactly when the following holds. A walkway is clear if it contains no tripping hazard.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -9425,7 +9425,7 @@
   "zip": "val2014",
   "question": "Does this image show \"fimifik\"?",
   "definitions": [
-   "A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
+   "In this task, an image shows \"fimifik\" exactly when the following holds. A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
    "People means persons.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
@@ -9525,7 +9525,7 @@
   "zip": "train2014",
   "question": "Does this image show \"zezelosh\"?",
   "definitions": [
-   "A lot is non-food if it contains no perishables.",
+   "In this task, an image shows \"zezelosh\" exactly when the following holds. A lot is non-food if it contains no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -9600,7 +9600,7 @@
   "zip": "val2014",
   "question": "Does this image show \"pulonok\"?",
   "definitions": [
-   "A lot needs inspection if it contains resale kitchenware and small electronics.",
+   "In this task, an image shows \"pulonok\" exactly when the following holds. A lot needs inspection if it contains resale kitchenware and small electronics.",
    "Resale kitchenware covers bowls, cups, forks, spoons, wine glasses and bottles, and also vases; knives are never resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -10960,7 +10960,7 @@
   "zip": "train2014",
   "question": "Does this image show \"kitchen hazard\"?",
   "definitions": [
-   "Food is near electronics if food and an electrical device are both present.",
+   "In this task, an image shows \"kitchen hazard\" exactly when the following holds. Food is near electronics if food and an electrical device are both present.",
    "Electrical devices include televisions, laptops, mobile phones, keyboards, remotes, computer mice and hair driers, and also other electrical devices that are not listed here.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -11116,7 +11116,7 @@
   "zip": "val2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -11195,7 +11195,7 @@
   "zip": "train2014",
   "question": "Does this image show \"sidalon\"?",
   "definitions": [
-   "An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
+   "In this task, an image shows \"sidalon\" exactly when the following holds. An animal is in a kitchen area if an animal is present together with an ignition source or a water fixture.",
    "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "Water fixtures are sinks and toilets."
@@ -11351,7 +11351,7 @@
   "zip": "val2014",
   "question": "Does this image show \"mixed hazard\"?",
   "definitions": [
-   "A walkway is clear if it contains no tripping hazard.",
+   "In this task, an image shows \"mixed hazard\" exactly when the following holds. A walkway is clear if it contains no tripping hazard.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -11415,7 +11415,7 @@
   "zip": "train2014",
   "question": "Does this image show \"pet-free food area\"?",
   "definitions": [
-   "Glassware is at risk if glassware and sports equipment are both present.",
+   "In this task, an image shows \"pet-free food area\" exactly when the following holds. Glassware is at risk if glassware and sports equipment are both present.",
    "Glassware is wine glasses and bottles.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -11502,7 +11502,7 @@
   "zip": "val2014",
   "question": "Does this image show \"zezelosh\"?",
   "definitions": [
-   "A lot is non-food if it contains no perishables.",
+   "In this task, an image shows \"zezelosh\" exactly when the following holds. A lot is non-food if it contains no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here."
   ],
   "formal_gold": "UNKNOWN",
@@ -11724,7 +11724,7 @@
   "zip": "val2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -11758,7 +11758,7 @@
   "zip": "val2014",
   "question": "Does this image show \"animal in kitchen\"?",
   "definitions": [
-   "A food area is pet-free if food is present and no animal is present.",
+   "In this task, an image shows \"animal in kitchen\" exactly when the following holds. A food area is pet-free if food is present and no animal is present.",
    "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -11803,7 +11803,7 @@
   "zip": "val2014",
   "question": "Does this image show \"fimifik\"?",
   "definitions": [
-   "A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
+   "In this task, an image shows \"fimifik\" exactly when the following holds. A vehicle area is free of pedestrians if a powered vehicle is present and no person is present.",
    "People means persons.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
@@ -11857,7 +11857,7 @@
   "zip": "val2014",
   "question": "Does this image show \"appliance lot\"?",
   "definitions": [
-   "A lot has electronics without bags if small electronics are present and no luggage is present.",
+   "In this task, an image shows \"appliance lot\" exactly when the following holds. A lot has electronics without bags if small electronics are present and no luggage is present.",
    "Luggage is backpacks, handbags and suitcases.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
   ],
@@ -12288,7 +12288,7 @@
   "zip": "val2014",
   "question": "Does this image show \"decor or kitchen lot\"?",
   "definitions": [
-   "A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
+   "In this task, an image shows \"decor or kitchen lot\" exactly when the following holds. A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
    "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
@@ -12320,7 +12320,7 @@
   "zip": "val2014",
   "question": "Does this image show \"animal in kitchen\"?",
   "definitions": [
-   "A food area is pet-free if food is present and no animal is present.",
+   "In this task, an image shows \"animal in kitchen\" exactly when the following holds. A food area is pet-free if food is present and no animal is present.",
    "Animals are dogs, cats, birds, horses, sheep, cows, elephants, bears, zebras and giraffes.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here."
   ],
@@ -12887,7 +12887,7 @@
   "zip": "train2014",
   "question": "Does this image show \"nosivun\"?",
   "definitions": [
-   "A sports scene is supervised if sports equipment is present and a person is present.",
+   "In this task, an image shows \"nosivun\" exactly when the following holds. A sports scene is supervised if sports equipment is present and a person is present.",
    "People means persons.",
    "Sports equipment includes skis, snowboards, surfboards, skateboards, tennis rackets, baseball bats and baseball gloves, and also other sports equipment that is not listed here."
   ],
@@ -13297,7 +13297,7 @@
   "zip": "val2014",
   "question": "Does this image show \"food hygiene violation\"?",
   "definitions": [
-   "A dining area is safe if it contains seating and food and contains no sharp tool.",
+   "In this task, an image shows \"food hygiene violation\" exactly when the following holds. A dining area is safe if it contains seating and food and contains no sharp tool.",
    "Food includes bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other food that is not listed here.",
    "Seating is chairs, couches and benches.",
    "Sharp tools are knives and scissors."
@@ -13385,7 +13385,7 @@
   "zip": "train2014",
   "question": "Does this image show \"safe dining area\"?",
   "definitions": [
-   "A room is hazard-free if it contains no sharp tool, no ignition source and no tripping hazard.",
+   "In this task, an image shows \"safe dining area\" exactly when the following holds. A room is hazard-free if it contains no sharp tool, no ignition source and no tripping hazard.",
    "Ignition sources include ovens, microwaves and toasters, and also other heat-producing appliances that are not listed here.",
    "Sharp tools are knives and scissors.",
    "Tripping hazards include backpacks, handbags, suitcases and balls, and also other loose objects on the floor that are not listed here."
@@ -13725,7 +13725,7 @@
   "zip": "train2014",
   "question": "Does this image show \"food near electronics\"?",
   "definitions": [
-   "Livestock is near a road if a horse, a cow or a sheep is present together with a powered vehicle.",
+   "In this task, an image shows \"food near electronics\" exactly when the following holds. Livestock is near a road if a horse, a cow or a sheep is present together with a powered vehicle.",
    "Powered vehicles include cars, trucks, buses, motorcycles and trains, and also other powered vehicles that are not listed here."
   ],
   "formal_gold": "NO",
@@ -13897,7 +13897,7 @@
   "zip": "train2014",
   "question": "Does this image show \"decor or kitchen lot\"?",
   "definitions": [
-   "A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
+   "In this task, an image shows \"decor or kitchen lot\" exactly when the following holds. A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
    "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
@@ -14020,7 +14020,7 @@
   "zip": "train2014",
   "question": "Does this image show \"decor or kitchen lot\"?",
   "definitions": [
-   "A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
+   "In this task, an image shows \"decor or kitchen lot\" exactly when the following holds. A lot is furniture-only if it contains resale furniture and no small electronics and no perishables.",
    "Perishables include bananas, apples, sandwiches, oranges, broccoli, carrots, hot dogs, pizza, donuts and cakes, and also other perishable goods that are not listed here.",
    "Resale furniture covers chairs, couches, beds, dining tables and benches, except benches, which are not resold.",
    "Small electronics include mobile phones, remotes, computer mice and keyboards, and also other small electronics that are not listed here; laptops are not small electronics."
