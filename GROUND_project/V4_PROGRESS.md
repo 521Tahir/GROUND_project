@@ -70,3 +70,10 @@ Neither change touches H1–H5, their gold, their operating-point rules or their
   mentioned (text baselines only; GROUND-V4 and B0 unaffected). Fixed; v4_namelink_patch.py superseded the affected rows (406 per
   reasoning file, 485 per in-context B1/B1f PartialMix-H file; originals in outputs/superseded_namelink_20261017/ with a sha256 manifest);
   the eight affected jobs are re-submitted as <job>_nl (tmux v4nl) and generate only those rows. Both in docs/HARNESS_CHANGELOG.md.
+
+### 2026-10-18 03:30–04:00 UTC — panel
+- Annotation items regenerated with the name-link fix (62 definitions changed; GROUND_V4/prereg/DEVIATIONS.md). The Qwen-32B panel job,
+  which had read the old items, was stopped by the author at model load (rc 143) and is re-queued as V4J13panel_qwen32_r2 (tmux v4pan).
+- V4J13panel_internvl8 failed at start: sentencepiece 0.2.2 in envs/vllm12 rejects the InternVL2.5 tokenizer.model ("piece must not
+  include null character"; the tokenizer loader then returned a bool). vllm12 pinned to sentencepiece 0.2.1 (as in the main env);
+  re-submitted unchanged as V4J13panel_internvl8_r2 (running). V4J13panel_llama11 running (HF, main env).
