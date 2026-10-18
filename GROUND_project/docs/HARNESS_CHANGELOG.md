@@ -351,3 +351,13 @@ are byte-identical. Re-run: `v4_namelink_patch.py` lists, per output file, the r
 `outputs/superseded_namelink_20261017/` (with sha256 manifest) and seeds the new file with the unaffected rows verbatim; the original jobs
 are re-submitted as `<job>_nl` and generate only those rows (`v4_namelink_rerun.sh`). Discovered before the confirmatory analysis was run
 and before any GROUND-vs-baseline comparison on V4 TEST was computed.
+
+## 2026-10-18 — V4 descriptive error taxonomy added to v4_posthoc.py (additive; all methods)
+`GROUND_V4/evaluation/v4_posthoc.py` gains `error_taxonomy` (paper §Analysis, table TA_error_taxonomy): every wrong PartialMix-H TEST
+answer (formal gold) of every method in `preds("partialmix_h")` is assigned to one class by the precedence stated in the paper
+(translation > perception > determinacy > interpretation; in-context MLLMs: determinacy / other). Perception is judged on the COCO leaves
+of the reference formula against the COCO labels: the system and the baselines built from its calibrated evidence use the CRC leaf
+decision / Venn-Abers interval rule; reasoning-only baselines use the leaf decisions they were given (leaf_decisions_v4.json; *_oracle
+receive gold leaves). Nothing existing in v4_posthoc.json or v4_confirmatory.json changes; no metric, split, prompt or parser changed.
+Added before the confirmatory run, before any V4 TEST result was computed (tested only with the OC_V4_PH_DRY DEV redirect).
+The renderer GROUND_V4/evaluation/v4_tables_appendix.py (called by v4_tables.py) writes the seven TA_*.tex tables.

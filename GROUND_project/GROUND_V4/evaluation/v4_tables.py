@@ -248,3 +248,5 @@ with open(f"{OUT}/macros.tex", "w") as fh:
     fh.write("\\providecommand{\\TBD}{\\textbf{TBD}}\n")
     for k in sorted(M): fh.write(f"\\newcommand{{\\{k}}}{{{M[k]}}}\n")
 print(len(M), "macros;", sum("TBD" in v for v in M.values()), "TBD")
+# ---------------- appendix / analysis tables TA_*.tex (same inputs; missing inputs -> TBD table + warning) ----------------
+import v4_tables_appendix; v4_tables_appendix.write_all(R, RD, OUT, PH, COST)

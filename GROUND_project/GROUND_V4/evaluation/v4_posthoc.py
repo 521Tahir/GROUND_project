@@ -137,6 +137,42 @@ for b in ("partialmix_h", "partialmix_w", "partialmix_lvis", "bool_v4", "count_v
         if ours_ok is not None and meth != "GROUND-V4": CI[b][meth]["ground_minus_method"] = vc.pdiff(imgs, cats, ours_ok, ok)
     print("CI", b, len(CI[b]), flush=True)
 OUT["T1_ci"] = CI
+# ---------------- error taxonomy (paper §Analysis, TA_error_taxonomy): every wrong PartialMix-H TEST answer (formal gold) in exactly one class ----------------
+# precedence translation > perception > determinacy > interpretation. Translation: no PartialMix-H method uses a translated formula (all
+# evaluate or are told the reference definitions), so it is not applicable (None). Perception, on the COCO leaves of the question's reference
+# formula against the exhaustive COCO labels (external names carry no leaf annotation): the system and the baselines computed from the same
+# calibrated evidence (posthoc extra baselines) -- some CRC leaf decision is false-determinate or some Venn-Abers leaf interval lies entirely on
+# the wrong side of 1/2; reasoning-only baselines -- a leaf decision they received (leaf_decisions_v4.json; gold labels for *_oracle) is
+# false-determinate. Determinacy: a determinate answer where the gold is UNKNOWN, or UNKNOWN where the gold is determinate. In-context MLLMs
+# expose no leaf evidence: their errors are split into determinacy and other only.
+_DEC = json.load(open(f"{vc.OV}/leaf_decisions_v4.json"))["decisions"]; _FH = FORMS["partialmix_h"]
+def _wrong_dec(d, y): return (d == "T" and not y) or (d == "F" and y)
+def _perc_system(q):
+    i = q["image_id"]; f = _FH.get(q["category"])
+    for v in ([] if f is None else sorted(x for x in vc._vars(f) if not x.startswith("?"))):
+        y = vc.coco_y(i, v); lo, hi = ctx["iv"](i, v)
+        if _wrong_dec(vc.leaf_decision(ctx["p"](i, v), ctx["thr"][v]), y) or (y and hi < 0.5) or (not y and lo > 0.5): return True
+    return False
+def _perc_reason(q):
+    f = _FH.get(q["category"]); dec = _DEC[str(q["image_id"])]
+    return any(_wrong_dec(dec[v], vc.coco_y(q["image_id"], v)) for v in ([] if f is None else vc._vars(f)) if not v.startswith("?"))
+def _group(meth):
+    if meth == "GROUND-V4" or meth in EXTRA.get("partialmix_h", {}) and not meth.startswith("incontext"): return "system_evidence"
+    if meth.startswith("reason"): return "reasoning_oracle" if "_oracle" in meth else "reasoning"
+    return "incontext"
+_Tq = vc.qs("partialmix_h", "test"); TAX = {}
+for meth, pr in preds("partialmix_h").items():
+    grp = _group(meth); cl = collections.Counter(); nerr = 0
+    for x, q in zip(pr, _Tq):
+        g = q["gold3"]
+        if x == g: continue
+        nerr += 1; det = (x in ("YES", "NO") and g == "UNKNOWN") or (x == "UNKNOWN" and g in ("YES", "NO"))
+        perc = None if grp in ("incontext", "reasoning_oracle") else (_perc_system(q) if grp == "system_evidence" else _perc_reason(q))
+        cl["perception" if perc else "determinacy" if det else ("other" if grp == "incontext" else "interpretation")] += 1
+    TAX[meth] = {"group": grp, "n": len(_Tq), "errors": nerr, "translation": None, "perception": None if grp == "incontext" else cl["perception"],
+                 "determinacy": cl["determinacy"], "interpretation": None if grp == "incontext" else cl["interpretation"], "other": cl["other"] if grp == "incontext" else None}
+OUT["error_taxonomy"] = {"benchmark": "partialmix_h", "gold": "gold3", "methods": TAX}
+print("error taxonomy", len(TAX), "methods", flush=True)
 # ---------------- T9 ----------------
 T9 = {}
 for b in ("partialmix_h", "partialmix_w", "bool_v4"):
