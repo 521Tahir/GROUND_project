@@ -1,0 +1,486 @@
+{
+ "split": "test",
+ "n_images": 600,
+ "T5": {
+  "0.01": {
+   "questions": 3600,
+   "certified_determinate": 0,
+   "certified_unknown": 3600,
+   "rejected_or_error": 0,
+   "errors": 0,
+   "realised_error": 0.0,
+   "mean_bound": null,
+   "mean_bound_independent": null,
+   "witness_size": {
+    "mean": null,
+    "median": null,
+    "max": null
+   },
+   "producer_ms": {
+    "p50": 0.2799770009005442,
+    "p95": 0.35367385717108846
+   },
+   "verifier_ms": null
+  },
+  "0.02": {
+   "questions": 3600,
+   "certified_determinate": 2157,
+   "certified_unknown": 1443,
+   "rejected_or_error": 0,
+   "errors": 45,
+   "realised_error": 0.02086230876216968,
+   "mean_bound": 0.09176634214186372,
+   "mean_bound_independent": 0.08488407583348993,
+   "witness_size": {
+    "mean": 1.6958738989337043,
+    "median": 1.0,
+    "max": 12
+   },
+   "producer_ms": {
+    "p50": 0.27305851108394563,
+    "p95": 0.3952730898163281
+   },
+   "verifier_ms": {
+    "p50": 0.4966910055372864,
+    "p95": 0.9906828054226935,
+    "n": 2157
+   }
+  },
+  "0.05": {
+   "questions": 3600,
+   "certified_determinate": 2379,
+   "certified_unknown": 1221,
+   "rejected_or_error": 0,
+   "errors": 96,
+   "realised_error": 0.0403530895334174,
+   "mean_bound": 0.23238755779739387,
+   "mean_bound_independent": 0.19309132260193523,
+   "witness_size": {
+    "mean": 1.710802858343842,
+    "median": 1.0,
+    "max": 12
+   },
+   "producer_ms": {
+    "p50": 0.2853835030691698,
+    "p95": 0.4085965454578399
+   },
+   "verifier_ms": {
+    "p50": 0.7144499977584928,
+    "p95": 2.074067562352866,
+    "n": 3600
+   },
+   "tamper": {
+    "n": 2379,
+    "score_moved": 2379,
+    "value_flipped": 2379,
+    "store_changed": 2379,
+    "definition_changed": 2379
+   }
+  },
+  "0.1": {
+   "questions": 3600,
+   "certified_determinate": 2452,
+   "certified_unknown": 1148,
+   "rejected_or_error": 0,
+   "errors": 167,
+   "realised_error": 0.06810766721044045,
+   "mean_bound": 0.4161092985318108,
+   "mean_bound_independent": 0.3305238469403431,
+   "witness_size": {
+    "mean": 1.6627243066884176,
+    "median": 1.0,
+    "max": 12
+   },
+   "producer_ms": {
+    "p50": 0.2711925044422969,
+    "p95": 0.3986091716797091
+   },
+   "verifier_ms": {
+    "p50": 0.4970559966750443,
+    "p95": 0.9819711893214835,
+    "n": 2452
+   }
+  },
+  "0.2": {
+   "questions": 3600,
+   "certified_determinate": 2560,
+   "certified_unknown": 1040,
+   "rejected_or_error": 0,
+   "errors": 353,
+   "realised_error": 0.137890625,
+   "mean_bound": 0.6067187500000001,
+   "mean_bound_independent": 0.5147406497211502,
+   "witness_size": {
+    "mean": 1.56875,
+    "median": 1.0,
+    "max": 12
+   },
+   "producer_ms": {
+    "p50": 0.2742970100371167,
+    "p95": 0.4147126150201075
+   },
+   "verifier_ms": {
+    "p50": 0.5093624931760132,
+    "p95": 0.9803683584323145,
+    "n": 2560
+   }
+  }
+ },
+ "T6_versions": [
+  {
+   "version": "unversioned-20110321",
+   "taxonomy_nodes": 4071,
+   "groundable_concepts": 17
+  },
+  {
+   "version": "unversioned-20110825",
+   "taxonomy_nodes": 4647,
+   "groundable_concepts": 19
+  },
+  {
+   "version": "2011-10-21",
+   "taxonomy_nodes": 4709,
+   "groundable_concepts": 19
+  },
+  {
+   "version": "2012-02-23",
+   "taxonomy_nodes": 4746,
+   "groundable_concepts": 21
+  },
+  {
+   "version": "2013-01-17",
+   "taxonomy_nodes": 5508,
+   "groundable_concepts": 25
+  },
+  {
+   "version": "2013-05-20",
+   "taxonomy_nodes": 5666,
+   "groundable_concepts": 25
+  },
+  {
+   "version": "2013-07-15",
+   "taxonomy_nodes": 5797,
+   "groundable_concepts": 25
+  },
+  {
+   "version": "2013-12-12",
+   "taxonomy_nodes": 6216,
+   "groundable_concepts": 24
+  },
+  {
+   "version": "2015-02-19",
+   "taxonomy_nodes": 5427,
+   "groundable_concepts": 25
+  },
+  {
+   "version": "2019-07-10",
+   "taxonomy_nodes": 5582,
+   "groundable_concepts": 25
+  },
+  {
+   "version": "2021-09-21",
+   "taxonomy_nodes": 5595,
+   "groundable_concepts": 25
+  }
+ ],
+ "T6_real": [
+  {
+   "from": "unversioned-20110321",
+   "to": "unversioned-20110825",
+   "concepts_added": 4,
+   "concepts_removed": 2,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 11,
+   "t_incremental_ms": 0.6533619889523834,
+   "t_full_ms": 0.6516150024253875,
+   "answers_compared": 1500,
+   "answers_changed": 0,
+   "new_leaf_queries_per_image": 2,
+   "new_leaves": [
+    "handbag",
+    "tie"
+   ],
+   "stale_certificates_detected": [
+    200,
+    200
+   ],
+   "unchanged_certificates_still_valid": [
+    1300,
+    1300
+   ]
+  },
+  {
+   "from": "unversioned-20110825",
+   "to": "2011-10-21",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0
+  },
+  {
+   "from": "2011-10-21",
+   "to": "2012-02-23",
+   "concepts_added": 3,
+   "concepts_removed": 1,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 9,
+   "t_incremental_ms": 0.14734998694621027,
+   "t_full_ms": 0.21286497940309346,
+   "answers_compared": 1800,
+   "answers_changed": 0,
+   "new_leaf_queries_per_image": 3,
+   "new_leaves": [
+    "cake",
+    "donut",
+    "pizza"
+   ],
+   "stale_certificates_detected": [
+    100,
+    100
+   ],
+   "unchanged_certificates_still_valid": [
+    1700,
+    1700
+   ]
+  },
+  {
+   "from": "2012-02-23",
+   "to": "2013-01-17",
+   "concepts_added": 4,
+   "concepts_removed": 0,
+   "definitions_changed": 2,
+   "incremental_equals_full": true,
+   "affected_concepts": 9,
+   "t_incremental_ms": 0.19883099594153464,
+   "t_full_ms": 0.2604220062494278,
+   "answers_compared": 2100,
+   "answers_changed": 17,
+   "new_leaf_queries_per_image": 6,
+   "new_leaves": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange",
+    "skis"
+   ],
+   "stale_certificates_detected": [
+    300,
+    300
+   ],
+   "unchanged_certificates_still_valid": [
+    1800,
+    1800
+   ]
+  },
+  {
+   "from": "2013-01-17",
+   "to": "2013-05-20",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0
+  },
+  {
+   "from": "2013-05-20",
+   "to": "2013-07-15",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0
+  },
+  {
+   "from": "2013-07-15",
+   "to": "2013-12-12",
+   "concepts_added": 0,
+   "concepts_removed": 1,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 5,
+   "t_incremental_ms": 0.08413798059336841,
+   "t_full_ms": 0.24409100296907127,
+   "answers_compared": 2400,
+   "answers_changed": 4,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    200,
+    200
+   ],
+   "unchanged_certificates_still_valid": [
+    2200,
+    2200
+   ]
+  },
+  {
+   "from": "2013-12-12",
+   "to": "2015-02-19",
+   "concepts_added": 3,
+   "concepts_removed": 2,
+   "definitions_changed": 6,
+   "incremental_equals_full": true,
+   "affected_concepts": 18,
+   "t_incremental_ms": 0.3580160264391452,
+   "t_full_ms": 0.23911998141556978,
+   "answers_compared": 2200,
+   "answers_changed": 32,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    900,
+    900
+   ],
+   "unchanged_certificates_still_valid": [
+    1300,
+    1300
+   ]
+  },
+  {
+   "from": "2015-02-19",
+   "to": "2019-07-10",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0
+  },
+  {
+   "from": "2019-07-10",
+   "to": "2021-09-21",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 0
+  }
+ ],
+ "T6_policy": [
+  {
+   "edit": "sharp tools: add forks",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 7,
+   "t_incremental_ms": 0.35170401679351926,
+   "t_full_ms": 2.449558989610523,
+   "answers_compared": 15900,
+   "answers_changed": 6,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    700,
+    700
+   ],
+   "unchanged_certificates_still_valid": [
+    15200,
+    15200
+   ]
+  },
+  {
+   "edit": "glassware: add cups",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 3,
+   "t_incremental_ms": 0.30799699015915394,
+   "t_full_ms": 2.4032649816945195,
+   "answers_compared": 15900,
+   "answers_changed": 12,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    300,
+    300
+   ],
+   "unchanged_certificates_still_valid": [
+    15600,
+    15600
+   ]
+  },
+  {
+   "edit": "seating: remove benches",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 4,
+   "t_incremental_ms": 0.31132998992688954,
+   "t_full_ms": 2.49427801463753,
+   "answers_compared": 15900,
+   "answers_changed": 27,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    400,
+    400
+   ],
+   "unchanged_certificates_still_valid": [
+    15500,
+    15500
+   ]
+  },
+  {
+   "edit": "unattended cooking: also requires no dog",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 1,
+   "t_incremental_ms": 0.2886989968828857,
+   "t_full_ms": 2.4923869932536036,
+   "answers_compared": 15900,
+   "answers_changed": 0,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    100,
+    100
+   ],
+   "unchanged_certificates_still_valid": [
+    15800,
+    15800
+   ]
+  },
+  {
+   "edit": "clear walkway: also requires no chair",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 1,
+   "t_incremental_ms": 0.30470400815829635,
+   "t_full_ms": 2.496592001989484,
+   "answers_compared": 15900,
+   "answers_changed": 5,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    100,
+    100
+   ],
+   "unchanged_certificates_still_valid": [
+    15800,
+    15800
+   ]
+  },
+  {
+   "edit": "animals: remove birds",
+   "concepts_added": 0,
+   "concepts_removed": 0,
+   "definitions_changed": 1,
+   "incremental_equals_full": true,
+   "affected_concepts": 6,
+   "t_incremental_ms": 0.5427789874374866,
+   "t_full_ms": 2.8747809992637485,
+   "answers_compared": 15900,
+   "answers_changed": 16,
+   "new_leaf_queries_per_image": 0,
+   "new_leaves": [],
+   "stale_certificates_detected": [
+    600,
+    600
+   ],
+   "unchanged_certificates_still_valid": [
+    15300,
+    15300
+   ]
+  }
+ ]
+}
