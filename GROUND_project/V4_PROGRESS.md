@@ -95,3 +95,7 @@ Neither change touches H1–H5, their gold, their operating-point rules or their
   `v4_bool_metrics.py` (DEVIATIONS.md).
 - The two 153 MB ViperGPT translator outputs moved to Ceph (`GROUND_v2/v4_outputs_large/`, sha256 verified) with symlinks in place.
 - Results prose (sections 07–10) being written from macros.
+- Final checks 2026-10-18: `pytest GROUND_V4/tests` 30 passed. `scripts/verify_results.py --strict` rc 1 with 22 errors, all in pre-V4
+  experiments (E57 ×6, CHAIRMARGIN ×10, CHAIRDEV3 ×1, MMHALLOCK ×5: metric files without run_manifest.json) and none in V4; V4 jobs carry only the
+  warning "launched from a dirty tree" (the worktree had uncommitted files at submission; each manifest records the commit SHA). Log:
+  `/ceph_data/tahirahmad/GROUND_v2/logs/v4/verify_strict.txt`.
