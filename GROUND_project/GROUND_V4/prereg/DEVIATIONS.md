@@ -13,4 +13,7 @@ method, made before the confirmatory analysis was run and before any GROUND-vs-b
 | 2026-10-18 | `GROUND_V4/benchmarks_v4/annotation/items.json`, `index.html` | regenerated with the fixed `definitions` (same 900 items, same order, same formal gold; definitions text of 62 items changed) | panel re-run on the regenerated items; the superseded files are kept in `annotation/superseded_namelink_20261017/` |
 | 2026-10-16 | `scripts/vnext/oc_v4_reason_vllm.py` | exploratory `corrected_cot` prompt option (new tag, outside the locked H1 glob) | adds one descriptive row |
 
+
+Descriptive additions after the confirmatory run (no locked file changed): `GROUND_V4/evaluation/v4_bool_metrics.py` (2026-10-18) recomputes GROUND-V4's Bool-V4 TEST predictions at the confirmatory threshold and scores macro-recall, coverage and unjustified-NO with the locked `metrics3` (the locked script records only accuracy; the recomputed accuracy is asserted equal to the confirmatory value).
+
 Hypotheses, metrics, splits, gold labels, competitor selection and the analysis script's statistics are unchanged.

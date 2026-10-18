@@ -77,3 +77,21 @@ Neither change touches H1–H5, their gold, their operating-point rules or their
 - V4J13panel_internvl8 failed at start: sentencepiece 0.2.2 in envs/vllm12 rejects the InternVL2.5 tokenizer.model ("piece must not
   include null character"; the tokenizer loader then returned a bool). vllm12 pinned to sentencepiece 0.2.1 (as in the main env);
   re-submitted unchanged as V4J13panel_internvl8_r2 (running). V4J13panel_llama11 running (HF, main env).
+
+### 2026-10-18 06:27–11:15 UTC — cost run and the single confirmatory analysis
+- All model jobs finished (namelink fill-ins end 06:24Z). V4J14cost ran alone on GPUs 8–9 (no other V4 job, no analysis on the CPU) →
+  `GROUND_V4/results/v4_cost.json` (100 TEST images + 3 warm-up, W1–W4).
+- `v4_confirmatory.py` run exactly once (NB = 10000, code f580b0f, 42 min); stdout and the result sha256 archived in
+  `GROUND_V4/results/stdout/`. Holm-adjusted: H1 p = 3e-4 (GROUND-V4 vs the CAL-CONF-selected reason_sc_qwen3_32b_corrected), H2
+  p ≈ 8e-150 (certified error below the bound), H3 p = 0.013 (CEGTR vs B2-CoT, both translators) — supported. **H4 not supported:**
+  rho-hat is worse than rho = 1 (macro-recall delta negative, CI excludes 0; p_holm = 1). H5 descriptive (panel κ moderate).
+- Then `v4_certificates_change.py`, `v4_posthoc.py` (2 h), tables + appendix tables, paper build; checker PASS (638 macros, 0 TBD).
+- Losses found and to be stated: noisy-OR (post-hoc pre-registered baseline) beats GROUND-V4 on Bool-V4 accuracy; GROUND-V4 is below several
+  in-context rows against the panel-majority gold on Bool-V4; CEGTR not equivalent to the exact compiler within 1 pt (TOST).
+- Oracle-evidence reasoning rows score below the self-consistent corrected rows: with greedy decoding and the pre-registered 6144-token
+  budget, many oracle generations exhaust the budget and are unparsed (Qwen3-32B: 447 of 483 unparsed rows at exactly 6144 tokens).
+  Locked protocol; reported, not changed.
+- T1's Bool-V4 GROUND-V4 macro-recall/coverage/unjustified-NO had no source (the locked script stores accuracy only): added the descriptive
+  `v4_bool_metrics.py` (DEVIATIONS.md).
+- The two 153 MB ViperGPT translator outputs moved to Ceph (`GROUND_v2/v4_outputs_large/`, sha256 verified) with symlinks in place.
+- Results prose (sections 07–10) being written from macros.
