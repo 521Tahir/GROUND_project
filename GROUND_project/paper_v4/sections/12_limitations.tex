@@ -1,5 +1,7 @@
 \section{Limitations}\label{sec:limitations}
 
+\paragraph{Leaf disjointness.} The counting fragment and the intersection rule rely on assumption A0, that no object instance belongs to two leaves. We state A0 but did not audit how often COCO or LVIS annotate one object with two classes; co-labelled instances would make the counting encoding over-count.
+
 \paragraph{Residual perception error.} The reasoner is exact with respect to its evidence; it cannot correct a wrong leaf decision. Certified answers bound the probability of perception error through the leaf decisions, but a credal answer carries no such bound, and the intervals of hyponyms rest on a calibrator fitted on COCO leaves, because hyponyms have no labels.
 
 \paragraph{Independence in credal bounds.} $\Pmin$ and $\Pmax$ assume independence across variables. Co-occurring objects (forks and knives, cars and trucks) violate it. The Fr\'echet variant is valid under any dependence but is generally loose; we report it as an ablation and do not deploy it.
@@ -8,12 +10,17 @@
 
 \paragraph{Residual openness.} $\rhohat_X$ is estimated from LVIS, so ``the world'' is LVIS's vocabulary; kinds that LVIS does not name are taken as absent, and the world gold of \bench{PartialMix-W} shares this assumption. Under the strict world gold, which does not, no external name of our open concepts can be refuted. Policy categories have no such estimate and keep $\rho_X=1$.
 
-\paragraph{No human annotators.} The human-validation protocol, interface and instructions are complete, but no human labels were collected. The three-family VLM panel is a stand-in whose agreement with the formal gold reflects the panel models' perception and instruction following as well as their reading of the definitions; it is never reported as human agreement.
+\paragraph{No human annotators.} The human study is prepared (protocol, interface, instructions and the 900-item sample) but was not collected: no human labels exist. The three-family VLM panel is a stand-in whose agreement with the formal gold reflects the panel models' perception and instruction following as well as their reading of the definitions; it is never reported as human agreement.
 
 \paragraph{Authored ontologies.} The two policy ontologies were written by the authors of this study, in natural language and formal form together; they are not end-user ontologies, and a second-author check of the formal versions belongs to the human study. Only the taxonomy's open/closed status is independent of us.
 
-\paragraph{Models and translation.} Frontier API models were not available and are absent from every table. CEGTR's conditions are necessary, not sufficient: wrong structure that respects dependence and polarity goes undetected (\cref{thm:cegtr}), and the conditions are defined for Boolean formulas only.
+\paragraph{Models and translation.} Frontier API models were not available and are absent from every table. Translators decode without a constrained grammar, so some outputs do not parse; parse failures are reported separately (the ``parsed'' column of \cref{tab:translators}) and count as incorrect formulas. CEGTR's conditions are necessary, not sufficient: wrong structure that respects dependence and polarity goes undetected (\cref{thm:cegtr}), and the conditions are defined for Boolean formulas only.
 
 \paragraph{Compute and timing.} All experiments ran on one pair of GPUs on a shared machine. Wall-clock timings are therefore affected by other users' load; they are comparable within T7, where pipelines are interleaved per image, but not as absolute dedicated-hardware latencies.
 
 \paragraph{Scope of the fragment.} Relations between objects, spatial constraints, negation over attributes of specific instances, and cyclic or recursive definitions are outside the fragment and are \REJ.
+
+\paragraph{Deviations, post-hoc additions and budgets.} Some reported rows are not part of the locked analysis. The probabilistic-logic and abstention baselines (noisy-OR, top-$k$, confidence abstention, conformal selective prediction, the three-way head) were implemented after the lock and computed by a descriptive script after the confirmatory run; the Qwen2.5-32B step-by-step reasoning row was added after the pre-registration because the pre-registered prompt produced one-line answers for that model, and it is exploratory and outside the H1 competitor set; the system's \bench{Bool-V4} macro-recall, coverage and unjustified-\NO{} rate come from a companion script because the locked script recorded only accuracy. Two harness fixes (a context guard in the translator runner and a name-link sentence for renamed concepts) were applied to every affected method before the confirmatory run (\cref{sec:setup}). The pre-registered generation budget of the greedy reasoning rows is too small for the thinking models, whose oracle-leaves rows therefore do not act as upper bounds (\cref{sec:noimprove}). The ablation rows carry no intervals.
+
+\paragraph{Pre-registration record.} The registry copy of the pre-registration is to be deposited by the authors; its URL is not yet available (\RegistryURL). The commit hash and file hashes of the lock are part of the artefact.
+

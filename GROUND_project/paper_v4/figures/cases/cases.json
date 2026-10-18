@@ -1,0 +1,124 @@
+[
+ {
+  "case": 1,
+  "image_id": 1761,
+  "file": "COCO_val2014_000000001761.jpg",
+  "concept": "people",
+  "name_cond": "real",
+  "formula": "(person)",
+  "leaves": [
+   "person"
+  ],
+  "external": [],
+  "decisions": {
+   "person": "F"
+  },
+  "coco_labels": {
+   "person": 1
+  },
+  "false_determinate": [
+   "person"
+  ],
+  "answer": "NO",
+  "certified": true,
+  "gold": "YES",
+  "class": "perception",
+  "boxes": [
+   [
+    "person",
+    [
+     0.027189695550351285,
+     0.019515625000000036,
+     0.038524590163934426,
+     0.03756249999999994
+    ]
+   ],
+   [
+    "person",
+    [
+     0.010023419203747073,
+     0.021656250000000044,
+     0.026932084309133488,
+     0.03695312499999992
+    ]
+   ],
+   [
+    "person",
+    [
+     0.03648711943793911,
+     0.019031249999999944,
+     0.05107728337236535,
+     0.039109375
+    ]
+   ],
+   [
+    "person",
+    [
+     0.0848711943793911,
+     0.010968749999999972,
+     0.09611241217798594,
+     0.02228125000000003
+    ]
+   ],
+   [
+    "person",
+    [
+     0.049836065573770495,
+     0.019156249999999986,
+     0.0670023419203747,
+     0.03578124999999999
+    ]
+   ]
+  ],
+  "aspect": 1.4988290398126465
+ },
+ {
+  "case": 2,
+  "image_id": 29402,
+  "file": "COCO_train2014_000000029402.jpg",
+  "concept": "powered vehicles",
+  "name_cond": "real",
+  "formula": "(bus or car or motorcycle or train or truck or other kinds of powered vehicles not listed)",
+  "leaves": [
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "external": [
+   "other kinds of powered vehicles not listed"
+  ],
+  "decisions": {
+   "bus": "F",
+   "car": "U",
+   "motorcycle": "F",
+   "train": "F",
+   "truck": "F"
+  },
+  "coco_labels": {
+   "bus": 0,
+   "car": 1,
+   "motorcycle": 0,
+   "train": 0,
+   "truck": 0
+  },
+  "false_determinate": [],
+  "answer": "UNKNOWN",
+  "certified": false,
+  "gold": "YES",
+  "class": "determinacy",
+  "boxes": [
+   [
+    "car",
+    [
+     0.8229375,
+     0.9528125,
+     0.9998333333333332,
+     0.998625
+    ]
+   ]
+  ],
+  "aspect": 1.3333333333333333
+ }
+]

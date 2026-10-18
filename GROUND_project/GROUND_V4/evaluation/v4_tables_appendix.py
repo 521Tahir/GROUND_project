@@ -111,7 +111,7 @@ def ta_rho_hat(R):
         if v is None: rows.append(row([tx(c), str(len(beyond)), str(len(HY.get(c, []))), TBD, TBD])); warn(f"TA_rho_hat: no estimate for {c}"); continue
         if not EXT[c]: rows.append(row([tx(c), "0", str(len(HY.get(c, []))), f"{v['rho']:.3f}$^\\dagger$", "--"])); continue
         rows.append(row([tx(c), str(len(beyond)), str(len(HY.get(c, []))), f"{v['rho']:.3f}", f"[{v['wilson95'][0]:.3f}, {v['wilson95'][1]:.3f}]"]))
-    rows.append("\\midrule"); rows.append("\\multicolumn{5}{l}{$^\\dagger$no LVIS class beyond the listed members: $\\rho_X=1$ (conservative)} \\\\")
+    rows.append("\\midrule"); rows.append("\\multicolumn{5}{l}{$^\\dagger$no LVIS class maps into the concept's taxonomy subtree (empty extension): $\\rho_X=1$ by convention, no interval} \\\\")
     return tab("lrrrr", head, rows)
 # ---------------- TA_ci (v4_posthoc.json: T1_ci) ----------------
 def ta_ci(PH):

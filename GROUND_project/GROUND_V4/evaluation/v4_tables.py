@@ -73,7 +73,7 @@ def t4():
     L = ["\\begin{tabular}{lrrrr}", "\\toprule", row(["Variant (PartialMix-H, formal gold)", "Acc.", "Macro-rec.", "Cov.", "Unj.\\ NO"]), "\\midrule",
          row(["GROUND-V4 (deployed)", f1(R["partialmix_h"]["formal"]["acc"]), f1(R["partialmix_h"]["formal"]["macro_recall"]), f1(R["partialmix_h"]["formal"]["coverage"]), f1(R["partialmix_h"]["formal"]["unjustified_no"])])]
     for k, m in (R.get("ablations") or {}).items():
-        L.append(row([k.replace("_", "\\_"), f1(m["acc"]), f1(m.get("macro_recall")), f1(m["coverage"]), f1(m["unjustified_no"])]))
+        L.append(row([{"v3_band": "symmetric band"}.get(k, k).replace("_", "\\_"), f1(m["acc"]), f1(m.get("macro_recall")), f1(m["coverage"]), f1(m["unjustified_no"])]))
     L += ["\\bottomrule", "\\end{tabular}"]; return "\n".join(L)
 open(f"{OUT}/T4_ablations.tex", "w").write(t4())
 
@@ -203,7 +203,8 @@ OH = json.load(open(f"{OVD}/ontology_partialmix_h.json"))["ontology"]
 mac("VNGptConcepts", str(sum(v.get("family") == "GPT-COCO" for v in OH.values()))); mac("VNGptOpen", str(sum(v.get("family") == "GPT-COCO" and v.get("declared") == "open" for v in OH.values())))
 HY = json.load(open(f"{OVD}/hyponyms_v4.json")); mac("VNHypConcepts", str(len(HY))); mac("VNHyponyms", str(sum(len(v) for v in HY.values())))
 DT = opt(f"{RD}/v4_cegtr_detectability.json")
-if DT: mac("VCegtrRefHard", str(DT["reference_violations"])); mac("VCegtrRefAdvisory", str(DT["reference_advisory"]))
+# (VCegtrRefHard / VCegtrRefAdvisory are written below from the Bool-V4 reference formulas; v4_cegtr_detectability.json was computed on
+#  an earlier benchmark's concepts and is no longer used for the paper.)
 gh = 0.0
 for jf in _glob.glob("/ceph_data/tahirahmad/GROUND_v2/queue_vn89/done/V4*.json") + _glob.glob("/ceph_data/tahirahmad/GROUND_v2/queue_vn89/failed/V4*.json"):
     j = json.load(open(jf))
@@ -230,6 +231,120 @@ if pmj:
     if pmj.get("agreement_unknown") is not None: mac("VHFivePanelAgreeUnk", f1(100 * pmj["agreement_unknown"]))
 j2 = (PH or {}).get("H2_joint")
 if j2: mac("VHTwoJointRealised", f1(100 * j2["realised"])); mac("VHTwoJointBound", f1(100 * j2["mean_bound"]))
+# ---------------- per-cell macros for the result prose (every number the prose cites; read from the result JSONs / output files) ----------------
+def pct(x): return f1(None if x is None else 100 * x)
+GOURS = {"partialmix_h": R["partialmix_h"]["formal"], "partialmix_w": R["partialmix_w"]["rho_hat"], "count_v4": R.get("count_v4"), "attr_v4": R.get("attr_v4"),
+         "partialmix_lvis": (R.get("partialmix_lvis") or {}).get("hybrid"), "bool_v4": BOOLM}
+for b, mm in CI1.items():   # T1: accuracy, CI, macro-recall, coverage, unjustified-NO, GROUND-minus-method difference with CI
+    for meth, d in mm.items():
+        full = GOURS.get(b) if meth == "GROUND-V4" else ((R.get("baselines") or {}).get(b, {}).get(meth) or ((PH or {}).get("extra_baselines") or {}).get(b, {}).get(meth) or {})
+        mac(name("tone", b, meth, "acc"), f1(d["acc"])); mac(name("tone", b, meth, "lo"), f1(d["ci95"][0])); mac(name("tone", b, meth, "hi"), f1(d["ci95"][1]))
+        for kk, lab in (("macro_recall", "mr"), ("coverage", "cov"), ("unjustified_no", "unj"), ("selective_acc", "sel")):
+            if (full or {}).get(kk) is not None: mac(name("tone", b, meth, lab), f1(full[kk]))
+        g = d.get("ground_minus_method")
+        if g: mac(name("tone", b, meth, "d"), f1(g["delta"], True)); mac(name("tone", b, meth, "dlo"), f1(g["ci95"][0], True)); mac(name("tone", b, meth, "dhi"), f1(g["ci95"][1], True))
+for b, bb in (R.get("baselines") or {}).items():   # T1/T2 rows without a bootstrap CI (e.g. the three-way endings)
+    for meth, m in bb.items():
+        if isinstance(m, dict) and "acc" in m and meth not in CI1.get(b, {}):
+            for kk, lab in (("acc", "acc"), ("macro_recall", "mr"), ("coverage", "cov"), ("unjustified_no", "unj"), ("selective_acc", "sel")):
+                if m.get(kk) is not None: mac(name("tone", b, meth, lab), f1(m[kk]))
+for b, mm in ((PH or {}).get("T9") or {}).items():   # T9: accuracy by name condition with CI
+    for meth, cc in mm.items():
+        for c, d in cc.items():
+            mac(name("tnine", b, meth, c), f1(d["acc"])); mac(name("tnine", b, meth, c, "lo"), f1(d["ci95"][0])); mac(name("tnine", b, meth, c, "hi"), f1(d["ci95"][1]))
+T8 = (PH or {}).get("T8") or {}
+for nm, v in T8.items():   # T8: confusion (formal->panel), disagreement by formal state and by pattern, pairwise kappa
+    if nm == "pairwise_kappa":
+        for kk, x in v.items(): mac(name("panel pair", kk.replace("|", " ")), f"{x:.2f}")
+        continue
+    mac(name("panel", nm, "n"), str(v["n"])); mac(name("panel", nm, "kappadet"), f"{v['kappa_determinate']:.2f}"); mac(name("panel", nm, "unk"), pct(v["agreement_unknown"]))
+    for kk, x in v["confusion"].items(): mac(name("panel", nm, "conf", kk.replace("->", " to ")), str(x))
+    bys = {}
+    for kk, x in v["disagreement_by_pattern"].items():
+        fam, st = kk.split("|"); mac(name("panel", nm, "pat", fam, st, "n"), str(x["n"])); mac(name("panel", nm, "pat", fam, st, "dis"), str(x["disagree"]))
+        s_ = bys.setdefault(st, [0, 0]); s_[0] += x["n"]; s_[1] += x["disagree"]
+    for st, (n_, d_) in bys.items(): mac(name("panel", nm, "state", st, "n"), str(n_)); mac(name("panel", nm, "state", st, "dis"), str(d_)); mac(name("panel", nm, "state", st, "dispct"), f1(100 * d_ / n_))
+    if "items_with_majority" in v: mac(name("panel", nm, "items"), str(v["items_with_majority"]))
+for meth, v in (((PH or {}).get("error_taxonomy") or {}).get("methods") or {}).items():   # error taxonomy shares
+    mac(name("err", meth, "n"), str(v["errors"]))
+    for cl in ("perception", "determinacy", "interpretation", "other"):
+        if v.get(cl) is not None and v["errors"]: mac(name("err", meth, cl), f1(100 * v[cl] / v["errors"])); mac(name("err", meth, cl, "count"), str(v[cl]))
+for k, v in h3.items():   # T3 generated tokens
+    if k != "tost" and "_vs_" not in k and "gen_tokens_mean" in v: mac(name("tr", k, "tokens"), f"{v['gen_tokens_mean']:.0f}")
+if CC:   # T5 extras and T6 aggregates
+    for al, v in CC["T5"].items():
+        if v["mean_bound_independent"] is not None: mac(name("cert", al, "boundind"), f1(100 * v["mean_bound_independent"]))
+        if v["witness_size"]["mean"] is not None: mac(name("cert", al, "witness"), f"{v['witness_size']['mean']:.2f}"); mac(name("cert", al, "witnessmax"), str(v["witness_size"]["max"]))
+        if v.get("verifier_ms"): mac(name("cert", al, "verifyms"), f"{v['verifier_ms']['p50']:.1f}"); mac(name("cert", al, "verifymsninetyfive"), f"{v['verifier_ms']['p95']:.1f}")
+        if v.get("producer_ms"): mac(name("cert", al, "producems"), f"{v['producer_ms']['p50']:.1f}")
+        mac(name("cert", al, "unknown"), str(v.get("certified_unknown")))
+    for lab, rows_ in (("release", CC["T6_real"]), ("policy", CC["T6_policy"])):
+        ch = [t for t in rows_ if t["concepts_added"] or t["concepts_removed"] or t["definitions_changed"]]
+        mac(name("change", lab, "n"), str(len(rows_))); mac(name("change", lab, "changing"), str(len(ch)))
+        mac(name("change", lab, "answers"), str(sum(t.get("answers_changed", 0) for t in ch)))
+        mac(name("change", lab, "stale"), str(sum(t["stale_certificates_detected"][0] for t in ch))); mac(name("change", lab, "staletotal"), str(sum(t["stale_certificates_detected"][1] for t in ch)))
+        mac(name("change", lab, "valid"), str(sum(t["unchanged_certificates_still_valid"][0] for t in ch))); mac(name("change", lab, "validtotal"), str(sum(t["unchanged_certificates_still_valid"][1] for t in ch)))
+        mac(name("change", lab, "incrall"), "yes" if all(t["incremental_equals_full"] for t in ch) else "no")
+        mac(name("change", lab, "newleaves"), str(sum(t.get("new_leaf_queries_per_image", 0) for t in ch)))
+        if ch: mac(name("change", lab, "answersmax"), str(max(t.get("answers_changed", 0) for t in ch)))
+if COST:   # T7 mean seconds per image and ratio to the cached in-context baseline
+    S = COST["summary_seconds"]
+    for wl in ("W1", "W2", "W3", "W4"):
+        for p_ in ("ground_full", "ground_nodet", "b1_cached"): mac(name("cost", wl, p_, "mean"), f"{S[p_][wl]['mean']:.2f}")
+        mac(name("cost", wl, "ratio full"), f1(S["ground_full"][wl]["mean"] / S["b1_cached"][wl]["mean"])); mac(name("cost", wl, "ratio nodet"), f1(S["ground_nodet"][wl]["mean"] / S["b1_cached"][wl]["mean"]))
+if BOOLM: met("bool", BOOLM)
+# oracle-leaves reasoning rows: unparsed TEST answers and how many of them used the whole 6,144-token budget (from the output files)
+_TK = {(json.loads(l)["image_id"], json.loads(l)["category"]) for l in open(f"{OVD}/test_partialmix_h.jsonl")}
+for fn in sorted(_glob.glob(f"{OVD}/outputs/reason_*__partialmix_h.jsonl")):
+    if os.path.basename(fn).startswith("reason_sc_"): continue   # greedy rows only (self-consistency votes over the parsed samples)
+    meth = os.path.basename(fn).split("__")[0]; rows_ = {}
+    for l in open(fn):
+        r = json.loads(l); k = (r["image_id"], r["category"])
+        if k in _TK: rows_[k] = r
+    un = [r for r in rows_.values() if r.get("answer") is None]
+    mac(name(meth, "unparsed"), str(len(un))); mac(name(meth, "atbudget"), str(sum(max(r.get("n_tokens") or [0]) >= 6144 for r in un)))
+# PartialMix-W TEST world-gold composition (the reason accuracy is not its primary metric)
+_W = [json.loads(l)["gold3_world"] for l in open(f"{OVD}/test_partialmix_w.jsonl")]
+for st in ("YES", "NO", "UNKNOWN"): mac(name("pmw gold", st, "n"), str(_W.count(st))); mac(name("pmw gold", st, "pct"), f1(100 * _W.count(st) / len(_W)))
+# residual openness: number of open concepts, number with an empty LVIS extension (rho = 1 by convention), largest estimate otherwise
+RH = R.get("rho_hat") or {}; _EXT = json.load(open(f"{OVD}/ext_lvis_partialmix_h.json"))
+mac("VRhoConcepts", str(len(RH))); mac("VRhoEmptyExt", str(sum(1 for c in RH if not _EXT.get(c))))
+_ne = [v["rho"] for c, v in RH.items() if _EXT.get(c)]
+if _ne: mac("VRhoMax", f"{max(_ne):.3f}"); mac("VRhoMaxHi", f"{max(v['wilson95'][1] for c, v in RH.items() if _EXT.get(c)):.3f}")
+for k, (a_, b2) in (R.get("ab_world") or {}).items(): mac(name("abworld", k, "a"), f"{a_:.2f}"); mac(name("abworld", k, "b"), f"{b2:.2f}")
+# CEGTR necessary conditions on Bool-V4 (descriptive, CPU): reference formulas, and wrong final formulas of B2-CoT and CEGTR split into those a hard
+# condition (D2/D3) detects, those only the advisory condition (D1) flags, and those no condition flags; per-template exact correctness
+# (Figure translators). Same definitions text, parser output, reference compilation and exact SAT equivalence as the locked H3.
+sys.path.insert(0, "/home/tahirahmad/GROUND_project/GROUND_V3/code"); sys.path.insert(0, "/home/tahirahmad/GROUND_project/GROUND_V4")
+sys.path.insert(0, "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/code/GROUND_project/scripts/vnext")
+from ground_onto.compiler import Compiler as _Comp
+from ground_onto.decide import concept_formula as _cf
+from ground_onto.exact_sat import equivalent as _eq
+from cegtr.cegtr import check as _check, advisory as _adv
+import v4_prompts as _VP
+_COCO = json.load(open(f"{OVD}/vocab.json"))["COCO"]; _OB = json.load(open(f"{OVD}/ontology_bool_v4.json")); _o, _nm = _OB["ontology"], _OB.get("names", {})
+_C = _Comp({k: ({"formula": v["formula"]} if "formula" in v else {"rules": v["rules"]}) for k, v in _o.items()}, _COCO)
+_refs = {k: _cf(_C, k) for k, v in _o.items() if v.get("scene")}; _txt = {}
+for k in _refs: _d = (_nm.get(k) or [k])[0]; _txt[k] = " ".join(_VP.definitions(_o, {**_nm, k: [_d]}, k)[1])
+mac("VCegtrRefHard", str(sum(bool(_check(_refs[k], _txt[k], _COCO)[1]) for k in _refs))); mac("VCegtrRefAdvisory", str(sum(bool(_adv(_refs[k], _txt[k], _COCO)) for k in _refs)))
+mac("VCegtrRefN", str(len(_refs)))
+_tmpl = sorted({k.split("-")[1] for k in _refs}, key=lambda t: int(t[1:])); _pt = []
+for fn in sorted(_glob.glob(f"{OVD}/outputs/translate_*.json")):
+    meth = os.path.basename(fn)[len("translate_"):-5]; tr = json.load(open(fn)); st = dict(wrong=0, hard=0, advonly=0, none=0, correctflag=0); ok_t = {}
+    for k in _refs:
+        f_ = tr.get(k, {}).get("formula"); ok = f_ is not None and _refs[k] is not None and _eq(f_, _refs[k]); ok_t.setdefault(k.split("-")[1], []).append(ok)
+        if f_ is None or meth.endswith("_viper"): continue   # condition checks on the (large) execution-derived ViperGPT formulas are not reported
+        bad, ad = _check(f_, _txt[k], _COCO)[1], _adv(f_, _txt[k], _COCO)
+        if ok: st["correctflag"] += bool(bad); continue
+        st["wrong"] += 1; st["hard" if bad else "advonly" if ad else "none"] += 1
+    if not meth.endswith("_viper"):
+        for kk, x in st.items(): mac(name("det", meth, kk), str(x))
+    for t_ in _tmpl: _pt.append([t_, meth, f"{100 * sum(ok_t[t_]) / len(ok_t[t_]):.2f}"])
+_LAB = {"b2": "B2", "b2cot": "B2-CoT", "logiclm": "Logic-LM", "viper": "ViperGPT", "cegtr": "CEGTR"}
+with open(f"{OUT}/translators.csv", "w", newline="") as fh:   # Figure translators: per-template share of exactly correct formulas, Qwen2.5-32B (the H3 model)
+    w = csv.writer(fh); w.writerow(["template", "method", "acc"])
+    for t_, meth, x in _pt:
+        if meth.startswith("qwen25_32b_"): w.writerow([t_, _LAB[meth[len("qwen25_32b_"):]], x])
 # ---------------- figure data ----------------
 with open(f"{OUT}/rho_sensitivity.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["rho", "point", "acc", "macro", "coverage", "unj"])

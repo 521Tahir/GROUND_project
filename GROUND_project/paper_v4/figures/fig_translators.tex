@@ -1,14 +1,14 @@
-% Figure: per-template accuracy on Bool-V4 TEST of GROUND-V4 with each translator's formulas.
-% Data: generated/translators.csv (template,method,acc). The method strings plotted are \gvTranslatorMethods, which the
-% generator may redefine in generated/macros.tex; templates are the held-out Bool-V4 templates. Methods absent from the CSV are skipped
+% Figure: per-template share of Bool-V4 scene concepts whose formula is exactly equivalent to the reference (Qwen2.5-32B-Instruct translators).
+% Data: generated/translators.csv (template,method,acc = percent exactly correct). The method strings plotted are \gvTranslatorMethods, which the
+% generator may redefine in generated/macros.tex; templates are all Bool-V4 templates (T1--T3 are DEV templates, the rest held out). Methods absent from the CSV are skipped
 % (\gvIfPresent), so legend entries never shift onto another method's bars.
-\providecommand{\gvTranslatorMethods}{B2,B2-CoT,Logic-LM,ViperGPT,CEGTR,Reference}
+\providecommand{\gvTranslatorMethods}{B2,B2-CoT,Logic-LM,ViperGPT,CEGTR}
 \IfFileExists{generated/translators.csv}{%
 \pgfplotstableread[col sep=comma]{generated/translators.csv}\gvTr
 \begin{tikzpicture}
 \begin{axis}[gvaxis, height=0.55\linewidth, ybar, bar width=2.2pt, gvbarcycle,
-    symbolic x coords={T4,T5,T6,T7,T9,T10}, xtick=data, enlarge x limits=0.1,
-    ylabel={accuracy (\%)}, xlabel={held-out template}, ymin=0,
+    symbolic x coords={T1,T2,T3,T4,T5,T6,T7,T9,T10}, xtick=data, enlarge x limits=0.1,
+    ylabel={exactly correct (\%)}, xlabel={template}, ymin=0, ymax=100,
     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3}]
   \expandafter\pgfplotsinvokeforeach\expandafter{\gvTranslatorMethods}{%
     \gvIfPresent{\gvTr}{method}{##1}{\addplot+[discard if not={method}{##1}] table[x=template, y=acc] {\gvTr}; \addlegendentry{##1}}}

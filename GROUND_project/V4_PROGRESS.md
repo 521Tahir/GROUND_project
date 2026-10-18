@@ -89,7 +89,7 @@ Neither change touches H1–H5, their gold, their operating-point rules or their
 - Losses found and to be stated: noisy-OR (post-hoc pre-registered baseline) beats GROUND-V4 on Bool-V4 accuracy; GROUND-V4 is below several
   in-context rows against the panel-majority gold on Bool-V4; CEGTR not equivalent to the exact compiler within 1 pt (TOST).
 - Oracle-evidence reasoning rows score below the self-consistent corrected rows: with greedy decoding and the pre-registered 6144-token
-  budget, many oracle generations exhaust the budget and are unparsed (Qwen3-32B: 447 of 483 unparsed rows at exactly 6144 tokens).
+  budget, many oracle generations exhaust the budget and are unparsed (TEST keys: Qwen3-32B 381 of 3600 unparsed, 354 at exactly 6144 tokens; R1-Distill 416, 296 at the budget; Qwen2.5-32B none — the earlier 447/483 count included DEV rows).
   Locked protocol; reported, not changed.
 - T1's Bool-V4 GROUND-V4 macro-recall/coverage/unjustified-NO had no source (the locked script stores accuracy only): added the descriptive
   `v4_bool_metrics.py` (DEVIATIONS.md).
