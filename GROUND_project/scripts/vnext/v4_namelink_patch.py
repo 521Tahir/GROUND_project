@@ -4,6 +4,7 @@ This tool finds, for every completed baseline output file, the rows whose prompt
 fixed text (link=True). For each affected file it moves the original to outputs/superseded_namelink_20261017/ (never edited), writes a new
 file containing the unaffected rows copied verbatim (their prompts are byte-identical under the fix), and records a manifest. Re-submitting
 the original job (same environment) then resumes and generates only the affected rows with the fixed prompt.
+Panel files (panel_<model>.jsonl, keyed by item_id) use the regenerated annotation items.json vs the superseded copy.
 Usage: python v4_namelink_patch.py [--apply] [files...]   (default: dry run over all incontext_* and reason* outputs)"""
 import glob, hashlib, json, os, random, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -36,6 +37,11 @@ def affected(path):
     demo_changed = variant == "B1f" and demos(b, True) != demos(b, False)
     A = {(q["image_id"], q["category"]) for q in Q if demo_changed or defs(b, q, True) != defs(b, q, False)}
     return name, b, A, demo_changed
+ANN = "/home/tahirahmad/GROUND_project/GROUND_V4/benchmarks_v4/annotation"
+def affected_panel():   # panel_*.jsonl rows are keyed by item_id; affected = items whose definitions text changed in the regenerated items.json
+    old = {it["item_id"]: it for it in json.load(open(f"{ANN}/superseded_namelink_20261017/items.json"))}
+    new = {it["item_id"]: it for it in json.load(open(f"{ANN}/items.json"))}
+    assert old.keys() == new.keys(); return {k for k in new if new[k] != old[k]}
 def sha(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
 def main():
     apply = "--apply" in sys.argv; files = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -43,8 +49,11 @@ def main():
                             if "_smoke" not in p)
     man = []
     for p in files:
-        name, b, A, dch = affected(p)
-        rows = [l for l in open(p) if l.strip()]; keep = [l for l in rows if (json.loads(l)["image_id"], json.loads(l)["category"]) not in A]
+        if os.path.basename(p).startswith("panel_"):
+            A, dch = affected_panel(), False; rows = [l for l in open(p) if l.strip()]; keep = [l for l in rows if json.loads(l)["item_id"] not in A]
+        else:
+            name, b, A, dch = affected(p)
+            rows = [l for l in open(p) if l.strip()]; keep = [l for l in rows if (json.loads(l)["image_id"], json.loads(l)["category"]) not in A]
         print(f"{os.path.basename(p)}: rows {len(rows)} affected {len(rows) - len(keep)}{' (demonstrations changed)' if dch else ''}")
         if not apply or len(keep) == len(rows): continue
         os.makedirs(SUP, exist_ok=True); dst = f"{SUP}/{os.path.basename(p)}"
