@@ -31,7 +31,7 @@ generated from `GROUND_V4/results/*.json`; the numeric part below is copied verb
 ## What only you can do (BLOCKED)
 1. **Human study:** the annotation package (`GROUND_V4/benchmarks_v4/annotation/`, 900 items, interface `index.html`) is ready. Collect at
    least three raters, then score with `v4_posthoc.py` (T8) by adding the human file next to the panel files.
-2. **Registry:** upload `GROUND_V4/prereg/build/preregistration_v4.pdf` (or PREREGISTRATION.md at its locked commit) to OSF/AsPredicted, and
+2. **Registry:** upload `preregistration_v4.pdf` (repo root; source in `GROUND_V4/prereg/build/`) (or PREREGISTRATION.md at its locked commit) to OSF/AsPredicted, and
    put the URL into PREREGISTRATION.md and the paper. Note that the registry timestamp will postdate the lock commit; the git hash lock is the
    verifiable evidence.
 3. Venue decision and author list (the paper is anonymous ACL format).
