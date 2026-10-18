@@ -173,6 +173,7 @@ parse & \testname{test_program_to_formula} & A ViperGPT-style program converts t
 \noindent The traces are selected by a fixed rule (the first concepts, by identifier, with at least one repair round) and show each round's violated conditions, the feedback sent and the final certificate.
 
 \section{Extended Cost Tables}\label{app:cost}
-\GenTableFit{TA_cost_extended}{\linewidth}
-
-\noindent Per-workload and per-component timings (MLLM prefill, leaf queries, detectors, calibration, reasoning, certificate generation and verification), p50 and p95, and the one-off costs (model loading, calibration fits).
+\begin{table*}[h]\centering\small
+\GenTableFit{TA_cost_extended}{\textwidth}
+\caption{Per-workload wall-clock time per image (p50, p95, mean) for each pipeline; mean per-component time (MLLM prefill, leaf queries with counts, detectors, reasoning, which includes applying the calibrators) and certificate generation and verification time; one-off costs (model loading, calibration fits) and peak GPU memory.}\label{tab:costext}
+\end{table*}

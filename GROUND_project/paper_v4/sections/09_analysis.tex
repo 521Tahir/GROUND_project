@@ -7,7 +7,7 @@
 \item \textbf{Determinacy}: the evidence on the formula's leaves is correct or undetermined, but the answer's determinacy differs from the gold's---a determinate answer where the gold is \UNK, or \UNK{} where the gold is determinate.
 \item \textbf{Interpretation}: none of the above; the method misreads the definitions (for in-context and reasoning-only baselines, this includes errors that persist with oracle leaves).
 \end{itemize}
-For in-context MLLMs, which expose no leaf evidence, perception and interpretation cannot be separated; their errors are split only into determinacy errors and other errors.
+For in-context MLLMs, which expose no leaf evidence, perception and interpretation cannot be separated; their errors are split only into determinacy errors and other errors. The probabilistic-logic and abstention baselines (noisy-OR, top-$k$, conformal selective prediction, the three-way head) read the same calibrated leaf evidence as the system and are classified by the system's rule.
 
 \begin{table}[t]\centering\small
 \GenTableFit{TA_error_taxonomy}{\linewidth}
