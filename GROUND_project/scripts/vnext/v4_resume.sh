@@ -28,6 +28,6 @@ fi
 if ! tmux has-session -t v4nl 2>/dev/null && ! grep -q "namelink rerun end" $L; then
   cd $C && tmux new-session -d -s v4nl "bash scripts/vnext/v4_namelink_rerun.sh"
 fi
-if ! tmux has-session -t v4pan 2>/dev/null && ! grep -q "SUBMIT V4J13panel_qwen32_r2" $L; then
-  cd $C && tmux new-session -d -s v4pan "bash scripts/vnext/v4_panel_r2.sh"
+if ! tmux has-session -t v4pan 2>/dev/null && ! grep -q "SUBMIT V4J13panel_qwen32_r3" $L; then
+  cd $C && tmux new-session -d -s v4pan "PANEL_JOB=V4J13panel_qwen32_r3 bash scripts/vnext/v4_panel_r2.sh"
 fi
