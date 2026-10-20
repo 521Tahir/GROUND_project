@@ -1,2 +1,19 @@
 \section{Problem Formulation}\label{sec:problem}
-% TODO-WRITE
+
+\paragraph{Vocabulary and ontologies.} Visual evidence is available for a fixed finite set $\mathcal V$ of leaf classes (the 80 COCO classes). Leaves are assumed pairwise disjoint (A0): no object is both a fork and a knife. A user ontology $\mathcal T$ is a finite acyclic set of definitions of two kinds. An \emph{object concept} $Q$ is a union $Q\equiv O_1\sqcup\dots\sqcup O_n$ of leaves, other object concepts and \emph{external names} (names with no definition that are not leaves), optionally followed by membership edits $\mathrm{remove}(Q,R)$, $\mathrm{add}(Q,A)$ with $R,A\subseteq\mathcal V$. A \emph{scene concept} $S$ is a Boolean formula over atoms $\mathrm{has}(O)$ and references to other scene concepts. Anything else (cycles, contradictory edits, attributes, relations, counting) is outside the fragment and is rejected with a reason, never guessed.
+
+\begin{definition}[Compiled formula]\label{def:compile}
+For an object concept $Q$, $L(Q)=\{c\in\mathcal V:\mathcal T\cup\mathrm{A0}\models c\sqsubseteq Q\}$ and $M(Q)$ is the set of external names reachable from $Q$. The formula of $\mathrm{has}(Q)$ is $\bigvee_{c\in L(Q)}x_c\vee\bigvee_{m\in M(Q)}x_m$, with one variable per leaf and per external name; a scene concept compiles by substitution. $Q$ is \textsc{ok} if $M(Q)=\emptyset$, \textsc{partial} otherwise.
+\end{definition}
+
+\paragraph{Evidence.} For an image $I$ and a leaf $c$ the evidence layer produces a calibrated probability $p(c\mid I)$ (\cref{sec:evidence}). External names receive no evidence: they are always free.
+
+\begin{definition}[Supervaluation value]\label{def:superval}
+A three-valued store $\delta$ assigns $\mathrm T$, $\mathrm F$ or $\mathrm U$ to every variable (external names always $\mathrm U$). A completion assigns $\mathrm T$/$\mathrm F$ to every variable, agreeing with $\delta$ where it is determinate. $\mathrm{val}(f,\delta)$ is $\mathrm T$ if every completion satisfies $f$, $\mathrm F$ if none does, and $\mathrm U$ otherwise.
+\end{definition}
+
+\paragraph{Gold labels.} Given exhaustive object labels, the oracle store $\delta^\ast$ sets every leaf to its labelled value and every external name to $\mathrm U$; the three-state gold label is $\mathrm{val}(f_Q,\delta^\ast)$, which is \YES, \NO{} or \UNK. A forced yes/no gold is defined only where the oracle value is determinate. Under this definition every error a system can make is an interpretation error (a formula not equivalent to $f_Q$), a perception error (a leaf decision that differs from $\delta^\ast$ on a leaf that matters) or a determinacy error (\YES/\NO{} where the value is $\mathrm U$, or \UNK{} where it is determinate). The previous version of the system makes only perception errors and determinacy errors induced by them; the present version keeps that property for its certified answers and makes its remaining answers with probabilities that enter the same exact evaluation (\cref{sec:family}).
+
+\paragraph{The two kinds of \UNK.} The gold \UNK{} of \cref{def:superval} is \emph{definitional}: the definitions and complete knowledge of the leaves do not decide the question. A system may also be undecided because its evidence about a leaf is inconclusive; that is a \emph{perceptual} \UNK, which more evidence can remove and which a benchmark with exhaustive labels scores as an error. Keeping the two apart in the output (\cref{sec:unknownkinds}) is one of the changes of this version, and the deficits of the previous version on its own benchmarks trace to conflating them.
+
+\paragraph{Task.} Given $\mathcal T$, an image and a concept, answer \YES, \NO{} or \UNK{} (three-state mode) or \YES/\NO{} (forced mode), with a certificate where the answer follows from the definitions and certified leaf decisions, using as few evidence queries as the answer requires.

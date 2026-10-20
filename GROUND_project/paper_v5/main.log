@@ -956,18 +956,229 @@ Underfull \hbox (badness 1092) in paragraph at lines 3--4
 []\T1/ptm/m/n/10 Abstract to be writ-ten from the gen-er-ated
  []
 
-) (sections/02_introduction) (sections/03_problem) (sections/04_method)
-(sections/05_guarantees) (sections/06_benchmarks) (sections/07_setup)
-(sections/08_results) (sections/09_analysis) (sections/10_no_improvement)
-(sections/11_related) (sections/12_limitations)
-(sections/13_ethics_reproducibility) (main.bbl) (sections/14_appendix) [1
+) (sections/02_introduction) (sections/03_problem
+Underfull \hbox (badness 1924) in paragraph at lines 12--13
+[]\T1/ptm/b/n/10.95 Definition 2 \T1/ptm/m/n/10.95 (Su-per-val-u-a-tion value)\
+T1/ptm/b/n/10.95 . []\T1/ptm/m/n/10.95 A three-
+ []
 
+) (sections/04_method
+
+LaTeX Warning: Reference `fig:architecture' on page 1 undefined on input line 2
+.
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 2--3
+[] \T1/ptm/m/n/10.95 shows the sys-tem. Its de-sign keeps the
+ []
+
+
+Underfull \hbox (badness 1117) in paragraph at lines 2--3
+\T1/ptm/m/n/10.95 independent ev-i-dence layer pro-duces one cal-i-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1
 
 
 
 ]
-(main.aux)
+
+LaTeX Warning: Reference `sec:cost' on page 1 undefined on input line 5.
+
+
+LaTeX Warning: Reference `alg:exact' on page 2 undefined on input line 8.
+
+
+Overfull \hbox (14.94302pt too wide) detected at line 16
+[][]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ) = [] \OML/cmm
+/m/it/10.95 v[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ; \O
+ML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 ;  [][]\OT1/cmr/m/
+n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ) = [] \OML/cmm/m/it/10.95 v[]
+\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ; \OML/cmm/m/it/10.
+95 ^^[\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 ;
+ []
+
+[2]
+
+LaTeX Warning: Reference `sec:posthoc' on page 1 undefined on input line 23.
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 29--30
+\T1/ptm/m/n/10.95 Per-leaf con-for-mal risk con-trol ([][]An-gelopou-los
+ []
+
+
+LaTeX Warning: Reference `sec:cost' on page 1 undefined on input line 32.
+
+) (sections/05_guarantees [3]
+
+LaTeX Warning: Reference `alg:exact' on page 4 undefined on input line 5.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/sc' instead on input line 5.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/sc' instead on input line 5.
+
+
+Underfull \hbox (badness 2443) in paragraph at lines 9--10
+\T1/ptm/m/n/10.95 sion)\T1/ptm/b/n/10.95 . []\T1/ptm/m/it/10.95 For ev-ery ac-q
+ui-si-tion pol-icy, query-ing
+ []
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/sc' instead on input line 13.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/sc' instead on input line 13.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/sc' instead on input line 27.
+
+[4]
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/sc' instead on input line 52.
+
+) (sections/06_benchmarks
+Underfull \hbox (badness 1147) in paragraph at lines 6--7
+\T1/ptm/m/n/10.95 ex-act eval-u-a-tor, a dif-fer-ent pro-gram from the
+ []
+
+[5]) (sections/07_setup) (sections/08_results) (sections/09_analysis)
+(sections/10_no_improvement) (sections/11_related
+Underfull \hbox (badness 1552) in paragraph at lines 2--3
+\T1/ptm/m/n/10.95 ob-ject men-tions in cap-tions ([][]Rohrbach et al.[][],
+ []
+
+
+Underfull \hbox (badness 3428) in paragraph at lines 4--5
+ []\T1/ptm/b/n/10.95 Knowledge con-flicts and names.[] \T1/ptm/m/n/10.95 Lan-gu
+age
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--9
+ []\T1/ptm/b/n/10.95 Ontologies and knowl-edge graphs with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--9
+\T1/ptm/b/n/10.95 MLLMs.[] \T1/ptm/m/n/10.95 Ontology- and graph-augmented
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 8--9
+\T1/ptm/m/n/10.95 gen-er-a-tion puts struc-tured knowl-edge into the
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 10--11
+ []\T1/ptm/b/n/10.95 Classification with hi-er-ar-chies and de-scrip-
+ []
+
+[6]
+Underfull \hbox (badness 1817) in paragraph at lines 12--13
+\T1/ptm/m/n/10.95 quan-ti-fies over com-ple-tions. In three-valued
+ []
+
+
+Underfull \hbox (badness 2818) in paragraph at lines 18--19
+\T1/ptm/m/n/10.95 next when eval-u-at-ing a Boolean func-tion is
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 18--19
+\T1/ptm/m/n/10.95 se-quen-tial test-ing ([][]Ün-lüyurt[][], [][]2004[][]); stoc
+has-tic
+ []
+
+) (sections/12_limitations
+Underfull \hbox (badness 1552) in paragraph at lines 24--1
+[][]\T1/ptm/m/n/10.95 2024[][]) give finite-sample guar-an-tees un-der ex-
+ []
+
+) (sections/13_ethics_reproducibility) (main.bbl [7]
+Underfull \hbox (badness 2726) in paragraph at lines 53--58
+[]\T1/ptm/m/n/10 Amol Desh-pande, Lisa Heller-stein, and De-vo-rah
+ []
+
+
+Underfull \hbox (badness 1360) in paragraph at lines 53--58
+\T1/ptm/m/n/10 Kletenik. 2014.  Ap-prox-i-ma-tion al-go-rithms for
+ []
+
+
+Underfull \hbox (badness 2142) in paragraph at lines 53--58
+\T1/ptm/m/n/10 tic sub-mod-u-lar set cover.  In \T1/ptm/m/it/10 Pro-ceed-ings o
+f
+ []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 117--121
+\T1/ptm/m/n/10 2024.  Mul-ti-modal rea-son-ing with mul-ti-modal
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 133--138
+[]\T1/ptm/m/n/10 Yifan Li, Yi-fan Du, Kun Zhou, Jin-peng Wang,
+ []
+
+
+Underfull \hbox (badness 1097) in paragraph at lines 140--143
+[]\T1/ptm/m/n/10 Ziyang Li, Jiani Huang, and Mayur Naik. 2023b.
+ []
+
+
+Underfull \hbox (badness 1360) in paragraph at lines 159--164
+\T1/ptm/m/n/10 grounded pre-training for open-set ob-ject de-tec-
+ []
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 167--172
+[]\T1/ptm/m/n/10 Shayne Long-pre, Kar-tik Perisetla, An-thony Chen,
+ []
+
+[8]
+Underfull \hbox (badness 3547) in paragraph at lines 182--187
+\T1/ptm/m/n/10 symbolic con-cept learner: In-ter-pret-ing scenes,
+ []
+
+
+Underfull \hbox (badness 4967) in paragraph at lines 210--213
+[]\T1/ptm/m/n/10 Matthias Min-derer, Alexey Grit-senko, and Neil
+ []
+
+
+Underfull \hbox (badness 1694) in paragraph at lines 237--242
+[]\T1/ptm/m/n/10 Liangming Pan, Alon Al-balak, Xinyi Wang, and
+ []
+
+[9]
+Underfull \hbox (badness 1264) in paragraph at lines 341--347
+[]\T1/ptm/m/n/10 Kexin Yi, Ji-a-jun Wu, Chuang Gan, An-to-nio Tor-
+ []
+
+
+Underfull \hbox (badness 3000) in paragraph at lines 341--347
+\T1/ptm/m/n/10 Neural-symbolic VQA: Dis-en-tan-gling rea-son-ing
+ []
+
+) (sections/14_appendix) [10
+
+] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F82890A789BF26CE100557A746F9B046;1697.
+(rerunfilecheck)             Checksum: CD07ABE9F29CC0DDED46B5BB6AF40CD4;2693.
  )
-Output written on main.xdv (1 page, 7120 bytes).
+Output written on main.xdv (10 pages, 171308 bytes).
