@@ -1,0 +1,136 @@
+{
+ "setting": "Bool-V3 TEST, V3 banded decisions as the evidence oracle (HV3-1 setting)",
+ "n": 3196,
+ "all_leaves_mean": 18.72496871088861,
+ "policies": {
+  "prevalence": {
+   "mean_queries": 15.141113892365457,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 0
+  },
+  "random": {
+   "mean_queries": 16.13078848560701,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 0
+  },
+  "proof": {
+   "mean_queries": 13.003441802252816,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 3484
+  },
+  "eig": {
+   "mean_queries": 10.716207759699625,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 0
+  },
+  "settle": {
+   "mean_queries": 10.947434292866083,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 0
+  },
+  "eig_det": {
+   "mean_queries": 9.122340425531915,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 0
+  },
+  "settle_det": {
+   "mean_queries": 9.9180225281602,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 0
+  },
+  "proof_det": {
+   "mean_queries": 11.731226533166458,
+   "agree_with_full_evidence": "3196/3196",
+   "proof_fallbacks": 3330
+  }
+ },
+ "savings": {
+  "eig_det_vs_eig": {
+   "mean": 1.5938673341677096,
+   "ci95": [
+    1.4577861163227017,
+    1.7287234042553192
+   ],
+   "p_one_sided": 0.0001
+  },
+  "settle_det_vs_eig": {
+   "mean": 0.7981852315394244,
+   "ci95": [
+    0.6287499999999999,
+    0.9674399661967816
+   ],
+   "p_one_sided": 0.0001
+  },
+  "proof_det_vs_eig": {
+   "mean": -1.0150187734668337,
+   "ci95": [
+    -1.240308197747184,
+    -0.7880334306291382
+   ],
+   "p_one_sided": 1.0
+  },
+  "eig_det_vs_proof": {
+   "mean": 3.881101376720901,
+   "ci95": [
+    3.682410547820029,
+    4.0835484386361625
+   ],
+   "p_one_sided": 0.0001
+  },
+  "proof_vs_prevalence": {
+   "mean": 2.1376720901126403,
+   "ci95": [
+    1.9668537653774538,
+    2.312814465347309
+   ],
+   "p_one_sided": 0.0001
+  }
+ },
+ "detector_prior": {
+  "bins": 20,
+  "P_T_per_bin": [
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0031,
+   0.0006,
+   0.0056,
+   0.1416,
+   0.5596
+  ],
+  "P_U_per_bin": [
+   0.0006,
+   0.0006,
+   0.0019,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0006,
+   0.0019,
+   0.0019,
+   0.0069,
+   0.0031,
+   0.0044,
+   0.0143,
+   0.0168,
+   0.0231,
+   0.058,
+   0.1391,
+   0.1765
+  ]
+ }
+}
