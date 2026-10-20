@@ -174,7 +174,7 @@ if os.path.exists(OWp):
             if strat == "prevalence": nxt = max(rest, key=lambda c: PREV[c])
             elif strat == "proof":
                 _, mt, mf = exact_value(g, st(), want_models=True); diff = [c for c in rest if mt.get(c) != mf.get(c)]; nxt = max(diff or rest, key=lambda c: PREV[c])
-            else: nxt = next_leaf(f, st(), prior)
+            else: nxt = next_leaf(f, acq, prior)          # acquired leaves only (a leaf that returned U is not re-queried)
             acq[nxt] = full[nxt]; n += 1; v = eval3(f, st(), "exact")
         return v, n
     AQ = {s: [] for s in ("prevalence", "proof", "eig", "eig_det")}; agree = collections.Counter()

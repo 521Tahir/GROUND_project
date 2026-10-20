@@ -30,3 +30,8 @@ The trained GROUND MLLM (V3 Appendix E): a different system; removed, as in V4. 
 - 2026-10-20: V5 benchmarks built on 600 fresh val2014 images (`build_v5_heldout.py`): PartialMix-V5 DEV 1,200 / TEST 2,400 (800 per
   state), Bool-V5 DEV 1,240 / TEST 3,200 (72 concepts, T4–T12; T11/T12 share variables in mixed polarity). Gold verified with the
   compiler: 0 mismatches (`results/v5_gold_verification.json`). No model has run on these images; the protocol lock comes first.
+- 2026-10-20 01:10Z: decision family fixed (`prereg/v5_rule_config.json`): crisp, band, product/Gödel/two-level/Frank aggregation with
+  exact bounds over free externals, and band→aggregation hybrids; DEV-accuracy selection. Post-hoc check on V3 TEST with a DEV-refit A4
+  table: PartialMix selects hybrid_product → 96.70 (crisp 96.52, WMC 96.48, V3 band 94.46); Bool-V3 selects frank:10 → 91.15 (WMC 91.21,
+  two-level 91.33, V3 band 90.33; spread within noise). Pipeline smoke test runs end to end on the V3 files. Acquisition study (tmux v5acq)
+  and detector evidence (3 GPU jobs) still running; batching benchmark queued; post-lock chain (tmux v5chain) waits for the LOCKED marker.
