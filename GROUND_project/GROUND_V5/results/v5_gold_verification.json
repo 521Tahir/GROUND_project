@@ -1,0 +1,44 @@
+{
+ "PartialMix-V5": {
+  "dev_n": 1200,
+  "dev_mismatch": 0,
+  "dev_gold_NO": 400,
+  "dev_gold_UNKNOWN": 400,
+  "dev_gold_YES": 400,
+  "test_n": 2400,
+  "test_mismatch": 0,
+  "test_gold_NO": 800,
+  "test_gold_UNKNOWN": 800,
+  "test_gold_YES": 800,
+  "statuses": {
+   "ok": 29,
+   "partial": 36
+  }
+ },
+ "Bool-V5": {
+  "dev_n": 1240,
+  "dev_mismatch": 0,
+  "dev_nonunate": 47,
+  "dev_gold_True": 620,
+  "dev_gold_False": 620,
+  "test_n": 3200,
+  "test_mismatch": 0,
+  "test_nonunate": 1880,
+  "test_gold_True": 1600,
+  "test_gold_False": 1600,
+  "templates": {
+   "T1": 8,
+   "T2": 8,
+   "T3": 8,
+   "T4": 8,
+   "T5": 8,
+   "T6": 8,
+   "T7": 8,
+   "T8": 8,
+   "T9": 8,
+   "T10": 8,
+   "T11": 8,
+   "T12": 8
+  }
+ }
+}
