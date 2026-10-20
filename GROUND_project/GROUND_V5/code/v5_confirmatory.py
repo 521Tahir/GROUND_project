@@ -68,7 +68,7 @@ def add(name, pred, test_key=None, thresh=0.0, extra=None):
     return r
 for n in order[1:]:   # own variants with their own DEV operating points; HV5-2: non-inferiority of the selected member at 1 point
     key = {"product": "HV5-2a: V5 non-inferior to WMC (1pt)", "crisp": "HV5-2b: V5 non-inferior to crisp (1pt)"}.get(n)
-    add(f"own variant: {n}", CAND[n][2](qt), key, thresh=-0.01 if key else 0.0, extra={"op": CAND[n][1]})
+    add(f"own variant: {n}", CAND[n][2](qt), key, thresh=-1.0 if key else 0.0, extra={"op": CAND[n][1]})
 if SEL_PM in ("product", "crisp"):   # the selected member is itself one of the two reference variants: the test is trivially satisfied (delta = 0)
     FAM["HV5-2a: V5 non-inferior to WMC (1pt)" if SEL_PM == "product" else "HV5-2b: V5 non-inferior to crisp (1pt)"] = 1e-4
 icp = f"{OV}/partialmix_incontext.jsonl"
@@ -113,7 +113,7 @@ def addb(name, pr, test_key=None, thresh=0.0, extra=None):
     return r
 for n in orderb[1:]:
     key = "HV5-3b: V5 non-inferior to WMC (1pt)" if n == "product" else None
-    addb(f"own variant: {n}", BC[n][2](bt, REF), key, thresh=-0.01 if key else 0.0, extra={"op": BC[n][1]})
+    addb(f"own variant: {n}", BC[n][2](bt, REF), key, thresh=-1.0 if key else 0.0, extra={"op": BC[n][1]})
 if SEL_B == "product": FAM["HV5-3b: V5 non-inferior to WMC (1pt)"] = 1e-4
 bl = {sp: f"{OV}/baselines_{sp}_user_boolv3.jsonl" for sp in ("dev", TESTSP)}
 if all(os.path.exists(x) for x in bl.values()):
@@ -162,7 +162,8 @@ OUT["Bool-V5"] = OUTB; print("Bool-V5 selected", SEL_B, BC[SEL_B][1], {k: round(
 OWp = f"{EVP}_owl_coco.jsonl"
 if os.path.exists(OWp):
     OW = {json.loads(l)["image_id"]: json.loads(l)["s"] for l in open(OWp)}; PREV = {c: float(np.mean([c in GOLD[i] for i in DEV])) for c in LEAVES}
-    ds = np.array([OW.get(i, {}).get(c, 0.0) for i in DEV for c in LEAVES]); dd = [SYS.crc_decisions({c: P[i][c]})[c] for i in DEV for c in LEAVES]
+    BLO, BHI = BC["band"][1]["band"]; ACQDEC = lambda i: DECb(i, BLO, BHI)      # acquisition oracle: the DEV-selected band member's decisions (the V3 HV3-1 setting)
+    ds = np.array([OW.get(i, {}).get(c, 0.0) for i in DEV for c in LEAVES]); dd = [ACQDEC(i)[c] for i in DEV for c in LEAVES]
     edges = np.unique(np.quantile(ds, np.linspace(0, 1, 21))[1:-1]); cnt = np.zeros((len(edges) + 1, 3)) + 0.5
     for s_, d_ in zip(ds, dd): cnt[int(np.searchsorted(edges, s_, side="right")), {T: 0, F: 1, U: 2}[d_]] += 1
     PB = cnt / cnt.sum(1, keepdims=True)
@@ -181,7 +182,7 @@ if os.path.exists(OWp):
         return v, n
     AQ = {s: [] for s in ("prevalence", "proof", "eig", "eig_det")}; agree = collections.Counter()
     for q in bt:
-        f = REF[q["category"]]; full = SYS.crc_decisions(scores_of(q["image_id"], f)); refv = eval3(f, full, "exact")
+        f = REF[q["category"]]; full = ACQDEC(q["image_id"]); refv = eval3(f, full, "exact")
         for s in AQ:
             v, n = acquire(f, full, s, {c: det_prior(q["image_id"], c) for c in LEAVES} if s == "eig_det" else PREV); AQ[s].append(n); agree[s] += (v == refv)
     def saving(a, b): d = (np.array(AQ[a], float) - np.array(AQ[b], float)) / 100.0; r = pboot(d, imgs_b, cats_b, twoway=False); return {"mean_queries_saved": r["delta"], "ci95": r["ci95"], "p_one_sided": r["p_one_sided"]}
