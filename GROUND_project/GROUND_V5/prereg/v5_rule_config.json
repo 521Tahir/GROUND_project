@@ -1,0 +1,15 @@
+{
+  "_comment": "GROUND-ONTO V5 decision family and selection rule, fixed at the lock. Every member computes the exact supervaluation value over FREE external names; members differ only in how calibrated leaf probabilities enter. The deployed member and its operating point are the DEV-accuracy maximisers (three-state accuracy on PartialMix-V5, forced accuracy on Bool-V5); ties go to the earlier member in 'family_order'. Non-selected members are reported as own variants with their own DEV operating points.",
+  "calibrator": "A5",
+  "calibrator_fallback": "A4",
+  "family_order": ["crisp", "band", "product", "godel", "twolevel", "frank", "hybrid_product", "hybrid_godel", "hybrid_frank"],
+  "agg_candidates": [{"kind": "product"}, {"kind": "godel"}, {"kind": "twolevel"}, {"kind": "frank", "L": 0.01}, {"kind": "frank", "L": 0.1}, {"kind": "frank", "L": 3.0}, {"kind": "frank", "L": 10.0}, {"kind": "frank", "L": 100.0}],
+  "a_grid": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95],
+  "b_grid": [0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+  "t_grid": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7],
+  "crisp_tau_grid": "25 quantiles (0.80-0.99) of the DEV leaf probabilities plus 0.5",
+  "band_grid": "V3 grid: tau_lo over the 25 quantiles, tau_hi in {0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1 - tau_lo}",
+  "alpha": 0.05,
+  "tier_policy": "credal_first",
+  "_tier_note": "alpha is a pre-fixed conventional level for the certified (conformal) tier; it does not change any answer under credal_first: an answer is 'certified' when the exact value under the per-leaf CRC decisions is determinate and agrees with the deployed answer, and then carries the bound |leaves(f)| * alpha. Hybrid members certify their band-determinate answers with the V3 logical certificate (no risk bound)."
+}

@@ -23,16 +23,28 @@ GROUND-ONTO V5 performs where its predecessors did not lead. Only the data below
 ## Evidence (fixed)
 - Qwen2.5-VL-7B yes/no leaf margins for the 80 COCO leaves (`oc_v5_evidence.py`, mode mllm; prompt identical to V2–V4).
 - OWLv2-large (max box score and the 2×2-tile maximum) and Grounding-DINO-base max score (`oc_v5_evidence.py`, mode det).
-- Calibration: the V5 leaf calibrator (TO BE FIXED AT LOCK from the post-hoc study: features and fitting recipe) fitted on **V5 DEV leaf labels
-  only**; conformal and Venn–Abers calibration sets are V5 DEV leaf instances.
+- Calibration: calibrator A5 fitted on **V5 DEV leaf labels only** (see Method); the conformal calibration set is the V5 DEV leaf instances.
 - No trained GROUND component; the same frozen 7B MLLM is the image model of every image-reading baseline.
 
-## Method (fixed before results; rule and grids TO BE FIXED AT LOCK from the post-hoc study)
-GROUND-ONTO V5 = exact supervaluation with external names free, over (i) a certified tier (per-leaf conformal risk control at level α →
-T/F/U → exact value; determinate answers carry the certificate with the bound |leaves(f)|·α) and (ii) a credal tier for the remaining
-questions (aggregation rule R with parameters, lower/upper value over external assignments, thresholds (a, b)); forced mode thresholds the
-midpoint at t. α, R's parameter, (a, b) and t are selected on V5 DEV by three-state accuracy (PartialMix-V5) and forced accuracy (Bool-V5).
-Acquisition: detector-conditioned information gain with proof-guided fallback (every order is answer-preserving; Theorem 7 of V3).
+## Method (fixed before results; family and grids in `GROUND_V5/prereg/v5_rule_config.json`)
+GROUND-ONTO V5 answers with the exact supervaluation value of the compiled formula over FREE external names; the leaf evidence enters as
+calibrated probabilities through one member of a stated **decision family**, every member of which reduces to the V3 supervaluation when
+the evidence is certain: crisp(τ) [one leaf threshold], band(τlo, τhi) [V3], probability aggregation with product (= weighted model counting),
+Gödel min/max (comonotone leaves), Frank t-norm (L ∈ {0.01, 0.1, 3, 10, 100}) or two-level (max within a compiled concept, product
+across) with thresholds (a, b) [three-state] or t [forced], and hybrids (band-determinate answers kept, the rest decided by product /
+Gödel / Frank-3). **The deployed member and its operating point are the DEV-accuracy maximisers** (three-state accuracy on PartialMix-V5 DEV,
+forced accuracy on Bool-V5 DEV); ties go to the earlier member in `family_order`. The non-selected members are reported as own variants with
+their own DEV operating points. Rationale (post-hoc study on V3 data, `results/v5_rule_study*.json`): no single member dominates both
+benchmarks, the threshold that maximises DEV accuracy lies well below 1/2 (prior shift between the pooled leaf base rate and the question
+distribution), and the family contains every rule of the V1–V3 reports and the WMC variant.
+Certified tier: per-leaf conformal risk control thresholds at α = 0.05 (Mondrian, pooled fallback) on V5 DEV leaf instances; an answer is
+**certified** when the exact value under those decisions is determinate and equals the deployed answer, and it then carries the V3 logical
+certificate with per-leaf thresholds and the bound |leaves(f)|·α (valid under exchangeability). α changes no answer. UNKNOWN answers are
+labelled definitional (the external names alone prevent a determinate answer under crisp-at-1/2 leaf decisions) or perceptual.
+Acquisition: detector-conditioned information gain (prior P(leaf decision = T | OWLv2 score) binned on DEV) with proof-guided fallback;
+every order is answer-preserving (Theorem 7 of V3).
+Calibrator: A5 (Qwen2.5-VL-7B margin, OWLv2 max, OWLv2 2×2-tile max, Grounding-DINO max; pooled L2 logistic + per-leaf offsets) fitted on
+V5 DEV leaf labels only (`v5_evidence.py`); A4 (margin + OWLv2) is the fallback if a detector table is incomplete.
 
 ## Baselines (fixed)
 PartialMix-V5: B1-c-open 7B (a)–(d) exactly as V3; status-aware hybrid; reasoning-only 7B with GROUND-ONTO V5's leaf decisions.
