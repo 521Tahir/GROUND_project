@@ -11,7 +11,7 @@ sys.path.insert(0, os.environ["GROUND_ROOT"])
 import torch
 from PIL import Image
 from qwen_vl_utils import process_vision_info
-W = os.environ["VNEXT_W"]; OV = f"{W}/ontocontrol/v3"; D = os.environ["GROUND_DATA"]; V32 = bool(os.environ.get("OC_VLM32")); t0 = time.time()
+W = os.environ["VNEXT_W"]; OV = f"{W}/ontocontrol/{os.environ.get('OC_PM_SET', 'v3')}";   # V5: OC_PM_SET=v5 runs the identical prompts on the V5 benchmark files D = os.environ["GROUND_DATA"]; V32 = bool(os.environ.get("OC_VLM32")); t0 = time.time()
 if V32:
     from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor, BitsAndBytesConfig
     proc = AutoProcessor.from_pretrained("Qwen/Qwen2.5-VL-32B-Instruct")
