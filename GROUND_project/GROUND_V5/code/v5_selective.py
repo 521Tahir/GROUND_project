@@ -42,7 +42,7 @@ for bench, sfx, mode in (("PartialMix", "partialmix", "three"), ("Bool", "boolv3
     FORMS = {q["category"]: concept_formula(C_, q["category"]) for q in qd + qt}
     R = {}
     for tag, P in (("A5", PA), ("MLLM", PM)):
-        PCUR = P; fam = Family(CFG, lambda i, c: P[i][c], FORMS, LEAVES)
+        PCUR = P; fam = Family(CFG, lambda i, c, P=P: P[i][c], FORMS, LEAVES)   # bind P now (late-binding closure bug otherwise)
         C, order, _, _ = fam.select_three(qd, DEV) if mode == "three" else fam.select_forced(qd, DEV)
         R[tag] = {"C": C, "sel": order[0]}
     gold = (lambda a, q: a == q["gold3"]) if mode == "three" else (lambda a, q: bool(a) == q["gold"])
