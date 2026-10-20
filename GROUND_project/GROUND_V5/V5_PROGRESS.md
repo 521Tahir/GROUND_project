@@ -32,3 +32,9 @@ Companion to `V5_PLAN.md` (phases) and `V5_DEFICITS.md` (what the V3 report lost
   Pre-lock dry runs on the inspected V3 split (A5 evidence): PartialMix single-split DEV tied six members at 97.63 with TEST 96.26–97.54;
   cross-validation also tied them; Bool-V3 selected frank:100 → 92.46 (B2-32B-CoT controlled 88.77, Δ +3.69 [0.73, 7.45]).
   Post-lock chain (tmux v5chain) started: V5 evidence (mllm, det) → in-context PartialMix-V5 → Bool-V5 baselines → translator → direct CoT.
+- 2026-10-20 04:00–05:05Z: post-lock chain. V5J4pm failed at import (my pre-lock edit of `oc_v3_partial.py` had swallowed three definitions
+  with a trailing comment; fixed, logged in `prereg/DEVIATIONS_V5.md`, no output affected). The resubmission r2 started after the fix; r3 was
+  submitted redundantly and killed by me after verifying its run id; the ~5 min overlap left 2,521 duplicate rows in
+  `partialmix_incontext.jsonl`, all with identical values (deterministic logit scoring) — deduplicated by program (6,121 → 3,600 rows), raw file
+  kept as `partialmix_incontext_raw_with_duplicates.jsonl`. Bool-V5 baselines complete (1,240 DEV / 3,200 TEST). Translator and direct CoT running.
+  V5 leaf calibration (DEV-fitted A5) on the fresh TEST leaf instances: AUROC 0.9945 vs 0.9933 (V3 calibrator), FNR@0.5 0.171 vs 0.218.
