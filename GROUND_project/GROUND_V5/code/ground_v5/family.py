@@ -16,6 +16,13 @@ def agg_name(agg): return agg.kind if agg.kind != "frank" else f"frank:{agg.L:g}
 def family_rank(cfg, name):
     base = ("hybrid_" + name.split("_", 1)[1].split(":")[0]) if name.startswith("hybrid") else name.split(":")[0]
     return cfg["family_order"].index(base) if base in cfg["family_order"] else 99
+def select_order(cfg, C):
+    """members ordered by DEV accuracy; the deployed member is the earliest in cfg['family_order'] among those within cfg['select_tolerance_pts']
+    (accuracy points, default 0) of the best DEV accuracy, which guards against selection noise among many near-equivalent members."""
+    best = max(v[0] for v in C.values()); tol = cfg.get("select_tolerance_pts", 0.0) / 100.0
+    close = [n for n in C if C[n][0] >= best - tol - 1e-12]; head = sorted(close, key=lambda n: (family_rank(cfg, n), n))
+    rest = sorted([n for n in C if n not in close], key=lambda n: (-round(C[n][0], 12), family_rank(cfg, n), n))
+    return head + rest
 def quantile_grids(p, dev_imgs, leaves):
     allp = np.array([p(i, c) for i in dev_imgs for c in leaves]); lows = sorted(set(np.quantile(allp, np.linspace(0.80, 0.99, 25)).round(4)))
     grid = [(lo, hi) for lo in lows for hi in sorted({0.5, 0.6, 0.7, 0.8, 0.9, 0.95, round(1 - lo, 4)}) if hi > lo]
@@ -55,7 +62,7 @@ class Family:
                 s2, a2, b2 = best_ab(Bd, keep=vbd)
                 C["hybrid_" + agg_name(agg)] = (s2, {"band": list(bb), "agg": agg.describe(), "a": a2, "b": b2},
                     lambda qs, forms=None, agg=agg, a=a2, b=b2, bb=bb: [v if v != "UNKNOWN" else ("UNKNOWN" if x is None else three_state(x[0], x[1], a, b)) for v, x in zip(self.band_answers(qs, *bb, forms), self.agg_bounds(qs, agg, forms))])
-        order = sorted(C, key=lambda n: (-round(C[n][0], 12), family_rank(cfg, n), n)); return C, order, lows, grid
+        order = select_order(cfg, C); return C, order, lows, grid
     # ---------- forced yes/no ----------
     def select_forced(self, qd, dev_imgs):
         cfg = self.cfg; lows, grid = quantile_grids(self.p, dev_imgs, self.leaves)
@@ -80,7 +87,7 @@ class Family:
                 s2, t2 = best_t(Bd, keep=bbd)
                 C["hybrid_" + agg_name(agg)] = (s2, {"band": [bb[0], bb[1]], "agg": agg.describe(), "t": t2},
                     lambda qs, forms=None, agg=agg, t=t2, x=bb: np.array([(v == "YES") if v != "UNKNOWN" else (False if bnd is None else forced(bnd[0], bnd[1], t)) for v, bnd in zip(self.band_answers(qs, x[0], x[1], forms), self.agg_bounds(qs, agg, forms))]))
-        order = sorted(C, key=lambda n: (-round(C[n][0], 12), family_rank(cfg, n), n)); return C, order, lows, grid
+        order = select_order(cfg, C); return C, order, lows, grid
 
 def metrics3(pred, qs):
     g = [q["gold3"] for q in qs]; n = len(g)

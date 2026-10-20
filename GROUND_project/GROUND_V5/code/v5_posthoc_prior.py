@@ -46,7 +46,8 @@ def compiler_formulas(path, bool_mode, REF):
         cat = k[5:]
         if bool_mode: out[cat] = parse_robust(v["raw"]) if isinstance(v, dict) and "raw" in v else None
         else:
-            try: mem = [m for m in ast.literal_eval(v["members"]) if m in LEAVES] if isinstance(v, dict) and v.get("members") else []
+            raw = v.get("members") if isinstance(v, dict) else None
+            try: mem = [m for m in (ast.literal_eval(raw) if isinstance(raw, str) else (raw or [])) if m in LEAVES]
             except Exception: mem = []
             out[cat] = {"or": [{"leaf": m} for m in mem]} if mem else None
     return out
