@@ -1,0 +1,39 @@
+{
+ "created_utc": "2026-10-20T02:47:28.803842Z",
+ "git_head_main": "78bf71620d8dc5e725a092574366161b89de5623",
+ "git_head_vnext_worktree": "71e738d1276ac497d7426afdb3d8cf043e7b1c71",
+ "dirty_paths": [
+  " M GROUND_project/GROUND_V5/results/v5_posthoc_hist.json",
+  " M GROUND_project/GROUND_V5/results/v5_posthoc_v2.json",
+  "?? GROUND_project/GROUND_V5/results/v5_confirmatory_v3.json"
+ ],
+ "files": {
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/BATCHBENCH.json": "771be9c860be66a5f4d07d10e710554448bd2b9757c0f8378be25e195019957f",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/REPORT.json": "e22c7ccd4faf2d2a513ea62f958f5be485c7ed1ffd80466d9f19d93e671ca194",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/dev_user_boolv3.jsonl": "b4171f89fee1a30b5e589a922567f8a3fb63b6b77fc1a46b1e4b0b90ef24f7ca",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/dev_user_partialmix.jsonl": "d2c857523dd0ca300a7c73969ce2843af9bf36ce621e870b8e4447e3d4b7d99a",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/excluded_ids.txt": "ff3d6d809c7e88ce16ff2f99197585ef5f16619845f75beb767f3eb858d8913d",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/images.json": "f46063fb0de04399f2b3e5b50a6761ac55164db0940c2d6f21fe669880a05a67",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/test_user_boolv3.jsonl": "63b138a75bb15d41a336d62a6b2b506dc4174fea9d40c12e1a5b5756bcf3c056",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/test_user_partialmix.jsonl": "733970ec1b69546b0e2ecf2041a09f744c0eccfd522d46265382b5177afaf9e0",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/user_ontology_boolv3.json": "3056453534100ca51edf2a358041f643aa55c89875d7c2870e9c447362cc44e0",
+  "experiments/ground_vnext_20261010T021748Z/ontocontrol/v5/user_ontology_partialmix.json": "d7d56329e5e3a37659db6580f1cca6dc5d69457a8d1770e52a29944accabdc01",
+  "GROUND_V5/prereg/V5_CONFIRMATORY_PROTOCOL.md": "a8b6dd25a0f2a491c22daf2d381be5170abf1ed69a49b05459d319ac633c8fb9",
+  "GROUND_V5/prereg/v5_rule_config.json": "180791c0f58c6d98ecddbfa503d3e24a89024f4eabbd0ed1796c86d0daa85748",
+  "GROUND_V5/code/v5_confirmatory.py": "752826ceecf8b5246ab0185dd41fac808c2b6c00f56d23969f62cdcaeaab4c7b",
+  "GROUND_V5/code/v5_evidence.py": "3bc61e9df60b5813a3792c7cf476acb8b160af8bd41c539a22205271f2faf064",
+  "GROUND_V5/code/verify_v5_gold.py": "d20712588712a82090f70f39156b1f8bf4e05b61ab09b6fdacd5633ba43f00a4",
+  "GROUND_V5/code/ground_v5/decide.py": "3281b015e64eb4b036f32b25a939f9e634ccd606b8e21fcca3e9723154c7cb78",
+  "GROUND_V4/conformal/conformal.py": "7abde0682a84bb4033cb81b7dfe988d592bc7ffbb0dd84b2316fb31a3d25d493",
+  "GROUND_V3/code/ground_onto/compiler.py": "fc440b9259a53536801a2bdad02185eff7d884edc946fdefb8ef5d13a96f080a",
+  "GROUND_V3/code/ground_onto/decide.py": "aa89bbf97b82914dc22fba49ed6f09b509a15686c597f4d5afe382823abac526",
+  "GROUND_V3/code/ground_onto/exact_sat.py": "abdbde823afa272933e0af6cdb34799ca74a2d7ba7e31aedbd8d76ad7d055412",
+  "GROUND_V3/code/ground_onto/certificate.py": "c2fe220f2df5ca3e901d144f9e88bbaed8910625d468a50425462a01e122ae32",
+  "GROUND_V3/code/ground_onto/verify_z3.py": "c1cf1f042eb3c896519a6cc75e9a5c8328e8a23636956a67f93787c285a1d60d",
+  "experiments/ground_vnext_20261010T021748Z/code/GROUND_project/scripts/vnext/build_v5_heldout.py": "5b5daecdcc8698d458d189ea03da3833abdd66e9d25cb6a1eb1386250a526e92",
+  "experiments/ground_vnext_20261010T021748Z/code/GROUND_project/scripts/vnext/oc_baselines.py": "568390df1ee855aee4213ff578411fdd8f13595fffd369a78f124b511ebeb9b1",
+  "experiments/ground_vnext_20261010T021748Z/code/GROUND_project/scripts/vnext/oc_bool_gpu.py": "f84aab63ff70d42e14ade4877a3798a4db0a33303db8ac58e228bf9322d5a080",
+  "experiments/ground_vnext_20261010T021748Z/code/GROUND_project/scripts/vnext/oc_v3_partial.py": "099f7c7260e6db5dc1caaa0072a737a9e92cc984a86ac0e72e0550465ffa0065",
+  "experiments/ground_vnext_20261010T021748Z/code/GROUND_project/scripts/vnext/oc_v5_evidence.py": "09a9998684fd08ad47e6ce2f89bad9edc3e18ff8415225e2187be23d607bab72"
+ }
+}
