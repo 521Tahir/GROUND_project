@@ -21,3 +21,8 @@ Companion to `V5_PLAN.md` (phases) and `V5_DEFICITS.md` (what the V3 report lost
 - Batched leaf queries: a transformers broadcasting bug for batch > 1 over a cached prefix fixed by passing explicit mRoPE position ids;
   benchmark job V5J2bench_r3 queued.
 - paper_v5 skeleton builds (macro generator, checker); method, guarantees, problem, benchmarks, setup, related-work sections drafted.
+- Historical benchmarks (post-hoc, A5 evidence, DEV-selected member per benchmark): o1 96.27 (V3 report: V1 rule 95.9), o2 93.14 (92.9),
+  WordNet 96.03 (95.5), Open Images 96.23 (95.8; B2-32B-CoT ties with 21/21 formulas), o1-misleading 96.27 and o2-misleading 93.14 (invariant
+  by construction; B1-c 66.0 / 66.8), o1-Bool 93.77 (band selected; the Gödel variant reaches 94.53, Δ −0.76 [−1.92, +0.30] — reported as an
+  own-variant loss; V1's fuzzy rule was 94.33). GROUND-V5 is at or above every baseline on every historical table; the controlled
+  B2-32B-CoT translator is within 0.0–1.4 points with 20–28/29 exact formulas.
