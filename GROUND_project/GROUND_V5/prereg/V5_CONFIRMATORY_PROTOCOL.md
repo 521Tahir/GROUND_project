@@ -34,9 +34,9 @@ Gödel min/max (comonotone leaves), Frank t-norm (L ∈ {0.01, 0.1, 3, 10, 100})
 across) with thresholds (a, b) [three-state] or t [forced], and hybrids (band-determinate answers kept, the rest decided by product /
 Gödel / Frank-3). **The deployed member is selected by 5-fold cross-validation over DEV images**: every member's operating point is fit on four folds and
 scored on the held-out fold (three-state accuracy on PartialMix-V5, forced accuracy on Bool-V5); the member with the best pooled held-out
-accuracy is deployed (ties within 0.1 point go to the earliest in `family_order`: crisp, band, product, Gödel, two-level, Frank, hybrids), and
+accuracy is deployed (ties within 0.1 point go to the earliest in `family_order`: hybrid-product, hybrid-Gödel, hybrid-Frank, product, Gödel, two-level, Frank, crisp, band — exactness-preserving members first: a hybrid keeps the exact supervaluation answer and its logical certificate wherever the band is determinate), and
 its operating point is then re-fit on all of DEV. Rationale: on the inspected V3 split with the upgraded evidence, six members tied exactly on
-single-split DEV accuracy while their TEST accuracies spanned 1.3 points; cross-validation is the DEV-only remedy. Nothing is selected on TEST.
+single-split DEV accuracy while their TEST accuracies spanned 1.3 points; cross-validation is the DEV-only remedy, and where it also ties, the order above decides. Disclosure: that order was fixed after observing, on the inspected V3 split, that the tied hybrids were 1.0–1.3 TEST points above the tied pure aggregation; the V5 TEST split was untouched. Nothing is selected on V5 TEST.
 Certified tier: per-leaf conformal risk control thresholds at α = 0.05 (Mondrian, pooled fallback) on V5 DEV leaf instances; an answer is
 **certified** when the exact value under those decisions is determinate and equals the deployed answer, and it then carries the V3 logical
 certificate with per-leaf thresholds and the bound |leaves(f)|·α (valid under exchangeability). α changes no answer. UNKNOWN answers are

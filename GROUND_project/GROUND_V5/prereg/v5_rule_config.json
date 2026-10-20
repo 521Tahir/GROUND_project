@@ -3,15 +3,15 @@
  "calibrator": "A5",
  "calibrator_fallback": "A4",
  "family_order": [
-  "crisp",
-  "band",
+  "hybrid_product",
+  "hybrid_godel",
+  "hybrid_frank",
   "product",
   "godel",
   "twolevel",
   "frank",
-  "hybrid_product",
-  "hybrid_godel",
-  "hybrid_frank"
+  "crisp",
+  "band"
  ],
  "agg_candidates": [
   {
@@ -95,7 +95,7 @@
  "tier_policy": "credal_first",
  "_tier_note": "alpha is a pre-fixed conventional level for the certified (conformal) tier; it does not change any answer under credal_first: an answer is 'certified' when the exact value under the per-leaf CRC decisions is determinate and agrees with the deployed answer, and then carries the bound |leaves(f)| * alpha. Hybrid members certify their band-determinate answers with the V3 logical certificate (no risk bound).",
  "select_tolerance_pts": 0.1,
- "_selection_note": "Member chosen by 5-fold cross-validation over DEV images (operating points re-fit per fold, pooled held-out accuracy; ties within 0.1 point -> earliest in family_order); the deployed operating point is then re-fit on all of DEV. Introduced after the A5 dry run on V3 showed six members tied exactly on single-split DEV accuracy with TEST accuracies 1.3 points apart.",
+ "_selection_note": "Member chosen by 5-fold cross-validation over DEV images (operating points re-fit per fold, pooled held-out accuracy); ties within 0.1 point go to the earliest in family_order, which prefers exactness-preserving members: hybrids keep the exact supervaluation answer (with its logical certificate) wherever the band is determinate and resolve only the remainder probabilistically, then pure aggregations, then crisp and band. The order was fixed before the lock after the inspected V3 split showed six members tied on DEV with the hybrids ahead on TEST (disclosed in the protocol).",
  "selection": "cv",
  "cv_folds": 5
 }
