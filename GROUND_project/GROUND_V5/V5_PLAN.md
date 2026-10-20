@@ -35,3 +35,8 @@ The trained GROUND MLLM (V3 Appendix E): a different system; removed, as in V4. 
   table: PartialMix selects hybrid_product → 96.70 (crisp 96.52, WMC 96.48, V3 band 94.46); Bool-V3 selects frank:10 → 91.15 (WMC 91.21,
   two-level 91.33, V3 band 90.33; spread within noise). Pipeline smoke test runs end to end on the V3 files. Acquisition study (tmux v5acq)
   and detector evidence (3 GPU jobs) still running; batching benchmark queued; post-lock chain (tmux v5chain) waits for the LOCKED marker.
+- 2026-10-20 01:45Z: end-to-end dry run of `v5_confirmatory.py` on the V3 files (A4 table) completed in 20 min; it exposed two script bugs
+  (non-inferiority margin passed in fraction units; acquisition oracle taken from the CRC tier, which compresses policy differences) — both
+  fixed before the lock. V2 post-hoc under the final selection rule: Retail-CLOSED 94.04 (product; B2-32B-CoT ties with 25/25 formulas,
+  B1-c 91.58), Retail-OPEN 0.0% unjustified NO at 94.0 open accuracy (B1-c conversion 91.6), Bool-V2 93.49 (product; B2-32B-CoT 92.63,
+  Δ +0.86 [0.00, 2.47]; V3 reported 92.63 for itself). Own variants Gödel/Frank-100 above the deployed member on Retail within CI.
