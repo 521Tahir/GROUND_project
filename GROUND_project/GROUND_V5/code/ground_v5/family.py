@@ -6,7 +6,7 @@ Every member computes the exact supervaluation value over FREE external names; m
   <agg>(a, b | t)       aggregation of probabilities (product = WMC, godel, twolevel, frank:L), thresholds on the lower/upper value
   hybrid_<agg>          band-determinate answers kept, the rest decided by <agg>
 Selection: the DEV-accuracy maximiser; ties go to the earlier member in cfg["family_order"] (then alphabetical)."""
-import numpy as np
+import numpy as np, collections
 from .decide import Agg, bounds, three_state, forced, leaves_of
 from ground_onto.decide import eval3
 from ground_onto.semantics import T, F, U
@@ -23,6 +23,8 @@ def select_order(cfg, C):
     close = [n for n in C if C[n][0] >= best - tol - 1e-12]; head = sorted(close, key=lambda n: (family_rank(cfg, n), n))
     rest = sorted([n for n in C if n not in close], key=lambda n: (-round(C[n][0], 12), family_rank(cfg, n), n))
     return head + rest
+import hashlib
+def _folds(imgs, k): return {i: int(hashlib.sha1(f"v5cv|{i}".encode()).hexdigest(), 16) % k for i in imgs}
 def quantile_grids(p, dev_imgs, leaves):
     allp = np.array([p(i, c) for i in dev_imgs for c in leaves]); lows = sorted(set(np.quantile(allp, np.linspace(0.80, 0.99, 25)).round(4)))
     grid = [(lo, hi) for lo in lows for hi in sorted({0.5, 0.6, 0.7, 0.8, 0.9, 0.95, round(1 - lo, 4)}) if hi > lo]
@@ -41,7 +43,7 @@ class Family:
         forms = forms or self.F
         return [None if forms.get(q["category"]) is None else bounds(forms[q["category"]], {c: self.p(q["image_id"], c) for c in leaves_of(forms[q["category"]])}, agg) for q in qs]
     # ---------- three-state ----------
-    def select_three(self, qd, dev_imgs):
+    def _select_three(self, qd, dev_imgs):
         cfg = self.cfg; lows, grid = quantile_grids(self.p, dev_imgs, self.leaves); acc = lambda pred: float(np.mean([a == q["gold3"] for a, q in zip(pred, qd)]))
         def best_ab(Bd, keep=None):
             best = None
@@ -62,9 +64,9 @@ class Family:
                 s2, a2, b2 = best_ab(Bd, keep=vbd)
                 C["hybrid_" + agg_name(agg)] = (s2, {"band": list(bb), "agg": agg.describe(), "a": a2, "b": b2},
                     lambda qs, forms=None, agg=agg, a=a2, b=b2, bb=bb: [v if v != "UNKNOWN" else ("UNKNOWN" if x is None else three_state(x[0], x[1], a, b)) for v, x in zip(self.band_answers(qs, *bb, forms), self.agg_bounds(qs, agg, forms))])
-        order = select_order(cfg, C); return C, order, lows, grid
+        return C, lows, grid
     # ---------- forced yes/no ----------
-    def select_forced(self, qd, dev_imgs):
+    def _select_forced(self, qd, dev_imgs):
         cfg = self.cfg; lows, grid = quantile_grids(self.p, dev_imgs, self.leaves)
         force = lambda a_, pol: np.array([(a == "YES") or (a == "UNKNOWN" and pol == "YES") for a in a_])
         facc = lambda pr: float(np.mean([bool(x) == q["gold"] for x, q in zip(pr, qd)]))
@@ -87,7 +89,7 @@ class Family:
                 s2, t2 = best_t(Bd, keep=bbd)
                 C["hybrid_" + agg_name(agg)] = (s2, {"band": [bb[0], bb[1]], "agg": agg.describe(), "t": t2},
                     lambda qs, forms=None, agg=agg, t=t2, x=bb: np.array([(v == "YES") if v != "UNKNOWN" else (False if bnd is None else forced(bnd[0], bnd[1], t)) for v, bnd in zip(self.band_answers(qs, x[0], x[1], forms), self.agg_bounds(qs, agg, forms))]))
-        order = select_order(cfg, C); return C, order, lows, grid
+        return C, lows, grid
 
 def metrics3(pred, qs):
     g = [q["gold3"] for q in qs]; n = len(g)
@@ -96,3 +98,32 @@ def metrics3(pred, qs):
     return {"acc3": 100 * float(np.mean([a == b for a, b in zip(pred, g)])), "yes_recall": rec("YES"), "justified_no_recall": rec("NO"), "unknown_recall": rec("UNKNOWN"),
             "unjustified_no_pct": 100 * float(np.mean([a == "NO" and b != "NO" for a, b in zip(pred, g)])), "coverage": 100 * len(det) / n,
             "selective_acc": 100 * float(np.mean([pred[i] == g[i] for i in det])) if det else None}
+
+
+def _cv_select(fam, qd, dev_imgs, single, score, cfg):
+    """k-fold cross-validation over DEV images: every member's operating point is fit on k-1 folds and scored on the held-out fold; the member
+    with the best pooled held-out accuracy is deployed (ties within select_tolerance_pts -> earliest in family_order); its operating point is
+    then re-fit on all of DEV. DEV only; TEST is never read."""
+    k = int(cfg.get("cv_folds", 5)); fold = _folds(dev_imgs, k); hit = collections.defaultdict(float); n = 0
+    for j in range(k):
+        tr_imgs = [i for i in dev_imgs if fold[i] != j]; te = [q for q in qd if fold[q["image_id"]] == j]; tr = [q for q in qd if fold[q["image_id"]] != j]
+        if not te or not tr: continue
+        C, _, _ = single(tr, tr_imgs); n += len(te)
+        for name, (_, _, pred) in C.items(): hit[name] += sum(score(a, q) for a, q in zip(pred(te), te))
+    cv = {name: hit[name] / n for name in hit}
+    C, lows, grid = single(qd, dev_imgs)                                   # full-DEV operating points for every member
+    best = max(cv.values()); tol = cfg.get("select_tolerance_pts", 0.0) / 100.0
+    close = [m for m in cv if cv[m] >= best - tol - 1e-12]; head = sorted(close, key=lambda m: (family_rank(cfg, m), m))
+    rest = sorted([m for m in cv if m not in close], key=lambda m: (-round(cv[m], 12), family_rank(cfg, m), m))
+    order = head + rest
+    for m in C: C[m] = (C[m][0], dict(C[m][1], cv_acc=100 * cv[m]), C[m][2])
+    return C, order, lows, grid
+def _single_select(fam, qd, dev_imgs, single):
+    C, lows, grid = single(qd, dev_imgs); return C, select_order(fam.cfg, C), lows, grid
+def select_three(self, qd, dev_imgs):
+    if self.cfg.get("selection", "dev") == "cv": return _cv_select(self, qd, dev_imgs, self._select_three, lambda a, q: a == q["gold3"], self.cfg)
+    return _single_select(self, qd, dev_imgs, self._select_three)
+def select_forced(self, qd, dev_imgs):
+    if self.cfg.get("selection", "dev") == "cv": return _cv_select(self, qd, dev_imgs, self._select_forced, lambda a, q: bool(a) == q["gold"], self.cfg)
+    return _single_select(self, qd, dev_imgs, self._select_forced)
+Family.select_three = select_three; Family.select_forced = select_forced
