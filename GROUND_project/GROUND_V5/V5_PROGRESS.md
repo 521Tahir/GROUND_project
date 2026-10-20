@@ -26,3 +26,9 @@ Companion to `V5_PLAN.md` (phases) and `V5_DEFICITS.md` (what the V3 report lost
   by construction; B1-c 66.0 / 66.8), o1-Bool 93.77 (band selected; the Gödel variant reaches 94.53, Δ −0.76 [−1.92, +0.30] — reported as an
   own-variant loss; V1's fuzzy rule was 94.33). GROUND-V5 is at or above every baseline on every historical table; the controlled
   B2-32B-CoT translator is within 0.0–1.4 points with 20–28/29 exact formulas.
+- 2026-10-20 02:47Z **pre-registration locked** (`prereg/PREREGISTRATION_HASHES_V5.json`, main 78bf716, worktree 71e738d; 27 files).
+  Final pre-lock decisions, all on DEV/inspected data only: calibrator A5; decision family with 5-fold cross-validated member selection and an
+  exactness-preserving tie-break (hybrids first), disclosed; acquisition oracle = DEV-selected band decisions; non-inferiority margin 1 point.
+  Pre-lock dry runs on the inspected V3 split (A5 evidence): PartialMix single-split DEV tied six members at 97.63 with TEST 96.26–97.54;
+  cross-validation also tied them; Bool-V3 selected frank:100 → 92.46 (B2-32B-CoT controlled 88.77, Δ +3.69 [0.73, 7.45]).
+  Post-lock chain (tmux v5chain) started: V5 evidence (mllm, det) → in-context PartialMix-V5 → Bool-V5 baselines → translator → direct CoT.
