@@ -963,16 +963,6 @@ T1/ptm/b/n/10.95 . []\T1/ptm/m/n/10.95 A three-
  []
 
 ) (sections/04_method
-
-LaTeX Warning: Reference `fig:architecture' on page 1 undefined on input line 2
-.
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 2--3
-[] \T1/ptm/m/n/10.95 shows the sys-tem. Its de-sign keeps the
- []
-
-
 Underfull \hbox (badness 1117) in paragraph at lines 2--3
 \T1/ptm/m/n/10.95 independent ev-i-dence layer pro-duces one cal-i-
  []
@@ -985,7 +975,8 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-Overfull \hbox (14.94302pt too wide) detected at line 16
+(figures/fig_architecture)
+Overfull \hbox (14.94302pt too wide) detected at line 21
 [][]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ) = [] \OML/cmm
 /m/it/10.95 v[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ; \O
 ML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 ;  [][]\OT1/cmr/m/
@@ -995,11 +986,11 @@ n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ) = [] \OML/cmm/m/it/10.95 v[]
  []
 
 [2]
-Underfull \hbox (badness 1484) in paragraph at lines 29--30
+Underfull \hbox (badness 1484) in paragraph at lines 34--35
 \T1/ptm/m/n/10.95 Per-leaf con-for-mal risk con-trol ([][]An-gelopou-los
  []
 
-) (sections/05_guarantees [3]
+[3]) (sections/05_guarantees
 
 LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
 (Font)              using `T1/ptm/m/sc' instead on input line 5.
@@ -1022,11 +1013,11 @@ LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
 LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
 (Font)              using `T1/ptm/m/sc' instead on input line 13.
 
+[4]
 
 LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
 (Font)              using `T1/ptm/m/sc' instead on input line 27.
 
-[4]
 
 LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
 (Font)              using `T1/ptm/m/sc' instead on input line 52.
@@ -1037,13 +1028,14 @@ Underfull \hbox (badness 1147) in paragraph at lines 6--7
  []
 
 ) (sections/07_setup
-Underfull \hbox (badness 1038) in paragraph at lines 7--8
-\T1/ptm/m/n/10.95 token log-its, and (d) con-fi-dence ab-sten-tion at
+Underfull \hbox (badness 1005) in paragraph at lines 7--8
+\T1/ptm/m/n/10.95 B1-c-open with (a) a forced yes/no thresh-old,
  []
 
+[6]
 LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 9.
 
-(t1zi4.fd
+ (t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
@@ -1056,15 +1048,21 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
 3.
  (ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [6]
+)
+Underfull \hbox (badness 2277) in paragraph at lines 14--15
+[]\T1/ptm/b/n/10.95 HV5-2 \T1/ptm/m/n/10.95 (own vari-ants). On \T1/ptm/m/sc/10
+.95 PartialMix-
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 15--16
 []\T1/ptm/b/n/10.95 HV5-3 \T1/ptm/m/n/10.95 (Boolean). On \T1/ptm/m/sc/10.95 Bo
 ol-V5 \T1/ptm/m/n/10.95 test,
  []
 
 
-Underfull \hbox (badness 5446) in paragraph at lines 15--16
-\T1/ptm/m/sc/10.95 GROUND-V4 Claude \T1/ptm/m/n/10.95 is more ac-cu-rate
+Underfull \hbox (badness 10000) in paragraph at lines 15--16
+\T1/ptm/m/sc/10.95 GROUND-ONTO V5 \T1/ptm/m/n/10.95 is more ac-cu-rate
  []
 
 
@@ -1084,41 +1082,33 @@ Overfull \hbox (176.69823pt too wide) in paragraph at lines 1--20
  [][] 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 (generated/T3_selection_v5) (generated/T9_acquisition)
 Overfull \hbox (98.16423pt too wide) in paragraph at lines 1--34
  [][] 
  []
 
-(generated/T10_cost) (generated/T11_prereg)) (sections/09_analysis
-(generated/T4_partialmix_v3)
-Overfull \hbox (27.08751pt too wide) in paragraph at lines 1--8
- [][] 
+(generated/T10_cost) (generated/T11_prereg)) (sections/09_analysis [7]
+Underfull \vbox (badness 2343) has occurred while \output is active []
+
+ [8]
+(generated/T4_partialmix_v3.tex) (generated/T5_bool_v3.tex)
+Underfull \hbox (badness 1527) in paragraph at lines 21--22
+\T1/ptm/m/n/10.95 closed read-ing. Cross-validation de-ploys the
  []
 
-(generated/T5_bool_v3)
-Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--12
- [][] 
+[9] (generated/T6_posthoc_v2.tex) (generated/T8_retail_open.tex) [10]
+(generated/T7_posthoc_hist.tex) (generated/T14_ahead.tex))
+(sections/10_no_improvement [11]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [12]
+[13]
+Underfull \hbox (badness 3895) in paragraph at lines 16--17
+ []\T1/ptm/b/n/10.95 The hard-est sub-sets stay hard.[] \T1/ptm/m/n/10.95 Ques-
+tions
  []
 
-(generated/T6_posthoc_v2)
-Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--19
- [][] 
- []
-
-(generated/T8_retail_open)
-Overfull \hbox (245.34894pt too wide) in paragraph at lines 1--23
- [][] 
- []
-
-(generated/T7_posthoc_hist)
-
-LaTeX Warning: Float too large for page by 220.04683pt on input line 31.
-
-) (sections/10_no_improvement) (sections/11_related
+[14]) (sections/11_related
 Underfull \hbox (badness 1552) in paragraph at lines 2--3
 \T1/ptm/m/n/10.95 ob-ject men-tions in cap-tions ([][]Rohrbach et al.[][],
  []
@@ -1129,7 +1119,7 @@ Underfull \hbox (badness 3428) in paragraph at lines 4--5
 age
  []
 
-[7]
+
 Underfull \hbox (badness 10000) in paragraph at lines 8--9
  []\T1/ptm/b/n/10.95 Ontologies and knowl-edge graphs with
  []
@@ -1144,21 +1134,15 @@ Underfull \hbox (badness 1226) in paragraph at lines 8--9
 \T1/ptm/m/n/10.95 gen-er-a-tion puts struc-tured knowl-edge into the
  []
 
-
+[15]
 Underfull \hbox (badness 2460) in paragraph at lines 10--11
  []\T1/ptm/b/n/10.95 Classification with hi-er-ar-chies and de-scrip-
  []
 
 
-Underfull \vbox (badness 7344) has occurred while \output is active []
-
- [8]
 Underfull \hbox (badness 1817) in paragraph at lines 12--13
 \T1/ptm/m/n/10.95 quan-ti-fies over com-ple-tions. In three-valued
  []
-
-
-Underfull \vbox (badness 4229) has occurred while \output is active []
 
 
 Underfull \hbox (badness 2818) in paragraph at lines 18--19
@@ -1171,15 +1155,12 @@ Underfull \hbox (badness 1178) in paragraph at lines 18--19
 has-tic
  []
 
-[9]) (sections/12_limitations
+) (sections/12_limitations
 Underfull \hbox (badness 1552) in paragraph at lines 24--1
 [][]\T1/ptm/m/n/10.95 2024[][]) give finite-sample guar-an-tees un-der ex-
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [10]
+[16]
 Underfull \hbox (badness 1331) in paragraph at lines 2--3
  []\T1/ptm/b/n/10.95 Scope of the lan-guage and the vo-cab-u-lary.[]
  []
@@ -1210,7 +1191,7 @@ Underfull \hbox (badness 2790) in paragraph at lines 12--13
 \T1/ptm/m/n/10.95 family mod-els were avail-able to us. Non-
  []
 
-) (sections/13_ethics_reproducibility [11]) (main.bbl
+) (sections/13_ethics_reproducibility [17]) (main.bbl
 Underfull \hbox (badness 2726) in paragraph at lines 53--58
 []\T1/ptm/m/n/10 Amol Desh-pande, Lisa Heller-stein, and De-vo-rah
  []
@@ -1221,7 +1202,7 @@ Underfull \hbox (badness 1360) in paragraph at lines 53--58
  []
 
 
-Underfull \hbox (badness 2189) in paragraph at lines 53--58
+Underfull \hbox (badness 2142) in paragraph at lines 53--58
 \T1/ptm/m/n/10 tic sub-mod-u-lar set cover.  In \T1/ptm/m/it/10 Pro-ceed-ings o
 f
  []
@@ -1231,7 +1212,7 @@ Underfull \hbox (badness 1831) in paragraph at lines 117--121
 \T1/ptm/m/n/10 2024.  Mul-ti-modal rea-son-ing with mul-ti-modal
  []
 
-[12]
+[18]
 Underfull \hbox (badness 2753) in paragraph at lines 133--138
 []\T1/ptm/m/n/10 Yifan Li, Yi-fan Du, Kun Zhou, Jin-peng Wang,
  []
@@ -1266,7 +1247,7 @@ Underfull \hbox (badness 1694) in paragraph at lines 237--242
 []\T1/ptm/m/n/10 Liangming Pan, Alon Al-balak, Xinyi Wang, and
  []
 
-[13]
+[19]
 Underfull \hbox (badness 1264) in paragraph at lines 346--352
 []\T1/ptm/m/n/10 Kexin Yi, Ji-a-jun Wu, Chuang Gan, An-to-nio Tor-
  []
@@ -1295,28 +1276,12 @@ Underfull \hbox (badness 4582) in paragraph at lines 24--25
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[14] (generated/T13_templates)
+[20] (generated/T13_templates) (generated/T3_selection_v3)
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-(generated/T3_selection_v3)
-Overfull \hbox (177.55899pt too wide) in paragraph at lines 1--39
- [][] 
- []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-) [15
-
-] [16] [17
-
-
-] (main.aux)
-
-LaTeX Warning: There were undefined references.
-
+) [21] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5E61FD7D41CBEC5DCDB94E7BB17BD4C6;5381.
  )
-Output written on main.xdv (17 pages, 251756 bytes).
+Output written on main.xdv (21 pages, 350144 bytes).

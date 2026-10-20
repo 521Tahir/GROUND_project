@@ -87,15 +87,18 @@ def op_str(op):
     if "a" in op: parts.append(f"$a={op['a']:g}$, $b={op['b']:g}$")
     if "t" in op: parts.append(f"$t={op['t']:g}$")
     return "; ".join(parts)
-def selection_table(C, label):
+def selection_table(C, label, names=None):
+    """names: display name per JSON key (the V3 post-hoc file reuses the V5 keys for PartialMix / Bool-V3)"""
     if not C: write(label, tab("l", ["\\TBD"], ["\\TBD \\\\"])); return
     rows = []
     for key, acck in (("PartialMix-V5", "dev_acc3"), ("Bool-V5", "dev_acc")):
         if key not in C: continue
         for e in C[key]["dev_selection"]:
-            rows.append(" & ".join([esc(key), esc(e["member"]) + (" (deployed)" if e["member"] == C[key]["selected"]["member"] else ""), f2(e.get("op", {}).get("cv_acc", e[acck])), op_str(e["op"])]) + " \\\\")
-    write(label, tab("llrl", ["Benchmark", "Member", "CV acc.", "Operating point (full DEV)"], rows))
-selection_table(Conf, "T3_selection_v5"); selection_table(PV3, "T3_selection_v3")
+            rows.append(" & ".join([esc((names or {}).get(key, key)), esc(e["member"]) + (" (deployed)" if e["member"] == C[key]["selected"]["member"] else ""), f2(e.get("op", {}).get("cv_acc", e[acck])), op_str(e["op"])]) + " \\\\")
+    # the operating-point column is wide: scale down (never up) to the enclosing line width so the table fits a column or the text width
+    write(label, "\\begin{adjustbox}{max width=\\linewidth}\n" + tab("llrl", ["Benchmark", "Member", "CV acc.", "Operating point (full DEV)"], rows) + "\\end{adjustbox}\n")
+V3NAMES = {"PartialMix-V5": "PartialMix", "Bool-V5": "Bool-V3"}
+selection_table(Conf, "T3_selection_v5"); selection_table(PV3, "T3_selection_v3", V3NAMES)
 def posthoc_table(Pj, label, methods_keep=None):
     if not Pj: write(label, tab("l", ["\\TBD"], ["\\TBD \\\\"])); return
     rows = []
@@ -106,13 +109,92 @@ def posthoc_table(Pj, label, methods_keep=None):
             if methods_keep and not any(k in m for k in methods_keep) and m != "GROUND-ONTO V5": continue
             rows.append(" & ".join([("\\textbf{GROUND-ONTO V5}" if m == "GROUND-ONTO V5" else short(m)), f1(r.get("acc")), dcell(r)]) + " \\\\")
     write(label, tab("lrr", ["Method", "Acc.", "V5 $-$ method [95\\% CI]"], rows))
-posthoc_table(present.get("PostV2"), "T6_posthoc_v2", ["product", "crisp", "band", "B0", "B1", "B2-32B-CoT", "Direct", "godel"])
-posthoc_table(present.get("PostHist"), "T7_posthoc_hist", ["product", "crisp", "band", "B0", "B1", "B2-32B-CoT", "Direct", "godel"])
+def posthoc_table_split(Pj, label, methods_keep, left):
+    """as posthoc_table, but as two side-by-side tabulars (benchmarks in `left` on the left) so the table fits one page"""
+    if not Pj: write(label, tab("l", ["\\TBD"], ["\\TBD \\\\"])); return
+    def rows_for(names):
+        rows = []
+        for b in names:
+            R = Pj["benchmarks"].get(b, {})
+            if "methods" not in R: continue
+            rows.append("\\multicolumn{3}{l}{\\textit{" + esc(b) + f"}} (selected: {esc(R['selected']['member'])})}} \\\\")
+            for m, r in R["methods"].items():
+                if not any(k in m for k in methods_keep) and m != "GROUND-ONTO V5": continue
+                rows.append(" & ".join([("\\textbf{GROUND-ONTO V5}" if m == "GROUND-ONTO V5" else short(m)), f1(r.get("acc")), dcell(r)]) + " \\\\")
+        return rows
+    right = [b for b in Pj["benchmarks"] if b not in left]
+    hdr = ["Method", "Acc.", "V5 $-$ method [95\\% CI]"]
+    write(label, tab("lrr", hdr, rows_for(left)).rstrip("\n") + "\\hfill\n" + tab("lrr", hdr, rows_for(right)))
+KEEP = ["product", "crisp", "band", "B0", "B1", "B2-32B-CoT", "Direct", "godel"]
+posthoc_table(present.get("PostV2"), "T6_posthoc_v2", KEEP)
+posthoc_table_split(present.get("PostHist"), "T7_posthoc_hist", KEEP, ["o1", "o2", "WordNet", "Open Images"])
+
+# ---------- post-hoc: every non-selected member / baseline at or above the deployed member on TEST (T14) + derived macros ----------
+def all_posthoc_benchmarks():
+    """yields (display name, benchmark dict, accuracy key) over the three post-hoc sources"""
+    for key in ("PartialMix-V5", "Bool-V5"):
+        if PV3 and key in PV3: yield V3NAMES[key], PV3[key], ("acc3" if key == "PartialMix-V5" else "acc")
+    for src in ("PostV2", "PostHist"):
+        for b, R in (present.get(src) or {}).get("benchmarks", {}).items():
+            if "methods" in R: yield b, R, "acc"
+def ahead_table(label):
+    rows = []; tot_strict = tot_tied = n_b = n_b_strict = strict_var = strict_base = 0
+    for b, R, acck in all_posthoc_benchmarks():
+        n_b += 1; M = R["methods"]; dep = M["GROUND-ONTO V5"]
+        strict = [(m, r) for m, r in M.items() if "delta" in r and r["delta"] < 0]
+        tied = [(m, r) for m, r in M.items() if "delta" in r and r["delta"] == 0]
+        strict.sort(key=lambda mr: mr[1]["delta"])
+        ident = [short(m) for m, r in tied if r["ci95"][0] == 0 and r["ci95"][1] == 0]
+        same = [short(m) for m, r in tied if not (r["ci95"][0] == 0 and r["ci95"][1] == 0)]
+        tie_txt = "; ".join(x for x in [("identical answers: " + ", ".join(ident)) if ident else "", ("same accuracy: " + ", ".join(same)) if same else ""] if x)
+        rows.append("\\multicolumn{4}{p{0.96\\linewidth}}{\\textit{" + esc(b) + f"}}: deployed {esc(R['selected']['member'])} at {f1(dep[acck])}" + (f"; {tie_txt}" if tie_txt else "; no ties") + ("; nothing strictly ahead" if not strict else "") + "} \\\\")
+        for m, r in strict:
+            rows.append(" & ".join([short(m), f1(r[acck]), dcell(r), fmt(r["p_one_sided"], "p_one_sided")]) + " \\\\")
+        tot_strict += len(strict); tot_tied += len(tied); n_b_strict += bool(strict)
+        strict_var += sum(m.startswith("own variant") for m, _ in strict); strict_base += sum(not m.startswith("own variant") for m, _ in strict)
+        MAC[nm("Ahead", b, "n_strict")] = str(len(strict)); MAC[nm("Ahead", b, "n_tied")] = str(len(tied)); MAC[nm("Ahead", b, "n_members")] = str(len(R["dev_selection"]))
+        MAC[nm("Ahead", b, "deployed_acc")] = f1(dep[acck])
+        if strict:
+            m, r = strict[0]
+            MAC[nm("Ahead", b, "best_member")] = short(m); MAC[nm("Ahead", b, "best_acc")] = f1(r[acck]); MAC[nm("Ahead", b, "best_delta")] = f"{r['delta']:+.2f}"
+            MAC[nm("Ahead", b, "best_ci_lo")] = f"{r['ci95'][0]:+.2f}"; MAC[nm("Ahead", b, "best_ci_hi")] = f"{r['ci95'][1]:+.2f}"; MAC[nm("Ahead", b, "best_p")] = fmt(r["p_one_sided"], "p_one_sided")
+            MAC[nm("Ahead", b, "best_margin")] = f"{-r['delta']:.2f}"
+        # cross-validation ties at the top (within the 0.1-point tolerance) and their TEST spread
+        cvs = [(e["member"], e["op"].get("cv_acc", e.get("dev_acc", e.get("dev_acc3")))) for e in R["dev_selection"]]
+        top = max(c for _, c in cvs); tied_cv = [m for m, c in cvs if c >= top - 0.1]
+        MAC[nm("Ahead", b, "cv_top_ties")] = str(len(tied_cv)); MAC[nm("Ahead", b, "cv_top")] = f2(top)
+        MAC[nm("Ahead", b, "cv_top_exact_ties")] = str(sum(c == top for _, c in cvs))
+        below = sorted([(c, m) for m, c in cvs if c < top], reverse=True)
+        if below:
+            MAC[nm("Ahead", b, "cv_second")] = f2(below[0][0]); MAC[nm("Ahead", b, "cv_second_member")] = esc(below[0][1]); MAC[nm("Ahead", b, "cv_gap")] = f"{top - below[0][0]:.2f}"
+        accs = [(M[("GROUND-ONTO V5" if m == R["selected"]["member"] else "own variant: " + m)][acck]) for m in tied_cv if ("GROUND-ONTO V5" if m == R["selected"]["member"] else "own variant: " + m) in M]
+        MAC[nm("Ahead", b, "cv_tied_test_spread")] = f"{max(accs) - min(accs):.2f}" if accs else "0.00"
+        MAC[nm("Ahead", b, "cv_tied_test_max")] = f1(max(accs)) if accs else "\\TBD"; MAC[nm("Ahead", b, "cv_tied_test_min")] = f1(min(accs)) if accs else "\\TBD"
+    MAC[nm("Ahead", "total_strict")] = str(tot_strict); MAC[nm("Ahead", "total_tied")] = str(tot_tied); MAC[nm("Ahead", "n_benchmarks")] = str(n_b)
+    MAC[nm("Ahead", "n_benchmarks_with_strict")] = str(n_b_strict); MAC[nm("Ahead", "n_benchmarks_without_strict")] = str(n_b - n_b_strict)
+    MAC[nm("Ahead", "strict_variants")] = str(strict_var); MAC[nm("Ahead", "strict_baselines")] = str(strict_base)
+    write(label, tab("lrrr", ["Method strictly ahead of the deployed member", "Acc.", "V5 $-$ method [95\\% CI]", "$p$"], rows or ["\\TBD \\\\"]))
+ahead_table("T14_ahead")
+# translator formula exactness on Bool-V3 (post-hoc): number of wrong formulas = parsed - exact
+if PV3 and "formula_correct_test" in PV3.get("Bool-V5", {}):
+    fc = PV3["Bool-V5"]["formula_correct_test"]; MAC[nm("PostV3", "Bool-V5", "formula_correct_test", "n_wrong")] = str(len(fc.get("wrong", [])))
+    MAC[nm("PostV3", "Bool-V5", "formula_correct_test", "n_concepts")] = fc["B2-32B-CoT"].split("/")[1]
+# leaf-level evidence metrics as percentages (the default float format would round AUROC 0.9947 and 0.9920 to the same two decimals)
+for tag in ("EvV3", "EvV2", "EvHist", "EvV5"):
+    for v, d in (present.get(tag) or {}).get("variants", {}).items():
+        for split in ("test", "dev"):
+            if split in d:
+                MAC[nm(tag, "variants", v, split, "auroc_pct")] = f"{d[split]['auroc'] * 100:.2f}"; MAC[nm(tag, "variants", v, split, "fnr_pct")] = f"{d[split]['fnr_at_0.5'] * 100:.1f}"
+                MAC[nm(tag, "variants", v, split, "fpr_pct")] = f"{d[split]['fpr_at_0.5'] * 100:.2f}"; MAC[nm(tag, "variants", v, split, "ece_pct")] = f"{d[split]['ece15'] * 100:.2f}"
+                MAC[nm(tag, "variants", v, split, "brier_pct")] = f"{d[split]['brier'] * 100:.2f}"
 def open_table(Pj, label):
     R = (Pj or {}).get("benchmarks", {}).get("Retail-CLOSED", {}).get("open_reading")
     if not R: write(label, tab("l", ["\\TBD"], ["\\TBD \\\\"])); return
-    rows = [" & ".join([esc(m), f1(v["unjustified_no_pct"]), f1(v["open_acc"]), f1(v["yes_recall_on_present"])]) + " \\\\" for m, v in R.items()]
-    write(label, tab("lrrr", ["Method (Retail, open reading)", "Unjustified NO (\\%)", "Open acc.", "YES recall"], rows))
+    def oname(m):  # abbreviate the long method labels of the open-reading rows so the table fits one column
+        for a, b in (("GROUND-ONTO V5", "V5"), ("B1-c (compiled definition in context)", "B1-c"), ("NO read as UNKNOWN; reference", "NO as UNK.; ref."), ("open ontology, three-state", "three-state")): m = m.replace(a, b)
+        return esc(m)
+    rows = [" & ".join([oname(m), f1(v["unjustified_no_pct"]), f1(v["open_acc"]), f1(v["yes_recall_on_present"])]) + " \\\\" for m, v in R.items()]
+    write(label, tab("lrrr", ["Method (Retail, open reading)", "Unj.\\ NO (\\%)", "Open acc.", "YES recall"], rows))
 open_table(present.get("PostV2"), "T8_retail_open")
 def acq_table(label):
     rows = []

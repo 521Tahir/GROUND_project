@@ -1,0 +1,48 @@
+\begin{tabular}{lrrr}
+\toprule
+Method strictly ahead of the deployed member & Acc. & V5 $-$ method [95\% CI] & $p$ \\
+\midrule
+\multicolumn{4}{p{0.96\linewidth}}{\textit{PartialMix}: deployed hybrid\_product at 97.2; identical answers: variant: hybrid\_frank:3} \\
+variant: hybrid\_godel & 97.5 & -0.31 [-0.96, +0.14] & 0.92 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{Bool-V3}: deployed frank:100 at 92.5; no ties} \\
+variant: godel & 92.6 & -0.13 [-1.03, +0.78] & 0.63 \\
+variant: twolevel & 92.5 & -0.06 [-0.85, +0.74] & 0.58 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{Retail-CLOSED}: deployed frank:100 at 95.2; identical answers: B2-32B-CoT (controlled), B2-32B-CoT (independently tuned)} \\
+variant: frank:10 & 95.3 & -0.08 [-0.47, +0.00] & 1 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{Bool-V2}: deployed frank:100 at 92.6; no ties} \\
+variant: godel & 93.9 & -1.23 [-2.93, +0.33] & 0.94 \\
+variant: twolevel & 93.9 & -1.23 [-2.91, +0.32] & 0.94 \\
+variant: frank:0.1 & 93.6 & -0.93 [-2.20, +0.20] & 0.95 \\
+variant: frank:0.01 & 93.6 & -0.93 [-2.20, +0.23] & 0.94 \\
+variant: product & 93.5 & -0.86 [-1.81, -0.04] & 0.98 \\
+variant: hybrid\_godel & 93.1 & -0.45 [-1.67, +0.64] & 0.79 \\
+variant: band & 93.0 & -0.37 [-1.73, +0.88] & 0.72 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{o1}: deployed godel at 96.3; identical answers: variant: twolevel; same accuracy: variant: hybrid\_godel, variant: crisp, variant: band; nothing strictly ahead} \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{o2}: deployed hybrid\_godel at 93.5; identical answers: variant: godel, variant: twolevel} \\
+variant: product & 94.1 & -0.58 [-1.49, +0.30] & 0.91 \\
+variant: frank:3 & 94.0 & -0.52 [-1.45, +0.37] & 0.89 \\
+variant: frank:10 & 93.9 & -0.39 [-1.24, +0.47] & 0.83 \\
+variant: frank:100 & 93.8 & -0.29 [-1.13, +0.56] & 0.77 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{WordNet}: deployed crisp at 96.0; identical answers: variant: band, variant: hybrid\_godel, variant: hybrid\_product, variant: hybrid\_frank:3; same accuracy: variant: frank:0.01} \\
+variant: frank:3 & 96.2 & -0.19 [-0.78, +0.28] & 0.8 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{Open Images}: deployed frank:0.1 at 96.0; identical answers: B2-32B (controlled: V5 selected rule), B2-32B (independently tuned), B2-32B-CoT (controlled), B2-32B-CoT (independently tuned)} \\
+variant: hybrid\_frank:3 & 96.4 & -0.33 [-1.02, +0.21] & 0.91 \\
+variant: hybrid\_godel & 96.4 & -0.33 [-1.11, +0.22] & 0.91 \\
+variant: crisp & 96.4 & -0.33 [-1.11, +0.22] & 0.91 \\
+variant: band & 96.4 & -0.33 [-1.11, +0.22] & 0.91 \\
+variant: godel & 96.4 & -0.33 [-1.11, +0.22] & 0.91 \\
+variant: twolevel & 96.4 & -0.33 [-1.11, +0.22] & 0.91 \\
+variant: hybrid\_product & 96.3 & -0.26 [-1.04, +0.45] & 0.81 \\
+variant: product & 96.2 & -0.20 [-0.97, +0.52] & 0.76 \\
+variant: frank:3 & 96.2 & -0.20 [-0.85, +0.33] & 0.82 \\
+variant: frank:10 & 96.2 & -0.13 [-0.69, +0.35] & 0.78 \\
+variant: frank:100 & 96.2 & -0.13 [-0.69, +0.35] & 0.78 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{o1-misleading}: deployed godel at 96.3; identical answers: variant: twolevel; same accuracy: variant: hybrid\_godel, variant: crisp, variant: band; nothing strictly ahead} \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{o2-misleading}: deployed hybrid\_godel at 93.5; identical answers: variant: godel, variant: twolevel} \\
+variant: product & 94.1 & -0.58 [-1.48, +0.31] & 0.91 \\
+variant: frank:3 & 94.0 & -0.52 [-1.43, +0.37] & 0.88 \\
+variant: frank:10 & 93.9 & -0.39 [-1.23, +0.46] & 0.83 \\
+variant: frank:100 & 93.8 & -0.29 [-1.13, +0.55] & 0.77 \\
+\multicolumn{4}{p{0.96\linewidth}}{\textit{o1-Bool}: deployed twolevel at 94.7; no ties; nothing strictly ahead} \\
+\bottomrule
+\end{tabular}

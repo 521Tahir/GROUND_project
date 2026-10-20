@@ -7,20 +7,25 @@ warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at 
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
 warning: sections/04_method:3: Underfull \hbox (badness 1558) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
-warning: sections/04_method:16: Overfull \hbox (14.94302pt too wide) detected at line 16
+warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
-warning: sections/07_setup:8: Underfull \hbox (badness 1038) in paragraph at lines 7--8
+warning: sections/07_setup:8: Underfull \hbox (badness 1005) in paragraph at lines 7--8
+warning: sections/07_setup:15: Underfull \hbox (badness 2277) in paragraph at lines 14--15
 warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
-warning: sections/07_setup:16: Underfull \hbox (badness 5446) in paragraph at lines 15--16
+warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
 warning: sections/07_setup:18: Underfull \hbox (badness 3895) in paragraph at lines 17--18
 warning: sections/07_setup:18: Underfull \hbox (badness 10000) in paragraph at lines 17--18
 warning: sections/08_results:20: Overfull \hbox (176.69823pt too wide) in paragraph at lines 1--20
 warning: sections/08_results:34: Overfull \hbox (98.16423pt too wide) in paragraph at lines 1--34
-warning: sections/09_analysis:8: Overfull \hbox (27.08751pt too wide) in paragraph at lines 1--8
-warning: sections/09_analysis:12: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--12
-warning: sections/09_analysis:19: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--19
-warning: sections/09_analysis:23: Overfull \hbox (245.34894pt too wide) in paragraph at lines 1--23
+warning: sections/09_analysis:8: Underfull \vbox (badness 2343) has occurred while \output is active
+warning: sections/09_analysis:33: Underfull \hbox (badness 2376) in paragraph at lines 32--33
+warning: sections/09_analysis:34: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: sections/09_analysis:36: Underfull \vbox (badness 1990) has occurred while \output is active
+warning: sections/10_no_improvement:9: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: sections/10_no_improvement:17: Underfull \hbox (badness 3895) in paragraph at lines 16--17
+warning: sections/10_no_improvement:23: Underfull \hbox (badness 1107) in paragraph at lines 22--23
+warning: sections/10_no_improvement:23: Underfull \hbox (badness 1137) in paragraph at lines 22--23
 warning: sections/11_related:5: Underfull \hbox (badness 3428) in paragraph at lines 4--5
 warning: sections/11_related:9: Underfull \hbox (badness 10000) in paragraph at lines 8--9
 warning: sections/11_related:11: Underfull \hbox (badness 2460) in paragraph at lines 10--11
@@ -30,10 +35,8 @@ warning: sections/12_limitations:11: Underfull \hbox (badness 2495) in paragraph
 warning: sections/12_limitations:11: Underfull \hbox (badness 1308) in paragraph at lines 10--11
 warning: sections/12_limitations:13: Underfull \hbox (badness 1502) in paragraph at lines 12--13
 warning: sections/12_limitations:13: Underfull \hbox (badness 2790) in paragraph at lines 12--13
-warning: sections/13_ethics_reproducibility:3: Underfull \vbox (badness 2020) has occurred while \output is active
 warning: sections/14_appendix:6: Underfull \hbox (badness 1558) in paragraph at lines 5--6
 warning: sections/14_appendix:25: Underfull \hbox (badness 4582) in paragraph at lines 24--25
-warning: sections/14_appendix:39: Overfull \hbox (177.55899pt too wide) in paragraph at lines 1--39
 note: Running BibTeX on main.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Rerunning TeX because bibtex was run ...
@@ -42,30 +45,28 @@ warning: algorithm.sty:11:
 Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
 warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at lines 3--4
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
-warning: sections/04_method:3: Underfull \hbox (badness 1558) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/04_method:16: Overfull \hbox (14.94302pt too wide) detected at line 16
-warning: sections/05_guarantees:3: Underfull \vbox (badness 5862) has occurred while \output is active
+warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
-warning: sections/07_setup:8: Underfull \hbox (badness 1038) in paragraph at lines 7--8
+warning: sections/07_setup:8: Underfull \hbox (badness 1005) in paragraph at lines 7--8
+warning: sections/07_setup:15: Underfull \hbox (badness 2277) in paragraph at lines 14--15
 warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
-warning: sections/07_setup:16: Underfull \hbox (badness 5446) in paragraph at lines 15--16
+warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
 warning: sections/07_setup:18: Underfull \hbox (badness 3895) in paragraph at lines 17--18
 warning: sections/07_setup:18: Underfull \hbox (badness 10000) in paragraph at lines 17--18
 warning: sections/08_results:20: Overfull \hbox (176.69823pt too wide) in paragraph at lines 1--20
 warning: sections/08_results:34: Overfull \hbox (98.16423pt too wide) in paragraph at lines 1--34
-warning: sections/08_results:40: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/09_analysis:8: Overfull \hbox (27.08751pt too wide) in paragraph at lines 1--8
-warning: sections/09_analysis:12: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--12
-warning: sections/09_analysis:19: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--19
-warning: sections/09_analysis:23: Overfull \hbox (245.34894pt too wide) in paragraph at lines 1--23
+warning: sections/09_analysis:8: Underfull \vbox (badness 2343) has occurred while \output is active
+warning: sections/09_analysis:22: Underfull \hbox (badness 1527) in paragraph at lines 21--22
+warning: sections/09_analysis:44: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: sections/10_no_improvement:5: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: sections/10_no_improvement:17: Underfull \hbox (badness 3895) in paragraph at lines 16--17
 warning: sections/11_related:5: Underfull \hbox (badness 3428) in paragraph at lines 4--5
 warning: sections/11_related:9: Underfull \hbox (badness 10000) in paragraph at lines 8--9
 warning: sections/11_related:11: Underfull \hbox (badness 2460) in paragraph at lines 10--11
 warning: sections/12_limitations:3: Underfull \hbox (badness 1331) in paragraph at lines 2--3
-warning: sections/12_limitations:5: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/12_limitations:9: Underfull \hbox (badness 5504) in paragraph at lines 8--9
 warning: sections/12_limitations:11: Underfull \hbox (badness 2495) in paragraph at lines 10--11
 warning: sections/12_limitations:11: Underfull \hbox (badness 1308) in paragraph at lines 10--11
@@ -73,7 +74,7 @@ warning: sections/12_limitations:13: Underfull \hbox (badness 1502) in paragraph
 warning: sections/12_limitations:13: Underfull \hbox (badness 2790) in paragraph at lines 12--13
 warning: main.bbl:58: Underfull \hbox (badness 2726) in paragraph at lines 53--58
 warning: main.bbl:58: Underfull \hbox (badness 1360) in paragraph at lines 53--58
-warning: main.bbl:58: Underfull \hbox (badness 2189) in paragraph at lines 53--58
+warning: main.bbl:58: Underfull \hbox (badness 2142) in paragraph at lines 53--58
 warning: main.bbl:121: Underfull \hbox (badness 1831) in paragraph at lines 117--121
 warning: main.bbl:138: Underfull \hbox (badness 2753) in paragraph at lines 133--138
 warning: main.bbl:143: Underfull \hbox (badness 1097) in paragraph at lines 140--143
@@ -86,45 +87,40 @@ warning: main.bbl:352: Underfull \hbox (badness 1264) in paragraph at lines 346-
 warning: main.bbl:352: Underfull \hbox (badness 3000) in paragraph at lines 346--352
 warning: sections/14_appendix:6: Underfull \hbox (badness 1558) in paragraph at lines 5--6
 warning: sections/14_appendix:25: Underfull \hbox (badness 4582) in paragraph at lines 24--25
-warning: sections/14_appendix:39: Overfull \hbox (177.55899pt too wide) in paragraph at lines 1--39
 note: Rerunning TeX because "main.aux" changed ...
 warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
 warning: algorithm.sty:11: 
 Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
 warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at lines 3--4
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
-warning: sections/04_method:3: Underfull \hbox (badness 1558) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/04_method:16: Overfull \hbox (14.94302pt too wide) detected at line 16
-warning: sections/04_method:30: Underfull \hbox (badness 1484) in paragraph at lines 29--30
+warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
+warning: sections/04_method:35: Underfull \hbox (badness 1484) in paragraph at lines 34--35
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
-warning: sections/07_setup:8: Underfull \hbox (badness 1038) in paragraph at lines 7--8
+warning: sections/07_setup:8: Underfull \hbox (badness 1005) in paragraph at lines 7--8
+warning: sections/07_setup:15: Underfull \hbox (badness 2277) in paragraph at lines 14--15
 warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
-warning: sections/07_setup:16: Underfull \hbox (badness 5446) in paragraph at lines 15--16
+warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
 warning: sections/07_setup:18: Underfull \hbox (badness 3895) in paragraph at lines 17--18
 warning: sections/07_setup:18: Underfull \hbox (badness 10000) in paragraph at lines 17--18
 warning: sections/08_results:20: Overfull \hbox (176.69823pt too wide) in paragraph at lines 1--20
-warning: sections/08_results:23: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/08_results:34: Overfull \hbox (98.16423pt too wide) in paragraph at lines 1--34
-warning: sections/09_analysis:8: Overfull \hbox (27.08751pt too wide) in paragraph at lines 1--8
-warning: sections/09_analysis:12: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--12
-warning: sections/09_analysis:19: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--19
-warning: sections/09_analysis:23: Overfull \hbox (245.34894pt too wide) in paragraph at lines 1--23
+warning: sections/09_analysis:8: Underfull \vbox (badness 2343) has occurred while \output is active
+warning: sections/09_analysis:22: Underfull \hbox (badness 1527) in paragraph at lines 21--22
+warning: sections/10_no_improvement:5: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: sections/10_no_improvement:17: Underfull \hbox (badness 3895) in paragraph at lines 16--17
 warning: sections/11_related:3: Underfull \hbox (badness 1552) in paragraph at lines 2--3
 warning: sections/11_related:5: Underfull \hbox (badness 3428) in paragraph at lines 4--5
 warning: sections/11_related:9: Underfull \hbox (badness 10000) in paragraph at lines 8--9
 warning: sections/11_related:9: Underfull \hbox (badness 10000) in paragraph at lines 8--9
 warning: sections/11_related:9: Underfull \hbox (badness 1226) in paragraph at lines 8--9
 warning: sections/11_related:11: Underfull \hbox (badness 2460) in paragraph at lines 10--11
-warning: sections/11_related:11: Underfull \vbox (badness 7344) has occurred while \output is active
 warning: sections/11_related:13: Underfull \hbox (badness 1817) in paragraph at lines 12--13
-warning: sections/11_related:17: Underfull \vbox (badness 4229) has occurred while \output is active
 warning: sections/11_related:19: Underfull \hbox (badness 2818) in paragraph at lines 18--19
 warning: sections/11_related:19: Underfull \hbox (badness 1178) in paragraph at lines 18--19
 warning: sections/12_limitations:1: Underfull \hbox (badness 1552) in paragraph at lines 24--1
-warning: sections/12_limitations:1: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/12_limitations:3: Underfull \hbox (badness 1331) in paragraph at lines 2--3
 warning: sections/12_limitations:9: Underfull \hbox (badness 5504) in paragraph at lines 8--9
 warning: sections/12_limitations:11: Underfull \hbox (badness 2495) in paragraph at lines 10--11
@@ -133,7 +129,7 @@ warning: sections/12_limitations:13: Underfull \hbox (badness 1502) in paragraph
 warning: sections/12_limitations:13: Underfull \hbox (badness 2790) in paragraph at lines 12--13
 warning: main.bbl:58: Underfull \hbox (badness 2726) in paragraph at lines 53--58
 warning: main.bbl:58: Underfull \hbox (badness 1360) in paragraph at lines 53--58
-warning: main.bbl:58: Underfull \hbox (badness 2189) in paragraph at lines 53--58
+warning: main.bbl:58: Underfull \hbox (badness 2142) in paragraph at lines 53--58
 warning: main.bbl:121: Underfull \hbox (badness 1831) in paragraph at lines 117--121
 warning: main.bbl:138: Underfull \hbox (badness 2753) in paragraph at lines 133--138
 warning: main.bbl:143: Underfull \hbox (badness 1097) in paragraph at lines 140--143
@@ -146,45 +142,40 @@ warning: main.bbl:352: Underfull \hbox (badness 1264) in paragraph at lines 346-
 warning: main.bbl:352: Underfull \hbox (badness 3000) in paragraph at lines 346--352
 warning: sections/14_appendix:6: Underfull \hbox (badness 1558) in paragraph at lines 5--6
 warning: sections/14_appendix:25: Underfull \hbox (badness 4582) in paragraph at lines 24--25
-warning: sections/14_appendix:39: Overfull \hbox (177.55899pt too wide) in paragraph at lines 1--39
 note: Rerunning TeX because "main.aux" changed ...
 warning: lineno.sty:296: Invalid UTF-8 byte or sequence at line 296 replaced by U+FFFD.
 warning: algorithm.sty:11: 
 Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
 warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at lines 3--4
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
-warning: sections/04_method:3: Underfull \hbox (badness 1558) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/04_method:16: Overfull \hbox (14.94302pt too wide) detected at line 16
-warning: sections/04_method:30: Underfull \hbox (badness 1484) in paragraph at lines 29--30
+warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
+warning: sections/04_method:35: Underfull \hbox (badness 1484) in paragraph at lines 34--35
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
-warning: sections/07_setup:8: Underfull \hbox (badness 1038) in paragraph at lines 7--8
+warning: sections/07_setup:8: Underfull \hbox (badness 1005) in paragraph at lines 7--8
+warning: sections/07_setup:15: Underfull \hbox (badness 2277) in paragraph at lines 14--15
 warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
-warning: sections/07_setup:16: Underfull \hbox (badness 5446) in paragraph at lines 15--16
+warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
 warning: sections/07_setup:18: Underfull \hbox (badness 3895) in paragraph at lines 17--18
 warning: sections/07_setup:18: Underfull \hbox (badness 10000) in paragraph at lines 17--18
 warning: sections/08_results:20: Overfull \hbox (176.69823pt too wide) in paragraph at lines 1--20
-warning: sections/08_results:23: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/08_results:34: Overfull \hbox (98.16423pt too wide) in paragraph at lines 1--34
-warning: sections/09_analysis:8: Overfull \hbox (27.08751pt too wide) in paragraph at lines 1--8
-warning: sections/09_analysis:12: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--12
-warning: sections/09_analysis:19: Overfull \hbox (51.3624pt too wide) in paragraph at lines 1--19
-warning: sections/09_analysis:23: Overfull \hbox (245.34894pt too wide) in paragraph at lines 1--23
+warning: sections/09_analysis:8: Underfull \vbox (badness 2343) has occurred while \output is active
+warning: sections/09_analysis:22: Underfull \hbox (badness 1527) in paragraph at lines 21--22
+warning: sections/10_no_improvement:5: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: sections/10_no_improvement:17: Underfull \hbox (badness 3895) in paragraph at lines 16--17
 warning: sections/11_related:3: Underfull \hbox (badness 1552) in paragraph at lines 2--3
 warning: sections/11_related:5: Underfull \hbox (badness 3428) in paragraph at lines 4--5
 warning: sections/11_related:9: Underfull \hbox (badness 10000) in paragraph at lines 8--9
 warning: sections/11_related:9: Underfull \hbox (badness 10000) in paragraph at lines 8--9
 warning: sections/11_related:9: Underfull \hbox (badness 1226) in paragraph at lines 8--9
 warning: sections/11_related:11: Underfull \hbox (badness 2460) in paragraph at lines 10--11
-warning: sections/11_related:11: Underfull \vbox (badness 7344) has occurred while \output is active
 warning: sections/11_related:13: Underfull \hbox (badness 1817) in paragraph at lines 12--13
-warning: sections/11_related:17: Underfull \vbox (badness 4229) has occurred while \output is active
 warning: sections/11_related:19: Underfull \hbox (badness 2818) in paragraph at lines 18--19
 warning: sections/11_related:19: Underfull \hbox (badness 1178) in paragraph at lines 18--19
 warning: sections/12_limitations:1: Underfull \hbox (badness 1552) in paragraph at lines 24--1
-warning: sections/12_limitations:1: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/12_limitations:3: Underfull \hbox (badness 1331) in paragraph at lines 2--3
 warning: sections/12_limitations:9: Underfull \hbox (badness 5504) in paragraph at lines 8--9
 warning: sections/12_limitations:11: Underfull \hbox (badness 2495) in paragraph at lines 10--11
@@ -193,7 +184,7 @@ warning: sections/12_limitations:13: Underfull \hbox (badness 1502) in paragraph
 warning: sections/12_limitations:13: Underfull \hbox (badness 2790) in paragraph at lines 12--13
 warning: main.bbl:58: Underfull \hbox (badness 2726) in paragraph at lines 53--58
 warning: main.bbl:58: Underfull \hbox (badness 1360) in paragraph at lines 53--58
-warning: main.bbl:58: Underfull \hbox (badness 2189) in paragraph at lines 53--58
+warning: main.bbl:58: Underfull \hbox (badness 2142) in paragraph at lines 53--58
 warning: main.bbl:121: Underfull \hbox (badness 1831) in paragraph at lines 117--121
 warning: main.bbl:138: Underfull \hbox (badness 2753) in paragraph at lines 133--138
 warning: main.bbl:143: Underfull \hbox (badness 1097) in paragraph at lines 140--143
@@ -206,7 +197,6 @@ warning: main.bbl:352: Underfull \hbox (badness 1264) in paragraph at lines 346-
 warning: main.bbl:352: Underfull \hbox (badness 3000) in paragraph at lines 346--352
 warning: sections/14_appendix:6: Underfull \hbox (badness 1558) in paragraph at lines 5--6
 warning: sections/14_appendix:25: Underfull \hbox (badness 4582) in paragraph at lines 24--25
-warning: sections/14_appendix:39: Overfull \hbox (177.55899pt too wide) in paragraph at lines 1--39
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
 warning: Object @ALG@line.1 already defined.
@@ -218,6 +208,6 @@ warning: Object @ALG@line.6 already defined.
 warning: Object @ALG@line.7 already defined.
 warning: Object @ALG@line.8 already defined.
 note: Writing `main.blg` (1.40234375 KiB)
-note: Writing `main.log` (40.9423828125 KiB)
-note: Writing `main.pdf` (160.765625 KiB)
+note: Writing `main.pdf` (197.6318359375 KiB)
+note: Writing `main.log` (40.5537109375 KiB)
 note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
