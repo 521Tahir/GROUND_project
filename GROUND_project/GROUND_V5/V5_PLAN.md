@@ -27,3 +27,6 @@ The trained GROUND MLLM (V3 Appendix E): a different system; removed, as in V4. 
 
 ## Progress log
 - 2026-10-20: inventory written; rule study started on cached V3 evidence; detector evidence smoke job submitted (V5J1ev_smoke).
+- 2026-10-20: V5 benchmarks built on 600 fresh val2014 images (`build_v5_heldout.py`): PartialMix-V5 DEV 1,200 / TEST 2,400 (800 per
+  state), Bool-V5 DEV 1,240 / TEST 3,200 (72 concepts, T4–T12; T11/T12 share variables in mixed polarity). Gold verified with the
+  compiler: 0 mismatches (`results/v5_gold_verification.json`). No model has run on these images; the protocol lock comes first.
