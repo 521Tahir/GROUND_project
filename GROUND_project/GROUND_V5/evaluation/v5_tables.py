@@ -78,14 +78,23 @@ def bool_table(C, key, label):
 Conf = present.get("Conf"); PV3 = present.get("PostV3")
 pm_table(Conf, "PartialMix-V5", "T1_partialmix_v5"); bool_table(Conf, "Bool-V5", "T2_bool_v5")
 pm_table(PV3, "PartialMix-V5", "T4_partialmix_v3"); bool_table(PV3, "Bool-V5", "T5_bool_v3")
+def op_str(op):
+    parts = []
+    if "band" in op: parts.append(f"band ({op['band'][0]:.3f}, {op['band'][1]:.2f})")
+    if "tau" in op: parts.append(f"$\\tau={op['tau']:.3f}$")
+    if "u_policy" in op: parts.append(f"U$\\to${op['u_policy']}")
+    if "agg" in op: parts.append(esc(op["agg"]["kind"]) + (f" $L={op['agg']['L']:g}$" if op["agg"]["kind"] == "frank" else ""))
+    if "a" in op: parts.append(f"$a={op['a']:g}$, $b={op['b']:g}$")
+    if "t" in op: parts.append(f"$t={op['t']:g}$")
+    return "; ".join(parts)
 def selection_table(C, label):
     if not C: write(label, tab("l", ["\\TBD"], ["\\TBD \\\\"])); return
     rows = []
     for key, acck in (("PartialMix-V5", "dev_acc3"), ("Bool-V5", "dev_acc")):
         if key not in C: continue
         for e in C[key]["dev_selection"]:
-            rows.append(" & ".join([esc(key), esc(e["member"]) + (" (deployed)" if e["member"] == C[key]["selected"]["member"] else ""), f2(e[acck]), esc(json.dumps(e["op"]).replace('"', ""))[:60]]) + " \\\\")
-    write(label, tab("llrl", ["Benchmark", "Member", "DEV acc.", "Operating point"], rows))
+            rows.append(" & ".join([esc(key), esc(e["member"]) + (" (deployed)" if e["member"] == C[key]["selected"]["member"] else ""), f2(e.get("op", {}).get("cv_acc", e[acck])), op_str(e["op"])]) + " \\\\")
+    write(label, tab("llrl", ["Benchmark", "Member", "CV acc.", "Operating point (full DEV)"], rows))
 selection_table(Conf, "T3_selection_v5"); selection_table(PV3, "T3_selection_v3")
 def posthoc_table(Pj, label, methods_keep=None):
     if not Pj: write(label, tab("l", ["\\TBD"], ["\\TBD \\\\"])); return

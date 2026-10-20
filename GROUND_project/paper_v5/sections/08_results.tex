@@ -1,2 +1,51 @@
 \section{Results on the Confirmatory Benchmarks}\label{sec:results}
-% TODO-WRITE
+% Numbers only through macros (generated/macros.tex). Prose is written after the single confirmatory run; the tables are generated.
+
+\subsection{RQ1: Three-state answers under incomplete definitions}\label{sec:results:pm}
+% TODO-RESULTS: PartialMix-V5 TEST (T1): GROUND-ONTO V5 vs controls (b)-(d) [HV5-1], vs own variants WMC and crisp [HV5-2], per-state recall,
+% unjustified NO, certified share and accuracy, UNKNOWN kinds.
+\begin{table*}[t]\centering\small
+\input{generated/T1_partialmix_v5}
+\caption{\bench{PartialMix-V5} TEST (\VGoldPartialmixVFiveTestN{} questions; gold \YES/\NO/\UNK). Recall per gold state; Unj.\ NO: \NO{} answers whose gold is \YES{} or \UNK, as \% of questions; Cov.: determinate answers. Last column: difference in three-state accuracy with a two-way (image $\times$ concept) 95\% bootstrap interval. Own variants are the non-selected members of the decision family with their own development operating points.}\label{tab:pm}
+\end{table*}
+
+\subsection{RQ2: Boolean definitions, translators and exactness}\label{sec:results:bool}
+% TODO-RESULTS: Bool-V5 TEST (T2): vs B1-c [HV5-3a], vs WMC [HV5-3b], translator formula correctness, direct CoT, per template (T13), HV5-4 (T12).
+\begin{table}[t]\centering\small
+\input{generated/T2_bool_v5}
+\caption{\bench{Bool-V5} TEST (\VGoldBoolVFiveTestN{} questions, forced yes/no). Difference with two-way 95\% interval.}\label{tab:bool}
+\end{table}
+\begin{table}[t]\centering\small
+\input{generated/T12_exactness}
+\caption{Exactness on the mixed-polarity templates T11--T12 under the certified tier's leaf decisions: questions on which exact and strong-Kleene evaluation are determinate, the share on which they differ, and accuracy on the determinate answers.}\label{tab:exact}
+\end{table}
+
+\subsection{RQ3: Selection on development data}\label{sec:results:selection}
+% TODO-RESULTS: T3 selection tables: cross-validated accuracy of every member, deployed member, operating point.
+\begin{table}[t]\centering\small
+\input{generated/T3_selection_v5}
+\caption{Decision family members on the V5 development splits: pooled five-fold held-out accuracy and the full-development operating point; the deployed member is marked.}\label{tab:selection}
+\end{table}
+
+\subsection{RQ4: How much evidence is needed}\label{sec:results:acq}
+% TODO-RESULTS: T9 acquisition (HV5-5) on Bool-V5; the post-hoc Bool-V3 numbers for comparison.
+\begin{table}[t]\centering\small
+\input{generated/T9_acquisition}
+\caption{Mean MLLM leaf queries per question until the exact value is determinate; every policy returns the full-evidence answer on every question.}\label{tab:acq}
+\end{table}
+
+\subsection{RQ5: Certificates}\label{sec:results:cert}
+% TODO-RESULTS: certified share and accuracy, risk bound, verifier.
+
+\subsection{RQ6: Cost under equal caching}\label{sec:cost}
+% TODO-RESULTS: T10 cost (W1-W4), batching benchmark macros (\VBench...), detector share.
+\begin{table*}[t]\centering\small
+\input{generated/T10_cost}
+\caption{Median (p95) seconds per image on one idle A6000, both pipelines in the same process and interleaved per image. Workloads: W1 one question; W2 ten questions; W3 five ontologies $\times$ ten; W4 31 ontology versions $\times$ ten (incremental recompilation; unchanged definitions memoised for the baseline).}\label{tab:cost}
+\end{table*}
+
+\subsection{Pre-registered hypotheses}\label{sec:results:prereg}
+\begin{table}[t]\centering\small
+\input{generated/T11_prereg}
+\caption{Pre-registered hypotheses: raw one-sided bootstrap $p$ and Holm-adjusted $p$ over the family.}\label{tab:prereg}
+\end{table}

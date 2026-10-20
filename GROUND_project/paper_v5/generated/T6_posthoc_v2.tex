@@ -1,0 +1,32 @@
+\begin{tabular}{lrr}
+\toprule
+Method & Acc. & V5 $-$ method [95\% CI] \\
+\midrule
+\multicolumn{3}{l}{\textit{Retail-CLOSED} (selected: product)} \\
+\textbf{GROUND-ONTO V5} & 94.0 & -- \\
+variant: godel & 94.8 & -0.74 [-2.47, +0.84] \\
+variant: hybrid\_product & 94.0 & +0.08 [-0.32, +0.56] \\
+variant: hybrid\_godel & 94.1 & -0.08 [-1.27, +1.03] \\
+variant: crisp & 94.2 & -0.16 [-1.52, +1.12] \\
+variant: band & 94.2 & -0.16 [-1.52, +1.12] \\
+B0 (no definition) & 87.0 & +7.03 [+2.86, +11.47] \\
+B1 (rules in context) & 91.4 & +2.61 [-1.18, +6.46] \\
+B1-c (compiled def.) & 91.6 & +2.45 [-0.82, +5.75] \\
+B2-32B-CoT (controlled) & 94.0 & +0.00 [+0.00, +0.00] \\
+B2-32B-CoT (independently tuned) & 94.0 & +0.00 [+0.00, +0.00] \\
+Direct CoT 7B (subset) & 90.3 & +4.41 [+0.53, +8.73] \\
+\multicolumn{3}{l}{\textit{Bool-V2} (selected: product)} \\
+\textbf{GROUND-ONTO V5} & 93.5 & -- \\
+variant: godel & 93.9 & -0.37 [-1.78, +0.91] \\
+variant: hybrid\_product & 92.4 & +1.08 [+0.26, +2.11] \\
+variant: hybrid\_godel & 93.1 & +0.41 [-0.35, +1.23] \\
+variant: band & 93.0 & +0.48 [-0.42, +1.44] \\
+variant: crisp & 92.4 & +1.12 [+0.00, +2.32] \\
+B0 (no definition) & 53.2 & +40.29 [+33.42, +47.10] \\
+B1 (rules in context) & 70.2 & +23.33 [+17.58, +29.52] \\
+B1-c (compiled def.) & 78.8 & +14.69 [+10.79, +19.14] \\
+B2-32B-CoT (controlled) & 92.6 & +0.86 [+0.00, +2.47] \\
+B2-32B-CoT (independently tuned) & 92.6 & +0.86 [+0.00, +2.47] \\
+Direct CoT 7B (subset) & 69.0 & +25.00 [+17.93, +32.57] \\
+\bottomrule
+\end{tabular}

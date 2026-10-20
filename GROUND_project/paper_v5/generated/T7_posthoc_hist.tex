@@ -1,0 +1,94 @@
+\begin{tabular}{lrr}
+\toprule
+Method & Acc. & V5 $-$ method [95\% CI] \\
+\midrule
+\multicolumn{3}{l}{\textit{o1} (selected: crisp)} \\
+\textbf{GROUND-ONTO V5} & 96.3 & -- \\
+variant: band & 96.3 & +0.00 [+0.00, +0.00] \\
+variant: product & 95.9 & +0.40 [-0.49, +1.36] \\
+variant: godel & 96.3 & +0.00 [-0.55, +0.53] \\
+variant: hybrid\_product & 95.8 & +0.43 [-0.44, +1.37] \\
+variant: hybrid\_godel & 96.3 & +0.00 [+0.00, +0.00] \\
+B0 (no definition) & 60.5 & +35.77 [+27.58, +44.16] \\
+B1 (rules in context) & 81.9 & +14.34 [+8.34, +21.17] \\
+B1-c (compiled def.) & 87.3 & +8.99 [+5.85, +12.26] \\
+B2-32B-CoT (controlled) & 96.1 & +0.15 [+0.00, +0.69] \\
+B2-32B-CoT (independently tuned) & 96.1 & +0.15 [+0.00, +0.69] \\
+Direct CoT 7B (subset) & 80.2 & +16.00 [+8.33, +24.77] \\
+\multicolumn{3}{l}{\textit{o2} (selected: crisp)} \\
+\textbf{GROUND-ONTO V5} & 93.1 & -- \\
+variant: band & 93.1 & +0.00 [+0.00, +0.00] \\
+variant: product & 94.1 & -0.97 [-2.03, +0.06] \\
+variant: godel & 93.5 & -0.39 [-0.93, +0.10] \\
+variant: hybrid\_product & 93.1 & +0.00 [+0.00, +0.00] \\
+variant: hybrid\_godel & 93.5 & -0.39 [-0.93, +0.10] \\
+B0 (no definition) & 61.8 & +31.33 [+21.47, +41.95] \\
+B1 (rules in context) & 83.0 & +10.14 [+6.40, +14.22] \\
+B1-c (compiled def.) & 85.5 & +7.63 [+3.47, +12.16] \\
+B2-32B-CoT (controlled) & 93.0 & +0.16 [-0.06, +0.62] \\
+B2-32B-CoT (independently tuned) & 93.0 & +0.16 [-0.06, +0.62] \\
+\multicolumn{3}{l}{\textit{WordNet} (selected: crisp)} \\
+\textbf{GROUND-ONTO V5} & 96.0 & -- \\
+variant: band & 96.0 & +0.00 [+0.00, +0.00] \\
+variant: product & 95.9 & +0.13 [-0.50, +0.72] \\
+variant: godel & 95.8 & +0.26 [-0.59, +1.12] \\
+variant: hybrid\_product & 96.0 & +0.00 [+0.00, +0.00] \\
+variant: hybrid\_godel & 96.0 & +0.00 [+0.00, +0.00] \\
+B0 (no definition) & 74.0 & +22.04 [+16.28, +28.15] \\
+B1 (rules in context) & 82.3 & +13.68 [+9.02, +18.55] \\
+B1-c (compiled def.) & 84.7 & +11.37 [+7.05, +16.03] \\
+B2-32B-CoT (controlled) & 95.6 & +0.38 [-0.03, +1.06] \\
+B2-32B-CoT (independently tuned) & 95.6 & +0.38 [-0.03, +1.06] \\
+\multicolumn{3}{l}{\textit{Open Images} (selected: product)} \\
+\textbf{GROUND-ONTO V5} & 96.2 & -- \\
+variant: hybrid\_product & 96.3 & -0.07 [-0.39, +0.00] \\
+variant: crisp & 96.4 & -0.13 [-1.10, +0.77] \\
+variant: band & 96.4 & -0.13 [-1.10, +0.77] \\
+variant: godel & 96.4 & -0.13 [-1.10, +0.77] \\
+variant: hybrid\_godel & 96.4 & -0.13 [-1.10, +0.77] \\
+B0 (no definition) & 84.9 & +11.38 [+6.89, +16.42] \\
+B1 (rules in context) & 91.0 & +5.27 [+1.96, +9.47] \\
+B1-c (compiled def.) & 90.3 & +5.92 [+2.39, +10.34] \\
+B2-32B-CoT (controlled) & 96.2 & +0.00 [+0.00, +0.00] \\
+B2-32B-CoT (independently tuned) & 96.2 & +0.00 [+0.00, +0.00] \\
+Direct CoT 7B (subset) & 87.2 & +8.50 [+3.61, +14.31] \\
+\multicolumn{3}{l}{\textit{o1-misleading} (selected: crisp)} \\
+\textbf{GROUND-ONTO V5} & 96.3 & -- \\
+variant: band & 96.3 & +0.00 [+0.00, +0.00] \\
+variant: product & 95.9 & +0.40 [-0.50, +1.35] \\
+variant: godel & 96.3 & +0.00 [-0.56, +0.54] \\
+variant: hybrid\_product & 95.8 & +0.43 [-0.45, +1.37] \\
+variant: hybrid\_godel & 96.3 & +0.00 [+0.00, +0.00] \\
+B0 (no definition) & 61.4 & +34.91 [+25.03, +44.92] \\
+B1 (rules in context) & 64.0 & +32.28 [+22.83, +42.09] \\
+B1-c (compiled def.) & 66.0 & +30.27 [+23.19, +37.70] \\
+B2-32B-CoT (controlled) & 95.8 & +0.46 [+0.00, +1.36] \\
+B2-32B-CoT (independently tuned) & 95.8 & +0.46 [+0.00, +1.36] \\
+Direct CoT 7B (subset) & 65.9 & +30.38 [+18.60, +42.54] \\
+\multicolumn{3}{l}{\textit{o2-misleading} (selected: crisp)} \\
+\textbf{GROUND-ONTO V5} & 93.1 & -- \\
+variant: band & 93.1 & +0.00 [+0.00, +0.00] \\
+variant: product & 94.1 & -0.97 [-1.99, +0.04] \\
+variant: godel & 93.5 & -0.39 [-0.94, +0.10] \\
+variant: hybrid\_product & 93.1 & +0.00 [+0.00, +0.00] \\
+variant: hybrid\_godel & 93.5 & -0.39 [-0.94, +0.10] \\
+B0 (no definition) & 62.4 & +30.75 [+21.00, +41.32] \\
+B1 (rules in context) & 67.1 & +26.08 [+17.84, +34.97] \\
+B1-c (compiled def.) & 66.8 & +26.37 [+19.16, +33.71] \\
+B2-32B-CoT (controlled) & 93.1 & +0.03 [-0.20, +0.34] \\
+B2-32B-CoT (independently tuned) & 93.1 & +0.03 [-0.20, +0.34] \\
+\multicolumn{3}{l}{\textit{o1-Bool} (selected: band)} \\
+\textbf{GROUND-ONTO V5} & 93.8 & -- \\
+variant: hybrid\_product & 93.8 & +0.00 [+0.00, +0.00] \\
+variant: hybrid\_godel & 94.4 & -0.61 [-1.62, +0.21] \\
+variant: godel & 94.5 & -0.76 [-1.92, +0.30] \\
+variant: product & 94.6 & -0.81 [-1.88, +0.16] \\
+variant: crisp & 92.2 & +1.57 [+0.52, +2.90] \\
+B0 (no definition) & 51.0 & +42.81 [+37.98, +47.57] \\
+B1 (rules in context) & 74.0 & +19.81 [+15.05, +24.88] \\
+B1-c (compiled def.) & 80.9 & +12.87 [+8.02, +18.61] \\
+B2-32B-CoT (controlled) & 92.4 & +1.42 [+0.00, +3.63] \\
+B2-32B-CoT (independently tuned) & 92.4 & +1.42 [+0.00, +3.63] \\
+Direct CoT 7B (subset) & 72.4 & +21.62 [+14.88, +28.80] \\
+\bottomrule
+\end{tabular}

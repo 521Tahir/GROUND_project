@@ -1,2 +1,34 @@
-\section{Analysis}\label{sec:analysis}
-% TODO-WRITE
+\section{Post-hoc Results on the Earlier Benchmarks}\label{sec:posthoc}
+Every result in this section was obtained after the test splits had been inspected in earlier versions; it is reported as post-hoc. The system is re-run with the V5 evidence and the cross-validated member selection on each benchmark's development split; the baselines are the earlier versions' outputs, re-scored, with the translators additionally evaluated under the selected rule (controlled).
+
+\subsection{PartialMix and Bool-V3}\label{sec:posthoc:v3}
+% TODO-RESULTS: T4/T5 (V5 on the V3 benchmarks) against the V3 report's deployed band, crisp and WMC rows.
+\begin{table*}[t]\centering\small
+\input{generated/T4_partialmix_v3}
+\caption{PartialMix TEST (post-hoc): \ours{} with the V5 evidence and selection against its own variants and the previous version's controls.}\label{tab:pm3}
+\end{table*}
+\begin{table}[t]\centering\small
+\input{generated/T5_bool_v3}
+\caption{Bool-V3 TEST (post-hoc).}\label{tab:bool3}
+\end{table}
+
+\subsection{Retail and Bool-V2}\label{sec:posthoc:v2}
+% TODO-RESULTS: T6 (Retail-CLOSED, Bool-V2) and T8 (Retail-OPEN).
+\begin{table}[t]\centering\small
+\input{generated/T6_posthoc_v2}
+\caption{First confirmatory benchmarks (post-hoc).}\label{tab:v2}
+\end{table}
+\begin{table}[t]\centering\small
+\input{generated/T8_retail_open}
+\caption{Retail under the open reading (post-hoc): \NO{} is never justified.}\label{tab:open}
+\end{table}
+
+\subsection{Historical benchmarks}\label{sec:posthoc:hist}
+% TODO-RESULTS: T7 (o1, o2, WordNet, Open Images, misleading renamings, o1-Bool).
+\begin{table*}[t]\centering\small
+\input{generated/T7_posthoc_hist}
+\caption{Historical benchmarks (post-hoc).}\label{tab:hist}
+\end{table*}
+
+\subsection{Where the family's own variants are ahead}\label{sec:posthoc:variants}
+% TODO-RESULTS: every case where a non-selected member is more accurate on TEST than the deployed one, with its interval.

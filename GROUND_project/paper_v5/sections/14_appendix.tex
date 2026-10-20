@@ -1,2 +1,40 @@
-\section{Appendix}\label{sec:appendix}
-% TODO-WRITE
+\section{Algorithms}\label{sec:app:alg}
+\begin{algorithm}[h]
+\caption{Exact supervaluation $\mathrm{val}(f,\delta)$ (previous version, unchanged)}\label{alg:exact}
+\begin{algorithmic}[1]
+\Require formula $f$ over leaves and external names; decisions $\delta$ (external names $\mathrm U$); conflict budget $B$
+\State $k\gets\textsc{Kleene}(f,\delta)$ \Comment{strong Kleene, linear}
+\If{$k\in\{\mathrm T,\mathrm F\}$} \Return $k$ \EndIf
+\If{$f$ is unate} \Return $k$ \EndIf
+\State $(\Phi,o)\gets\textsc{Tseitin}(f)$; add unit clauses for the determined variables of $\delta$
+\State $s_T\gets\textsc{SAT}(\Phi\wedge o;B)$, $s_F\gets\textsc{SAT}(\Phi\wedge\neg o;B)$
+\If{either call exceeds $B$} \Return \ERR \EndIf
+\If{$s_T\wedge\neg s_F$} \Return $\mathrm T$ \ElsIf{$\neg s_T\wedge s_F$} \Return $\mathrm F$ \Else \Return $\mathrm U$ \EndIf
+\end{algorithmic}
+\end{algorithm}
+\begin{algorithm}[h]
+\caption{Value bounds and decision of a family member}\label{alg:family}
+\begin{algorithmic}[1]
+\Require formula $f$; leaf probabilities $p$; aggregation $A$; thresholds $(a,b)$ or $t$
+\State $E\gets$ external names of $f$; $R\gets$ variables occurring more than once
+\Function{Val}{$f,\sigma,\mathrm{fix}$} \Comment{$\sigma$: assignment of $E$; fix: Shannon-expanded variables}
+  \If{$R\setminus\mathrm{dom}(\mathrm{fix})\neq\emptyset$} pick $c$ in it; \Return $p_c\cdot\textsc{Val}(f,\sigma,\mathrm{fix}\cup\{c{:}1\})+(1-p_c)\cdot\textsc{Val}(f,\sigma,\mathrm{fix}\cup\{c{:}0\})$ \EndIf
+  \State \Return bottom-up value of $f$ with $A_\wedge$, $A_\vee$, $1-x$, leaves at $p_c$ or their fixed value, externals at $\sigma$
+\EndFunction
+\State $\underline v\gets\min_{\sigma\in\{0,1\}^E}\textsc{Val}(f,\sigma,\emptyset)$, $\overline v\gets\max_\sigma\textsc{Val}(f,\sigma,\emptyset)$
+\State three-state: \YES{} if $\underline v>a$; \NO{} if $\overline v\le b$; else \UNK. \quad forced: \YES{} iff $(\underline v+\overline v)/2>t$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Prompts}\label{sec:app:prompts}
+All prompts are those of the previous version and were fixed before any output on the corresponding benchmark existed: the leaf prompt ``Is there a/an $\langle$class$\rangle$ in the image? Answer yes or no.''; B0 ``Does this image show a `$\langle S\rangle$'? Answer yes or no.''; B1 prefixes the definitions of $S$ and of every concept it references; B1-c renders the compiled formula; on PartialMix an open concept is rendered as ``In this task, the category `$\langle X\rangle$' includes these product types: $\langle$members$\rangle$, and also other kinds of $\langle X\rangle$ that are not listed here.'' and a closed one as ``\ldots consists exactly of these product types: $\langle$members$\rangle$.''; the three-way prompt ends with ``Answer yes, no, or unknown. Answer unknown if the definitions and the image do not let you decide.''; the translator prompt gives the definitions and the vocabulary and asks for a formula with \texttt{\&}, \texttt{|}, \texttt{!} and parentheses, with the chain-of-thought variant asking to expand every category, apply every removal and addition, check the formula once more and finish with one line \texttt{ANSWER: <formula>}; direct chain-of-thought asks the model to use only the given definitions and finish with ``Final answer: yes'' or ``Final answer: no''.
+
+\section{Additional tables}\label{sec:app:tables}
+\begin{table}[h]\centering\small
+\input{generated/T13_templates}
+\caption{Accuracy by Boolean template.}\label{tab:templates}
+\end{table}
+\begin{table}[h]\centering\small
+\input{generated/T3_selection_v3}
+\caption{Decision family members on the PartialMix / Bool-V3 development splits (post-hoc).}\label{tab:selection3}
+\end{table}
