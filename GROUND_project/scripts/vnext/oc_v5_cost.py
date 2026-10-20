@@ -79,7 +79,9 @@ def ask_batch(st, prompts, chunk=int(os.environ.get("OC_CHUNK", "40"))):
         ids = [suffix_ids(img, p_) for p_ in prompts[s:s + chunk]]; B = len(ids); S = max(map(len, ids))
         x = torch.full((B, S), PAD, dtype=torch.long, device=M.device); am = torch.zeros(B, P + S, dtype=torch.long, device=M.device); am[:, :P] = 1; last = []
         for r, seq in enumerate(ids): x[r, :len(seq)] = torch.tensor(seq, device=M.device); am[r, P:P + len(seq)] = 1; last.append(len(seq) - 1)
-        lg = M(input_ids=x, past_key_values=expand_cache(past, B), attention_mask=am, cache_position=torch.arange(P, P + S, device=M.device), use_cache=True).logits.float()
+        rd = M.model.rope_deltas if hasattr(M.model, 'rope_deltas') and M.model.rope_deltas is not None else torch.zeros(1, 1, device=M.device)
+        pos = (torch.arange(P, P + S, device=M.device) + rd.reshape(-1)[0]).view(1, 1, S).expand(3, B, S)   # explicit mRoPE positions: text continuation of the cached prefix for every row
+        lg = M(input_ids=x, past_key_values=expand_cache(past, B), attention_mask=am, position_ids=pos, cache_position=torch.arange(P, P + S, device=M.device), use_cache=True).logits.float()
         for r, l in enumerate(last): out.append(float(torch.logsumexp(lg[r, l, YS], 0) - torch.logsumexp(lg[r, l, NS], 0)))
     return out
 LQ = lambda c: f"Is there {a_(c)} in the image? Answer yes or no."
