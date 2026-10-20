@@ -5,4 +5,4 @@ fixed for every method and also logged in `docs/HARNESS_CHANGELOG.md`.
 
 | Date | File(s) | Change | Effect on outputs |
 |---|---|---|---|
-| (none yet) | | | |
+| 2026-10-20 03:59Z | `scripts/vnext/oc_v3_partial.py` (hashed) | the pre-lock edit that added `OC_PM_SET` left a trailing comment that swallowed the definitions of `D`, `V32` and `t0`; the job failed at import before any output (`NameError: V32`). Restored the three definitions; prompts, scoring and outputs unchanged. Worktree commit cd54c0cef34c024a260e9dd31e1a1e334a14bccf. | none (no output existed); job resubmitted as V5J4pm_r2 |
