@@ -34,6 +34,7 @@ def timed(fn):
     sync(); t = time.perf_counter(); r = fn(); sync(); return time.perf_counter() - t, r
 # ---- calibrator (DEV-fitted weights of this set) and operating point ----
 CALV = json.load(open(f"{O}/v5/calib/{SET}_A5_calibrator.json")); POOL = np.array(CALV["pooled"]); OFF = {c: np.array(o) for c, o in CALV["offsets"].items()}
+SEL = json.loads(os.environ["OC_V5_SEL"]) if os.environ.get("OC_V5_SEL") else None   # {"op": <MLLM-only member op>, "delta": float}
 OP = json.loads(os.environ.get("OC_V5_OP", '{"agg": {"kind": "product", "L": 1.0}, "a": 0.2, "b": 0.02, "band": [0.377, 0.5]}'))
 AGG = Agg(OP["agg"]["kind"], OP["agg"].get("L", 1.0))
 def sig(z): return 1 / (1 + np.exp(-z))
@@ -129,6 +130,27 @@ def answer_requests(sess, C, tbox, qs, certify=True):
             lo_, hi_ = bounds(f, {c: pr[c] for c in leaves_of(f)}, AGG); a = three_state(lo_, hi_, OP["a"], OP["b"])
         out.append(a)
     return out
+def member_answer(op, f, pr, mode="three"):
+    """answer of a family member (band / crisp / aggregation / hybrid) from leaf probabilities pr; returns (answer, margin to the decision boundary)."""
+    if "band" in op or "tau" in op:
+        lo, hi = (op["tau"], op["tau"]) if "tau" in op else op["band"]
+        dec = {c: (T if pr[c] > hi else F if pr[c] <= lo else U) for c in leaves_of(f)}; v_ = eval3(f, dec, "exact")
+        if v_ != U or "agg" not in op: return {T: "YES", F: "NO", U: "UNKNOWN"}[v_], float("inf")
+    agg = Agg(op["agg"]["kind"], op["agg"].get("L", 1.0)); lo_, hi_ = bounds(f, pr, agg)
+    if "t" in op and "a" not in op: return ("YES" if (lo_ + hi_) / 2 > op["t"] else "NO"), abs((lo_ + hi_) / 2 - op["t"])
+    a, b = op["a"], op["b"]; ans = three_state(lo_, hi_, a, b)
+    return ans, (lo_ - a if ans == "YES" else (b - hi_ if ans == "NO" else (min(a - lo_, hi_ - b) if hi_ > b else a - lo_)))
+def answer_selective(sess, C, qs):
+    """MLLM-only member answers; the detector pass runs only if some question of the request is within SEL['delta'] of its boundary."""
+    forms = {q: concept_formula(C, q) for q in qs}; need = sorted(set().union(*[set(leaves_of(f)) for f in forms.values()]))
+    sess.two = False; sess.evidence(need); prm = sess.probs(need); out = {}; close = []
+    for q, f in forms.items():
+        a, m = member_answer(SEL["op"], f, {c: prm[c] for c in leaves_of(f)}); out[q] = a
+        if m < SEL["delta"]: close.append(q)
+    if close:
+        sess.two = True; sess.evidence(need); pra = sess.probs(need)
+        for q in close: out[q], _ = member_answer(OP, forms[q], {c: pra[c] for c in leaves_of(forms[q])})
+    sess.two = True; return [out[q] for q in qs], len(close)
 # detector-conditioned acquisition for one question (W1): prior from the detector pass, sequential MLLM queries, exact early stopping
 DPRIOR = json.load(open(f"{O}/v5/calib/{SET}_detprior.json")) if os.path.exists(f"{O}/v5/calib/{SET}_detprior.json") else None
 def answer_acquire(sess, C, q):
@@ -168,6 +190,14 @@ for i in IMGS:
                 qq = [q for q in r.sample(sorted(cur), min(10, len(cur))) if C.R[q].status != "rejected"]; answer_requests(s_, C, cur, qq); prev = cur
         dt, _ = timed(w4); R[f"W4_onto_{tag}"].append(dt)
     dt, (ans, nq) = timed(lambda: answer_acquire(Session(i, True, False), COMPS["o1"], q1[0])); R["W1_onto_acq_full"].append(dt); R["W1_acq_queries"].append(nq)
+    if SEL:
+        dt, (_, nc) = timed(lambda: answer_selective(Session(i, False, True), COMPS["o1"], q1)); R["W1_onto_selective"].append(dt); R["W1_selective_detector"].append(float(nc > 0))
+        dt, (_, nc) = timed(lambda: answer_selective(Session(i, False, True), COMPS["o1"], qs)); R["W2_onto_selective"].append(dt); R["W2_selective_detector"].append(float(nc > 0))
+        def w3s():
+            s_ = Session(i, False, True); r = sampler("w3"); n_ = 0
+            for n in NAMES: _, c_ = answer_selective(s_, COMPS[n], r.sample(sorted(ONTOS[n]), 10)); n_ += c_
+            return n_
+        dt, nc = timed(w3s); R["W3_onto_selective"].append(dt); R["W3_selective_detector"].append(float(nc > 0))
     # B1-c with a cached prefill (and memoisation of repeated prompts), as in the V3 fair comparison
     def b1c_cached(prompts, memo=None):
         st = prefill(load_img(i)); n = 0
