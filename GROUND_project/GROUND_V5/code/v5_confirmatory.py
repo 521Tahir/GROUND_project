@@ -11,6 +11,7 @@ import json, os, sys, math, random, collections, itertools, time
 import numpy as np
 ROOT = "/home/tahirahmad/GROUND_project"; V5 = f"{ROOT}/GROUND_V5"; sys.path.insert(0, f"{V5}/code"); sys.path.insert(0, f"{ROOT}/GROUND_V3/code"); sys.path.insert(0, f"{ROOT}/GROUND_V4")
 from ground_v5.decide import GroundV5, Agg, bounds, three_state, forced, leaves_of, externals_of, next_leaf
+from ground_v5.family import Family, metrics3, agg_name, family_rank as _frank
 from ground_onto.compiler import Compiler
 from ground_onto.decide import eval3, concept_formula, _miss_leaf
 from ground_onto.exact_sat import exact_value, equivalent
@@ -37,48 +38,16 @@ def p(i, c): return P[i][c]
 def scores_of(i, f): return {c: P[i][c] for c in leaves_of(f)}
 DEV = [i for i in DEV if i in P]; TEST = [i for i in TEST if i in P]
 cal_s = np.array([P[i][c] for i in DEV for c in LEAVES]); cal_y = np.array([int(c in GOLD[i]) for i in DEV for c in LEAVES]); cal_g = np.array([c for i in DEV for c in LEAVES])
-allp = np.array([p(i, c) for i in DEV for c in LEAVES]); LOWS = sorted(set(np.quantile(allp, np.linspace(0.80, 0.99, 25)).round(4)))
-GRID = [(lo, hi) for lo in LOWS for hi in sorted({0.5, 0.6, 0.7, 0.8, 0.9, 0.95, round(1 - lo, 4)}) if hi > lo]
-DECb = lambda i, lo, hi: {c: (T if p(i, c) > hi else F if p(i, c) <= lo else U) for c in LEAVES}
 AGGS = [Agg(k["kind"], k.get("L", 1.0)) for k in CFG["agg_candidates"]]
-def agg_name(agg): return agg.kind if agg.kind != "frank" else f"frank:{agg.L:g}"
-def family_rank(name):
-    base = name.split(":")[0] if not name.startswith("hybrid") else "hybrid_" + name.split("_", 1)[1].split(":")[0]
-    return CFG["family_order"].index(base) if base in CFG["family_order"] else 99
+def family_rank(name): return _frank(CFG, name)
 # ===================================================== PartialMix-V5 =====================================================
 PM = json.load(open(f"{OV}/user_ontology_partialmix.json")); CPM = Compiler(tb(PM), LEAVES)
 qd = [q for q in ld("dev", "partialmix") if q["image_id"] in P]; qt = [q for q in ld(TESTSP, "partialmix") if q["image_id"] in P]
 PMf = {q["category"]: concept_formula(CPM, q["category"]) for q in qd + qt}; imgs_pm = [q["image_id"] for q in qt]; cats_pm = [q["category"] for q in qt]
 def acc3(pred, qs): return float(np.mean([a == q["gold3"] for a, q in zip(pred, qs)]))
-def metrics(pred, qs):
-    g = [q["gold3"] for q in qs]; n = len(g)
-    def rec(c): s = [a == b for a, b in zip(pred, g) if b == c]; return 100 * float(np.mean(s)) if s else None
-    det = [i for i, a in enumerate(pred) if a != "UNKNOWN"]
-    return {"acc3": 100 * acc3(pred, qs), "yes_recall": rec("YES"), "justified_no_recall": rec("NO"), "unknown_recall": rec("UNKNOWN"),
-            "unjustified_no_pct": 100 * float(np.mean([a == "NO" and b != "NO" for a, b in zip(pred, g)])), "coverage": 100 * len(det) / n,
-            "selective_acc": 100 * float(np.mean([pred[i] == g[i] for i in det])) if det else None}
-def pm_band(qs, lo, hi): return [A3[eval3(PMf[q["category"]], DECb(q["image_id"], lo, hi), "exact")] for q in qs]
-def pm_bounds(qs, agg): return [bounds(PMf[q["category"]], scores_of(q["image_id"], PMf[q["category"]]), agg) for q in qs]
-def best_ab(Bd, keep=None):
-    best = None
-    for a in CFG["a_grid"]:
-        for b in CFG["b_grid"]:
-            if b > a: continue
-            pr = [three_state(x[0], x[1], a, b) if (keep is None or keep[k] == "UNKNOWN") else keep[k] for k, x in enumerate(Bd)]; s = acc3(pr, qd)
-            if best is None or s > best[0] + 1e-12: best = (s, a, b)
-    return best
-# every family member: DEV selection -> (dev_acc, op, predictor for a question list)
-CAND = {}
-tc = max(LOWS + [0.5], key=lambda t: (acc3(pm_band(qd, t, t), qd), -t)); CAND["crisp"] = (acc3(pm_band(qd, tc, tc), qd), {"tau": tc}, lambda qs: pm_band(qs, tc, tc))
-bb = max(GRID, key=lambda b_: (acc3(pm_band(qd, *b_), qd), -b_[0])); CAND["band"] = (acc3(pm_band(qd, *bb), qd), {"band": list(bb)}, lambda qs, bb=bb: pm_band(qs, *bb))
-vbd = pm_band(qd, *bb)
-for agg in AGGS:
-    Bd = pm_bounds(qd, agg); s, a, b = best_ab(Bd)
-    CAND[agg_name(agg)] = (s, {"agg": agg.describe(), "a": a, "b": b}, lambda qs, agg=agg, a=a, b=b: [three_state(x[0], x[1], a, b) for x in pm_bounds(qs, agg)])
-    if agg.kind in ("product", "godel") or (agg.kind == "frank" and agg.L == 3.0):
-        s2, a2, b2 = best_ab(Bd, keep=vbd)
-        CAND["hybrid_" + agg_name(agg)] = (s2, {"band": list(bb), "agg": agg.describe(), "a": a2, "b": b2},
-            lambda qs, agg=agg, a=a2, b=b2, bb=bb: [v if v != "UNKNOWN" else three_state(x[0], x[1], a, b) for v, x in zip(pm_band(qs, *bb), pm_bounds(qs, agg))])
+metrics = metrics3
+FAMPM = Family(CFG, p, PMf, LEAVES); CAND, order, LOWS, GRID = FAMPM.select_three(qd, DEV); DECb = FAMPM.dec
+def pm_band(qs, lo, hi): return FAMPM.band_answers(qs, lo, hi)
 order = sorted(CAND, key=lambda n: (-round(CAND[n][0], 12), family_rank(n), n)); SEL_PM = order[0]
 pred_pm = CAND[SEL_PM][2](qt); ref_pm = np.array([a == q["gold3"] for a, q in zip(pred_pm, qt)], float)
 # certified flag (credal_first): exact value under per-leaf CRC decisions at alpha is determinate and agrees with the deployed answer
@@ -121,31 +90,19 @@ BV = json.load(open(f"{OV}/user_ontology_boolv3.json")); CB = Compiler(tb(BV), L
 bd = [q for q in ld("dev", "boolv3") if q["image_id"] in P]; bt = [q for q in ld(TESTSP, "boolv3") if q["image_id"] in P]
 gb = np.array([q["gold"] for q in bt]); imgs_b = [q["image_id"] for q in bt]; cats_b = [q["category"] for q in bt]
 REF = {q: concept_formula(CB, q) for q in {x["category"] for x in bd + bt}}
-def b_band(forms, qs, lo, hi): return [("NO" if forms.get(q["category"]) is None else A3[eval3(forms[q["category"]], DECb(q["image_id"], lo, hi), "exact")]) for q in qs]
+FAMB = Family(CFG, p, REF, LEAVES); BC, orderb, _, _ = FAMB.select_forced(bd, DEV)
+def b_band(forms, qs, lo, hi): return FAMB.band_answers(qs, lo, hi, forms)
+def b_bounds(forms, qs, agg): return FAMB.agg_bounds(qs, agg, forms)
 force = lambda a_, pol: np.array([(a == "YES") or (a == "UNKNOWN" and pol == "YES") for a in a_])
 def facc(pr, qs): return float(np.mean([bool(x) == q["gold"] for x, q in zip(pr, qs)]))
-def b_bounds(forms, qs, agg): return [None if forms.get(q["category"]) is None else bounds(forms[q["category"]], scores_of(q["image_id"], forms[q["category"]]), agg) for q in qs]
 def best_t(Bd, keep=None):
     best = None
     for t in CFG["t_grid"]:
-        pr = [(False if x is None else forced(x[0], x[1], t)) if (keep is None or keep[k] == "UNKNOWN") else (keep[k] == "YES") for k, x in enumerate(Bd)]; s = facc(pr, bd)
-        if best is None or s > best[0] + 1e-12: best = (s, t)
+        pr = [(False if x is None else forced(x[0], x[1], t)) if (keep is None or keep[k] == "UNKNOWN") else (keep[k] == "YES") for k, x in enumerate(Bd)]; s_ = facc(pr, bd)
+        if best is None or s_ > best[0] + 1e-12: best = (s_, t)
     return best
-BC = {}
-cb_ = max([(t, pol) for t in LOWS + [0.5] for pol in ("YES", "NO")], key=lambda x: (facc(force(b_band(REF, bd, x[0], x[0]), x[1]), bd), -x[0]))
-BC["crisp"] = (facc(force(b_band(REF, bd, cb_[0], cb_[0]), cb_[1]), bd), {"tau": cb_[0], "u_policy": cb_[1]}, lambda forms, qs, x=cb_: force(b_band(forms, qs, x[0], x[0]), x[1]))
-bb_ = max([(lo, hi, pol) for lo, hi in GRID for pol in ("YES", "NO")], key=lambda x: (facc(force(b_band(REF, bd, x[0], x[1]), x[2]), bd), -x[0]))
-BC["band"] = (facc(force(b_band(REF, bd, bb_[0], bb_[1]), bb_[2]), bd), {"band": [bb_[0], bb_[1]], "u_policy": bb_[2]}, lambda forms, qs, x=bb_: force(b_band(forms, qs, x[0], x[1]), x[2]))
-bbd = b_band(REF, bd, bb_[0], bb_[1])
-for agg in AGGS:
-    Bd = b_bounds(REF, bd, agg); s, t = best_t(Bd)
-    BC[agg_name(agg)] = (s, {"agg": agg.describe(), "t": t}, lambda forms, qs, agg=agg, t=t: np.array([False if x is None else forced(x[0], x[1], t) for x in b_bounds(forms, qs, agg)]))
-    if agg.kind in ("product", "godel") or (agg.kind == "frank" and agg.L == 3.0):
-        s2, t2 = best_t(Bd, keep=bbd)
-        BC["hybrid_" + agg_name(agg)] = (s2, {"band": [bb_[0], bb_[1]], "agg": agg.describe(), "t": t2},
-            lambda forms, qs, agg=agg, t=t2, x=bb_: np.array([(v == "YES") if v != "UNKNOWN" else (False if bnd is None else forced(bnd[0], bnd[1], t)) for v, bnd in zip(b_band(forms, qs, x[0], x[1]), b_bounds(forms, qs, agg))]))
 orderb = sorted(BC, key=lambda n: (-round(BC[n][0], 12), family_rank(n), n)); SEL_B = orderb[0]
-pb = np.asarray(BC[SEL_B][2](REF, bt), bool); ref_b = (pb == gb).astype(float)
+pb = np.asarray(BC[SEL_B][2](bt, REF), bool); ref_b = (pb == gb).astype(float)
 cert_b = [certified(REF[q["category"]], q["image_id"], "YES" if a else "NO") for q, a in zip(bt, pb)]
 OUTB = {"n_test": len(bt), "n_dev": len(bd), "selected": {"member": SEL_B, "op": BC[SEL_B][1], "dev_acc": 100 * BC[SEL_B][0]},
         "dev_selection": [{"member": n, "dev_acc": 100 * BC[n][0], "op": BC[n][1]} for n in orderb], "methods": {}}
@@ -156,7 +113,7 @@ def addb(name, pr, test_key=None, thresh=0.0, extra=None):
     return r
 for n in orderb[1:]:
     key = "HV5-3b: V5 non-inferior to WMC (1pt)" if n == "product" else None
-    addb(f"own variant: {n}", BC[n][2](REF, bt), key, thresh=-0.01 if key else 0.0, extra={"op": BC[n][1]})
+    addb(f"own variant: {n}", BC[n][2](bt, REF), key, thresh=-0.01 if key else 0.0, extra={"op": BC[n][1]})
 if SEL_B == "product": FAM["HV5-3b: V5 non-inferior to WMC (1pt)"] = 1e-4
 bl = {sp: f"{OV}/baselines_{sp}_user_boolv3.jsonl" for sp in ("dev", TESTSP)}
 if all(os.path.exists(x) for x in bl.values()):
@@ -170,7 +127,7 @@ cp = f"{OV}/llm_compiled_boolv3_32b_cot.json"
 if os.path.exists(cp):
     Cj = json.load(open(cp)); FORM = {k[5:]: H["parse_robust"](v["raw"]) for k, v in Cj.items() if k.startswith("user:")}
     corr = {q: (FORM.get(q) is not None and equivalent(FORM[q], REF[q])) for q in REF}; tcats = sorted(set(cats_b))
-    addb("B2-32B-CoT (controlled: V5 selected rule)", BC[SEL_B][2](FORM, bt))
+    addb("B2-32B-CoT (controlled: V5 selected rule)", BC[SEL_B][2](bt, FORM))
     # independently tuned: the translator's own DEV operating point within the same family member
     if SEL_B in ("crisp", "band"):
         x_ = max([(t, pol) for t in LOWS + [0.5] for pol in ("YES", "NO")], key=lambda x: facc(force(b_band(FORM, bd, x[0], x[0]), x[1]), bd)) if SEL_B == "crisp" else max([(lo, hi, pol) for lo, hi in GRID for pol in ("YES", "NO")], key=lambda x: facc(force(b_band(FORM, bd, x[0], x[1]), x[2]), bd))
