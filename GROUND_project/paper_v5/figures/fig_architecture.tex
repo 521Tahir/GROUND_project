@@ -1,0 +1,28 @@
+% Figure 1: architecture of GROUND-ONTO V5 (schematic; no data).
+\begin{tikzpicture}[node distance=4mm and 5mm]
+  \node[gvdata, minimum width=2.3cm] (img) {image $I$};
+  \node[gvdata, minimum width=2.3cm, below=6mm of img] (onto) {ontology $\mathcal{T}$\\(formal fragment)};
+  \node[gvdata, minimum width=2.3cm, below=6mm of onto] (q) {question $Q$};
+  \node[gvevid, right=8mm of img, minimum width=3.6cm] (evid) {evidence per leaf (cached)\\Qwen2.5-VL-7B margin, batched\\over one image prefix; OWLv2-L,\\$2{\times}2$ tiles, Grounding-DINO};
+  \node[gvevid, right=5mm of evid, minimum width=2.5cm] (calib) {calibrator A5\\$p(c\mid I)$\\(fit on \dev)};
+  \node[gvtrans, right=8mm of onto, minimum width=3.6cm] (comp) {validating compiler\\$f_Q$ over leaves and free\\external names, or \textsc{rejected};\\incremental on edits};
+  \node[gvcred, right=7mm of calib, minimum width=3.4cm] (fam) {decision family member\\(selected on \dev): crisp / band /\\product, Gödel, Frank, two-level\\$\underline v_A(f_Q),\overline v_A(f_Q)$ over externals};
+  \node[gvout, right=11mm of fam, minimum width=3.2cm] (out) {\YES{} / \NO{} / \UNK\\\UNK{} labelled definitional\\or perceptual};
+  \node[gvcert, below=6mm of fam, minimum width=3.4cm] (crc) {certified tier: per-leaf conformal\\thresholds ($\alpha$) $\to$ T/F/U $\to$\\exact supervaluation (Kleene / 2 SAT)};
+  \node[gvout, right=11mm of crc, minimum width=3.2cm] (cert) {\textbf{certified} answer\\witness, per-leaf thresholds,\\closure hash, bound $|\leaves(f_Q)|\alpha$};
+  \node[gvcert, below=4mm of cert, minimum width=3.2cm] (verif) {independent verifier\\(re-derived $f_Q$, Z3)};
+  \node[gvtrans, below=6mm of crc, minimum width=3.4cm] (acq) {acquisition (single question):\\detector-conditioned information\\gain, exact early stopping};
+  \draw[gvarrow] (img) -- (evid); \draw[gvarrow] (evid) -- (calib); \draw[gvarrow] (calib) -- (fam);
+  \draw[gvarrow] (onto) -- (comp); \draw[gvarrow] (q.east) -| (comp.south);
+  \draw[gvarrow] (comp.east) -- ++(4mm,0) |- (fam.west);
+  \draw[gvarrow] (fam) -- (out);
+  \draw[gvarrow] (calib.south) |- node[gvlabel, pos=0.75, above]{same scores} (crc.west);
+  \draw[gvarrow] (crc) -- node[gvlabel, above]{determinate \& agrees} (cert);
+  \draw[gvarrow] (cert) -- (verif);
+  \draw[gvdash] (acq.north) -- (crc.south);
+  \draw[gvdash] (evid.south) -- ++(0,-2mm) -| node[gvlabel, pos=0.25, below]{detector prior} (acq.west);
+  \begin{scope}[on background layer]
+    \node[fit=(fam)(out), draw=gvCredal, rounded corners=3pt, inner sep=3pt, label={[gvlabel, text=gvCredal]above:deployed decision (selected member)}] {};
+    \node[fit=(crc)(cert)(verif), draw=gvCertified, rounded corners=3pt, inner sep=3pt, label={[gvlabel, text=gvCertified]below:certified tier}] {};
+  \end{scope}
+\end{tikzpicture}
