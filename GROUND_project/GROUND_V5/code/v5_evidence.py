@@ -39,7 +39,7 @@ def fit(feat):
         z = float(np.array(feat(i, c) + [1.0]) @ pool)
         if c in off: z = float(np.array([z, 1.0]) @ off[c])
         return sig(z)
-    return pv, {"pooled": pool.tolist(), "n_leaf_offsets": len(off)}
+    return pv, {"pooled": pool.tolist(), "n_leaf_offsets": len(off), "offsets": {c: o.tolist() for c, o in off.items()}}
 def p_a4h(i, c):
     z = float(np.array([M7[i][c], OWL[i].get(c, 0.0), 1.0]) @ pooled_h)
     if c in OFF_h: z = float(np.array([z, 1.0]) @ OFF_h[c])
@@ -56,7 +56,9 @@ def metrics(pv, imgs):
             "fnr_at_0.5": float((s[y] <= 0.5).mean()), "fpr_at_0.5": float((s[~y] > 0.5).mean())}
 OUT = {"set": SET, "n_dev": len(DEVr), "n_test": len(TESTr), "missing_evidence_images": len(missing), "variants": {}}
 tables = {"A4h": p_a4h, "MLLM": lambda i, c: sig(M7[i][c])}
-for v, feat in FEAT.items(): tables[v], info = fit(feat); OUT["variants"][v] = {"fit": info}
+for v, feat in FEAT.items():
+    tables[v], info = fit(feat); OUT["variants"][v] = {"fit": {"pooled": info["pooled"], "n_leaf_offsets": info["n_leaf_offsets"]}}
+    json.dump({"variant": v, "features": {"A4": ["m7", "owl"], "A5": ["m7", "owl", "tiles", "gdino"], "DET": ["owl", "tiles", "gdino"]}[v], **info}, open(f"{CAL}/{SET}_{v}_calibrator.json", "w"))
 for v, pv in tables.items():
     OUT["variants"].setdefault(v, {})["test"] = metrics(pv, TESTr); OUT["variants"][v]["dev"] = metrics(pv, DEVr)
     json.dump({str(i): {c: round(pv(i, c), 6) for c in LEAVES} for i in IM}, open(f"{CAL}/{SET}_{v}.json", "w"))

@@ -162,11 +162,13 @@ OUT["Bool-V5"] = OUTB; print("Bool-V5 selected", SEL_B, BC[SEL_B][1], {k: round(
 OWp = f"{EVP}_owl_coco.jsonl"
 if os.path.exists(OWp):
     OW = {json.loads(l)["image_id"]: json.loads(l)["s"] for l in open(OWp)}; PREV = {c: float(np.mean([c in GOLD[i] for i in DEV])) for c in LEAVES}
-    ds = np.array([OW[i].get(c, 0.0) for i in DEV for c in LEAVES]); dd = [SYS.crc_decisions({c: P[i][c]})[c] for i in DEV for c in LEAVES]
+    ds = np.array([OW.get(i, {}).get(c, 0.0) for i in DEV for c in LEAVES]); dd = [SYS.crc_decisions({c: P[i][c]})[c] for i in DEV for c in LEAVES]
     edges = np.unique(np.quantile(ds, np.linspace(0, 1, 21))[1:-1]); cnt = np.zeros((len(edges) + 1, 3)) + 0.5
     for s_, d_ in zip(ds, dd): cnt[int(np.searchsorted(edges, s_, side="right")), {T: 0, F: 1, U: 2}[d_]] += 1
     PB = cnt / cnt.sum(1, keepdims=True)
-    def det_prior(i, c): pt, pf, pu = PB[int(np.searchsorted(edges, OW[i].get(c, 0.0), side="right"))]; return pt / (pt + pf)
+    json.dump({"edges": edges.tolist(), "P_T": (PB[:, 0] / (PB[:, 0] + PB[:, 1])).tolist(), "note": "P(leaf decision = T | OWLv2 score bin), V5 DEV, for detector-conditioned acquisition"},
+              open(os.path.dirname(CALP) + f"/{os.path.basename(CALP)}_detprior.json", "w"))
+    def det_prior(i, c): pt, pf, pu = PB[int(np.searchsorted(edges, OW.get(i, {}).get(c, 0.0), side="right"))]; return pt / (pt + pf)
     def acquire(f, full, strat, prior):
         L = leaves_of(f); g = _miss_leaf(f); acq = {}; n = 0; st = lambda: {c: acq.get(c, U) for c in L}; v = eval3(f, st(), "exact")
         while v == U and len(acq) < len(L):
