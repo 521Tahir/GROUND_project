@@ -74,8 +74,8 @@ def all_bounds(qs, formula_of, kind, L=1.0, twolevel=False):
 # ---------------- decisions ----------------
 def three(b_, a, b): return "YES" if b_[0] > a else "NO" if b_[1] <= b else "UNKNOWN"
 def acc3(pred, qs): return float(np.mean([a == q["gold3"] for a, q in zip(pred, qs)]))
-AG = sorted(set([round(x, 4) for x in np.quantile([x for _ in [0] for x in np.linspace(0.3, 0.99, 36)], np.linspace(0, 1, 36))] + [0.5, 0.9, 0.95, 0.98, 0.99]))
-BG = sorted(set([round(x, 4) for x in np.linspace(0.01, 0.6, 40)] + [0.02, 0.05, 0.1]))
+AG = sorted(set([round(x, 4) for x in np.linspace(0.05, 0.99, 48)] + [0.5, 0.9, 0.95, 0.98, 0.99]))   # a from 0.05: the question distribution over-represents present members (prior shift), so the DEV-optimal a can be well below 1/2
+BG = sorted(set([round(x, 4) for x in np.linspace(0.005, 0.6, 60)] + [0.02, 0.05, 0.1]))
 def select_three(Bd):
     best = None
     for a in AG:
