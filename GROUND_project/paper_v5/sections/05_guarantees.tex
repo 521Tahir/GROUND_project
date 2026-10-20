@@ -1,2 +1,58 @@
 \section{Guarantees}\label{sec:guarantees}
-% TODO-WRITE
+We state what the system guarantees and prove each statement. The statements of the previous version, exactness of the two-call evaluation, answer-preserving acquisition for every policy, exact compilation, renaming invariance, incremental-equals-full recompilation, certificate soundness and closure locality, carry over unchanged because the compiler, the exact evaluator, the certificate producer and the verifier are unchanged; we restate the two that later results rely on and prove the statements that are new to the decision family and the certified tier. Throughout, $f$ is a formula over variables $x_c$ (one per leaf) and $x_m$ (one per external name).
+
+\begin{theorem}[Exactness; previous version]\label{thm:exact}
+For every formula $f$ and three-valued decision store $\delta$, Algorithm~\ref{alg:exact} returns the supervaluation value $\mathrm{val}(f,\delta)$, or \ERR{} if a satisfiability call exceeds its budget; it never returns \UNK{} in place of a determinate value.
+\end{theorem}
+
+\begin{theorem}[Exact early stopping; previous version]\label{thm:acq}
+For every acquisition policy, querying leaves one at a time and stopping when $\mathrm{val}(f,\delta)$ is determinate returns the value under full evidence.
+\end{theorem}
+
+\begin{proposition}[Reduction to supervaluation]\label{prop:reduce}
+Let every leaf probability be certain, $p_c\in\{0,1\}$, let $\delta$ be the corresponding decision store (external names \UNK), and let $A$ be any of the product, Gödel, Frank or two-level aggregations. Then $\underline v_A(f)=1$ iff $\mathrm{val}(f,\delta)=\mathrm{T}$, $\overline v_A(f)=0$ iff $\mathrm{val}(f,\delta)=\mathrm{F}$, and otherwise $\underline v_A(f)=0$ and $\overline v_A(f)=1$. Consequently the three-state decision with any $0\le b\le a<1$ equals the supervaluation answer, and the forced decision with any $t\in(0,1)$ equals the forced supervaluation answer with \UNK{} resolved by the sign of $(\underline v+\overline v)/2-t$.
+\end{proposition}
+\begin{proof}
+Under an assignment $\sigma$ of the external names every variable has value $0$ or $1$. Each aggregation restricted to $\{0,1\}$ is the Boolean connective: $\prod$, $\min$ and every Frank t-norm agree with conjunction on $\{0,1\}^n$, their De Morgan duals agree with disjunction, and $1-x$ is negation; Shannon expansion on a variable with $p_c\in\{0,1\}$ selects the branch of its value. Hence $v_A(f;\sigma)=f(\delta\cup\sigma)\in\{0,1\}$ for every $\sigma$, and the minimum and maximum over $\sigma$ are $1$ exactly when every completion satisfies $f$ and $0$ exactly when none does, which is Definition~\ref{def:superval}.
+\end{proof}
+
+\begin{proposition}[Special cases]\label{prop:special}
+(i) With product aggregation and $a=b=t$, the three-state rule is the weighted-model-counting rule over the same leaf probabilities with external names free. (ii) With Gödel aggregation on a flat object concept, the lower value is $\max_{c\in L(Q)} p_c$ and the three-state rule with $a=\tau$ is the crisp rule of the first version. (iii) The band rule is the member in which $p_c$ is replaced by $1$, $0$ or left free according to the band and any aggregation is applied.
+\end{proposition}
+\begin{proof}
+(i) Under independence the value of $f$ with Shannon expansion on repeated variables is $P(f)$ \citep{chavira2008wmc}, and the minimum and maximum over external assignments are the bounds the WMC rule thresholds. (ii) The compiled formula of a flat concept is a disjunction of distinct leaves (and possibly an external name, which the minimum sets to $0$), whose Gödel value is the maximum. (iii) is Proposition~\ref{prop:reduce} applied to the banded store.
+\end{proof}
+
+\begin{proposition}[Partial concepts are never \NO]\label{prop:partial}
+If $Q$ is a partial object concept, then $\overline v_A(f_{\mathrm{has}(Q)})=1$ for every aggregation and every $p$, so no member of the family answers \NO{} to $\mathrm{has}(Q)$.
+\end{proposition}
+\begin{proof}
+$f_{\mathrm{has}(Q)}$ is a disjunction containing an external name; the assignment that sets it to $1$ gives the disjunction value $1$ under every aggregation ($A_\vee(1,\dots)=1$ for product, Gödel and every Frank dual, and for $\max$).
+\end{proof}
+
+\begin{proposition}[Monotonicity in evidence]\label{prop:mono}
+If $f$ is unate in $x_c$, then $\underline v_A(f)$ and $\overline v_A(f)$ are non-decreasing in $p_c$ when $x_c$ occurs positively and non-increasing when it occurs negatively, for product, Gödel, two-level and Frank aggregations.
+\end{proposition}
+\begin{proof}
+Each connective is non-decreasing in each operand (t-norms and t-conorms are monotone; $\prod$, $\min$, $\max$ and $1-\prod(1-x)$ are monotone), negation reverses order, and Shannon expansion is a convex combination with weights $p_c,1-p_c$ of two values that, for a unate variable, are ordered in the direction of its polarity. Minima and maxima of monotone functions are monotone.
+\end{proof}
+
+\begin{theorem}[Certified-answer risk bound]\label{thm:bound}
+Let the per-leaf thresholds be chosen by conformal risk control at level $\alpha$ on calibration leaf instances, and let a test image's leaf instances be exchangeable with them. If the exact supervaluation value of $f$ under the resulting decisions is determinate, then the probability that it differs from the value under the oracle decisions is at most $\sum_{c\in\mathrm{leaves}(f)}\alpha=|\mathrm{leaves}(f)|\cdot\alpha$.
+\end{theorem}
+\begin{proof}
+If the determinate value under decisions $\delta$ differs from the value under the oracle store $\delta^\ast$, then $\delta^\ast$ is not a completion of $\delta$ (otherwise, by Lemma~\ref{lem:mono}, the value under $\delta^\ast$ would equal the determinate value under $\delta$), so some determinate decision in $\delta$ on a leaf of $f$ is false. Conformal risk control bounds the probability of a false determinate decision on each leaf by $\alpha$ under exchangeability \citep{angelopoulos2024crc}; a union bound over the leaves of $f$ gives the claim. The bound uses the formula's leaves, not the data-dependent witness, because a union bound over a randomly selected witness is not valid in general.
+\end{proof}
+
+\begin{lemma}[Information monotonicity; previous version]\label{lem:mono}
+If $\delta'$ refines $\delta$ and $\mathrm{val}(f,\delta)$ is determinate, then $\mathrm{val}(f,\delta')=\mathrm{val}(f,\delta)$.
+\end{lemma}
+
+\begin{proposition}[Definitional \UNK{} is final]\label{prop:deffinal}
+If an \UNK{} answer is labelled definitional, then no acquisition of leaf evidence whose crisp decisions at $1/2$ remain unchanged can make the answer determinate; if it is labelled perceptual, there is a completion of the undetermined leaves under which the exact value is determinate.
+\end{proposition}
+\begin{proof}
+The label is \UNK{} under crisp decisions of every leaf; the only undetermined variables are then the external names, which no evidence can determine (they are always free), so every refinement of the leaf decisions that preserves the crisp values leaves the value \UNK. If the label is perceptual, the value under crisp decisions is determinate, and that crisp assignment is a completion of the current undetermined leaves.
+\end{proof}
+
+\paragraph{What is and is not guaranteed.} Theorem~\ref{thm:exact} and Proposition~\ref{prop:reduce} are unconditional. Theorem~\ref{thm:bound} is conditional on exchangeability and on the calibration data; it bounds the risk of certified answers only, and certified answers are a subset of the system's answers (their share is reported). The deployed decision carries no distribution-free accuracy guarantee: its thresholds are operating points selected on development data, and we evaluate them on held-out test data. Every answer is checkable by recomputation from the stored scores, the calibrator and the formula; certified answers are additionally checkable by an independent verifier that re-derives the formula from the raw definitions and decides entailment with a different solver.
