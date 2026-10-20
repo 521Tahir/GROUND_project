@@ -32,13 +32,11 @@ calibrated probabilities through one member of a stated **decision family**, eve
 the evidence is certain: crisp(τ) [one leaf threshold], band(τlo, τhi) [V3], probability aggregation with product (= weighted model counting),
 Gödel min/max (comonotone leaves), Frank t-norm (L ∈ {0.01, 0.1, 3, 10, 100}) or two-level (max within a compiled concept, product
 across) with thresholds (a, b) [three-state] or t [forced], and hybrids (band-determinate answers kept, the rest decided by product /
-Gödel / Frank-3). **The deployed member and its operating point are selected on DEV**: among the members whose DEV accuracy (three-state on PartialMix-V5,
-forced on Bool-V5) is within 0.3 points of the best, the earliest in `family_order` (crisp, band, product, Gödel, two-level, Frank, hybrids)
-is deployed, a one-standard-error-style rule that prefers the simpler member when DEV cannot separate them (added after the V2 post-hoc
-re-run showed a Frank member chosen over product by 0.0 DEV points losing 0.9 TEST points to it). The non-selected members are reported as own variants with
-their own DEV operating points. Rationale (post-hoc study on V3 data, `results/v5_rule_study*.json`): no single member dominates both
-benchmarks, the threshold that maximises DEV accuracy lies well below 1/2 (prior shift between the pooled leaf base rate and the question
-distribution), and the family contains every rule of the V1–V3 reports and the WMC variant.
+Gödel / Frank-3). **The deployed member is selected by 5-fold cross-validation over DEV images**: every member's operating point is fit on four folds and
+scored on the held-out fold (three-state accuracy on PartialMix-V5, forced accuracy on Bool-V5); the member with the best pooled held-out
+accuracy is deployed (ties within 0.1 point go to the earliest in `family_order`: crisp, band, product, Gödel, two-level, Frank, hybrids), and
+its operating point is then re-fit on all of DEV. Rationale: on the inspected V3 split with the upgraded evidence, six members tied exactly on
+single-split DEV accuracy while their TEST accuracies spanned 1.3 points; cross-validation is the DEV-only remedy. Nothing is selected on TEST.
 Certified tier: per-leaf conformal risk control thresholds at α = 0.05 (Mondrian, pooled fallback) on V5 DEV leaf instances; an answer is
 **certified** when the exact value under those decisions is determinate and equals the deployed answer, and it then carries the V3 logical
 certificate with per-leaf thresholds and the bound |leaves(f)|·α (valid under exchangeability). α changes no answer. UNKNOWN answers are
