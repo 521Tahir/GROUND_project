@@ -1,0 +1,286 @@
+{
+ "note": "post-hoc on inspected V3 TEST; operating points on V3 DEV only",
+ "v3_band_pm": [
+  0.3244,
+  0.5
+ ],
+ "v3_rule_bool": [
+  0.1114,
+  0.5,
+  "YES"
+ ],
+ "A4h": {
+  "PartialMix": {
+   "band": {
+    "op": [
+     0.3244,
+     0.5
+    ],
+    "acc3": 94.45666520017598,
+    "yes_precision": 98.47715736040608,
+    "yes_recall": 86.47845468053492,
+    "no_precision": 98.21656050955414,
+    "justified_no_recall": 96.375,
+    "unknown_precision": 88.51727982162765,
+    "unknown_recall": 99.25,
+    "unjustified_no_pct": 0.6159260888693356,
+    "unknown_freq": 39.46326440827101,
+    "coverage": 60.53673559172899,
+    "selective_acc": 98.32848837209302,
+    "macro_f1": 94.31752475116205
+   },
+   "crisp": {
+    "op": [
+     0.182
+    ],
+    "acc3": 96.61240651121865,
+    "yes_precision": 97.07692307692307,
+    "yes_recall": 93.7592867756315,
+    "no_precision": 97.02970297029702,
+    "justified_no_recall": 98.0,
+    "unknown_precision": 95.8282208588957,
+    "unknown_recall": 97.625,
+    "unjustified_no_pct": 1.0558732952045755,
+    "unknown_freq": 35.85569731632204,
+    "coverage": 64.14430268367796,
+    "selective_acc": 97.05075445816188,
+    "macro_f1": 96.53999029421783
+   },
+   "wmc": {
+    "op": [
+     0.5,
+     0.4
+    ],
+    "acc3": 95.11658600967884,
+    "yes_precision": 98.34983498349835,
+    "yes_recall": 88.55869242199108,
+    "no_precision": 98.46938775510205,
+    "justified_no_recall": 96.5,
+    "unknown_precision": 89.920724801812,
+    "unknown_recall": 99.25,
+    "unjustified_no_pct": 0.5279366476022878,
+    "unknown_freq": 38.84733831940167,
+    "coverage": 61.15266168059833,
+    "selective_acc": 98.41726618705036,
+    "macro_f1": 95.00929204971885
+   },
+   "credal": {
+    "op": [
+     0.5,
+     0.5
+    ],
+    "acc3": 95.51253849538055,
+    "yes_precision": 98.5172981878089,
+    "yes_recall": 88.8558692421991,
+    "no_precision": 97.74153074027603,
+    "justified_no_recall": 97.375,
+    "unknown_precision": 91.36939010356731,
+    "unknown_recall": 99.25,
+    "unjustified_no_pct": 0.7919049714034315,
+    "unknown_freq": 38.231412230532335,
+    "coverage": 61.768587769467665,
+    "selective_acc": 98.07692307692307,
+    "macro_f1": 95.38073852992784
+   },
+   "twotier": {
+    "op": {
+     "alpha": 0.02,
+     "a_b": [
+      0.5,
+      0.05
+     ]
+    },
+    "certified_share": 62.95644522657281,
+    "certified_acc": 96.50593990216632,
+    "acc3": 95.38055433347998,
+    "yes_precision": 95.82043343653251,
+    "yes_recall": 91.97622585438336,
+    "no_precision": 96.99624530663328,
+    "justified_no_recall": 96.875,
+    "unknown_precision": 93.47826086956522,
+    "unknown_recall": 96.75,
+    "unjustified_no_pct": 1.0558732952045755,
+    "unknown_freq": 36.42762868455785,
+    "coverage": 63.57237131544215,
+    "selective_acc": 96.47058823529412,
+    "macro_f1": 95.29352130176851
+   }
+  },
+  "Bool-V3": {
+   "band": {
+    "op": [
+     0.1114,
+     0.5,
+     "YES"
+    ],
+    "acc": 90.33166458072591
+   },
+   "crisp": {
+    "op": [
+     0.1114,
+     "YES"
+    ],
+    "acc": 86.76470588235294
+   },
+   "wmc": {
+    "op": [
+     0.24999999999999994
+    ],
+    "acc": 91.58322903629536
+   },
+   "credal": {
+    "op": [
+     0.29
+    ],
+    "acc": 91.17647058823529
+   },
+   "twotier": {
+    "op": {
+     "alpha": 0.02,
+     "t": 0.29
+    },
+    "certified_share": 88.82978723404256,
+    "certified_acc": 91.3349771046143,
+    "acc": 89.67459324155193
+   }
+  },
+  "seconds": 289.8624835014343
+ },
+ "A4v": {
+  "PartialMix": {
+   "band": {
+    "op": [
+     0.3772,
+     0.5
+    ],
+    "acc3": 94.94060712714474,
+    "yes_precision": 98.48993288590604,
+    "yes_recall": 87.22139673105498,
+    "no_precision": 98.10366624525916,
+    "justified_no_recall": 97.0,
+    "unknown_precision": 89.72911963882618,
+    "unknown_recall": 99.375,
+    "unjustified_no_pct": 0.6599208095028597,
+    "unknown_freq": 38.97932248130224,
+    "coverage": 61.02067751869776,
+    "selective_acc": 98.26964671953857,
+    "macro_f1": 94.78951723679825
+   },
+   "crisp": {
+    "op": [
+     0.191
+    ],
+    "acc3": 96.52441706995161,
+    "yes_precision": 97.07241910631741,
+    "yes_recall": 93.61069836552748,
+    "no_precision": 97.02970297029702,
+    "justified_no_recall": 98.0,
+    "unknown_precision": 95.58823529411765,
+    "unknown_recall": 97.5,
+    "unjustified_no_pct": 1.0558732952045755,
+    "unknown_freq": 35.899692036955564,
+    "coverage": 64.10030796304443,
+    "selective_acc": 97.0487302676733,
+    "macro_f1": 96.45240914454307
+   },
+   "wmc": {
+    "op": [
+     0.5,
+     0.5
+    ],
+    "acc3": 95.82050153981521,
+    "yes_precision": 98.05194805194806,
+    "yes_recall": 89.74739970282319,
+    "no_precision": 98.11557788944724,
+    "justified_no_recall": 97.625,
+    "unknown_precision": 92.10220673635308,
+    "unknown_recall": 99.125,
+    "unjustified_no_pct": 0.6599208095028597,
+    "unknown_freq": 37.87945446546414,
+    "coverage": 62.12054553453586,
+    "selective_acc": 98.08781869688386,
+    "macro_f1": 95.6901269828089
+   },
+   "credal": {
+    "op": [
+     0.5,
+     0.5
+    ],
+    "acc3": 95.68851737791465,
+    "yes_precision": 98.20554649265905,
+    "yes_recall": 89.45022288261517,
+    "no_precision": 98.2367758186398,
+    "justified_no_recall": 97.5,
+    "unknown_precision": 91.57043879907621,
+    "unknown_recall": 99.125,
+    "unjustified_no_pct": 0.6159260888693356,
+    "unknown_freq": 38.09942806863177,
+    "coverage": 61.90057193136823,
+    "selective_acc": 98.22316986496091,
+    "macro_f1": 95.56290655922955
+   },
+   "twotier": {
+    "op": {
+     "alpha": 0.01,
+     "a_b": [
+      0.5,
+      0.2
+     ]
+    },
+    "certified_share": 57.0611526616806,
+    "certified_acc": 98.53508095605243,
+    "acc3": 95.55653321601409,
+    "yes_precision": 97.90660225442835,
+    "yes_recall": 90.34175334323923,
+    "no_precision": 98.47522236340534,
+    "justified_no_recall": 96.875,
+    "unknown_precision": 91.21387283236994,
+    "unknown_recall": 98.625,
+    "unjustified_no_pct": 0.5279366476022878,
+    "unknown_freq": 38.05543334799824,
+    "coverage": 61.94456665200176,
+    "selective_acc": 98.22443181818183,
+    "macro_f1": 95.47183702987864
+   }
+  },
+  "Bool-V3": {
+   "band": {
+    "op": [
+     0.191,
+     0.5,
+     "YES"
+    ],
+    "acc": 90.9261576971214
+   },
+   "crisp": {
+    "op": [
+     0.191,
+     "YES"
+    ],
+    "acc": 89.17396745932416
+   },
+   "wmc": {
+    "op": [
+     0.18
+    ],
+    "acc": 90.95744680851064
+   },
+   "credal": {
+    "op": [
+     0.3
+    ],
+    "acc": 91.14518147684606
+   },
+   "twotier": {
+    "op": {
+     "alpha": 0.02,
+     "t": 0.3
+    },
+    "certified_share": 88.82978723404256,
+    "certified_acc": 91.3349771046143,
+    "acc": 89.4555694618273
+   }
+  },
+  "seconds": 293.62644267082214
+ }
+}

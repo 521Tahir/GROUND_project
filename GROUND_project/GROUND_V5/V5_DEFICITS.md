@@ -49,3 +49,12 @@ Fixing it is a separate project and is not attempted here.
   anything on it.
 - Baselines are not weakened and evaluation code is not changed to favour GROUND (CLAUDE.md R3). Harness changes are logged.
 - Where a deficit survives the fixes above it is reported as a loss (R4).
+
+## F. Finding from the post-hoc rule study (2026-10-20, `results/v5_rule_study.json`)
+The crisp rule that beats the band on PartialMix selects a leaf threshold of 0.18–0.19 on DEV, not 0.5. The question distribution of
+PartialMix (≤ 2 questions per gold state per image) over-represents concepts whose members are present relative to the pooled leaf base
+rate on which the calibrator is fitted (about 2.6% positives), so the DEV-optimal decision threshold on a calibrated probability lies well
+below 1/2 (a prior shift between calibration and question distributions). Probabilistic rules whose threshold grid starts at 0.5 cannot
+reach that operating point; the V5 rule therefore selects its thresholds on DEV over a grid from 0.05. A second effect is dependence:
+noisy-OR over a concept's leaves accumulates small false-positive probabilities (the V3 report measured a variance ratio of 1.39), which
+max-aggregation does not; the V5 aggregation family (product / Gödel / Frank / two-level) covers both.
