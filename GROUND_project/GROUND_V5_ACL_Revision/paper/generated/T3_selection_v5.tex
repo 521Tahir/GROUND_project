@@ -1,7 +1,34 @@
-\begin{tabular}{l}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrl}
 \toprule
-\TBD \\
+Benchmark & Member & CV acc. & Operating point (full DEV) \\
 \midrule
-\TBD \\
+PartialMix-V5 & hybrid\_product (deployed) & 97.67 & band (0.389, 0.60); product; $a=0.3$, $b=0.02$ \\
+PartialMix-V5 & hybrid\_godel & 97.42 & band (0.389, 0.60); godel; $a=0.3$, $b=0.02$ \\
+PartialMix-V5 & hybrid\_frank:3 & 97.42 & band (0.389, 0.60); frank $L=3$; $a=0.3$, $b=0.02$ \\
+PartialMix-V5 & product & 97.83 & product; $a=0.4$, $b=0.4$ \\
+PartialMix-V5 & frank:10 & 97.83 & frank $L=10$; $a=0.4$, $b=0.4$ \\
+PartialMix-V5 & frank:100 & 97.83 & frank $L=100$; $a=0.4$, $b=0.4$ \\
+PartialMix-V5 & frank:3 & 97.83 & frank $L=3$; $a=0.4$, $b=0.4$ \\
+PartialMix-V5 & twolevel & 97.83 & twolevel; $a=0.3$, $b=0.3$ \\
+PartialMix-V5 & frank:0.01 & 97.75 & frank $L=0.01$; $a=0.35$, $b=0.35$ \\
+PartialMix-V5 & frank:0.1 & 97.75 & frank $L=0.1$; $a=0.35$, $b=0.35$ \\
+PartialMix-V5 & godel & 97.42 & godel; $a=0.35$, $b=0.35$ \\
+PartialMix-V5 & crisp & 97.50 & $\tau=0.389$ \\
+PartialMix-V5 & band & 96.75 & band (0.389, 0.60) \\
+Bool-V5 & frank:10 (deployed) & 93.23 & frank $L=10$; $t=0.25$ \\
+Bool-V5 & frank:3 & 92.74 & frank $L=3$; $t=0.25$ \\
+Bool-V5 & product & 92.82 & product; $t=0.25$ \\
+Bool-V5 & twolevel & 93.06 & twolevel; $t=0.25$ \\
+Bool-V5 & frank:0.1 & 93.06 & frank $L=0.1$; $t=0.35$ \\
+Bool-V5 & hybrid\_godel & 92.74 & band (0.192, 0.50); godel; $t=0.3$ \\
+Bool-V5 & godel & 93.15 & godel; $t=0.25$ \\
+Bool-V5 & frank:0.01 & 92.82 & frank $L=0.01$; $t=0.3$ \\
+Bool-V5 & frank:100 & 92.42 & frank $L=100$; $t=0.25$ \\
+Bool-V5 & hybrid\_product & 92.58 & band (0.192, 0.50); product; $t=0.25$ \\
+Bool-V5 & hybrid\_frank:3 & 92.50 & band (0.192, 0.50); frank $L=3$; $t=0.25$ \\
+Bool-V5 & band & 92.66 & band (0.192, 0.50); U$\to$YES \\
+Bool-V5 & crisp & 91.94 & $\tau=0.192$; U$\to$YES \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
