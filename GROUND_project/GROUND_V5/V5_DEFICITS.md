@@ -58,3 +58,9 @@ below 1/2 (a prior shift between calibration and question distributions). Probab
 reach that operating point; the V5 rule therefore selects its thresholds on DEV over a grid from 0.05. A second effect is dependence:
 noisy-OR over a concept's leaves accumulates small false-positive probabilities (the V3 report measured a variance ratio of 1.39), which
 max-aggregation does not; the V5 aggregation family (product / Gödel / Frank / two-level) covers both.
+
+## Resolution status (2026-10-23, after the Stage-B confirmatory run)
+1. Band decision / conflated UNKNOWN kinds → resolved by the decision family and the UNKNOWN label: PartialMix-V5 97.75 (non-inferior to WMC and crisp, Holm ≤ 0.0032), Bool-V5 94.38 (ties WMC; crisp 2.2 points behind). Post-hoc on the V3 splits: 97.23 / 92.46 (previously 94.5 / 90.3). Own Frank variants remain 0.04–0.3 points ahead within the intervals (reported).
+2. Acquisition → resolved: detector-conditioned information gain 8.47 queries vs 11.50 (information gain) and 12.25 (proof-guided) on Bool-V5, answers preserved.
+3. Cost → partly: MLLM-only batched configuration ≈ B1-c cached (W1) and cheaper on W2–W4; the two-source configuration pays the detector pass and stays slower (reported as a trade-off).
+4. Exactness (HV5-4) → not supported: exact and Kleene differ on 0.49 % of T11–T12 questions; reported as a negative result.
