@@ -52,3 +52,6 @@ Status values: TODO / RUNNING / DONE / BLOCKED (with reason).
 | T21 | H | NAACL submission build | `paper/FINAL_GROUND_V2_NAACL_SUBMISSION.pdf` | T20 | 8 pages + Limitations, anonymous | DONE (FINAL_GROUND_V2_NAACL_SUBMISSION.pdf) |
 | T22 | I | Two reviews and a meta-review | `reviews/NAACL_REVIEWER_{1,2}.md`, `reviews/NAACL_META_REVIEW.md` | T20, T21 | Independent agent runs | DONE (2 reviews + response + meta-review) |
 | T23 | A | Weakness tracker and final report | `analysis/REVIEWER_WEAKNESS_V2.md`, `V2_FINAL_REPORT.md` | all | One status per M-issue | DONE |
+| T24 | H | V5 paper: post-hoc sections 09 (analysis) and 10 (what did not improve) | `paper_v5/sections/09_analysis.tex`, `paper_v5/sections/10_no_improvement.tex`, `GROUND_V5/evaluation/v5_tables.py` (T14_ahead, split T7, Ahead/Ev*Pct macros) | GROUND_V5/results/v5_{confirmatory_v3,posthoc_v2,posthoc_hist,acquisition_study,evidence_*,rule_study*}.json | Build: no undefined/TBD macro, no typed number, no overfull box from 09/10 (checker 2026-10-20); confirmatory paragraph left as TODO-CONFIRMATORY | DONE (post-hoc part; confirmatory pending run) |
+
+| 2026-10-23 | Fable (main session) | ACL revision formal audit: stress suite, certificate audit, decision-family audit under GROUND_V5_ACL_Revision/tests (125 pass, 7 xfail documenting BUG-1 malformed-input KeyError) | done |

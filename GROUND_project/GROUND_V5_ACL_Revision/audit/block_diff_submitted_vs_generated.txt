@@ -1,0 +1,260 @@
+blocks 7
+
+### DIFF GROUND_V3/paper/full/sections/f07_results.tex (tex lines 4335-4382) src 68 vs tex 46 lines
+    -\section{Results on the New Confirmatory Benchmarks}\label{sec:fresults}
+    -We organise the results by research question. Statements about the pre-registered hypotheses name the hypothesis; every analysis added after the confirmatory run is marked $\dagger$ and is exploratory. Results on the earlier benchmarks are in \cref{sec:prior}
+    +\subsection{Prompt Templates and Reproducibility}\label{app:prompts}
+    +\paragraph{Visual and in-context prompts.}
+    +All prompts were fixed before model outputs were collected for the
+    +corresponding benchmark. A leaf query asks
+    +\texttt{Is there a/an <class> in the image? Answer yes or no.}
+    +B0 asks whether the image shows the queried concept without
+    +providing its definition. B1 supplies the concept's definition
+    +and those of referenced concepts, using the template
+    +\texttt{In this task, an image shows a "<S>" if and only if it <condition>.}
+    +B1-c instead renders the expanded condition over visual leaves.
+    -\subsection{RQ1: Is the decision exact, and does exactness matter?}\label{sec:res-exact}
+    -\begin{table*}[!t]\centering\small\TT{exact_compat}
+    -\caption{Re-evaluation of every historical and first-confirmatory question with the exact evaluator. ``Reference'' is brute-force enumeration or Z3; ``V2 cap'' is the 16-leaf enumeration cap of the previous evaluator.}\label{tab:compat}\end{table*}
+    -We re-evaluated all \exN{} questions of the historical and first confirmatory benchmarks with \cref{alg:exact} (\cref{tab:compat}). The exact evaluator agrees with an independent reference on every question and changes \exChanged{} of the previous evaluator's
+    +\paragraph{Three-state prompts.}
+    +For PartialMix, an open category is described as including the
+    +listed product types \emph{and other unlisted kinds}; a closed
+    +category consists \emph{exactly} of its listed types. Binary
+    +baselines end with \texttt{Answer yes or no.} The three-state
+    +prompt requests YES, NO, or UNKNOWN and explains that UNKNOWN
+    +applies when the definitions and image do not determine an answer.
+    +Responses are scored using the logits of the permitted first tokens.
+    -\subsection{RQ2: Can a system say UNKNOWN for the right reason?}\label{sec:res-partial}
+    -\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{partialmix}}
+    -\caption{PartialMix TEST (\pmN{} questions; gold YES/NO/UNKNOWN). YES, NO, UNK.: recall per gold state. Unj.\ NO: NO answers whose gold is YES or UNKNOWN, as \% of questions. Ours: \ontovvv{} on the same questions. $\Delta$: difference in three-state accuracy
+    -\begin{figure*}[!t]\centering\includegraphics[width=0.92\textwidth]{fig_v3_partialmix.pdf}
+    -\caption{PartialMix TEST: recall per gold state for \ontovvv{} and the pre-registered in-context variants. Each in-context variant does well on at most two of the three states.}\label{fig:pm}\end{figure*}
+    -PartialMix asks the question that motivates this work: when definitions are incomplete, does a system know when the evidence cannot decide? \Cref{tab:pm,fig:pm} show that \ontovvv{} does. It reaches \pmVthreeAcc\% three-state accuracy and a macro-F1 of \pmVth
+    +\paragraph{Translation and reasoning-only controls.}
+    +B2 receives the B1 rules and full 80-class vocabulary and must
+    +produce a Boolean formula using only vocabulary items, conjunction,
+    +disjunction, negation, and parentheses. Its chain-of-thought
+    +variant expands references, applies additions and removals,
+    +checks its translation, and concludes with \texttt{ANSWER: <formula>}.
+    +Exact SAT equivalence evaluates formula correctness.
+    +Reasoning-only baselines receive no image. They instead receive
+    +V3's banded leaf decisions as lists of present, uncertain, and
+    +absent classes, together with the relevant definitions and question.
+    +The 32B reasoning chain-of-thought control requests an exact
+    +final-answer line under a 512-token budget; PartialMix additionally
+    +permits UNKNOWN. Unparseable outputs count as incorrect
+    +(\rsCotPmBudget{} and \rsCotBvBudget{} outputs reach the budget
+    +on PartialMix and Bool-V3, respectively). The direct multimodal
+    +chain-of-thought control sees the image and B1 definitions and
+    +is instructed to follow those definitions despite conflicting
+    +conventional meanings. Larger controls use fixed stratified
+    +TEST subsets.
+    -The same 7B MLLM, given the identical definitions in context, cannot make the distinction. Forced to answer yes or no (a), it gives an unjustified NO on \pmBinNo\% of questions: for example, it treats the absence of every listed member as absence of an open c
+    -
+    -\paragraph{Where the gap comes from ($\dagger$).} Four exploratory controls narrow down the cause. \emph{Concept-level flags do not suffice}: telling the model which concepts are incomplete, so that its NO becomes UNKNOWN only for partial concepts, reaches \p
+    -
+    -\paragraph{A benchmark where conversion is enough (post-review).} \Cref{tab:ropen} shows the open reading of the Retail taxonomy, in which every category contains unmapped product types, so gold is YES when a member is present and UNKNOWN otherwise, and NO is
+    -\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{retail_open}}
+    -\caption{Retail under the open reading (post-review): NO is never justified.}\label{tab:ropen}\end{table}
+    -
+    -\subsection{RQ3: Boolean definitions, translators and names}\label{sec:res-bool}
+    -\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{boolv3}}
+    -\caption{Bool-V3 TEST (\bvN{} questions; 56 concepts from templates unseen on DEV). HV3-3 (vs.\ B1-c): one-sided $p\le10^{-4}$, Holm $p\le\hvPThree$. Other rows are descriptive. Ours: \ontovvv{} on the same questions (subsets are fixed and stratified); $\Delt
+    -On Boolean definitions from held-out templates (\cref{tab:bool}), \ontovvv{} reaches \bvVthreeAcc\%. In-context answering trails by \bvBonecD{} points with the reasoner's compiled definition in the prompt (B1-c, \bvBonecAcc\%; HV3-3), by \bvBoneD{} with the r
+    -
+    -\paragraph{Translating definitions into formulas.} The strongest language baseline is the 32B chain-of-thought translator (B2), which is also our pipeline's natural-language mode. With \ontovvv{}'s band and evaluator, so that only the formula differs, it reac
+    -\begin{figure*}[!t]\centering\includegraphics[width=0.9\textwidth]{fig_v3_templates.pdf}
+    -\caption{Bool-V3 TEST accuracy by held-out template ($\dagger$ breakdown). Labels give the number of concepts for which the B2 translator's formula is exactly equivalent to the reference.}\label{fig:templates}\end{figure*}
+    -
+    -\paragraph{Controlled versus independently tuned comparisons (post-review).} Earlier comparisons with translators mixed two effects: the formula and the operating point used to answer it. \Cref{tab:cm} separates them on the first confirmatory benchmarks. Exac
+    -\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TT{compiler_matched}}\caption{Translators on the first confirmatory TEST sets (post-review): exact formula correctness, accuracy with independently selected and with controlled operating points,
+    -
+    -\paragraph{Misleading names ($\dagger$).} The lexical failure mode that motivates the work can be tested directly. Renaming every Bool-V3 concept with a misleading real scene name leaves \ontovvv{}'s compiled formulas \mlVthreeSame{}, as \cref{prop:rename} re
+    -\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{misleading}}\caption{Bool-V3 TEST with nonce names and with misleading real names ($\dagger$). Formulas, images and gold labels are identical.}\label{tab:misl}\end{table}
+    -
+    -\subsection{RQ4: Is the gap about perception or reasoning?}\label{sec:res-reason}
+    -\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TT{reasoning_gap}}
+    -\caption{Same-question comparisons with language-model reasoners ($\dagger$). ``Our leaf decisions'': the model receives \ontovvv{}'s banded leaf decisions as text and no image, so its perception is identical to \ontovvv{}'s. For baselines with several absten
+    -\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_v3_reasoning_gap.pdf}
+    -\caption{Accuracy of language-model reasoners and of \ontovvv{} on the same questions ($\dagger$). PM: PartialMix; BV: Bool-V3.}\label{fig:reason}\end{figure}
+    -\Cref{tab:reason,fig:reason} collect the controls that hold perception fixed. When a language model receives exactly the visual information \ontovvv{} uses, as text, it still falls 12 to 38 points short. Chain-of-thought helps most: the 32B model with step-by
+    -
+    -\subsection{Where the remaining errors are}\label{sec:res-errors}
+    -\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{taxonomy_v3}}\caption{Error taxonomy on the new TEST sets ($\dagger$). Interpretation: wrong or missing formula. Evidence: a wrong determinate leaf decision. Undetermined: undetermined evidence 
+    -\begin{table*}[!t]\centering\small\resizebox{0.8\textwidth}{!}{\TT{error_taxonomy}}\caption{Error taxonomy on the first confirmatory TEST sets (post-review).}\label{tab:tax2}\end{table*}
+    -\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{ablation_v3}}\caption{Component ablations on the new TEST sets ($\dagger$; accuracy, \%). Every operating point is selected on DEV.}\label{tab:abl}\end{table}
+    -\Cref{tab:tax3,tab:tax2} classify every wrong answer. As \cref{cor:perceptual} requires, \ontovvv{} has no interpretation errors: on Bool-V3, \txBvEv{} errors come from a wrong determinate leaf decision and \txBvUnd{} from undetermined evidence resolved the w
+    -
+    -\Cref{tab:abl} varies one component at a time. Exact versus Kleene evaluation changes accuracy by at most a tenth of a point. The band helps on Bool-V3 and hurts on PartialMix. Removing the detector and the calibrator lowers Bool-V3 accuracy from \bvVthreeAcc
+    -
+    -\subsection{RQ5: How much evidence is needed?}\label{sec:res-acq}
+    -\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_v3_acquisition.pdf}
+    -\caption{Mean leaf queries per question until the exact answer is determined; every order returns the full-evidence answer on every question. Bool-V3 is confirmatory for proof-guided vs.\ prevalence order (HV3-1); information gain and the other benchmarks are
+    -\Cref{thm:acq} makes every acquisition order answer-preserving, so orders can be compared by cost alone (\cref{fig:acq}). On Bool-V3, querying every leaf of the formula takes \aqThreeExh{} queries per question. The prior-free proof-guided order needs \aqThree
+    -
+    -\subsection{RQ6: Are answers checkable, and do certificates survive change?}\label{sec:res-certs}
+    -\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{certificates_v3}}\caption{Certificates on the new TEST sets.}\label{tab:cert3}\end{table}
+    -\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{certificates}}\caption{Certificates on the historical and first confirmatory benchmarks, with closure binding; tampering detected over applicable cases.}\label{tab:cert2}\end{table*}
+    -All \cvN{} certificates on the new TEST sets and all \ceN{} on the earlier benchmarks verify (\cref{tab:cert3,tab:cert2}); the solver budget was never exhausted. Tampering is always detected. On the new TEST sets every flipped decision in a YES/NO witness (\t
+    -
+    -\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\TT{real_versions}}\caption{Real ontology change: transitions between official Google Product Taxonomy releases that change a groundable definition, replayed over the Retail images. ``New leaves/i
+    -\Cref{tab:rv} replays \rvVersions{} real taxonomy releases. \rvTransitions{} transitions change groundable definitions and alter \rvAnsChanged{} answers in total. Incremental recompilation equals full recompilation after each of them (\cref{prop:incr}), and n
+    -
+    -\subsection{RQ7: What does the full pipeline cost?}\label{sec:res-cost}
+    -\input{sections/f07b_cost}
+    +% Retain the complete original prompt transcript below for
+    +% source-level audit, but omit its duplicated wall of text
+    +% from the typeset paper.
+    +\iffalse
+    +All prompts were fixed before any output on the corresponding benchmark existed. Leaf evidence: \texttt{Is there a/an <class> in the image? Answer yes or no.} B0: \texttt{Does this image show a "<S>"? Answer yes or no.} B1 prefixes the definitions of $S$ and 
+    +\fi
+
+### DIFF GROUND_V3/paper/full/sections/fa_repro.tex (tex lines 4383-4463) src 8 vs tex 79 lines
+    -\section{Protocol, Changes and Reproducibility}\label{app:repro}
+    -\paragraph{Protocol history.} The new benchmarks were built and their gold labels verified before the confirmatory protocol was committed; the protocol, its five hypotheses and the analysis script were committed before any GPU job ran on the new images, and t
+    +\subsection{Protocol History and Reproducibility}\label{app:repro}
+    +The new benchmark definitions, oracle labels, and five
+    +hypothesis tests were frozen before the confirmatory model
+    +runs. The specified analysis was executed once after
+    +collecting outputs. Later weighted-model-counting,
+    +information-gain, larger-model, and matched-cache
+    +controls are explicitly labeled exploratory.
+    -\paragraph{Changes relative to the previous version.} The evaluator is exact (two SAT calls) instead of capped enumeration with a Kleene fallback; the verifier uses an independent Z3 back end, takes the deployed band as an input, recomputes the closure hash w
+    +Relative to V2, V3 replaces capped enumeration and its
+    +Kleene fallback with exact SAT evaluation. An independent
+    +Z3 verifier checks score-band consistency, ontology-closure
+    +hashes, and both completions in an UNKNOWN certificate.
+    +Proof-guided acquisition halts only when further compatible
+    +observations cannot change the answer. Formula correctness
+    +is also verified by exact SAT equivalence rather than sampled
+    +assignments; this correction reduced the earlier translator
+    +correctness counts without changing the reported answer
+    +accuracies.
+    -\paragraph{Operating points.} Bands and U-policies are selected on DEV from 25 quantiles (0.80--0.99) of the DEV leaf probabilities for $\tau_{lo}$ and $\tau_{hi}\in\{0.5,0.6,0.7,0.8,0.9,0.95,1-\tau_{lo}\}$; the deployed bands are $(\pmBandLo,\pmBandHi)$ on P
+    +The selected bands are $(\pmBandLo,\pmBandHi)$ on PartialMix
+    +and $(\bvLo,0.5)$ with U-policy \bvPol{} on Bool-V3.
+    +Stored outputs generate numerical macros and tables with
+    +byte-identity checks, and the experimental record contains
+    +commands, environments, logs, and content hashes.
+    +All \nTestsV{} independent property tests pass. Final anonymous
+    +publication of the release artifact remains a submission
+    +requirement, separate from these implementation checks.
+    +% \subsection{Independent Property-Test Validation}
+    +% \label{sec:exp-properties}
+    +% The implementation is tested against independently written references
+    +% for SAT exactness, unate evaluation, preservation under sequential
+    +% acquisition, compiler updates, certificate verification, and formula
+    +% equivalence. These tests establish implementation consistency within the
+    +% supported ontology fragment; they do not provide an end-to-end guarantee
+    +% of perceptual correctness.
+    -\paragraph{Reproducibility.} Every number in this report is generated from result files by scripts and inserted as a macro; an automated checker regenerates all macros and tables and requires byte-identical output. Every GPU job is recorded with its command, 
+    +% \begin{table*}\centering\small
+    +% \begin{tabular}{p{0.32\textwidth}p{0.25\textwidth}p{0.36\textwidth}}\toprule
+    +% Statement & Oracle & Test (randomised unless stated) \\ \midrule
+    +% \Cref{thm:exact} (exactness) & brute-force enumeration; Z3 & 1{,}500 random formulas with missing operands; 120 non-unate formulas with 17--40 undetermined variables; 17-tautology counterexample; contradictions with repeated variables; double negation; nest
+    +% \Cref{lem:kleene-unate} & exact value & unate shortcut equals exact on random unate formulas \\
+    +% \Cref{thm:acq}, \cref{lem:choice} & full-evidence value & 400 random formulas $\times$ three policies; existence of a differing variable whenever the value is $U$ \\
+    +% \Cref{prop:compile,prop:incr,prop:partial} & raw re-derivation & edits introducing new dependencies; cyclic and unsupported definitions rejected; missing operands; sequential vs.\ exhaustive evaluation beyond 16 leaves \\
+    +% \Cref{thm:cert,prop:closure} & Z3 verifier & valid certificates for every answer type; tampered decision, score, threshold, completion, witness; edits inside vs.\ outside the closure; changed leaf set; flipped answer; malformed certificates; stale certifica
+    +% Exact formula equivalence (harness) & truth tables & 300 random formula pairs; 30-variable pair differing on one assignment \\ \bottomrule
+    +% \end{tabular}
+    +% \caption{Property tests (\nTestsV{}, all passing). Each test compares an implementation against an oracle that shares no code with it.}\label{tab:tests}\end{table*}
+    +% %%% end
+    +% %%% begin GROUND_V3/paper/full/sections/f05_data.tex
+    +\subsection{New Confirmatory Results: PartialMix and Bool-V3}\label{sec:fresults}
+    +We now address the principal V3 research questions. Each
+    +preregistered comparison is distinguished from subsequent
+    +diagnostics ($\dagger$), which help explain performance but
+    +do not enlarge the original hypothesis family. Earlier
+    +inspected evidence appears in \cref{v2:sec:confirm,sec:prior}.
+    +\subsubsection{RQ1: Is the decision exact, and does exactness matter?}\label{sec:res-exact}
+    +The V3 evaluator agrees with independent brute-force or Z3
+    +references on every historical and first-confirmatory question
+    +and produces the same answers as V2 on these inputs
+    +(\cref{tab:compat}). Although the previous enumeration cap
+    +could have caused incorrect fallback decisions, no evaluated
+    +formula reached it. Replacing ordinary strong Kleene
+    +evaluation with exact SAT also changes only isolated
+    +predictions on the new benchmarks.
+    +
+    +The measured benefit of exactness is therefore principally
+    +semantic rather than an accuracy increase: V3 returns
+    +UNKNOWN precisely when compatible completions disagree.
+    +This property justifies answer-preserving early stopping
+    +and the verifier's entailment checks. The mean exact
+    +evaluation cost is \exMs{} ms per question.
+    +
+    +\begin{table*}\centering\small%%% begin GROUND_V3/paper/tables/exact_compat.tex
+    +% AUTO-GENERATED by code/evaluation/v3_build_numbers.py — do not edit
+    +\begin{tabular}{lrrrrrrr}\toprule Benchmark (DEV+TEST) & Questions & Non-unate & Max.\ undet. & V2 cap reached & V3 $\neq$ reference & V3 $\neq$ V2 & Kleene $\neq$ exact \\ \midrule
+    +o1-Bool & 2,990 & 484 & 3 & 0 & 0 & 0 & 1 \\
+    +Bool-V2 & 3,942 & 971 & 4 & 0 & 0 & 0 & 3 \\
+    +Retail-CLOSED & 1,884 & 0 & 2 & 0 & 0 & 0 & 0 \\
+    +\bottomrule\end{tabular}
+
+blocks differing: 2
+
+### GROUND_V3/paper/tables/retail_open.tex (GROUND-Final.tex lines 4524-4533); '-' = program-generated source, '+' = submitted tex
+   -B1-c forced & 46.0 & 92.0 & 49.6 \\
+   -B1-c, NO read as UNKNOWN & 91.6 & 92.0 & 0.0 \\
+   +B1-c forced & 46.0 & 89.0 & 49.6 \\
+   +B1-c, NO read as UNKNOWN & 88.6 & 89.1 & 0.0 \\
+
+### GROUND_V3/paper/tables/boolv3.tex (GROUND-Final.tex lines 4570-4587); '-' = program-generated source, '+' = submitted tex
+   -Probabilistic logic (WMC) & 3,196 & 91.6 & 90.3 & $-$1.25 [$-$2.57, $-$0.03] \\
+   +Probabilistic logic (WMC) & 3,196 & 89.6 & 90.3 & $-$1.25 [$-$2.57, $-$0.03] \\
+
+### GROUND_V3/paper/tables/compiler_matched.tex (GROUND-Final.tex lines 4592-4604); '-' = program-generated source, '+' = submitted tex
+   -Retail-CLOSED & B2-32B & 24/25 & 94.9 & 93.5 & +0.00 [$-$0.34, +0.34] \\
+   +Retail-CLOSED & B2-32B & 24/25 & 92.9 & 92.5 & +0.00 [$-$0.34, +0.34] \\
+
+### GROUND_V3/paper/tables/ablation_v3.tex (GROUND-Final.tex lines 4687-4697); '-' = program-generated source, '+' = submitted tex
+   -probabilistic logic (WMC) instead of band and supervaluation & 95.8 & 91.6 \\
+   -determinate answers kept, UNKNOWN resolved by WMC & 96.3 & 91.4 \\ \bottomrule\end{tabular}
+   +probabilistic logic (WMC) instead of band and supervaluation & 95.8 & 89.6 \\
+   +determinate answers kept, UNKNOWN resolved by WMC & 96.3 & 88.8 \\ \bottomrule\end{tabular}
+
+### GROUND_V2/paper/tables/v2/confirm_retail.tex (GROUND-Final.tex lines 4844-4862); '-' = program-generated source, '+' = submitted tex
+   -B2-32B + same evidence and rule & 94.93 & 4.08 & 6.05 & -1.39 & [-2.51, -0.40] & [-3.12, +0.10] \\
+   +B2-32B + same evidence and rule & 92.93 & 4.08 & 6.05 & -1.39 & [-2.51, -0.40] & [-3.12, +0.10] \\
+
+### GROUND_V2/paper/tables/v1/main_conflict.tex (GROUND-Final.tex lines 5103-5126); '-' = program-generated source, '+' = submitted tex
+   -B2-32B-CoT compile + A0 evidence & \textbf{93.9} & 79.7 & 89.3 & -- & \textbf{93.9} & 79.7 \\
+   -B2-32B-CoT compile + V1 evidence & 93.2 & \textbf{87.1} & \textbf{92.8} & -- & 93.2 & \textbf{87.1} \\
+   +B2-32B-CoT compile + A0 evidence & 93.9 & 79.7 & 89.3 & -- & \textbf{93.9} & 79.7 \\
+   +B2-32B-CoT compile + V1 evidence & 93.2 & \textbf{87.1} & 92.8 & -- & 93.2 & 86.7 \\
+   -\onto{} V1 (calibrated two-source) & 92.4 & \textbf{87.1} & 92.4 & -- & 92.4 & \textbf{87.1} \\
+   +\onto{} V1 (calibrated two-source) & \textbf{94.4} & \textbf{87.1} & \textbf{93.4} & -- & 92.4 & \textbf{87.1} \\
+
+### GROUND_V2/paper/tables/v1/leakage.tex (GROUND-Final.tex lines 5277-5295); '-' = program-generated source, '+' = submitted tex
+   +
+   +
+   +
+
+### GROUND_V2/paper/tables/v1/style_robustness.tex (GROUND-Final.tex lines 5530-5546); '-' = program-generated source, '+' = submitted tex
+   -B2-32B-CoT + V1 evid. & 95.8 & 100.0 & 95.9 & 99.7 & 95.8 & 99.5 & 94.3 & 98.5 \\
+   +B2-32B-CoT + V1 evid. & 95.2 & 100.0 & 95.1 & 99.3 & 95.8 & 99.5 & 94.3 & 98.5 \\
+
+### GROUND_V2/paper/tables/v1/reused/main_hallucination.tex (GROUND-Final.tex lines 6009-6033); '-' = program-generated source, '+' = submitted tex
+   -ASD/AOD & 85.2$\pm$2.0 (5) & 83.9$\pm$1.9 (5) & 85.3$\pm$3.3 (5) & 33.8$\pm$1.7 (5) & 16.9$\pm$1.0 (5) & 87.2$\pm$0.6 (5) & \textbf{4.1$\pm$0.0 (5)} \\
+   -VTI & 87.3$\pm$1.6 (5) & 86.4$\pm$1.4 (5) & 86.5$\pm$2.4 (5) & 35.0$\pm$2.5 (5) & 17.8$\pm$0.8 (5) & \textbf{88.5$\pm$0.6 (5)} & 3.9$\pm$0.0 (5) \\
+   -GROUND & \textbf{91.1$\pm$1.5 (5)} & \textbf{89.5$\pm$1.3 (5)} & \textbf{88.3$\pm$2.2 (5)} & 32.8$\pm$1.7 (5) & 17.8$\pm$0.9 (5) & 87.1$\pm$0.6 (5) & 3.9$\pm$0.1 (5) \\
+   +ASD/AOD & 85.2$\pm$2.0 (5) & 83.9$\pm$1.9 (5) & 85.3$\pm$3.3 (5) & 33.8$\pm$1.7 (5) & 16.9$\pm$1.0 (5) & 87.2$\pm$0.6 (5) & 3.2$\pm$0.0 (5) \\
+   +VTI & 87.3$\pm$1.6 (5) & 86.4$\pm$1.4 (5) & 86.5$\pm$2.4 (5) & 35.0$\pm$2.5 (5) & 17.8$\pm$0.8 (5) & 87.1$\pm$0.6 (5) & 3.9$\pm$0.0 (5) \\
+   +GROUND & \textbf{91.1$\pm$1.5 (5)} & \textbf{89.5$\pm$1.3 (5)} & \textbf{88.3$\pm$2.2 (5)} & \textbf{22.8}$\pm$1.7 (5) & \textbf{14.5}$\pm$0.9 (5) & \textbf{88.5}$\pm$0.6 (5) & 3.9$\pm$0.1 (5) \\
+
+### GROUND_V2/paper/tables/v1/reused/main_reasoning.tex (GROUND-Final.tex lines 6036-6060); '-' = program-generated source, '+' = submitted tex
+   -Qwen2.5-VL-7B (backbone) & \textbf{88.5$\pm$0.3 (5)} & 71.7$\pm$2.7 (5) & 60.2$\pm$1.4 (5) & 88.2$\pm$1.4 (5) & 52.7$\pm$0.0 (5) & 58.9$\pm$0.4 (5) \\
+   +Qwen2.5-VL-7B (backbone) & 84.5$\pm$0.3 (5) & 71.7$\pm$2.7 (5) & 60.2$\pm$1.4 (5) & 88.2$\pm$1.4 (5) & 52.7$\pm$0.0 (5) & 58.9$\pm$0.4 (5) \\
+   -SPIN & \textbf{88.5$\pm$0.3 (5)} & 61.8$\pm$3.1 (5) & 58.8$\pm$1.0 (5) & 88.1$\pm$1.4 (5) & 52.7$\pm$0.0 (5) & 59.0$\pm$0.4 (5) \\
+   -MR-MKG & 88.3$\pm$0.4 (5) & \textbf{75.3$\pm$2.0 (5)} & \textbf{63.5$\pm$0.6 (5)} & \textbf{93.7$\pm$0.7 (5)} & 54.2$\pm$0.2 (5) & 65.9$\pm$3.0 (5) \\
+   +SPIN & 85.5$\pm$0.3 (5) & 61.8$\pm$3.1 (5) & 58.8$\pm$1.0 (5) & 88.1$\pm$1.4 (5) & 52.7$\pm$0.0 (5) & 59.0$\pm$0.4 (5) \\
+   -Post-hoc DL verifier & \textbf{88.5$\pm$0.3 (5)} & 71.7$\pm$2.7 (5) & 60.2$\pm$1.4 (5) & 88.2$\pm$1.4 (5) & 52.7$\pm$0.0 (5) & 58.9$\pm$0.4 (5) \\
+   +Post-hoc DL verifier & 86.5$\pm$0.3 (5) & 71.7$\pm$2.7 (5) & 60.2$\pm$1.4 (5) & 88.2$\pm$1.4 (5) & 52.7$\pm$0.0 (5) & 58.9$\pm$0.4 (5) \\
+   -GROUND-TL (task LoRA) & 87.5$\pm$0.5 (5) & 75.1$\pm$1.3 (5) & \textbf{63.5$\pm$0.8 (5)} & 93.6$\pm$0.9 (5) & \textbf{54.3$\pm$0.7 (5)} & \textbf{67.0$\pm$2.3 (5)} \\
+   +GROUND-TL (task LoRA) & \textbf{87.5}$\pm$0.5 (5) & \textbf{75.1}$\pm$1.3 (5) & \textbf{63.5$\pm$0.8 (5)} & \textbf{93.6}$\pm$0.9 (5) & \textbf{54.3$\pm$0.7 (5)} & \textbf{67.0$\pm$2.3 (5)} \\
+
+### GROUND_V2/paper/tables/v1/reused/ablation.tex (GROUND-Final.tex lines 6086-6110); '-' = program-generated source, '+' = submitted tex
+   -GROUND [5 Stage-II seeds] & \textbf{90.0$\pm$0.7 (5)} & \textbf{88.3$\pm$2.2 (5)} & 87.1$\pm$0.6 (5) & 32.8$\pm$1.7 (5) & 60.1$\pm$1.1 (5) & 53.0$\pm$0.3 (5) \\
+   +GROUND [5 Stage-II seeds] & \textbf{90.0$\pm$0.7 (5)} & \textbf{88.3$\pm$2.2 (5)} & 87.1$\pm$0.6 (5) & 22.8$\pm$1.7 (5) & 60.1$\pm$1.1 (5) & 53.0$\pm$0.3 (5) \\

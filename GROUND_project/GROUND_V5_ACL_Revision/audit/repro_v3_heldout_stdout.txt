@@ -1,0 +1,20 @@
+PartialMix {'GROUND-ONTO V3 (exact, three-state)': 94.46, 'GROUND-ONTO V3 with strong-Kleene only (ablation)': 94.41, '(a) B1-c-open binary (forced)': 59.13, '(b) (a) with NO read as UNKNOWN': 53.23, '(c) three-way prompt (argmax)': 46.15, '(d) (a) + confidence abstention at V3 coverage': 52.31}
+Bool-V3 {'GROUND-ONTO V3': 90.33, 'B0': 49.91, 'B1 (rules in context)': 61.2, 'B1-c (compiled definition in context)': 70.74, 'B2-32B-CoT (independently tuned)': 86.95, 'B2-32B-CoT (controlled: V3 band and evaluator)': 86.95, 'Direct CoT 7B (subset)': 64.33}
+acquisition {'exhaustive': {'mean_queries': 18.72496871088861, 'agree_with_full_evidence': '3196/3196'}, 'prevalence': {'mean_queries': 15.141113892365457, 'agree_with_full_evidence': '3196/3196'}, 'random': {'mean_queries': 16.13078848560701, 'agree_with_full_evidence': '3196/3196'}, 'proof': {'mean_queries': 13.003441802252816, 'agree_with_full_evidence': '3196/3196'}, 'saving_proof_vs_prevalence': {'mean': 2.1376720901126407, 'ci95_images': [1.9668537653774538, 2.312814465347309], 'p_one_sided': 0.0001, 'questions_fewer': 1517, 'questions_more': 520}}
+{
+ "raw_p_one_sided": {
+  "HV3-2a: V3 > (b) (a) with NO read as UNKNOWN": 0.0001,
+  "HV3-2b: V3 > (c) three-way prompt (argmax)": 0.0001,
+  "HV3-2c: V3 > (d) (a) + confidence abstention at V3 coverage": 0.0001,
+  "HV3-3: V3 > B1-c on Bool-V3": 0.0001,
+  "HV3-1: proof-guided < prevalence queries (Bool-V3)": 0.0001
+ },
+ "holm_p": {
+  "HV3-2a: V3 > (b) (a) with NO read as UNKNOWN": 0.0005,
+  "HV3-2b: V3 > (c) three-way prompt (argmax)": 0.0005,
+  "HV3-2c: V3 > (d) (a) + confidence abstention at V3 coverage": 0.0005,
+  "HV3-3: V3 > B1-c on Bool-V3": 0.0005,
+  "HV3-1: proof-guided < prevalence queries (Bool-V3)": 0.0005
+ },
+ "family_size": 5
+}
