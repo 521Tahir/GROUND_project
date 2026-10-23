@@ -69,13 +69,42 @@ def _tree(f, pr, fix, agg):
         v = var_of(f); return (1.0 if fix[v] else 0.0) if v in fix else pr[v]
     if k == "not": return 1.0 - _tree(f["not"], pr, fix, agg)
     ps = [_tree(x, pr, fix, agg) for x in f[k]]
-    return agg.AND(ps) if k == "and" else agg.OR(ps, flat=all(_is_atom(x) for x in f[k]))
+    return agg.AND(ps) if k == "and" else agg.OR(ps, flat=all(_is_atom(x) for x in f[k]) and not f.get("_nonflat"))
 
-def value(f, pr, fix, agg):
-    """aggregated value with repeated variables expanded (Shannon); exact P(f) under independence for product aggregation."""
+def _value_naive(f, pr, fix, agg):
+    """reference: Shannon expansion of every variable that occurs more than once in f (exponential in their number; tests only)."""
     rep = sorted(v for v, n in occurrences(f).items() if n > 1 and v not in fix)
     if not rep: return _tree(f, pr, fix, agg)
-    v = rep[0]; return pr[v] * value(f, pr, {**fix, v: True}, agg) + (1.0 - pr[v]) * value(f, pr, {**fix, v: False}, agg)
+    v = rep[0]; return pr[v] * _value_naive(f, pr, {**fix, v: True}, agg) + (1.0 - pr[v]) * _value_naive(f, pr, {**fix, v: False}, agg)
+
+def _simplify(f, fix):
+    """f with the fixed variables replaced by constants and the t-norm identities applied (T(x,1)=x, T(x,0)=0, S(x,0)=x, S(x,1)=1, which hold
+    for product, Goedel, every Frank t-norm and max); returns True/False for a constant formula, else a formula without fixed variables."""
+    k = next(iter(f))
+    if k in ("leaf", "missing"):
+        v = var_of(f); return bool(fix[v]) if v in fix else f
+    if k == "not":
+        g = _simplify(f["not"], fix); return (not g) if isinstance(g, bool) else {"not": g}
+    kids = [_simplify(x, fix) for x in f[k]]; absorb = (k == "or")   # or: a True operand absorbs; and: a False operand absorbs
+    if any(x is absorb for x in kids): return absorb
+    kids = [x for x in kids if not isinstance(x, bool)]
+    if not kids: return not absorb
+    g = {k: kids}
+    if k == "or" and (f.get("_nonflat") or not all(_is_atom(x) for x in f[k])): g["_nonflat"] = True   # keep the two-level rule's flat/non-flat status of the original disjunction
+    return g
+
+def value(f, pr, fix, agg, _rep0=None):
+    """aggregated value with every variable that occurs more than once in f expanded by Shannon's rule (exact P(f) under independence for
+    product aggregation). Same value as _value_naive: after each fixing the formula is simplified, a repeated variable that no longer occurs
+    contributes two identical branches (p*V + (1-p)*V = V) and is skipped, and a repeated variable that still occurs is still expanded, so the
+    locked semantics (expansion of every originally repeated variable) is unchanged; the simplification makes the cost polynomial on the
+    mixed-polarity templates (T11, T12) instead of 2^(repeated variables)."""
+    if _rep0 is None: _rep0 = sorted(v for v, n in occurrences(f).items() if n > 1)
+    g = _simplify(f, fix) if fix else f
+    if isinstance(g, bool): return 1.0 if g else 0.0
+    occ = occurrences(g); rep = [v for v in _rep0 if v in occ and v not in fix]
+    if not rep: return _tree(g, pr, {}, agg)
+    v = rep[0]; return pr[v] * value(g, pr, {v: True}, agg, _rep0) + (1.0 - pr[v]) * value(g, pr, {v: False}, agg, _rep0)
 
 def bounds(f, pr, agg):
     """(lower, upper) value of f over every assignment of the free external names."""

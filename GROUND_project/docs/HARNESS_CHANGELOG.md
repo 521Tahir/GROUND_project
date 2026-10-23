@@ -361,3 +361,11 @@ decision / Venn-Abers interval rule; reasoning-only baselines use the leaf decis
 receive gold leaves). Nothing existing in v4_posthoc.json or v4_confirmatory.json changes; no metric, split, prompt or parser changed.
 Added before the confirmatory run, before any V4 TEST result was computed (tested only with the OC_V4_PH_DRY DEV redirect).
 The renderer GROUND_V4/evaluation/v4_tables_appendix.py (called by v4_tables.py) writes the seven TA_*.tex tables.
+
+## 2026-10-23 — GROUND V5 decision module: polynomial Shannon expansion (performance; values unchanged)
+`GROUND_V5/code/ground_v5/decide.py::value` is applied to every method that uses the decision family (GROUND-ONTO V5 and its own variants, the
+controlled translator rows). The locked implementation expanded all repeated variables naively (2^R); on the Bool-V5 templates T11–T12 (R up to 22)
+the confirmatory analysis did not terminate. The replacement simplifies after each fixing and is provably value-identical (reference kept as
+`_value_naive`; 15,084 randomized comparisons, max |Δ| = 1.0e-15). Discovered before any Bool-V5 TEST result was seen (the run had printed only the
+PartialMix-V5 stage). Applies to all methods simultaneously; no baseline is affected (baselines do not use the decision family). Logged also in
+`GROUND_V5/prereg/DEVIATIONS_V5.md`.
