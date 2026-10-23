@@ -1,0 +1,53 @@
+\section{Problem Formulation}\label{sec:problem}
+\subsection{Vocabulary, ontologies and the supported fragment}
+\paragraph{Groundable vocabulary.} Visual evidence is available for a fixed finite set $\mathcal{V}$ of \emph{leaf} classes. In all experiments $\mathcal{V}$ is the set of 80 COCO object classes \citep{lin2014coco}; historical experiments also use the 866 LVIS classes \citep{gupta2019lvis}. We assume, as axiom A0, that leaves are pairwise disjoint concepts: no object is both a fork and a knife. A0 is what makes membership of a leaf in a user concept decidable from the definitions alone.
+
+\begin{definition}[Ontology language]\label{def:lang}
+A user ontology $\mathcal{T}_u$ is a finite set of definitions, one per user concept name, of two kinds.
+\begin{itemize}
+\item An \emph{object concept} $Q$ is defined by a union axiom $Q\equiv O_1\sqcup\dots\sqcup O_n$ whose operands are leaves, other object concepts, or \emph{external} names that have no definition and are not leaves, optionally followed by membership edits $\mathrm{remove}(Q,R)$ and $\mathrm{add}(Q,A)$ with $R,A\subseteq\mathcal{V}$.
+\item A \emph{scene concept} $S$ is defined by a Boolean formula built from $\wedge$, $\vee$, $\neg$, atoms $\has(O)$ for object concepts or leaves $O$, and references to other scene concepts.
+\end{itemize}
+The definition graph must be acyclic. Anything else (a cycle, $R\cap A\neq\emptyset$, an edit outside $\mathcal{V}$, a scene concept used as an object, attributes, relations, counting) is outside the fragment.
+\end{definition}
+
+The syntax is borrowed from description logics \citep{baader2003dlhandbook}, but the language is not a description logic: it is a propositional fragment over the 80 leaf classes, in which object concepts are unions of leaves with explicit member edits and scene concepts are Boolean combinations of existential conditions ``the image contains an instance of $O$''. It has no roles, relations, attributes, counting or quantifiers; what it keeps of the description-logic tradition is the open-world treatment of names that have no definition. The fragment is deliberately small. It is large enough to express product taxonomies, inventory policies with exclusions, and compliance rules over the presence and absence of object categories, and small enough for compilation to be exact and linear.
+
+\subsection{Compilation}
+\begin{definition}[Compiled extension and formula]\label{def:compile}
+For an object concept $Q$, the compiled extension is $L(Q)=\{c\in\mathcal{V}:\mathcal{T}_u\cup\mathrm{A0}\models c\sqsubseteq Q\}$, and $M(Q)$ is the set of external names reachable from $Q$ through union operands. The formula for $\has(Q)$ is
+\[ f_{\has(Q)}=\bigvee_{c\in L(Q)}x_c\;\vee\bigvee_{m\in M(Q)}x_m, \]
+with one propositional variable per leaf and per external name. A scene concept compiles to the formula obtained by substituting compiled formulas for its atoms and references. Repeated names are the same variable.
+\end{definition}
+A concept is \textsc{ok} if $M(Q)=\emptyset$, \textsc{partial} if not, and \textsc{rejected} if its definition is outside the fragment. \textsc{Rejected} means \emph{unsupported}, not inconsistent: the compiler reports a reason and never guesses. For a partial concept, $L(Q)$ is a lower bound on the leaves that belong to $Q$: every compiled leaf is entailed to be a member, but the vocabulary cannot show that a member outside it is absent. An external name denotes a fresh set disjoint from every leaf (the interpretation used in the proof of \cref{prop:compile}); membership edits act on leaves only, so an edit never touches an external name.
+
+\subsection{Evidence and three-valued leaf decisions}\label{sec:problem:evidence}
+For an image $I$ and a leaf $c$, an evidence source produces a calibrated probability $p(c\mid I)$ (\cref{sec:evidence}). External names receive no evidence: they are always free. A three-valued leaf decision is obtained from the probability by a band $0\le\tau_{lo}\le\tau_{hi}\le 1$ chosen on development data,
+\[ \delta(c)=\begin{cases}T & p(c\mid I)>\tau_{hi},\\ F & p(c\mid I)\le\tau_{lo},\\ U & \text{otherwise (or no evidence),}\end{cases} \]
+which is the rule of the V3 configuration; with $\tau_{lo}=\tau_{hi}$ the band degenerates to a crisp threshold and $U$ arises only from missing evidence and external names. The V5 configuration keeps this three-valued store for its certified tier, with per-leaf thresholds chosen by conformal risk control (\cref{sec:certified}), and lets the probabilities themselves enter the decision through a stated family of rules (\cref{sec:family}).
+
+\subsection{Supervaluation}
+\begin{definition}[Completion and supervaluation value]\label{def:val}\label{def:superval}
+A \emph{completion} $\sigma$ of $\delta$ assigns $T$ or $F$ to every variable, agreeing with $\delta$ wherever $\delta$ is determinate. The supervaluation value of a formula $f$ is
+\[ \val(f,\delta)=\begin{cases}T&\text{every completion satisfies } f,\\ F&\text{no completion satisfies } f,\\ U&\text{otherwise.}\end{cases} \]
+The answer to query $Q$ on image $I$ is \YES, \NO{} or \UNK{} for $\val(f_Q,\delta)=T,F,U$; \REJ{} if $Q$ is outside the fragment; and \ERR{} if the decision procedure exhausts its resource budget.
+\end{definition}
+
+Supervaluation \citep{vanfraassen1966} answers a question exactly when every way of filling in what is not known gives the same answer. Two features of the definition matter in practice. Because a repeated name is one variable, $\has(a)\vee\neg\has(a)$ is \YES{} even when $a$ is undetermined, and $\has(a)\wedge\neg\has(a)$ is \NO. And because external names are free, a partial object concept can be shown present by a positive leaf but can never be shown absent.
+
+\begin{example}[Open and closed definitions]\label{ex:decor}
+Let \emph{Decor} $\equiv$ clock $\sqcup$ vase $\sqcup$ OtherDecor, with OtherDecor external, and \emph{Electronics} $\equiv$ cell phone $\sqcup$ keyboard $\sqcup$ laptop $\sqcup$ remote. For an image where a laptop and a clock are clearly present and nothing else is, $\has(\textit{Decor})$ is \YES{} (witness: clock) and $\has(\textit{Electronics})$ is \YES{} (witness: laptop). For an image with neither, $\has(\textit{Electronics})$ is \NO, but $\has(\textit{Decor})$ is \UNK: setting OtherDecor to true makes it true. The scene concept $\has(\textit{Electronics})\wedge\neg\has(\textit{Decor})$ is \NO{} on the first image (the clock refutes the second conjunct) and \UNK{} on the second. A system that answers \NO{} to the second image's Decor question has made a definitional error, even if it is perfectly certain about what the image shows.
+\end{example}
+
+\subsection{Gold labels and error types}\label{sec:problem:gold}
+Given exhaustive object labels for an image, the \emph{oracle} decision $\delta^\ast$ sets every leaf to its labelled value and every external name to $U$. The three-state gold label of a question is $\val(f_Q,\delta^\ast)$. For closed concepts this is \YES{} or \NO; for partial ones it may be \UNK. When a forced yes/no answer is required, gold is defined only for questions whose oracle value is determinate. With this definition, every error a system can make falls into one of three classes.
+\begin{itemize}
+\item An \emph{interpretation error} answers according to a formula that is not equivalent to $f_Q$, for example because a member list was misread or a name's conventional meaning was used.
+\item A \emph{perception error} uses a leaf decision that differs from $\delta^\ast$ on a leaf that matters.
+\item A \emph{determinacy error} answers \YES{} or \NO{} when the value is $U$, or \UNK{} when it is determinate.
+\end{itemize}
+In-context answering can make all three. \Cref{sec:guarantees} shows that the exact configuration makes only perception errors, and that a determinacy error can arise only through a perception error. The V5 configuration keeps that property for its certified answers and makes its remaining answers with probabilities that enter the same exact evaluation (\cref{sec:family}).
+
+\paragraph{The two kinds of \UNK.} The gold \UNK{} of \cref{def:val} is \emph{definitional}: the definitions and complete knowledge of the leaves do not decide the question. A system may also be undecided because its evidence about a leaf is inconclusive; that is a \emph{perceptual} \UNK, which more evidence can remove and which a benchmark with exhaustive labels scores as an error. Keeping the two apart in the output (\cref{sec:unknownkinds}) is one of the changes of the V5 configuration, and the deficits of the V3 configuration on its own benchmarks trace to conflating them.
+
+\paragraph{Task.} Given $\mathcal{T}_u$, an image and a concept, answer \YES, \NO{} or \UNK{} (three-state mode) or \YES/\NO{} (forced mode), with a certificate where the answer follows from the definitions and certified leaf decisions, using as few evidence queries as the answer requires.

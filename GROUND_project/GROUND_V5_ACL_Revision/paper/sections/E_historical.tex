@@ -1,0 +1,368 @@
+\section{Historical Benchmarks: the Earlier Rounds in Full}\label{sec:app:hist}\label{sec:prior}
+The confirmatory rounds of the main text are the last of four evaluation rounds, and the two earlier rounds contain most of the experiments with broader ontologies, stronger name manipulations, more backbones and the trained model. This appendix reports them in full, for two reasons: they are part of the evidence for the claims in the main text, and several of their findings, including negative ones, constrain how the confirmatory results should be read. Every number in this appendix is generated from the frozen result files of the earlier rounds, which the exact evaluator reproduces exactly (\cref{sec:res-exact}). The earlier configurations are named \ontov{} (first configuration: single-threshold rule, G\"odel min/max for Boolean concepts, evidence including a trained region lens) and \ontovv{} (second configuration: banded decisions, enumeration-capped supervaluation, whole-ontology certificates); the second configuration's answers coincide with those of the exact evaluator on all of these data (\cref{tab:compat}), while the first configuration used a different decision rule, compared in \cref{v2:sec:ablate}. Where these sections speak of ``V1'' or ``V2'' as the current system, they refer to \ontov{} and \ontovv{}; \groundmllm{} denotes the separately trained generator of Appendix~\ref{sec:app:mllm}, whose region lens was one evidence term of the first configuration and is used by neither reported configuration.
+
+\paragraph{Summary of the first confirmatory round.} The second configuration was evaluated on fresh images with a pre-registered protocol (Appendix~\ref{sec:app:confirm1} reproduces the full analysis). On Bool-V2, \ontovv{} reached \vtBoolVTwoVtwoAcc\% against \vtBoolVTwoBonecAcc\% for B1-c (Holm $p=\vtPHoneBool$), and Qwen2.5-VL-32B with the compiled definition in context reached \vtBoolVTwoVlBonecAcc\% on a fixed subset where \ontovv{} reached \vtBoolVTwoVlBonecVtwo\%. The 32B chain-of-thought translator reached \vtBoolVTwoCotAcc\%; the accuracy difference of \vtBoolVTwoCotD{} points was not significant under the pre-registered two-way test (Holm $p=\vtPHtwoBool$), although the translator wrote fewer correct formulas. On the Retail taxonomy, \ontovv{} reached \vtRetailVtwoAcc\% against \vtRetailBonecAcc\% for B1-c (not significant after Holm correction, $p=\vtPHoneRetail$); the chain-of-thought translator tied exactly, and a plain 32B translator was more accurate (\vtRetailBigAcc\%), which \cref{sec:res-bool} attributes to its operating point. Under the open reading of Retail, \ontovv{} never answered an unjustified \NO, a property that holds by construction and that a conversion rule also achieves (\cref{tab:ropen}). These results motivated Stage A: the translator comparison needed a controlled setting, the open-reading claim needed a benchmark with justified \NO{}s, and the decision procedure needed to be exact.
+
+\paragraph{Contents.} The following subsections reproduce the earlier analyses. They document, in order: the main results on the historical benchmarks, including prior-conflict questions, o1-Bool, LVIS, evidence checkpoints, aggregation variants, selective second-source verification, ontology permutation and corruption controls, other backbones and leakage (\cref{v2:sec:results}); strong baselines, including category-level equivalence tests, compute-matched comparisons, stronger prompts, the completed direct chain-of-thought audit and a CHiLS-style baseline (\cref{v2:sec:strong}); the renaming interventions that measure how much in-context answering depends on names (\cref{v2:sec:robustness}); the relation between the first configuration's fuzzy Boolean rule and the banded semantics, and missing-evidence behaviour (\cref{v2:sec:boolinc}); ablations of the banded rule against the single threshold on every historical split (\cref{v2:sec:ablate}); leaf calibration and threshold sensitivity (\cref{v2:sec:calib}); the measured and the historical cost analyses (\cref{v2:sec:cost,v2:sec:costhist}); and a failure analysis with stress tests, coverage, union size and corrupted ontologies (\cref{v2:sec:failure}).
+
+
+\subsection{Main Ontology-Conditioned Results (historical benchmarks)}\label{v2:sec:results}
+\paragraph{Status of these results.} The \test{} splits in this section (o1, o2, WordNet, Open Images, their renamings, o1-Bool and LVIS) were examined while V1 was developed. We report them as \emph{historical}: they document V1's findings with the completed baselines, and nothing in V2 (band, U-policy, calibrator, templates or thresholds) was selected on them. The rows use the V1 evidence and the V1 decision rule (\ontov{}); the V2 rule on the same data is analysed in \cref{v2:sec:ablate}, and the confirmatory evaluation on fresh images is in \cref{v2:sec:confirm}.
+
+\begin{table*}[!t]\centering\small\resizebox{0.86\textwidth}{!}{\TTold{v1/main_accuracy}}
+\caption{\test{} accuracy (\%). Every method has its own \dev{} threshold, and evidence-based rows use the same checkpoint. ``V1 evidence'' is the \dev{}-selected calibrated two-source leaf probability, given to \onto{} and to the B2 compilers alike. $^\dagger$: significantly below \ontov{} (paired image-clustered bootstrap, Holm within the column, $p<0.05$); $^\ddagger$: significantly above (does not occur). Daggers use the image-clustered bootstrap; for the compiler comparison the category-level analysis of \cref{v2:tab:equiv} is the appropriate one, and there no difference is significant. Bold: best in column, ties included. On the misleading-name variants the leaf evidence is unchanged, so rows that do not read names (OWLv2, plain-Qwen, \onto{}) repeat their o1/o2 values.}\label{v2:tab:main}\end{table*}
+
+\subsubsection{In-context ontologies are unreliable}
+With the full rule set in context, retrieved by an oracle (B1), the backbone reaches \moOneBoneAcc\%, \moTwoBoneAcc\%, \mWordNetBoneAcc\% and \mOpenImagesBoneAcc\% on o1, o2, WordNet and Open Images (\cref{v2:tab:main}). Giving it the reasoner's exact member list (B1-c) helps on the generated ontologies (\moOneBonecAcc\% on o1). It does not help on prior-conflict questions (\cref{v2:tab:conflict}), and on o2 it hurts: \moOneBonecConf\% (o1), \moTwoBonecConf\% (o2, against \moTwoBoneConf\% for B1) and \mWordNetBonecConf\% (WordNet), where the member list says one thing and the familiar word another. Most of the overall gap, however, is not about priors. Prior conflicts are only \moOneNConf{} of \moOneN{} o1 questions, and in-context answering also trails on nonce categories, which have no prior. A single question about a disjunction is answered worse than its separate leaf questions, which is the decomposition effect that per-concept querying exploits \citep{novack2023chils,gupta2023visprog}. Prior conflicts are where the gap is largest, not where it comes from. On o1 conflicts the V1 calibration is slightly below the A0 rule (\moOneOntoVConf\% vs.\ \moOneOntoAConf\%, $n=\moOneNConf$). On o1, o2 and WordNet, \ontov{} is ahead of both by between \moTwoBonecD{} (B1-c, o2) and \moOneBoneD{} (B1, o1) points, with every 95\% interval excluding zero. Even the external Open Images hierarchy, whose categories largely match the backbone's prior, leaves a gap of \mOpenImagesBoneD{} [\mOpenImagesBoneLo, \mOpenImagesBoneHi] points to the better in-context baseline (B1).
+
+\begin{table*}[!t]\centering\small\resizebox{0.86\textwidth}{!}{\TTold{v1/main_conflict}}
+\caption{\test{} accuracy (\%) on prior-conflict questions (a redefined real word or an edited WordNet synset whose ontology answer differs from its conventional one). Open Images has no edits and hence no conflicts.}\label{v2:tab:conflict}\end{table*}
+
+\paragraph{A stronger prompt.} An instruction-strengthened in-context prompt narrows but does not close the gap (\cref{v2:sec:strong}, \cref{v2:tab:strong}).
+
+
+\subsubsection{Scene-level Boolean concepts}\label{v2:sec:boolres}
+\begin{table*}[!t]\centering\small\resizebox{0.86\textwidth}{!}{\TTold{v1/bool}}
+\caption{o1-Bool (\test{}): scene concepts built with $\wedge$, $\wedge\neg$ and nested formulas over o1 concepts. Compilers write a formula over the vocabulary, which is parsed identically for all of them and scored with the same V1 evidence and min/max rule as \onto{}. ``Formulas correct'': semantically equivalent to the reasoner's formula (truth table). $^\dagger$: significantly below \ontov{} (paired bootstrap, Holm).}\label{v2:tab:bool}\end{table*}
+When definitions combine conditions with conjunction and negation (\cref{v2:tab:bool}), the gap to every alternative widens. In-context answering reaches \bBoneAcc\% (B1) and \bBonecAcc\% (B1-c), against \bOntoVAcc\% for \ontov{}, and nested concepts are hardest for it (\bBoneSX\% and \bBonecSX\%). The 32B chain-of-thought compiler, given up to 2{,}400 generated tokens, writes a correct formula for \bCotExact{} concepts (\bCotExactSC{} conjunctions, \bCotExactSN{} negations, \bCotExactSX{} nested), and on the nested family its accuracy is slightly higher than \ontov{}'s (\bCotSX\% vs.\ \bOntoVSX\%). With the same evidence it reaches \bCotAcc\%, \bCotD{} [\bCotLo, \bCotHi] points behind \ontov{} over images. With categories resampled as well the interval is [\bCotTwLo, \bCotTwHi], so the accuracy difference is borderline: many wrong formulas differ from the correct one only on rare configurations. Without reasoning, the 32B compiler produces \bBigExact{} correct formulas. The 7B compiler mostly fails to produce a formula in the required syntax (it answers with category names that are not vocabulary items), so its row measures format failure rather than semantic compilation. Direct multimodal chain-of-thought with the 7B model reaches \bDcSevenAcc\% on an 800-question subset, where \ontov{} reaches \bDcSevenOnto\%, at \bDcSevenSec\,s per question. The extended fragment widens the gap to every in-context interface and to compilers without reasoning. For the strongest compiler it shows up mainly as incorrect formulas, roughly one in four, rather than as a large accuracy loss on this benchmark.
+
+\subsubsection{Long-tail vocabulary}
+\begin{table*}[!t]\centering\small\resizebox{0.86\textwidth}{!}{\TRold{ontocontrol_lvis}}
+\caption{\ontocontrol{}-LVIS (\test{}, 300 COCO-val2017 images, 866 leaves; \dev{} thresholds; \onto{} here is the original A0 rule over five checkpoints; the V1 calibrator is not applied because no detector scores or LVIS \dev{} leaf labels at this vocabulary size were collected). ``Name conflict'': the category is named after an object whose presence contradicts the definition. ``WordNet'' is a recall and favours methods biased towards \emph{yes}. B0's \dev{} threshold makes it answer \emph{no} almost always.}\label{v2:tab:lvis}\end{table*}
+LVIS definitions are explicit leaf lists, so compilation is trivial. A 7B compiler that copies the list with the same evidence is within \nLvisDelta{} points of \onto{} (\nLvisLlm\% vs.\ \nLvisG\%; \cref{v2:tab:lvis}). LVIS definitions are built per image from verified leaves, and the name-conflict family is adversarial by construction. On the custom and depth-2 families in-context answering is close to \onto{} (\cref{v2:tab:lvis}); its overall deficit (rules \nLvisRules\%, member list \nLvisComp\%) comes from name conflicts whose answer is \emph{no}, where it is correct \nLvisRulesConfNo\% and \nLvisCompConfNo\% of the time, against \nLvisGConfNo\% for \onto{}. On the WordNet recall family B1 is higher than \onto{}. In \cref{v2:tab:lvis}, ``verify'' uses the MLLM margin alone and ``fused'' adds the region-lens term (the A0 rule).
+
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/seeds}}
+\caption{\test{} accuracy (mean $\pm$ SD) over the five \groundmllm{} evidence checkpoints, with calibrators and thresholds refitted on \dev{} for each checkpoint. The checkpoints share the region lens, so the SD reflects prefill differences only.}\label{v2:tab:seeds}\end{table}
+\paragraph{Stability.} Across the five evidence checkpoints, with calibrators refitted per checkpoint (\cref{v2:tab:seeds}), \ontov{} and B2-32B-CoT differ by \soOneOntoVMean{} vs.\ \soOneCotVMean{} (o1) and \sWordNetOntoVMean{} vs.\ \sWordNetCotVMean{} (WordNet), with SDs of at most \soTwoOntoVSd. The conclusions above do not depend on the checkpoint.
+\subsubsection{Aggregation and evidence (V1 design choices)}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\TTold{v1/aggregation}}
+\caption{Aggregation variants of \onto{}, all fitted on \dev{} only. A4 was selected by mean \dev{} accuracy over o1, o2 and WordNet before Open Images existed; Open Images is therefore an untouched check of the selection. Bottom: sequential evaluation in \dev{}-prevalence order stops at the first certified positive. Its answers are identical to the exhaustive rule on every split (\cref{sec:theory}).}\label{v2:tab:aggregation}\end{table*}
+\Cref{v2:tab:aggregation} compares five aggregations. Per-leaf calibration (A1) and the two-source calibrated maximum (A4) improve on the original rule on every split, both on \dev{} and on \test{}. On Open Images, which played no part in selection, A4 raises accuracy from \aOpenImagesAZeroTest\% to \aOpenImagesAFourTest\% (\mOpenImagesOntoAD{} [\mOpenImagesOntoALo, \mOpenImagesOntoAHi] points). Noisy-OR (A2) and a set-size-aware threshold (A3) do not beat a calibrated maximum on \dev{}. Leaf false positives are positively dependent within an image (variance ratio \aDispersion{} relative to independence), which mis-specifies the noisy-OR. Pooled leaf-level ECE is low (\aEceTestAFour{}) but is dominated by easy negatives. On positive leaf instances the class-conditional ECE is \aEcePosAFour{}. V1 read this as miscalibration; the V2 analysis (\cref{v2:sec:calib}) shows that it mainly reflects low probabilities on missed small objects, i.e.\ a recall shortfall at the operating point, not a general miscalibration. On o2 the gain of A4 over A0 is within noise (\moTwoOntoAD{} [\moTwoOntoALo, \moTwoOntoAHi]). The V1 rule is never significantly worse than A0.
+
+Sequential evaluation visits \aoOneVisited{} instead of \aoOneExhaustive{} leaves per o1 question (\aoOneSaving\% fewer), and \aoTwoSaving\% (o2), \aWordNetSaving\% (WordNet) and \aOpenImagesSaving\% (Open Images) fewer on the other splits, with identical answers. This matters when evidence is computed on demand rather than cached (\cref{v2:sec:costhist,v2:sec:cost}).
+
+\paragraph{Selective second source.} The detector need not run on every image. Answering with the MLLM-only calibrated rule, and calling the detector only for an image with a query whose leaf probability lies within a \dev{}-chosen band around the threshold (\cref{v2:tab:selective}), matches or slightly exceeds always using both sources (\voOneAcc\% on o1, \vOpenImagesAcc\% on Open Images). The detector runs on \voOneImg\% (o1) to \vOpenImagesImg\% (Open Images) of images. This is a modest saving, and it is the only form of compute-adaptive evidence we found useful.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/selective}}
+\caption{Selective second-source verification (\test{}). The band $\delta$ is the smallest whose \dev{} accuracy is within 0.1 points of always using both sources.}\label{v2:tab:selective}\end{table}
+
+\paragraph{Second evidence source.} The detector alone is weaker than the MLLM (OWLv2 only: \moOneOwlAcc\% on o1). If the detector is unavailable, the \dev{}-calibrated MLLM-only fallback (A1) reaches \wNoDetFallback\% against \wNoDetFull\% with both sources on o1. The two-source model is therefore not necessary on o1; its gains are on WordNet and Open Images (\cref{v2:tab:aggregation}).
+
+\subsubsection{What the result does and does not depend on}
+\paragraph{The ontology.} Replacing the user ontology by a permutation of its member lists, with the same evidence, drops \onto{} to \nGshufOneAcc\% (o1) and \nGshufTwoAcc\% (o2). Replacing a fraction $\rho$ of each category's members degrades accuracy monotonically (\nCorrZeroOne\% at $\rho{=}0$, \nCorrZeropFiveOne\% at $\rho{=}0.5$, \nCorrOneOne\% at $\rho{=}1$; \cref{v2:fig:robust}). The decision is driven by the ontology's content, not by added capacity.
+
+\paragraph{Not the trained \groundmllm{} modules.} With the plain Qwen2.5-VL-7B margin as the only evidence (no \groundmllm{} checkpoint, no region lens), compiled leaves reach \moOnePlainAcc\% (o1), \moTwoPlainAcc\% (o2), \mWordNetPlainAcc\% (WordNet) and \mOpenImagesPlainAcc\% (Open Images). These are within about one point of A0 with \groundmllm{} evidence. The \ontocontrol{} results are a property of the interface; \groundmllm{} training contributes at most a small evidence improvement.
+
+\paragraph{Not one backbone.} With public LLaVA-1.5-7B \citep{liu2024llava15} and InternVL2.5-8B \citep{chen2024internvl25} weights and no \groundmllm{} training, compiled leaves lead the best of B0, B1-c and B2-7B on the same backbone (B1 and the 32B compilers were not run on these backbones) by \nLlavaOneDiff{} [\nLlavaOneLo, \nLlavaOneHi] and \nInternOneDiff{} [\nInternOneLo, \nInternOneHi] points on o1 (\cref{v2:fig:backbones}). With OWLv2 evidence alone, compiled leaves reach \moOneOwlAcc\% (o1) and \mWordNetOwlAcc\% (WordNet; \cref{v2:tab:main}), against \nXOneDetNameAcc\% and \nWnDetNameAcc\% for querying the detector with the category name.
+\begin{figure*}[!t]\centering\includegraphics[width=0.92\textwidth]{fig_M_ontocontrol.pdf}
+\caption{COCO user ontologies across backbones (\test{}). LLaVA-1.5 and InternVL2.5 use public weights with no \groundmllm{} training; B2 reuses the Qwen-compiled lists.}\label{v2:fig:backbones}\end{figure*}
+
+
+\paragraph{Leakage sensitivity (historical images).} \dev{} and \test{} images are disjoint, and none of the 450 images was used to train the region lens. \lOkvqa{} images are byte-identical to images in the OK-VQA training split, which is part of \groundmllm{}'s instruction mixture; there is no overlap with A-OKVQA. Excluding them moves every method by at most \lkMaxShift{} points, and within each benchmark all methods move in the same direction (\cref{v2:tab:leakage}). The leakage audit of the fresh confirmatory images is in \cref{v2:sec:confirm}.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/leakage}}
+\caption{Leakage sensitivity (historical): \test{} accuracy on all questions and after removing the \lOkvqa{} images that are byte-identical to OK-VQA training images. Thresholds are unchanged.}\label{v2:tab:leakage}\end{table}
+\FloatBarrier
+
+\subsection{Strong Multimodal Baseline Comparisons}\label{v2:sec:strong}
+Every comparison in this section is on historical benchmarks (\cref{v2:sec:results}); the same comparisons on fresh data are in \cref{v2:sec:confirm}. We distinguish vision-language models that answer directly (in context, direct chain-of-thought) from text-only compilers whose output is scored by the same visual verifier as \onto{}; the two are not interchangeable conditions (\cref{sec:fsetup}).
+
+\subsubsection{Who compiles the ontology}
+The B2 rows hold the evidence and the decision rule fixed and change only the compiler. A 7B compiler gets \moOneExactSevenB{} (o1), \moTwoExactSevenB{} (o2) and \mWordNetExactSevenB{} (WordNet) categories exactly right. It fails on removals, additions and nested definitions, and it stays \moOneSevenVD{} points behind on o1. A 32B compiler without reasoning repairs most conflicts but not compositions (\moOneExactThreeTwoB{} on o1). With chain-of-thought and a self-check, the same 32B model compiles \moOneExactThreeTwoBCoT{}, \moTwoExactThreeTwoBCoT{}, \mWordNetExactThreeTwoBCoT{} and \mOpenImagesExactThreeTwoBCoT{} categories exactly and becomes a strong baseline. With the same V1 evidence, \ontov{} is numerically ahead or identical on every split, but the margins are small. On o1 the difference is $\moOneCotVD$ points (image bootstrap [$\moOneCotVLo$, $\moOneCotVHi$], Holm $p=\moOneCotVP$; \poOneOntoOnly{} vs.\ \poOneCotOnly{} discordant questions). On o2 it is $\moTwoCotVD$, on WordNet $\mWordNetCotVD$ (Holm $p=\mWordNetCotVP$), on o1 with misleading names $\poOnemisleadingD$, and on Open Images and o2 with misleading names the two are identical or exactly tied. The comparison differs only in which categories are compiled correctly, so categories are the relevant sampling unit. With images and categories resampled jointly (\cref{v2:tab:equiv}), no split shows a significant difference. Using the $\pm1$-point margin of V1, which is \emph{historical and was chosen after the data were seen}, the two are equivalent within one point on o1, o2, WordNet, Open Images and o2-misleading (maximum difference \eoOneMax, \eoTwoMax, \eWordNetMax, \eOpenImagesMax{} and \eoTwomisleadingMax{} points with 95\% one-sided confidence), while o1-misleading is inconclusive (up to \eoOnemisleadingMax{} points). Averaged over the five evidence checkpoints, the differences are $\eoOneFiveD$ (o1), $\eoTwoFiveD$ (o2) and $\eWordNetFiveD$ (WordNet).
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/equivalence}}
+\caption{\ontov{} minus B2-32B-CoT (identical V1 evidence): two-way (image $\times$ category) cluster bootstrap and equivalence at a $\pm$1-point margin (TOST; historical margin, chosen after the data were seen; the pre-stated margin for new data is in \cref{v2:sec:confirm}). Discordant: questions only \ontov{} / only the compiler answers correctly.}\label{v2:tab:equiv}\end{table}
+
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TTold{v1/paired_compiler}}
+\caption{\ontov{} versus B2-32B-CoT with identical V1 evidence and decision rule (\test{}). ``exact cat.'': categories the compiler gets exactly right. The four cells partition the questions by which method is correct. ``CoT logical err.'': CoT errors on questions where it would have been right with the exact list (same evidence and threshold), so the error is due to compilation. $\Delta$: accuracy difference with an image-clustered bootstrap CI. McNemar: exact test on the discordant cells.}\label{v2:tab:paired}\end{table*}
+
+\paragraph{Where the two differ (\cref{v2:tab:paired}).} Most errors are shared. Among questions that at least one of the two methods gets wrong, \poOneVisShare\% (o1), \poTwoVisShare\% (o2) and \pWordNetVisShare\% (WordNet) are wrong for both, and these are leaf-grounding errors. The remainder are compilation errors of the compiler: \poOneLogical{} (o1), \poTwoLogical{} (o2), \pWordNetLogical{} (WordNet), \pOpenImagesLogical{} (Open Images), \poOnemisleadingLogical{} (o1 misleading) and \poTwomisleadingLogical{} (o2 misleading) \test{} questions. They concentrate in the few categories it compiles wrongly. In the opposite direction, the compiler is right where \onto{} is wrong on only \poOneCotOnly{} (o1), \poTwoCotOnly{} (o2), \pWordNetCotOnly{} (WordNet) and \pOpenImagesCotOnly{} (Open Images) questions; there its incorrect list happens to give the right answer. At this scale the practical difference is a handful of categories per ontology. Which categories fail cannot be known without the reasoner's answer, so a deployment that uses a prompted compiler would need the reasoner anyway to check the compiler's output.
+
+\subsubsection{Stronger multimodal baselines at matched questions}\label{v2:sec:compute}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TTold{v1/compute_matched}}
+\caption{800-question \test{} subsets fixed in advance by a seed string (identical for every row; stratified by family and conflict; o1 misleading uses the same questions as o1). $\Delta$: \ontov{} minus method, in points; $^\dagger$: exact McNemar $p<0.05$. GPU s/q: measured seconds per question on o1. For \onto{} and the compiler this is cold-cache evidence amortised over the questions per image, for a single ontology, excluding the compiler's one-off per-category cost (\cref{v2:sec:costhist,v2:sec:cost}). ``gen.\ tok'': tokens generated per question.}\label{v2:tab:compute}\end{table*}
+\Cref{v2:tab:compute} adds baselines with a larger budget per question. Direct multimodal chain-of-thought lets the model inspect the image while reasoning over the rules, and a 32B MLLM is several times larger than \onto{}'s evidence model. With the 7B model, direct chain-of-thought reaches \coOneDcSevenAcc\% on o1, \coOnemisleadingDcSevenAcc\% under misleading names and \cOpenImagesDcSevenAcc\% on Open Images. On the same questions \ontov{} reaches \coOneOntoVAcc\%, \coOnemisleadingOntoVAcc\% and \cOpenImagesOntoVAcc\%, while direct chain-of-thought spends \coOneDcSevenSec\,s and \coOneDcSevenTok{} generated tokens per question on o1. Under misleading names it falls from \coOneDcSevenAcc\% to \coOnemisleadingDcSevenAcc\%, so reasoning over the rules at question time does not protect a 7B model from the name. A 32B MLLM narrows the in-context gap substantially. Given the exact member list it reaches \coOneBcBigAcc\% on o1 and \coOnemisleadingBcBigAcc\% under misleading names, against \coOneBcSevenAcc\% and \coOnemisleadingBcSevenAcc\% for the 7B model; with the rules it reaches \coOneBoBigAcc\% and \coOnemisleadingBoBigAcc\%. It still trails \ontov{} by $\coOneBcBigD$ and $\coOnemisleadingBcBigD$ points. On the \cNSubConf{} prior-conflict questions of the subset, however, the 32B model with rules in context reaches \coOneBoBigConf\% against \coOneOntoVConf\% for \ontov{}. With so few questions this is not significant either way, but it shows that a larger model can follow redefinitions when the rules are explicit. Scale reduces, but does not remove, the advantage of per-leaf decisions, and the 32B in-context interface remains sensitive to misleading names. \emph{Direct chain-of-thought with the 32B MLLM, now complete.} In the first round a large share of the VL-32B outputs on o1 and o1-misleading stopped at the 320-token budget before a final answer and were scored wrong (the counts are in \cref{v2:tab:m4}); that round therefore reported this row only as a lower bound. Every truncated output was re-generated with 1{,}024 tokens, which under greedy decoding is identical to a full re-run, and none remains truncated or unparsed (\cref{v2:sec:m4}). Complete, direct chain-of-thought with the 32B MLLM reaches \coOneDcBigAcc\% on o1 and \coOnemisleadingDcBigAcc\% under misleading names, at \coOneDcBigSec\,s and \coOneDcBigTok{} generated tokens per question. It is the strongest direct multimodal baseline, but \ontov{} remains ahead on the same questions by $\coOneDcBigD$ (o1) and $\coOnemisleadingDcBigD$ points (o1-misleading; exact McNemar $p=\coOneDcBigP$ and $\coOnemisleadingDcBigP$). Under misleading names the 32B model still loses accuracy (\cref{v2:sec:robustness}), less than the 7B model does.
+
+\paragraph{A stronger prompt does not close the gap.} Telling the model to use only the given definition, ignore the usual meaning of the word and check each kind of qualifying object (\cref{v2:tab:strong}) raises B1 from \goOneBoneStd\% to \goOneBoneStr\% and B1-c from \goOneBonecStd\% to \goOneBonecStr\% on o1. \ontov{} remains \goOneBonecGap{}--\goOneBoneGap{} points ahead, and \goOnemisleadingBoneGap{} points ahead of the best strengthened baseline under misleading names. The instruction does help where it targets the failure: B1's accuracy on misleading-name prior conflicts rises from \goOnemisleadingBoneConfStd\% to \goOnemisleadingBoneConfStr\%.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/strong_prompt}}
+\caption{In-context answering with the standard and an instruction-strengthened prompt (own \dev{} thresholds; \test{}).}\label{v2:tab:strong}\end{table}
+
+
+\subsubsection{Completed direct-CoT audit}\label{v2:sec:m4}
+\Cref{v2:tab:m4} lists, for every direct chain-of-thought file, how many outputs reached the original budget, how many were re-generated with 1{,}024 tokens, how many still reach 1{,}024 tokens and why, the number of unparseable answers, accuracy before and after completion, generated tokens and seconds per question, and the paired difference to \ontov{} and to \ontovv{} on the same questions. After completion no VL-32B output is truncated. One 7B output on o1 still reaches 1{,}024 tokens; it is a non-terminating repetition loop (the model lists the same absent objects again and again), so a larger budget would not change it. It is unparsed and counted as wrong. Truncation was discovered after \onto{}'s scores had been seen, and the fix only raises the baseline.
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{\VtwoTables/v2/m4_directcot}}
+\caption{Direct multimodal chain-of-thought on the pre-registered 800-question \test{} subsets (historical benchmarks). ``At cap'': outputs that reached the original budget (320 tokens; 384 on o1-Bool). ``Still at 1{,}024'': after re-generation. Paired differences: \onto{} minus direct CoT on identical questions, image-clustered bootstrap 95\% CI.}\label{v2:tab:m4}\end{table*}
+
+\subsubsection{CHiLS-style hierarchical label-set baseline}\label{v2:sec:chils}
+CHiLS \citep{novack2023chils} replaces a class by its subclasses, taken from a hierarchy or generated by a language model, scores the class by its best subclass, and optionally reweights by the superclass score. It is the closest non-LLM-compiler mechanism to taking a maximum over compiled leaves, so it tests whether \onto{}'s advantage comes from interpreting the ontology or from leaf-set aggregation alone. We adapt it to binary existence questions under a user definition; it is a CHiLS-\emph{style} adaptation, not the published system, which classifies among $K$ classes with CLIP. Every variant uses the same calibrated leaf evidence as \onto{} and its own \dev{} threshold:
+\begin{itemize}
+\item \textbf{name-only subclasses}: Qwen2.5-32B-Instruct lists the vocabulary items that are kinds of the category \emph{name}, without the user definition (CHiLS without a hierarchy), scored with and without reweighting by the MLLM's yes-probability for the name (B0);
+\item \textbf{compiled leaves with reweighting}: CHiLS given the user hierarchy, i.e.\ \onto{}'s leaves multiplied by the B0 superclass probability. Without reweighting this variant \emph{is} \ontov{}.
+\end{itemize}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\input{\VtwoTables/v2/chils}}
+\caption{CHiLS-style baselines with identical evidence (historical \test{}; confirmatory Retail rows in \cref{v2:sec:confirm}). $\Delta$: \ontov{} minus method with image-clustered bootstrap CI, Holm within benchmark. ``Exact sets'': name-only subclass sets equal to the compiled definition.}\label{v2:tab:chils}\end{table*}
+% NUMBERS: macros from v2_numbers.tex (chils.json)
+\FloatBarrier
+
+\subsection{Lexical and Definition-Following Analysis}\label{v2:sec:robustness}
+\subsubsection{Counterfactual renaming (name-attributable errors)}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TTold{v1/name_intervention}}
+\caption{Renamed (depth 1--3 nonce) \test{} questions, original vs.\ renamed names. Rules, cross-references, images and gold are identical, and each thresholded method keeps the threshold fitted on the \emph{original} \dev{} split, so only the name differs. $\Delta$err: renamed minus original error rate with an image-clustered bootstrap CI. NI: \% of questions whose answer is unchanged. $^\ast$: 800-question subset fixed in advance; n/r: not run. Direct-CoT VL-32B outputs are complete (no truncation; \cref{v2:sec:m4}).}\label{v2:tab:names}\end{table*}
+\begin{figure*}[!t]\centering\includegraphics[width=0.9\textwidth]{fig_v1_name_intervention.pdf}
+\caption{Share of renamed questions whose answer changes (100$-$NI). Light bars: neutral renaming (control). Dark bars: misleading renaming.}\label{v2:fig:names}\end{figure*}
+\Cref{v2:tab:names,v2:fig:names} apply \cref{sec:problem}. Two findings separate surface sensitivity from the effect of a meaningful name.
+
+\emph{Interfaces that read names are unstable even when the name carries no meaning.} After a neutral renaming only \noOneNeuBoneNI\% (B1) and \noOneNeuBonecNI\% (B1-c) of o1 answers stay the same. The error rate moves in both directions ($\noOneNeuBoneDErr$ [$\noOneNeuBoneLo$, $\noOneNeuBoneHi$] for B1, $\noOneNeuBonecDErr$ [$\noOneNeuBonecLo$, $\noOneNeuBonecHi$] for B1-c), so part of what a single benchmark attributes to ``the ontology'' is sensitivity to arbitrary surface form.
+
+\emph{A meaningful name causes errors, beyond that instability.} \Cref{v2:tab:draws} repeats each renaming with independent name draws. Across three neutral draws the B1-c error rate moves by \dneutralBonecLo{} to \dneutralBonecHi{} points. Across three misleading draws with names of objects that are rarely present (``misleading-absent'') it rises by \dmisleadingabsentBonecLo{} to \dmisleadingabsentBonecHi{} points, and across two draws with names of frequently present objects (``misleading-present'') by \dmisleadingpresentBonecLo{} to \dmisleadingpresentBonecHi{} points. The draw-to-draw range is small compared with the gap between conditions. Because rules, images and gold are unchanged, these errors are name-attributable (\cref{sec:problem}).
+
+\emph{What the errors look like.} With misleading-absent names almost all of the added error is false \emph{no} on gold-yes questions (\dmisleadingabsentBonecYes{} points), while gold-no questions barely move (\dmisleadingabsentBonecNo). Taken alone, this would be consistent with a generic shift towards \emph{no}. Misleading-present names, whose literal objects appear in many images, add somewhat less error on gold-yes questions (\dmisleadingpresentBonecYes{} points) but also raise the error on gold-no questions, which is false \emph{yes} (\dmisleadingpresentBonecNo{} vs.\ \dmisleadingabsentBonecNo{} points for B1-c; \dmisleadingpresentBoneNo{} vs.\ \dmisleadingabsentBoneNo{} for B1). The most economical reading is that, given a real-word name, the model largely answers whether the \emph{literal} object is visible and disregards the definition. That object is usually absent, so most errors are false negatives, and when it is often present some become false positives. The prior-consistent shares (\noOneMisBonecPriorCons\% of B1-c errors agree with the no-definition answer under misleading-absent names) should be read in this light. Since the probe answers \emph{no} for most such names, the share mainly reflects the direction of the errors and is not independent evidence of a prior.
+\begin{table*}[!t]\centering\small\resizebox{0.86\textwidth}{!}{\TTold{v1/rename_draws}}
+\caption{Renaming with several independent draws per condition (o1 renamed questions; original-\dev{} thresholds). $\Delta$err: mean over draws, with the range over draws in brackets. The last two columns split the error change by gold answer: gold-yes errors are false \emph{no}, gold-no errors are false \emph{yes}.}\label{v2:tab:draws}\end{table*}
+
+LLM compilers are affected less, and differently. The 7B and 32B compilers without reasoning list different members after either renaming. Their NI is \noOneNeuSevenNI\% (neutral) and \noOneMisSevenNI\% (misleading) for the 7B compiler and \noOneNeuBigNI\% and \noOneMisBigNI\% for the 32B compiler. On o1 their error rises only under misleading names ($\noOneMisSevenDErr$ and $\noOneMisBigDErr$ points). On o2 even the neutral renaming raises the 7B compiler's error (\cref{v2:tab:names}). With chain-of-thought the 32B compiler keeps NI at \noOneMisCotNI\%, and its error changes by $\noOneMisCotDErr$ [$\noOneMisCotLo$, $\noOneMisCotHi$] points on o1 and $\noTwoMisCotDErr$ on o2. Reasoning over the rules with the image at question time does not protect a 7B model either: direct chain-of-thought loses $\noOneMisDcotSevenDErr$ points under misleading names (NI \noOneMisDcotSevenNI\%). With the completed 32B MLLM, direct chain-of-thought is more robust but not immune: on the renamed o1 questions its accuracy falls from \noOneMisDcotBigOrig\% to \noOneMisDcotBigRen\% under misleading names ($\noOneMisDcotBigDErr$ [$\noOneMisDcotBigLo$, $\noOneMisDcotBigHi$] error points, NI \noOneMisDcotBigNI\%; \noOneMisDcotBigCtoW{} correct$\rightarrow$wrong vs.\ \noOneMisDcotBigWtoC{} wrong$\rightarrow$correct flips). The increase is much smaller than the 7B model's ($\noOneMisDcotSevenDErr$ points), but a meaningful name still causes measurable, name-attributable errors. \onto{} is unchanged by construction (\cref{sec:theory}); we list it as verification of the implementation, not as an empirical finding.
+
+\subsubsection{Rule wording}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TTold{v1/style_robustness}}
+\caption{o1 \test{} accuracy when the same ontology is worded differently (threshold from the original wording's \dev{} split). NI: \% of answers unchanged relative to the original wording. $^\S$\onto{} reads the structured definitions, not rule text, so wording cannot reach its input; the row records that, not a measurement.}\label{v2:tab:style}\end{table*}
+Rule text is the input of B1 and of every compiler. \Cref{v2:tab:style} rewrites the same ontology in four ways a user could plausibly choose; the semantics and gold answers are unchanged.
+\begin{itemize}
+\item \emph{Paraphrased templates} have the largest effect on in-context answering. Paraphrasing the member-list sentence alone moves B1-c from \goOneBonecStd\% to \yBonecParaAcc\% ($\yBonecParaDErr$ error points; NI \yBonecParaNI\%), and paraphrased rules move B1 to \yBoneParaAcc\%.
+\item \emph{A distractor rule} for an unrelated category costs the 7B compiler $\ySevenVerboseDErr$ points (exact categories \ySevenVerboseExact).
+\item \emph{Permuted member order} costs the 7B compiler $\ySevenShufDErr$ points (\ySevenShufExact{} exact).
+\item \emph{Negated exclusions} (``In this task, a \emph{x} is never a \emph{Q}'') are the one wording that hurts the 32B chain-of-thought compiler: $\yCotNegDErr$ points, with \yCotNegExact{} categories exact against \moOneExactThreeTwoBCoT{} with the original wording. On the other wordings it is stable (NI $\geq$ \yCotVerboseNI\%) and even compiles more categories exactly (\yCotParaExact{} with paraphrases).
+\end{itemize}
+Surface wording that leaves the definition unchanged therefore moves the answers of in-context interfaces (by $\yBonecParaDErr$ error points for B1-c under paraphrase) and of the 7B compiler (by $\ySevenVerboseDErr$ with a distractor rule). The 32B chain-of-thought compiler is robust to all wordings except negated exclusions.
+
+\FloatBarrier
+
+\subsection{Boolean and Incomplete-Evidence Evaluation}\label{v2:sec:boolinc}
+V1 used two different rules: a fuzzy min/max score for Boolean accuracy, and crisp Kleene decisions for missing evidence. V2 replaces both with one rule: banded leaf decisions followed by the exact value (\cref{def:val}). This section asks three questions.
+\begin{enumerate}
+\item What does unification cost or gain on the historical Boolean benchmark?
+\item How does the single rule behave as evidence goes missing?
+\item Does it hold up on an independent Boolean population with held-out templates? This part is confirmatory and is reported in \cref{v2:sec:confirm}.
+\end{enumerate}
+
+\subsubsection{One semantics on the historical o1-Bool benchmark}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{\VtwoTables/v2/m3_bool}}
+\caption{o1-Bool (historical \test{}, \mBoolNTest{} questions, A4 evidence). Every rule selects its parameters on \dev{}.}\label{v2:tab:m3bool}\end{table}
+
+\paragraph{V1's fuzzy rule is a banded Kleene rule.} \Cref{sec:theory} states that thresholding the Gödel min/max score at $t<\tfrac12$ is the banded Kleene rule with band $[t,1-t]$ that accepts $T$ and $U$. The two agree on \mFuzzyKleeneEq{} \test{} questions, so V1's Boolean accuracy was already produced by a three-valued rule, with ``not refuted'' read as \emph{yes}.
+
+\paragraph{Crisp decisions lose accuracy.} Deciding every leaf at a single threshold, which is what V1 used for missing evidence, reaches \mBoolCrispAcc\% against \mBoolFuzzyAcc\% for the fuzzy rule.
+\begin{itemize}
+\item The two rules disagree on \mBoolDis{} questions; the fuzzy rule is right on \mBoolDisFuzzy{} of them and the crisp rule on \mBoolDisCrisp.
+\item The gap is mainly false negatives: the crisp rule's FNR is \mBoolCrispFnr\% against \mBoolFuzzyFnr\%.
+\item \Cref{sec:theory} explains why. The fuzzy rule effectively decides positive literals at the low threshold $t$ and negated literals at $1-t$. A single crisp leaf threshold has to serve both, and the \dev{}-optimal compromise is stricter on positive literals.
+\item Negation-induced false positives are rare: \mBoolNegFp{} of the crisp rule's \mBoolFpTotal{} false positives involve a negated leaf decided falsely negative.
+\end{itemize}
+
+\paragraph{The V2 rule.} V2 selects the band $[\mBoolLo,\mBoolHi]$ and the UNKNOWN policy (\mBoolPol) on \dev{}.
+\begin{itemize}
+\item Forced to yes/no, it reaches \mBoolBandedAcc\%. This is between the crisp and fuzzy rules, and below the fuzzy rule, which we report as a small loss.
+\item It answers \mBoolCov\% of questions determinately, with \mBoolDetAcc\% accuracy on those.
+\item It uses the \emph{same} semantics that the missing-evidence and partial-ontology results below rely on, which neither V1 rule could do alone.
+\end{itemize}
+
+\paragraph{Sequential evaluation.} With short-circuiting and the exact check, sequential evaluation equals exhaustive evaluation on \mSeqEq{} questions (\cref{sec:theory}).
+
+\subsubsection{Missing evidence under the same semantics}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{\VtwoTables/v2/m3_missing}}
+\caption{o1-Bool with a random fraction $\rho$ of leaf evidence removed (the leaves become $U$), using the V2 band. A false NO or false YES is a determinate wrong answer, as a percentage of all questions.}\label{v2:tab:m3missing}\end{table}
+\begin{figure}[!t]\centering\includegraphics[width=0.9\columnwidth]{fig_v2_missing.pdf}
+\caption{o1-Bool under missing evidence, using one semantics: the share of determinate answers falls with $\rho$, while accuracy on them changes far less.}\label{v2:fig:missing}\end{figure}
+\Cref{v2:tab:m3missing,v2:fig:missing} remove a random fraction $\rho$ of leaf evidence.
+\begin{itemize}
+\item As $\rho$ grows, the share of determinate answers falls.
+\item Accuracy on the determinate answers changes far less than coverage, because the exact value never asserts an answer that a completion of the missing leaves could overturn (\cref{sec:theory}).
+\item The remaining determinate errors are leaf-decision errors on the leaves that \emph{were} observed.
+\end{itemize}
+A forced yes/no rule hides this distinction: it turns missing evidence into a guess.
+
+\subsection{Where the Accuracy Comes From: Component Replacement}\label{v2:sec:ablate}
+\paragraph{Question.} Which component is responsible for \onto{}'s accuracy, and for its errors? The candidates are perception, compilation, calibration, the decision rule, and abstention. We replace one component at a time while holding the others fixed.
+\begin{itemize}
+\item \emph{Compiler:} the exact reasoner, a 32B chain-of-thought compiler, or a CHiLS-style name-only expansion.
+\item \emph{Evidence source:} the oracle labels, which give perfect perception; the plain MLLM margin; OWLv2 alone; the margin fused with the trained \groundmllm{} lens; plain margin plus OWLv2 (A4-plain); and fused margin plus OWLv2 (A4, V1's deployed evidence).
+\item \emph{Decision rule:} V1's single threshold, or V2's banded leaf decisions with the exact value.
+\end{itemize}
+Every non-oracle source is calibrated with the same pooled-plus-per-leaf logistic fitted on \dev{} labels. Every cell selects its own threshold, or its own band and UNKNOWN policy, on \dev{} and is evaluated once on the historical \test{}. For flat concepts the exact value has a closed form ($T$ iff $\max_{c\in L}p>\tau_{hi}$, $F$ iff $\max\le\tau_{lo}$). It was asserted equal to the reference implementation on every \dev{} question.
+
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{\VtwoTables/v2/ablation}}
+\caption{Component replacement on the historical flat benchmarks (\test{} accuracy, \%). V1: one \dev{} threshold on $\max_{c\in L}p$. V2: the banded rule with \dev{}-selected band and UNKNOWN policy, answers forced to yes/no. Cov./Sel.: share of determinate answers under the V2 band, and accuracy on them. Oracle labels: exhaustive COCO labels used as evidence.}\label{v2:tab:ablate}\end{table*}
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_ablation.pdf}
+\caption{Exact-reasoner accuracy (historical \test{}) for each evidence source. Circles: V1 rule. Squares: V2 banded rule forced to yes/no. Triangles: V2 rule on its determinate answers only. Evidence sources are categories, not an ordered axis.}\label{v2:fig:ablate}\end{figure*}
+\paragraph{Perception dominates the residual error.}
+\begin{itemize}
+\item With oracle labels, the exact reasoner is correct on every question, as \cref{sec:theory} requires.
+\item With real evidence, its error is \abPercErrMin--\abPercErrMax\% (\cref{v2:tab:ablate}). All of that error is perception: under complete evidence, every error is a leaf-decision error.
+\item A 32B chain-of-thought compiler with oracle labels reaches \abCotOracleMin--\abCotOracleMax\%. This bounds the error that comes from compilation alone on these flat definitions.
+\end{itemize}
+
+\paragraph{The trained lens is not needed.} Plain MLLM margin plus OWLv2 (A4-plain) is within \abPlainGapMax{} points of the fused evidence on every benchmark under the V1 rule. This is why the confirmatory evaluation (\cref{v2:sec:confirm}) can drop every trained component.
+
+\paragraph{The banded rule does not raise forced accuracy.} With A4 evidence, V2 minus V1 forced accuracy ranges from \abVtwoMinusVoneMin{} to \abVtwoMinusVoneMax{} points, and V2 is lower on \abVtwoLower{} of \abNBench{} benchmarks. The \dev{}-selected band, with UNKNOWN resolved as YES, is very close to a single threshold and adds selection noise. We report this as a loss of the V2 rule on forced flat accuracy.
+
+The band pays off as a \emph{selective} decision. With A4 evidence:
+\begin{itemize}
+\item \abCovMin--\abCovMax\% of answers are determinate;
+\item accuracy on those answers is \abSelMin--\abSelMax\%;
+\item the remaining questions are flagged UNKNOWN instead of being guessed.
+\end{itemize}
+This is the same rule that handles missing evidence and partial ontologies (\cref{v2:sec:boolinc}). We adopt it for the semantics it provides, not for flat accuracy.
+
+\paragraph{Second source.} OWLv2 alone is the weakest evidence source on every benchmark. Adding it to the MLLM margin has mixed effects:
+\begin{itemize}
+\item it helps most on WordNet (plain margin) and Open Images (fused margin);
+\item it slightly lowers o1 accuracy.
+\end{itemize}
+The second source is therefore a small, benchmark-dependent refinement, not the source of \onto{}'s accuracy.
+
+\paragraph{CHiLS-style expansion.} Replacing the compiled leaves with name-only subclasses tests whether ontology interpretation matters at all, or whether hierarchical aggregation over a name expansion would do. Results are in \cref{v2:sec:chils}.
+
+\subsection{Calibration and Confidence Reliability}\label{v2:sec:calib}
+\paragraph{Question.} V1 reported a low pooled ECE together with a large positive-class ECE. Is the leaf evidence miscalibrated where it matters, and does the calibration survive a distribution shift?
+
+\paragraph{Protocol.} Four calibrators are compared on \dev{} by 5-fold cross-validated NLL:
+\begin{itemize}
+\item A1: fused margin only;
+\item A4: fused margin plus OWLv2 with per-leaf offsets;
+\item A4b: class-balanced A4;
+\item A4iso: A4 followed by isotonic regression.
+\end{itemize}
+Each is evaluated once on the historical \test{} leaf labels, with metrics reported overall, per class (positive or negative), per object size and per category frequency. The confirmatory shift test applies A4-plain, fitted on historical train2014 \dev{}, unchanged to the fresh val2014 \test{} images.
+
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{\VtwoTables/v2/calibration}}
+\caption{Leaf-level calibration. ECE uses 15 equal-width bins. ECE$_{+}$ and ECE$_{-}$ are computed over positive and negative leaf instances only. $^\star$: the calibrator selected by \dev{} cross-validated NLL. Last row: A4-plain under distribution shift (fresh images, calibrator fitted on historical \dev{}).}\label{v2:tab:calib}\end{table*}
+
+\begin{figure}[!t]\centering\includegraphics[width=0.85\columnwidth]{fig_v2_reliability.pdf}
+\caption{Reliability of the A4 leaf probabilities on the historical \test{} (bins with at least 20 instances).}\label{v2:fig:reliability}\end{figure}
+\paragraph{What the positive-class ECE measures.} For the selected calibrator (A4), the pooled ECE on \test{} is \cEce{} and the AUROC is \cAuroc{}. The positive-class ECE is \cEcePos{}. Within the positive class every label is 1, so this ECE reduces to $1-\bar p_{+}$, and the mean positive-class probability is \cMeanPos{}. The low mean has a specific source: the mean is \cPosSmall{} for small positive objects and \cPosLarge{} for large ones.
+
+The positive-class ECE is therefore a \emph{recall shortfall on small objects}, not general miscalibration. A calibrator cannot remove it without raising false positives on the far more numerous negatives.
+
+\paragraph{The relevant quantity is the operating point.} Decisions are made at a \dev{} threshold ($\tau=\cTau$), where the leaf-level false-negative rate is \cFnr\% and the false-positive rate is \cFpr\%. \Cref{v2:tab:threshold} shows that lowering the threshold trades false negatives for false positives smoothly. The banded rule (\cref{sec:fmethod}) makes this trade-off explicit: probabilities between the two thresholds become UNKNOWN instead of being forced.
+
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{\VtwoTables/v2/threshold_sensitivity}}
+\caption{Leaf-level FPR and FNR (\%) of A4 on the historical \test{} as a function of the leaf threshold.}\label{v2:tab:threshold}\end{table}
+
+\paragraph{Source disagreement.} We binarise each source: the calibrated MLLM-only score at its \dev{} threshold, and the detector score at 0.3. The two sources then disagree on \cDis{} \test{} leaf instances. The MLLM is right in \cDisM{} of these and the detector in \cDisD{}. This is why the detector is a second source and not a replacement.
+
+\paragraph{Other backbones.} With LLaVA-1.5-7B and InternVL2.5-8B evidence, the positive-class ECE is \cLlavaEcePos{} and \cInternEcePos{}. Again this reflects recall rather than over-confidence.
+
+\paragraph{Distribution shift.} On the fresh images, A4-plain, which was never refitted, has ECE \cShiftEce{}, Brier score \cShiftBrier{} and mean positive probability \cShiftMeanPos{}. Its use on the confirmatory data is therefore a genuine transfer test, and every confirmatory threshold and band was chosen on fresh \dev{} (\cref{v2:sec:confirm}).
+
+\paragraph{Limitation.} All calibration is per leaf. No calibration guarantee is claimed at the level of concepts or answers.
+
+\subsection{Computational Efficiency of the Second Configuration: Measured End-to-End Workloads}\label{v2:sec:cost}
+\paragraph{Question.} V1 composed per-question costs from per-unit timings, and its VL-32B unit times excluded the image prefill (\cref{v2:sec:costhist}). What does each method actually cost end to end, on realistic workloads?
+
+\paragraph{Protocol.} We use one exclusive GPU per model and GPU-synchronised wall-clock time over 20 fresh images and the o1 ontology. Every timing includes everything a method needs after the model is loaded: image read, decoding, preprocessing, prefill, queries and decisions. Model loading is timed separately. The workloads are:
+\begin{itemize}
+\item one question per image;
+\item ten questions;
+\item five ontologies with ten questions each;
+\item 30 ontology versions with ten questions each;
+\item a cold cache versus a warm cache;
+\item a partially warm cache;
+\item one newly introduced leaf;
+\item the exact value of a 20-leaf non-unate formula.
+\end{itemize}
+
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{\VtwoTables/v2/cost_measured}}
+\caption{Measured seconds per image on one A6000 (7B unless stated). \onto{} rows include the leaf queries the workload needs. ``Warm'' means the image's leaf decisions are cached. VL-32B rows include the image prefill, which V1's per-unit model omitted.}\label{v2:tab:costm}\end{table}
+\paragraph{Single ontology, few questions: in-context answering is cheaper.}
+\begin{itemize}
+\item With one question per image, \onto{} costs \kWoneOnto\,s: a prefill plus sequential leaf queries. B1-c costs \kWoneBonec\,s and 7B direct CoT \kWoneCot\,s.
+\item With ten questions, \onto{} costs \kWtwoOnto\,s against \kWtwoBonec\,s for B1-c.
+\item For one ontology and few questions, in-context answering with a 7B model is therefore the cheapest option, and we state this as a limitation of \onto{}.
+\end{itemize}
+
+\paragraph{Evidence reuse: several ontologies or versions.}
+\begin{itemize}
+\item With five ontologies of ten questions each over the same images, \onto{} with MLLM-only evidence costs about the same as B1-c: \kWthreeOnto\,s against \kWthreeBonec\,s. Evidence for the union of leaves is computed once, while B1-c re-asks each question. With the detector pass added (upper bound below), B1-c is still cheaper at this scale.
+\item Over 30 ontology versions with ten questions each, \onto{} needs \kWfourOntoTotal\,s in total with MLLM-only evidence (the first version's evidence plus decisions only), plus at most \kOwlPerImg\,s for the detector. B1-c re-asks every version for \kWfourBonec\,s. This is where evidence reuse pays off.
+\item A warm-cache decision takes about \kWfiveWarmUs\,$\mu$s, and the exact value of a 20-leaf non-unate formula takes \kWnine\,ms on CPU.
+\item Caching all 80 leaves of an image cold costs \kWfiveCold\,s.
+\item A leaf introduced by an edit costs \kWsevenNew\,s per image.
+\item These \onto{} rows time the MLLM leaf queries only. The OWLv2 pass of the two-source evidence adds at most \kOwlPerImg\,s per image. That figure is the whole detector job's wall time divided by its images, model load and a shared GPU included, so it is an upper bound and was not measured in isolation.
+\end{itemize}
+
+\paragraph{Larger models.} With the image prefill included, VL-32B B1-c costs \kBigOne\,s for one question and \kBigTen\,s for ten. Loading the models once takes \kmLoadSeven\,s (7B) and \kmLoadBig\,s (VL-32B).
+
+\paragraph{Reconciliation with V1's cost model.} V1 composed per-question costs from separately timed units, and those units were biased in both directions.
+\begin{itemize}
+\item For a single image and question, the model gave \kModelBigOne\,s for VL-32B B1-c, because the 32B image prefill was omitted. The measured cost is \kBigOne\,s.
+\item The same model gave \kModelSevenOne\,s for 7B B1-c, against \kWoneBonec\,s measured.
+\item It gave \kModelOntoOne\,s for \onto{} on demand, against \kWoneOnto\,s measured.
+\end{itemize}
+We therefore replace V1's composed totals with the measurements above. V1's qualitative conclusion survives only in its weaker form: \onto{} is \emph{not} cheaper for a single ontology, and it becomes cheaper when evidence is reused across ontologies, versions or many questions.
+
+
+\subsubsection{Historical cost model (first configuration)}\label{v2:sec:costhist}
+\paragraph{Measured units.} All units are measured on an RTX A6000 in bf16 (32B models in 4-bit NF4), batch size 1:
+\begin{itemize}
+\item an image prefill: \kPre\,s;
+\item a cached-prefix leaf query: \kLeaf\,s;
+\item OWLv2 scoring of all 80 leaves: \kOwl\,s per image;
+\item an in-context question with a shared image prefix (B1-c): \kBonec\,s;
+\item 32B-CoT compilation: \kComp\,s per category, plus \kLoadBig\,s to load the model;
+\item direct multimodal CoT: \kCotSeven\,s (7B) and \kCotBig\,s (32B) per question;
+\item symbolic compilation: \kSymUs\,$\mu$s per category;
+\item a decision from cached evidence: \kDecUs\,$\mu$s.
+\end{itemize}
+The totals below are compositions of these units under stated workloads; no unit is estimated. Units come from different runs: the image prefill (\kPre\,s) includes image loading and pre-processing in the profiling process, and is not comparable to the decode-time prefill of the \groundmllm{} MLLM in \cref{v2:tab:eff}. \textbf{Correction.} V1's per-unit in-context VL-32B seconds \emph{exclude} the image prefill of the 32B model, while \onto{}'s cold-cache units include the 7B prefill; the V1 totals therefore understate the VL-32B rows. Measured end-to-end costs for complete workloads, including every prefill, and their reconciliation with this model are in \cref{v2:sec:cost}. Direct-CoT seconds are recomputed with the completed 1{,}024-token outputs (\cref{v2:sec:m4}).
+
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TTold{v1/cost_scenarios}}
+\caption{Total GPU seconds composed from measured units. Workloads: \kScenarioLegend{} ``Cold'': all 80 leaves are scored once per image and cached. ``Warm'': evidence already cached, so a new ontology or edit costs CPU only. ``On demand'': no cache, with sequential evaluation per question. ``--'': unit not yet measured.}\label{v2:tab:cost}\end{table*}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_v1_cost.pdf}
+\caption{GPU seconds per question as more ontologies or ontology versions are queried on the same 300 images (log--log). The B2-32B-CoT curve includes its per-ontology compilation.}\label{v2:fig:cost}\end{figure}
+
+\paragraph{When \onto{} is cheaper, and when it is not.} For a single ontology with few questions per image, in-context answering is cheaper. Cached evidence for all 80 leaves costs more than a few in-context questions (\cref{v2:tab:cost}, single image and single question). The evidence is shared by every ontology and every edit, so the cost per question falls with each additional ontology (\cref{v2:fig:cost}). The cold-cache total drops below B1-c's at \kBreakEvenOneZeroNine{} ontologies at the benchmark's load of \kQImgBench{} questions per image, at \kBreakEvenThree{} with 3 questions per image, and at \kBreakEvenOne{} with one question per image. Once evidence is cached, a new ontology or an edit costs only symbolic compilation and decisions, which is microseconds. On-demand sequential evaluation is the cheaper mode for a single sparse query, because it visits \aoOneSaving\% fewer leaves than exhaustive evaluation.
+
+\paragraph{The strongest compiler pays per ontology and per edit.} B2-32B-CoT needs the same per-image evidence as \onto{} to reach its accuracy (\cref{v2:sec:results}). On top of that it pays \kComp\,s per category for every ontology and every edit, plus loading a 32B model. In the edit scenario of \cref{v2:tab:cost} (one ontology, 49 single-category edits) this is the main difference from \onto{}. Direct multimodal chain-of-thought pays per question and does not amortise at all.
+
+\paragraph{The \groundmllm{} MLLM.} The decoding cost of the in-network modules is reported in \cref{v2:tab:eff,v2:fig:pareto}. Per token, \groundmllm{} decodes faster than VCD and OPERA, while SPIN, ASD and VTI are faster than \groundmllm{}; prefill times are in the table.
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TRold{efficiency}}\caption{Inference efficiency of the \groundmllm{} MLLM and baselines (all profiling repeats averaged; reserved VRAM from the second session; ``--'': no run).}\label{v2:tab:eff}\end{table*}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_J_efficiency_pareto.pdf}\caption{Quality versus decode latency for the \groundmllm{} MLLM modules and baselines.}\label{v2:fig:pareto}\end{figure}
+\FloatBarrier
+
+\subsection{Error and Failure Analysis}\label{v2:sec:failure}
+\paragraph{Where \onto{} fails.} By \cref{sec:theory}, every \onto{} error is a leaf-decision error. Missed small objects and hallucinated leaves dominate. Small objects are hardest for every method (\nVuSmallGOne\% for \onto{} vs.\ \nVuSmallBOne\% for the best baseline on o1). The examples in \cref{v2:fig:examples} were drawn with a fixed seed within strata. They show prior-conflict cases on which the 7B LLM-compiled baseline (B2-7B) fails, and \onto{} failures that are grounding errors, e.g.\ a keyboard read as a remote control. None is a misinterpretation of the ontology.
+\begin{figure*}[!t]\centering\includegraphics[width=0.92\textwidth]{fig_N_ontocontrol_examples.pdf}\caption{\ontocontrol{} \test{} examples drawn with a fixed seed within strata (four successes, two failures).}\label{v2:fig:examples}\end{figure*}
+
+\paragraph{Where the strongest compiler fails.} B2-32B-CoT's residual errors are concentrated in a few categories (\cref{v2:tab:paired}), and on the benchmark ontologies every one of its incorrect lists is an \emph{omission} (the stress set contains one addition; \cref{v2:tab:stress}). On o1 it compiles \moOneExactThreeTwoBCoT{} categories exactly. The same class is dropped from three nested (depth-2 and depth-3) definitions that inherit it, and one member is dropped from an edited real-word category. On WordNet all of its incorrect lists are edited categories. The omissions cause \poOneLogical{} logical errors on o1 \test{} questions and \poOnemisleadingLogical{} under misleading names, where it compiles only \moOnemisleadingExactThreeTwoBCoT{} categories exactly. Because the failures are omissions inside nested or edited definitions, they are exactly the cases a user cannot spot-check without an independent reference, and in \onto{} that reference is the compiler itself.
+
+\paragraph{Where in-context answering fails.} B1 and B1-c fail on prior conflicts (\cref{v2:tab:conflict}) and under misleading names (\cref{v2:tab:names}). Their errors under the misleading renaming predominantly agree with the model's no-definition answer for the new name (\cref{v2:sec:robustness}).
+
+\paragraph{Where the abstention band helps.} A \dev{}-chosen band around the threshold trades coverage for risk. On o1 the error rate among answered questions falls from \roOneRiskZero\% at full coverage to \roOneRiskThree\% at \roOneCovThree\% coverage (\cref{v2:fig:risk}). The curves are not monotone: on o2, risk at about 40\% coverage is almost as high as at full coverage. Confidence-based abstention is therefore not a reliable safeguard here, and we report the curves without claiming a guarantee.
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_v1_risk_coverage.pdf}
+\caption{Risk--coverage of the V1 rule with a symmetric abstention band around the \dev{} threshold (\test{}).}\label{v2:fig:risk}\end{figure}
+
+\subsubsection{Semantics at the boundary of the fragment}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/w6_symbolic}}
+\caption{Symbolic boundary tests of the reference compiler (\cref{sec:theory}).}\label{v2:tab:w6sym}\end{table}
+\paragraph{Symbolic tests.} The reference compiler reproduces every stored compilation of all eight ontology variants, flattens nesting up to depth 200, treats repeated and overlapping operands as set union, and is invariant under 1{,}000 random renamings (\cref{v2:tab:w6sym}). It rejects cycles, contradictory edits (add and remove the same leaf), edits that name a non-groundable concept, and an unsupported negation operator, and the rejection propagates to dependants. An operand that is defined nowhere makes the concept \textsc{partial}. Such a concept is then answered YES only when a known leaf is positive, and otherwise UNKNOWN.
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v1_w6.pdf}
+\caption{Boundary behaviour on o1 \test{} with cached evidence and fixed \dev{} thresholds. (a,b) A random fraction $\rho$ of leaves loses its evidence (20 draws). The closed-world rule treats missing as absent; the three-valued rule answers UNKNOWN when a missing leaf could change the answer. (c) Random unions of $k$ leaves over the 300 \test{} images (20 random sets per $k$): false-positive rate of the A0 and V1 rules.}\label{v2:fig:w6}\end{figure*}
+\paragraph{Compiler stress test.}\label{v2:sec:stress} The reasoner's compilation is exact and validating by construction, so the useful question is how language-model compilers behave on the same inputs (\cref{v2:tab:stress}). Each compiler was explicitly allowed to answer INVALID. On \trND{} definition chains of depth 4--10, the 32B chain-of-thought compiler is exact on \trThreeTwoBCoTExactD, and on \trNE{} concepts with removals inherited through a sub-concept it is exact on \trThreeTwoBCoTExactE. More importantly, of \trNInvalid{} invalid definitions (cycles, contradictory edits, attribute conditions) it silently returns a member list for \trThreeTwoBCoTSilentInvalid; the 32B compiler without reasoning does so for \trThreeTwoBSilentInvalid{} and the 7B compiler for \trSevenBSilentInvalid. When a member is outside the vocabulary, every compiler drops it without comment (\trThreeTwoBCoTRefusedOov{} refusals), whereas the reasoner marks the concept \textsc{partial} and answers UNKNOWN where the missing member matters. A prompted compiler fails quietly exactly where a user is least likely to check.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/stress}}
+\caption{Compiler stress test (no images): number of concepts per outcome. Every compiler was allowed to answer INVALID. The reasoner's outcome is the expected one by construction.}\label{v2:tab:stress}\end{table}
+
+\paragraph{Missing coverage.} When a leaf of $L(Q)$ has no evidence, a closed-world answer silently treats it as absent. With 10\% of leaves unavailable, the closed-world rule answers \emph{no} wrongly on \wCwUnZeroOneZero\% of questions; at 30\% the rate is \wCwUnZeroThreeZero\% (\cref{v2:fig:w6}a; \cref{v2:tab:w6cov}). The three-valued rule of \cref{sec:theory} answers UNKNOWN instead. Its unjustified \emph{no} rate falls to \wTvUnZeroOneZero\% and \wTvUnZeroThreeZero\%, which are the residual visual errors, and accuracy on answered questions stays at \wTvAccZeroOneZero--\wTvAccZeroThreeZero\%. The price is coverage: \wTvCovZeroOneZero\% and \wTvCovZeroThreeZero\% of questions are answered. A confidence-based abstainer that answers the same number of questions is about as accurate at $\rho\geq0.1$ (\wCfAccZeroOneZero\% and \wCfAccZeroThreeZero\%) and more accurate at $\rho=0.05$ (\wCfAccZeroZeroFive\% vs.\ \wTvAccZeroZeroFive\%), but it still asserts absence it has not observed on \wCfUnZeroOneZero\% and \wCfUnZeroThreeZero\% of questions. The specific value of the three-valued rule is therefore sound \emph{no} answers, not higher accuracy. On the Boolean scene concepts (crisp leaf decisions at the leaf-level \dev{} threshold, a different rule from the min/max scoring of \cref{v2:tab:bool}), where negation can turn a missing leaf into a wrong \emph{yes} as well as a wrong \emph{no}, the closed-world rule errs on \bmCwNoZeroThreeZero\% (false \emph{no}) and \bmCwYesZeroThreeZero\% (false \emph{yes}) of questions at $\rho=0.3$; Kleene evaluation reduces these to \bmTvNoZeroThreeZero\% and \bmTvYesZeroThreeZero\% while answering \bmTvCovZeroThreeZero\% of questions.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/w6_coverage}}
+\caption{Missing leaf coverage on o1 \test{} (mean of 20 draws). ``Unjustified no'': answered \emph{no} while $y_{\mathcal{T}}=1$, as a percentage of all questions.}\label{v2:tab:w6cov}\end{table}
+
+\paragraph{Large unions.} False positives grow with the size of the union, as \cref{sec:theory} predicts. For random unions of 32 leaves the A0 false-positive rate is \wUnionFpAThreeTwo\%, and calibration lowers it to \wUnionFpVThreeTwo\% (\cref{v2:fig:w6}c; \cref{v2:tab:w6unions}). Very broad user categories are therefore the regime in which leaf calibration matters most. The benchmark's own categories (2--20 leaves) lie where both rules are accurate.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/w6_unions}}
+\caption{Random unions of $k$ leaves on the 300 \test{} images (20 random sets per $k$; gold from exhaustive COCO labels). At $k=80$ every image is positive.}\label{v2:tab:w6unions}\end{table}
+
+\paragraph{Incorrect evidence.} \Cref{sec:theory} makes \onto{} exactly as good as its leaf decisions. When a random fraction $\varepsilon$ of (image, leaf) MLLM scores is replaced by a score drawn from the opposite class (random label-flip noise; the detector source is left clean), accuracy falls from \wCorrAZeroZeroZero\% to \wCorrAZeroOneZero\% at $\varepsilon{=}0.1$ for A0, and from \wCorrVZeroZeroZero\% to \wCorrVZeroOneZero\% for the two-source V1 rule (\cref{v2:tab:w6corr}). The clean detector source cushions the loss, by construction of this test, but does not remove it. Compilation cannot correct evidence, and a system that needs that robustness must invest in the verifier.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TTold{v1/w6_corruption}}
+\caption{Random label-flip noise on a fraction $\varepsilon$ of leaf MLLM scores (10 draws; detector scores clean), o1 \test{}.}\label{v2:tab:w6corr}\end{table}
+
+\paragraph{Ontology corruption and evidence noise.} If the \emph{given} ontology is corrupted while gold follows the true one, accuracy degrades smoothly (\cref{v2:fig:robust}). With Gaussian noise added to every method's evidence, compiled leaves remain ahead of every 7B-scale baseline at every noise level (\nNoiseGFourOne\% vs.\ \nNoiseBllmFourOne\% at $\sigma{=}4$; \cref{v2:tab:noise}).
+\begin{figure*}[!t]\centering\includegraphics[width=0.92\textwidth]{fig_I_robustness.pdf}
+\caption{Left and centre: the given ontology is corrupted or truncated while gold follows the true ontology (mean $\pm$ SD over five checkpoints of the mean of ten draws). Right: Gaussian noise on every method's evidence (A0 rule).}\label{v2:fig:robust}\end{figure*}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TRold{noise_robustness}}\caption{Evidence-noise robustness (A0 rule; o1 and o2).}\label{v2:tab:noise}\end{table}
+\FloatBarrier

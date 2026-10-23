@@ -1,0 +1,125 @@
+\section{First Confirmatory Round: Retail and Bool-V2 (V2 configuration)}\label{sec:app:confirm1}\label{v2:sec:confirm}
+This appendix reproduces, unchanged in substance, the pre-registered analysis of the first confirmatory round, which evaluated the second configuration (\ontovv{}: banded decisions, enumeration-capped supervaluation, whole-ontology certificates). Its outputs have since been inspected; the controlled translator comparison on these benchmarks is in \cref{sec:res-bool} and the V5 configuration's post-hoc results on them in \cref{sec:posthoc:v2}. Everything in this round uses data that did not exist when the first configuration was developed:
+\begin{itemize}
+\item fresh val2014 images: \mRetailNImg{} \test{} images for Retail and \mBoolVTwoNImg{} for Bool-V2, after the LVIS-overlap exclusion;
+\item an independently authored product taxonomy;
+\item a Boolean formula population whose \test{} templates were never seen on \dev{}.
+\end{itemize}
+The analysis code and the hypotheses were committed before any model output on these images existed (\cref{sec:fsetup}). Evidence is A4-plain throughout, with no trained \groundmllm{} component. Every threshold, band and UNKNOWN policy, for every method, is chosen on fresh \dev{}.
+
+\subsection{Retail: an independently authored taxonomy (closed reading)}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{\VtwoTables/v2/confirm_retail}}
+\caption{Retail-CLOSED, fresh \test{} (\mRetailNTest{} questions, \mRetailNImg{} images, \mRetailNCat{} taxonomy categories). $\Delta$: \ontovv{} minus the method, in accuracy points. Intervals resample images, or images and categories jointly (10{,}000 resamples). Compilers (B2) and CHiLS-style rows use \ontovv{}'s evidence and decision procedure with their own \dev{} selection.}\label{v2:tab:retail}\end{table*}
+\paragraph{Result.} On the independently authored taxonomy (\cref{v2:tab:retail}), \ontovv{} reaches \hRetailVtwoAcc\%.
+\begin{itemize}
+\item \emph{In-context answering is less accurate.} B0 reaches \hRetailBzeroAcc\%, B1 \hRetailBoneAcc\% and B1-c \hRetailBonecAcc\%. The lead over B1-c is $\hRetailBonecD$ points, with 95\% intervals $[\hRetailBoneciLo,\hRetailBoneciHi]$ over images and $[\hRetailBonecLo,\hRetailBonecHi]$ over images and categories.
+\begin{itemize}
+\item The lead is not significant under the pre-registered test after Holm correction (H1, $p=\pHoneRetail$), and its interval includes zero once categories are resampled.
+\item With only \mRetailNCat{} categories, Retail cannot establish an advantage over in-context answering by itself.
+\end{itemize}
+\item \emph{CHiLS-style name expansion does much worse.} Name-only subclasses reach \hRetailChNameAcc\% (\hRetailChNameRwAcc\% with name reweighting), close to B0, so the product-category names do not reliably tell a model which objects count. With the compiled leaves, name reweighting lowers accuracy to \hRetailChHierRwAcc\%.
+\item \emph{The strongest compiler ties exactly.} The 32B chain-of-thought compiler compiles all categories correctly (\hRetailCotCorrect), so with the same evidence and rule it gives the same answers: $\Delta=\tostD$, TOST equivalent within the pre-stated $\pm1$ point (H2).
+\item \emph{One compiler wins.} The 32B compiler \emph{without} chain-of-thought is \emph{more} accurate than \ontovv{}: $\Delta=\hRetailBigD$, image interval $[\hRetailBigiLo,\hRetailBigiHi]$, two-way $[\hRetailBigLo,\hRetailBigHi]$. It compiles \hRetailBigCorrect{} categories exactly. Its answers can therefore differ from \ontovv{}'s only through the one deviating category and through its own \dev{}-selected band, so part of its advantage comes from \emph{not} following the taxonomy's definition. We still report it as a loss in closed-reading accuracy.
+\item \emph{Direct chain-of-thought.} The 7B model reaches \hRetailDcAcc\% on its fixed \hRetailDcN-question subset, where \ontovv{} reaches \hRetailDcVtwo\%.
+\item \emph{UNKNOWN.} \hRetailDet\% of \ontovv{}'s answers are determinate, with \hRetailDetAcc\% accuracy on them.
+\end{itemize}
+
+\subsection{Retail: the open reading (H3)}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\input{\VtwoTables/v2/h3_open}}
+\caption{Retail under the OPEN reading. Every category also contains product types outside the image vocabulary, so a NO answer is never justified. The correct output is YES if a member is present and UNKNOWN otherwise. Forced-binary methods are scored by turning their \emph{no} into NO.}\label{v2:tab:h3}\end{table*}
+\paragraph{Result (H3).} Under the open reading every category contains product types that no image vocabulary covers, so a NO answer is never justified.
+\begin{itemize}
+\item \ontovv{} treats those types as external names and gives no NO answer at all (\hOpenVtwoNo\%; \cref{v2:tab:h3}). It answers YES with a witness on \hOpenVtwoRecall\% of the questions whose category is visibly present, and UNKNOWN otherwise, for an open-reading accuracy of \hOpenVtwoAcc\%.
+\item Every forced-binary method, including \ontovv{}'s own rule forced to yes/no, answers an unjustified NO on \hOpenNoMin--\hOpenNoMax\% of the questions, and reaches at most \hOpenAccMax\% open-reading accuracy.
+\item The difference against B1-c is significant (Holm $p=\pHthree$).
+\item \emph{This holds by construction.} Any rule that never answers NO achieves it. Reading B1-c's \emph{no} as UNKNOWN also gives 0\% unjustified NO, with an open-reading accuracy of \hOpenBonecUnkAcc\% (YES recall \hOpenBonecUnkRecall\%), against \hOpenVtwoAcc\% for \ontovv{}. H3 therefore verifies the semantics on a real taxonomy rather than showing a learned advantage. \ontovv{}'s own forced pipeline, which is identical to the 32B chain-of-thought compiler's on Retail, reaches \hOpenCotUnkAcc\% under the open reading when its \emph{no} is read as UNKNOWN. That is \emph{higher} than the open mode, because the open mode keeps undetermined leaves UNKNOWN, whereas the forced policy resolves them as YES. What it shows in practice is that forced-binary interfaces have no principled way to make this choice, whereas \ontovv{} makes it from the ontology's own status (\textsc{partial}) and certifies it.
+\end{itemize}
+
+\subsection{Bool-V2: new formulas, held-out templates}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{\VtwoTables/v2/confirm_boolvtwo}}
+\caption{Bool-V2, fresh \test{} (\mBoolVTwoNTest{} questions over \mBoolVTwoNCat{} scene concepts built from five templates never seen on \dev{}). Columns as in \cref{v2:tab:retail}. Compiler rows evaluate the model-written formula with \ontovv{}'s evidence and the exact three-valued value.}\label{v2:tab:boolv2}\end{table*}
+\paragraph{Result.} Boolean concepts separate the methods much more sharply than flat ones (\cref{v2:tab:boolv2}). \ontovv{} reaches \hBoolVTwoVtwoAcc\%.
+\begin{itemize}
+\item \emph{In-context answering fails on Boolean definitions.} B0 reaches \hBoolVTwoBzeroAcc\%, B1 \hBoolVTwoBoneAcc\% and B1-c \hBoolVTwoBonecAcc\%. The lead over B1-c is $\hBoolVTwoBonecD$ points, two-way interval $[\hBoolVTwoBonecLo,\hBoolVTwoBonecHi]$ (H1, Holm $p=\pHoneBool$).
+\item \emph{Direct chain-of-thought falls short too.} It reaches \hBoolVTwoDcAcc\% on its subset, against \hBoolVTwoDcVtwo\% for \ontovv{}.
+\item \emph{Compilers write wrong formulas.} The compilers have to write a Boolean formula, and the number of exactly correct formulas among the 64 Bool-V2 concepts is \hBoolVTwoSevenCorrect{} (7B), \hBoolVTwoBigCorrect{} (32B) and \hBoolVTwoCotCorrect{} (32B with chain-of-thought). The 7B compiler often produces no parseable formula at all (\hBoolVTwoSevenParsed{} parsed).
+\item \emph{The strongest compiler trails narrowly.} With the same evidence and the exact value, B2-32B-CoT reaches \hBoolVTwoCotAcc\%. \ontovv{} leads by $\hBoolVTwoCotD$ points, with an image interval of $[\hBoolVTwoCotiLo,\hBoolVTwoCotiHi]$ and a two-way interval of $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$ (H2). Under the pre-registered two-way test this difference is \emph{not} significant (Holm $p=\pHtwoBool$). The compiler's formula errors are real but affect too few questions to separate the two methods reliably.
+\item \emph{UNKNOWN.} \hBoolVTwoDet\% of answers are determinate, with \hBoolVTwoDetAcc\% accuracy on them.
+\end{itemize}
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_confirm.pdf}
+\caption{Confirmatory comparisons on fresh \test{}: \ontovv{} minus each method, with intervals over images (thick) and over images $\times$ categories (thin). Right of zero favours \ontovv{}.}\label{v2:fig:confirm}\end{figure*}
+\subsection{Pre-registered hypotheses}
+The H2 tests below are computed exactly as pre-registered; the first analysis had used an image-only bootstrap, which is corrected here. With Holm correction over the family:
+\begin{itemize}
+\item \textbf{Hold.}
+\begin{itemize}
+\item H1 on Bool-V2 ($p=\pHoneBool$);
+\item H2 formula correctness on Bool-V2: \ontovv{}'s compiled formula is correct for \hFormVtwo{} \test{} concepts, against \hFormCot{} for the 32B chain-of-thought compiler ($p=\pHtwoBoolForm$);
+\item H3 ($p=\pHthree$), which holds by construction.
+\end{itemize}
+\item \textbf{Fail.}
+\begin{itemize}
+\item H1 on Retail ($p=\pHoneRetail$);
+\item H2 accuracy on Bool-V2 against the 32B chain-of-thought compiler ($p=\pHtwoBool$; two-way interval $[\hBoolVTwoCotLo,\hBoolVTwoCotHi]$).
+\end{itemize}
+\item \textbf{Equivalence.} H2 on Retail holds within $\pm1$ point (90\% interval $[\tostLo,\tostHi]$), but this is nearly by construction: once the compiler reproduces the definitions, the two pipelines compute the same thing.
+\end{itemize}
+In short, \ontovv{} is clearly better than answering in context on Boolean definitions. It is \emph{not} shown to be more accurate than the strongest compiler given the same evidence; its demonstrated advantage over that compiler is formula correctness, (\hFormVtwo{} against \hFormCot{}), and not accuracy.
+
+
+\subsection{Post-review analyses (not pre-registered)}\label{v2:sec:postreview}
+Independent reviewers raised three concerns. We answer each on the same fresh \test{} data, and we label these analyses as \emph{not} pre-registered.
+
+\paragraph{Is H1 driven by extra evidence rather than semantics?} \ontovv{} uses a detector and a supervised calibrator, while B1-c uses one holistic MLLM judgement. We therefore re-ran \ontovv{} on the plain MLLM margin alone (sigmoid of the yes/no margin; \dev{} band; no detector, no supervised calibrator). It reaches:
+\begin{itemize}
+\item Bool-V2: \hBoolVTwoPlainAcc\%, against \hBoolVTwoBonecAcc\% for B1-c;
+\item Retail: \hRetailPlainAcc\%, against \hRetailBonecAcc\%.
+\end{itemize}
+The Boolean advantage over in-context answering therefore comes from interpreting the ontology, not from the extra evidence.
+
+\paragraph{Is UNKNOWN just abstention?} We let B1 and B1-c abstain on their least confident questions, at the same coverage as \ontovv{}'s determinate answers.
+\begin{itemize}
+\item Bool-V2, at \hBoolVTwoSelCov\% coverage: \ontovv{} reaches \hBoolVTwoSelVtwo\% against \hBoolVTwoSelBonec\% for B1-c.
+\item Retail, at \hRetailSelCov\% coverage: \hRetailSelVtwo\% against \hRetailSelBonec\%, which is essentially equal.
+\end{itemize}
+On flat taxonomy categories, \ontovv{}'s UNKNOWN therefore behaves like confidence-based abstention. On Boolean definitions it does not.
+
+
+\paragraph{Does a 4.5$\times$ larger MLLM close the gap?} We ran Qwen2.5-VL-32B in context (B0, B1, B1-c) and with direct chain-of-thought (1{,}024 tokens; the few Bool-V2 outputs that were still reasoning at the cap were re-generated with 2{,}048 tokens) on fixed subsets of both benchmarks, paired with \ontovv{} on the same questions (\cref{v2:tab:vl32b}).
+\begin{itemize}
+\item \emph{Bool-V2.} The larger model remains clearly behind: B1-c VL-32B reaches \vlBoolVTwoBonecAcc\% against \vlBoolVTwoBonecVtwo\% for \ontovv{} ($\vlBoolVTwoBonecD$ points, two-way $[\vlBoolVTwoBonecLo,\vlBoolVTwoBonecHi]$). Direct chain-of-thought VL-32B reaches \vlBoolVTwoDcAcc\% ($\vlBoolVTwoDcD$, $[\vlBoolVTwoDcLo,\vlBoolVTwoDcHi]$).
+\item \emph{Retail.} The larger model ties: B1-c VL-32B reaches \vlRetailBonecAcc\% against \vlRetailBonecVtwo\% ($\vlRetailBonecD$, $[\vlRetailBonecLo,\vlRetailBonecHi]$).
+\end{itemize}
+Scale therefore helps flat taxonomy questions but not Boolean definitions.
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{\VtwoTables/v2/vl32b}}
+\caption{Qwen2.5-VL-32B baselines on fixed \test{} subsets of the confirmatory benchmarks (post-review, not pre-registered), paired with \ontovv{} on the same questions.}\label{v2:tab:vl32b}\end{table*}
+
+\paragraph{Why is the 32B compiler better on Retail?} Its accuracy exceeds \ontovv{}'s on \hRetailBigBetterCats{} of the 25 categories and falls below it on \hRetailBigWorseCats{}. The advantage is spread across categories rather than concentrated in its single deviating compile. This is consistent with its separately \dev{}-selected band reaching a better operating point on these images. We did not record that band, so this explanation is our interpretation, not a measurement. It is an accuracy loss of \ontovv{}'s band selection, not evidence that deviating from the taxonomy helps.
+
+\subsection{Certificates at scale}\label{v2:sec:certs_res}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{\VtwoTables/v2/certificates}}
+\caption{Certificates produced for every \test{} question and checked by the verifier, which works from the raw definitions without the compiler. Witness: number of certified leaf decisions in a YES/NO certificate, against the number of leaves in the compiled formula. Tamper: (i) one certified leaf decision flipped in the decision store; (ii) the evidence store's score for one certified leaf moved into the band, so the recorded decision no longer follows; (iii) the queried concept's definition altered. All three are detected by construction (decision check, score-band check, ontology hash); the column confirms that the implementation does what \cref{sec:theory} states.}\label{v2:tab:certs}\end{table*}
+Every certificate produced was accepted by the verifier, which re-derives the formula from the raw definitions without the compiler (\ceAllVer{} of \ceAllN{}).
+\begin{itemize}
+\item \emph{YES/NO certificates.} A YES/NO certificate names on average \ceBoolWit{} of the formula's \ceBoolLeaves{} leaves on o1-Bool, and \ceBoolVWit{} of \ceBoolVLeaves{} on Bool-V2. A reader therefore checks a handful of decisions, not the whole formula.
+\item \emph{UNKNOWN certificates.} Every one exhibits two completions that disagree, so an UNKNOWN is never an unexplained abstention.
+\item \emph{Cost.} Producing and verifying a certificate takes \ceBoolMs{} ms in our unoptimised Python implementation.
+\end{itemize}
+What a certificate shows, and what it does not, is stated in \cref{sec:certs}.
+
+\subsection{Ontology change with evidence reuse}\label{v2:sec:edits_res}
+\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\input{\VtwoTables/v2/edits}}
+\caption{Seeded streams of 30 edits per base ontology (Retail on fresh images). Affected: concepts recompiled per edit (the reverse-dependency closure). New leaf queries: leaves that no earlier version needed, i.e.\ the only new visual evidence an image requires over the whole stream. The 32B-CoT columns are the fair incremental LLM alternative: it re-compiles only the concepts whose rule text changed and reuses earlier lists.}\label{v2:tab:edits}\end{table*}
+\begin{figure*}[!t]\centering\includegraphics[width=0.95\textwidth]{fig_v2_edits.pdf}
+\caption{Edit streams. Left: concepts recompiled per edit. Right: cumulative new leaf queries per image.}\label{v2:fig:edits}\end{figure*}
+
+\paragraph{Exactness and recompilation cost.} After every one of the $4\times30$ edits, incremental recompilation gives the same result as full recompilation (\cref{sec:theory}; checked after every edit). An edit recompiles on average \edOneAff{} (o1), \edTwoAff{} (o2), \edWnAff{} (WordNet) and \edRetailAff{} (Retail) concepts, in well under a millisecond.
+
+\paragraph{Evidence reuse.} Cached leaf decisions stay valid across versions. Over the whole 30-edit stream, an image needs only \edOneNew{}, \edTwoNew{}, \edWnNew{} and \edRetailNew{} new leaf queries on the four bases; everything else is reused.
+\paragraph{The strongest compiler under change.} The 32B chain-of-thought compiler re-compiles only the concepts whose rule text changed: \edOneLlmCalls, \edTwoLlmCalls, \edWnLlmCalls{} and \edRetailLlmCalls{} calls over the four streams, taking \edOneLlmS, \edTwoLlmS, \edWnLlmS{} and \edRetailLlmS{} seconds of 32B generation.
+\begin{itemize}
+\item It also accumulates errors: \edOneLlmErrV, \edTwoLlmErrV, \edWnLlmErrV{} and \edRetailLlmErrV{} of the 31 versions contain at least one wrongly compiled category.
+\item With the same evidence, its mean accuracy over the versions is \edOneAccLlm\% against \edOneAccOnto\% on o1, and \edRetailAccLlm\% against \edRetailAccOnto\% on Retail.
+\item \ontovv{} recompiles in microseconds, exactly.
+\end{itemize}

@@ -1,0 +1,96 @@
+\section{Results, Stage B: the V5 Configuration on PartialMix-V5 and Bool-V5}\label{sec:results}
+% Numbers only through macros (generated/macros.tex, source v5_confirmatory.json -> \VConf... names mirror the \VPostvThree... names of the
+% V3 post-hoc file). The prose of this section is written after the single confirmatory run; the tables are generated. Until then the
+% \VConf... macros render as TBD (macro_fallbacks.tex) and the TODO-CONFIRMATORY comments name the macros each paragraph needs.
+This section reports the second confirmatory round, which evaluates the V5 configuration (decision family selected by cross-validation on the development split, certified tier at $\alpha=\alphadep$, four-source evidence, detector-conditioned acquisition) on the benchmarks frozen for it (\cref{sec:benchmarks}). The configuration, the hypotheses HV5-1 to HV5-5 and the analysis script were locked before any output existed on the Stage B images, and the analysis is run once. We organise the results by research question; \cref{tab:prereg} lists the pre-registered tests with raw and Holm-adjusted $p$-values. The post-hoc record of the same configuration on the earlier benchmarks, which is how the family was chosen, is in \cref{sec:posthoc}.
+
+\subsection{RQ1: Three-state answers under incomplete definitions}\label{sec:results:pm}
+\Cref{tab:pm} reports \bench{PartialMix-V5} \test. The deployed member is \VConfPartialmixVFiveSelectedMember{} (\cref{tab:selection}).
+% TODO-CONFIRMATORY (PartialMix-V5 TEST, T1): write the paragraph from these macros once v5_confirmatory.json exists:
+%   deployed: \VConfPartialmixVFiveMethodsGroundOntoVFiveAccThree \VConfPartialmixVFiveMethodsGroundOntoVFiveYesRecall
+%     \VConfPartialmixVFiveMethodsGroundOntoVFiveJustifiedNoRecall \VConfPartialmixVFiveMethodsGroundOntoVFiveUnknownRecall
+%     \VConfPartialmixVFiveMethodsGroundOntoVFiveUnjustifiedNoPct \VConfPartialmixVFiveMethodsGroundOntoVFiveCoverage
+%     \VConfPartialmixVFiveMethodsGroundOntoVFiveSelectiveAcc \VConfPartialmixVFiveMethodsGroundOntoVFiveUnknownKindsDefinitional
+%   HV5-1 controls: \VConfPartialmixVFiveMethodsBAWithNoReadAsUnknownAccThree (+Delta, CiNineFiveLo/Hi, POneSided),
+%     \VConfPartialmixVFiveMethodsCThreeWayPromptArgmaxAccThree (...), \VConfPartialmixVFiveMethodsDAConfidenceAbstentionAtVFiveCoverageAccThree (...),
+%     \VConfPartialmixVFiveMethodsABOneCOpenBinaryForcedAccThree, \VConfPartialmixVFiveMethodsABOneCOpenBinaryForcedUnjustifiedNoPct,
+%     \VConfPartialmixVFiveMethodsBOneCNoReadAsUnknownIfConceptPartialAccThree (+Delta, Ci)
+%   HV5-2 own variants: \VConfPartialmixVFiveMethodsOwnVariantProductAccThree/Delta/CiNineFiveLo/CiNineFiveHi,
+%     \VConfPartialmixVFiveMethodsOwnVariantCrispAccThree/Delta/CiNineFiveLo/CiNineFiveHi/JustifiedNoRecall/UnjustifiedNoPct/Coverage,
+%     \VConfPartialmixVFiveMethodsOwnVariantBandAccThree/Delta/CiNineFiveLo/CiNineFiveHi/YesRecall/UnknownRecall
+%   p-values: \VConfPreregisteredRawPOneSidedHvFiveOneAVFiveB \VConfPreregisteredRawPOneSidedHvFiveOneBVFiveC \VConfPreregisteredRawPOneSidedHvFiveOneCVFiveD
+%     \VConfPreregisteredRawPOneSidedHvFiveTwoAVFiveNonInferiorToWmcOnePt \VConfPreregisteredRawPOneSidedHvFiveTwoBVFiveNonInferiorToCrispOnePt
+%     and the Holm counterparts \VConfPreregisteredHolmPHvFiveOneAVFiveB ... \VConfPreregisteredHolmPHvFiveTwoBVFiveNonInferiorToCrispOnePt
+\begin{table*}[t]\centering\small
+\GenTableFit{T1_partialmix_v5}{\textwidth}
+\caption{\bench{PartialMix-V5} \test{} (\VGoldPartialmixVFiveTestN{} questions; gold \YES/\NO/\UNK), V5 configuration. Recall per gold state; Unj.\ NO: \NO{} answers whose gold is \YES{} or \UNK, as \% of questions; Cov.: determinate answers. Last column: difference in three-state accuracy with a two-way (image $\times$ concept) \CIlevel{} bootstrap interval. Own variants are the non-selected members of the decision family with their own development operating points. Rows (b)--(d) are the HV5-1 controls; the WMC (product) and crisp variants are the HV5-2 comparators.}\label{tab:pm}
+\end{table*}
+
+\subsection{RQ2: Boolean definitions, translators and exactness}\label{sec:results:bool}
+\Cref{tab:bool} reports \bench{Bool-V5} \test; \cref{tab:exact} the mixed-polarity templates T11--T12, on which strong-Kleene evaluation is not exact (HV5-4); \cref{tab:templates} (Appendix~\ref{sec:app:tables}) the accuracy by template.
+% TODO-CONFIRMATORY (Bool-V5 TEST, T2/T12/T13): macros
+%   deployed: \VConfBoolVFiveMethodsGroundOntoVFiveAcc \VConfBoolVFiveMethodsGroundOntoVFiveCertifiedShare \VConfBoolVFiveMethodsGroundOntoVFiveCertifiedAcc
+%   HV5-3a: \VConfBoolVFiveMethodsBOneCCompiledDefinitionInContextAcc/Delta/CiNineFiveLo/CiNineFiveHi; B0: \VConfBoolVFiveMethodsBZeroAcc; B1: \VConfBoolVFiveMethodsBOneRulesInContextAcc
+%   HV5-3b: \VConfBoolVFiveMethodsOwnVariantProductAcc/Delta/CiNineFiveLo/CiNineFiveHi; band: \VConfBoolVFiveMethodsOwnVariantBandAcc/Delta/...; crisp: \VConfBoolVFiveMethodsOwnVariantCrispAcc/Delta/...
+%   translator: \VConfBoolVFiveMethodsBTwoThreeTwoBCotControlledVFiveSelectedRuleAcc/Delta/CiNineFiveLo/CiNineFiveHi,
+%     \VConfBoolVFiveMethodsBTwoThreeTwoBCotIndependentlyTunedAcc, \VConfBoolVFiveFormulaCorrectTestBTwoThreeTwoBCot \VConfBoolVFiveFormulaCorrectTestParsed
+%     \VConfBoolVFiveFormulaCorrectTestNWrong \VConfBoolVFiveFormulaCorrectTestNConcepts
+%   direct CoT: \VConfBoolVFiveMethodsDirectCotSevenBSubsetAcc \VConfBoolVFiveMethodsDirectCotSevenBSubsetN \VConfBoolVFiveMethodsDirectCotSevenBSubsetVFiveSameSubset
+%   per template: \VConfBoolVFivePerTemplateTFourAcc ... \VConfBoolVFivePerTemplateTOneTwoAcc (and ...N)
+%   HV5-4: \VConfBoolVFiveHvFiveFourExactnessTOneOneTOneTwoN \VConfBoolVFiveHvFiveFourExactnessTOneOneTOneTwoExactDeterminate
+%     \VConfBoolVFiveHvFiveFourExactnessTOneOneTOneTwoKleeneDeterminate \VConfBoolVFiveHvFiveFourExactnessTOneOneTOneTwoDifferPct
+%     \VConfBoolVFiveHvFiveFourExactnessTOneOneTOneTwoExactDeterminateAcc \VConfBoolVFiveHvFiveFourExactnessTOneOneTOneTwoKleeneDeterminateAcc
+%   p-values: \VConfPreregisteredRawPOneSidedHvFiveThreeAVFiveBOneC \VConfPreregisteredRawPOneSidedHvFiveThreeBVFiveNonInferiorToWmcOnePt (+Holm)
+\begin{table}[t]\centering\small
+\GenTableFit{T2_bool_v5}{\columnwidth}
+\caption{\bench{Bool-V5} \test{} (\VGoldBoolVFiveTestN{} questions, forced yes/no), V5 configuration. Difference with two-way \CIlevel{} interval. B1-c is the HV5-3a comparator and the WMC (product) variant the HV5-3b comparator; the controlled translator row uses the deployed member, so only the formula differs.}\label{tab:bool}
+\end{table}
+\begin{table}[t]\centering\small
+\GenTableFit{T12_exactness}{\columnwidth}
+\caption{Exactness on the mixed-polarity templates T11--T12 under the certified tier's leaf decisions (HV5-4): questions on which exact and strong-Kleene evaluation are determinate, the share on which they differ, and accuracy on the determinate answers.}\label{tab:exact}
+\end{table}
+
+\subsection{RQ3: Selection on development data}\label{sec:results:selection}
+\Cref{tab:selection} lists every member of the family with its pooled five-fold held-out accuracy on the Stage B development splits and its full-development operating point; the deployed member is marked. Whether cross-validation separated the members, and whether the fixed tie-break order chose a member that is ahead or behind on \test, is reported in \cref{sec:no_improvement}.
+% TODO-CONFIRMATORY (T3_selection_v5): \VConfPartialmixVFiveSelectedMember \VConfPartialmixVFiveSelectedOpCvAcc \VConfPartialmixVFiveSelectedOpBandLo/BandHi/A/B/AggKind/AggL
+%   \VConfBoolVFiveSelectedMember \VConfBoolVFiveSelectedOpCvAcc \VConfBoolVFiveSelectedOpT \VConfBoolVFiveSelectedOpAggKind \VConfBoolVFiveSelectedOpAggL
+%   ties: \VAheadPartialmixVFiveCvTopTies etc. are only produced for post-hoc benchmarks; for the confirmatory split read the second-best from T3.
+\begin{table}[t]\centering\small
+\GenTable{T3_selection_v5}
+\caption{Decision family members on the Stage B development splits: pooled five-fold held-out accuracy and the full-development operating point; the deployed member is marked.}\label{tab:selection}
+\end{table}
+
+\subsection{RQ4: How much evidence is needed}\label{sec:results:acq}
+\Cref{tab:acq} reports mean MLLM leaf queries per question until the exact value is determinate, for the acquisition policies on \bench{Bool-V5} (HV5-5) and, for comparison, the post-hoc study on Bool-V3 with the V3 banded decisions as the evidence oracle (\VAcqSetting). Every policy returns the full-evidence answer on every question, as \cref{thm:acq} requires, so the policies differ in cost only.
+% TODO-CONFIRMATORY (T9, Bool-V5 rows): \VConfAcquisitionBoolVFiveEigDetMeanQueries \VConfAcquisitionBoolVFiveEigMeanQueries \VConfAcquisitionBoolVFiveProofMeanQueries
+%   \VConfAcquisitionBoolVFivePrevalenceMeanQueries \VConfAcquisitionBoolVFiveEigDetVsEigMeanQueriesSaved/CiNineFiveLo/CiNineFiveHi/POneSided
+%   \VConfAcquisitionBoolVFiveEigDetVsProofMeanQueriesSaved/CiNineFiveLo/CiNineFiveHi/POneSided \VConfAcquisitionBoolVFiveEigDetAgreeWithFullEvidence
+%   p-values: \VConfPreregisteredRawPOneSidedHvFiveFiveAEigDetEigQueries \VConfPreregisteredRawPOneSidedHvFiveFiveBEigDetProofQueries (+Holm)
+\begin{table}[t]\centering\small
+\GenTableFit{T9_acquisition}{\columnwidth}
+\caption{Mean MLLM leaf queries per question until the exact value is determinate; every policy returns the full-evidence answer on every question. Bool-V3 rows: post-hoc study with the V3 banded decisions as the oracle (\VAcqN{} questions). Bool-V5 rows: confirmatory (HV5-5).}\label{tab:acq}
+\end{table}
+
+\subsection{RQ5: Certificates}\label{sec:results:cert}
+The certified tier at $\alpha=\alphadep$ certifies the answers on which the exact supervaluation value under the per-leaf conformal decisions is determinate and agrees with the deployed answer; each carries the logical certificate of \cref{sec:certs}, re-checked by the independent verifier, and the marginal bound of \cref{thm:bound}. Its share and accuracy are reported in \cref{tab:pm,tab:bool} and the label of every \UNK{} (definitional or perceptual) in \cref{tab:pm}.
+% TODO-CONFIRMATORY: \VConfPartialmixVFiveMethodsGroundOntoVFiveCertifiedShare \VConfPartialmixVFiveMethodsGroundOntoVFiveCertifiedAcc
+%   \VConfPartialmixVFiveMethodsGroundOntoVFiveRiskBoundMean \VConfBoolVFiveMethodsGroundOntoVFiveCertifiedShare \VConfBoolVFiveMethodsGroundOntoVFiveCertifiedAcc
+%   \VConfPartialmixVFiveMethodsGroundOntoVFiveUnknownKindsDefinitional (and a ...Perceptual macro if the generator adds one);
+%   verifier acceptance counts on the V5 TEST sets (macro to be added by the generator, e.g. \VConfCertificatesVerified / \VConfCertificatesN).
+
+\subsection{RQ6: Cost under equal caching}\label{sec:cost}
+\Cref{tab:cost} reports median and p95 seconds per image on one idle A6000 for the V5 pipeline with batched leaf queries over one cached image prefix (two-source and MLLM-only), the sequential V3-style leaf queries, and the in-context baseline with the same cached prefix, both pipelines in the same process and interleaved per image. The batching micro-benchmark (\VBenchImages{} images on an \VBenchGpu) gives a median prefill of \VBenchSummarySecondsPrefillMedian{} s, after which asking all 80 leaves takes \VBenchSummarySecondsBatchEightZeroMedian{} s batched against \VBenchSummarySecondsSeqEightZeroMedian{} s sequentially, and the 13 leaves of a typical request \VBenchSummarySecondsBatchOneThreeMedian{} s against \VBenchSummarySecondsSeqOneThreeMedian{} s; one in-context suffix pass costs \VBenchSummarySecondsBOneCSuffixMedian{} s; batched and sequential margins differ by at most \VBenchMaxAbsMarginDiffBatchVsSeq, so batching changes no decision. The Stage A finding that an in-context baseline with equal caching is cheaper per image for small workloads (\cref{sec:res-cost}) stands unless \cref{tab:cost} shows otherwise.
+% TODO-CONFIRMATORY (T10, v5_cost.json): \VCostSummarySecondsWOneOntoBatchedFullMedian ... \VCostSummarySecondsWFourBOneCCachedMemoMedian (and PNineFive),
+%   \VCostSummarySecondsWOneOntoAcqFullMedian; detector share of the per-image cost (macro to be added, e.g. \VCostDetectorSharePct).
+\begin{table*}[t]\centering\small
+\GenTableFit{T10_cost}{\textwidth}
+\caption{Median (p95) seconds per image on one idle A6000, both pipelines in the same process and interleaved per image. Workloads: W1 one question; W2 ten questions; W3 five ontologies $\times$ ten; W4 31 ontology versions $\times$ ten (incremental recompilation; unchanged definitions memoised for the baseline).}\label{tab:cost}
+\end{table*}
+
+\subsection{Pre-registered hypotheses}\label{sec:results:prereg}
+\Cref{tab:prereg} lists the nine pre-registered tests (HV5-1a--c, HV5-2a--b, HV5-3a--b, HV5-5a--b; HV5-4 is a count and is reported in \cref{tab:exact}) with the raw one-sided bootstrap $p$ and the Holm-adjusted $p$ over the family of \VConfPreregisteredFamilySize{} tests. Any hypothesis that does not hold after Holm correction is discussed in \cref{sec:no_improvement}.
+% TODO-CONFIRMATORY (T11): \VConfPreregisteredFamilySize and the Raw/Holm macros listed above.
+\begin{table}[t]\centering\small
+\GenTableFit{T11_prereg}{\columnwidth}
+\caption{Pre-registered hypotheses of Stage B: raw one-sided bootstrap $p$ and Holm-adjusted $p$ over the family.}\label{tab:prereg}
+\end{table}

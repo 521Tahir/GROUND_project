@@ -1,0 +1,60 @@
+\section{Algorithms}\label{sec:app:alg}
+\begin{algorithm*}[!t]\caption{Exact supervaluation $\val(f,\delta)$}\label{alg:exact}
+\begin{algorithmic}[1]
+\Require formula $f$ over leaves and external names; decisions $\delta$ (external names $U$); fixed conflict budget $B$ ($10^6$ conflicts, a constant of the evaluator)
+\State $k\gets\textsc{Kleene}(f,\delta)$ \Comment{strong Kleene, linear}
+\If{$k\in\{T,F\}$} \Return $k$ \Comment{sound (\cref{lem:kleene-sound})} \EndIf
+\If{$f$ is unate} \Return $k$ \Comment{complete on unate formulas (\cref{lem:kleene-unate})} \EndIf
+\State $(\Phi,o)\gets\textsc{Tseitin}(f)$ with one variable per distinct name; add unit clauses for determined variables of $\delta$
+\State $s_T\gets\textsc{SAT}(\Phi\wedge o;B)$, \quad $s_F\gets\textsc{SAT}(\Phi\wedge\neg o;B)$ \Comment{CaDiCaL}
+\If{either call exceeds $B$} \Return \ERR \EndIf
+\If{$s_T\wedge\neg s_F$} \Return $T$ \ElsIf{$\neg s_T\wedge s_F$} \Return $F$ \Else\ \Return $U$ \EndIf
+\end{algorithmic}\end{algorithm*}
+\begin{algorithm*}[!t]\caption{Evidence acquisition with exact early stopping}\label{alg:acq}
+\begin{algorithmic}[1]
+\Require formula $f$; evidence oracle $\textsc{Query}(c)\in\{T,F,U\}$; policy $\pi$
+\State $\delta\gets$ all variables $U$; $A\gets\emptyset$ \Comment{acquired leaves}
+\While{$\val(f,\delta)=U$ \textbf{and} some observable leaf of $f$ is not in $A$}
+  \State $c\gets\pi(f,\delta,A)$; \ $\delta(c)\gets\textsc{Query}(c)$; \ $A\gets A\cup\{c\}$
+\EndWhile
+\State \Return $\val(f,\delta)$ \Comment{equals the full-evidence value (\cref{thm:acq})}
+\Statex \textbf{Policies:} \emph{prevalence}: most frequent leaf on \dev{} first. \emph{Proof-guided}: take the models $m_T\models f\wedge\delta$, $m_F\models\neg f\wedge\delta$ returned by \cref{alg:exact}; query the most prevalent unacquired observable leaf on which they differ; if they differ only on external names, fall back to prevalence. \emph{Information gain}: query the leaf whose outcome most reduces the entropy of $f$'s value under independent priors, computed by weighted model counting; the prior is the \dev{} prevalence of the leaf, or (detector-conditioned) $P(\text{decision}=T\mid\text{detector score})$ estimated by binning on \dev, with the proof-guided choice as fallback when the prior is uninformative.
+\end{algorithmic}\end{algorithm*}
+\begin{algorithm*}[!t]\caption{Certificate production}\label{alg:cert}
+\begin{algorithmic}[1]
+\Require compiler state, query $Q$, decisions $\delta$, scores $s$, deployed thresholds $b$ (band, or per-leaf conformal thresholds)
+\State $C\gets\{Q,\ \textsc{ClosureHash}(\mathcal{T}_u,Q),\ \text{status},\ \text{vars}(f_Q)\}$
+\If{status $=$ \textsc{rejected}} \State \Return $C\cup\{\REJ,\ \text{reason}\}$ \EndIf
+\State $v\gets\val(f_Q,\delta)$ \Comment{\cref{alg:exact}; \ERR{} $\Rightarrow$ no certificate}
+\If{$v\in\{T,F\}$}
+  \State $W\gets$ determined leaves of $f_Q$; \textbf{for} $c\in W$: \textbf{if} $\val(f_Q,\delta|_{W\setminus\{c\}})=v$ \textbf{then} $W\gets W\setminus\{c\}$
+  \State \Return $C\cup\{v,\ \text{witness}=\{(c,\delta(c),s_c,b_c):c\in W\}\}$ \Comment{locally minimal}
+\Else
+  \State \Return $C\cup\{U,\ \text{known}=\{(c,\delta(c),s_c,b_c):\delta(c)\neq U\},\ m_T|_{U\text{-vars}},\ m_F|_{U\text{-vars}}\}$
+\EndIf
+\end{algorithmic}\end{algorithm*}
+\begin{algorithm*}[!t]\caption{Independent verification}\label{alg:verify}
+\begin{algorithmic}[1]
+\Require certificate $C$; raw definitions $\mathcal{T}_u$; decision store $\delta$; evidence store $s$; deployed thresholds $b$
+\State reject unless $C.\text{closure} = \textsc{ClosureHash}'(\mathcal{T}_u,Q)$ \Comment{verifier's own traversal}
+\State reject unless every record $(c,v,s_c,b_c)$ has $b_c=b(c)$, $s_c=s(c)$, $v=\delta(c)$ and $v$ follows from $s_c$ and $b_c$
+\State $f\gets\textsc{Expand}(\mathcal{T}_u,Q)$ \Comment{re-derived from raw definitions, no compiler}
+\State reject unless the status and $\text{vars}(f)$ match $C$
+\If{\YES{} / \NO} accept iff witness $\models_{Z3} f$ / witness $\models_{Z3}\neg f$
+\ElsIf{\UNK} accept iff known $=$ determined decisions of $f$ in $\delta$, known $\not\models_{Z3} f$, known $\not\models_{Z3}\neg f$, and the two completions assign every undetermined variable and evaluate to true and false
+\Else\ accept iff the re-derivation fails for the recorded reason
+\EndIf
+\end{algorithmic}\end{algorithm*}
+\begin{algorithm*}[!t]\caption{Value bounds and decision of a family member (V5 configuration)}\label{alg:family}
+\begin{algorithmic}[1]
+\Require formula $f$; leaf probabilities $p$; aggregation $A$; thresholds $(a,b)$ or $t$
+\State $E\gets$ external names of $f$; $R\gets$ variables occurring more than once
+\Function{Val}{$f,\sigma,\mathrm{fix}$} \Comment{$\sigma$: assignment of $E$; fix: Shannon-expanded variables}
+  \If{$R\setminus\mathrm{dom}(\mathrm{fix})\neq\emptyset$} pick $c$ in it; \Return $p_c\cdot\textsc{Val}(f,\sigma,\mathrm{fix}\cup\{c{:}1\})+(1-p_c)\cdot\textsc{Val}(f,\sigma,\mathrm{fix}\cup\{c{:}0\})$ \EndIf
+  \State \Return bottom-up value of $f$ with $A_\wedge$, $A_\vee$, $1-x$, leaves at $p_c$ or their fixed value, externals at $\sigma$
+\EndFunction
+\State $\underline v\gets\min_{\sigma\in\{0,1\}^E}\textsc{Val}(f,\sigma,\emptyset)$, $\overline v\gets\max_\sigma\textsc{Val}(f,\sigma,\emptyset)$
+\State three-state: \YES{} if $\underline v>a$; \NO{} if $\overline v\le b$; else \UNK. \quad forced: \YES{} iff $(\underline v+\overline v)/2>t$
+\Statex \textbf{Members:} crisp ($p_c\mapsto\ind[p_c>\tau]$, then \cref{alg:exact}); band (\cref{sec:problem:evidence}, then \cref{alg:exact}); product, G\"odel, Frank $T_L$, two-level (above); hybrid (band answer if determinate, else the aggregation's answer). The \UNK{} label is definitional iff \cref{alg:exact} returns $U$ under crisp decisions at $\tfrac12$, perceptual otherwise.
+\end{algorithmic}\end{algorithm*}
+\Cref{alg:exact} is the exact evaluator of \cref{sec:exact}; \cref{alg:acq} the acquisition loop of \cref{sec:acq} with its policies; \cref{alg:cert,alg:verify} the certificate producer and the independent verifier of \cref{sec:certs}; \cref{alg:family} the value bounds and decision of a member of the decision family (\cref{sec:family}). In the V3 configuration $b$ is the deployed band and every answer is certified; in the V5 configuration $b$ is the vector of per-leaf conformal thresholds and \cref{alg:cert} runs on the questions whose exact value under those thresholds is determinate and equals the deployed answer (\cref{sec:certified}).

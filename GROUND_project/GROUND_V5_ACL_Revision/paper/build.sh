@@ -13,6 +13,10 @@ cd $P; mkdir -p generated prior/tables prior/figures
 cp $ROOT/GROUND_V2/paper/acl_numbers.tex $ROOT/GROUND_V2/paper/acl_fallback.tex $ROOT/GROUND_V2/paper/v1_numbers.tex $ROOT/GROUND_V2/paper/v2_numbers.tex $ROOT/GROUND_V3/paper/v3_numbers.tex prior/
 cp $ROOT/GROUND_V3/paper/tables/*.tex prior/tables/
 cp $ROOT/GROUND_V3/paper/figures/*.pdf prior/figures/
+# frozen V2 tables (tables/v1, tables/v1/reused, tables/v2) and V2 figures, used by the imported earlier-round appendices (read-only copies)
+mkdir -p prior/tables_v2/v1/reused prior/tables_v2/v2
+cp $ROOT/GROUND_V2/paper/tables/v1/*.tex prior/tables_v2/v1/; cp $ROOT/GROUND_V2/paper/tables/v1/reused/*.tex prior/tables_v2/v1/reused/; cp $ROOT/GROUND_V2/paper/tables/v2/*.tex prior/tables_v2/v2/
+cp $ROOT/GROUND_V2/paper/figures/v1/*.pdf $ROOT/GROUND_V2/paper/figures/v2/*.pdf prior/figures/
 if [ $GEN = 1 ] && [ -f $RES ]; then python3 $ROOT/GROUND_V5/evaluation/v5_tables.py "$RES" $P/generated | cut -c1-300
 else echo "[build] V5 generator skipped ($([ -f $RES ] && echo --no-generate || echo "no $RES")); existing generated/ used"; fi
 export PATH=/ceph_data/tahirahmad/GROUND_v2/envs/tex/bin:$PATH

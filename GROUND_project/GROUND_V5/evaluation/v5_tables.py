@@ -3,7 +3,7 @@ summaries); nothing is typed by hand. Usage: python3 v5_tables.py [results.json]
 Macro naming: \\V<Source><Path...> with digits spelled out and non-letters removed; floats: percentages/accuracies with 1 decimal, p-values
 with 2 significant digits, counts as integers. Also scans paper_v5 sources and defines every used-but-missing \\V... macro as \\TBD."""
 import glob, json, os, re, sys
-ROOT = "/home/tahirahmad/GROUND_project"; RD = f"{ROOT}/GROUND_V5/results"; OUT = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/paper_v5/generated"; P = f"{ROOT}/paper_v5"
+ROOT = "/home/tahirahmad/GROUND_project"; RD = f"{ROOT}/GROUND_V5/results"; OUT = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/paper_v5/generated"; P = os.path.dirname(os.path.abspath(OUT))   # paper dir = parent of generated/
 os.makedirs(OUT, exist_ok=True); MAC = {}
 DIG = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine"}
 def nm(*parts):

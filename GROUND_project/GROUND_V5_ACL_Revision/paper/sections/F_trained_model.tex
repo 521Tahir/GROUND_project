@@ -1,0 +1,50 @@
+\section{The Separately Trained \groundmllm{} Generator (not part of the interface)}\label{sec:app:mllm}\label{v2:sec:mllm}
+This appendix reports a separately trained generator for completeness and to keep the two systems' claims apart. \groundmllm{} is a trained model with ontology-specific in-network components; it is \emph{not} part of \onto{}, no result of the V3 or V5 configuration uses it, and nothing in it is a contribution of this paper. Its region lens was one evidence term of the first configuration (\ontov{}), which \cref{v2:sec:ablate} shows is not needed. Every number is generated from the frozen result files of the earlier rounds; the diagnostic paragraphs below state the direction and cause of each gap without re-typing the measured values, which are in the tables.
+\subsection{Standard benchmarks}\label{v2:sec:ground_mllm}
+\groundmllm{} adds in-network modules to a frozen Qwen2.5-VL-7B: a trained region lens and image ABox, claim fusion for existence questions, and span-level consistency decoding for captions. These target world-referenced hallucination. The first configuration of \onto{} used only the region lens, as one evidence term, and does not need it (\cref{v2:sec:ablate}); the evidence of every later configuration contains no \groundmllm{} component.
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TRold{main_hallucination}}
+\caption{Hallucination benchmarks (every method on Qwen2.5-VL-7B; mean $\pm$ SD, runs in brackets). Native models below the rule are not bolded.}\label{v2:tab:hall}\end{table*}
+Among the same-backbone methods in \cref{v2:tab:hall}, \groundmllm{} has the highest mean on all three POPE splits. After Holm correction its lead over the strongest baseline is significant on POPE-popular ($+\nPopePDelta$ [$\nPopePLo$, $\nPopePHi$]) but not on POPE-random ($+\nPopeRDelta$ [$\nPopeRLo$, $\nPopeRHi$]) or POPE-adversarial ($+\nPopeADelta$ [$\nPopeALo$, $\nPopeAHi$]). It does not lead caption metrics: OPERA has the lowest CHAIR$_s$ (\nChairsOpera{} vs.\ \nChairsG{}), VTI the best AMBER score and ASD the best MMHal-Bench score. On the strict caption ontology-consistency metric it is best (OCR-in \nOcrG\% vs.\ \nOcrOpera\% for OPERA; \cref{v2:tab:ontology}); on the legacy version of that metric a post-hoc description-logic verifier is best. Ablations of its components, a medical T-Box, reasoning depth on MuSLR and the full paired tests are in \cref{v2:tab:gablation,v2:tab:domain,v2:tab:muslr,v2:tab:gpaired} and \cref{v2:fig:gap,v2:fig:gabl}. Configurations A and B are the frozen settings for short answers and for captions; runtime labels (v4.2.5, v4.2.7) identify the code version of each run, and \groundmllm{}-TL adds task-specific LoRA adapters. On reasoning benchmarks it matches the backbone (\cref{v2:tab:reason}). Its own ablations show that the T-Box reasoning component is inert on POPE: removing it changes no POPE metric significantly (\cref{v2:tab:gpaired}), and retraining with random geometry matches the deployed runtime (\cref{v2:tab:gablation}). The POPE gains come from the region lens and claim fusion, not from ontological structure. The ``five seeds'' of \groundmllm{} share the region lens and differ only by a prefill bias, so their SDs measure stability, not training variance.
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TRold{main_reasoning}}\caption{Reasoning benchmarks (mean $\pm$ SD, runs in brackets).}\label{v2:tab:reason}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\TRold{ontology}}\caption{Caption ontology consistency (N = 500 per run, five runs).}\label{v2:tab:ontology}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TRold{ablation}}\caption{In-network component ablations of \groundmllm{} (runtime as labelled).}\label{v2:tab:gablation}\end{table*}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TRold{domain}}\caption{Medical T-Box (VQA-RAD, SLAKE); deterministic baselines are single full-test runs.}\label{v2:tab:domain}\end{table}
+\begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TRold{muslr_depth}}\caption{MuSLR accuracy by depth (pooled over five seeds).}\label{v2:tab:muslr}\end{table*}
+\begin{table*}[!t]\centering\small\resizebox{0.8\textwidth}{!}{\TRold{paired_stats}}\caption{Paired comparisons for \groundmllm{} on standard benchmarks (B = 10,000, Holm over the family of 70 comparisons).}\label{v2:tab:gpaired}\end{table*}
+\begin{figure*}[!t]\centering\includegraphics[width=0.8\textwidth]{fig_C_gap_profile.pdf}\caption{Normalised gap of \groundmllm{} to the strongest baseline on every standard metric.}\label{v2:fig:gap}\end{figure*}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_D_ablation.pdf}\caption{In-network ablations of \groundmllm{} as paired POPE differences.}\label{v2:fig:gabl}\end{figure}
+
+
+\subsection{Where baselines are stronger, and why}\label{v2:sec:mllmgap}
+For every metric on which a baseline is stronger, we first verified that the protocol is identical for all methods. We then identified the dominant cause with a controlled run and attempted controlled improvements. All runs are preserved, including the failed attempts.
+
+\paragraph{Captions (CHAIR).} OPERA has the lowest CHAIR$_s$ (\nChairsOpera{} vs.\ \nChairsG{} for \groundmllm{}) and the lowest CHAIR$_i$ (\nChairiOpera{} vs.\ \nChairiG{}). The protocol is the same for all methods: the same 500-image val2014 samples (seeds 0--4), and the same CHAIR extractor and synonym list. The dominant cause is caption length and object recall: OPERA's captions are about half as long and recall fewer of the gold objects. Truncating every caption to 80 words narrows the CHAIR$_s$ gap by more than half, and OPERA's recall is still lower, so part of OPERA's advantage is a recall trade-off. Even at matched length, however, OPERA remains better on CHAIR. \groundmllm{}'s own span-level consistency decoding lowers CHAIR by suppressing mentions, at a cost in recall.
+
+\paragraph{AMBER.} VTI is best on the AMBER discriminative score (\nAmberVti{} vs.\ \nAmberG{}). The AMBER parser was corrected for all methods; an earlier \groundmllm{} lead was an artefact of that parser. In the lens-only control the full model's score is unchanged to within a tenth of a point, and a shuffled ontology gives the same score. \groundmllm{}'s AMBER score is the backbone's, and the ontology contributes nothing to discriminative AMBER.
+
+\paragraph{Reasoning benchmarks (GQA, MuSLR, MMMU).} On GQA the task-trained KG adapter MR-MKG and the task-adapted \groundmllm{}-TL both reach \nGqaTl, while zero-shot \groundmllm{} equals the backbone. A LoRA-only adapter trained on the same 12k mixture without any ontology module (three seeds) reaches the same level as \groundmllm{}-TL, so the gain of \groundmllm{}-TL is explained by task adaptation, not by the architecture. The same holds for MuSLR (\nMuslrTl{} for \groundmllm{}-TL and \nMuslrMrmkg{} for MR-MKG, against the backbone zero-shot) and for MMMU (\nMmmuTl{} for \groundmllm{}-TL against a LoRA-only control at the backbone's level). Task-adapted rows are therefore reported separately from zero-shot rows, and \groundmllm{}-TL is never presented as zero-shot. On MMHal-Bench the gap to ASD/AOD (\nMmhalAod{} vs.\ \nMmhalG) is within seed noise.
+
+\paragraph{Controlled improvement attempts.} Each attempt tested one hypothesis; all runs are preserved, including the failed ones, and their measured values are in the frozen result files.
+\begin{itemize}
+\item \emph{The disjointness-conflict score was unbounded.} Replacing the sum by a maximum and reselecting the weight on \dev{} improved POPE-adversarial and the strict ontology-consistency metric and worsened the AMBER-generative CHAIR; kept as a correctness fix.
+\item \emph{Claim fusion should follow the same-entity definition.} Improved all three POPE splits; kept.
+\item \emph{Gated, conflict-only span decoding restores recall.} Object recall rises over the released model, but CHAIR only ties; the improvement criterion was not met, so the change is not the default.
+\item \emph{The T-Box drives the POPE and AMBER gains.} Removing the hierarchy lift and the ontology weights leaves POPE and AMBER unchanged to within a tenth of a point; the gains come from the region lens, a negative finding that we report.
+\item \emph{Better ABox evidence raises POPE.} With oracle COCO boxes POPE does not improve, so POPE errors are not ABox errors.
+\item \emph{Task gains need the ontology.} A LoRA-only control matches the task-adapted model on GQA and MMMU; the task gains come from adaptation.
+\item \emph{OPERA's CHAIR lead is a length effect.} Truncating all captions to a fixed word count narrows the gap by more than half; the hypothesis is only partly confirmed, and OPERA is still better.
+\end{itemize}
+
+\paragraph{Decision.} No change to the trained \groundmllm{} MLLM met the bar of an improvement without regressions. Each diagnosed gap has a measured cause:
+\begin{itemize}
+\item caption length and recall (CHAIR);
+\item a discriminative benchmark on which the ontology has no effect (AMBER);
+\item task adaptation (GQA, MuSLR, MMMU).
+\end{itemize}
+We therefore revise the scope of the claims instead of claiming a win:
+\begin{itemize}
+\item OPERA (CHAIR), VTI (AMBER) and the task-adapted models (GQA, MuSLR) remain better on those metrics;
+\item in this paper the trained \groundmllm{} MLLM is reported for completeness only, with every loss;
+\item the method of this paper, \onto{}, does not depend on it (\cref{v2:sec:ablate}).
+\end{itemize}
+\FloatBarrier
