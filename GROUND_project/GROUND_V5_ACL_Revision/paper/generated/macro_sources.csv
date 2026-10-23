@@ -1212,6 +1212,66 @@ VLearnedBenchmarksPartialmixVFiveNFeatures,v5_learned_rule_v5.json,benchmarks/Pa
 VLearnedBenchmarksPartialmixVFiveNTest,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/n_test,2400,"2,400"
 VLearnedSet,v5_learned_rule_v5.json,set,v5,v5
 VLearnedStatus,v5_learned_rule_v5.json,status,"exploratory, post-hoc; learned control for the decision family","exploratory, post-hoc; learned control for the decision family"
+VLearnedvthreeBenchmarksBoolVFiveCvDevLogregCOneCv,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/logreg_C1_cv,93.2417058751998,93.2
+VLearnedvthreeBenchmarksBoolVFiveCvDevLogregCOneZeroCv,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/logreg_C10_cv,93.34923275692022,93.3
+VLearnedvthreeBenchmarksBoolVFiveCvDevLogregCOneZeroZeroCv,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/logreg_C100_cv,93.32302110617924,93.3
+VLearnedvthreeBenchmarksBoolVFiveCvDevLogregCZeroOneCv,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/logreg_C0.1_cv,93.46276009942102,93.5
+VLearnedvthreeBenchmarksBoolVFiveCvDevLogregCZeroZeroOneCv,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/logreg_C0.01_cv,93.42352405701797,93.4
+VLearnedvthreeBenchmarksBoolVFiveCvDevLogregSelectedC,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/logreg_selected_C,0.1,0.10
+VLearnedvthreeBenchmarksBoolVFiveCvDevMlpCv,v5_learned_rule_v3.json,benchmarks/Bool-V5/cv_dev/mlp_cv,93.69394305142265,93.7
+VLearnedvthreeBenchmarksBoolVFiveDeployedAcc,v5_learned_rule_v3.json,benchmarks/Bool-V5/deployed/acc,92.45932415519398,92.5
+VLearnedvthreeBenchmarksBoolVFiveDeployedAccReported,v5_learned_rule_v3.json,benchmarks/Bool-V5/deployed/acc_reported,92.45932415519398,92.5
+VLearnedvthreeBenchmarksBoolVFiveDeployedMember,v5_learned_rule_v3.json,benchmarks/Bool-V5/deployed/member,frank:100,frank:100
+VLearnedvthreeBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCAcc,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/acc,92.08385481852316,92.1
+VLearnedvthreeBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveHi,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/ci95/hi,1.3496932515337423,1.3
+VLearnedvthreeBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveLo,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/ci95/lo,-0.5725930105983377,-0.57
+VLearnedvthreeBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCDelta,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/delta,0.37546933667083854,0.38
+VLearnedvthreeBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCPOneSided,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/p_one_sided,0.2326,0.23
+VLearnedvthreeBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenAcc,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/acc,84.94993742177722,84.9
+VLearnedvthreeBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenCiNineFiveHi,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/ci95/hi,15.012471437703313,15.0
+VLearnedvthreeBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenCiNineFiveLo,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/ci95/lo,1.580327752805012,1.6
+VLearnedvthreeBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenDelta,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/delta,7.509386733416772,7.5
+VLearnedvthreeBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenPOneSided,v5_learned_rule_v3.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/p_one_sided,0.0006,0.0006
+VLearnedvthreeBenchmarksBoolVFiveNDev,v5_learned_rule_v3.json,benchmarks/Bool-V5/n_dev,1040,"1,040"
+VLearnedvthreeBenchmarksBoolVFiveNFeatures,v5_learned_rule_v3.json,benchmarks/Bool-V5/n_features,32,32
+VLearnedvthreeBenchmarksBoolVFiveNTest,v5_learned_rule_v3.json,benchmarks/Bool-V5/n_test,3196,"3,196"
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevLogregCOneCv,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/logreg_C1_cv,97.27132485386439,97.3
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevLogregCOneZeroCv,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/logreg_C10_cv,97.45814189766081,97.5
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevLogregCOneZeroZeroCv,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/logreg_C100_cv,97.23244251406669,97.2
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevLogregCZeroOneCv,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/logreg_C0.1_cv,97.11628609417446,97.1
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevLogregCZeroZeroOneCv,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/logreg_C0.01_cv,96.26010152464305,96.3
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevLogregSelectedC,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/logreg_selected_C,10.0,10.0
+VLearnedvthreeBenchmarksPartialmixVFiveCvDevMlpCv,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/cv_dev/mlp_cv,95.69284590273361,95.7
+VLearnedvthreeBenchmarksPartialmixVFiveDeployedAcc,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/deployed/acc,97.22833260008798,97.2
+VLearnedvthreeBenchmarksPartialmixVFiveDeployedAccReported,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/deployed/acc_reported,97.22833260008798,97.2
+VLearnedvthreeBenchmarksPartialmixVFiveDeployedMember,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/deployed/member,hybrid_product,hybrid\_product
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCAcc,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/acc,97.31632204135504,97.3
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveHi,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/ci95/hi,0.69688690469859,0.70
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveLo,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/ci95/lo,-0.8772572927920974,-0.88
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCCoverage,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/coverage,63.660360756709196,63.7
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCDelta,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/delta,-0.08798944126704795,-0.09
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCJustifiedNoRecall,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/justified_no_recall,97.375,97.4
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCPOneSided,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/p_one_sided,0.6149,0.61
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCSelectiveAcc,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/selective_acc,98.34139599170697,98.3
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCUnjustifiedNoPct,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/unjustified_no_pct,0.21997360316761988,0.22
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCUnknownRecall,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/unknown_recall,98.625,98.6
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCYesRecall,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/yes_recall,95.69093610698366,95.7
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenAcc,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/acc,95.90849098108227,95.9
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenCiNineFiveHi,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/ci95/hi,2.663068598545587,2.7
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenCiNineFiveLo,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/ci95/lo,0.18666841736694684,0.19
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenCoverage,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/coverage,62.12054553453586,62.1
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenDelta,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/delta,1.3198416190057194,1.3
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenJustifiedNoRecall,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/justified_no_recall,97.625,97.6
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenPOneSided,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/p_one_sided,0.0125,0.013
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenSelectiveAcc,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/selective_acc,98.08781869688386,98.1
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenUnjustifiedNoPct,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/unjustified_no_pct,0.8358996920369556,0.84
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenUnknownRecall,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/unknown_recall,99.375,99.4
+VLearnedvthreeBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenYesRecall,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/yes_recall,89.74739970282319,89.7
+VLearnedvthreeBenchmarksPartialmixVFiveNDev,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/n_dev,1139,"1,139"
+VLearnedvthreeBenchmarksPartialmixVFiveNFeatures,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/n_features,32,32
+VLearnedvthreeBenchmarksPartialmixVFiveNTest,v5_learned_rule_v3.json,benchmarks/PartialMix-V5/n_test,2273,"2,273"
+VLearnedvthreeSet,v5_learned_rule_v3.json,set,v3,v3
+VLearnedvthreeStatus,v5_learned_rule_v3.json,status,"exploratory, post-hoc; learned control for the decision family","exploratory, post-hoc; learned control for the decision family"
 VPosthistBenchmarksOOneBoolMethodsBOneCCompiledDefinitionInContextAcc,v5_posthoc_hist.json,benchmarks/o1-Bool/methods/B1-c (compiled definition in context)/acc,80.90172239108409,80.9
 VPosthistBenchmarksOOneBoolMethodsBOneCCompiledDefinitionInContextCiNineFiveHi,v5_posthoc_hist.json,benchmarks/o1-Bool/methods/B1-c (compiled definition in context)/ci95/hi,19.738004983676397,19.7
 VPosthistBenchmarksOOneBoolMethodsBOneCCompiledDefinitionInContextCiNineFiveLo,v5_posthoc_hist.json,benchmarks/o1-Bool/methods/B1-c (compiled definition in context)/ci95/lo,8.87169313830262,8.9
@@ -4177,7 +4237,7 @@ VRuletwoPartialmixTwolevelYesPrecision,v5_rule_study2.json,PartialMix/twolevel/y
 VRuletwoPartialmixTwolevelYesRecall,v5_rule_study2.json,PartialMix/twolevel/yes_recall,94.05646359583952,94.1
 VRuletwoVThreeBandPmAccThree,v5_rule_study2.json,v3_band_pm_acc3,94.45666520017598,94.5
 VRuletwoVThreeBoolAcc,v5_rule_study2.json,v3_bool_acc,90.33166458072591,90.3
-VSourcesPresent,(derived or undefined -> TBD),,,"Acq, Bench, Conf, Cost, EvHist, EvV2, EvV3, EvV5, Gold, Learned, PostHist, PostV2, PostV3, Rule, RuleTwo, Split, Transfer"
+VSourcesPresent,(derived or undefined -> TBD),,,"Acq, Bench, Conf, Cost, EvHist, EvV2, EvV3, EvV5, Gold, Learned, LearnedVThree, PostHist, PostV2, PostV3, Rule, RuleTwo, Split, Transfer"
 VSplitAlpha,v5_split_certified.json,alpha,0.05,0.05
 VSplitBenchmarksBoolVFiveDeployedSharedDevAcc,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/acc,94.375,94.4
 VSplitBenchmarksBoolVFiveDeployedSharedDevCertifiedAcc,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/certified_acc,95.94875346260388,95.9

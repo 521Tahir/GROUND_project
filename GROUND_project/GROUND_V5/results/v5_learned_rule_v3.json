@@ -1,0 +1,96 @@
+{
+ "status": "exploratory, post-hoc; learned control for the decision family",
+ "set": "v3",
+ "benchmarks": {
+  "PartialMix-V5": {
+   "n_dev": 1139,
+   "n_test": 2273,
+   "n_features": 32,
+   "deployed": {
+    "member": "hybrid_product",
+    "acc": 97.22833260008798,
+    "acc_reported": 97.22833260008798
+   },
+   "cv_dev": {
+    "logreg_C0.01_cv": 96.26010152464305,
+    "logreg_C0.1_cv": 97.11628609417446,
+    "logreg_C1_cv": 97.27132485386439,
+    "logreg_C10_cv": 97.45814189766081,
+    "logreg_C100_cv": 97.23244251406669,
+    "mlp_cv": 95.69284590273361,
+    "logreg_selected_C": 10.0
+   },
+   "learned": {
+    "logistic regression (CV-selected C)": {
+     "acc": 97.31632204135504,
+     "delta": -0.08798944126704795,
+     "ci95": [
+      -0.8772572927920974,
+      0.69688690469859
+     ],
+     "p_one_sided": 0.6149,
+     "yes_recall": 95.69093610698366,
+     "justified_no_recall": 97.375,
+     "unknown_recall": 98.625,
+     "unjustified_no_pct": 0.21997360316761988,
+     "coverage": 63.660360756709196,
+     "selective_acc": 98.34139599170697
+    },
+    "MLP (32 hidden)": {
+     "acc": 95.90849098108227,
+     "delta": 1.3198416190057194,
+     "ci95": [
+      0.18666841736694684,
+      2.663068598545587
+     ],
+     "p_one_sided": 0.0125,
+     "yes_recall": 89.74739970282319,
+     "justified_no_recall": 97.625,
+     "unknown_recall": 99.375,
+     "unjustified_no_pct": 0.8358996920369556,
+     "coverage": 62.12054553453586,
+     "selective_acc": 98.08781869688386
+    }
+   }
+  },
+  "Bool-V5": {
+   "n_dev": 1040,
+   "n_test": 3196,
+   "n_features": 32,
+   "deployed": {
+    "member": "frank:100",
+    "acc": 92.45932415519398,
+    "acc_reported": 92.45932415519398
+   },
+   "cv_dev": {
+    "logreg_C0.01_cv": 93.42352405701797,
+    "logreg_C0.1_cv": 93.46276009942102,
+    "logreg_C1_cv": 93.2417058751998,
+    "logreg_C10_cv": 93.34923275692022,
+    "logreg_C100_cv": 93.32302110617924,
+    "mlp_cv": 93.69394305142265,
+    "logreg_selected_C": 0.1
+   },
+   "learned": {
+    "logistic regression (CV-selected C)": {
+     "acc": 92.08385481852316,
+     "delta": 0.37546933667083854,
+     "ci95": [
+      -0.5725930105983377,
+      1.3496932515337423
+     ],
+     "p_one_sided": 0.2326
+    },
+    "MLP (32 hidden)": {
+     "acc": 84.94993742177722,
+     "delta": 7.509386733416772,
+     "ci95": [
+      1.580327752805012,
+      15.012471437703313
+     ],
+     "p_one_sided": 0.0006
+    }
+   }
+  }
+ }
+}
