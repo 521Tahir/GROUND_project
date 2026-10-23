@@ -1,0 +1,325 @@
+{
+ "status": "exploratory, post-hoc; operating points transferred unchanged, target calibrator",
+ "matrix": {
+  "PartialMix (V3) -> PartialMix (V3)": {
+   "source_member": "hybrid_product",
+   "source_op": {
+    "band": [
+     0.3656,
+     0.5
+    ],
+    "agg": {
+     "kind": "product",
+     "L": 1.0
+    },
+    "a": 0.15,
+    "b": 0.02,
+    "cv_acc": 97.62949956101843
+   },
+   "target_own_member": "hybrid_product",
+   "acc_transferred": 97.22833260008798,
+   "acc_target_own": 97.22833260008798,
+   "loss": 0.0
+  },
+  "PartialMix (V3) -> PartialMix-V5": {
+   "source_member": "hybrid_product",
+   "source_op": {
+    "band": [
+     0.3656,
+     0.5
+    ],
+    "agg": {
+     "kind": "product",
+     "L": 1.0
+    },
+    "a": 0.15,
+    "b": 0.02,
+    "cv_acc": 97.62949956101843
+   },
+   "target_own_member": "hybrid_product",
+   "acc_transferred": 97.58333333333333,
+   "acc_target_own": 97.75,
+   "loss": 0.1666666666666714
+  },
+  "PartialMix-V5 -> PartialMix (V3)": {
+   "source_member": "hybrid_product",
+   "source_op": {
+    "band": [
+     0.3892,
+     0.6
+    ],
+    "agg": {
+     "kind": "product",
+     "L": 1.0
+    },
+    "a": 0.3,
+    "b": 0.02,
+    "cv_acc": 97.66666666666667
+   },
+   "target_own_member": "hybrid_product",
+   "acc_transferred": 96.83238011438627,
+   "acc_target_own": 97.22833260008798,
+   "loss": 0.39595248570171293
+  },
+  "PartialMix-V5 -> PartialMix-V5": {
+   "source_member": "hybrid_product",
+   "source_op": {
+    "band": [
+     0.3892,
+     0.6
+    ],
+    "agg": {
+     "kind": "product",
+     "L": 1.0
+    },
+    "a": 0.3,
+    "b": 0.02,
+    "cv_acc": 97.66666666666667
+   },
+   "target_own_member": "hybrid_product",
+   "acc_transferred": 97.75,
+   "acc_target_own": 97.75,
+   "loss": 0.0
+  },
+  "Bool-V3 -> Bool-V3": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.32692307692308
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 92.45932415519398,
+   "acc_target_own": 92.45932415519398,
+   "loss": 0.0
+  },
+  "Bool-V3 -> Bool-V5": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.32692307692308
+   },
+   "target_own_member": "frank:10",
+   "acc_transferred": 94.3125,
+   "acc_target_own": 94.375,
+   "loss": 0.0625
+  },
+  "Bool-V3 -> Bool-V2": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.32692307692308
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 93.52678571428571,
+   "acc_target_own": 92.63392857142857,
+   "loss": -0.8928571428571388
+  },
+  "Bool-V3 -> o1-Bool": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.32692307692308
+   },
+   "target_own_member": "twolevel",
+   "acc_transferred": 94.68085106382979,
+   "acc_target_own": 94.73150962512665,
+   "loss": 0.05065856129685642
+  },
+  "Bool-V5 -> Bool-V3": {
+   "source_member": "frank:10",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 10.0
+    },
+    "t": 0.25,
+    "cv_acc": 93.2258064516129
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 92.42803504380475,
+   "acc_target_own": 92.45932415519398,
+   "loss": 0.03128911138922774
+  },
+  "Bool-V5 -> Bool-V5": {
+   "source_member": "frank:10",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 10.0
+    },
+    "t": 0.25,
+    "cv_acc": 93.2258064516129
+   },
+   "target_own_member": "frank:10",
+   "acc_transferred": 94.375,
+   "acc_target_own": 94.375,
+   "loss": 0.0
+  },
+  "Bool-V5 -> Bool-V2": {
+   "source_member": "frank:10",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 10.0
+    },
+    "t": 0.25,
+    "cv_acc": 93.2258064516129
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 93.63839285714286,
+   "acc_target_own": 92.63392857142857,
+   "loss": -1.0044642857142918
+  },
+  "Bool-V5 -> o1-Bool": {
+   "source_member": "frank:10",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 10.0
+    },
+    "t": 0.25,
+    "cv_acc": 93.2258064516129
+   },
+   "target_own_member": "twolevel",
+   "acc_transferred": 94.73150962512665,
+   "acc_target_own": 94.73150962512665,
+   "loss": 0.0
+  },
+  "Bool-V2 -> Bool-V3": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.4,
+    "cv_acc": 93.85964912280701
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 92.05256570713391,
+   "acc_target_own": 92.45932415519398,
+   "loss": 0.40675844806007433
+  },
+  "Bool-V2 -> Bool-V5": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.4,
+    "cv_acc": 93.85964912280701
+   },
+   "target_own_member": "frank:10",
+   "acc_transferred": 94.46875,
+   "acc_target_own": 94.375,
+   "loss": -0.09375
+  },
+  "Bool-V2 -> Bool-V2": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.4,
+    "cv_acc": 93.85964912280701
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 92.63392857142857,
+   "acc_target_own": 92.63392857142857,
+   "loss": 0.0
+  },
+  "Bool-V2 -> o1-Bool": {
+   "source_member": "frank:100",
+   "source_op": {
+    "agg": {
+     "kind": "frank",
+     "L": 100.0
+    },
+    "t": 0.4,
+    "cv_acc": 93.85964912280701
+   },
+   "target_own_member": "twolevel",
+   "acc_transferred": 93.81965552178319,
+   "acc_target_own": 94.73150962512665,
+   "loss": 0.9118541033434582
+  },
+  "o1-Bool -> Bool-V3": {
+   "source_member": "twolevel",
+   "source_op": {
+    "agg": {
+     "kind": "twolevel",
+     "L": 1.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.19291338582677
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 92.5531914893617,
+   "acc_target_own": 92.45932415519398,
+   "loss": -0.09386733416771165
+  },
+  "o1-Bool -> Bool-V5": {
+   "source_member": "twolevel",
+   "source_op": {
+    "agg": {
+     "kind": "twolevel",
+     "L": 1.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.19291338582677
+   },
+   "target_own_member": "frank:10",
+   "acc_transferred": 94.09375,
+   "acc_target_own": 94.375,
+   "loss": 0.28125
+  },
+  "o1-Bool -> Bool-V2": {
+   "source_member": "twolevel",
+   "source_op": {
+    "agg": {
+     "kind": "twolevel",
+     "L": 1.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.19291338582677
+   },
+   "target_own_member": "frank:100",
+   "acc_transferred": 93.37797619047619,
+   "acc_target_own": 92.63392857142857,
+   "loss": -0.7440476190476204
+  },
+  "o1-Bool -> o1-Bool": {
+   "source_member": "twolevel",
+   "source_op": {
+    "agg": {
+     "kind": "twolevel",
+     "L": 1.0
+    },
+    "t": 0.25,
+    "cv_acc": 94.19291338582677
+   },
+   "target_own_member": "twolevel",
+   "acc_transferred": 94.73150962512665,
+   "acc_target_own": 94.73150962512665,
+   "loss": 0.0
+  }
+ }
+}

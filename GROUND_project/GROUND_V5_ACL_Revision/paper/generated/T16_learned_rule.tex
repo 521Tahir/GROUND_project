@@ -1,0 +1,10 @@
+\begin{tabular}{lllrlrl}
+\toprule
+Round & Benchmark & deployed member & acc. & learned rule & acc. & deployed $-$ learned [\CIlevel{} CI] \\
+\midrule
+Stage B & PartialMix-V5 & hybrid\_product & 97.8 & logistic regression (CV-selected C) & 97.4 & +0.33 [-0.38, +1.12] \\
+Stage B & PartialMix-V5 & hybrid\_product & 97.8 & MLP (32 hidden) & 97.2 & +0.58 [-0.20, +1.49] \\
+Stage B & Bool-V5 & frank:10 & 94.4 & logistic regression (CV-selected C) & 94.6 & -0.25 [-1.05, +0.55] \\
+Stage B & Bool-V5 & frank:10 & 94.4 & MLP (32 hidden) & 83.4 & +11.00 [+5.47, +17.34] \\
+\bottomrule
+\end{tabular}

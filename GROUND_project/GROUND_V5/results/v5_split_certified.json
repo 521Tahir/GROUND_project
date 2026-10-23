@@ -1,0 +1,85 @@
+{
+ "status": "exploratory, post-hoc (after the confirmatory run); not pre-registered",
+ "split": {
+  "dev_images": 200,
+  "half_A_calibrator": 95,
+  "half_B_conformal": 105,
+  "hash": "sha1('v5split|<image_id>') % 2"
+ },
+ "calibrator_fit": {
+  "pooled": [
+   0.4929149648334974,
+   2.026118786247875,
+   2.4911155988335554,
+   4.96239863923599,
+   -3.1740718014322518
+  ],
+  "n_leaf_offsets": 41
+ },
+ "alpha": 0.05,
+ "benchmarks": {
+  "PartialMix-V5": {
+   "n_test": 2400,
+   "selected": {
+    "member": "frank:10",
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 10.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 98.08333333333333
+    }
+   },
+   "split_tier": {
+    "acc3": 97.625,
+    "yes_recall": 96.25,
+    "justified_no_recall": 98.625,
+    "unknown_recall": 98.0,
+    "unjustified_no_pct": 0.7916666666666667,
+    "coverage": 66.41666666666667,
+    "selective_acc": 97.80426599749059,
+    "certified_share": 64.25,
+    "certified_acc": 98.83268482490273,
+    "certified_error": 1.1673151750972721,
+    "risk_bound_mean": 0.22321660181582365
+   },
+   "deployed_shared_dev": {
+    "member": "hybrid_product",
+    "acc": 97.75,
+    "certified_share": 64.5,
+    "certified_acc": 98.51421188630492,
+    "risk_bound_mean": 0.22328811369509047
+   }
+  },
+  "Bool-V5": {
+   "n_test": 3200,
+   "selected": {
+    "member": "frank:0.01",
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.01
+     },
+     "t": 0.35,
+     "cv_acc": 93.46774193548387
+    }
+   },
+   "split_tier": {
+    "acc": 94.4375,
+    "certified_share": 86.65625,
+    "certified_acc": 96.28561125135232,
+    "certified_error": 3.714388748647679,
+    "risk_bound_mean": 0.7746303642264696
+   },
+   "deployed_shared_dev": {
+    "member": "frank:10",
+    "acc": 94.375,
+    "certified_share": 90.25,
+    "certified_acc": 95.94875346260388,
+    "risk_bound_mean": null
+   }
+  }
+ }
+}

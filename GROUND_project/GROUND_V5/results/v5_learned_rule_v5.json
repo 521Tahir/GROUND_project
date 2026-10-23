@@ -1,0 +1,96 @@
+{
+ "status": "exploratory, post-hoc; learned control for the decision family",
+ "set": "v5",
+ "benchmarks": {
+  "PartialMix-V5": {
+   "n_dev": 1200,
+   "n_test": 2400,
+   "n_features": 32,
+   "deployed": {
+    "member": "hybrid_product",
+    "acc": 97.75,
+    "acc_reported": 97.75
+   },
+   "cv_dev": {
+    "logreg_C0.01_cv": 98.09257856553721,
+    "logreg_C0.1_cv": 98.01321348617213,
+    "logreg_C1_cv": 97.72335841370835,
+    "logreg_C10_cv": 97.72335841370835,
+    "logreg_C100_cv": 97.61914861384639,
+    "mlp_cv": 97.32375565991684,
+    "logreg_selected_C": 0.01
+   },
+   "learned": {
+    "logistic regression (CV-selected C)": {
+     "acc": 97.41666666666666,
+     "delta": 0.33333333333333337,
+     "ci95": [
+      -0.3805537073008446,
+      1.1165521250266768
+     ],
+     "p_one_sided": 0.1838,
+     "yes_recall": 95.125,
+     "justified_no_recall": 98.5,
+     "unknown_recall": 98.625,
+     "unjustified_no_pct": 0.625,
+     "coverage": 65.79166666666667,
+     "selective_acc": 98.1000633312223
+    },
+    "MLP (32 hidden)": {
+     "acc": 97.16666666666667,
+     "delta": 0.5833333333333334,
+     "ci95": [
+      -0.20278644375910423,
+      1.4898572316245775
+     ],
+     "p_one_sided": 0.0818,
+     "yes_recall": 94.125,
+     "justified_no_recall": 98.75,
+     "unknown_recall": 98.625,
+     "unjustified_no_pct": 0.9166666666666666,
+     "coverage": 65.66666666666667,
+     "selective_acc": 97.90609137055839
+    }
+   }
+  },
+  "Bool-V5": {
+   "n_dev": 1240,
+   "n_test": 3200,
+   "n_features": 32,
+   "deployed": {
+    "member": "frank:10",
+    "acc": 94.375,
+    "acc_reported": 94.375
+   },
+   "cv_dev": {
+    "logreg_C0.01_cv": 93.22533312443196,
+    "logreg_C0.1_cv": 93.37140290164928,
+    "logreg_C1_cv": 93.15303211569346,
+    "logreg_C10_cv": 92.73217959088053,
+    "logreg_C100_cv": 92.73217959088053,
+    "mlp_cv": 92.92802547076981,
+    "logreg_selected_C": 0.1
+   },
+   "learned": {
+    "logistic regression (CV-selected C)": {
+     "acc": 94.625,
+     "delta": -0.25,
+     "ci95": [
+      -1.0497107512687804,
+      0.5462900699083216
+     ],
+     "p_one_sided": 0.7519
+    },
+    "MLP (32 hidden)": {
+     "acc": 83.375,
+     "delta": 11.0,
+     "ci95": [
+      5.466948668037164,
+      17.344317097504977
+     ],
+     "p_one_sided": 0.0001
+    }
+   }
+  }
+ }
+}

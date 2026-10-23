@@ -1152,6 +1152,66 @@ VGoldPartialmixVFiveTestGoldUnknown,v5_gold_verification.json,PartialMix-V5/test
 VGoldPartialmixVFiveTestGoldYes,v5_gold_verification.json,PartialMix-V5/test_gold_YES,800,800
 VGoldPartialmixVFiveTestMismatch,v5_gold_verification.json,PartialMix-V5/test_mismatch,0,0
 VGoldPartialmixVFiveTestN,v5_gold_verification.json,PartialMix-V5/test_n,2400,"2,400"
+VLearnedBenchmarksBoolVFiveCvDevLogregCOneCv,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/logreg_C1_cv,93.15303211569346,93.2
+VLearnedBenchmarksBoolVFiveCvDevLogregCOneZeroCv,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/logreg_C10_cv,92.73217959088053,92.7
+VLearnedBenchmarksBoolVFiveCvDevLogregCOneZeroZeroCv,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/logreg_C100_cv,92.73217959088053,92.7
+VLearnedBenchmarksBoolVFiveCvDevLogregCZeroOneCv,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/logreg_C0.1_cv,93.37140290164928,93.4
+VLearnedBenchmarksBoolVFiveCvDevLogregCZeroZeroOneCv,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/logreg_C0.01_cv,93.22533312443196,93.2
+VLearnedBenchmarksBoolVFiveCvDevLogregSelectedC,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/logreg_selected_C,0.1,0.10
+VLearnedBenchmarksBoolVFiveCvDevMlpCv,v5_learned_rule_v5.json,benchmarks/Bool-V5/cv_dev/mlp_cv,92.92802547076981,92.9
+VLearnedBenchmarksBoolVFiveDeployedAcc,v5_learned_rule_v5.json,benchmarks/Bool-V5/deployed/acc,94.375,94.4
+VLearnedBenchmarksBoolVFiveDeployedAccReported,v5_learned_rule_v5.json,benchmarks/Bool-V5/deployed/acc_reported,94.375,94.4
+VLearnedBenchmarksBoolVFiveDeployedMember,v5_learned_rule_v5.json,benchmarks/Bool-V5/deployed/member,frank:10,frank:10
+VLearnedBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCAcc,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/acc,94.625,94.6
+VLearnedBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveHi,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/ci95/hi,0.5462900699083216,0.55
+VLearnedBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveLo,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/ci95/lo,-1.0497107512687804,-1.0
+VLearnedBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCDelta,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/delta,-0.25,-0.25
+VLearnedBenchmarksBoolVFiveLearnedLogisticRegressionCvSelectedCPOneSided,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/logistic regression (CV-selected C)/p_one_sided,0.7519,0.75
+VLearnedBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenAcc,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/acc,83.375,83.4
+VLearnedBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenCiNineFiveHi,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/ci95/hi,17.344317097504977,17.3
+VLearnedBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenCiNineFiveLo,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/ci95/lo,5.466948668037164,5.5
+VLearnedBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenDelta,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/delta,11.0,11.0
+VLearnedBenchmarksBoolVFiveLearnedMlpThreeTwoHiddenPOneSided,v5_learned_rule_v5.json,benchmarks/Bool-V5/learned/MLP (32 hidden)/p_one_sided,0.0001,0.0001
+VLearnedBenchmarksBoolVFiveNDev,v5_learned_rule_v5.json,benchmarks/Bool-V5/n_dev,1240,"1,240"
+VLearnedBenchmarksBoolVFiveNFeatures,v5_learned_rule_v5.json,benchmarks/Bool-V5/n_features,32,32
+VLearnedBenchmarksBoolVFiveNTest,v5_learned_rule_v5.json,benchmarks/Bool-V5/n_test,3200,"3,200"
+VLearnedBenchmarksPartialmixVFiveCvDevLogregCOneCv,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/logreg_C1_cv,97.72335841370835,97.7
+VLearnedBenchmarksPartialmixVFiveCvDevLogregCOneZeroCv,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/logreg_C10_cv,97.72335841370835,97.7
+VLearnedBenchmarksPartialmixVFiveCvDevLogregCOneZeroZeroCv,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/logreg_C100_cv,97.61914861384639,97.6
+VLearnedBenchmarksPartialmixVFiveCvDevLogregCZeroOneCv,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/logreg_C0.1_cv,98.01321348617213,98.0
+VLearnedBenchmarksPartialmixVFiveCvDevLogregCZeroZeroOneCv,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/logreg_C0.01_cv,98.09257856553721,98.1
+VLearnedBenchmarksPartialmixVFiveCvDevLogregSelectedC,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/logreg_selected_C,0.01,0.01
+VLearnedBenchmarksPartialmixVFiveCvDevMlpCv,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/cv_dev/mlp_cv,97.32375565991684,97.3
+VLearnedBenchmarksPartialmixVFiveDeployedAcc,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/deployed/acc,97.75,97.8
+VLearnedBenchmarksPartialmixVFiveDeployedAccReported,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/deployed/acc_reported,97.75,97.8
+VLearnedBenchmarksPartialmixVFiveDeployedMember,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/deployed/member,hybrid_product,hybrid\_product
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCAcc,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/acc,97.41666666666666,97.4
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveHi,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/ci95/hi,1.1165521250266768,1.1
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCCiNineFiveLo,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/ci95/lo,-0.3805537073008446,-0.38
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCCoverage,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/coverage,65.79166666666667,65.8
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCDelta,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/delta,0.33333333333333337,0.33
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCJustifiedNoRecall,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/justified_no_recall,98.5,98.5
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCPOneSided,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/p_one_sided,0.1838,0.18
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCSelectiveAcc,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/selective_acc,98.1000633312223,98.1
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCUnjustifiedNoPct,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/unjustified_no_pct,0.625,0.62
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCUnknownRecall,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/unknown_recall,98.625,98.6
+VLearnedBenchmarksPartialmixVFiveLearnedLogisticRegressionCvSelectedCYesRecall,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/logistic regression (CV-selected C)/yes_recall,95.125,95.1
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenAcc,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/acc,97.16666666666667,97.2
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenCiNineFiveHi,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/ci95/hi,1.4898572316245775,1.5
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenCiNineFiveLo,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/ci95/lo,-0.20278644375910423,-0.20
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenCoverage,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/coverage,65.66666666666667,65.7
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenDelta,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/delta,0.5833333333333334,0.58
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenJustifiedNoRecall,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/justified_no_recall,98.75,98.8
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenPOneSided,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/p_one_sided,0.0818,0.082
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenSelectiveAcc,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/selective_acc,97.90609137055839,97.9
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenUnjustifiedNoPct,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/unjustified_no_pct,0.9166666666666666,0.92
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenUnknownRecall,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/unknown_recall,98.625,98.6
+VLearnedBenchmarksPartialmixVFiveLearnedMlpThreeTwoHiddenYesRecall,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/learned/MLP (32 hidden)/yes_recall,94.125,94.1
+VLearnedBenchmarksPartialmixVFiveNDev,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/n_dev,1200,"1,200"
+VLearnedBenchmarksPartialmixVFiveNFeatures,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/n_features,32,32
+VLearnedBenchmarksPartialmixVFiveNTest,v5_learned_rule_v5.json,benchmarks/PartialMix-V5/n_test,2400,"2,400"
+VLearnedSet,v5_learned_rule_v5.json,set,v5,v5
+VLearnedStatus,v5_learned_rule_v5.json,status,"exploratory, post-hoc; learned control for the decision family","exploratory, post-hoc; learned control for the decision family"
 VPosthistBenchmarksOOneBoolMethodsBOneCCompiledDefinitionInContextAcc,v5_posthoc_hist.json,benchmarks/o1-Bool/methods/B1-c (compiled definition in context)/acc,80.90172239108409,80.9
 VPosthistBenchmarksOOneBoolMethodsBOneCCompiledDefinitionInContextCiNineFiveHi,v5_posthoc_hist.json,benchmarks/o1-Bool/methods/B1-c (compiled definition in context)/ci95/hi,19.738004983676397,19.7
 VPosthistBenchmarksOOneBoolMethodsBOneCCompiledDefinitionInContextCiNineFiveLo,v5_posthoc_hist.json,benchmarks/o1-Bool/methods/B1-c (compiled definition in context)/ci95/lo,8.87169313830262,8.9
@@ -4117,4 +4177,243 @@ VRuletwoPartialmixTwolevelYesPrecision,v5_rule_study2.json,PartialMix/twolevel/y
 VRuletwoPartialmixTwolevelYesRecall,v5_rule_study2.json,PartialMix/twolevel/yes_recall,94.05646359583952,94.1
 VRuletwoVThreeBandPmAccThree,v5_rule_study2.json,v3_band_pm_acc3,94.45666520017598,94.5
 VRuletwoVThreeBoolAcc,v5_rule_study2.json,v3_bool_acc,90.33166458072591,90.3
-VSourcesPresent,(derived or undefined -> TBD),,,"Acq, Bench, Conf, Cost, EvHist, EvV2, EvV3, EvV5, Gold, PostHist, PostV2, PostV3, Rule, RuleTwo"
+VSourcesPresent,(derived or undefined -> TBD),,,"Acq, Bench, Conf, Cost, EvHist, EvV2, EvV3, EvV5, Gold, Learned, PostHist, PostV2, PostV3, Rule, RuleTwo, Split, Transfer"
+VSplitAlpha,v5_split_certified.json,alpha,0.05,0.05
+VSplitBenchmarksBoolVFiveDeployedSharedDevAcc,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/acc,94.375,94.4
+VSplitBenchmarksBoolVFiveDeployedSharedDevCertifiedAcc,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/certified_acc,95.94875346260388,95.9
+VSplitBenchmarksBoolVFiveDeployedSharedDevCertifiedShare,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/certified_share,90.25,90.2
+VSplitBenchmarksBoolVFiveDeployedSharedDevMember,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/member,frank:10,frank:10
+VSplitBenchmarksBoolVFiveDeployedSharedDevRiskBoundMean,v5_split_certified.json,benchmarks/Bool-V5/deployed_shared_dev/risk_bound_mean,,\TBD
+VSplitBenchmarksBoolVFiveNTest,v5_split_certified.json,benchmarks/Bool-V5/n_test,3200,"3,200"
+VSplitBenchmarksBoolVFiveSelectedMember,v5_split_certified.json,benchmarks/Bool-V5/selected/member,frank:0.01,frank:0.01
+VSplitBenchmarksBoolVFiveSelectedOpAggKind,v5_split_certified.json,benchmarks/Bool-V5/selected/op/agg/kind,frank,frank
+VSplitBenchmarksBoolVFiveSelectedOpAggL,v5_split_certified.json,benchmarks/Bool-V5/selected/op/agg/L,0.01,0.01
+VSplitBenchmarksBoolVFiveSelectedOpCvAcc,v5_split_certified.json,benchmarks/Bool-V5/selected/op/cv_acc,93.46774193548387,93.5
+VSplitBenchmarksBoolVFiveSelectedOpT,v5_split_certified.json,benchmarks/Bool-V5/selected/op/t,0.35,0.35
+VSplitBenchmarksBoolVFiveSplitTierAcc,v5_split_certified.json,benchmarks/Bool-V5/split_tier/acc,94.4375,94.4
+VSplitBenchmarksBoolVFiveSplitTierCertifiedAcc,v5_split_certified.json,benchmarks/Bool-V5/split_tier/certified_acc,96.28561125135232,96.3
+VSplitBenchmarksBoolVFiveSplitTierCertifiedError,v5_split_certified.json,benchmarks/Bool-V5/split_tier/certified_error,3.714388748647679,3.7
+VSplitBenchmarksBoolVFiveSplitTierCertifiedShare,v5_split_certified.json,benchmarks/Bool-V5/split_tier/certified_share,86.65625,86.7
+VSplitBenchmarksBoolVFiveSplitTierRiskBoundMean,v5_split_certified.json,benchmarks/Bool-V5/split_tier/risk_bound_mean,0.7746303642264696,0.77
+VSplitBenchmarksPartialmixVFiveDeployedSharedDevAcc,v5_split_certified.json,benchmarks/PartialMix-V5/deployed_shared_dev/acc,97.75,97.8
+VSplitBenchmarksPartialmixVFiveDeployedSharedDevCertifiedAcc,v5_split_certified.json,benchmarks/PartialMix-V5/deployed_shared_dev/certified_acc,98.51421188630492,98.5
+VSplitBenchmarksPartialmixVFiveDeployedSharedDevCertifiedShare,v5_split_certified.json,benchmarks/PartialMix-V5/deployed_shared_dev/certified_share,64.5,64.5
+VSplitBenchmarksPartialmixVFiveDeployedSharedDevMember,v5_split_certified.json,benchmarks/PartialMix-V5/deployed_shared_dev/member,hybrid_product,hybrid\_product
+VSplitBenchmarksPartialmixVFiveDeployedSharedDevRiskBoundMean,v5_split_certified.json,benchmarks/PartialMix-V5/deployed_shared_dev/risk_bound_mean,0.22328811369509047,0.22
+VSplitBenchmarksPartialmixVFiveNTest,v5_split_certified.json,benchmarks/PartialMix-V5/n_test,2400,"2,400"
+VSplitBenchmarksPartialmixVFiveSelectedMember,v5_split_certified.json,benchmarks/PartialMix-V5/selected/member,frank:10,frank:10
+VSplitBenchmarksPartialmixVFiveSelectedOpA,v5_split_certified.json,benchmarks/PartialMix-V5/selected/op/a,0.4,0.40
+VSplitBenchmarksPartialmixVFiveSelectedOpAggKind,v5_split_certified.json,benchmarks/PartialMix-V5/selected/op/agg/kind,frank,frank
+VSplitBenchmarksPartialmixVFiveSelectedOpAggL,v5_split_certified.json,benchmarks/PartialMix-V5/selected/op/agg/L,10.0,10.0
+VSplitBenchmarksPartialmixVFiveSelectedOpB,v5_split_certified.json,benchmarks/PartialMix-V5/selected/op/b,0.4,0.40
+VSplitBenchmarksPartialmixVFiveSelectedOpCvAcc,v5_split_certified.json,benchmarks/PartialMix-V5/selected/op/cv_acc,98.08333333333333,98.1
+VSplitBenchmarksPartialmixVFiveSplitTierAccThree,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/acc3,97.625,97.6
+VSplitBenchmarksPartialmixVFiveSplitTierCertifiedAcc,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/certified_acc,98.83268482490273,98.8
+VSplitBenchmarksPartialmixVFiveSplitTierCertifiedError,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/certified_error,1.1673151750972721,1.2
+VSplitBenchmarksPartialmixVFiveSplitTierCertifiedShare,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/certified_share,64.25,64.2
+VSplitBenchmarksPartialmixVFiveSplitTierCoverage,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/coverage,66.41666666666667,66.4
+VSplitBenchmarksPartialmixVFiveSplitTierJustifiedNoRecall,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/justified_no_recall,98.625,98.6
+VSplitBenchmarksPartialmixVFiveSplitTierRiskBoundMean,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/risk_bound_mean,0.22321660181582365,0.22
+VSplitBenchmarksPartialmixVFiveSplitTierSelectiveAcc,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/selective_acc,97.80426599749059,97.8
+VSplitBenchmarksPartialmixVFiveSplitTierUnjustifiedNoPct,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/unjustified_no_pct,0.7916666666666667,0.79
+VSplitBenchmarksPartialmixVFiveSplitTierUnknownRecall,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/unknown_recall,98.0,98.0
+VSplitBenchmarksPartialmixVFiveSplitTierYesRecall,v5_split_certified.json,benchmarks/PartialMix-V5/split_tier/yes_recall,96.25,96.2
+VSplitCalibratorFitNLeafOffsets,v5_split_certified.json,calibrator_fit/n_leaf_offsets,41,41
+VSplitSplitDevImages,v5_split_certified.json,split/dev_images,200,200
+VSplitSplitHalfACalibrator,v5_split_certified.json,split/half_A_calibrator,95,95
+VSplitSplitHalfBConformal,v5_split_certified.json,split/half_B_conformal,105,105
+VSplitSplitHash,v5_split_certified.json,split/hash,sha1('v5split|<image_id>') % 2,sha1('v5split|<image\_id>') \% 2
+VSplitStatus,v5_split_certified.json,status,"exploratory, post-hoc (after the confirmatory run); not pre-registered","exploratory, post-hoc (after the confirmatory run); not pre-registered"
+VTransferMatrixBoolVFiveBoolVFiveAccTargetOwn,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/acc_target_own,94.375,94.4
+VTransferMatrixBoolVFiveBoolVFiveAccTransferred,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/acc_transferred,94.375,94.4
+VTransferMatrixBoolVFiveBoolVFiveLoss,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/loss,0.0,0
+VTransferMatrixBoolVFiveBoolVFiveSourceMember,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/source_member,frank:10,frank:10
+VTransferMatrixBoolVFiveBoolVFiveSourceOpAggKind,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVFiveBoolVFiveSourceOpAggL,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/source_op/agg/L,10.0,10.0
+VTransferMatrixBoolVFiveBoolVFiveSourceOpCvAcc,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/source_op/cv_acc,93.2258064516129,93.2
+VTransferMatrixBoolVFiveBoolVFiveSourceOpT,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/source_op/t,0.25,0.25
+VTransferMatrixBoolVFiveBoolVFiveTargetOwnMember,v5_transfer.json,matrix/Bool-V5 -> Bool-V5/target_own_member,frank:10,frank:10
+VTransferMatrixBoolVFiveBoolVThreeAccTargetOwn,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/acc_target_own,92.45932415519398,92.5
+VTransferMatrixBoolVFiveBoolVThreeAccTransferred,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/acc_transferred,92.42803504380475,92.4
+VTransferMatrixBoolVFiveBoolVThreeLoss,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/loss,0.03128911138922774,0.03
+VTransferMatrixBoolVFiveBoolVThreeSourceMember,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/source_member,frank:10,frank:10
+VTransferMatrixBoolVFiveBoolVThreeSourceOpAggKind,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVFiveBoolVThreeSourceOpAggL,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/source_op/agg/L,10.0,10.0
+VTransferMatrixBoolVFiveBoolVThreeSourceOpCvAcc,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/source_op/cv_acc,93.2258064516129,93.2
+VTransferMatrixBoolVFiveBoolVThreeSourceOpT,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/source_op/t,0.25,0.25
+VTransferMatrixBoolVFiveBoolVThreeTargetOwnMember,v5_transfer.json,matrix/Bool-V5 -> Bool-V3/target_own_member,frank:100,frank:100
+VTransferMatrixBoolVFiveBoolVTwoAccTargetOwn,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/acc_target_own,92.63392857142857,92.6
+VTransferMatrixBoolVFiveBoolVTwoAccTransferred,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/acc_transferred,93.63839285714286,93.6
+VTransferMatrixBoolVFiveBoolVTwoLoss,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/loss,-1.0044642857142918,-1.0
+VTransferMatrixBoolVFiveBoolVTwoSourceMember,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/source_member,frank:10,frank:10
+VTransferMatrixBoolVFiveBoolVTwoSourceOpAggKind,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVFiveBoolVTwoSourceOpAggL,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/source_op/agg/L,10.0,10.0
+VTransferMatrixBoolVFiveBoolVTwoSourceOpCvAcc,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/source_op/cv_acc,93.2258064516129,93.2
+VTransferMatrixBoolVFiveBoolVTwoSourceOpT,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/source_op/t,0.25,0.25
+VTransferMatrixBoolVFiveBoolVTwoTargetOwnMember,v5_transfer.json,matrix/Bool-V5 -> Bool-V2/target_own_member,frank:100,frank:100
+VTransferMatrixBoolVFiveOOneBoolAccTargetOwn,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/acc_target_own,94.73150962512665,94.7
+VTransferMatrixBoolVFiveOOneBoolAccTransferred,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/acc_transferred,94.73150962512665,94.7
+VTransferMatrixBoolVFiveOOneBoolLoss,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/loss,0.0,0
+VTransferMatrixBoolVFiveOOneBoolSourceMember,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/source_member,frank:10,frank:10
+VTransferMatrixBoolVFiveOOneBoolSourceOpAggKind,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVFiveOOneBoolSourceOpAggL,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/source_op/agg/L,10.0,10.0
+VTransferMatrixBoolVFiveOOneBoolSourceOpCvAcc,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/source_op/cv_acc,93.2258064516129,93.2
+VTransferMatrixBoolVFiveOOneBoolSourceOpT,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/source_op/t,0.25,0.25
+VTransferMatrixBoolVFiveOOneBoolTargetOwnMember,v5_transfer.json,matrix/Bool-V5 -> o1-Bool/target_own_member,twolevel,twolevel
+VTransferMatrixBoolVThreeBoolVFiveAccTargetOwn,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/acc_target_own,94.375,94.4
+VTransferMatrixBoolVThreeBoolVFiveAccTransferred,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/acc_transferred,94.3125,94.3
+VTransferMatrixBoolVThreeBoolVFiveLoss,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/loss,0.0625,0.06
+VTransferMatrixBoolVThreeBoolVFiveSourceMember,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/source_member,frank:100,frank:100
+VTransferMatrixBoolVThreeBoolVFiveSourceOpAggKind,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVThreeBoolVFiveSourceOpAggL,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/source_op/agg/L,100.0,100
+VTransferMatrixBoolVThreeBoolVFiveSourceOpCvAcc,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/source_op/cv_acc,94.32692307692308,94.3
+VTransferMatrixBoolVThreeBoolVFiveSourceOpT,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/source_op/t,0.25,0.25
+VTransferMatrixBoolVThreeBoolVFiveTargetOwnMember,v5_transfer.json,matrix/Bool-V3 -> Bool-V5/target_own_member,frank:10,frank:10
+VTransferMatrixBoolVThreeBoolVThreeAccTargetOwn,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/acc_target_own,92.45932415519398,92.5
+VTransferMatrixBoolVThreeBoolVThreeAccTransferred,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/acc_transferred,92.45932415519398,92.5
+VTransferMatrixBoolVThreeBoolVThreeLoss,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/loss,0.0,0
+VTransferMatrixBoolVThreeBoolVThreeSourceMember,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/source_member,frank:100,frank:100
+VTransferMatrixBoolVThreeBoolVThreeSourceOpAggKind,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVThreeBoolVThreeSourceOpAggL,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/source_op/agg/L,100.0,100
+VTransferMatrixBoolVThreeBoolVThreeSourceOpCvAcc,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/source_op/cv_acc,94.32692307692308,94.3
+VTransferMatrixBoolVThreeBoolVThreeSourceOpT,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/source_op/t,0.25,0.25
+VTransferMatrixBoolVThreeBoolVThreeTargetOwnMember,v5_transfer.json,matrix/Bool-V3 -> Bool-V3/target_own_member,frank:100,frank:100
+VTransferMatrixBoolVThreeBoolVTwoAccTargetOwn,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/acc_target_own,92.63392857142857,92.6
+VTransferMatrixBoolVThreeBoolVTwoAccTransferred,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/acc_transferred,93.52678571428571,93.5
+VTransferMatrixBoolVThreeBoolVTwoLoss,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/loss,-0.8928571428571388,-0.89
+VTransferMatrixBoolVThreeBoolVTwoSourceMember,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/source_member,frank:100,frank:100
+VTransferMatrixBoolVThreeBoolVTwoSourceOpAggKind,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVThreeBoolVTwoSourceOpAggL,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/source_op/agg/L,100.0,100
+VTransferMatrixBoolVThreeBoolVTwoSourceOpCvAcc,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/source_op/cv_acc,94.32692307692308,94.3
+VTransferMatrixBoolVThreeBoolVTwoSourceOpT,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/source_op/t,0.25,0.25
+VTransferMatrixBoolVThreeBoolVTwoTargetOwnMember,v5_transfer.json,matrix/Bool-V3 -> Bool-V2/target_own_member,frank:100,frank:100
+VTransferMatrixBoolVThreeOOneBoolAccTargetOwn,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/acc_target_own,94.73150962512665,94.7
+VTransferMatrixBoolVThreeOOneBoolAccTransferred,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/acc_transferred,94.68085106382979,94.7
+VTransferMatrixBoolVThreeOOneBoolLoss,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/loss,0.05065856129685642,0.05
+VTransferMatrixBoolVThreeOOneBoolSourceMember,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/source_member,frank:100,frank:100
+VTransferMatrixBoolVThreeOOneBoolSourceOpAggKind,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVThreeOOneBoolSourceOpAggL,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/source_op/agg/L,100.0,100
+VTransferMatrixBoolVThreeOOneBoolSourceOpCvAcc,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/source_op/cv_acc,94.32692307692308,94.3
+VTransferMatrixBoolVThreeOOneBoolSourceOpT,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/source_op/t,0.25,0.25
+VTransferMatrixBoolVThreeOOneBoolTargetOwnMember,v5_transfer.json,matrix/Bool-V3 -> o1-Bool/target_own_member,twolevel,twolevel
+VTransferMatrixBoolVTwoBoolVFiveAccTargetOwn,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/acc_target_own,94.375,94.4
+VTransferMatrixBoolVTwoBoolVFiveAccTransferred,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/acc_transferred,94.46875,94.5
+VTransferMatrixBoolVTwoBoolVFiveLoss,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/loss,-0.09375,-0.09
+VTransferMatrixBoolVTwoBoolVFiveSourceMember,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/source_member,frank:100,frank:100
+VTransferMatrixBoolVTwoBoolVFiveSourceOpAggKind,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVTwoBoolVFiveSourceOpAggL,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/source_op/agg/L,100.0,100
+VTransferMatrixBoolVTwoBoolVFiveSourceOpCvAcc,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/source_op/cv_acc,93.85964912280701,93.9
+VTransferMatrixBoolVTwoBoolVFiveSourceOpT,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/source_op/t,0.4,0.40
+VTransferMatrixBoolVTwoBoolVFiveTargetOwnMember,v5_transfer.json,matrix/Bool-V2 -> Bool-V5/target_own_member,frank:10,frank:10
+VTransferMatrixBoolVTwoBoolVThreeAccTargetOwn,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/acc_target_own,92.45932415519398,92.5
+VTransferMatrixBoolVTwoBoolVThreeAccTransferred,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/acc_transferred,92.05256570713391,92.1
+VTransferMatrixBoolVTwoBoolVThreeLoss,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/loss,0.40675844806007433,0.41
+VTransferMatrixBoolVTwoBoolVThreeSourceMember,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/source_member,frank:100,frank:100
+VTransferMatrixBoolVTwoBoolVThreeSourceOpAggKind,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVTwoBoolVThreeSourceOpAggL,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/source_op/agg/L,100.0,100
+VTransferMatrixBoolVTwoBoolVThreeSourceOpCvAcc,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/source_op/cv_acc,93.85964912280701,93.9
+VTransferMatrixBoolVTwoBoolVThreeSourceOpT,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/source_op/t,0.4,0.40
+VTransferMatrixBoolVTwoBoolVThreeTargetOwnMember,v5_transfer.json,matrix/Bool-V2 -> Bool-V3/target_own_member,frank:100,frank:100
+VTransferMatrixBoolVTwoBoolVTwoAccTargetOwn,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/acc_target_own,92.63392857142857,92.6
+VTransferMatrixBoolVTwoBoolVTwoAccTransferred,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/acc_transferred,92.63392857142857,92.6
+VTransferMatrixBoolVTwoBoolVTwoLoss,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/loss,0.0,0
+VTransferMatrixBoolVTwoBoolVTwoSourceMember,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/source_member,frank:100,frank:100
+VTransferMatrixBoolVTwoBoolVTwoSourceOpAggKind,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVTwoBoolVTwoSourceOpAggL,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/source_op/agg/L,100.0,100
+VTransferMatrixBoolVTwoBoolVTwoSourceOpCvAcc,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/source_op/cv_acc,93.85964912280701,93.9
+VTransferMatrixBoolVTwoBoolVTwoSourceOpT,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/source_op/t,0.4,0.40
+VTransferMatrixBoolVTwoBoolVTwoTargetOwnMember,v5_transfer.json,matrix/Bool-V2 -> Bool-V2/target_own_member,frank:100,frank:100
+VTransferMatrixBoolVTwoOOneBoolAccTargetOwn,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/acc_target_own,94.73150962512665,94.7
+VTransferMatrixBoolVTwoOOneBoolAccTransferred,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/acc_transferred,93.81965552178319,93.8
+VTransferMatrixBoolVTwoOOneBoolLoss,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/loss,0.9118541033434582,0.91
+VTransferMatrixBoolVTwoOOneBoolSourceMember,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/source_member,frank:100,frank:100
+VTransferMatrixBoolVTwoOOneBoolSourceOpAggKind,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/source_op/agg/kind,frank,frank
+VTransferMatrixBoolVTwoOOneBoolSourceOpAggL,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/source_op/agg/L,100.0,100
+VTransferMatrixBoolVTwoOOneBoolSourceOpCvAcc,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/source_op/cv_acc,93.85964912280701,93.9
+VTransferMatrixBoolVTwoOOneBoolSourceOpT,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/source_op/t,0.4,0.40
+VTransferMatrixBoolVTwoOOneBoolTargetOwnMember,v5_transfer.json,matrix/Bool-V2 -> o1-Bool/target_own_member,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVFiveAccTargetOwn,v5_transfer.json,matrix/o1-Bool -> Bool-V5/acc_target_own,94.375,94.4
+VTransferMatrixOOneBoolBoolVFiveAccTransferred,v5_transfer.json,matrix/o1-Bool -> Bool-V5/acc_transferred,94.09375,94.1
+VTransferMatrixOOneBoolBoolVFiveLoss,v5_transfer.json,matrix/o1-Bool -> Bool-V5/loss,0.28125,0.28
+VTransferMatrixOOneBoolBoolVFiveSourceMember,v5_transfer.json,matrix/o1-Bool -> Bool-V5/source_member,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVFiveSourceOpAggKind,v5_transfer.json,matrix/o1-Bool -> Bool-V5/source_op/agg/kind,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVFiveSourceOpAggL,v5_transfer.json,matrix/o1-Bool -> Bool-V5/source_op/agg/L,1.0,1.0
+VTransferMatrixOOneBoolBoolVFiveSourceOpCvAcc,v5_transfer.json,matrix/o1-Bool -> Bool-V5/source_op/cv_acc,94.19291338582677,94.2
+VTransferMatrixOOneBoolBoolVFiveSourceOpT,v5_transfer.json,matrix/o1-Bool -> Bool-V5/source_op/t,0.25,0.25
+VTransferMatrixOOneBoolBoolVFiveTargetOwnMember,v5_transfer.json,matrix/o1-Bool -> Bool-V5/target_own_member,frank:10,frank:10
+VTransferMatrixOOneBoolBoolVThreeAccTargetOwn,v5_transfer.json,matrix/o1-Bool -> Bool-V3/acc_target_own,92.45932415519398,92.5
+VTransferMatrixOOneBoolBoolVThreeAccTransferred,v5_transfer.json,matrix/o1-Bool -> Bool-V3/acc_transferred,92.5531914893617,92.6
+VTransferMatrixOOneBoolBoolVThreeLoss,v5_transfer.json,matrix/o1-Bool -> Bool-V3/loss,-0.09386733416771165,-0.09
+VTransferMatrixOOneBoolBoolVThreeSourceMember,v5_transfer.json,matrix/o1-Bool -> Bool-V3/source_member,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVThreeSourceOpAggKind,v5_transfer.json,matrix/o1-Bool -> Bool-V3/source_op/agg/kind,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVThreeSourceOpAggL,v5_transfer.json,matrix/o1-Bool -> Bool-V3/source_op/agg/L,1.0,1.0
+VTransferMatrixOOneBoolBoolVThreeSourceOpCvAcc,v5_transfer.json,matrix/o1-Bool -> Bool-V3/source_op/cv_acc,94.19291338582677,94.2
+VTransferMatrixOOneBoolBoolVThreeSourceOpT,v5_transfer.json,matrix/o1-Bool -> Bool-V3/source_op/t,0.25,0.25
+VTransferMatrixOOneBoolBoolVThreeTargetOwnMember,v5_transfer.json,matrix/o1-Bool -> Bool-V3/target_own_member,frank:100,frank:100
+VTransferMatrixOOneBoolBoolVTwoAccTargetOwn,v5_transfer.json,matrix/o1-Bool -> Bool-V2/acc_target_own,92.63392857142857,92.6
+VTransferMatrixOOneBoolBoolVTwoAccTransferred,v5_transfer.json,matrix/o1-Bool -> Bool-V2/acc_transferred,93.37797619047619,93.4
+VTransferMatrixOOneBoolBoolVTwoLoss,v5_transfer.json,matrix/o1-Bool -> Bool-V2/loss,-0.7440476190476204,-0.74
+VTransferMatrixOOneBoolBoolVTwoSourceMember,v5_transfer.json,matrix/o1-Bool -> Bool-V2/source_member,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVTwoSourceOpAggKind,v5_transfer.json,matrix/o1-Bool -> Bool-V2/source_op/agg/kind,twolevel,twolevel
+VTransferMatrixOOneBoolBoolVTwoSourceOpAggL,v5_transfer.json,matrix/o1-Bool -> Bool-V2/source_op/agg/L,1.0,1.0
+VTransferMatrixOOneBoolBoolVTwoSourceOpCvAcc,v5_transfer.json,matrix/o1-Bool -> Bool-V2/source_op/cv_acc,94.19291338582677,94.2
+VTransferMatrixOOneBoolBoolVTwoSourceOpT,v5_transfer.json,matrix/o1-Bool -> Bool-V2/source_op/t,0.25,0.25
+VTransferMatrixOOneBoolBoolVTwoTargetOwnMember,v5_transfer.json,matrix/o1-Bool -> Bool-V2/target_own_member,frank:100,frank:100
+VTransferMatrixOOneBoolOOneBoolAccTargetOwn,v5_transfer.json,matrix/o1-Bool -> o1-Bool/acc_target_own,94.73150962512665,94.7
+VTransferMatrixOOneBoolOOneBoolAccTransferred,v5_transfer.json,matrix/o1-Bool -> o1-Bool/acc_transferred,94.73150962512665,94.7
+VTransferMatrixOOneBoolOOneBoolLoss,v5_transfer.json,matrix/o1-Bool -> o1-Bool/loss,0.0,0
+VTransferMatrixOOneBoolOOneBoolSourceMember,v5_transfer.json,matrix/o1-Bool -> o1-Bool/source_member,twolevel,twolevel
+VTransferMatrixOOneBoolOOneBoolSourceOpAggKind,v5_transfer.json,matrix/o1-Bool -> o1-Bool/source_op/agg/kind,twolevel,twolevel
+VTransferMatrixOOneBoolOOneBoolSourceOpAggL,v5_transfer.json,matrix/o1-Bool -> o1-Bool/source_op/agg/L,1.0,1.0
+VTransferMatrixOOneBoolOOneBoolSourceOpCvAcc,v5_transfer.json,matrix/o1-Bool -> o1-Bool/source_op/cv_acc,94.19291338582677,94.2
+VTransferMatrixOOneBoolOOneBoolSourceOpT,v5_transfer.json,matrix/o1-Bool -> o1-Bool/source_op/t,0.25,0.25
+VTransferMatrixOOneBoolOOneBoolTargetOwnMember,v5_transfer.json,matrix/o1-Bool -> o1-Bool/target_own_member,twolevel,twolevel
+VTransferMatrixPartialmixVFivePartialmixVFiveAccTargetOwn,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/acc_target_own,97.75,97.8
+VTransferMatrixPartialmixVFivePartialmixVFiveAccTransferred,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/acc_transferred,97.75,97.8
+VTransferMatrixPartialmixVFivePartialmixVFiveLoss,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/loss,0.0,0
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceMember,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpA,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/a,0.3,0.30
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpAggKind,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/agg/kind,product,product
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpAggL,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/agg/L,1.0,1.0
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpB,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/b,0.02,0.02
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpBandHi,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/band/hi,0.6,0.60
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpBandLo,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/band/lo,0.3892,0.39
+VTransferMatrixPartialmixVFivePartialmixVFiveSourceOpCvAcc,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/source_op/cv_acc,97.66666666666667,97.7
+VTransferMatrixPartialmixVFivePartialmixVFiveTargetOwnMember,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix-V5/target_own_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVFivePartialmixVThreeAccTargetOwn,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/acc_target_own,97.22833260008798,97.2
+VTransferMatrixPartialmixVFivePartialmixVThreeAccTransferred,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/acc_transferred,96.83238011438627,96.8
+VTransferMatrixPartialmixVFivePartialmixVThreeLoss,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/loss,0.39595248570171293,0.40
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceMember,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpA,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/a,0.3,0.30
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpAggKind,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/agg/kind,product,product
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpAggL,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/agg/L,1.0,1.0
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpB,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/b,0.02,0.02
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpBandHi,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/band/hi,0.6,0.60
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpBandLo,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/band/lo,0.3892,0.39
+VTransferMatrixPartialmixVFivePartialmixVThreeSourceOpCvAcc,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/source_op/cv_acc,97.66666666666667,97.7
+VTransferMatrixPartialmixVFivePartialmixVThreeTargetOwnMember,v5_transfer.json,matrix/PartialMix-V5 -> PartialMix (V3)/target_own_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVThreePartialmixVFiveAccTargetOwn,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/acc_target_own,97.75,97.8
+VTransferMatrixPartialmixVThreePartialmixVFiveAccTransferred,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/acc_transferred,97.58333333333333,97.6
+VTransferMatrixPartialmixVThreePartialmixVFiveLoss,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/loss,0.1666666666666714,0.17
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceMember,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpA,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/a,0.15,0.15
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpAggKind,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/agg/kind,product,product
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpAggL,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/agg/L,1.0,1.0
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpB,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/b,0.02,0.02
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpBandHi,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/band/hi,0.5,0.50
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpBandLo,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/band/lo,0.3656,0.37
+VTransferMatrixPartialmixVThreePartialmixVFiveSourceOpCvAcc,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/source_op/cv_acc,97.62949956101843,97.6
+VTransferMatrixPartialmixVThreePartialmixVFiveTargetOwnMember,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix-V5/target_own_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVThreePartialmixVThreeAccTargetOwn,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/acc_target_own,97.22833260008798,97.2
+VTransferMatrixPartialmixVThreePartialmixVThreeAccTransferred,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/acc_transferred,97.22833260008798,97.2
+VTransferMatrixPartialmixVThreePartialmixVThreeLoss,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/loss,0.0,0
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceMember,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_member,hybrid_product,hybrid\_product
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpA,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/a,0.15,0.15
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpAggKind,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/agg/kind,product,product
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpAggL,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/agg/L,1.0,1.0
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpB,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/b,0.02,0.02
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpBandHi,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/band/hi,0.5,0.50
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpBandLo,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/band/lo,0.3656,0.37
+VTransferMatrixPartialmixVThreePartialmixVThreeSourceOpCvAcc,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/source_op/cv_acc,97.62949956101843,97.6
+VTransferMatrixPartialmixVThreePartialmixVThreeTargetOwnMember,v5_transfer.json,matrix/PartialMix (V3) -> PartialMix (V3)/target_own_member,hybrid_product,hybrid\_product
+VTransferStatus,v5_transfer.json,status,"exploratory, post-hoc; operating points transferred unchanged, target calibrator","exploratory, post-hoc; operating points transferred unchanged, target calibrator"
