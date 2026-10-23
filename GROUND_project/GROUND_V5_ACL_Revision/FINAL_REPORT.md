@@ -40,7 +40,7 @@ ERROR-on-budget, prefix caching/batching, information-gain ordering, detector pr
 ## D. Manuscript changes
 Structural: one body (Abstract, Introduction, Related Work, Problem, System, Guarantees, Protocol, Results Stage A, Results Stage B, Post-hoc,
 Discussion, Ethics, one Limitations, Conclusion) + appendices A–G (algorithms, prompts, protocol/deviations/audit, first confirmatory round,
-historical benchmarks, separately trained generator, extra tables); 83 pages; the architecture figure exists and is referenced; all 26 missing
+historical benchmarks, separately trained generator, extra tables); 86 pages; the architecture figure exists and is referenced; all 26 missing
 citation keys resolved; 0 unresolved references. Methodological: Stage-B method, guarantees (Prop. reduce/special/partial/mono, Thm bound,
 Prop. deffinal with the audit's qualifications), protocol and hypotheses. Numerical: every number a macro from program output; 11 altered table
 blocks reverted; checker fails the build on any typed numeral. Presentation: "new only in combination" framing, propositional-fragment wording,
@@ -52,7 +52,7 @@ every quantity is traceable, both confirmatory rounds are pre-registered, and th
 (83 pages; a conference version needs a hard cut to the main body with appendices), the public artifact URL, and the reviewer's likely
 objection that the extension is incremental and that out-of-domain generalisation is untested. Independent review scores (out of 5): novelty 3, technical soundness 3, mathematical rigor 4, experimental validity 3, baselines 3,
 significance 3, generalization 2, clarity 2, reproducibility 4; **overall 3 (borderline)**. The reviewer's blockers, in their order: (i) the
-83-page document has a 43-page main body; an 8-page ACL version must be cut and forces a choice between the V3 and V5 stories; (ii) the A5
+86-page document has a ~45-page main body; an 8-page ACL version must be cut and forces a choice between the V3 and V5 stories; (ii) the A5
 calibrator and the conformal thresholds share the development leaf instances, so the certified-tier bound's exchangeability assumption holds
 only approximately (now stated as a caveat in Guarantees and Limitations); (iii) generalization: 80 COCO classes, one taxonomy publisher, no
 human-authored ontology, Qwen-only, no operating-point transfer test; (iv) incremental novelty is a plausible rejection ground. Minimal next
@@ -63,7 +63,7 @@ correct, fully traceable long-form manuscript from which the conference version 
 
 ## F. Deliverables (`GROUND_V5_ACL_Revision/`)
 `GROUND_V5_ACL_Revised.tex` (self-contained, 106 inlined inputs; figures in `release/figures/`, bib files in `release/`), `GROUND_V5_ACL_Revised.pdf`
-(83 pp.), `GROUND_V5_Weakness_Resolution_Report.md`, `GROUND_V5_Experiment_Verification_Report.md`, `GROUND_V5_Novelty_Assessment.md`,
+(86 pp.), `GROUND_V5_Weakness_Resolution_Report.md`, `GROUND_V5_Experiment_Verification_Report.md`, `GROUND_V5_Novelty_Assessment.md`,
 `GROUND_V5_Methodology_Verification.md`, `GROUND_V5_Experimental_Protocol.md`, `GROUND_V5_Reproducibility_Report.md`,
 `GROUND_V5_Final_ACL_Review.md`, `audit/` (stage-1 audit, table provenance, block diffs, prose audit, drafts), `tests/` (125 + 7 xfail),
 `registry/results_registry.csv`, `paper/` (sources, `build.sh --strict`, `flatten.py`). Originals untouched: `GROUND-Final.tex`, `GROUND_Paper.pdf`,

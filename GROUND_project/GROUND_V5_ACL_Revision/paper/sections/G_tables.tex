@@ -3,12 +3,12 @@
 \GenTableFit{T13_templates}{\columnwidth}
 \caption{Accuracy by Boolean template, V5 configuration: \bench{Bool-V5} (confirmatory) and Bool-V3 (post-hoc).}\label{tab:templates}
 \end{table}
-\begin{table}[!t]\centering\small
+\begin{table*}[!t]\centering\small
 \GenTable{T3_selection_v3}
 \caption{Decision family members on the PartialMix and Bool-V3 development splits (post-hoc): pooled five-fold held-out accuracy and full-development operating point; the deployed member is marked.}\label{tab:selection3}
-\end{table}
-\begin{table*}[p]\centering\footnotesize
-\GenTableFit{T14_ahead}{\textwidth}
-\caption{Post-hoc, inspected \test{} splits: every non-selected member or baseline strictly more accurate than the deployed member, with the deployed member's accuracy, the ties (identical answers, or the same accuracy with different answers) and the two-way \CIlevel{} interval of the difference; $p$ is the one-sided bootstrap $p$ for the deployed member being more accurate. The deployed member is the cross-validated development selection on each benchmark under the locked configuration.}\label{tab:ahead}
 \end{table*}
+\begin{sidewaystable*}[p]\centering\small
+\GenTableFit{T14_ahead}{\textheight}
+\caption{Post-hoc, inspected \test{} splits: every non-selected member or baseline strictly more accurate than the deployed member, with the deployed member's accuracy, the ties (identical answers, or the same accuracy with different answers) and the two-way \CIlevel{} interval of the difference; $p$ is the one-sided bootstrap $p$ for the deployed member being more accurate. The deployed member is the cross-validated development selection on each benchmark under the locked configuration.}\label{tab:ahead}
+\end{sidewaystable*}
 \Cref{tab:templates} gives the per-template accuracy of the V5 configuration on both Boolean benchmarks, \cref{tab:selection3} the development selection on the Stage A splits that \cref{sec:posthoc} discusses, and \cref{tab:ahead} the complete list of cases in which a non-selected member or a baseline is strictly ahead of the deployed member on an inspected test split (\cref{sec:no_improvement}).

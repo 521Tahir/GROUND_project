@@ -1,11 +1,11 @@
 \section{First Confirmatory Round: Retail and Bool-V2 (V2 configuration)}\label{sec:app:confirm1}\label{v2:sec:confirm}
-This appendix reproduces, unchanged in substance, the pre-registered analysis of the first confirmatory round, which evaluated the second configuration (\ontovv{}: banded decisions, enumeration-capped supervaluation, whole-ontology certificates). Its outputs have since been inspected; the controlled translator comparison on these benchmarks is in \cref{sec:res-bool} and the V5 configuration's post-hoc results on them in \cref{sec:posthoc:v2}. Everything in this round uses data that did not exist when the first configuration was developed:
+This appendix reproduces, unchanged in substance, the pre-registered analysis of the first confirmatory round, which evaluated the second version (\ontovv{}: banded decisions, enumeration-capped supervaluation, whole-ontology certificates). Its outputs have since been inspected; the controlled translator comparison on these benchmarks is in \cref{sec:res-bool} and the V5 configuration's post-hoc results on them in \cref{sec:posthoc:v2}. Everything in this round uses data that did not exist when the first configuration was developed:
 \begin{itemize}
 \item fresh val2014 images: \mRetailNImg{} \test{} images for Retail and \mBoolVTwoNImg{} for Bool-V2, after the LVIS-overlap exclusion;
 \item an independently authored product taxonomy;
 \item a Boolean formula population whose \test{} templates were never seen on \dev{}.
 \end{itemize}
-The analysis code and the hypotheses were committed before any model output on these images existed (\cref{sec:fsetup}). Evidence is A4-plain throughout, with no trained \groundmllm{} component. Every threshold, band and UNKNOWN policy, for every method, is chosen on fresh \dev{}.
+The analysis code and the hypotheses were committed before any model output on these images existed (\cref{sec:prereg}). Evidence is A4-plain throughout, with no trained \groundmllm{} component. Every threshold, band and UNKNOWN policy, for every method, is chosen on fresh \dev{}.
 
 \subsection{Retail: an independently authored taxonomy (closed reading)}
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\input{\VtwoTables/v2/confirm_retail}}
