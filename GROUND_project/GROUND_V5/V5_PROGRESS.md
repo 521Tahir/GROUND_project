@@ -38,3 +38,8 @@ Companion to `V5_PLAN.md` (phases) and `V5_DEFICITS.md` (what the V3 report lost
   `partialmix_incontext.jsonl`, all with identical values (deterministic logit scoring) — deduplicated by program (6,121 → 3,600 rows), raw file
   kept as `partialmix_incontext_raw_with_duplicates.jsonl`. Bool-V5 baselines complete (1,240 DEV / 3,200 TEST). Translator and direct CoT running.
   V5 leaf calibration (DEV-fitted A5) on the fresh TEST leaf instances: AUROC 0.9945 vs 0.9933 (V3 calibrator), FNR@0.5 0.171 vs 0.218.
+
+## 2026-10-23 — confirmatory run and ACL revision
+- Working tree had lost GROUND_V5/ (restored from git); confirmatory re-launched; first attempt did not terminate (naive Shannon expansion on T11–T12, 2^22); value-identical simplifying expansion added (DEVIATIONS_V5.md, HARNESS_CHANGELOG.md); run once in 7m50s: 9/10 pre-registered tests hold, HV5-4 fails (0.49 % differ).
+- Cost run on idle GPU 5 (`run_cost_v5.sh`), imported by `v5_import_cost.py`; selective study on V5; summary.
+- ACL revision deliverables under `GROUND_V5_ACL_Revision/` (audit, tests, registry, paper, reports).

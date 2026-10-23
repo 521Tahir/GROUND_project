@@ -76,7 +76,10 @@ pre-registered 2026-10-14); Stage B = V5 configuration (pre-registered 2026-10-2
   deployed operating point on one idle card: two-source, MLLM-only, sequential, acquisition and B1-c cached pipelines, W1–W4, median/p95,
   hardware, precision, cache state, prefill inclusion, repetitions and peak memory reported. The detector pass is reported as the dominant
   per-image cost of the two-source configuration.
-* Status: see §8.6 of the manuscript for the measured outcome (filled from `v5_cost.json`): **[STAGE-B OUTCOME]**.
+* Measured (`GROUND_V5/results/v5_cost.json`, 20 Stage-B DEV images, one idle A6000, median s/image, W1–W4): batched two-source 4.59/4.64/4.88/5.37;
+  MLLM-only batched 0.24/0.41/0.65/1.15; sequential V3-style 4.64/5.80/6.91/7.04; B1-c cached 0.22/0.50/1.77/2.83. The MLLM-only configuration
+  matches the equally cached in-context baseline for one question and is cheaper for repeated workloads; the two-source configuration pays the
+  detector pass (4.23 s/image) and remains slower. Status: **resolved as a fair, documented trade-off**, not as a latency win for the two-source pipeline.
 
 ## W8 — Organisation and presentation
 * Change: single structure (Abstract, Introduction, Related Work, Problem, System, Guarantees, Protocol, Results A, Results B, Post-hoc,
@@ -92,4 +95,13 @@ pre-registered 2026-10-14); Stage B = V5 configuration (pre-registered 2026-10-2
 * Status: **resolved** except the anonymous public URL, which requires the authors' account (left as a placeholder).
 
 ## Stage-B outcomes (filled from `v5_confirmatory.json` after the single run)
-**[STAGE-B OUTCOME]**
+Source: `GROUND_V5/results/v5_confirmatory.json` (sha256 in `GROUND_V5/results/stdout/v5_confirmatory.sha256`), run once on 2026-10-23 after a
+post-lock performance fix of the decision module (value-identical; `GROUND_V5/prereg/DEVIATIONS_V5.md`).
+* PartialMix-V5 TEST (2,400): GROUND-ONTO V5 (hybrid-product, cross-validated) 97.75 three-state accuracy, 64.5 % certified at 98.5; controls
+  (b) 56.71, (c) 37.25, (d) 50.58 → HV5-1a/b/c hold (Holm 0.001). Own variants: WMC 97.75 (HV5-2a holds), crisp 97.62 (HV5-2b holds, Holm 0.0032),
+  band 97.12; Frank L=3/100 and hybrid-Frank 97.79 (0.04 ahead, within the interval).
+* Bool-V5 TEST (3,200; templates T4–T12): GROUND-ONTO V5 (Frank L=10, t=0.25) 94.38, 90.2 % certified at 95.9; B1-c 67.94 → HV5-3a holds;
+  WMC 94.38 → HV5-3b holds; B2-32B-CoT 87.75 (44/72 formulas exact); crisp 92.19; Frank L=0.1 94.66 and L=0.01 94.59 ahead within the interval.
+* HV5-4 (exactness) **fails**: exact and strong-Kleene differ on 4 of 824 T11–T12 questions (0.49 % < 1 %); reported as a negative result.
+* HV5-5 holds: detector-conditioned information gain 8.47 mean MLLM queries vs 11.50 (information gain) and 12.25 (proof-guided); 3200/3200 answers preserved.
+* Holm over the family of 10: nine hold, one fails.
