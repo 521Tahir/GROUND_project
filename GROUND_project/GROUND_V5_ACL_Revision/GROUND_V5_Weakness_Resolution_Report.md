@@ -94,6 +94,20 @@ pre-registered 2026-10-14); Stage B = V5 configuration (pre-registered 2026-10-2
   verification, table/figure generation, logs and provenance); results registry; one-command rebuild with a failing checker.
 * Status: **resolved** except the anonymous public URL, which requires the authors' account (left as a placeholder).
 
+## Post-review additions (2026-10-23, after the independent review; exploratory, post-hoc)
+* **Certified tier with disjoint development data** (`v5_split_certified.py` → `v5_split_certified.json`, T15): calibrator on half A of the
+  Stage-B DEV images, conformal thresholds on half B, family re-selected by the locked CV. PartialMix-V5 97.6 (deployed 97.8), 64.2 % certified
+  at 98.8 (deployed 64.5 at 98.5); Bool-V5 94.4 (94.4), 86.7 % certified at 96.3 (90.2 at 95.9). The theorem's exchangeability assumption now
+  holds as stated; the certified error stays far below the nominal bound (0.22 / 0.77 mean).
+* **Learned decision rule over the same leaf probabilities** (`v5_learned_rule.py` → `v5_learned_rule_{v5,v3}.json`, T16): logistic regression
+  97.4 / 94.6 on PartialMix-V5 / Bool-V5 (deployed − learned +0.33 [−0.38, +1.12] and −0.25 [−1.05, +0.55]); MLP 97.2 / 83.4. Statistically
+  indistinguishable from the family where it does not overfit; the family keeps exactness and certificates.
+* **Operating-point transfer** (`v5_transfer.py` → `v5_transfer.json`, T17): operating points selected on one benchmark applied unchanged to
+  another lose at most 0.4 points on three-state and lie within ±1 point on forced benchmarks (12 transfers), so the deployed thresholds are
+  not benchmark-specific tuning.
+* **Conference version**: an 8-page ACL main body with Limitations, ethics and appendices (`paper_short/`), delivered as the primary
+  manuscript; the long report is delivered as the supplementary technical report.
+
 ## Stage-B outcomes (filled from `v5_confirmatory.json` after the single run)
 Source: `GROUND_V5/results/v5_confirmatory.json` (sha256 in `GROUND_V5/results/stdout/v5_confirmatory.sha256`), run once on 2026-10-23 after a
 post-lock performance fix of the decision module (value-identical; `GROUND_V5/prereg/DEVIATIONS_V5.md`).

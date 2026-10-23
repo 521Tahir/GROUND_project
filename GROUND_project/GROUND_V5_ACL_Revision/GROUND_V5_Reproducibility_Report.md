@@ -13,7 +13,7 @@
 | Checkers | `GROUND_V3/code/verify_v3_numbers.py`, `GROUND_V5/evaluation/v5_check_paper.py` |
 | Tests | `GROUND_V3/code/tests` (37), `GROUND_V5/tests` (4), `GROUND_V5_ACL_Revision/tests` (125 + 7 xfail) |
 | Registry | `GROUND_V5_ACL_Revision/registry/results_registry.csv` (`build_registry.py`) |
-| Manuscript | `GROUND_V5_ACL_Revision/paper/` (sources, `build.sh`), flattened `GROUND_V5_ACL_Revision/GROUND_V5_ACL_Revised.tex` + `.pdf` |
+| Manuscript | conference version `GROUND_V5_ACL_Revision/paper_short/` (8-page body) → `GROUND_V5_ACL_Revised.tex/.pdf`; long technical report `GROUND_V5_ACL_Revision/paper/` → `GROUND_V5_ACL_Revised_FULL.tex/.pdf`; both flattened by `paper/flatten.py` |
 | Run records | queue manifests `/ceph_data/tahirahmad/GROUND_v2/queue_vn89/done/<RUN_ID>.json` (command, env, timestamps), logs `/ceph_data/tahirahmad/GROUND_v2/logs/<RUN_ID>.log`, V5 chain log `/ceph_data/tahirahmad/GROUND_v2/logs/v5/chain.log` |
 
 ## 2. Environment
@@ -41,6 +41,7 @@ python3 GROUND_V5/code/v5_evidence.py v5          # calibrators (DEV-fitted) -> 
 # confirmatory analysis is run ONCE (refuses if the result exists):
 bash GROUND_V5/code/run_confirmatory.sh                                    # -> GROUND_V5/results/v5_confirmatory.json (+ stdout, sha256)
 python3 GROUND_V5/code/v5_summary.py                                       # -> GROUND_V5/results/summary_numbers_v5.md
+python3 GROUND_V5/code/v5_split_certified.py; python3 GROUND_V5/code/v5_learned_rule.py v5; python3 GROUND_V5/code/v5_learned_rule.py v3; python3 GROUND_V5/code/v5_transfer.py   # post-review exploratory analyses (T15-T17)
 bash GROUND_V5_ACL_Revision/paper/build.sh --strict                        # regenerate macros/tables, compile, checker PASS
 python3 GROUND_V5_ACL_Revision/registry/build_registry.py                  # results registry
 ```
