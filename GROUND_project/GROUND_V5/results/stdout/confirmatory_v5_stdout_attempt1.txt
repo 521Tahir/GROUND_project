@@ -1,0 +1,5 @@
+main 69c84331b74af059514b3f48071d0275263a498c
+worktree dd68fc0f0aaf08652b7d82182cc82812fc5b7bda
+lock 2026-10-20T02:47:28.803842Z 78bf71620d8dc5e725a092574366161b89de5623
+Fri Oct 23 06:00:37 AM UTC 2026
+PartialMix-V5 selected hybrid_product {'band': [0.3892, 0.6], 'agg': {'kind': 'product', 'L': 1.0}, 'a': 0.3, 'b': 0.02, 'cv_acc': 97.66666666666667} {'GROUND-ONTO V5': 97.75, 'own variant: hybrid_godel': 97.67, 'own variant: hybrid_frank:3': 97.79, 'own variant: product': 97.75, 'own variant: frank:10': 97.75, 'own variant: frank:100': 97.79, 'own variant: frank:3': 97.79, 'own variant: twolevel': 97.67, 'own variant: frank:0.01': 97.67, 'own variant: frank:0.1': 97.71, 'own variant: godel': 97.71, 'own variant: crisp': 97.62, 'own variant: band': 97.12, '(a) B1-c-open binary (forced)': 60.62, '(b) (a) with NO read as UNKNOWN': 56.71, '(c) three-way prompt (argmax)': 37.25, '(d) (a) + confidence abstention at V5 coverage': 50.58, 'B1-c, NO read as UNKNOWN if concept partial': 79.92}

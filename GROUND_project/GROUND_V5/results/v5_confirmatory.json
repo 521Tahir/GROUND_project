@@ -1,0 +1,1299 @@
+{
+ "protocol": "V5_CONFIRMATORY_PROTOCOL.md",
+ "dry_run": false,
+ "benchmark_dir": "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/ontocontrol/v5",
+ "config": {
+  "_comment": "GROUND-ONTO V5 decision family and selection rule, fixed at the lock. Every member computes the exact supervaluation value over FREE external names; members differ only in how calibrated leaf probabilities enter. The deployed member and its operating point are the DEV-accuracy maximisers (three-state accuracy on PartialMix-V5, forced accuracy on Bool-V5); ties go to the earlier member in 'family_order'. Non-selected members are reported as own variants with their own DEV operating points.",
+  "calibrator": "A5",
+  "calibrator_fallback": "A4",
+  "family_order": [
+   "hybrid_product",
+   "hybrid_godel",
+   "hybrid_frank",
+   "product",
+   "godel",
+   "twolevel",
+   "frank",
+   "crisp",
+   "band"
+  ],
+  "agg_candidates": [
+   {
+    "kind": "product"
+   },
+   {
+    "kind": "godel"
+   },
+   {
+    "kind": "twolevel"
+   },
+   {
+    "kind": "frank",
+    "L": 0.01
+   },
+   {
+    "kind": "frank",
+    "L": 0.1
+   },
+   {
+    "kind": "frank",
+    "L": 3.0
+   },
+   {
+    "kind": "frank",
+    "L": 10.0
+   },
+   {
+    "kind": "frank",
+    "L": 100.0
+   }
+  ],
+  "a_grid": [
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.95
+  ],
+  "b_grid": [
+   0.02,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5
+  ],
+  "t_grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7
+  ],
+  "crisp_tau_grid": "25 quantiles (0.80-0.99) of the DEV leaf probabilities plus 0.5",
+  "band_grid": "V3 grid: tau_lo over the 25 quantiles, tau_hi in {0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1 - tau_lo}",
+  "alpha": 0.05,
+  "tier_policy": "credal_first",
+  "_tier_note": "alpha is a pre-fixed conventional level for the certified (conformal) tier; it does not change any answer under credal_first: an answer is 'certified' when the exact value under the per-leaf CRC decisions is determinate and agrees with the deployed answer, and then carries the bound |leaves(f)| * alpha. Hybrid members certify their band-determinate answers with the V3 logical certificate (no risk bound).",
+  "select_tolerance_pts": 0.1,
+  "_selection_note": "Member chosen by 5-fold cross-validation over DEV images (operating points re-fit per fold, pooled held-out accuracy); ties within 0.1 point go to the earliest in family_order, which prefers exactness-preserving members: hybrids keep the exact supervaluation answer (with its logical certificate) wherever the band is determinate and resolve only the remainder probabilistically, then pure aggregations, then crisp and band. The order was fixed before the lock after the inspected V3 split showed six members tied on DEV with the hybrids ahead on TEST (disclosed in the protocol).",
+  "selection": "cv",
+  "cv_folds": 5
+ },
+ "nb": 10000,
+ "calibrator_used": "A5",
+ "PartialMix-V5": {
+  "n_test": 2400,
+  "n_dev": 1200,
+  "selected": {
+   "member": "hybrid_product",
+   "op": {
+    "band": [
+     0.3892,
+     0.6
+    ],
+    "agg": {
+     "kind": "product",
+     "L": 1.0
+    },
+    "a": 0.3,
+    "b": 0.02,
+    "cv_acc": 97.66666666666667
+   },
+   "dev_acc3": 98.16666666666667
+  },
+  "dev_selection": [
+   {
+    "member": "hybrid_product",
+    "dev_acc3": 98.16666666666667,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "a": 0.3,
+     "b": 0.02,
+     "cv_acc": 97.66666666666667
+    }
+   },
+   {
+    "member": "hybrid_godel",
+    "dev_acc3": 98.16666666666667,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "a": 0.3,
+     "b": 0.02,
+     "cv_acc": 97.41666666666666
+    }
+   },
+   {
+    "member": "hybrid_frank:3",
+    "dev_acc3": 98.16666666666667,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "a": 0.3,
+     "b": 0.02,
+     "cv_acc": 97.41666666666666
+    }
+   },
+   {
+    "member": "product",
+    "dev_acc3": 98.08333333333333,
+    "op": {
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   {
+    "member": "frank:10",
+    "dev_acc3": 98.08333333333333,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 10.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   {
+    "member": "frank:100",
+    "dev_acc3": 98.08333333333333,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 100.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   {
+    "member": "frank:3",
+    "dev_acc3": 98.08333333333333,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   {
+    "member": "twolevel",
+    "dev_acc3": 98.0,
+    "op": {
+     "agg": {
+      "kind": "twolevel",
+      "L": 1.0
+     },
+     "a": 0.3,
+     "b": 0.3,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   {
+    "member": "frank:0.01",
+    "dev_acc3": 98.0,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.01
+     },
+     "a": 0.35,
+     "b": 0.35,
+     "cv_acc": 97.75
+    }
+   },
+   {
+    "member": "frank:0.1",
+    "dev_acc3": 98.0,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.1
+     },
+     "a": 0.35,
+     "b": 0.35,
+     "cv_acc": 97.75
+    }
+   },
+   {
+    "member": "godel",
+    "dev_acc3": 97.91666666666666,
+    "op": {
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "a": 0.35,
+     "b": 0.35,
+     "cv_acc": 97.41666666666666
+    }
+   },
+   {
+    "member": "crisp",
+    "dev_acc3": 97.66666666666667,
+    "op": {
+     "tau": 0.3892,
+     "cv_acc": 97.5
+    }
+   },
+   {
+    "member": "band",
+    "dev_acc3": 97.16666666666667,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "cv_acc": 96.75
+    }
+   }
+  ],
+  "methods": {
+   "GROUND-ONTO V5": {
+    "acc3": 97.75,
+    "yes_recall": 96.875,
+    "justified_no_recall": 98.25,
+    "unknown_recall": 98.125,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.41666666666667,
+    "selective_acc": 97.9297365119197,
+    "certified_share": 64.5,
+    "certified_acc": 98.51421188630492,
+    "risk_bound_mean": 0.22328811369509047,
+    "unknown_kinds": {
+     "definitional": 804,
+     "perceptual": 2
+    }
+   },
+   "own variant: hybrid_godel": {
+    "acc3": 97.66666666666667,
+    "yes_recall": 96.5,
+    "justified_no_recall": 98.25,
+    "unknown_recall": 98.25,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.25,
+    "selective_acc": 97.9874213836478,
+    "delta": 0.08333333333333334,
+    "ci95": [
+     -0.16985318390163914,
+     0.429000847292579
+    ],
+    "p_one_sided": 0.3473,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "a": 0.3,
+     "b": 0.02,
+     "cv_acc": 97.41666666666666
+    }
+   },
+   "own variant: hybrid_frank:3": {
+    "acc3": 97.79166666666667,
+    "yes_recall": 97.0,
+    "justified_no_recall": 98.25,
+    "unknown_recall": 98.125,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.45833333333333,
+    "selective_acc": 97.93103448275862,
+    "delta": -0.04166666666666667,
+    "ci95": [
+     -0.24824419057065433,
+     0.0
+    ],
+    "p_one_sided": 1.0,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "a": 0.3,
+     "b": 0.02,
+     "cv_acc": 97.41666666666666
+    }
+   },
+   "own variant: product": {
+    "acc3": 97.75,
+    "yes_recall": 96.25,
+    "justified_no_recall": 98.5,
+    "unknown_recall": 98.5,
+    "unjustified_no_pct": 0.5833333333333334,
+    "coverage": 66.20833333333333,
+    "selective_acc": 98.04908747640026,
+    "delta": 0.0,
+    "ci95": [
+     -0.4484355227766076,
+     0.4421160430423082
+    ],
+    "p_one_sided": 0.0001,
+    "op": {
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   "own variant: frank:10": {
+    "acc3": 97.75,
+    "yes_recall": 96.375,
+    "justified_no_recall": 98.5,
+    "unknown_recall": 98.375,
+    "unjustified_no_pct": 0.625,
+    "coverage": 66.29166666666667,
+    "selective_acc": 97.98868636077938,
+    "delta": 0.0,
+    "ci95": [
+     -0.4578807015247693,
+     0.44287439613526514
+    ],
+    "p_one_sided": 0.5496,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 10.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   "own variant: frank:100": {
+    "acc3": 97.79166666666667,
+    "yes_recall": 96.5,
+    "justified_no_recall": 98.5,
+    "unknown_recall": 98.375,
+    "unjustified_no_pct": 0.625,
+    "coverage": 66.33333333333333,
+    "selective_acc": 97.98994974874373,
+    "delta": -0.04166666666666667,
+    "ci95": [
+     -0.49164611441559064,
+     0.3648266698340166
+    ],
+    "p_one_sided": 0.6368,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 100.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   "own variant: frank:3": {
+    "acc3": 97.79166666666667,
+    "yes_recall": 96.375,
+    "justified_no_recall": 98.5,
+    "unknown_recall": 98.5,
+    "unjustified_no_pct": 0.5833333333333334,
+    "coverage": 66.25,
+    "selective_acc": 98.0503144654088,
+    "delta": -0.04166666666666667,
+    "ci95": [
+     -0.49021248392261857,
+     0.35714285714285715
+    ],
+    "p_one_sided": 0.6336,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "a": 0.4,
+     "b": 0.4,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   "own variant: twolevel": {
+    "acc3": 97.66666666666667,
+    "yes_recall": 96.625,
+    "justified_no_recall": 98.125,
+    "unknown_recall": 98.25,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.25,
+    "selective_acc": 97.9874213836478,
+    "delta": 0.08333333333333334,
+    "ci95": [
+     -0.16536271898244853,
+     0.4282717809389308
+    ],
+    "p_one_sided": 0.3477,
+    "op": {
+     "agg": {
+      "kind": "twolevel",
+      "L": 1.0
+     },
+     "a": 0.3,
+     "b": 0.3,
+     "cv_acc": 97.83333333333334
+    }
+   },
+   "own variant: frank:0.01": {
+    "acc3": 97.66666666666667,
+    "yes_recall": 96.5,
+    "justified_no_recall": 98.125,
+    "unknown_recall": 98.375,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.16666666666667,
+    "selective_acc": 98.04785894206549,
+    "delta": 0.08333333333333334,
+    "ci95": [
+     -0.255324585885679,
+     0.4796189215221804
+    ],
+    "p_one_sided": 0.3593,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.01
+     },
+     "a": 0.35,
+     "b": 0.35,
+     "cv_acc": 97.75
+    }
+   },
+   "own variant: frank:0.1": {
+    "acc3": 97.70833333333333,
+    "yes_recall": 96.625,
+    "justified_no_recall": 98.125,
+    "unknown_recall": 98.375,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.20833333333333,
+    "selective_acc": 98.04908747640026,
+    "delta": 0.04166666666666667,
+    "ci95": [
+     -0.2762512797116856,
+     0.39580016768397236
+    ],
+    "p_one_sided": 0.4624,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.1
+     },
+     "a": 0.35,
+     "b": 0.35,
+     "cv_acc": 97.75
+    }
+   },
+   "own variant: godel": {
+    "acc3": 97.70833333333333,
+    "yes_recall": 96.375,
+    "justified_no_recall": 98.25,
+    "unknown_recall": 98.5,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 66.125,
+    "selective_acc": 98.10964083175804,
+    "delta": 0.04166666666666667,
+    "ci95": [
+     -0.36714089031665903,
+     0.4690831556503198
+    ],
+    "p_one_sided": 0.4563,
+    "op": {
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "a": 0.35,
+     "b": 0.35,
+     "cv_acc": 97.41666666666666
+    }
+   },
+   "own variant: crisp": {
+    "acc3": 97.625,
+    "yes_recall": 95.625,
+    "justified_no_recall": 98.75,
+    "unknown_recall": 98.5,
+    "unjustified_no_pct": 0.6666666666666667,
+    "coverage": 66.0,
+    "selective_acc": 98.16919191919192,
+    "delta": 0.125,
+    "ci95": [
+     -0.5594959379174218,
+     0.8287443539577156
+    ],
+    "p_one_sided": 0.0016,
+    "op": {
+     "tau": 0.3892,
+     "cv_acc": 97.5
+    }
+   },
+   "own variant: band": {
+    "acc3": 97.125,
+    "yes_recall": 93.875,
+    "justified_no_recall": 98.25,
+    "unknown_recall": 99.25,
+    "unjustified_no_pct": 0.5416666666666667,
+    "coverage": 64.91666666666667,
+    "selective_acc": 98.65211810012838,
+    "delta": 0.625,
+    "ci95": [
+     -0.16536271898244853,
+     1.538477116241393
+    ],
+    "p_one_sided": 0.0655,
+    "op": {
+     "band": [
+      0.3892,
+      0.6
+     ],
+     "cv_acc": 96.75
+    }
+   },
+   "(a) B1-c-open binary (forced)": {
+    "acc3": 60.62499999999999,
+    "yes_recall": 87.125,
+    "justified_no_recall": 94.75,
+    "unknown_recall": 0.0,
+    "unjustified_no_pct": 31.958333333333332,
+    "coverage": 100.0,
+    "selective_acc": 60.62499999999999,
+    "delta": 37.125,
+    "ci95": [
+     27.844812114712887,
+     47.18420257875047
+    ],
+    "p_one_sided": 0.0001
+   },
+   "(b) (a) with NO read as UNKNOWN": {
+    "acc3": 56.708333333333336,
+    "yes_recall": 87.125,
+    "justified_no_recall": 0.0,
+    "unknown_recall": 83.0,
+    "unjustified_no_pct": 0.0,
+    "coverage": 36.458333333333336,
+    "selective_acc": 79.65714285714286,
+    "delta": 41.041666666666664,
+    "ci95": [
+     31.873271979581055,
+     51.12974699400257
+    ],
+    "p_one_sided": 0.0001
+   },
+   "(c) three-way prompt (argmax)": {
+    "acc3": 37.25,
+    "yes_recall": 17.25,
+    "justified_no_recall": 1.25,
+    "unknown_recall": 93.25,
+    "unjustified_no_pct": 1.125,
+    "coverage": 9.208333333333334,
+    "selective_acc": 66.9683257918552,
+    "delta": 60.5,
+    "ci95": [
+     48.584538261183006,
+     71.24344746913397
+    ],
+    "p_one_sided": 0.0001
+   },
+   "(d) (a) + confidence abstention at V5 coverage": {
+    "acc3": 50.583333333333336,
+    "yes_recall": 42.625,
+    "justified_no_recall": 81.625,
+    "unknown_recall": 27.500000000000004,
+    "unjustified_no_pct": 22.0,
+    "coverage": 66.41666666666667,
+    "selective_acc": 62.35884567126725,
+    "delta": 47.16666666666667,
+    "ci95": [
+     38.56543458010166,
+     55.43572551686227
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B1-c, NO read as UNKNOWN if concept partial": {
+    "acc3": 79.91666666666667,
+    "yes_recall": 87.125,
+    "justified_no_recall": 69.625,
+    "unknown_recall": 83.0,
+    "unjustified_no_pct": 3.2916666666666665,
+    "coverage": 62.958333333333336,
+    "selective_acc": 82.99139642620781,
+    "delta": 17.833333333333336,
+    "ci95": [
+     11.990649398235576,
+     24.544696385484738
+    ],
+    "p_one_sided": 0.0001
+   }
+  }
+ },
+ "Bool-V5": {
+  "n_test": 3200,
+  "n_dev": 1240,
+  "selected": {
+   "member": "frank:10",
+   "op": {
+    "agg": {
+     "kind": "frank",
+     "L": 10.0
+    },
+    "t": 0.25,
+    "cv_acc": 93.2258064516129
+   },
+   "dev_acc": 93.62903225806451
+  },
+  "dev_selection": [
+   {
+    "member": "frank:10",
+    "dev_acc": 93.62903225806451,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 10.0
+     },
+     "t": 0.25,
+     "cv_acc": 93.2258064516129
+    }
+   },
+   {
+    "member": "frank:3",
+    "dev_acc": 93.62903225806451,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.74193548387096
+    }
+   },
+   {
+    "member": "product",
+    "dev_acc": 93.54838709677419,
+    "op": {
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.8225806451613
+    }
+   },
+   {
+    "member": "twolevel",
+    "dev_acc": 93.54838709677419,
+    "op": {
+     "agg": {
+      "kind": "twolevel",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 93.06451612903226
+    }
+   },
+   {
+    "member": "frank:0.1",
+    "dev_acc": 93.54838709677419,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.1
+     },
+     "t": 0.35,
+     "cv_acc": 93.06451612903226
+    }
+   },
+   {
+    "member": "hybrid_godel",
+    "dev_acc": 93.46774193548387,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "t": 0.3,
+     "cv_acc": 92.74193548387096
+    }
+   },
+   {
+    "member": "godel",
+    "dev_acc": 93.46774193548387,
+    "op": {
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 93.14516129032258
+    }
+   },
+   {
+    "member": "frank:0.01",
+    "dev_acc": 93.46774193548387,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.01
+     },
+     "t": 0.3,
+     "cv_acc": 92.8225806451613
+    }
+   },
+   {
+    "member": "frank:100",
+    "dev_acc": 93.46774193548387,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 100.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.41935483870968
+    }
+   },
+   {
+    "member": "hybrid_product",
+    "dev_acc": 93.38709677419355,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.58064516129032
+    }
+   },
+   {
+    "member": "hybrid_frank:3",
+    "dev_acc": 93.38709677419355,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.5
+    }
+   },
+   {
+    "member": "band",
+    "dev_acc": 93.2258064516129,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "u_policy": "YES",
+     "cv_acc": 92.66129032258064
+    }
+   },
+   {
+    "member": "crisp",
+    "dev_acc": 92.98387096774194,
+    "op": {
+     "tau": 0.1919,
+     "u_policy": "YES",
+     "cv_acc": 91.93548387096774
+    }
+   }
+  ],
+  "methods": {
+   "GROUND-ONTO V5": {
+    "acc": 94.375,
+    "certified_share": 90.25,
+    "certified_acc": 95.94875346260388
+   },
+   "own variant: frank:3": {
+    "acc": 94.375,
+    "delta": 0.0,
+    "ci95": [
+     -0.1782663981184629,
+     0.1824873085164077
+    ],
+    "p_one_sided": 0.707,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.74193548387096
+    }
+   },
+   "own variant: product": {
+    "acc": 94.375,
+    "delta": 0.0,
+    "ci95": [
+     -0.2245245705822123,
+     0.22810596553860718
+    ],
+    "p_one_sided": 0.0001,
+    "op": {
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.8225806451613
+    }
+   },
+   "own variant: twolevel": {
+    "acc": 94.09375,
+    "delta": 0.28125,
+    "ci95": [
+     -0.16470672041324214,
+     0.8000123152709359
+    ],
+    "p_one_sided": 0.1294,
+    "op": {
+     "agg": {
+      "kind": "twolevel",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 93.06451612903226
+    }
+   },
+   "own variant: frank:0.1": {
+    "acc": 94.65625,
+    "delta": -0.28125,
+    "ci95": [
+     -1.1444899793231866,
+     0.6032835734536812
+    ],
+    "p_one_sided": 0.7539,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.1
+     },
+     "t": 0.35,
+     "cv_acc": 93.06451612903226
+    }
+   },
+   "own variant: hybrid_godel": {
+    "acc": 94.28125,
+    "delta": 0.09375,
+    "ci95": [
+     -0.7601499856686249,
+     0.953558941625665
+    ],
+    "p_one_sided": 0.427,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "t": 0.3,
+     "cv_acc": 92.74193548387096
+    }
+   },
+   "own variant: godel": {
+    "acc": 94.15625,
+    "delta": 0.21875000000000003,
+    "ci95": [
+     -0.26307352152166014,
+     0.7301696020874101
+    ],
+    "p_one_sided": 0.2038,
+    "op": {
+     "agg": {
+      "kind": "godel",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 93.14516129032258
+    }
+   },
+   "own variant: frank:0.01": {
+    "acc": 94.59375,
+    "delta": -0.21875000000000003,
+    "ci95": [
+     -0.8858236924378389,
+     0.40601780781809366
+    ],
+    "p_one_sided": 0.7709,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 0.01
+     },
+     "t": 0.3,
+     "cv_acc": 92.8225806451613
+    }
+   },
+   "own variant: frank:100": {
+    "acc": 94.3125,
+    "delta": 0.0625,
+    "ci95": [
+     -0.09702457956015524,
+     0.2951848028241818
+    ],
+    "p_one_sided": 0.343,
+    "op": {
+     "agg": {
+      "kind": "frank",
+      "L": 100.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.41935483870968
+    }
+   },
+   "own variant: hybrid_product": {
+    "acc": 94.28125,
+    "delta": 0.09375,
+    "ci95": [
+     -0.6006077234729986,
+     0.8143223815314009
+    ],
+    "p_one_sided": 0.4095,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "agg": {
+      "kind": "product",
+      "L": 1.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.58064516129032
+    }
+   },
+   "own variant: hybrid_frank:3": {
+    "acc": 94.28125,
+    "delta": 0.09375,
+    "ci95": [
+     -0.6006077234729986,
+     0.8143223815314009
+    ],
+    "p_one_sided": 0.4095,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "agg": {
+      "kind": "frank",
+      "L": 3.0
+     },
+     "t": 0.25,
+     "cv_acc": 92.5
+    }
+   },
+   "own variant: band": {
+    "acc": 94.1875,
+    "delta": 0.1875,
+    "ci95": [
+     -0.6802773692217375,
+     1.0833642340792058
+    ],
+    "p_one_sided": 0.3465,
+    "op": {
+     "band": [
+      0.1919,
+      0.5
+     ],
+     "u_policy": "YES",
+     "cv_acc": 92.66129032258064
+    }
+   },
+   "own variant: crisp": {
+    "acc": 92.1875,
+    "delta": 2.1875,
+    "ci95": [
+     0.7387916668684467,
+     3.8063753958587085
+    ],
+    "p_one_sided": 0.0014,
+    "op": {
+     "tau": 0.1919,
+     "u_policy": "YES",
+     "cv_acc": 91.93548387096774
+    }
+   },
+   "B0": {
+    "acc": 50.09375,
+    "delta": 44.28125,
+    "ci95": [
+     40.2040333903369,
+     48.27802178452687
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B1 (rules in context)": {
+    "acc": 60.65625,
+    "delta": 33.71875,
+    "ci95": [
+     27.232649563283534,
+     40.427205606710245
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B1-c (compiled definition in context)": {
+    "acc": 67.9375,
+    "delta": 26.437500000000004,
+    "ci95": [
+     21.092622655122653,
+     32.144148040759966
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B2-32B-CoT (controlled: V5 selected rule)": {
+    "acc": 87.75,
+    "delta": 6.625,
+    "ci95": [
+     2.5640037014188777,
+     11.619307128437898
+    ],
+    "p_one_sided": 0.0001
+   },
+   "B2-32B-CoT (independently tuned)": {
+    "acc": 87.75,
+    "delta": 6.625,
+    "ci95": [
+     2.5640037014188777,
+     11.619307128437898
+    ],
+    "p_one_sided": 0.0001,
+    "op": [
+     0.25
+    ]
+   },
+   "Direct CoT 7B (subset)": {
+    "n": 802,
+    "acc": 58.60349127182045,
+    "v5_same_subset": 94.13965087281795,
+    "delta": 35.53615960099751,
+    "ci95": [
+     27.92194264069264,
+     43.23277276357636
+    ],
+    "p_one_sided": 0.0001
+   }
+  },
+  "formula_correct_test": {
+   "B2-32B-CoT": "44/72",
+   "parsed": 67,
+   "wrong": [
+    "dadanok",
+    "kemitok",
+    "kenokek",
+    "kepurash",
+    "kesinok",
+    "kezedak",
+    "midarash",
+    "mipuvuk",
+    "mitotosh",
+    "pukepush",
+    "pumipun",
+    "punodan",
+    "puraran",
+    "puzedash",
+    "sidatosh",
+    "siketosh",
+    "simizek",
+    "siradan",
+    "sitozek",
+    "tokeran",
+    "tonomish",
+    "tononon",
+    "toradak",
+    "tosimik",
+    "tozepuk",
+    "vuzekesh",
+    "zenozen",
+    "zevusish"
+   ]
+  },
+  "per_template": {
+   "T10": {
+    "n": 315,
+    "acc": 92.6984126984127
+   },
+   "T11": {
+    "n": 442,
+    "acc": 93.89140271493213
+   },
+   "T12": {
+    "n": 382,
+    "acc": 93.45549738219894
+   },
+   "T4": {
+    "n": 328,
+    "acc": 94.20731707317073
+   },
+   "T5": {
+    "n": 323,
+    "acc": 92.87925696594426
+   },
+   "T6": {
+    "n": 343,
+    "acc": 97.37609329446065
+   },
+   "T7": {
+    "n": 287,
+    "acc": 95.1219512195122
+   },
+   "T8": {
+    "n": 278,
+    "acc": 93.16546762589928
+   },
+   "T9": {
+    "n": 502,
+    "acc": 95.81673306772909
+   }
+  },
+  "HV5-4_exactness_T11_T12": {
+   "n": 824,
+   "exact_determinate": 805,
+   "kleene_determinate": 801,
+   "differ": 4,
+   "differ_pct": 0.4854368932038835,
+   "exact_determinate_acc": 89.81366459627328,
+   "kleene_determinate_acc": 89.76279650436953,
+   "determinacy_gain": {
+    "delta": 0.48543689320388345,
+    "ci95": [
+     0.0,
+     1.6727238141006375
+    ],
+    "p_one_sided": 0.1921
+   }
+  }
+ },
+ "acquisition_Bool-V5": {
+  "prevalence": {
+   "mean_queries": 14.225625,
+   "agree_with_full_evidence": "3200/3200"
+  },
+  "proof": {
+   "mean_queries": 12.2509375,
+   "agree_with_full_evidence": "3200/3200"
+  },
+  "eig": {
+   "mean_queries": 11.5034375,
+   "agree_with_full_evidence": "3200/3200"
+  },
+  "eig_det": {
+   "mean_queries": 8.4709375,
+   "agree_with_full_evidence": "3200/3200"
+  },
+  "eig_det_vs_eig": {
+   "mean_queries_saved": 3.0324999999999998,
+   "ci95": [
+    2.8587421874999994,
+    3.2125000000000004
+   ],
+   "p_one_sided": 0.0001
+  },
+  "eig_det_vs_proof": {
+   "mean_queries_saved": 3.7800000000000002,
+   "ci95": [
+    3.6059296875,
+    3.9571875
+   ],
+   "p_one_sided": 0.0001
+  }
+ },
+ "preregistered": {
+  "raw_p_one_sided": {
+   "HV5-2a: V5 non-inferior to WMC (1pt)": 0.0001,
+   "HV5-2b: V5 non-inferior to crisp (1pt)": 0.0016,
+   "HV5-1a: V5 > (b)": 0.0001,
+   "HV5-1b: V5 > (c)": 0.0001,
+   "HV5-1c: V5 > (d)": 0.0001,
+   "HV5-3b: V5 non-inferior to WMC (1pt)": 0.0001,
+   "HV5-3a: V5 > B1-c": 0.0001,
+   "HV5-4: exact determinate > Kleene determinate on T11-T12 (>1% differ)": 1.0,
+   "HV5-5a: eig_det < eig queries": 0.0001,
+   "HV5-5b: eig_det < proof queries": 0.0001
+  },
+  "holm_p": {
+   "HV5-2a: V5 non-inferior to WMC (1pt)": 0.001,
+   "HV5-1a: V5 > (b)": 0.001,
+   "HV5-1b: V5 > (c)": 0.001,
+   "HV5-1c: V5 > (d)": 0.001,
+   "HV5-3b: V5 non-inferior to WMC (1pt)": 0.001,
+   "HV5-3a: V5 > B1-c": 0.001,
+   "HV5-5a: eig_det < eig queries": 0.001,
+   "HV5-5b: eig_det < proof queries": 0.001,
+   "HV5-2b: V5 non-inferior to crisp (1pt)": 0.0032,
+   "HV5-4: exact determinate > Kleene determinate on T11-T12 (>1% differ)": 1.0
+  },
+  "family_size": 10
+ }
+}

@@ -1,0 +1,40 @@
+main 9200a4ae81900560e65d18be92282af352579061
+worktree dd68fc0f0aaf08652b7d82182cc82812fc5b7bda
+lock 2026-10-20T02:47:28.803842Z 78bf71620d8dc5e725a092574366161b89de5623
+Fri Oct 23 07:17:11 AM UTC 2026
+PartialMix-V5 selected hybrid_product {'band': [0.3892, 0.6], 'agg': {'kind': 'product', 'L': 1.0}, 'a': 0.3, 'b': 0.02, 'cv_acc': 97.66666666666667} {'GROUND-ONTO V5': 97.75, 'own variant: hybrid_godel': 97.67, 'own variant: hybrid_frank:3': 97.79, 'own variant: product': 97.75, 'own variant: frank:10': 97.75, 'own variant: frank:100': 97.79, 'own variant: frank:3': 97.79, 'own variant: twolevel': 97.67, 'own variant: frank:0.01': 97.67, 'own variant: frank:0.1': 97.71, 'own variant: godel': 97.71, 'own variant: crisp': 97.62, 'own variant: band': 97.12, '(a) B1-c-open binary (forced)': 60.62, '(b) (a) with NO read as UNKNOWN': 56.71, '(c) three-way prompt (argmax)': 37.25, '(d) (a) + confidence abstention at V5 coverage': 50.58, 'B1-c, NO read as UNKNOWN if concept partial': 79.92}
+Bool-V5 selected frank:10 {'agg': {'kind': 'frank', 'L': 10.0}, 't': 0.25, 'cv_acc': 93.2258064516129} {'GROUND-ONTO V5': 94.38, 'own variant: frank:3': 94.38, 'own variant: product': 94.38, 'own variant: twolevel': 94.09, 'own variant: frank:0.1': 94.66, 'own variant: hybrid_godel': 94.28, 'own variant: godel': 94.16, 'own variant: frank:0.01': 94.59, 'own variant: frank:100': 94.31, 'own variant: hybrid_product': 94.28, 'own variant: hybrid_frank:3': 94.28, 'own variant: band': 94.19, 'own variant: crisp': 92.19, 'B0': 50.09, 'B1 (rules in context)': 60.66, 'B1-c (compiled definition in context)': 67.94, 'B2-32B-CoT (controlled: V5 selected rule)': 87.75, 'B2-32B-CoT (independently tuned)': 87.75, 'Direct CoT 7B (subset)': 58.6}
+acquisition {'prevalence': {'mean_queries': 14.225625, 'agree_with_full_evidence': '3200/3200'}, 'proof': {'mean_queries': 12.2509375, 'agree_with_full_evidence': '3200/3200'}, 'eig': {'mean_queries': 11.5034375, 'agree_with_full_evidence': '3200/3200'}, 'eig_det': {'mean_queries': 8.4709375, 'agree_with_full_evidence': '3200/3200'}, 'eig_det_vs_eig': {'mean_queries_saved': 3.0324999999999998, 'ci95': [2.8587421874999994, 3.2125000000000004], 'p_one_sided': 0.0001}, 'eig_det_vs_proof': {'mean_queries_saved': 3.7800000000000002, 'ci95': [3.6059296875, 3.9571875], 'p_one_sided': 0.0001}}
+{
+ "raw_p_one_sided": {
+  "HV5-2a: V5 non-inferior to WMC (1pt)": 0.0001,
+  "HV5-2b: V5 non-inferior to crisp (1pt)": 0.0016,
+  "HV5-1a: V5 > (b)": 0.0001,
+  "HV5-1b: V5 > (c)": 0.0001,
+  "HV5-1c: V5 > (d)": 0.0001,
+  "HV5-3b: V5 non-inferior to WMC (1pt)": 0.0001,
+  "HV5-3a: V5 > B1-c": 0.0001,
+  "HV5-4: exact determinate > Kleene determinate on T11-T12 (>1% differ)": 1.0,
+  "HV5-5a: eig_det < eig queries": 0.0001,
+  "HV5-5b: eig_det < proof queries": 0.0001
+ },
+ "holm_p": {
+  "HV5-2a: V5 non-inferior to WMC (1pt)": 0.001,
+  "HV5-1a: V5 > (b)": 0.001,
+  "HV5-1b: V5 > (c)": 0.001,
+  "HV5-1c: V5 > (d)": 0.001,
+  "HV5-3b: V5 non-inferior to WMC (1pt)": 0.001,
+  "HV5-3a: V5 > B1-c": 0.001,
+  "HV5-5a: eig_det < eig queries": 0.001,
+  "HV5-5b: eig_det < proof queries": 0.001,
+  "HV5-2b: V5 non-inferior to crisp (1pt)": 0.0032,
+  "HV5-4: exact determinate > Kleene determinate on T11-T12 (>1% differ)": 1.0
+ },
+ "family_size": 10
+}
+wrote /home/tahirahmad/GROUND_project/GROUND_V5/results/v5_confirmatory.json
+
+real	7m50.457s
+user	7m41.988s
+sys	0m8.284s
+EXIT 0
