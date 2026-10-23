@@ -2,7 +2,7 @@
 Every \\input{X} (sections, generated tables, prior macros/tables, figure sources) is inlined between '%%% begin X' / '%%% end' markers; the
 bibliography is inlined from main.bbl; figure PDFs are copied to release/figures/. Usage: python3 flatten.py"""
 import os, re, shutil, subprocess, sys
-P = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(os.path.dirname(P), "release"); os.makedirs(os.path.join(R, "figures"), exist_ok=True)
+P = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(os.path.dirname(P), sys.argv[1] if len(sys.argv) > 1 else "release"); os.makedirs(os.path.join(R, "figures"), exist_ok=True)
 def inline(path, depth=0):
     if depth > 8: raise RuntimeError("input nesting too deep: " + path)
     path = subst(path); full = path if path.endswith(".tex") else path + ".tex"; full = os.path.join(P, full)
@@ -51,13 +51,13 @@ for f in figs:
     else: print("WARNING figure not found", f)
 flat = re.sub(r"(\\includegraphics(?:\[[^]]*\])?\{)([^}]*)\}", lambda m: m.group(1) + "figures/" + os.path.basename(m.group(2)) + "}", flat)
 flat = re.sub(r"\\graphicspath\{\{[^}]*\}\}", lambda m: "\\graphicspath{{figures/}}", flat)
-open(os.path.join(R, "GROUND_V5_ACL_Revised.tex"), "w").write(flat)
+open(os.path.join(R, (sys.argv[2] if len(sys.argv) > 2 else "GROUND_V5_ACL_Revised") + ".tex"), "w").write(flat)
 for f in ("acl.sty", "acl_natbib.bst", "main.bib", "novelty_refs.bib"):
     if os.path.exists(os.path.join(P, f)): shutil.copy(os.path.join(P, f), R)
 print("flattened:", len(flat), "chars;", flat.count("%%% begin"), "blocks; figures", len(os.listdir(os.path.join(R, "figures"))))
 env = dict(os.environ, PATH="/ceph_data/tahirahmad/GROUND_v2/envs/tex/bin:" + os.environ["PATH"])
-r = subprocess.run(["tectonic", "-X", "compile", "GROUND_V5_ACL_Revised.tex"], cwd=R, env=env, capture_output=True, text=True)
+r = subprocess.run(["tectonic", "-X", "compile", (sys.argv[2] if len(sys.argv) > 2 else "GROUND_V5_ACL_Revised") + ".tex"], cwd=R, env=env, capture_output=True, text=True)
 if r.returncode: print(r.stderr[-3000:]); sys.exit("release compile failed")
-import fitz; a, b = fitz.open(os.path.join(R, "GROUND_V5_ACL_Revised.pdf")), fitz.open(os.path.join(P, "main.pdf"))
+import fitz; a, b = fitz.open(os.path.join(R, (sys.argv[2] if len(sys.argv) > 2 else "GROUND_V5_ACL_Revised") + ".pdf")), fitz.open(os.path.join(P, "main.pdf"))
 same = sum(a[i].get_text() == b[i].get_text() for i in range(min(len(a), len(b))))
 print(f"release pages {len(a)} vs paper {len(b)}; identical text pages {same}")
