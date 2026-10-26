@@ -1,36 +1,54 @@
 \section{Full Stage A and Stage B Tables}\label{sec:app:tables}
 \paragraph{Stage A (V3 configuration).} \Cref{tab:stats} gives the benchmark statistics; \cref{tab:v3pm,tab:v3bool} the full PartialMix and Bool-V3 results with recall per state and intervals; \cref{tab:reason} the same-question comparisons with language-model reasoners that hold perception fixed; \cref{tab:misl} the misleading-name variant; \cref{tab:tax3} the error taxonomy; \cref{tab:abl} the component ablations (exact vs.\ Kleene changes accuracy by at most a tenth of a point; removing the detector and the calibrator lowers Bool-V3 accuracy from \bvVthreeAcc\% to \phMllmBvAcc\% and leaves PartialMix at \phMllmPmAcc\%); \cref{tab:cert3} the certificates; \cref{tab:rv} the replay of \rvVersions{} real taxonomy releases; \cref{tab:compat} the re-evaluation of every earlier question with the exact evaluator; and \cref{tab:v3costfair} the equal-caching cost comparison, under which \ontovvv{} is not cheaper per image at any workload.
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrr}\toprule
+Method & PartialMix & Bool-V3 \\ \midrule
+\ontovvv{} (band, exact) & \pmVthreeAcc & \bvVthreeAcc \\
+B1-c, \NO$\to$\UNK{} if partial $\dagger$ & \phHybAcc & -- \\
+Reasoning-only 7B $\dagger$ & \RsPmSevenAcc & \RsBvSevenAcc \\
+Reasoning-only 32B $\dagger$ (subset) & \RsPmBigAcc & \RsBvBigAcc \\
+Reasoning-only 32B CoT $\dagger$ (subset) & \rsCotPmAcc & \rsCotBvAcc \\
+B1-c on Qwen2.5-VL-32B $\dagger$ (subset) & \VlPmAcc & \VlBvAcc \\
+B1-c, misleading names $\dagger$ & -- & \mlBonecMisl \\
+WMC over the same evidence $\dagger$ & \wmPmAcc & \wmBvAcc \\
+\ontovvv{}, crisp threshold $\dagger$ & \phCrispPmAcc & \phCrispBvAcc \\
+\ontovvv{} + WMC for \UNK $\dagger$ & \phHyPmAcc & \phHyBvAcc \\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\caption{Stage A \test{} accuracy (\%; three-state on PartialMix, forced on Bool-V3), V3 configuration: the exploratory controls ($\dagger$) added after the confirmatory analysis, with the deployed configuration repeated for reference; subsets fixed and stratified. Companion to \cref{tab:stageA}.}\label{tab:stageAexp}
+\end{table*}
 \begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{bench_stats}}
 \caption{Stage A confirmatory benchmarks. PartialMix concepts include the 25 object concepts (PM-OBJ) and 40 scene concepts (P1--P5). Bool-V3 \test{} templates are disjoint from \dev{} templates.}\label{tab:stats}\end{table*}
 \begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{partialmix}}
 \caption{PartialMix \test{} (\pmN{} questions; gold \YES/\NO/\UNK), V3 configuration. Recall per gold state; Unj.\ NO: \NO{} answers whose gold is \YES{} or \UNK, as \% of questions. $\Delta$: Ours minus method with a \CIlevel{} bootstrap interval over images and concepts. Rows (b)--(d) are the pre-registered controls (HV3-2a--c; one-sided $p\le10^{-4}$, Holm $p\le\hvPTwoA$). $^\dagger$Exploratory; for baselines with several abstention variants the most accurate variant on \test{} is shown.}\label{tab:v3pm}\end{table*}
-\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{boolv3}}
-\caption{Bool-V3 \test{} (\bvN{} questions; 56 concepts from templates unseen on \dev), V3 configuration. HV3-3 (vs.\ B1-c): one-sided $p\le10^{-4}$, Holm $p\le\hvPThree$; other rows descriptive. The B2 translator's own \dev-selected band equals \ontovvv{}'s. $^\dagger$Exploratory.}\label{tab:v3bool}\end{table}
+\begin{table*}[!t]\centering\small\begin{adjustbox}{max width=\textwidth}\TT{boolv3}\end{adjustbox}
+\caption{Bool-V3 \test{} (\bvN{} questions; 56 concepts from templates unseen on \dev), V3 configuration. HV3-3 (vs.\ B1-c): one-sided $p\le10^{-4}$, Holm $p\le\hvPThree$; other rows descriptive. The B2 translator's own \dev-selected band equals \ontovvv{}'s. $^\dagger$Exploratory.}\label{tab:v3bool}\end{table*}
 \begin{table*}[!t]\centering\small\resizebox{0.95\textwidth}{!}{\TT{reasoning_gap}}
 \caption{Same-question comparisons with language-model reasoners ($\dagger$). ``Our leaf decisions'': the model receives \ontovvv{}'s banded leaf decisions as text and no image.}\label{tab:reason}\end{table*}
-\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{misleading}}\caption{Bool-V3 \test{} with nonce names and with misleading real names ($\dagger$); formulas, images and gold identical.}\label{tab:misl}\end{table}
-\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{taxonomy_v3}}\caption{Error taxonomy on the Stage A \test{} sets ($\dagger$), V3 configuration. Interpretation: wrong or missing formula. Evidence: a wrong determinate leaf decision. Undetermined: undetermined evidence resolved wrongly (forced) or reported as \UNK{} where gold is determinate.}\label{tab:tax3}\end{table}
-\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{ablation_v3}}\caption{Component ablations on the Stage A \test{} sets ($\dagger$; accuracy, \%). Every operating point is selected on \dev.}\label{tab:abl}\end{table}
-\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\TT{certificates_v3}}\caption{Certificates on the Stage A \test{} sets, V3 configuration.}\label{tab:cert3}\end{table}
-\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\TT{real_versions}}\caption{Real ontology change: transitions between official Google Product Taxonomy releases that change a groundable definition, replayed over the Retail images.}\label{tab:rv}\end{table*}
-\begin{table*}[!t]\centering\small\resizebox{\textwidth}{!}{\TT{exact_compat}}
-\caption{Re-evaluation of every historical and first-confirmatory question with the exact evaluator. ``Reference'' is brute-force enumeration or Z3; ``V2 cap'' the 16-leaf enumeration cap of the previous evaluator.}\label{tab:compat}\end{table*}
-\begin{table*}[!t]\centering\small\resizebox{0.9\textwidth}{!}{\TT{cost_fair}}
+\begin{table*}[!t]\centering\small\begin{adjustbox}{max width=\textwidth}\TT{misleading}\end{adjustbox}\caption{Bool-V3 \test{} with nonce names and with misleading real names ($\dagger$); formulas, images and gold identical.}\label{tab:misl}\end{table*}
+\begin{table*}[!t]\centering\small\begin{adjustbox}{max width=\textwidth}\TT{taxonomy_v3}\end{adjustbox}\caption{Error taxonomy on the Stage A \test{} sets ($\dagger$), V3 configuration. Interpretation: wrong or missing formula. Evidence: a wrong determinate leaf decision. Undetermined: undetermined evidence resolved wrongly (forced) or reported as \UNK{} where gold is determinate.}\label{tab:tax3}\end{table*}
+\begin{table*}[!t]\centering\small\begin{adjustbox}{max width=\textwidth}\TT{ablation_v3}\end{adjustbox}\caption{Component ablations on the Stage A \test{} sets ($\dagger$; accuracy, \%). Every operating point is selected on \dev.}\label{tab:abl}\end{table*}
+\begin{table*}[!t]\centering\small\begin{adjustbox}{max width=\textwidth}\TT{certificates_v3}\end{adjustbox}\caption{Certificates on the Stage A \test{} sets, V3 configuration.}\label{tab:cert3}\end{table*}
+\begin{sidewaystable*}[p]\centering\small\begin{adjustbox}{max width=\textheight}\TT{real_versions}\end{adjustbox}\caption{Real ontology change: transitions between official Google Product Taxonomy releases that change a groundable definition, replayed over the Retail images.}\label{tab:rv}\end{sidewaystable*}
+\begin{sidewaystable*}[p]\centering\small\begin{adjustbox}{max width=\textheight}\TT{exact_compat}\end{adjustbox}
+\caption{Re-evaluation of every historical and first-confirmatory question with the exact evaluator. ``Reference'' is brute-force enumeration or Z3; ``V2 cap'' the 16-leaf enumeration cap of the previous evaluator.}\label{tab:compat}\end{sidewaystable*}
+\begin{table*}[!t]\centering\small\begin{adjustbox}{max width=\textwidth}\TT{cost_fair}\end{adjustbox}
 \caption{Equal-caching comparison, Stage A (\cfNote{}). Both pipelines run in the same process, interleaved per image, on the same questions; ``cached prefix'' encodes the image once and answers each question with a suffix forward pass.}\label{tab:v3costfair}\end{table*}
 
-\paragraph{Stage B (V5 configuration).} \Cref{tab:selection} lists every member of the family with its pooled five-fold held-out accuracy on the Stage B development splits and its full-development operating point; \cref{tab:prereg} the \VConfPreregisteredFamilySize{} pre-registered tests with raw and Holm-adjusted $p$; \cref{tab:exact} the exactness test; \cref{tab:acq} the acquisition study; \cref{tab:cost} the cost measurements; and \cref{tab:templates} accuracy by template.
-\begin{table*}[!t]\centering\small
+\paragraph{Stage B (V5 configuration).} \Cref{tab:selection} lists every member of the family with its pooled five-fold held-out accuracy on the Stage B development splits, reported as a diagnostic, and its full-development operating point (the deployed member is the full-development maximiser, Appendix~\ref{sec:app:protocol}); \cref{tab:prereg} the \VConfPreregisteredFamilySize{} pre-registered tests with raw and Holm-adjusted $p$; \cref{tab:exact} the exactness test; \cref{tab:acq} the acquisition study; \cref{tab:cost} the cost measurements; and \cref{tab:templates} accuracy by template.
+\begin{sidewaystable*}[p]\centering\small
 \GenTable{T3_selection_v5}
-\caption{Decision family members on the Stage B development splits: pooled five-fold held-out accuracy and the full-development operating point; the deployed member is marked.}\label{tab:selection}
-\end{table*}
+\caption{Decision family members on the Stage B development splits: pooled five-fold held-out accuracy (CV acc., a diagnostic) and the full-development operating point; the deployed member is marked. The locked script deployed the member with the highest full-development accuracy (exact ties by the family order, then name), not the CV maximiser the protocol described (Appendix~\ref{sec:app:protocol}); under the described rule product (PartialMix-V5) and G\"odel (Bool-V5) would have been deployed.}\label{tab:selection}
+\end{sidewaystable*}
 \begin{table*}[!t]\centering\small
 \GenTableFit{T11_prereg}{\textwidth}
 \caption{Pre-registered hypotheses of Stage B: raw one-sided bootstrap $p$ and Holm-adjusted $p$ over the family. HV5-4 is a count-based test whose $p$ is set to one by protocol when the differing share is below the threshold.}\label{tab:prereg}
 \end{table*}
-\begin{table}[!t]\centering\small
-\GenTableFit{T12_exactness}{\columnwidth}
+\begin{table*}[!t]\centering\small
+\GenTableFit{T12_exactness}{\textwidth}
 \caption{Exactness on the mixed-polarity templates T11--T12 under the certified tier's leaf decisions (HV5-4).}\label{tab:exact}
-\end{table}
+\end{table*}
 \begin{table*}[!t]\centering\small
 \GenTableFit{T9_acquisition}{\textwidth}
 \caption{Mean MLLM leaf queries per question until the exact value is determinate; every policy returns the full-evidence answer on every question. Bool-V3 rows: post-hoc study with the V3 banded decisions as the oracle (\VAcqN{} questions). Bool-V5 rows: confirmatory (HV5-5).}\label{tab:acq}

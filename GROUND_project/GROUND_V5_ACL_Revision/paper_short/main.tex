@@ -73,7 +73,10 @@
 \IfFileExists{generated/macros.tex}{\input{generated/macros.tex}}{}
 \input{macro_fallbacks.tex}
 \providecommand{\RegistryURL}{\textit{[registry URL to be inserted by the authors]}}
-\newcommand{\PreregCommit}{\texttt{3d4bd46}}
+% V5 Stage B lock: main-repository commit 6a379c0 (PREREGISTRATION_HASHES_V5.json written at 2026-10-20T02:47:28Z; git_head_main 78bf716). 3d4bd46 is the earlier V4 lock and is not the Stage B lock.
+\newcommand{\PreregCommit}{\texttt{6a379c0}}
+\newcommand{\PreregHashCommit}{\texttt{78bf716}}
+\newcommand{\PreregLockTime}{2026-10-20T02:47:28Z}
 % generated V5 table: \GenTable{T1_partialmix_v5} inputs generated/T1_partialmix_v5.tex if it exists
 \newcommand{\GenTable}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\fbox{\parbox{0.9\linewidth}{\centering\TBD{}: \texttt{generated/\detokenize{#1}.tex} not yet generated}}}}
 \newcommand{\GenTableFit}[2]{\begin{adjustbox}{max width=#2}\GenTable{#1}\end{adjustbox}}

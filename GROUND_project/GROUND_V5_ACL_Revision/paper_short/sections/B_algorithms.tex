@@ -1,8 +1,9 @@
 \section{Architecture and Algorithms}\label{sec:app:alg}
-\begin{figure*}[!t]\centering\footnotesize
-\resizebox{\textwidth}{!}{\input{figures/fig_architecture}}
+\begin{sidewaysfigure*}[p]\centering\footnotesize
+\tikzset{gvlabel/.style={font=\footnotesize, align=center, inner sep=1pt}}
+\resizebox{\textheight}{!}{\input{figures/fig_architecture}}
 \caption{\onto{} (V5 configuration). Ontology-independent evidence is cached per image and leaf and calibrated once; the compiler produces a formula over leaves and free external names, or rejects the definition with a reason; the deployed decision is one member of a stated family selected on development data, computing the exact lower and upper value of the formula over the external names; the certified tier re-decides every leaf by per-leaf conformal thresholds and certifies the answers on which the exact supervaluation value is determinate and agrees, with an independent verifier; a detector-conditioned acquisition policy serves single questions. In the V3 configuration the decision is the band rule and every answer carries a certificate.}\label{fig:architecture}
-\end{figure*}
+\end{sidewaysfigure*}
 \Cref{fig:architecture} shows the system; the algorithms below are those referenced in \cref{sec:method}.
 \begin{algorithm*}[!t]\caption{Exact supervaluation $\val(f,\delta)$}\label{alg:exact}
 \begin{algorithmic}[1]
