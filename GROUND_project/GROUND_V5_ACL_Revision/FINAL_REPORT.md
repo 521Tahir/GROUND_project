@@ -65,7 +65,7 @@ correct, fully traceable long-form manuscript from which the conference version 
 Scores round 1 → round 2: novelty 3→3, soundness 3→3, rigor 4→4, experimental validity 3→3, baselines 3→4, significance 3→3, generalization 2→3,
 clarity 2→3, reproducibility 4→4; **overall 3 → 4 (weak accept), conditional** on four corrections that have since been applied (executed
 selection rule disclosed as a deviation; false sentence removed; V5 lock commit and decide.py deviation listed; Bool-V5 bound reported as
-vacuous). The round-2b verification verdict is appended to `GROUND_V5_Final_ACL_Review_round2.md`. Remaining paths the reviewer names for a
+vacuous). The round-2b verification confirms all four conditions met: **final overall 4 (weak accept)**, criterion scores unchanged (`GROUND_V5_Final_ACL_Review_round2.md`). Remaining paths the reviewer names for a
 clear accept: a non-Qwen evidence source and a ~200-question human three-state labelling study.
 
 ## F. Deliverables (`GROUND_V5_ACL_Revision/`)
