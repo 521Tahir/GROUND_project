@@ -61,6 +61,13 @@ theorem); a learned decision rule over the same leaf probabilities as a variant;
 evidence; one human-authored ontology or a small human three-state labelling study. The paper is therefore not yet a 4/5 submission; it is a
 correct, fully traceable long-form manuscript from which the conference version must be cut.
 
+## E2. Second-round review (conference version)
+Scores round 1 → round 2: novelty 3→3, soundness 3→3, rigor 4→4, experimental validity 3→3, baselines 3→4, significance 3→3, generalization 2→3,
+clarity 2→3, reproducibility 4→4; **overall 3 → 4 (weak accept), conditional** on four corrections that have since been applied (executed
+selection rule disclosed as a deviation; false sentence removed; V5 lock commit and decide.py deviation listed; Bool-V5 bound reported as
+vacuous). The round-2b verification verdict is appended to `GROUND_V5_Final_ACL_Review_round2.md`. Remaining paths the reviewer names for a
+clear accept: a non-Qwen evidence source and a ~200-question human three-state labelling study.
+
 ## F. Deliverables (`GROUND_V5_ACL_Revision/`)
 `GROUND_V5_ACL_Revised.tex` (self-contained, 106 inlined inputs; figures in `release/figures/`, bib files in `release/`), `GROUND_V5_ACL_Revised.pdf`
 (86 pp.), `GROUND_V5_Weakness_Resolution_Report.md`, `GROUND_V5_Experiment_Verification_Report.md`, `GROUND_V5_Novelty_Assessment.md`,

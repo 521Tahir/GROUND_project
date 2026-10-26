@@ -108,6 +108,20 @@ pre-registered 2026-10-14); Stage B = V5 configuration (pre-registered 2026-10-2
 * **Conference version**: an 8-page ACL main body with Limitations, ethics and appendices (`paper_short/`), delivered as the primary
   manuscript; the long report is delivered as the supplementary technical report.
 
+## Round-2 review findings and their resolution (2026-10-26)
+* **Selection rule as executed vs as described** (reviewer's must-fix): the locked confirmatory script deployed the member with the highest
+  full-DEV accuracy (ties by family order, then name), while the protocol text described pooled 5-fold cross-validated accuracy. The hashed
+  script was not changed; `v5_selection_check.py` → `v5_selection_check.json` shows that the described rule would deploy product on
+  PartialMix-V5 (identical TEST accuracy) and Gödel on Bool-V5 (94.16 vs 94.38, +0.22 [−0.26, +0.73]); the Stage-A post-hoc selection coincides.
+  Both manuscripts now describe the executed rule, report CV accuracy as a diagnostic, and list the discrepancy as deviation (v) in Appendix C
+  and in `GROUND_V5/prereg/DEVIATIONS_V5.md`. No hypothesis outcome changes.
+* **Provenance**: the manuscripts cited the earlier V4 lock commit; corrected to the V5 lock (6a379c0; hash file 78bf716; 2026-10-20T02:47:28Z);
+  the post-lock decide.py performance change is listed as deviation (iv); family.py is stated as outside the hash list.
+* **Bound on Bool-V5**: the deployed tier's mean nominal bound (0.78; min 0.20, max 1.00) is reported and called vacuous for formulas with
+  ≥ 20 leaves; informative on PartialMix-V5 (0.22). Observed certified errors remain far below both.
+* **Learned rule**: the MLP's DEV-CV vs TEST gap is explained as template shift (DEV T1–T3, TEST T4–T12), not overfitting.
+* **Layout**: all body and appendix tables of the conference version at ≥ 7 pt; architecture figure legible (sideways).
+
 ## Stage-B outcomes (filled from `v5_confirmatory.json` after the single run)
 Source: `GROUND_V5/results/v5_confirmatory.json` (sha256 in `GROUND_V5/results/stdout/v5_confirmatory.sha256`), run once on 2026-10-23 after a
 post-lock performance fix of the decision module (value-identical; `GROUND_V5/prereg/DEVIATIONS_V5.md`).
