@@ -31,7 +31,8 @@ def flat(prefix, obj, key=""):
 SOURCES = {"Gold": "v5_gold_verification.json", "Conf": "v5_confirmatory.json", "ConfDry": "v5_confirmatory_dry.json", "PostV3": "v5_confirmatory_v3.json", "PostHist": "v5_posthoc_hist.json",
            "PostV2": "v5_posthoc_v2.json", "Rule": "v5_rule_study.json", "RuleTwo": "v5_rule_study2.json", "Acq": "v5_acquisition_study.json", "EvV3": "v5_evidence_v3.json", "EvV2": "v5_evidence_v2.json",
            "EvHist": "v5_evidence_hist.json", "EvV5": "v5_evidence_v5.json", "Cost": "v5_cost.json", "Bench": "v5_batchbench.json",
-           "Split": "v5_split_certified.json", "Learned": "v5_learned_rule_v5.json", "LearnedVThree": "v5_learned_rule_v3.json", "Transfer": "v5_transfer.json"}
+           "Split": "v5_split_certified.json", "Learned": "v5_learned_rule_v5.json", "LearnedVThree": "v5_learned_rule_v3.json", "Transfer": "v5_transfer.json",
+           "SelCheck": "v5_selection_check.json"}
 present = {}
 for tag, f in SOURCES.items():
     p = f"{RD}/{f}"

@@ -1,0 +1,107 @@
+{
+ "status": "post-review check; nothing re-selected or re-run",
+ "executed_rule": "full-DEV accuracy, ties by family order then name (v5_confirmatory.py: order = sorted(CAND, key=(-dev_acc, family_rank, name)))",
+ "described_rule": "pooled 5-fold CV accuracy, ties within select_tolerance_pts by family order (V5_CONFIRMATORY_PROTOCOL.md; family.py _cv_select)",
+ "files": {
+  "stage_B": {
+   "PartialMix-V5": {
+    "deployed": "hybrid_product",
+    "executed_rule_member": "hybrid_product",
+    "executed_matches_deployed": true,
+    "cv_rule_member": "product",
+    "cv_rule_ties_within_tol": [
+     "product",
+     "twolevel",
+     "frank:0.01",
+     "frank:0.1",
+     "frank:10",
+     "frank:100",
+     "frank:3"
+    ],
+    "deployed_test_acc": 97.75,
+    "cv_rule_test_acc": 97.75,
+    "deployed_minus_cv_rule": 0.0,
+    "ci95": [
+     -0.4484355227766076,
+     0.4421160430423082
+    ],
+    "p_one_sided": 0.0001,
+    "deployed_cv_acc": 97.66666666666667,
+    "best_cv_acc": 97.83333333333334,
+    "deployed_full_dev_acc": 98.16666666666667
+   },
+   "Bool-V5": {
+    "deployed": "frank:10",
+    "executed_rule_member": "frank:10",
+    "executed_matches_deployed": true,
+    "cv_rule_member": "godel",
+    "cv_rule_ties_within_tol": [
+     "godel",
+     "frank:10"
+    ],
+    "deployed_test_acc": 94.375,
+    "cv_rule_test_acc": 94.15625,
+    "deployed_minus_cv_rule": 0.21875000000000003,
+    "ci95": [
+     -0.26307352152166014,
+     0.7301696020874101
+    ],
+    "p_one_sided": 0.2038,
+    "deployed_cv_acc": 93.2258064516129,
+    "best_cv_acc": 93.2258064516129,
+    "deployed_full_dev_acc": 93.62903225806451
+   }
+  },
+  "stage_A_posthoc": {
+   "PartialMix-V5": {
+    "deployed": "hybrid_product",
+    "executed_rule_member": "hybrid_product",
+    "executed_matches_deployed": true,
+    "cv_rule_member": "hybrid_product",
+    "cv_rule_ties_within_tol": [
+     "hybrid_product",
+     "hybrid_godel",
+     "hybrid_frank:3",
+     "product",
+     "frank:0.01",
+     "frank:0.1",
+     "frank:100",
+     "frank:3"
+    ],
+    "deployed_test_acc": 97.22833260008798,
+    "cv_rule_test_acc": 97.22833260008798,
+    "deployed_minus_cv_rule": null,
+    "ci95": null,
+    "p_one_sided": null,
+    "deployed_cv_acc": 97.62949956101843,
+    "best_cv_acc": 97.62949956101843,
+    "deployed_full_dev_acc": 97.62949956101843
+   },
+   "Bool-V5": {
+    "deployed": "frank:100",
+    "executed_rule_member": "frank:100",
+    "executed_matches_deployed": true,
+    "cv_rule_member": "frank:100",
+    "cv_rule_ties_within_tol": [
+     "frank:100"
+    ],
+    "deployed_test_acc": 92.45932415519398,
+    "cv_rule_test_acc": 92.45932415519398,
+    "deployed_minus_cv_rule": null,
+    "ci95": null,
+    "p_one_sided": null,
+    "deployed_cv_acc": 94.32692307692308,
+    "best_cv_acc": 94.32692307692308,
+    "deployed_full_dev_acc": 94.32692307692308
+   }
+  }
+ },
+ "bool_v5_deployed_tier": {
+  "member": "frank:10",
+  "certified_share_recomputed": 90.25,
+  "certified_share_recorded": 90.25,
+  "risk_bound_mean": 0.7776662049861496,
+  "risk_bound_min": 0.2,
+  "risk_bound_max": 1.0
+ }
+}
