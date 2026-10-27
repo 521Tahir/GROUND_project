@@ -1,0 +1,370 @@
+{
+ "status": "exploratory, post-hoc; DEV-only selection with the executed confirmatory rule; TEST scored once per row",
+ "benchmarks": {
+  "PartialMix-V5": {
+   "n_test": 2400,
+   "n_dev": 1200,
+   "agreement_stratum_n": 2234,
+   "disagreement_stratum_n": 166,
+   "methods": {
+    "MLLM only": {
+     "member": "hybrid_frank:3",
+     "op": {
+      "band": [
+       0.5452,
+       0.6
+      ],
+      "agg": {
+       "kind": "frank",
+       "L": 3.0
+      },
+      "a": 0.5,
+      "b": 0.3
+     },
+     "acc": 96.45833333333333,
+     "incorrect_determinate_pct": 2.3333333333333335,
+     "determinate_coverage_pct": 66.75,
+     "agreement_stratum_acc": 98.38854073410921,
+     "disagreement_stratum_acc": 70.48192771084338,
+     "source_removal": {},
+     "source_removal_worst_acc": null,
+     "mllm_queries_per_question": 4.91375,
+     "detector_passes_per_image": 0,
+     "latency_w1_median_s": 0.24466570649929054
+    },
+    "OWLv2 only": {
+     "member": "frank:10",
+     "op": {
+      "agg": {
+       "kind": "frank",
+       "L": 10.0
+      },
+      "a": 0.3,
+      "b": 0.3
+     },
+     "acc": 97.375,
+     "incorrect_determinate_pct": 1.7500000000000002,
+     "determinate_coverage_pct": 66.70833333333334,
+     "agreement_stratum_acc": 98.29901521933752,
+     "disagreement_stratum_acc": 84.93975903614458,
+     "source_removal": {},
+     "source_removal_worst_acc": null,
+     "mllm_queries_per_question": 0.0,
+     "detector_passes_per_image": 1,
+     "latency_w1_median_s": null
+    },
+    "Existing logistic fusion (A4)": {
+     "member": "product",
+     "op": {
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "a": 0.4,
+      "b": 0.35
+     },
+     "acc": 97.45833333333334,
+     "incorrect_determinate_pct": 1.4166666666666665,
+     "determinate_coverage_pct": 66.20833333333334,
+     "agreement_stratum_acc": 98.43330349149507,
+     "disagreement_stratum_acc": 84.33734939759037,
+     "source_removal": {
+      "no_det": 97.04166666666667,
+      "no_mllm": 97.375
+     },
+     "source_removal_worst_acc": 97.04166666666667,
+     "mllm_queries_per_question": 4.91375,
+     "detector_passes_per_image": 1,
+     "latency_w1_median_s": null
+    },
+    "Strong conventional fusion (GBM)": {
+     "member": "twolevel",
+     "op": {
+      "agg": {
+       "kind": "twolevel",
+       "L": 1.0
+      },
+      "a": 0.45,
+      "b": 0.45
+     },
+     "acc": 97.70833333333333,
+     "incorrect_determinate_pct": 1.25,
+     "determinate_coverage_pct": 66.16666666666666,
+     "agreement_stratum_acc": 98.43330349149507,
+     "disagreement_stratum_acc": 87.95180722891565,
+     "source_removal": {
+      "no_det": 96.45833333333333,
+      "no_mllm": 97.5
+     },
+     "source_removal_worst_acc": 96.45833333333333,
+     "mllm_queries_per_question": 4.91375,
+     "detector_passes_per_image": 3,
+     "latency_w1_median_s": null
+    },
+    "Reliability-aware baseline": {
+     "member": "hybrid_godel",
+     "op": {
+      "band": [
+       0.2888,
+       0.5
+      ],
+      "agg": {
+       "kind": "godel",
+       "L": 1.0
+      },
+      "a": 0.15,
+      "b": 0.02
+     },
+     "acc": 97.70833333333333,
+     "incorrect_determinate_pct": 1.5833333333333335,
+     "determinate_coverage_pct": 66.83333333333333,
+     "agreement_stratum_acc": 98.56759176365264,
+     "disagreement_stratum_acc": 86.14457831325302,
+     "source_removal": {
+      "no_det": 97.04166666666667,
+      "no_mllm": 97.29166666666667
+     },
+     "source_removal_worst_acc": 97.04166666666667,
+     "mllm_queries_per_question": 4.91375,
+     "detector_passes_per_image": 3,
+     "latency_w1_median_s": null
+    },
+    "Proposed fusion without acquisition (A5)": {
+     "member": "hybrid_product",
+     "op": {
+      "band": [
+       0.3892,
+       0.6
+      ],
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "a": 0.3,
+      "b": 0.02
+     },
+     "acc": 97.75,
+     "incorrect_determinate_pct": 1.375,
+     "determinate_coverage_pct": 66.41666666666667,
+     "agreement_stratum_acc": 98.52282900626679,
+     "disagreement_stratum_acc": 87.34939759036145,
+     "source_removal": {
+      "no_det": 97.04166666666667,
+      "no_mllm": 97.375
+     },
+     "source_removal_worst_acc": 97.04166666666667,
+     "mllm_queries_per_question": 4.91375,
+     "detector_passes_per_image": 3,
+     "latency_w1_median_s": 4.590498948999084
+    },
+    "Complete proposed fusion (A5 + acquisition)": {
+     "member": "hybrid_product",
+     "op": {
+      "band": [
+       0.3892,
+       0.6
+      ],
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "a": 0.3,
+      "b": 0.02
+     },
+     "acc": 97.75,
+     "incorrect_determinate_pct": 1.375,
+     "determinate_coverage_pct": 66.41666666666667,
+     "agreement_stratum_acc": 98.52282900626679,
+     "disagreement_stratum_acc": 87.34939759036145,
+     "source_removal": {},
+     "source_removal_worst_acc": null,
+     "mllm_queries_per_question": 3.8720833333333333,
+     "detector_passes_per_image": 3,
+     "acquisition_agreement": "2400/2400",
+     "latency_w1_median_s": 4.6138841599986335
+    }
+   }
+  },
+  "Bool-V5": {
+   "n_test": 3200,
+   "n_dev": 1240,
+   "agreement_stratum_n": 2443,
+   "disagreement_stratum_n": 757,
+   "methods": {
+    "MLLM only": {
+     "member": "hybrid_product",
+     "op": {
+      "band": [
+       0.1647,
+       0.5
+      ],
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "t": 0.15
+     },
+     "acc": 91.03125,
+     "incorrect_determinate_pct": 8.968750000000004,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 95.25173966434711,
+     "disagreement_stratum_acc": 77.4108322324967,
+     "source_removal": {},
+     "source_removal_worst_acc": null,
+     "mllm_queries_per_question": 17.600625,
+     "detector_passes_per_image": 0,
+     "latency_w1_median_s": 0.24466570649929054
+    },
+    "OWLv2 only": {
+     "member": "hybrid_product",
+     "op": {
+      "band": [
+       0.0935,
+       0.5
+      ],
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "t": 0.15
+     },
+     "acc": 91.28125,
+     "incorrect_determinate_pct": 8.718749999999996,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 93.32787556283259,
+     "disagreement_stratum_acc": 84.67635402906208,
+     "source_removal": {},
+     "source_removal_worst_acc": null,
+     "mllm_queries_per_question": 0.0,
+     "detector_passes_per_image": 1,
+     "latency_w1_median_s": null
+    },
+    "Existing logistic fusion (A4)": {
+     "member": "hybrid_frank:3",
+     "op": {
+      "band": [
+       0.1852,
+       0.6
+      ],
+      "agg": {
+       "kind": "frank",
+       "L": 3.0
+      },
+      "t": 0.2
+     },
+     "acc": 93.40625,
+     "incorrect_determinate_pct": 6.593749999999998,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 96.15227179697094,
+     "disagreement_stratum_acc": 84.5442536327609,
+     "source_removal": {
+      "no_det": 92.3125,
+      "no_mllm": 91.28125
+     },
+     "source_removal_worst_acc": 91.28125,
+     "mllm_queries_per_question": 17.600625,
+     "detector_passes_per_image": 1,
+     "latency_w1_median_s": null
+    },
+    "Strong conventional fusion (GBM)": {
+     "member": "hybrid_product",
+     "op": {
+      "band": [
+       0.1858,
+       0.5
+      ],
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "t": 0.4
+     },
+     "acc": 93.90625,
+     "incorrect_determinate_pct": 6.093749999999998,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 96.27507163323781,
+     "disagreement_stratum_acc": 86.26155878467635,
+     "source_removal": {
+      "no_det": 91.6875,
+      "no_mllm": 92.9375
+     },
+     "source_removal_worst_acc": 91.6875,
+     "mllm_queries_per_question": 17.600625,
+     "detector_passes_per_image": 3,
+     "latency_w1_median_s": null
+    },
+    "Reliability-aware baseline": {
+     "member": "hybrid_product",
+     "op": {
+      "band": [
+       0.1591,
+       0.6
+      ],
+      "agg": {
+       "kind": "product",
+       "L": 1.0
+      },
+      "t": 0.1
+     },
+     "acc": 94.34375,
+     "incorrect_determinate_pct": 5.6562499999999964,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 96.35693819074908,
+     "disagreement_stratum_acc": 87.84676354029062,
+     "source_removal": {
+      "no_det": 92.3125,
+      "no_mllm": 93.15625
+     },
+     "source_removal_worst_acc": 92.3125,
+     "mllm_queries_per_question": 17.600625,
+     "detector_passes_per_image": 3,
+     "latency_w1_median_s": null
+    },
+    "Proposed fusion without acquisition (A5)": {
+     "member": "frank:10",
+     "op": {
+      "agg": {
+       "kind": "frank",
+       "L": 10.0
+      },
+      "t": 0.25
+     },
+     "acc": 94.375,
+     "incorrect_determinate_pct": 5.625000000000002,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 96.43880474826034,
+     "disagreement_stratum_acc": 87.71466314398944,
+     "source_removal": {
+      "no_det": 92.3125,
+      "no_mllm": 93.40625
+     },
+     "source_removal_worst_acc": 92.3125,
+     "mllm_queries_per_question": 17.600625,
+     "detector_passes_per_image": 3,
+     "latency_w1_median_s": 4.590498948999084
+    },
+    "Complete proposed fusion (A5 + acquisition)": {
+     "member": "frank:10",
+     "op": {
+      "agg": {
+       "kind": "frank",
+       "L": 10.0
+      },
+      "t": 0.25
+     },
+     "acc": 94.375,
+     "incorrect_determinate_pct": 5.625000000000002,
+     "determinate_coverage_pct": 100.0,
+     "agreement_stratum_acc": 96.43880474826034,
+     "disagreement_stratum_acc": 87.71466314398944,
+     "source_removal": {},
+     "source_removal_worst_acc": null,
+     "mllm_queries_per_question": 8.4709375,
+     "detector_passes_per_image": 3,
+     "acquisition_agreement": "3200/3200",
+     "latency_w1_median_s": 4.6138841599986335
+    }
+   }
+  }
+ }
+}
