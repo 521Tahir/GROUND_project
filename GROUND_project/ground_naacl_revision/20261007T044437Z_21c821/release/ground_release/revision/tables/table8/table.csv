@@ -1,0 +1,15 @@
+row,POPE acc↑,POPE-A F1↑,AMBER-d F1↑,CHAIR_s↓,GQA↑,MMMU↑,POPE acc↑_n,POPE-A F1↑_n,AMBER-d F1↑_n,CHAIR_s↓_n,GQA↑_n,MMMU↑_n
+"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",89.96±0.69,88.26±2.19,87.12±0.65,32.76±1.71,60.08±1.13,52.99±0.28,5,5,5,5,5,5
+"  w/o claim fusion, v4.2.7 (inference-only; captions identical)",87.53±1.17,85.70±3.55,87.20±0.46,32.76±1.71,59.83±1.52,52.93±0.38,3,3,3,5,3,3
+"  evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",89.82±0.92,88.20±2.20,87.20±0.73,,,,5,5,5,0,0,0
+"  generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",89.90±0.60,88.03±3.41,87.17±1.20,,,,3,3,3,0,0,0
+GROUND-X v2.3 legacy runtime (v4.2.5) [5],89.12±0.55,87.70±2.28,87.42±0.72,32.36±2.62,60.08±1.13,52.99±0.28,5,5,5,5,5,5
+"  POES steering on (eta×1), v4.2.5 inference-only [3]",89.27±0.68,88.00±2.25,87.73±0.40,34.27±1.96,59.97±1.16,51.63±0.65,3,3,3,3,3,3
+"  AGCA off (lambda=0), v4.2.5 inference-only [3]",89.10±0.66,86.98±2.74,87.30±0.70,31.27±0.64,59.70±1.64,52.81±0.14,3,3,3,3,3,3
+"  w/o S-CRD, v4.2.5 inference-only [3]",,,,33.93±0.42,,,0,0,0,3,0,0
+"  shuffled ontology (consistent), RETRAINED [5]",87.54±1.14,86.06±3.29,87.16±0.83,33.28±2.25,60.18±1.24,52.73±0.24,5,5,5,5,5,5
+"  random geometry (logic kept), RETRAINED [5]",89.12±0.55,87.70±2.28,87.68±0.54,32.36±2.62,60.08±1.08,52.99±0.28,5,5,5,5,5,5
+"  no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",89.16±0.56,87.96±2.15,87.43±0.61,33.27±0.83,60.08±1.13,52.99±0.28,5,5,3,3,5,5
+"  LoRA-only, same data/budget, RETRAINED [3]",87.93±0.81,84.37±2.58,85.77±0.91,34.67±1.14,63.83±1.12,53.92±0.41,3,3,3,3,3,3
+"  generic write-back correction, RETRAINED, v4.2.5 claim path [3]",89.40±1.20,87.64±3.54,87.20±0.92,33.80±3.67,60.83±1.19,52.50±0.27,3,3,3,3,3,3
+"  oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",89.00±0.92,87.67±2.55,,31.13±2.05,,,3,3,0,3,0,0

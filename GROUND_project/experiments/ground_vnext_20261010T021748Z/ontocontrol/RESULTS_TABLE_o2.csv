@@ -1,0 +1,20 @@
+method,ontology,acc,acc_F1,acc_F2,acc_F3,acc_F4,acc_conflict,acc_uncalibrated_t0,f1,n_conflict,n_test,precision,recall,threshold_dev,yes_rate
+B0 no definitions,user,61.8,67.2,45.2,49.5,72.6,13.8,61.7,24.7,217,3106,72.0,14.9,0.644,8.7
+"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",user,83.0,90.5,83.8,81.4,73.2,32.3,71.0,80.0,217,3106,79.3,80.6,-4.117,42.8
+B1 compiled member list in context (ablation),user,85.5,92.0,89.6,88.7,72.4,19.4,72.1,82.5,217,3106,83.6,81.5,-4.243,41.0
+B2 LLM-compiled members + same grounded evidence (VisProg-style),user,84.9,88.1,89.5,85.8,76.8,28.6,83.5,81.8,217,3106,82.8,80.9,1.219,41.1
+GROUND-ONTO (verify),user,92.7,95.1,92.0,90.2,90.9,78.3,92.3,91.2,217,3106,91.6,90.9,-0.416,41.7
+GROUND-ONTO (verify) SHUFFLED ontology,user,60.8,65.2,60.2,58.5,56.5,50.7,,43.7,217,3106,55.2,36.2,-0.748,27.6
+GROUND-ONTO (lens),user,80.3,85.5,76.3,69.8,81.0,77.0,76.5,79.3,217,3106,70.9,89.9,1.002,53.3
+GROUND-ONTO (lens) SHUFFLED ontology,user,57.8,67.9,45.3,49.5,57.5,30.4,,1.8,217,3106,42.9,0.9,8.328,0.9
+GROUND-ONTO (fused),user,92.6,95.0,91.6,90.5,91.1,80.2,90.6,91.2,217,3106,91.1,91.3,1.278,42.1
+GROUND-ONTO (fused) SHUFFLED ontology,user,59.0,62.7,63.2,55.9,52.1,54.8,,53.8,217,3106,51.1,56.7,-1.344,46.7
+B0 no definitions,control,91.1,,,,,,91.2,84.6,,1276,86.8,82.4,-0.353,28.0
+"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",control,94.0,,,,,,93.6,89.5,,1276,91.6,87.5,-1.072,28.1
+B2 LLM-compiled members + same grounded evidence (VisProg-style),control,95.4,,,,,,91.9,92.2,,1276,91.2,93.4,1.787,30.2
+GROUND-ONTO (verify),control,95.3,,,,,,95.1,92.1,,1276,90.9,93.4,0.128,30.3
+GROUND-ONTO (verify) SHUFFLED ontology,control,69.9,,,,,,,1.0,,1276,16.7,0.5,8.998,0.9
+GROUND-ONTO (lens),control,79.4,,,,,,71.7,71.6,,1276,60.3,88.3,1.583,43.2
+GROUND-ONTO (lens) SHUFFLED ontology,control,68.2,,,,,,,9.0,,1276,28.6,5.3,6.282,5.5
+GROUND-ONTO (fused),control,95.4,,,,,,91.9,92.2,,1276,91.2,93.4,1.787,30.2
+GROUND-ONTO (fused) SHUFFLED ontology,control,70.0,,,,,,,1.0,,1276,18.2,0.5,8.243,0.9

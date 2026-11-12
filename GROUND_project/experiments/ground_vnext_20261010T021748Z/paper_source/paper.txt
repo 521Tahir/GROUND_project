@@ -1,0 +1,2809 @@
+
+=== PAGE 1 ===
+Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.
+Digital Object Identifier 10.1109/ACCESS.2024.0429000
+GROUND: Geometric Region-constrained
+Ontological Understanding for Multimodal
+Neural Decoding
+TAHIR AHMAD1, RAZA MUHKHTAR2, and YEO-CHAN YOON 3
+1Department of Artificial Intelligence, Jeju National University, Jeju, 63243 Republic of Korea (e-mail: tahir.ahmad@stu.jejunu.ac.kr)
+Corresponding author: Yeo-Chan Yoon (e-mail: ycyoon@jejunu.ac.kr).
+ABSTRACT Multimodal large language models (MLLMs) can generate visually unsupported objects and
+semantically incompatible assertions despite producing fluent responses. We introduce GROUND, a neuro-
+symbolic framework that operationalizes explicit ontology constraints inside a frozen MLLM rather than
+using them only for retrieval or post-hoc verification. GROUND compiles a Description-Logic T-Box
+into a mixed-curvature representation, combining Euclidean concept regions for containment, disjointness,
+and role structure with hyperbolic representations of taxonomy. An image-specific ABox derived from
+visual-token evidence grounds these constraints to individual entities. A lexically anchored abstaining
+router connects decoder states to ontology concepts, enabling ontology-conditioned attention, entity-scoped
+decoding, restricted claim reasoning, and an energy-based representation intervention. Across five-seed
+evaluation, GROUND attains the highest reported mean among the compared systems on all seven halluci-
+nation measures spanning POPE, CHAIR, AMBER, and MMHal-Bench, while also obtaining the highest
+reported mean on six multimodal reasoning benchmarks. Component and semantic-control experiments
+examine ontology alignment, attention guidance, and consistency-aware decoding, while diagnostic analyses
+characterize routing, geometric approximation, and entity grounding. These results support explicit formal
+semantics as an effective internal control signal for grounded multimodal generation without modifying the
+pretrained MLLM backbone.
+INDEX TERMS Multimodal Large Language Models; Neuro-symbolic Artificial Intelligence; Ontology-
+Grounded Learning; Description Logic; Geometric Representation Learning; Hyperbolic Embeddings;
+Euclidean Box Embeddings; Vision-Language Models; Multimodal Reasoning; Hallucination Mitigation;
+Ontology-Constrained Decoding; Cross-modal Attention; Knowledge-Grounded Artificial Intelligence.
+I. INTRODUCTION
+Multimodal large language models (MLLMs) have achieved
+strong performance across visual understanding, question an-
+swering, and multimodal reasoning [1]–[3]. Nevertheless, flu-
+ent generation remains vulnerable to visually unsupported ob-
+jects and semantically inconsistent assertions [4], [5]. These
+failures reflect two related but distinct requirements. First, a
+generated assertion should be supported by the visual input.
+Second, properties assigned to the same entity should remain
+semantically compatible. For example, evidence that an entity
+is a dog supports its interpretation as an animal, whereas
+assigning both dog and vehicle to that same entity violates
+their disjointness. Importantly, this does not prevent a dog and
+a vehicle from co-occurring as different entities in one image.
+Recent
+hallucination-mitigation
+methods
+increasingly
+intervene during generation. Attention-guided decoding
+strengthens the influence of visual evidence [6], while
+activation- and representation-steering methods modify in-
+ternal states associated with hallucination or visual linguistic
+conflict [7]–[9]. These approaches demonstrate that gener-
+ation can be corrected inside the model rather than only
+after output production. Their control signals, however, are
+primarily derived from learned representations, attention pat-
+terns, or behavioral contrasts and therefore do not explicitly
+encode relations such as subsumption, disjointness, or role
+constraints.
+Structured-knowledge methods provide complementary
+capabilities. Multimodal knowledge graphs support relational
+reasoning [10], while ontology-guided retrieval and sym-
+bolic systems organize external evidence and derive explicit
+VOLUME 11, 2023
+1
+
+
+=== PAGE 2 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+consequences [11], [12]. Geometric ontology representations
+further show that formal relations can be approximated by
+differentiable regions and hierarchical spaces. Yet these ap-
+proaches generally use structured knowledge around the lan-
+guage model, for retrieval, reasoning, ontology completion,
+or verification, rather than as a control signal acting inside
+multimodal generation.
+This separation motivates the central question of this work:
+Can explicit formal semantics be transformed into differ-
+entiable, image-grounded signals that constrain an MLLM
+while semantic assertions are formed and committed? Ad-
+dressing this problem requires more than appending ontology
+triples to a prompt. The ontology must remain symbolically
+interpretable, interact with image evidence at the level of
+individual entities, and expose differentiable signals that can
+influence the neural generation process.
+We introduce GROUND, a neuro-symbolic framework
+that attaches a formal ontology to a frozen MLLM at mul-
+tiple points in generation. A Description-Logic T-Box speci-
+fies subsumption, disjointness, and restricted role structure.
+GROUND compiles these relations into a mixed-curvature
+geometric surrogate in which Euclidean concept regions en-
+code region-based constraints and hyperbolic structure repre-
+sents taxonomy. The symbolic T-Box remains authoritative
+for closure, satisfiability, and verification; the geometry is
+used only to obtain differentiable control signals.
+To connect global semantics to a particular image,
+GROUND constructs an image-specific ABox from visual-
+token evidence. Visual cells are calibrated against ontology
+concepts, grouped into candidate entities, and lifted through
+available subsumption relations. As a result, semantic con-
+flicts are evaluated at the entity level rather than globally
+across an image. A lexically anchored abstaining router then
+associates concept-bearing decoder states with sparse ontol-
+ogy support. These associations condition ontology-aware
+visual text attention, entity-scoped consistency penalties, and
+restricted claim-level evidence fusion. GROUND addition-
+ally defines Pullback Ontological Energy Steering (POES),
+which derives a representation-update direction from the gra-
+dient of active ontology constraints through the hidden-to-
+geometry projection.
+A key design principle is the separation between symbolic
+authority and geometric control. The geometric representa-
+tion is not treated as an exact replacement for Description
+Logic. Symbolic reasoning determines logical closure, sat-
+isfiability, and joint consistency, whereas the geometry pro-
+vides smooth signals for neural computation. This separation
+prevents approximation error in the learned geometry from
+being conflated with formal entailment.
+Empirically, GROUND obtains the highest reported mean
+among the compared systems on the seven hallucination mea-
+sures in our evaluation and the highest reported mean on six
+multimodal reasoning benchmarks. Beyond aggregate task
+scores, we evaluate concept routing, semantic controls, ontol-
+ogy degradation, geometric fidelity, decoding interventions,
+symbolic reasoning depth, runtime cost, and ontology-size
+scaling. These diagnostics are used to distinguish evidence for
+genuine ontology dependence from improvements that could
+arise from generic adaptation or additional computation.
+Our contributions are threefold:
+• We introduce an ontology-to-generation interface that
+preserves a symbolic Description-Logic T-Box while com-
+piling its constraints into differentiable mixed-curvature
+representations that can participate in multimodal genera-
+tion.
+• We develop an entity-grounded control mechanism in
+which a visual-token-derived ABox and a sparse lexical
+router connect formal semantics to visual text attention,
+consistency-aware decoding, claim-level evidence fusion,
+and ontology-induced representation steering.
+• We provide a broad mechanistic and empirical evalua-
+tion spanning hallucination, multimodal reasoning, ontol-
+ogy consistency, semantic-control ablations, routing diag-
+nostics, ontology degradation, geometric fidelity, inference
+efficiency, scalability, and qualitative failure analysis.
+II. RELATED WORK
+A. MULTIMODAL HALLUCINATION AND INTERNAL
+STEERING
+Hallucination mitigation operates at several stages of mul-
+timodal generation. Visual Contrastive Decoding contrasts
+predictions under original and perturbed visual evidence [13];
+OPERA combines an attention-based over-trust penalty with
+retrospective correction [14]; and HALC applies adaptive
+visual grounding with contrastive decoding [15]. Woodpecker
+instead verifies and repairs generated claims after decod-
+ing [16].
+A related family of methods intervenes directly in inter-
+nal representations. Activation Steering Decoding, SHARP,
+and Vision-Language Introspection manipulate states associ-
+ated with hallucination or visual–language conflict [7]–[9].
+Gradient-based hidden-state control also predates multimodal
+models; Plug and Play Language Models optimize differen-
+tiable attribute objectives while keeping model parameters
+fixed [17]. GROUND differs in the source of the control sig-
+nal: its intervention targets are derived from explicit ontology
+constraints and grounded image entities rather than only from
+behavioral or representation-level contrasts.
+B. STRUCTURED KNOWLEDGE AND MULTIMODAL
+RETRIEVAL
+Structured knowledge has been used to enrich multimodal
+reasoning through retrieval and graph-based inference. oss-
+modal semantic relationships using multimodal knowledge
+graphs [10], while Query-Driven Multimodal GraphRAG
+constructs query-dependent local graphs for evidence re-
+trieval [18]. OG-RAG organizes retrieval with domain ontolo-
+gies [11], and ODL-TempLLM combines ontology-guided
+knowledge construction, Description-Logic reasoning, and
+retrieval [12]. GROUND instead uses formal structure inside
+the generation computation and grounds T-Box constraints to
+image-specific entities through an ABox.
+2
+VOLUME 11, 2023
+
+
+=== PAGE 3 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+C. NEURO-SYMBOLIC REASONING WITH LANGUAGE
+MODELS
+Neuro-symbolic methods combine neural interpretation with
+explicit logical inference. Logic-LM translates natural-
+language problems into formal representations for symbolic
+solving [19]. CaRing derives interpretable reasoning proofs
+through symbolic search [20], while logical rules have also
+been used as training supervision for spatial reasoning [21].
+GROUND complements these approaches by coupling ex-
+plicit symbolic structure with continuous generation-time
+control. This coupling makes concept routing and entity
+grounding important because formal constraints can only be
+applied meaningfully when neural states are associated with
+the intended concepts and visual entities.
+D. GEOMETRIC ONTOLOGY REPRESENTATIONS
+Geometric ontology embeddings represent logical structure
+through spatial relations. Box2EL models concepts and roles
+with boxes [22], while TransBox extends geometric com-
+position to complex EL++ expressions [23]. Hyperbolic en-
+tailment cones provide a complementary representation of
+hierarchical partial orders [24]. More expressive logics have
+motivated alternative geometric and lattice-based construc-
+tions [25].
+GROUND does not treat such a geometric representation as
+a replacement for the ontology. The symbolic T-Box remains
+responsible for closure, satisfiability, and joint consistency,
+while geometric structure provides differentiable energies
+and compatibility signals. Geometric fidelity is therefore
+evaluated separately from downstream performance.
+III. METHODOLOGY
+A. PROBLEM FORMULATION
+Given an image I, a prompt X, and an ontology T , GROUND
+generates a response Y = (y1, . . . , yL) whose concept asser-
+tions are supported by visual evidence and compatible with
+the available semantic constraints. The pretrained MLLM has
+parameters θ, which remain frozen. Its unmodified next-token
+distribution is denoted by π0
+t (w) = pθ(w | I, X, y<t).
+GROUND introduces lightweight parameters Θ and a com-
+piled ontology representation G. An image-specific evidence
+structure AI associates visual entities with concept scores.
+The resulting generation model is
+pθ,Θ,G(Y | I, X, Tg) =
+L
+Y
+t=1
+πt(yt),
+πt(w) = pθ,Θ,G(w | I, X, y<t, Tg, AI),
+(1)
+where Tg denotes the ontology available to the generator.
+During held-out-axiom evaluation, Tg = Ttrain.
+Equation (1) defines a conditional generation model, rather
+than a guarantee that every output is visually correct or log-
+ically consistent. We learn Θ to improve task performance
+while introducing ontology-derived constraints into hidden-
+state updates, visual text attention, and lexical decoding.
+Figure 1 summarizes the computation. Stage I compiles
+Tg into geometry. Stage II learns the grounding modules
+while keeping the backbone and geometry fixed. At inference,
+visual prefill constructs and caches AI, which is subsequently
+used during generation.
+B. ONTOLOGY CONSTRUCTION AND GEOMETRIC
+COMPILATION
+a: Ontology scope.
+The concept and role vocabularies are NC and NR. We con-
+sider axioms of the forms C ⊑D, C ⊓D ⊑⊥, and C ⊑∃r.D.
+They specify concept inclusion, disjointness, and existential
+role restrictions, respectively. Symbolic queries are evaluated
+against Tg. We define ancg(C) = {D ̸= C : Tg |= C ⊑D}
+and Disjg(C, D) = 1[Tg |= C ⊓D ⊑⊥]. Concept satisfiabil-
+ity is determined by whether Tg ∪{C(a)} is satisfiable for a
+fresh individual a. This definition accounts for contradictions
+involving existential restrictions; an ancestor-disjointness test
+alone is insufficient for the full supported fragment.
+b: Candidate generation and semantic admission.
+Candidate concepts are visually realizable WordNet noun
+synsets ranked using Visual Genome statistics. Concepts are
+identified by synset identifiers rather than surface names
+alone. Candidate subsumption axioms follow in-vocabulary
+hypernym relations after verification of the source relation
+and concept-sense mapping.
+Low within-object co-occurrence is used only to propose
+candidate disjointness axioms:
+cooc(C, D)
+max{min(cnt(C), cnt(D)), 1} ≤θdj,
+with at least five occurrences of each concept. Neither this
+criterion nor sibling status establishes logical disjointness.
+Admission of C ⊓D ⊑⊥requires a documented semantic
+justification that the same individual cannot instantiate both
+concepts under their specified senses.
+Candidate role restrictions are proposed from Concept-
+Net and Visual Genome evidence for hasPart, usedFor,
+atLocation, madeOf, and hasAttribute. Each role
+has an explicit definition and scope. An axiom C ⊑∃r.D is
+admitted only when its justification supports the restriction
+for every instance of C within the declared domain. Fre-
+quency, typicality, and isolated positive examples are insuf-
+ficient for admission.
+Each admitted axiom has a provenance record containing
+its source, concept identifiers, relation mapping, semantic
+justification, and validation decision. Candidates with am-
+biguous senses, unsupported generalization, or unresolved
+review decisions are excluded from the hard T-Box. Such
+candidates do not contribute hard constraints to symbolic clo-
+sure, geometric compilation, compatibility targets, or logical
+verification.
+VOLUME 11, 2023
+3
+
+
+=== PAGE 4 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+1. Multi-modal Input
+2. Multi-modal Feature Encoding
+3. Ontology-Grounded Generation (Frozen MLLM with GROUND)
+4. Output Generation
+Ontology Information and Visual Grounding
+Image 𝓘
+Text Prompt 𝓧
+What objects are on
+the street?
+Vision
+Encoder
+Language
+Embedding
+Visual Tokens
+V = {v1, …, vM}
+…
+Text Tokens
+X = {x1, …, xT}
+…
+Multi-modal
+Token Sequence
+⋮
+⋮
+⋮
+v1
+…
+vM
+x₁
+⋮
+x
+…
+…
+xT
+Large Multi-modal Language Model (Frozen)
+× N Layers
+(A) Lexical Router
+(with Abstention)
+pt
+Top-k Concepts
+{C1, …, Ck, ∅}
+(B) Pullback
+Ontological Energy
+Steering (POES)
+−∇ht EO(P(ht))
+ht → h′t
+(C) Axiom-Gated
+Cross-modal Attention
+(AGCA)
+Compatible
+Incompatible
+(D) Entity-Scoped
+Consistency
+Decoding (CRD)
+Base LM
+Ontology-aware
+"giraffe"
+"car"
+…
+Response ŷ
+"There are cars,
+trees, and buildings
+on the street."
+Ontology-Aware
+Token Distribution
+Base LM
+GROUND (ours)
+Image-specific ABox Construction
+(from visual tokens)
+Visual Token Features
+Concept Evidence
+q(C|v)
+Entity Formation
+and Hierarchy Lifting
+⋮
+…
+⋮
+⋮
+…
+…
+e₁: Car
+e₂: Tree
+e₃: Building
+Image ABox
+𝒜I
+Formal Ontology (T-Box) and Geometric Compilation
+(mixed-curvature product space)
+Entity
+Vehicle
+Plant
+Building
+…
+Euclidean Box
+(containment /
+disjointness /
+roles)
+Hyperbolic Cone
+(hierarchical
+structure)
+FIGURE 1.
+Overview of GROUND. The ontology is compiled offline into geometric representations, and visual prefill constructs image-specific entity
+evidence. A sparse concept router connects textual states to ontology-derived steering, attention, and decoding constraints. Restricted existence queries
+additionally use entity-level evidence fusion. Completed assertions undergo local geometric checks and joint symbolic consistency verification.
+c: Coherence checking.
+Semantic acceptance and logical coherence are evaluated
+separately. After semantic review, the candidate ontology is
+checked for consistency and for satisfiability of every retained
+named concept:
+Sat(T )
+and
+∀C ∈NC, Sat
+ T ∪{C(aC)}
+
+.
+Here, each concept-satisfiability test uses a separate fresh
+individual aC. A consistent T-Box containing an unsatisfiable
+retained concept does not pass the coherence requirement.
+Detected conflicts are adjudicated using their supporting ax-
+ioms and semantic evidence, and the final ontology is checked
+again after revision. Reasoner errors, unsupported constructs,
+and timeouts are recorded as unresolved rather than success-
+ful checks.
+Logical coherence establishes compatibility among the
+admitted axioms; it does not independently establish their
+empirical correctness.
+After semantic validation and coherence checking, the ac-
+cepted ontology is frozen and versioned. Before learning, we
+partition T
+= Ttrain ˙∪Theld, with 20% reserved through
+disjointness families, role-signature groups, and subtree-
+stratified subsumption edges. Protected ancestor chains and
+a concept’s last parent are retained. For unseen-axiom eval-
+uation, we additionally identify which held-out axioms are
+not entailed by Ttrain and report this effective evaluation
+subset. All generation-time closures, compatibility targets,
+and geometric losses are rebuilt from Tg after the split. Held-
+out axioms are accessible only to the evaluator.
+d: Euclidean regions.
+Each concept has a box B(C) = [LC, UC], with center cC,
+positive offset oC, and boundaries LC = cC −oC and UC =
+cC + oC. Its smooth membership energy is
+Ebox(x, C) =
+dE
+X
+i=1
+spτ
+ |xi −cC,i| −oC,i
+
+,
+(2)
+where spτ(a)
+=
+τ log(1 + exp(a/τ)). Equation (2)
+supplies the differentiable membership score µC(x)
+=
+exp[−Ebox(x, C)].
+Let [a]+ = max(a, 0) and ωi(C, D) = spτ(min(UC,i, UD,i)−
+max(LC,i, LD,i)). The geometric penalties are
+ℓ⊑(C, D) =
+X
+i
+([LD,i −LC,i]+ + [UC,i −UD,i]+) ,
+ℓ⊥(C, D) = softplus
+ X
+i
+log ωi(C, D) −log Vmin
+!
+,
+ℓrole(C, r, D) = ℓ⊑
+ B(C) + br, B(D)
+
+.
+(3)
+The final line extends the containment penalty to the trans-
+lated source box. In Equation (3), zero containment loss
+implies box inclusion, whereas the smooth disjointness loss
+is only a surrogate for strict separation.
+A single role translation is also a restricted surrogate:
+it cannot generally represent distinct successors required
+by multiple restrictions with disjoint fillers. We therefore
+use role translations for geometric regularization, without
+claiming a complete embedding of existential-role semantics.
+Instance-level role assertions are not inferred from this trans-
+lation alone.
+4
+VOLUME 11, 2023
+
+
+=== PAGE 5 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+e: Hyperbolic structure.
+Each concept also has a point uC ∈DdH
+cs(C), where s(C) is
+a fixed subtree assignment and cs = softplus(γs). We use
+entailment cones to penalize a child point outside its par-
+ent’s cone [24]. Denote this penalty by Econe(uC, D). Points
+from different curvature spaces are compared after transport
+through the origin tangent space to a shared reference cur-
+vature, using the corresponding logarithmic and exponential
+maps. The same transport convention is used in training and
+inference.
+f: Stage-I optimization.
+The compilation objective combines the penalties in Equa-
+tion (3) with hierarchical and negative-sampling terms:
+Lgeo = α1L⊑+ α2L⊥+ α3Lrole
++ δLcone + νLneg.
+(4)
+Each axiom loss is averaged over its corresponding train-
+ing axioms. The negative-sampling term penalizes insuffi-
+cient separation of sampled unrelated pairs through [mneg −
+Ebox(cC, D)]+; it is a geometric regularizer, not a declaration
+of logical disjointness.
+The first 60% of optimization activates containment, dis-
+jointness, and negative separation; the remaining steps use the
+complete objective in Equation (4). Euclidean parameters use
+AdamW and hyperbolic parameters use Riemannian Adam.
+g: Geometric fidelity.
+Let Tj contain the generation-time training axioms of type
+j ∈{⊑, ⊥, role}. For a compiled geometry G, let ϕα(G) ∈
+{0, 1} indicate whether axiom α satisfies its hard geometric
+predicate: box inclusion, strict box separation, or translated
+box inclusion, respectively. We define
+Nj = |Tj|,
+Pj =
+X
+α∈Tj
+ϕα(G),
+Fj = Pj
+Nj
+.
+A type with Nj = 0 has undefined fidelity and is reported as
+not applicable. Overall fidelity is
+Fall =
+P
+j Pj
+P
+j Nj
+.
+We report the evaluated and satisfied axiom counts together
+with fidelity for each type. Role fidelity measures the trans-
+lation surrogate rather than unrestricted existential-role se-
+mantics. The deployment gate uses Fall ≥0.95. Hyperbolic
+cone diagnostics are reported separately and are not counted
+as additional axioms in this aggregate.
+h: Symbolic authority and geometric control.
+The product geometry is not treated as an exact replace-
+ment for the Description-Logic ontology. The symbolic T-
+Box remains authoritative for logical closure, satisfiability,
+disjointness queries, held-out-axiom evaluation, and joint
+verification. The geometry instead provides a differentiable
+approximation from which continuous control signals can be
+computed during neural generation. This separation allows
+GROUND to exploit gradient-based optimization without
+conflating geometric approximation with formal entailment.
+C. IMAGE-SPECIFIC ENTITY EVIDENCE
+During visual prefill, we extract visual-cell states h(Lr)
+v
+from
+a development-selected layer. For a concept name tokenized
+as (w1, . . . , wmC), its frozen lexical anchor is Wanchor[C] =
+m−1
+C
+P
+j WLM[wj]. Applying this anchor to normalized visual
+states gives scores sv = Wanchor norm(h(Lr)
+v
+). After standard-
+izing sv across concepts, the resulting score zv[C] is calibrated
+as
+qv(C) = σ
+ av(zv[C] −bv)
+
+,
+qv(∅) = 1 −max
+C
+qv(C).
+(5)
+The values in Equation (5) are multi-label evidence scores;
+they need not sum to one. The null score is an abstention
+heuristic rather than an additional class in a normalized cate-
+gorical distribution. A cell is retained when its maximum con-
+cept score exceeds both τe and its null score. Four-connected
+cells with the same highest-scoring concept form an entity
+candidate. Component-size filtering and the entity limit are
+fixed using development data.
+For entity ek, we average its cell evidence and propagate it
+through the available subsumption hierarchy:
+¯q(C | ek) =
+1
+|ek|
+X
+v∈ek
+qv(C),
+q(C | ek) =
+max
+D: Tg|=D⊑C ¯q(D | ek).
+(6)
+The reflexive case includes D = C. Equation (6) produces the
+weighted evidence structure AI = {⟨C(ek), q(C | ek)⟩}k,C.
+These weights are not automatically treated as hard symbolic
+assertions.
+Let St contain completed, positively asserted, entity-
+linked concepts generated before step t. Define vt(D, e) =
+max{q(D | e)1[q(D | e) ≥τdj], 1[D(e) ∈St]}. The conflict
+score is
+conflictt(C, e) =
+max
+D: Disjg(C,D)=1 vt(D, e),
+(7)
+with an empty maximum equal to zero. Equation (7) checks
+incompatible types of the same entity. The maximum avoids
+repeatedly counting the same evidence through several inher-
+ited ancestor labels. For image-level steering confidence, we
+retain ˆe(C) as the maximum of entity evidence and the mean
+of the eight highest visual-cell scores for C. This spatially
+unbound fallback is a confidence signal; it is not used as an
+entity witness in symbolic verification. All visual evidence is
+cached after prefill.
+D. CONCEPT ROUTING AND ONTOLOGICAL STEERING
+Let ht denote a textual residual state at a selected decoder
+layer, with layer indices suppressed for readability. The router
+VOLUME 11, 2023
+5
+
+
+=== PAGE 6 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+adds a low-rank correction to the frozen lexical anchors:
+ot = (Wanchor + AB) norm(ht) + b,
+rt(C) = exp(ot[C]/τr)1[C ∈Kt]
+P
+D∈Kt exp(ot[D]/τr) ,
+pt = σ
+ (st −b∅)/τa
+
+,
+(8)
+where Kt contains the top-k concept logits, A ∈RN×rR,
+B ∈RrR×H, and b ∈RN. The confidence statistic st is
+the maximum logit minus the mean, divided by the standard
+deviation plus ϵ. Equation (8) separates concept selection
+from the probability that ontology intervention is applicable.
+For routing supervision, we use the full softmax rall
+t
+=
+softmax(ot/τr) and define the normalized N +1-class proba-
+bilities as Pt(C) = ptrall
+t (C) and Pt(∅) = 1−pt. The sparse
+distribution is used for intervention, while the full distribution
+provides a finite training loss even when the target concept is
+outside the current top-k set.
+a: Projection and active energy.
+The projection is P(ht) = (xt, zt), with xt = LN(WEht)
+and zt = exp
+cs(C1)
+0
+(WHht), where C1 = arg maxC rt(C).
+The selected concept, curvature, active-axiom set, and routing
+weights are held fixed when computing the steering gradient.
+Let U(C) contain the available inclusion and disjointness
+axioms incident to C. For C ⊑D, define eα(x) = Ebox(x, D).
+For C ⊓D ⊑⊥, define eα(x) = [mdj −Ebox(x, D)]+. The
+active energy is
+Et(xt, zt) =
+X
+C∈Kt
+sg(rt(C))
+
+Ebox(xt, C) +
+X
+α∈U(C)
+eα(xt)
+
+
++ λhEcone(zt, C1),
+(9)
+where sg denotes stop-gradient and λh = 0.1. Equation (9)
+directly steers unary concept membership and compatibility.
+Role translations contribute to Stage-I compilation but do not
+create a role-witness term in this steering energy.
+b: Pullback update.
+POES differentiates Equation (9) through the projection:
+gt = JP(ht)⊤∇ξEt(ξ)
+
+ξ=P(ht),
+h′
+t = ht −ηt∥ht∥2
+gt
+∥gt∥2 + ϵ,
+ηt = η0pt
+1 + ˆe(C1)
+2
+,
+η0 = softplus(ωη).
+(10)
+c: Inference-time steering scale.
+The POES mechanism defines the update direction inde-
+pendently of the inference-time step magnitude. The final
+inference scale is selected using development data and is
+reported together with the deployed configuration. When the
+selected scale is zero, Eq. (10) reduces to h′
+t
+= ht and
+the gradient computation is skipped. Consequently, empirical
+claims about the contribution of nonzero POES steering are
+made only from configurations in which the inference scale
+is explicitly nonzero.
+d: Why the pullback matters.
+POES is not a learned residual adapter that predicts an ar-
+bitrary correction to ht. For fixed routing support and active
+axioms, its update direction is
+−∇htEt(P(ht)) = −JP(ht)⊤∇ξEt(ξ)
+
+ξ=P(ht).
+Consequently, the correction is explicitly determined by
+the local geometry of the active ontology energy. Changing
+the relevant ontology constraints changes the energy land-
+scape and can therefore change the direction applied to the
+same decoder representation. The learned projection deter-
+mines how decoder states are expressed in ontology space,
+but it does not independently generate the steering direc-
+tion. This distinction separates POES from unconstrained
+representation-editing modules whose correction direction is
+learned directly from data.
+The stop-gradient convention makes the pullback expres-
+sion in Equation (10) explicit: the update does not differenti-
+ate through changes in routing weights or active axiom selec-
+tion. Its direction nevertheless depends on both the compiled
+ontology and the learned projection.
+POES is applied only to textual states; visual states are
+not directly edited. The visual factor scales the step between
+one-half and one times the router-gated value, so absence of
+visual evidence does not alone disable steering. The corrected
+projection is ˜ξt = P(h′
+t). A finite update is not guaranteed to
+decrease a nonconvex energy; the step scale is selected on
+development data.
+E. ONTOLOGY-GUIDED ATTENTION AND DECODING
+a: Axiom-gated attention.
+We construct a symmetric compatibility target from normal-
+ized box overlap, symbolic disjointness, and hierarchical in-
+compatibility. Box overlap is intersection volume divided by
+the smaller box volume, with a numerical stabilizer. Hierar-
+chical incompatibility uses the smaller of the two directional
+cone violations after curvature transport. Their weighted
+combination defines κ⋆(C, D)
+=
+tanh(ao ov(C, D) −
+ad Disjg(C, D) −ah ang(C, D)).
+A signed low-rank model approximates this target:
+ˆκ(C, D) = tanh
+ ϕ⊤
+C ϕD −ψ⊤
+C ψD + dC + dD + d0
+
+. (11)
+The signatures in Equation (11) are fitted to compatibility
+targets from Tg using sampled concept pairs and squared
+error, then frozen. Symmetric targets match the symmetry of
+the signed factorization.
+For visual key j, let qj(D) be its cached concept evidence.
+The attention modification is
+btj =
+X
+C∈Kt
+X
+D
+rt(C)qj(D)ˆκ(C, D),
+Btj =
+(
+λpt Stdj∈V(btj),
+j ∈V,
+0,
+j /∈V,
+αtj =
+exp(stj + Btj)
+P
+u∈Jt exp(stu + Btu).
+(12)
+6
+VOLUME 11, 2023
+
+
+=== PAGE 7 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Here Std subtracts the mean and divides by the standard de-
+viation plus ϵ, V contains visual positions, and Jt contains all
+causally permitted keys. Equation (12) normalizes over both
+visual and textual keys. The applicability gate pt is applied
+after standardization so that its effect is not canceled. At each
+selected layer, routing precedes the modified attention com-
+putation. When the selected POES inference scale is nonzero,
+the POES update is applied before attention; otherwise the
+textual residual state is left unchanged. Visual queries receive
+neither representation steering nor ontology attention bias.
+b: Entity tracking.
+A fixed lexical trie identifies supported concept spans. At the
+start of a mention, entity candidates are scored by the mean
+attention assigned to their visual cells before the ontology
+bias in the first modified layer. A mention is linked only
+when the best entity exceeds development-selected score and
+separation thresholds. The link is held fixed until the span
+completes.
+Mention boundaries reset the active span, but completed
+assertions remain in St. Repeated mentions linked to the same
+visual entity therefore share an assertion history. Ambiguous
+links remain unresolved and are excluded from symbolic
+certification. Negated, hypothetical, and quoted mentions are
+not admitted as positive assertions.
+c: Consistency-regularized decoding.
+Let lt(w) be the logits after the hidden-state and attention
+interventions, and let ¯πt = softmax(lt). This distribution
+differs from the unmodified backbone distribution π0
+t .
+For a candidate concept C, the unary violation score is
+Vt(C) = P
+α∈U(C)(1 −truthα(˜xt)). Truth values use the
+memberships from Equation (2): conjunction uses multiplica-
+tion, implication is one when its antecedent does not exceed
+its consequent and otherwise their ratio, and disjointness is
+1 −µCµD.
+The candidate penalty and final distribution are
+dt(C, e) = βtVt(C) + γv[τv −q(C | e)]+
++ γO conflictt(C, e),
+πt(w) =
+exp(lt(w) −Ut(w))
+P
+u∈W exp(lt(u) −Ut(u)).
+(13)
+The entropy coefficient is βt = β0 min(1, H(¯πt)/H0). For
+the top-K lexical candidates, let Γt(w) contain concept com-
+pletions compatible with the current prefix and candidate
+token w. We set Ut(w) = minC∈Γt(w) dt(C, et), and use zero
+when Γt(w) is empty. This defines how concept penalties in
+Equation (13) reach vocabulary logits when several concepts
+share a token prefix.
+For an unresolved entity, the visual term uses image-level
+evidence and the entity-conflict term is disabled. A positive
+symbolic assertion is recorded only after a full supported
+concept span has been completed and linked. The penalties
+remain soft; joint verification is handled separately.
+F. RESTRICTED CLAIM REASONING
+The claim branch supports questions that can be mapped
+unambiguously to an existence query ∃e. C(e). Using the
+cached evidence, its score is
+s∃(C) = max
+ek
+[q(C | ek) −λc conflictt(C, ek)] .
+(14)
+The empty-entity case receives score zero. Equation (14)
+combines visual evidence and incompatibility for the same
+candidate witness. It does not combine evidence from one
+entity with the conflict score of another.
+Let Y and N be disjoint affirmative and negative answer-
+token sets. At the answer position, the pre-fusion logits give
+margin mt = log P
+w∈Y elt(w) −log P
+w∈N elt(w). The cali-
+brated binary decision is
+Pbin(yes) = σ (af mt + bf s∃(C) + cf ) .
+(15)
+Equation (15) describes the answer probability conditional
+on choosing between the supported yes/no classes. It is an
+evidence-fusion rule, not a logical entailment probability.
+Claim fusion applies only to prompts mapped unambiguously
+to supported binary existence queries and only at the corre-
+sponding answer position. Caption prompts bypass the binary
+logit update. With the checkpoint, inputs, remaining inference
+settings, and decoding randomness held fixed, enabling or
+disabling this branch therefore leaves the captioning compu-
+tation unchanged.
+To realize the target margin, let ∆t = af mt + bf s∃(C) +
+cf −mt. We add ∆t/2 to affirmative logits and subtract it
+from negative logits. Other vocabulary logits are unchanged.
+At a supported binary answer position, this fusion replaces
+the open-generation output penalty.
+The weighted ABox supplies graded evidence, while sym-
+bolic closure supplies concept relations. Lack of visual evi-
+dence does not establish logical negation under open-world
+semantics. Queries requiring instance-level spatial or other
+role assertions are outside this branch unless those assertions
+are independently grounded; otherwise generation uses the
+general decoding path.
+G. LOCAL CHECKS AND JOINT SYMBOLIC VERIFICATION
+For a completed, entity-linked assertion a = C(e), let ˜xa
+be its stored corrected projection. Define Dg(C) = {D :
+Disjg(C, D) = 1}. Its local geometric check is
+L(a) = 1 ⇐⇒
+satTg(C) = 1,
+min
+i
+(oC,i −|˜xa,i −cC,i|) ≥m,
+˜xa ∈B(D)
+∀D ∈ancg(C),
+˜xa /∈B(E)
+∀E ∈Dg(C).
+(16)
+Equation (16) verifies the specified memberships and exclu-
+sions for one projected assertion, with declared numerical
+tolerances. Failure is inconclusive: it does not establish that
+the assertion is semantically false.
+Separate local checks cannot establish joint consistency
+because different assertions about the same entity may have
+VOLUME 11, 2023
+7
+
+
+=== PAGE 8 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+different projected states. Let SY contain all supported pos-
+itive assertions extracted from response Y. Define cY = 1
+only when this set is nonempty and all eligible assertions have
+resolved entity links. We therefore require
+J(Y) = cY 1[Tg ∪SY is satisfiable]
+Y
+a∈SY
+L(a).
+(17)
+The symbolic satisfiability test in Equation (17) detects con-
+tradictions among accumulated assertions, including incom-
+patible types assigned to the same entity.
+a: Verification rates and coverage.
+For each response Y, let AY contain extracted positive as-
+sertions in the supported fragment before unresolved entity
+links are filtered out, and let RY ⊆AY contain assertions
+with resolved entity links. Counts use the same assertion units
+as the local verification procedure. For an evaluation set D,
+define
+N = |D|,
+Next =
+X
+Y
+1[|AY| > 0],
+A =
+X
+Y
+|AY|,
+R =
+X
+Y
+|RY|,
+Nelig =
+X
+Y
+cY,
+Njoint =
+X
+Y
+J(Y),
+Nlocal =
+X
+Y
+X
+a∈RY
+L(a).
+Here, cY is the nonempty, fully entity-linked response indica-
+tor used in Equation (17). We report
+Cext = 100Next/N,
+Clink = 100R/A,
+Celig = 100Nelig/N,
+Plocal = 100Nlocal/R,
+Pjoint|elig = 100Njoint/Nelig,
+Pjoint,all = 100Njoint/N.
+Rates with zero denominators are reported as not applicable.
+Empty or incompletely linked responses cannot contribute to
+Njoint. The extraction rate measures the fraction of responses
+yielding supported assertions, not extraction recall against
+human annotations. These diagnostics concern the extracted
+assertion set relative to the available ontology; they do not
+certify visual truth or whole-response factual correctness.
+b: Scope of verification.
+The checks in Eqs. (16) and (17) certify only the explicitly ex-
+tracted, entity-linked assertions relative to the available T-Box
+and the stated geometric tolerances. They do not establish that
+the underlying perception is correct, that unextracted natural-
+language claims are valid, or that the complete response is
+factually true.
+H. TRAINING, CALIBRATION, AND COMPUTATIONAL COST
+Stage I learns the geometry using Equation (4) and fits
+the compatibility signatures in Equation (11). Both are
+frozen during Stage II, together with the visual encoder
+and language model. The Stage-II parameters are Θ
+=
+{A, B, b, b∅, WE, WH, LN, ωη}. No LoRA adapter is in-
+cluded in the full configuration. Training minimizes
+LII = Ltask + ρLroute + µLmember,
+Lmember =
+1
+|Mment|
+X
+t∈Mment
+h
+m0 −min
+i
+(oCt,i −|˜xt,i −cCt,i|)
+i
++ .
+(18)
+Here Ltask is teacher-forced autoregressive cross entropy,
+Lroute is cross entropy over the normalized N + 1 routing
+classes, and Mment contains supervised positive concept
+mentions. The membership term in Equation (18) encourages
+corrected states to lie inside their target boxes. A geometry
+loss is omitted from Stage II because its parameters are
+frozen.
+Training differentiates through the POES update with re-
+spect to the projection and step-size parameters, including the
+required mixed derivatives of the energy gradient. Discrete
+routing support, entity assignments, and lexical matches are
+held fixed within each forward computation. Detaching the
+steering gradient constitutes a different training approxima-
+tion and must be reported explicitly.
+a: Calibration and data isolation.
+Layer selection, evidence calibration, entity-linking thresh-
+olds, routing sparsity, intervention strengths, and claim-
+fusion coefficients are selected using development data only.
+The selected POES scale and the frequency of nonzero inter-
+ventions are reported. If an evidence model is trained on the
+calibration pool, fusion coefficients are fitted to predictions
+obtained from image-disjoint cross-fitting. Training, develop-
+ment, and evaluation partitions are checked for shared images
+as well as shared questions.
+b: Computational cost.
+Let N be the concept count, H the hidden dimension, Tv
+the visual-token count, k the routed concept count, ¯a the
+mean active-axiom count, and r the compatibility rank. Dense
+lexical routing costs O(NH) per evaluated state, while projec-
+tion costs O(H(dE + dH)). The local Euclidean energy costs
+O(k¯adE), with additional hyperbolic and gradient computa-
+tion. The visual lexical lens costs O(TvNH) during prefill and
+is cached thereafter.
+The nonlinear pairwise compatibility in Equation (11) does
+not permit the weighted sum to be evaluated exactly through
+a simple rank-r aggregation. Direct attention-bias evaluation
+costs O(TvkNr) without cached pair scores. Truncating each
+visual concept vector to kv entries reduces this to O(Tvkkvr)
+but introduces an additional approximation whose setting
+must be reported. Candidate-decoding cost depends on both
+the number of candidates and their queried constraints, rather
+than on candidate count alone.
+8
+VOLUME 11, 2023
+
+
+=== PAGE 9 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Measured prefill latency, decoding throughput, memory,
+and verification overhead accompany these analytical costs.
+When the selected POES inference scale is zero, Equa-
+tion (10) reduces to h′
+t = ht, and its gradient computation
+is skipped.
+IV. EXPERIMENTAL SETUP
+Our experiments address four questions: RQ1, whether
+GROUND reduces multimodal hallucination; RQ2, whether
+improved grounding preserves general reasoning perfor-
+mance; RQ3, whether it improves consistency with training
+and held-out ontology axioms; and RQ4, how its interven-
+tions and ontology structure contribute to the observed per-
+formance.
+A. BACKBONE AND BASELINES
+GROUND uses Qwen2.5-VL-7B [2] with the vision encoder,
+language model, and output head frozen. Stage II trains only
+the router correction, abstention parameters, manifold projec-
+tion, and POES step-size parameters; the compiled geome-
+try remains fixed. The deployed configuration does not use
+LoRA.
+We compare against LLaVA-1.5-7B [26], LLaVA-NeXT-
+7B [27], Qwen2.5-VL-7B [2], InternVL2.5-8B [3], and
+mPLUG-Owl3-7B [28]. Hallucination-mitigation baselines
+include VCD [13], OPERA [14], and SPIN [29]. Structured-
+knowledge comparisons include MR-MKG [10] and a
+KG/Ontology-RAG implementation. The verifier checks
+completed responses without revising them, providing an
+auditing-only comparison with interventions applied during
+generation. Each results table identifies the evaluated sys-
+tems.
+B. BENCHMARKS AND TASK METRICS
+a: Hallucination.
+We report F1 on the random, popular, and adversarial par-
+titions of POPE [4]. For caption generation, CHAIRs mea-
+sures the fraction of captions containing hallucinated objects,
+while CHAIRi measures the fraction of generated object men-
+tions that are hallucinated; lower values are better [30]. We
+additionally report discriminative F1 on AMBER [31] and
+the response-quality score on MMHal-Bench [5], both with
+higher values indicating better performance. These bench-
+marks cover object-presence queries and open-ended genera-
+tion.
+b: Multimodal reasoning.
+We evaluate knowledge-intensive VQA on A-OKVQA [32]
+and OK-VQA [33], compositional reasoning on GQA [34],
+image-based scientific reasoning on ScienceQA-IMG [35],
+and
+multidisciplinary
+understanding
+on
+MMMU
+[36].
+MuSLR [37] evaluates multimodal symbolic reasoning. We
+use each benchmark’s answer-scoring protocol, including soft
+VQA accuracy where applicable. For MuSLR, we addition-
+ally report accuracy at reasoning depths d ∈{2, . . . , 9} and
+compare GROUND with VCD.
+C. ONTOLOGY-SPECIFIC EVALUATION
+Let V(y; T ′) denote the number of distinct axioms in T ′
+for which the evaluation checker detects a contradiction in
+the entity-linked assertions extracted from response y. For an
+evaluation set D, the Ontology Consistency Rate is
+OCR(T ′) =
+1
+|D|
+X
+(I,X)∈D
+⊮[V(y(I, X); T ′) = 0] .
+(19)
+Equation (19) measures the fraction of responses with no
+detected violation. We report OCRin = OCR(Ttrain) and
+OCRheld = OCR(Theld). The complementary Ontology
+Violation Count is
+OVC(T ′) =
+1
+|D|
+X
+(I,X)∈D
+V(y(I, X); T ′) .
+(20)
+Equation (20) measures the average number of violated ax-
+ioms per response; lower values are better. The count V(y; T ′)
+covers all three axiom types (subsumption, disjointness, and
+existential restrictions). We additionally report a disjointness-
+only diagnostic: C⊥is the percentage of eligible responses
+with no violated disjointness axiom. On a common evaluation
+set, OCRin ≤C⊥, since a response free of all violations is in
+particular free of disjointness violations.
+These metrics assess empirical consistency over extracted
+assertions, not formal certification or visual correctness. Re-
+sponses without applicable assertions can produce no de-
+tected violations, so high OCR must be interpreted in light
+of assertion and axiom coverage. Likewise, held-out axioms
+already entailed by the training ontology do not establish
+generalization to logically unseen constraints. For geometry
+experiments, we report geometric fidelity: the fraction of
+training axioms satisfying the type-specific geometric checks
+in Section III-B. This measures the quality of the geometric
+approximation rather than equivalence to the symbolic ontol-
+ogy.
+D. TRAINING DATA AND ISOLATION
+Stage I uses only Ttrain, with 20% of ontology axioms with-
+held as structural units before either training stage. Following
+Section III-B, held-out evaluation constructs geometry and
+inference-time ontology caches from Ttrain; held-out axioms
+are reserved for evaluation.
+Stage II uses training partitions of A-OKVQA, ScienceQA-
+IMG, GQA, OK-VQA, and MuSLR. Training and evaluation
+examples are disjoint, and evaluation images and questions
+are excluded from optimization, calibration, and hyperparam-
+eter selection. Development data are used for all post-training
+calibration and inference settings.
+E. IMPLEMENTATION DETAILS
+a: Ontology compilation.
+The ontology contains 30,000 concepts and uses a co-
+occurrence threshold θdj = 0.02 for disjointness candidates.
+The product geometry has dE = dH = 128 and 32 curvature
+subtrees, with box temperature τ = 0.1 and volume floor
+VOLUME 11, 2023
+9
+
+
+=== PAGE 10 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Vmin = 10−6. Subsumption, disjointness, role, cone, and
+negative-sampling losses receive weights (1, 1, 0.5, 0.5, 0.2),
+respectively. Stage I runs for 100,000 steps with batches of
+4096 axioms, using learning rates 10−2 for Euclidean param-
+eters and 5×10−3 for hyperbolic parameters. The first 60% of
+training optimizes subsumption, disjointness, and negative-
+sampling terms; role and cone losses are then introduced.
+The full configuration requires fidelity of at least 0.95 before
+Stage II.
+b: Ontology-validation implementation.
+Ontology construction uses [WordNet release], [Visual
+Genome release and subset], and [ConceptNet release].
+Cross-source mappings retain the original identifiers, the se-
+lected concept senses, and the relation normalization rules.
+Semantic validation is performed by [actual validator roles
+and relevant qualifications]. The review protocol comprises
+[actual number of independent reviews per candidate, deci-
+sion criteria, and review coverage]. Disagreements are re-
+solved by [actual adjudication procedure]. Any automated
+or language-model-assisted screening uses [system and ver-
+sion]; its role in the final admission decision is [actual role].
+Consistency and named-concept satisfiability are checked
+using [reasoner name and version], configured with [relevant
+settings and timeout policy]. The reasoner supports all axiom
+forms used in the admitted ontology. Unresolved checks are
+excluded from successful validation counts.
+Table 1 reports the final decisions for deduplicated can-
+didates by axiom type. The accepted ontology is identified
+by [version identifier or content hash]. The supplementary
+manifest records candidate provenance, semantic decisions,
+adjudication outcomes, and coherence-check results.
+c: Grounding modules.
+Ontology interventions operate in the last eight decoder lay-
+ers. The router uses rank rR = 64, top-k = 8, and abstention
+temperature τa = 0.5. AGCA uses rank 64 and bias strength
+λ = 0.5. CRD uses β0 = 4, with H0 set to the median
+development-set entropy. The image-specific ABox retains
+connected components with at least two visual cells and at
+most 24 entities per image. Disjointness evidence below 0.2
+is ignored, and image-level support also uses the mean of the
+top eight visual-cell scores.
+d: Multimodal training.
+Stage II uses the objective in Eq. (18), with ρ = 0.5, µ = 3.0,
+and membership margin m0 = 0.10. Training lasts one epoch
+with effective batch size 16, learning rate 2×10−5, cosine de-
+cay, and 3% warm-up. The backbone runs in bfloat16, while
+geometry and energy calculations use fp32. The backbone
+and compiled geometry remain frozen throughout Stage II.
+F. CALIBRATION AND HYPERPARAMETER SELECTION
+All calibration and model selection use development data.
+We examine AGCA strengths λ ∈{0, 0.25, 0.5, 1, 2}, router
+sparsities k ∈{1, 4, 8, 16, 32}, and CRD strengths β0 ∈
+{1, 2, 4, 8}. GQA development accuracy guides the attention
+and routing settings; CRD is assessed using ontology con-
+sistency, violation count, and hallucination performance. The
+deployed operating point is (λ, k, β0) = (0.5, 8, 4). Visual-
+evidence calibration, entity thresholds, POES scaling, and
+span-level penalties are likewise fixed before test evaluation.
+G. ABLATIONS AND ONTOLOGY ROBUSTNESS
+a: Components and semantic alignment.
+We distinguish fixed-checkpoint inference interventions from
+variants that modify training or shared parameters. The
+AGCA inference intervention sets the attention-bias strength
+in Equation (12) to zero while retaining the checkpoint, eval-
+uation examples, and remaining inference settings. Compar-
+isons involving different trained parameters are treated sepa-
+rately from inference-only interventions. On caption prompts,
+the branch is inactive, and paired generation confirms identi-
+cal outputs.
+b: Geometry.
+We compare the full product geometry with box-only,
+cone-only, single-space/no-cone, and fixed-curvature vari-
+ants. Each variant is evaluated using downstream perfor-
+mance and geometric fidelity. Variants below the full-model
+fidelity threshold are diagnostic ablations, rather than config-
+urations satisfying the deployment criterion.
+c: Coverage and corruption.
+Coverage experiments retain 25%, 50%, 75%, or 100% of the
+T-Box. Corruption experiments perturb 10% or 20% of ontol-
+ogy structure. We report fidelity, hallucination performance,
+and reasoning accuracy to distinguish sensitivity to missing
+knowledge from sensitivity to incorrect constraints.
+H. REPEATED RUNS AND PERFORMANCE DIFFERENCES
+Main hallucination and reasoning results are reported as mean
+± sample standard deviation over five seeds. For each abla-
+tion and development setting, n denotes the number of com-
+pleted runs contributing to the reported result. Results with
+n ≥2 are summarized by their mean and sample standard
+deviation; results with n = 1 are reported as single values
+without a standard deviation. Single-run results are treated as
+descriptive diagnostics.
+For comparisons with the frozen Qwen2.5-VL-7B back-
+bone, we report the difference between the five-seed mean
+scores, ∆
+=
+MGROUND −Mbackbone. Differences for
+percentage-valued metrics are expressed in percentage points.
+Standard deviations describe variation across seeds and are
+not interpreted as confidence intervals for the paired perfor-
+mance difference.
+I. REPRODUCIBILITY PROTOCOL
+All test-set evaluations use inference settings fixed on devel-
+opment data. For each benchmark, we record the exact dataset
+split, number of evaluated examples, decoding prompt, maxi-
+10
+VOLUME 11, 2023
+
+
+=== PAGE 11 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Axiom type
+Proposed
+Accepted
+Rejected:
+semantic
+Rejected:
+coherence
+Unresolved
+Subsumption: C ⊑D
+NR
+NR
+NR
+NR
+NR
+Disjointness: C ⊓D ⊑⊥
+NR
+NR
+NR
+NR
+NR
+Existential: C ⊑∃r.D
+NR
+NR
+NR
+NR
+NR
+Total
+NR
+NR
+NR
+NR
+NR
+TABLE 1. Ontology-candidate validation before the training/held-out partition. Counts refer to unique, deduplicated candidate axioms and mutually
+exclusive final decisions. Semantic rejection denotes failure of the meaning, scope, or evidential acceptance criteria. Coherence rejection denotes
+exclusion during conflict resolution after semantic acceptance. Unresolved candidates are not admitted to the hard T-Box. For each row, proposed equals
+accepted plus semantic rejections, coherence rejections, and unresolved candidates. NR denotes a count awaiting verification.
+mum generation length, and benchmark-specific scoring pro-
+cedure. Five-seed results use the same evaluation examples
+across runs, with the reported value denoting the arithmetic
+mean and sample standard deviation.
+For ablations, we distinguish inference-only interventions
+from variants that require retraining. Run counts are provided
+per configuration and, when they differ across benchmarks,
+per metric. We distinguish variation from independent train-
+ing seeds from repeated decoding with a fixed checkpoint.
+Repeated scoring of the same predictions does not constitute
+an additional experimental run. Ontology-degradation exper-
+iments rebuild all generation-time closures and compatibility
+caches from the modified T-Box before evaluation.
+All
+calibration,
+hyperparameter
+selection,
+entity-link
+thresholds, routing sparsity, and intervention strengths are
+fixed on development data before test evaluation. No eval-
+uation example or held-out ontology axiom is used to fit the
+geometry, grounding modules, or calibration parameters.
+V. RESULTS
+We evaluate hallucination, multimodal reasoning, ontology
+consistency, and sensitivity to the components and ontology
+structure of GROUND. Main results are means and sample
+standard deviations over five seeds; diagnostic experiments
+state their available run counts. Bold denotes the best avail-
+able reported mean, including ties at the displayed precision,
+and does not indicate statistical significance.
+A. HALLUCINATION REDUCTION
+Table 2 summarizes hallucination performance across seven
+metrics. GROUND achieves the best reported mean on every
+metric in this comparison. On POPE, it obtains 91.1 ± 1.5,
+89.5 ± 1.3, and 88.3 ± 2.2 F1 on the random, popular, and
+adversarial partitions, respectively. These scores exceed the
+strongest reported non-GROUND mean on each partition by
+3.2, 2.6, and 1.2 percentage points, respectively.
+For open-ended captioning, GROUND reduces CHAIRs
+from the strongest displayed comparator value of 25.6 to 24.4
+and CHAIRi from 13.3 to 12.9. It also reaches 88.3 ± 0.5
+AMBER F1 and 4.1 ± 0.1 on MMHal-Bench. The con-
+sistency of the mean improvements across object probing,
+caption generation, and response-quality evaluation provides
+the strongest empirical evidence that the proposed ontology-
+grounded generation pipeline reduces multimodal hallucina-
+tion.
+B. GENERAL MULTIMODAL REASONING
+Table 3 evaluates whether improved grounding is obtained
+at the expense of general multimodal reasoning. GROUND
+achieves the highest reported mean in the comparison on
+all six benchmarks. Relative to the strongest displayed non-
+GROUND result, the gains are +1.8 points on A-OKVQA,
++2.1 on OK-VQA, +0.4 on GQA, +1.5 on ScienceQA-IMG,
++0.3 on MMMU, and +0.3 on MuSLR.
+The gains are substantially smaller than the improvements
+observed on the primary hallucination benchmarks, partic-
+ularly for MMMU and MuSLR. Accordingly, we interpret
+these results primarily as evidence that the hallucination re-
+duction does not require a broad degradation in reasoning
+performance, rather than as evidence of uniformly large rea-
+soning gains.
+C. EVALUATION ACROSS DOMAINS
+Table 4 examines transfer beyond the general-domain eval-
+uation by introducing a medical T-Box for VQA-RAD and
+SLAKE. GROUND improves the reported mean by 0.8 per-
+centage points on VQA-RAD and 1.5 points on SLAKE. The
+accompanying ScienceQA result provides a general-domain
+reference under the same evaluation block.
+These results indicate that the ontology interface can be in-
+stantiated with domain-specific semantic structure. Because
+the gains are modest, this experiment is interpreted as pre-
+liminary cross-domain evidence rather than a claim of broad
+domain generalization.
+D. ONTOLOGY CONSISTENCY
+Table 5 reports ontology consistency under the updated eval-
+uation protocol together with the retained legacy checker. Un-
+der the updated protocol, GROUND obtains 68.4±1.8 OCR-
+in and 0.4 ± 0.0 OVC. The strongest non-GROUND OCR-
+in mean is 66.0 ± 1.2 from OPERA, while the lowest non-
+GROUND OVC is 0.7±0.0 from KG/Ontology-RAG. Thus,
+GROUND improves both the response-level consistency rate
+and the mean violation count under the updated checker.
+The legacy block yields a different ordering: GROUND
+records 43.7 ± 1.9 OCR-in and 1.1 ± 0.0 OVC, whereas
+VOLUME 11, 2023
+11
+
+
+=== PAGE 12 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Method
+POPE-R↑
+POPE-P↑
+POPE-A↑
+CHAIRs ↓
+CHAIRi ↓
+AMBER↑
+MMHal↑
+LLaVA-1.5-7B
+85.7±2.6
+85.0±1.1
+81.9±4.2
+49.1±1.3
+25.3±0.6
+76.3±1.0
+2.5±0.0
+LLaVA-NeXT-7B
+86.2±1.9
+86.9±1.0
+86.9±1.9
+30.8±1.0
+16.0±0.9
+73.8±0.7
+3.4±0.0
+Qwen2.5-VL-7B
+87.0±1.4
+85.8±1.5
+86.3±2.8
+33.4±2.1
+16.8±0.7
+87.4±0.5
+3.8±0.0
+InternVL2.5-8B
+87.6±1.3
+86.1±0.7
+86.9±2.0
+31.1±2.9
+15.4±0.5
+82.8±0.8
+3.5±0.0
+mPLUG-Owl3-7B
+86.9±1.9
+86.6±1.2
+86.8±3.2
+34.1±1.3
+16.9±0.6
+87.0±0.4
+1.6±0.0
+VCD
+87.9±2.3
+86.7±3.0
+87.1±2.7
+37.6±2.1
+18.5±0.7
+87.3±0.4
+3.8±0.1
+OPERA
+87.7±1.4
+86.0±1.7
+86.9±2.4
+25.6±1.6
+13.3±1.0
+85.2±0.8
+3.2±0.0
+SPIN
+69.7±1.9
+67.6±2.5
+65.9±5.3
+51.0±0.4
+47.7±23.8
+50.7±1.1
+1.5±0.0
+MR-MKG
+87.6±0.8
+86.1±1.3
+86.8±2.5
+33.0±2.0
+16.5±1.0
+87.9±0.3
+2.8±0.5
+KG/Ontology-RAG
+87.2±2.0
+85.4±1.3
+85.6±1.3
+29.3±2.3
+14.9±1.1
+84.2±0.5
+3.9±0.0
+ASD/AOD
+85.2±2.0
+83.9±1.9
+85.3±3.3
+33.8±1.7
+16.9±1.0
+87.2±0.6
+3.5±0.1
+GROUND
+91.1±1.5 89.5±1.3 88.3±2.2 24.4±2.8 12.9±1.0 88.3±0.5 4.1±0.1
+TABLE 2. Hallucination results over five seeds. POPE columns report F1; AMBER reports discriminative F1. Lower CHAIR is better; other metrics are
+maximized.
+Method
+A-OKVQA
+OK-VQA
+GQA
+ScienceQA-IMG
+MMMU
+MuSLR
+LLaVA-1.5-7B
+79.8±0.5
+64.1±0.8
+59.0±0.9
+65.7±1.1
+36.1±0.0
+58.4±0.3
+LLaVA-NeXT-7B
+82.8±0.3
+68.0±0.6
+61.0±0.9
+72.0±1.0
+37.9±0.0
+58.1±0.4
+Qwen2.5-VL-7B
+86.5±0.3
+69.5±2.7
+60.2±1.4
+87.1±1.4
+52.7±0.0
+58.6±0.4
+VCD
+86.6±0.4
+64.7±2.6
+58.4±0.8
+86.6±1.2
+49.8±1.7
+53.9±3.0
+OPERA
+83.6±0.5
+61.5±2.3
+59.7±1.5
+84.3±1.7
+49.9±0.0
+55.5±0.5
+SPIN
+81.1±0.1
+59.4±1.7
+32.0±2.0
+77.8±0.6
+38.7±0.0
+53.0±0.2
+KG/Ontology-RAG
+82.8±0.4
+48.5±1.7
+50.8±1.1
+85.9±1.6
+46.3±0.0
+58.7±0.3
+GROUND
+88.4±0.3
+71.6±2.9
+61.4±0.8
+88.6±1.2
+53.0±0.8
+59.0±1.2
+TABLE 3. Reasoning results over five seeds using benchmark-specific answer scoring; higher is better. ScienceQA denotes the image-containing subset
+Dataset
+T-Box
+Baseline GROUND
+∆
+VQA-RAD Medical
+55.3
+56.1 ± 0.0 +0.8
+SLAKE
+Medical
+53.0
+54.5 ± 0.1 +1.5
+ScienceQA General
+87.1
+88.6 ± 1.2 +1.5
+TABLE 4. Evaluation across domains. Accuracy is reported in percent;
+GROUND values are means ± standard deviations. ´ reported baseline, in
+percentage points.
+OPERA obtains the higher legacy OCR-in mean of 56.2±1.8.
+These two evaluation blocks should not be compared directly
+because they use different checking definitions. We therefore
+treat the updated checker as the primary ontology-consistency
+evaluation and retain the legacy values only for continuity
+with earlier experiments.
+Table 6 separates verification success from extraction and
+entity-linking coverage. Unlike OCR, the joint verification
+rate requires a nonempty, fully linked assertion set and suc-
+cessful local and symbolic checks.
+a: Activated-constraint diagnostics.
+Aggregate OCR can hide differences in how often ontology
+constraints are actually exercised. Table 7 therefore reports el-
+igibility, disjointness-checking opportunities, violations, and
+activation counts. GROUND obtains the highest conditional
+consistency, 95.1%, but its opportunity-normalized disjoint-
+ness violation rate is 1.45%, compared with 1.23% for
+KG/Ontology-RAG. The two metrics therefore capture dif-
+ferent behavior: GROUND has fewer generations with a de-
+tected conflict among eligible outputs, but not the lowest vio-
+lation rate per checking opportunity. Subsumption activation
+remains sparse, so the strongest conclusions concern entity-
+level disjointness rather than taxonomic consistency.
+E. EFFECT ON THE DEPLOYED BACKBONE
+Because GROUND is instantiated on Qwen2.5-VL-7B, the
+frozen backbone provides a direct within-backbone reference.
+GROUND improves POPE-adversarial F1 from 86.3 to 88.3,
+GQA accuracy from 60.2 to 61.4, and MMMU accuracy from
+52.7 to 53.0 in the main comparisons.
+F. COMPONENT AND SEMANTIC CONTROLS
+Table 8 examines ontology-guided attention, consistency-
+regularized decoding, ontology and geometry controls, and
+generic adaptation. Claim fusion is restricted to supported
+binary existence questions and does not modify the captioning
+path. Caption-level effects therefore concern interventions in
+the general generation pipeline.
+The semantic controls show lower hallucination perfor-
+mance when ontology structure or alignment is altered. Shuf-
+fling ontology–concept alignment reduces POPE-adversarial
+F1 to 86.1 and increases CHAIRs to 33.3, while random
+geometry and removal of T-Box reasoning also worsen the
+12
+VOLUME 11, 2023
+
+
+=== PAGE 13 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Method
+OCR-in ↑
+OVC ↓
+OCR-in ↑
+OVC ↓
+Ontology Consistency
+Legacy
+Qwen2.5-VL-7B
+44.2±1.3
+0.9±0.0
+30.9±1.7
+1.6±0.1
+VCD
+36.4±3.0
+1.2±0.1
+29.7±3.6
+1.5±0.1
+OPERA
+66.0±1.2
+0.9±0.0
+56.2±1.8
+1.2±0.1
+SPIN
+57.0±2.8
+0.7±0.1
+47.2±1.6
+1.3±0.1
+MR-MKG
+47.0±3.8
+0.8±0.1
+35.0±2.6
+1.3±0.1
+KG/Ontology-RAG
+49.8±1.1
+0.7±0.0
+35.5±1.9
+1.4±0.1
+ASD/AOD
+45.4±2.6
+0.9±0.1
+31.4±1.9
+1.6±0.1
+VTI
+36.2±1.4
+1.1±0.0
+24.6±2.1
+1.8±0.1
+GROUND
+68.4±1.8
+0.4±0.0
+43.7±1.9
+1.1±0.0
+TABLE 5. Ontology consistency on (N = responses per run, five seeds). OCR-in is the percentage of responses with no violated training axiom of any type;
+OVC is the mean number of violated axioms per response.
+Diagnostic
+Rate (%)
+Nonempty extraction, Cext
+NR
+Assertion linking, Clink
+NR
+Response eligibility, Celig
+NR
+Local pass, Plocal
+NR
+Eligible joint pass, Pjoint|elig
+NR
+All-response joint pass, Pjoint,all
+NR
+TABLE 6. Verification and coverage diagnostics. Rates are computed
+separately for each evaluated run; repeated-run results are summarized
+by mean and sample standard deviation. Per-run numerators,
+denominators, evaluation splits, and run counts accompany the results.
+Zero-denominator rates are reported as not applicable.
+reported hallucination scores. These descriptive comparisons
+are consistent with a contribution from meaningful ontology
+structure, although they do not establish that every component
+is individually necessary.
+The LoRA-only control obtains lower POPE-adversarial
+F1 and higher CHAIRs than GROUND. Under the reported
+settings, generic adaptation therefore does not reproduce the
+hallucination performance of the ontology-grounded config-
+uration.
+Nonzero POES steering does not improve the deployed
+configuration in the current experiment. It yields 87.0 POPE-
+adversarial F1 and 34.3 CHAIRs, compared with 88.3 and
+24.4, respectively, for deployed GROUND. We therefore treat
+POES as a mechanistically defined representation-control
+intervention and do not attribute the deployed performance
+gains to nonzero inference-time steering.
+The oracle-ABox configuration obtains 87.7 POPE-
+adversarial F1 and 31.1 CHAIRs, compared with 88.3 and
+24.4 for deployed GROUND. This oracle condition does not
+improve on the deployed configuration, and the comparison
+alone does not establish perception errors as the dominant
+source of the remaining performance gap.
+1) Concept Router Diagnostics
+Figure 2 evaluates the router directly rather than inferring
+its quality from downstream performance. Across 20,074
+concept-mention tokens from 500 development captions,
+exact-concept accuracy is 50.8% at Top-1, 76.8% at Top-
+5, and 81.2% at the deployed Top-8 setting. The increase
+with routing depth supports sparse multi-concept routing,
+while the category-level variation shows that routing is not
+sufficiently accurate to be treated as symbolic supervision
+without abstention.
+2) Mechanistic Effect of Consistency-Regularized Decoding
+To
+examine
+whether
+consistency-regularized
+decoding
+changes lexical commitment in the intended direction, we
+record candidate probabilities immediately before and after
+the S-CRD penalty on development captions.
+Figure 3 shows a systematic downward shift for contested
+tokens. Across the COCO-checkable contested events, the
+mean probability reduction is 0.201 and the median reduction
+is 0.106.
+This analysis demonstrates that S-CRD changes the gener-
+ation distribution. It should not, however, be interpreted as
+evidence that every suppressed token is erroneous because
+COCO annotations are not exhaustive and some probability
+reductions also occur for visually supported objects.
+a: Sensitivity to concept routing.
+Table 9 shows that downstream differences vary by metric.
+Relative to learned routing, oracle and random routing re-
+duce POPE-adversarial F1 by 1.4 and 1.2 percentage points,
+respectively, and GQA accuracy by 1.6 and 1.7 points. The
+corresponding CHAIRs values increase from 24.4 to 32.7 and
+32.5, representing deteriorations of 8.3 and 8.1 points. Thus,
+the captioning results exhibit larger absolute changes than the
+reported POPE and GQA scores.
+These comparisons characterize the behavior of the com-
+plete generation pipeline under different routing condi-
+tions. The oracle condition also underperforms learned rout-
+ing, leaving the relationship between concept-retrieval accu-
+racy and downstream generation quality unresolved. Conse-
+quently, these descriptive results do not establish that routing
+accuracy alone determines the observed performance differ-
+ences.
+VOLUME 11, 2023
+13
+
+
+=== PAGE 14 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Method
+Elig. (%)
+Opp.
+V⊥
+R⊥(%)↓
+Disj⊥(%)↑
+A⊥
+A⊑
+Qwen2.5-VL-7B
+100.0
+2982.2
+42.0
+1.74
+92.6
+4.8
+0.4
+VCD
+100.0
+3297.2
+41.4
+1.26
+92.2
+5.6
+0.6
+OPERA
+97.7
+1662.8
+28.4
+1.71
+94.8
+4.8
+0.2
+SPIN
+99.4
+2167.6
+30.0
+1.38
+94.4
+3.8
+0.2
+MR-MKG
+100.0
+2654.8
+37.0
+1.39
+93.4
+5.4
+0.2
+KG/Ontology-RAG
+100.0
+2488.0
+30.6
+1.23
+94.4
+4.6
+0.4
+GROUND
+100.0
+1858.2
+27.0
+1.45
+95.1
+6.4
+0.2
+TABLE 7. Activated-constraint diagnostics. Elig.: generation-level eligibility; Opp.: disjointness checking opportunities; V⊥: disjointness violations; R⊥:
+violations per opportunity; C⊥: consistency among eligible generations; A⊥and A⊑: disjointness and subsumption activation counts. Rates are calculated
+as 100V⊥/Opp. from the displayed mean counts. Bold identifies the best displayed rate or conditional consistency, without implying statistical
+significance. Computed on the same responses as Table ??; only disjointness axioms are considered here.
+Configuration
+n POPE acc POPE-adv F1 AMBER F1 CHAIRs ↓
+GQA
+MMMU
+GROUND
+5 89.1 ± 0.6
+88.3 ± 2.2
+88.3 ± 0.5
+24.4 ± 2.8 61.4 ± 0.8 53.0 ± 0.8
+POES steering on
+89.1 ± 0.7
+87.0 ± 2.3
+87.7 ± 0.4
+34.3 ± 2.0 60.0 ± 1.2 51.6 ± 0.7
+AGCA off
+88.1 ± 0.7
+86.0 ± 2.7
+87.3 ± 0.7
+31.3 ± 0.6 59.7 ± 1.6 52.8 ± 0.1
+w/o S-CRD
+= full
+= full
+= full
+33.9 ± 0.4
+= full
+= full
+shuffled ontology
+87.5 ± 1.1
+86.1 ± 3.3
+87.2 ± 0.8
+33.3 ± 2.3 60.2 ± 1.2 52.7 ± 0.2
+random geometry
+88.8 ± 0.6
+87.1 ± 2.3
+87.7 ± 0.5
+32.4 ± 2.6 60.1 ± 1.1 52.9 ± 0.3
+no T-Box reasoning
+89.2 ± 0.6
+87.0 ± 2.1
+87.4 ± 0.6
+33.3 ± 0.8 60.1 ± 1.1 52.6 ± 0.3
+LoRA-only
+87.9 ± 0.8
+84.4 ± 2.6
+85.8 ± 0.9
+34.7 ± 1.1 59.8 ± 1.1 52.4 ± 0.4
+generic write-back correction
+88.4 ± 1.2
+87.1 ± 3.5
+87.2 ± 0.9
+33.8 ± 3.7 60.8 ± 1.2 52.5 ± 0.3
+oracle ABox
+89.0 ± 0.9
+87.7 ± 2.6
+n/a
+31.1 ± 2.1
+n/a
+n/a
+TABLE 8. Component ablations and control configurations. n denotes completed runs contributing to the reported metrics. Repeated-run results are mean
+± standard deviation. ‘‘= full’’ repeats the corresponding GROUND result; n/a indicates an unavailable result. NR marks a run count awaiting verification.
+Router
+n
+POPE-A F1
+GQA
+CHAIRs ↓
+learned, deployed 88.3 ± 2.2
+61.4 ± 0.8
+24.4 ± 2.8
+oracle concepts
+86.9 ± 2.9
+59.8 ± 1.8 32.7 ± 2.9
+random concepts
+87.1 ± 2.7
+59.7 ± 1.7 32.5 ± 1.3
+TABLE 9. Routing comparisons. POPE-A denotes the adversarial partition.
+n counts completed runs, and repeated-run results are mean ± standard
+deviation. The deployed learned-router row reproduces the main results.
+Differences are descriptive and do not imply statistical significance. NR
+marks a run count awaiting verification.
+G. CONTRIBUTION OF THE PRODUCT GEOMETRY
+Table 10 evaluates geometric fidelity together with the de-
+ployment gate. The full product geometry reaches fidelity
+0.957 and passes the 0.95 deployment threshold. In contrast,
+the box-only and cone-only variants reach 0.784 and 0.310,
+respectively, and are therefore not deployed for downstream
+evaluation. The earlier product-form disjointness variant also
+fails the gate.
+Among the gate-passing alternatives, the single-space
+and fixed-curvature variants obtain lower single-run POPE-
+adversarial scores than the full seed-0 configuration. These
+alternatives remain single-run diagnostics, whereas the full
+configuration also has a five-seed downstream estimate. The
+comparisons describe performance under the tested config-
+urations and do not establish a statistically resolved down-
+stream advantage for every component of the product geom-
+etry.
+We distinguish the number of Stage-I geometry fits, ngeo,
+from the number of downstream evaluation runs, neval. Mul-
+tiple downstream runs may share a compiled geometry, so
+their count does not determine the number of geometry fits.
+Variants rejected by the deployment gate have no downstream
+evaluations.
+Table 11 decomposes geometric fidelity by axiom type
+and reports the corresponding checked and satisfied axiom
+counts.
+H. ONTOLOGY COVERAGE AND CORRUPTION
+Figure 4 examines sensitivity to incomplete and corrupted
+ontology structure. Retaining 25%, 50%, and 75% of the T-
+Box yields POPE-adversarial F1 scores of 82.9, 81.4, and
+85.1, respectively, compared with 88.3 for the full T-Box.
+GQA similarly falls to 57.9, 56.6, and 58.0, compared with
+the full-T-Box reference of 61.4. Corrupting 10% or 20% of
+ontology structure also lowers both metrics.
+The fidelity plot explains why fidelity against a reduced
+T-Box should not be interpreted as fidelity to the complete
+ontology. A smaller constraint set can be represented accu-
+rately relative to itself even while its agreement with the clean
+deployed T-Box deteriorates. Taken together, the downstream
+and reference-fidelity trends indicate that both ontology cov-
+erage and semantic correctness matter to the resulting behav-
+ior.
+14
+VOLUME 11, 2023
+
+
+=== PAGE 15 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+person
+animal
+vehicle
+food
+furniture
+clothing
+container
+plant
+structure
+device
+body part
+other
+category of the top-1 routed concept
+person (n=2333)
+animal (n=680)
+vehicle (n=321)
+food (n=787)
+furniture (n=403)
+clothing (n=971)
+container (n=360)
+plant (n=358)
+structure (n=1286)
+device (n=1573)
+body part (n=228)
+other (n=10774)
+category of the mentioned concept
+71
+21
+36
+47
+12
+36
+51
+9
+18
+67
+11
+29
+3
+37
+2
+26
+24
+49
+2
+21
+24
+53
+17
+23
+57
+15
+13
+61
+22
+16
+3
+34
+41
+6
+2
+4
+59
+23
+13
+80
+Router confusion at q−1 (row %)
+0
+20
+40
+60
+80
+100
+exact-concept routing accuracy (%)
+person
+animal
+vehicle
+food
+furniture
+clothing
+container
+plant
+structure
+device
+body part
+other
+51
+42
+42
+58
+33
+43
+46
+52
+51
+30
+58
+56
+77
+69
+63
+78
+59
+74
+73
+78
+78
+60
+89
+81
+82
+73
+68
+81
+65
+79
+78
+81
+83
+68
+92
+84
+Exact-concept accuracy by category
+top-1
+top-5
+top-8 (deployed k)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+row-normalised share
+Concept router diagnostics (E52 / E37 audit v4; 20,074 mention tokens on 500 DEV captions): top-1 50.8%, top-5 76.8%, top-8 81.2% exact-concept accuracy overall
+FIGURE 2. Concept routing on 500 development captions containing 20,074 concept-mention tokens. Left: category-level confusion of the top-ranked
+ontology concept. Right: exact-concept retrieval accuracy at Top-1, Top-5, and Top-8, with overall accuracies of 50.8%, 76.8%, and 81.2%, respectively.
+Top-8 is the deployed routing setting.
+FIGURE 3. Mechanistic effect of S-CRD on token probabilities.
+I. HYPERPARAMETER SENSITIVITY
+Table 12 contains three independent development sweeps.
+All tested AGCA strengths yield GQA means of 76.1 at the
+displayed precision, including λ = 0; this sweep does not
+establish a GQA benefit from nonzero AGCA bias. Router
+sparsity changes the mean by at most 0.1 points (76.0–76.1
+across k ∈{1, 4, 8, 16, 32}), which is well within the cross-
+run standard deviation; this sweep therefore does not identify
+a preferred sparsity on GQA. For CRD, β0 = 4 gives the
+highest OCRin, whereas β0 = 1 gives the lowest CHAIRs;
+OVC is tied at the displayed precision. The deployed values
+(λ, k, β0) = (0.5, 8, 4) are operating choices rather than
+unique empirical optima. The AGCA sweep in Table 9 uses
+the GQA development split, whereas Table 6 reports the held-
+out evaluation. Both use the same trained checkpoints, with
+AGCA removal implemented by setting to zero. Develop-
+ment accuracy is unchanged at the displayed precision; the
+held-out comparison therefore characterizes a split-specific
+effect rather than a benefit established by the development
+sweep.
+J. FIVE-SEED COMPARISON WITH THE BACKBONE
+Table 13 summarizes the differences between GROUND and
+its frozen Qwen2.5-VL-7B backbone using the five-seed re-
+sults from the main evaluations. GROUND improves POPE-
+adversarial F1 by 2.0 percentage points, GQA accuracy by
+1.2 points, ScienceQA-IMG accuracy by +1.5 points, and
+MMMU accuracy by 0.3 points. These descriptive improve-
+ments quantify the observed performance differences; pos-
+itive mean differences and cross-seed standard deviations
+VOLUME 11, 2023
+15
+
+
+=== PAGE 16 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+Geometric variant
+ngeo neval POPE-adv F1
+GQA
+MuSLR
+OCR-held ↑Fidelity Gate
+full, seed 0
+NR
+1
+85.6
+60.2
+59.0
+100.0
+0.957
+True
+full, 5-seed
+NR
+5
+88.3 ± 2.2
+61.4 ± 0.8 59.0 ± 1.2
+99.1 ± 0.8
+0.957
+True
+box only
+NR
+0
+gate
+gate
+gate
+gate
+0.784
+False
+cone only
+NR
+0
+gate
+gate
+gate
+gate
+0.310
+False
+single space, no cones
+NR
+1
+84.6
+58.0
+57.2
+99.4
+0.957
+True
+fixed curvature
+NR
+1
+84.9
+57.8
+58.2
+99.6
+0.957
+True
+v1 product-form ℓdisj
+NR
+0
+gate
+gate
+gate
+gate
+0.000
+False
+TABLE 10. Geometric variants and deployment gating. ngeo counts completed Stage-I geometry fits, and neval counts downstream evaluation runs.
+Repeated downstream results are mean ± standard deviation; single-run results are shown without a standard deviation. ‘‘gate’’ indicates that
+downstream evaluation was not performed because the fidelity threshold was not met. NR marks a geometry-fit count awaiting verification.
+25
+50
+75
+100
+T-Box coverage (%)
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+Stage-I geometric fidelity
+(a) Stage-I fidelity vs. reference
+vs. own reduced T-Box
+vs. clean deployed T-Box
+25% cov.
+50%
+75%
+10% corr.
+20% corr.
+78
+80
+82
+84
+86
+88
+90
+POPE-adversarial F1
+82.9
+81.4
+85.1
+86.0
+85.8
+(b) POPE-adversarial F1
+Full T-Box = 88.3
+Reduced coverage
+Corrupted T-Box
+25% cov.
+50%
+75%
+10% corr.
+20% corr.
+54
+56
+58
+60
+62
+GQA accuracy
+57.9
+56.6
+58.0
+57.8
+57.8
+(c) GQA accuracy
+Full T-Box = 61.4
+Reduced coverage
+Corrupted T-Box
+Sensitivity to Ontology Coverage and Corruption
+FIGURE 4.
+Sensitivity to ontology coverage and corruption. Left: Stage-I geometric fidelity measured against each reduced ontology and against the
+clean deployed T-Box. Center and right: POPE-adversarial F1 and GQA accuracy under reduced or corrupted ontology structure. The dashed lines indicate
+the corresponding full-T-Box performance. High fidelity against a reduced ontology should not be interpreted as better representation of the complete
+ontology.
+Axiom type
+Checked
+Passed
+Fidelity
+Subsumption
+NR
+NR
+NR
+Disjointness
+NR
+NR
+NR
+Role translation
+NR
+NR
+NR
+Overall
+NR
+NR
+NR
+TABLE 11. Per-type fidelity for the deployed compiled geometry. Fidelity
+is the fraction of checked axioms satisfying the corresponding hard
+geometric predicate. Overall fidelity is weighted by axiom counts. Role
+results evaluate the translation surrogate.
+alone do not establish statistical significance.
+K. REASONING BY SYMBOLIC DEPTH
+Table 14 evaluates MuSLR across reasoning depths d =
+2, . . . , 9. GROUND exceeds VCD at every reported depth,
+with margins ranging from 3.7 to 8.0 percentage points. The
+largest difference occurs at depth 5, where GROUND reaches
+63.1 compared with 55.1 for VCD.
+Accuracy is not monotonic in depth, so these results should
+not be interpreted as a smooth degradation curve. Never-
+theless, the advantage is observed across both shallow and
+deeper subsets, indicating that the reported MuSLR gain is
+not confined to the easiest reasoning depth.
+L. INFERENCE EFFICIENCY AND SCALABILITY
+Figure 5 reports end-to-end inference cost on one NVIDIA
+A6000. Relative to Qwen2.5-VL-7B, the deployed GROUND
+implementation increases decoding latency from 25.1 to 37.9
+ms/token and reduces throughput from 38.2 to 25.2 tokens/s.
+Prefill latency increases from 197.4 to 337.9 ms, while peak
+memory increases from 15.6 to 17.0 GB. These correspond
+to approximately 51% higher decode latency, 34% lower
+throughput, 71% higher prefill latency, and 9% higher peak
+memory.
+The earlier implementation requires 120.5 ms per gener-
+ated token, compared with 37.9 ms for the deployed imple-
+mentation. The deployed implementation therefore reduces
+the measured decoding cost relative to the earlier implemen-
+tation, while retaining the overhead relative to the frozen
+backbone reported above.
+a: Scaling with ontology size.
+b: Scaling with ontology size.
+Figure 6 compares dense pairwise compatibility, sparse gath-
+ering, and the deployed rank-64 compatibility representa-
+tion. The dense compatibility matrix runs out of memory
+at 10,000 concepts, whereas the factorized representation
+remains tractable through 100,000 concepts with low per-call
+latency and modest memory growth. This result supports the
+16
+VOLUME 11, 2023
+
+
+=== PAGE 17 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+AGCA
+Router
+CRD
+λ
+GQA-dev↑
+k
+GQA-dev↑
+β0
+OCRin ↑
+OVC↓
+CHAIRs ↓
+0.00
+76.1±1.2
+1
+76.1±1.1
+1.0
+40.7±0.8
+1.1±0.0
+32.8±2.0
+0.25
+76.1±1.0
+4
+76.1±1.4
+2.0
+41.3±0.6
+1.1±0.0
+33.7±1.8
+0.50∗
+76.1±1.4
+8∗
+76.1±1.4
+4.0∗
+68.4±1.8
+0.4±0.0
+24.4±2.8
+1.00
+76.1±1.3
+16
+76.0±1.4
+8.0
+40.8±0.8
+1.1±0.0
+33.0±2.8
+2.00
+76.1±1.1
+32
+76.1±1.2
+—
+—
+—
+—
+TABLE 12. Independent development sweeps; a row does not denote a joint configuration. Asterisks mark deployed settings.
+0
+50
+100
+150
+Decode latency (ms / token) ↓
+Qwen2.5-VL-7B
+GROUND-X (deployed)
+GROUND-X (pre-4.2.3 path)
+VCD
+OPERA
+SPIN
+Post-hoc verifier
+25.1
+37.9
+120.5
+50.0
+66.1
+28.9
+36.4
+0
+10
+20
+30
+40
+Throughput (tokens / s) ↑
+38.2
+25.2
+8.1
+19.1
+13.3
+33.2
+26.4
+0
+200
+400
+600
+800
+1000
+Prefill (ms) ↓
+197.4
+337.9
+443.1
+465.8
+852.1
+201.1
+194.3
+0
+5
+10
+15
+20
+Peak GPU memory (GB) ↓
+15.6
+17.0
+17.0
+15.8
+16.4
+15.6
+15.6
+Inference cost on one idle A6000 (batch 1, 20 COCO images, 256 new tokens; mean ± sd over 3 repeats)
+FIGURE 5. Measured inference cost on one idle NVIDIA A6000 with batch size one, 20 COCO images, and 256 generated tokens. Results summarize three
+timing repetitions. Lower values are better for latency and memory; higher throughput is better.
+Benchmark
+GROUND
+Backbone
+∆
+POPE-adv F1
+88.3 ± 2.2
+86.3 ± 2.8
++2.0
+GQA
+61.4 ± 0.8
+60.2 ± 1.4
++1.2
+ScienceQA-IMG
+88.6 ± 1.2
+87.1 ± 1.4
++1.5
+MMMU
+53.0 ± 0.8
+52.7 ± 0.0
++0.3
+TABLE 13. Comparison with the frozen Qwen2.5-VL-7B backbone using
+the five-seed results from the main hallucination and reasoning
+evaluations. Scores are mean ± sample standard deviation. Differences
+are computed from the displayed means as GROUND minus backbone
+and expressed in percentage points.
+Depth
+VCD
+GROUND
+2
+59.6
+63.4
+3
+54.9
+58.6
+4
+48.1
+54.4
+5
+55.1
+63.1
+6
+55.9
+59.6
+7
+55.5
+59.8
+8
+43.4
+49.4
+9
+53.8
+58.8
+TABLE 14. MuSLR accuracy by depth. Bold marks the best available score
+within each row.
+factorized AGCA implementation as a practical requirement
+for large ontologies.
+LIMITATIONS
+GROUND depends on the quality of the ontology, lexical
+concept routing, and image-specific entity evidence. Incorrect
+axioms, ambiguous lexical mappings, or erroneous ABox
+assignments can propagate through attention, claim fusion,
+and decoding, while hierarchy lifting can amplify perception
+errors. The geometric representation is an approximation to
+the symbolic ontology and should not be interpreted as equiv-
+alent to formal entailment.
+The current empirical study is also limited to one MLLM
+backbone. Several geometry and ontology-degradation vari-
+ants remain single-run diagnostics. Routing comparisons
+show metric-dependent differences, including larger absolute
+changes in caption hallucination than in POPE-adversarial
+F1 or GQA accuracy. Oracle routing does not improve the
+reported downstream scores, and the cause of this behavior
+remains unresolved. The present experiments therefore do
+not establish that every internal component is individually
+necessary.
+Local geometric checks and joint symbolic verification
+cover only extracted, entity-linked assertions and do not es-
+tablish visual truth or whole-response factual correctness.
+Broader verification coverage, targeted axiom-intervention
+experiments, matched multi-backbone evaluation, and more
+reliable phrase- and entity-level grounding remain important
+directions for future work.
+ETHICS STATEMENT
+This work uses existing benchmarks, pretrained models,
+and knowledge resources and introduces no new human-
+subject data. GROUND can inherit biases from its backbone,
+datasets, and ontology sources, and incorrect ontology con-
+straints may be propagated through generation-time inter-
+ventions. Ontology consistency and symbolic verification do
+not imply factual correctness, fairness, or safety. High-stakes
+VOLUME 11, 2023
+17
+
+
+=== PAGE 18 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+103
+104
+105
+ontology size |N_C| (concepts)
+100
+101
+102
+AGCA bias time per call (ms, log)
+OOM at 10,000
+Attention-bias time vs ontology size (E12)
+dense κ matrix
+sparse gather
+rank-64 signatures (deployed)
+103
+104
+105
+ontology size |N_C| (concepts)
+10−2
+10−1
+100
+Peak memory (GB, log)
+OOM at 10,000
+Peak memory of the bias computation
+dense κ matrix
+sparse gather
+rank-64 signatures (deployed)
+FIGURE 6. Measured time and peak memory for AGCA bias computation as ontology size increases. The comparison includes dense pairwise
+compatibility, sparse gathering, and rank-64 signatures. OOM denotes memory-allocation failure in the tested implementation. Logarithmic axes are
+indicated in the panels.
+deployment therefore requires domain-specific ontology val-
+idation, independent evaluation of perception and generation
+errors, bias assessment, failure monitoring, and appropriate
+human oversight.
+VI. CONCLUSION
+We introduced GROUND, a neuro-symbolic framework
+that converts explicit Description-Logic structure into entity-
+grounded control signals for a frozen multimodal language
+model. GROUND preserves the symbolic T-Box for reason-
+ing and verification while compiling its structure into dif-
+ferentiable geometry, constructing an image-specific ABox
+from visual evidence, and using ontology information during
+attention, claim reasoning, and lexical decoding.
+Across the evaluated benchmarks, GROUND obtains the
+strongest reported mean in our comparison on all seven hal-
+lucination measures while maintaining competitive or im-
+proved mean performance across six multimodal reason-
+ing tasks. Semantic-control ablations, router diagnostics,
+ontology-degradation experiments, and runtime analyses fur-
+ther characterize when and how the ontology affects genera-
+tion.
+The results support explicit formal semantics as a practical
+internal control signal for multimodal generation, while also
+identifying unresolved questions concerning causal routing
+dependence, nonzero representation steering, geometric ab-
+lations, and transfer across MLLM backbones.
+REFERENCES
+[1] H. Liu, C. Li, Q. Wu, and Y. J. Lee, ‘‘Visual instruction tuning,’’ Advances
+in neural information processing systems, vol. 36, pp. 34 892–34 916, 2023.
+[2] S.
+Bai
+et
+al.,
+‘‘Qwen2.5-VL
+technical
+report,’’
+arXiv
+preprint
+arXiv:2502.13923, 2025. [Online]. Available: https://arxiv.org/abs/2502.
+13923
+[3] Z. Chen, W. Wang, Y. Cao, Y. Liu, Z. Gao, E. Cui, J. Zhu, S. Ye, H. Tian,
+Z. Liu et al., ‘‘Expanding performance boundaries of open-source mul-
+timodal models with model, data, and test-time scaling,’’ arXiv preprint
+arXiv:2412.05271, 2024.
+[4] Y. Li, Y. Du, K. Zhou, J. Wang, X. Zhao, and J.-R. Wen, ‘‘Evaluating object
+hallucination in large vision-language models,’’ in Proceedings of the 2023
+conference on empirical methods in natural language processing, 2023, pp.
+292–305.
+[5] Z. Sun, S. Shen, S. Cao, H. Liu, C. Li, Y. Shen, C. Gan, L. Gui, Y.-X.
+Wang, Y. Yang, K. Keutzer, and T. Darrell, ‘‘Aligning large multimodal
+models with factually augmented RLHF,’’ in Findings of the Association
+for Computational Linguistics: ACL 2024, L.-W. Ku, A. Martins, and
+V. Srikumar, Eds.
+Bangkok, Thailand: Association for Computational
+Linguistics, Aug. 2024, pp. 13 088–13 110.
+[6] J. Su, J. Chen, H. Li, Y. Chen, L. Qing, and Z. Zhang, ‘‘Activation steer-
+ing decoding: Mitigating hallucination in large vision-language models
+through bidirectional hidden state intervention,’’ in Proceedings of the 63rd
+Annual Meeting of the Association for Computational Linguistics (Volume
+1: Long Papers), W. Che, J. Nabende, E. Shutova, and M. T. Pilehvar, Eds.
+Vienna, Austria: Association for Computational Linguistics, Jul. 2025, pp.
+12 964–12 974.
+[7] J. Wu, Y. Ding, G. Liu, T. Xia, Z. Huang, D. Sui, Q. Liu, S. Wu, L. Wang,
+and T. Tan, ‘‘SHARP: Steering hallucination in LVLMs via represen-
+tation engineering,’’ in Proceedings of the 2025 Conference on Empir-
+ical Methods in Natural Language Processing, C. Christodoulopoulos,
+T. Chakraborty, C. Rose, and V. Peng, Eds.
+Suzhou, China: Association
+for Computational Linguistics, Nov. 2025, pp. 14 346–14 361.
+[8] S. Liu, S. Yang, D. Fang, S. Jia, Y. Tang, L. Su, R. Peng, Y. Yan, X. Zou,
+and X. Hu, ‘‘Vision-language introspection: Mitigating overconfident hal-
+lucinations in MLLMs via interpretable bi-causal steering,’’ in Proceedings
+of the 64th Annual Meeting of the Association for Computational Linguis-
+tics (Volume 1: Long Papers), M. Liakata, V. P. Moreira, J. Zhang, and
+D. Jurgens, Eds.
+San Diego, California, United States: Association for
+Computational Linguistics, Jul. 2026, pp. 38 518–38 543.
+[9] J. Lee, Y. Wang, J. Li, and M. Zhang, ‘‘Multimodal reasoning with multi-
+modal knowledge graph,’’ in Proceedings of the 62nd Annual Meeting of
+the Association for Computational Linguistics (Volume 1: Long Papers),
+L.-W. Ku, A. Martins, and V. Srikumar, Eds.
+Bangkok, Thailand:
+Association for Computational Linguistics, Aug. 2024, pp. 10 767–10 782.
+[10] ——, ‘‘Multimodal reasoning with multimodal knowledge graph,’’ in Pro-
+ceedings of the 62nd Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), 2024, pp. 10 767–10 782.
+[11] K. Sharma, P. Kumar, and Y. Li, ‘‘Og-rag: Ontology-grounded retrieval-
+augmented generation for large language models,’’ in Proceedings of the
+2025 Conference on Empirical Methods in Natural Language Processing,
+2025, pp. 32 950–32 969.
+[12] M. Jackermeier, J. Chen, and I. Horrocks, ‘‘Dual box embeddings for the
+description logic el++,’’ in Proceedings of the ACM web conference 2024,
+2024, pp. 2250–2258.
+[13] S. Leng, H. Zhang, G. Chen, X. Li, S. Lu, C. Miao, and L. Bing, ‘‘Miti-
+gating object hallucinations in large vision-language models through visual
+18
+VOLUME 11, 2023
+
+
+=== PAGE 19 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+contrastive decoding,’’ in 2024 IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR).
+IEEE, 2024, pp. 13 872–13 882.
+[14] Q. Huang, X. Dong, P. Zhang, B. Wang, C. He, J. Wang, D. Lin, W. Zhang,
+and N. Yu, ‘‘Opera: Alleviating hallucination in multi-modal large lan-
+guage models via over-trust penalty and retrospection-allocation,’’ in
+2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+(CVPR).
+IEEE, 2024, pp. 13 418–13 427.
+[15] Z. Chen, Z. Zhao, H. Luo, H. Yao, B. Li, and J. Zhou, ‘‘HALC: Object
+hallucination reduction via adaptive focal-contrast decoding,’’ in Pro-
+ceedings of the 41st International Conference on Machine Learning, ser.
+Proceedings of Machine Learning Research, R. Salakhutdinov, Z. Kolter,
+K. Heller, A. Weller, N. Oliver, J. Scarlett, and F. Berkenkamp, Eds., vol.
+235.
+PMLR, 21–27 Jul 2024, pp. 7824–7846.
+[16] S. Yin, C. Fu, S. Zhao, T. Xu, H. Wang, D. Sui, Y. Shen, K. Li, X. Sun,
+and E. Chen, ‘‘Woodpecker: Hallucination correction for multimodal large
+language models,’’ Science China Information Sciences, vol. 67, p. 220105,
+2024.
+[17] S. Dathathri, A. Madotto, J. Lan, J. Hung, E. Frank, P. Molino, J. Yosin-
+ski, and R. Liu, ‘‘Plug and play language models: A simple approach
+to controlled text generation,’’ in International Conference on Learning
+Representations, 2020.
+[18] C. Bu, G. Chang, Z. Chen, C. Dang, Z. Wu, Y. He, and X. Wu, ‘‘Query-
+driven multimodal GraphRAG: Dynamic local knowledge graph construc-
+tion for online reasoning,’’ in Findings of the Association for Compu-
+tational Linguistics: ACL 2025, W. Che, J. Nabende, E. Shutova, and
+M. T. Pilehvar, Eds.
+Vienna, Austria: Association for Computational
+Linguistics, Jul. 2025, pp. 21 360–21 380.
+[19] L. Pan, A. Albalak, X. Wang, and W. Wang, ‘‘Logic-LM: Empowering
+large language models with symbolic solvers for faithful logical rea-
+soning,’’ in Findings of the Association for Computational Linguistics:
+EMNLP 2023, H. Bouamor, J. Pino, and K. Bali, Eds.
+Singapore:
+Association for Computational Linguistics, Dec. 2023, pp. 3806–3824.
+[20] S. Yang, X. Li, L. Cui, L. Bing, and W. Lam, ‘‘Neuro-symbolic integration
+brings causal and reliable reasoning proofs,’’ in Findings of the Association
+for Computational Linguistics: NAACL 2025, L. Chiruzzo, A. Ritter, and
+L. Wang, Eds. Albuquerque, New Mexico: Association for Computational
+Linguistics, Apr. 2025, pp. 5747–5759.
+[21] T. Premsri and P. Kordjamshidi, ‘‘Neuro-symbolic training for reasoning
+over spatial language,’’ in Findings of the Association for Computational
+Linguistics: NAACL 2025, L. Chiruzzo, A. Ritter, and L. Wang, Eds.
+Albuquerque, New Mexico: Association for Computational Linguistics,
+Apr. 2025, pp. 2395–2414.
+[22] M. Jackermeier, J. Chen, and I. Horrocks, ‘‘Dual box embeddings for the
+description logic EL++,’’ in Proceedings of the ACM Web Conference 2024,
+2024, pp. 2250–2258.
+[23] H. Yang, J. Chen, and U. Sattler, ‘‘TransBox: EL++-closed ontology em-
+bedding,’’ in Proceedings of the ACM on Web Conference 2025, 2025.
+[24] O. Ganea, G. Bécigneul, and T. Hofmann, ‘‘Hyperbolic entailment cones
+for learning hierarchical embeddings,’’ in Proceedings of the 35th Inter-
+national Conference on Machine Learning, ser. Proceedings of Machine
+Learning Research, vol. 80, 2018, pp. 1646–1655.
+[25] M. Leemhuis and O. Kutz, ‘‘Understanding the expressive capabilities
+of knowledge base embeddings under box semantics,’’ in Proceedings
+of The 19th International Conference on Neurosymbolic Learning and
+Reasoning, ser. Proceedings of Machine Learning Research, L. H. Gilpin,
+E. Giunchiglia, P. Hitzler, and E. van Krieken, Eds., vol. 284.
+PMLR,
+08–10 Sep 2025, pp. 303–321.
+[26] H. Liu, C. Li, Y. Li, and Y. J. Lee, ‘‘Improved baselines with visual instruc-
+tion tuning,’’ in Proceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, 2024, pp. 26 296–26 306.
+[27] H. Liu, C. Li, Y. Li, B. Li, Y. Zhang, S. Shen, and Y. J. Lee, ‘‘Llava-next:
+Improved reasoning, ocr, and world knowledge,’’ January 2024.
+[28] J. Ye, H. Xu, H. Liu, A. Hu, M. Yan, Q. Qian, J. Zhang, F. Huang,
+and J. Zhou, ‘‘mplug-owl3: Towards long image-sequence understanding
+in multi-modal large language models,’’ in International Conference on
+Learning Representations, 2025.
+[29] S. Sarkar, Y. Che, A. Gavin, P. A. Beerel, and S. Kundu, ‘‘Mitigating
+hallucinations in vision-language models through image-guided head sup-
+pression,’’ in Proceedings of the 2025 Conference on Empirical Methods
+in Natural Language Processing.
+Suzhou, China: Association for Com-
+putational Linguistics, 2025, pp. 12 481–12 500.
+[30] A. Rohrbach, L. A. Hendricks, K. Burns, T. Darrell, and K. Saenko,
+‘‘Object hallucination in image captioning,’’ in Proceedings of the 2018
+Conference on Empirical Methods in Natural Language Processing. Brus-
+sels, Belgium: Association for Computational Linguistics, 2018, pp. 4035–
+4045.
+[31] J. Wang, Y. Wang, G. Xu, J. Zhang, Y. Gu, H. Jia, J. Wang, H. Xu, M. Yan,
+J. Zhang, and J. Sang, ‘‘Amber: An llm-free multi-dimensional benchmark
+for mllms hallucination evaluation,’’ arXiv preprint arXiv:2311.07397,
+2023.
+[32] D. Schwenk, A. Khandelwal, C. Clark, K. Marino, and R. Mottaghi, ‘‘A-
+okvqa: A benchmark for visual question answering using world knowl-
+edge,’’ in European Conference on Computer Vision.
+Springer, 2022, pp.
+146–162.
+[33] K. Marino, M. Rastegari, A. Farhadi, and R. Mottaghi, ‘‘Ok-vqa: A visual
+question answering benchmark requiring external knowledge,’’ in Pro-
+ceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, 2019, pp. 3195–3204.
+[34] D. A. Hudson and C. D. Manning, ‘‘Gqa: A new dataset for real-world
+visual reasoning and compositional question answering,’’ in Proceedings
+of the IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+2019, pp. 6700–6709.
+[35] P. Lu, S. Mishra, T. Xia, L. Qiu, K.-W. Chang, S.-C. Zhu, O. Tafjord,
+P. Clark, and A. Kalyan, ‘‘Learn to explain: Multimodal reasoning via
+thought chains for science question answering,’’ in Advances in Neural
+Information Processing Systems, vol. 35, 2022.
+[36] X. Yue, Y. Ni, K. Zhang, T. Zheng, R. Liu, G. Zhang, S. Stevens, D. Jiang,
+W. Ren, Y. Sun, C. Wei, B. Yu, R. Yuan, R. Sun, M. Yin, B. Zheng, Z. Yang,
+Y. Liu, W. Huang, H. Sun, Y. Su, and W. Chen, ‘‘Mmmu: A massive multi-
+discipline multimodal understanding and reasoning benchmark for expert
+agi,’’ in Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2024, pp. 9556–9567.
+[37] J. Xu, H. Fei, Y. Zhang, L. Pan, Q. Huang, Q. Liu, P. Nakov, M.-Y. Kan,
+W. Y. Wang, M.-L. Lee, and W. Hsu, ‘‘Muslr: Multimodal symbolic logical
+reasoning,’’ in Advances in Neural Information Processing Systems, 2025.
+VOLUME 11, 2023
+19
+
+
+=== PAGE 20 ===
+Author et al.: Preparation of Papers for IEEE TRANSACTIONS and JOURNALS
+20
+VOLUME 11, 2023

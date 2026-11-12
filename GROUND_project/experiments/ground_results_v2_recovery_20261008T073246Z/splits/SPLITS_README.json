@@ -1,0 +1,16 @@
+{
+ "dev_pool_n": 2704,
+ "conf_pool_n": 2296,
+ "sha": {
+  "dev_pool": "c8c4c9a16282f388",
+  "conf_pool": "ad72c63d5be51972",
+  "pilot_det_24": "d91aa4492918916a",
+  "pilot_captions_120": "41d63b85a683aae5",
+  "dev_captions_300": "b8cba306402e37a7",
+  "dev_captions_full": "c8c4c9a16282f388",
+  "conf_captions_300": "6dfc3bd2f55f511e",
+  "conf_pool_presence_images": "ad72c63d5be51972"
+ },
+ "rule": "conf_pool = coco_dev_regions images never present in any prior *_dev / E3 / PILOT / CGDEV / E4DEV prediction file (dev_image_usage.json); labels of conf_pool never inspected during development; final confirmation on conf_pool (DEV-distribution) + exposed val2014 benchmarks labelled as such",
+ "created": "2026-10-08"
+}

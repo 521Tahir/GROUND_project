@@ -1,0 +1,900 @@
+{
+ "user:street sign": {
+  "raw": "horse, hot dog",
+  "members": [
+   "horse",
+   "hot dog"
+  ],
+  "reasoner_members": [
+   "horse",
+   "hot dog"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 1.244290828704834,
+  "gen_tokens": 5,
+  "prompt_tokens": 264
+ },
+ "user:shirt": {
+  "raw": "bed, boat, bottle",
+  "members": [
+   "bed",
+   "boat",
+   "bottle"
+  ],
+  "reasoner_members": [
+   "bed",
+   "boat",
+   "bottle"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.4150228500366211,
+  "gen_tokens": 6,
+  "prompt_tokens": 264
+ },
+ "user:flower arrangement": {
+  "raw": "bird, giraffe, kite, pizza, horse",
+  "members": [
+   "bird",
+   "giraffe",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "reasoner_members": [
+   "bird",
+   "giraffe",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.6539721488952637,
+  "gen_tokens": 11,
+  "prompt_tokens": 273
+ },
+ "user:mirror": {
+  "raw": "bed, skateboard, person, cake, pizza, toothbrush, toaster",
+  "members": [
+   "bed",
+   "cake",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bed",
+   "cake",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball glove"
+  ],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.861499547958374,
+  "gen_tokens": 15,
+  "prompt_tokens": 281
+ },
+ "user:lamp": {
+  "raw": "toaster, remote",
+  "members": [
+   "remote",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "remote",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.33965253829956055,
+  "gen_tokens": 5,
+  "prompt_tokens": 261
+ },
+ "user:curtain": {
+  "raw": "clock, dining table, vase",
+  "members": [
+   "clock",
+   "dining table",
+   "vase"
+  ],
+  "reasoner_members": [
+   "clock",
+   "dining table",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.4218168258666992,
+  "gen_tokens": 7,
+  "prompt_tokens": 267
+ },
+ "user:plate": {
+  "raw": "bench, keyboard, laptop, vase",
+  "members": [
+   "bench",
+   "keyboard",
+   "laptop",
+   "vase"
+  ],
+  "reasoner_members": [
+   "bench",
+   "keyboard",
+   "laptop",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "toothbrush"
+  ],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.5025789737701416,
+  "gen_tokens": 8,
+  "prompt_tokens": 271
+ },
+ "user:wheel": {
+  "raw": "tv, vase, remote, teddy bear, cup, tie, potted plant, scissors",
+  "members": [
+   "cup",
+   "potted plant",
+   "remote",
+   "scissors",
+   "teddy bear",
+   "tie",
+   "tv",
+   "vase"
+  ],
+  "reasoner_members": [
+   "cup",
+   "potted plant",
+   "remote",
+   "scissors",
+   "teddy bear",
+   "tie",
+   "tv",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 1.1333138942718506,
+  "gen_tokens": 20,
+  "prompt_tokens": 283
+ },
+ "user:spectacles": {
+  "raw": "book, kite",
+  "members": [
+   "book",
+   "kite"
+  ],
+  "reasoner_members": [
+   "book",
+   "kite"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.2823331356048584,
+  "gen_tokens": 4,
+  "prompt_tokens": 263
+ },
+ "user:basket": {
+  "raw": "apple, sports ball, toaster",
+  "members": [
+   "apple",
+   "sports ball",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "apple",
+   "sports ball",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.4327061176300049,
+  "gen_tokens": 7,
+  "prompt_tokens": 265
+ },
+ "user:earring": {
+  "raw": "banana, bird, hair drier, cat, tennis racket",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "hair drier",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "hair drier",
+   "tennis racket"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 0.7252216339111328,
+  "gen_tokens": 13,
+  "prompt_tokens": 275
+ },
+ "user:tablecloth": {
+  "raw": "refrigerator, carrot, toaster, sandwich, sports ball, traffic light, giraffe, toilet",
+  "members": [
+   "carrot",
+   "giraffe",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "giraffe",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "gen_s": 1.3107666969299316,
+  "gen_tokens": 21,
+  "prompt_tokens": 284
+ },
+ "user:faucet": {
+  "raw": "clock, person, toothbrush, toaster",
+  "members": [
+   "clock",
+   "person",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "pizza",
+   "skateboard",
+   "sports ball"
+  ],
+  "extra": [],
+  "family": "F2",
+  "gen_s": 0.5403170585632324,
+  "gen_tokens": 9,
+  "prompt_tokens": 326
+ },
+ "user:short pants": {
+  "raw": "hot dog",
+  "members": [
+   "hot dog"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bench",
+   "bird",
+   "cat",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "tennis racket",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "banana",
+   "bench",
+   "bird",
+   "cat",
+   "hair drier",
+   "keyboard",
+   "laptop",
+   "tennis racket",
+   "toothbrush",
+   "vase"
+  ],
+  "extra": [],
+  "family": "F2",
+  "gen_s": 0.2187182903289795,
+  "gen_tokens": 3,
+  "prompt_tokens": 325
+ },
+ "user:sock": {
+  "raw": "bicycle, baseball glove, bed, cake, pizza, toothbrush, toaster",
+  "members": [
+   "baseball glove",
+   "bed",
+   "bicycle",
+   "cake",
+   "pizza",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bed",
+   "bicycle",
+   "cake",
+   "clock",
+   "dining table",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "clock",
+   "dining table",
+   "person",
+   "skateboard",
+   "vase"
+  ],
+  "extra": [],
+  "family": "F2",
+  "gen_s": 0.9675602912902832,
+  "gen_tokens": 17,
+  "prompt_tokens": 324
+ },
+ "user:ski pole": {
+  "raw": "frisbee",
+  "members": [
+   "frisbee"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "frisbee",
+   "giraffe",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": false,
+  "missing": [
+   "carrot",
+   "giraffe",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "extra": [],
+  "family": "F2",
+  "gen_s": 0.28842997550964355,
+  "gen_tokens": 4,
+  "prompt_tokens": 325
+ },
+ "user:jacket": {
+  "raw": "baseball bat, baseball glove, tennis racket",
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "giraffe",
+   "horse",
+   "hot dog",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": false,
+  "missing": [
+   "carrot",
+   "giraffe",
+   "horse",
+   "hot dog",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "extra": [
+   "baseball bat",
+   "baseball glove"
+  ],
+  "family": "F2",
+  "gen_s": 0.5954360961914062,
+  "gen_tokens": 10,
+  "prompt_tokens": 327
+ },
+ "user:blanket": {
+  "raw": "banana, bird, dog",
+  "members": [
+   "banana",
+   "bird",
+   "dog"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "cat",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "extra": [],
+  "family": "F2",
+  "gen_s": 0.3900167942047119,
+  "gen_tokens": 6,
+  "prompt_tokens": 326
+ },
+ "user:sunglasses": {
+  "raw": "banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana,",
+  "members": [
+   "banana"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "remote",
+   "tennis racket",
+   "toaster"
+  ],
+  "exact": false,
+  "missing": [
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "remote",
+   "tennis racket",
+   "toaster"
+  ],
+  "extra": [],
+  "family": "F3",
+  "gen_s": 9.015831232070923,
+  "gen_tokens": 160,
+  "prompt_tokens": 364
+ },
+ "user:wall socket": {
+  "raw": "banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana,",
+  "members": [
+   "banana"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "hot dog",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "hot dog",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "extra": [],
+  "family": "F3",
+  "gen_s": 8.488237380981445,
+  "gen_tokens": 160,
+  "prompt_tokens": 365
+ },
+ "user:helmet": {
+  "raw": "baseball glove, helmet",
+  "members": [
+   "baseball glove"
+  ],
+  "reasoner_members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [
+   "apple",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "extra": [],
+  "family": "F3",
+  "gen_s": 0.38576507568359375,
+  "gen_tokens": 6,
+  "prompt_tokens": 346
+ },
+ "user:license plate": {
+  "raw": "banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird, banana, bird,",
+  "members": [
+   "banana",
+   "bird"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bench",
+   "bird",
+   "carrot",
+   "cat",
+   "giraffe",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "traffic light",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "bench",
+   "carrot",
+   "cat",
+   "giraffe",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "traffic light",
+   "vase"
+  ],
+  "extra": [],
+  "family": "F3",
+  "gen_s": 8.751330614089966,
+  "gen_tokens": 160,
+  "prompt_tokens": 384
+ },
+ "user:animal": {
+  "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "bear",
+   "bird",
+   "bus",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "umbrella"
+  ],
+  "exact": false,
+  "missing": [
+   "bus",
+   "umbrella"
+  ],
+  "extra": [
+   "sheep",
+   "zebra"
+  ],
+  "family": "F4",
+  "gen_s": 1.244809627532959,
+  "gen_tokens": 22,
+  "prompt_tokens": 310
+ },
+ "user:vehicle": {
+  "raw": "bicycle, boat, bus, motorcycle, train, truck, dog, frisbee",
+  "members": [
+   "bicycle",
+   "boat",
+   "bus",
+   "dog",
+   "frisbee",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "boat",
+   "bus",
+   "dog",
+   "frisbee",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "gen_s": 1.0310282707214355,
+  "gen_tokens": 19,
+  "prompt_tokens": 305
+ },
+ "user:food": {
+  "raw": "apple, banana, cake, carrot, donut, orange, pizza, sandwich",
+  "members": [
+   "apple",
+   "banana",
+   "cake",
+   "carrot",
+   "donut",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "cake",
+   "carrot",
+   "clock",
+   "donut",
+   "horse",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "exact": false,
+  "missing": [
+   "clock",
+   "horse"
+  ],
+  "extra": [],
+  "family": "F4",
+  "gen_s": 0.981980562210083,
+  "gen_tokens": 17,
+  "prompt_tokens": 310
+ },
+ "user:furniture": {
+  "raw": "backpack, bench, chair, couch, dining table, potted plant, surfboard",
+  "members": [
+   "backpack",
+   "bench",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "surfboard"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "surfboard"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "bench"
+  ],
+  "family": "F4",
+  "gen_s": 1.0254099369049072,
+  "gen_tokens": 19,
+  "prompt_tokens": 307
+ },
+ "user:electronic": {
+  "raw": "cell phone, keyboard, laptop, microwave, mouse, toaster, tv",
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "microwave",
+   "mouse",
+   "toaster",
+   "tv"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "toaster",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "bottle"
+  ],
+  "extra": [
+   "microwave",
+   "mouse"
+  ],
+  "family": "F4",
+  "gen_s": 0.8672459125518799,
+  "gen_tokens": 15,
+  "prompt_tokens": 304
+ },
+ "user:kitchenware": {
+  "raw": "carrot, oven, cup, fork, knife, spoon, wine glass",
+  "members": [
+   "carrot",
+   "cup",
+   "fork",
+   "knife",
+   "oven",
+   "spoon",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "cup",
+   "fork",
+   "knife",
+   "oven",
+   "spoon",
+   "wine glass"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "gen_s": 0.9217522144317627,
+  "gen_tokens": 16,
+  "prompt_tokens": 310
+ },
+ "user:sports equipment": {
+  "raw": "baseball glove, bear, skateboard, skis, snowboard, sports ball, surfboard, tennis racket, sheep",
+  "members": [
+   "baseball glove",
+   "bear",
+   "sheep",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bear",
+   "kite",
+   "sheep",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "kite"
+  ],
+  "extra": [],
+  "family": "F4",
+  "gen_s": 1.3502311706542969,
+  "gen_tokens": 25,
+  "prompt_tokens": 323
+ }
+}

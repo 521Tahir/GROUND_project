@@ -1,0 +1,20 @@
+ontology,method,n_seeds,acc,f1,acc_F1,acc_F2,acc_F3,acc_F4,acc_conflict
+user,B0 no definitions,5,61.8±0.0,24.7±0.0,67.2±0.0,45.2±0.0,49.5±0.0,72.6±0.0,13.8±0.0
+user,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",5,83.0±0.0,80.0±0.0,90.5±0.0,83.8±0.0,81.4±0.0,73.2±0.0,32.3±0.0
+user,B1 compiled member list in context (ablation),5,85.5±0.0,82.5±0.0,92.0±0.0,89.6±0.0,88.7±0.0,72.4±0.0,19.4±0.0
+user,B2 LLM-compiled members + same grounded evidence (VisProg-style),5,84.9±0.0,81.8±0.0,88.1±0.1,89.4±0.1,85.8±0.0,76.8±0.0,28.7±0.2
+user,GROUND-ONTO (verify),5,92.7±0.0,91.2±0.1,95.1±0.1,92.0±0.0,90.3±0.1,91.0±0.2,78.6±0.6
+user,GROUND-ONTO (verify) SHUFFLED ontology,5,60.8±0.1,43.6±0.1,65.3±0.1,60.4±0.2,58.6±0.1,56.3±0.2,50.5±0.3
+user,GROUND-ONTO (lens),5,80.3±0.0,79.3±0.0,85.5±0.0,76.3±0.0,69.8±0.0,81.0±0.0,77.0±0.0
+user,GROUND-ONTO (lens) SHUFFLED ontology,5,57.8±0.0,1.8±0.0,67.9±0.0,45.3±0.0,49.5±0.0,57.5±0.0,30.4±0.0
+user,GROUND-ONTO (fused),5,92.6±0.2,91.1±0.1,95.1±0.2,91.6±0.0,90.3±0.2,91.0±0.3,79.6±0.6
+user,GROUND-ONTO (fused) SHUFFLED ontology,5,59.0±0.0,53.8±0.1,62.9±0.1,63.1±0.2,56.0±0.1,52.0±0.1,54.7±0.2
+control,B0 no definitions,5,91.1±0.0,84.6±0.0,±,±,±,±,±
+control,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",5,94.0±0.0,89.5±0.0,±,±,±,±,±
+control,B2 LLM-compiled members + same grounded evidence (VisProg-style),5,95.3±0.1,92.1±0.1,±,±,±,±,±
+control,GROUND-ONTO (verify),5,95.2±0.1,92.0±0.1,±,±,±,±,±
+control,GROUND-ONTO (verify) SHUFFLED ontology,5,70.2±0.3,1.0±0.0,±,±,±,±,±
+control,GROUND-ONTO (lens),5,79.4±0.0,71.6±0.0,±,±,±,±,±
+control,GROUND-ONTO (lens) SHUFFLED ontology,5,68.2±0.0,9.0±0.0,±,±,±,±,±
+control,GROUND-ONTO (fused),5,95.3±0.1,92.1±0.1,±,±,±,±,±
+control,GROUND-ONTO (fused) SHUFFLED ontology,5,70.1±0.1,1.0±0.0,±,±,±,±,±

@@ -1,0 +1,771 @@
+{
+ "rows": [
+  {
+   "method": "GROUND deployed (learned router, lens ABox; v4.2.7)",
+   "key": "ground_gx23s",
+   "params": "deployed",
+   "POPE acc": [
+    89.96000000000001,
+    0.6913754406977449,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-R F1": [
+    91.1131097537827,
+    1.5061825871067285,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-P F1": [
+    89.50875532010863,
+    1.3022431071488965,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-A F1": [
+    88.25821772687166,
+    2.185773144160463,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-A prec": [
+    88.07194892083598,
+    3.232704326145416,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-A rec": [
+    88.49803414089774,
+    2.1112478806008927,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "yes-rate": [
+    46.58929801723015,
+    1.5048555880571846,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "AMBER-d F1": [
+    87.12,
+    0.6457553716385165,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s0/metrics.json"
+   ]
+  },
+  {
+   "method": "  oracle CONCEPT SUPPORT only (gold image concepts as routed ids, uniform weights; lens ABox)",
+   "key": "ground_gx23s_oracle_concepts",
+   "params": "GROUND_ROUTER_MODE=oracle + FROM_ABOX, ABox disabled",
+   "POPE acc": [
+    89.93333333333334,
+    0.8386497083606097,
+    3
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    91.50267289326594,
+    1.688519314627184,
+    3
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    88.84213432492628,
+    1.224632787098752,
+    3
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    87.9273948640639,
+    2.822543731584285,
+    3
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    87.60139824744385,
+    4.3886721620623526,
+    3
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    88.35201491652566,
+    2.90807297232736,
+    3
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    46.141752037288214,
+    1.7727467992607189,
+    3
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_concepts_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": []
+  },
+  {
+   "method": "  oracle ABox only (gold COCO boxes replace the lens; learned router)",
+   "key": "ground_gx23s_oracle_abox",
+   "params": "GROUND_ORACLE_ABOX, keys fixed",
+   "POPE acc": [
+    90.5,
+    0.8185352771872418,
+    3
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "POPE-R F1": [
+    91.68869722102797,
+    2.1871616209364584,
+    3
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "POPE-P F1": [
+    89.92839038422747,
+    1.213676249236578,
+    3
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "POPE-A F1": [
+    88.19705004914269,
+    2.5317377705079043,
+    3
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "POPE-A prec": [
+    89.24402885390147,
+    4.850381654803761,
+    3
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "POPE-A rec": [
+    87.29889455324071,
+    2.432995973832355,
+    3
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "yes-rate": [
+    45.50910366563752,
+    1.8186842168599047,
+    3
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_abox_pope_n1000_s2/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": []
+  },
+  {
+   "method": "  oracle concept support + oracle ABox (combined, justified oracle)",
+   "key": "ground_gx23s_oracle_both",
+   "params": "",
+   "POPE acc": [
+    90.53333333333333,
+    0.7371114795832006,
+    3
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    91.68869722102797,
+    2.1871616209364584,
+    3
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    89.85120017378082,
+    1.0479731758577386,
+    3
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    88.39094019751198,
+    2.3744238250896923,
+    3
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    89.6385825572787,
+    4.663185481629931,
+    3
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    87.29889455324071,
+    2.432995973832355,
+    3
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    45.53726268952881,
+    1.710832110846597,
+    3
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E6/E6_ground_gx23s_oracle_both_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": []
+  },
+  {
+   "method": "  legacy 'oracle concepts' row (inert: gold yes/no text has no concept; = learned)",
+   "key": "ground_gx23_router_oracle",
+   "params": "v4.2.5, E15",
+   "POPE acc": [
+    89.03333333333333,
+    0.6806859285554034,
+    3
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    89.8036957518656,
+    2.2617936016859868,
+    3
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    87.66711241297334,
+    0.9648917289561351,
+    3
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    86.88126395028229,
+    2.8048955809306433,
+    3
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    90.26775174831509,
+    4.922362380413325,
+    3
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    83.8507592985784,
+    2.8247887819956006,
+    3
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    43.307442600427514,
+    1.7568280383510801,
+    3
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": []
+  },
+  {
+   "method": "  legacy 'oracle ABox' row (POPE keys mismatched: gold boxes empty)",
+   "key": "ground_gx23_oracle_abox",
+   "params": "v4.2.5, E37",
+   "POPE acc": [
+    89.0,
+    0.9165151389911671,
+    3
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    88.5051122593574,
+    1.8416726841592357,
+    3
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    87.43264653677237,
+    2.207175344316874,
+    3
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    87.66879429903491,
+    2.550369970263269,
+    3
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    93.78735299787931,
+    3.1565425946717967,
+    3
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    82.32921619980672,
+    2.74193605014809,
+    3
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    41.529788053842,
+    1.1794452781294322,
+    3
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": []
+  },
+  {
+   "method": "  random concepts (v4.2.5, E15)",
+   "key": "ground_gx23_router_random",
+   "params": "",
+   "POPE acc": [
+    89.13333333333334,
+    0.7094598884597618,
+    3
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    89.91662410077527,
+    2.3757009460112184,
+    3
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    87.69929588214033,
+    1.2815849314975476,
+    3
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    87.0780833488022,
+    2.6901349796664182,
+    3
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    90.71832397504305,
+    5.114106526373833,
+    3
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    83.8507592985784,
+    2.8247887819956006,
+    3
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    43.33528659536649,
+    1.7120515954758255,
+    3
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": []
+  },
+  {
+   "method": "GROUND legacy runtime (v4.2.5)",
+   "key": "ground_gx23",
+   "params": "",
+   "POPE acc": [
+    89.12,
+    0.5540758070878036,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    89.37386704446386,
+    1.7052363933549433,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    88.18108028949803,
+    1.1204525566651797,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    87.69701170747766,
+    2.279078785307439,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    90.73241979220438,
+    3.5817150209553237,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    84.93569098404346,
+    2.589265550273702,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    43.99008797781093,
+    1.5585524644944497,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": [
+    87.42,
+    0.7155417527999314,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "Frozen backbone",
+   "key": "qwen2_5_vl_7b",
+   "params": "",
+   "POPE acc": [
+    87.58,
+    0.8167006795638156,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-R F1": [
+    86.98042165824486,
+    1.3643216034951668,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-P F1": [
+    85.78429875740862,
+    1.4690620749437382,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-A F1": [
+    86.31636640236238,
+    2.7756476103945245,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-A prec": [
+    93.10248323609936,
+    2.725581670014005,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-A rec": [
+    80.53991596088584,
+    3.971401995533758,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "yes-rate": [
+    40.9752359006788,
+    1.5653802653730604,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "AMBER-d F1": [
+    87.42,
+    0.4549725266430964,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s3/metrics.json"
+   ]
+  }
+ ],
+ "note": "E6 \u2014 router / oracle / entity diagnosis on POPE (defined oracles; v4.2.7 config A). Reads POPE (n=1000/seed) and\nAMBER-d (n=3000) metrics for: frozen backbone; evidence-only fusion without ontology closure/conflict (no hierarchy lift,\nlambda_c = 0; `ground_gx23s_notbox`, DEV-refit fusion); generic write-back control (`ground_e35_writeback_v427`, DEV-refit\nfusion); LoRA-only (`ground_e35_lora_only`, no claim branch, unaffected by the claim-rule change); deployed GROUND\n(`ground_gx23s`); w/o claim fusion (`ground_gx23s_nofusion`). Trainable parameters/steps from E43 where recorded.",
+ "generated_utc": "2026-10-08T07:18:30Z"
+}

@@ -1,0 +1,126 @@
+{
+ "o1": {
+  "B0": {
+   "original names": {
+    "renamed": 53.51882160392799,
+    "overall": 60.44023234484867,
+    "n_renamed": 2444
+   },
+   "misleading names": {
+    "renamed": 54.746317512274956,
+    "overall": 61.3573830632834,
+    "n_renamed": 2444
+   }
+  },
+  "B1-compiled": {
+   "original names": {
+    "renamed": 89.97545008183306,
+    "overall": 87.31274839498624,
+    "n_renamed": 2444
+   },
+   "misleading names": {
+    "renamed": 61.90671031096563,
+    "overall": 65.94313665545705,
+    "n_renamed": 2444
+   }
+  },
+  "B2": {
+   "original names": {
+    "renamed": 87.19312602291326,
+    "renamed_sd": 0.0,
+    "overall": 87.34332008560074,
+    "n_renamed": 2444,
+    "n_seeds": 1
+   },
+   "misleading names": {
+    "renamed": 80.9328968903437,
+    "renamed_sd": 0.0,
+    "overall": 82.66585142158361,
+    "n_renamed": 2444,
+    "n_seeds": 1
+   }
+  },
+  "GROUND-ONTO": {
+   "original names": {
+    "renamed": 95.47463175122749,
+    "renamed_sd": 0.06205299054051694,
+    "overall": 94.96178538673189,
+    "n_renamed": 2444,
+    "n_seeds": 5
+   },
+   "misleading names": {
+    "renamed": 95.47463175122749,
+    "renamed_sd": 0.06205299054051694,
+    "overall": 94.96178538673189,
+    "n_renamed": 2444,
+    "n_seeds": 5
+   }
+  },
+  "_llm_exact": {
+   "original names": "12/22",
+   "misleading names": "8/22"
+  }
+ },
+ "o2": {
+  "B0": {
+   "original names": {
+    "renamed": 57.48987854251012,
+    "overall": 61.783644558918226,
+    "n_renamed": 2223
+   },
+   "misleading names": {
+    "renamed": 58.34457939721098,
+    "overall": 62.39536381197682,
+    "n_renamed": 2223
+   }
+  },
+  "B1-compiled": {
+   "original names": {
+    "renamed": 90.73324336482231,
+    "overall": 85.51191242755957,
+    "n_renamed": 2223
+   },
+   "misleading names": {
+    "renamed": 65.76698155645524,
+    "overall": 66.74179008370895,
+    "n_renamed": 2223
+   }
+  },
+  "B2": {
+   "original names": {
+    "renamed": 88.12415654520917,
+    "renamed_sd": 0.0,
+    "overall": 84.90019317450097,
+    "n_renamed": 2223,
+    "n_seeds": 1
+   },
+   "misleading names": {
+    "renamed": 77.46288798920378,
+    "renamed_sd": 0.0,
+    "overall": 77.269800386349,
+    "n_renamed": 2223,
+    "n_seeds": 1
+   }
+  },
+  "GROUND-ONTO": {
+   "original names": {
+    "renamed": 93.20737741790373,
+    "renamed_sd": 0.13115051495378888,
+    "overall": 92.56922086284611,
+    "n_renamed": 2223,
+    "n_seeds": 5
+   },
+   "misleading names": {
+    "renamed": 93.20737741790373,
+    "renamed_sd": 0.13115051495378888,
+    "overall": 92.56922086284611,
+    "n_renamed": 2223,
+    "n_seeds": 5
+   }
+  },
+  "_llm_exact": {
+   "original names": "10/22",
+   "misleading names": "9/22"
+  }
+ }
+}

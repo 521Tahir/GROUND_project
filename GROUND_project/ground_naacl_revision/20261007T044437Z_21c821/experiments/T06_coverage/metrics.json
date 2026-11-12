@@ -1,0 +1,149 @@
+{
+ "summary_mean_sd_nruns_nna": {
+  "C_ext": [
+   100.0,
+   0.0,
+   5,
+   0
+  ],
+  "C_link": [
+   100.0,
+   0.0,
+   5,
+   0
+  ],
+  "C_elig": [
+   100.0,
+   0.0,
+   5,
+   0
+  ],
+  "P_local": [
+   1.8722378132457993,
+   0.5916654963669167,
+   5,
+   0
+  ],
+  "P_joint_elig": [
+   0.0,
+   0.0,
+   5,
+   0
+  ],
+  "P_joint_all": [
+   0.0,
+   0.0,
+   5,
+   0
+  ]
+ },
+ "per_run": [
+  {
+   "run": "E57_ground_gx23s_certify_n200_s0",
+   "seed": 0,
+   "N": 200,
+   "N_ext": 200,
+   "A": 4065,
+   "R": 4065,
+   "N_elig": 200,
+   "N_local": 78,
+   "N_joint": 0,
+   "N_symbolic_fail": 35,
+   "C_ext": 100.0,
+   "C_link": 100.0,
+   "C_elig": 100.0,
+   "P_local": 1.918819188191882,
+   "P_joint_elig": 0.0,
+   "P_joint_all": 0.0,
+   "source": "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s0/metrics.json",
+   "ccr_assertion": 0.01918819188191882
+  },
+  {
+   "run": "E57_ground_gx23s_certify_n200_s1",
+   "seed": 1,
+   "N": 200,
+   "N_ext": 200,
+   "A": 3972,
+   "R": 3972,
+   "N_elig": 200,
+   "N_local": 84,
+   "N_joint": 0,
+   "N_symbolic_fail": 30,
+   "C_ext": 100.0,
+   "C_link": 100.0,
+   "C_elig": 100.0,
+   "P_local": 2.1148036253776437,
+   "P_joint_elig": 0.0,
+   "P_joint_all": 0.0,
+   "source": "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s1/metrics.json",
+   "ccr_assertion": 0.021148036253776436
+  },
+  {
+   "run": "E57_ground_gx23s_certify_n200_s2",
+   "seed": 2,
+   "N": 200,
+   "N_ext": 200,
+   "A": 4097,
+   "R": 4097,
+   "N_elig": 200,
+   "N_local": 44,
+   "N_joint": 0,
+   "N_symbolic_fail": 45,
+   "C_ext": 100.0,
+   "C_link": 100.0,
+   "C_elig": 100.0,
+   "P_local": 1.0739565535757871,
+   "P_joint_elig": 0.0,
+   "P_joint_all": 0.0,
+   "source": "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s2/metrics.json",
+   "ccr_assertion": 0.010739565535757872
+  },
+  {
+   "run": "E57_ground_gx23s_certify_n200_s3",
+   "seed": 3,
+   "N": 200,
+   "N_ext": 200,
+   "A": 4095,
+   "R": 4095,
+   "N_elig": 200,
+   "N_local": 109,
+   "N_joint": 0,
+   "N_symbolic_fail": 24,
+   "C_ext": 100.0,
+   "C_link": 100.0,
+   "C_elig": 100.0,
+   "P_local": 2.6617826617826617,
+   "P_joint_elig": 0.0,
+   "P_joint_all": 0.0,
+   "source": "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s3/metrics.json",
+   "ccr_assertion": 0.026617826617826617
+  },
+  {
+   "run": "E57_ground_gx23s_certify_n200_s4",
+   "seed": 4,
+   "N": 200,
+   "N_ext": 200,
+   "A": 4209,
+   "R": 4209,
+   "N_elig": 200,
+   "N_local": 67,
+   "N_joint": 0,
+   "N_symbolic_fail": 37,
+   "C_ext": 100.0,
+   "C_link": 100.0,
+   "C_elig": 100.0,
+   "P_local": 1.5918270373010217,
+   "P_joint_elig": 0.0,
+   "P_joint_all": 0.0,
+   "source": "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s4/metrics.json",
+   "ccr_assertion": 0.015918270373010215
+  }
+ ],
+ "notes": [
+  "Aggregation rule: per-run rates (each run = 200 COCO val2014 captions, max 256 new tokens, seed = Stage-II training seed 0-4, config A env gx23s_frozen_config_A), then mean \u00b1 sample SD over the 5 runs; zero-denominator runs would be excluded and counted as n/a (none here).",
+  "LINKING RULE DISCLOSURE: the deployed certificate path links every completed assertion to the entity with maximal cached evidence for the current concept (ground/modules/scrd.py::_entity_in_scope; no score or separation threshold, no abstention). Hence R = A whenever the image ABox is non-empty and C_link = 100% is a property of the deployed linker, not evidence of linking precision. The manuscript's \u00a7III-E-b description (attention-scored link with development-selected score/separation thresholds) is NOT what the released code implements; see ISSUE I21.",
+  "P_local = N_local / R (per-assertion local checks passed over linked assertions; equals the certified-assertion rate CCR_assert at margin m=0.05). P_joint,all = 0 in every run: joint verification additionally requires ALL local checks of a response to pass (Eq. 17), which never happens at CCR \u2248 2%; N_symbolic_fail counts responses whose accumulated per-entity assertion sets are jointly unsatisfiable under T_train (24-45 of 200).",
+  "Per-run numerators/denominators are preserved in metrics.csv."
+ ],
+ "generated_utc": "2026-10-07T05:03:31Z"
+}

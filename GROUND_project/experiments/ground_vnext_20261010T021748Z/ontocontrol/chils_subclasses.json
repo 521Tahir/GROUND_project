@@ -1,0 +1,2389 @@
+{
+ "": {
+  "trelk": {
+   "raw": "none",
+   "members": []
+  },
+  "bouba": {
+   "raw": "none",
+   "members": []
+  },
+  "klon": {
+   "raw": "none",
+   "members": []
+  },
+  "dax": {
+   "raw": "none",
+   "members": []
+  },
+  "glorp": {
+   "raw": "none",
+   "members": []
+  },
+  "vimble": {
+   "raw": "none",
+   "members": []
+  },
+  "plonk": {
+   "raw": "none",
+   "members": []
+  },
+  "hux": {
+   "raw": "none",
+   "members": []
+  },
+  "skee": {
+   "raw": "skis, snowboard",
+   "members": [
+    "skis",
+    "snowboard"
+   ]
+  },
+  "jabe": {
+   "raw": "none",
+   "members": []
+  },
+  "fosh": {
+   "raw": "none",
+   "members": []
+  },
+  "blicket": {
+   "raw": "none",
+   "members": []
+  },
+  "quiv": {
+   "raw": "none",
+   "members": []
+  },
+  "kiki": {
+   "raw": "none",
+   "members": []
+  },
+  "prell": {
+   "raw": "none",
+   "members": []
+  },
+  "wug": {
+   "raw": "none",
+   "members": []
+  },
+  "yerk": {
+   "raw": "none",
+   "members": []
+  },
+  "toma": {
+   "raw": "none",
+   "members": []
+  },
+  "gleep": {
+   "raw": "none",
+   "members": []
+  },
+  "fep": {
+   "raw": "none",
+   "members": []
+  },
+  "mork": {
+   "raw": "none",
+   "members": []
+  },
+  "norf": {
+   "raw": "none",
+   "members": []
+  },
+  "animal": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "vehicle": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "food": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet"
+   ]
+  },
+  "electronic": {
+   "raw": "cell phone, clock, keyboard, laptop, microwave, remote, toaster, tv",
+   "members": [
+    "cell phone",
+    "clock",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "toaster",
+    "tv"
+   ]
+  },
+  "kitchenware": {
+   "raw": "bottle, bowl, cup, fork, knife, microwave, oven, refrigerator, sink, spoon, toaster, wine glass",
+   "members": [
+    "bottle",
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sink",
+    "spoon",
+    "toaster",
+    "wine glass"
+   ]
+  },
+  "sports equipment": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  }
+ },
+ "_o2": {
+  "bouba": {
+   "raw": "none",
+   "members": []
+  },
+  "mork": {
+   "raw": "none",
+   "members": []
+  },
+  "prell": {
+   "raw": "none",
+   "members": []
+  },
+  "trelk": {
+   "raw": "none",
+   "members": []
+  },
+  "gleep": {
+   "raw": "none",
+   "members": []
+  },
+  "glorp": {
+   "raw": "none",
+   "members": []
+  },
+  "vimble": {
+   "raw": "none",
+   "members": []
+  },
+  "fosh": {
+   "raw": "none",
+   "members": []
+  },
+  "dax": {
+   "raw": "none",
+   "members": []
+  },
+  "norf": {
+   "raw": "none",
+   "members": []
+  },
+  "yerk": {
+   "raw": "none",
+   "members": []
+  },
+  "jabe": {
+   "raw": "none",
+   "members": []
+  },
+  "snib": {
+   "raw": "none",
+   "members": []
+  },
+  "hux": {
+   "raw": "none",
+   "members": []
+  },
+  "kiki": {
+   "raw": "none",
+   "members": []
+  },
+  "plonk": {
+   "raw": "none",
+   "members": []
+  },
+  "toma": {
+   "raw": "none",
+   "members": []
+  },
+  "drane": {
+   "raw": "none",
+   "members": []
+  },
+  "wug": {
+   "raw": "none",
+   "members": []
+  },
+  "zorp": {
+   "raw": "none",
+   "members": []
+  },
+  "quiv": {
+   "raw": "none",
+   "members": []
+  },
+  "blicket": {
+   "raw": "none",
+   "members": []
+  },
+  "animal": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "vehicle": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "food": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet"
+   ]
+  },
+  "electronic": {
+   "raw": "cell phone, clock, keyboard, laptop, microwave, remote, toaster, tv",
+   "members": [
+    "cell phone",
+    "clock",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "toaster",
+    "tv"
+   ]
+  },
+  "kitchenware": {
+   "raw": "bottle, bowl, cup, fork, knife, microwave, oven, refrigerator, sink, spoon, toaster, wine glass",
+   "members": [
+    "bottle",
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sink",
+    "spoon",
+    "toaster",
+    "wine glass"
+   ]
+  },
+  "sports equipment": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  }
+ },
+ "_wn": {
+  "animal": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "appliance": {
+   "raw": "microwave, oven, refrigerator, toaster, hair drier",
+   "members": [
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ]
+  },
+  "article": {
+   "raw": "none",
+   "members": []
+  },
+  "baked goods": {
+   "raw": "cake, donut, pizza",
+   "members": [
+    "cake",
+    "donut",
+    "pizza"
+   ]
+  },
+  "baseball equipment": {
+   "raw": "baseball bat,baseball glove",
+   "members": [
+    "baseball bat",
+    "baseball glove"
+   ]
+  },
+  "board": {
+   "raw": "skateboard, snowboard, surfboard",
+   "members": [
+    "skateboard",
+    "snowboard",
+    "surfboard"
+   ]
+  },
+  "bovid": {
+   "raw": "cow, sheep",
+   "members": [
+    "cow",
+    "sheep"
+   ]
+  },
+  "carnivore": {
+   "raw": "bear, bird, cat, dog, eagle, giraffe, lion, tiger, wolf, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "dog",
+    "giraffe",
+    "zebra"
+   ]
+  },
+  "chordate": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, person, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "person",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "commodity": {
+   "raw": "apple, banana, carrot, orange, hot dog, pizza, sandwich, wine glass, clock, keyboard, laptop, microwave, oven, refrigerator, remote, toaster, toothbrush, vase, backpack, bed, bench, bicycle, boat, book, bottle, bowl, bus, car, chair, couch, dining table, handbag, suitcase, teddy bear, tie, tv, umbrella, dining table, fire hydrant, parking meter, stop sign, traffic light, train, truck",
+   "members": [
+    "apple",
+    "backpack",
+    "banana",
+    "bed",
+    "bench",
+    "bicycle",
+    "boat",
+    "book",
+    "bottle",
+    "bowl",
+    "bus",
+    "car",
+    "carrot",
+    "chair",
+    "clock",
+    "couch",
+    "dining table",
+    "fire hydrant",
+    "handbag",
+    "hot dog",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "orange",
+    "oven",
+    "parking meter",
+    "pizza",
+    "refrigerator",
+    "remote",
+    "sandwich",
+    "stop sign",
+    "suitcase",
+    "teddy bear",
+    "tie",
+    "toaster",
+    "toothbrush",
+    "traffic light",
+    "train",
+    "truck",
+    "tv",
+    "umbrella",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "consumer goods": {
+   "raw": "apple, backpack, banana, baseball bat, baseball glove, bed, bench, bicycle, book, bottle, bowl, broccoli, cake, carrot, cell phone, chair, clock, couch, cup, dining table, donut, fork, frisbee, hair drier, handbag, keyboard, knife, laptop, microwave, mouse, orange, oven, person, pizza, potted plant, refrigerator, remote, sandwich, scissors, sink, skateboard, skis, snowboard, spoon, sports ball, suitcase, teddy bear, tennis racket, tie, toaster, toilet, toothbrush, tv, umbrella, vase, wine glass",
+   "members": [
+    "apple",
+    "backpack",
+    "banana",
+    "baseball bat",
+    "baseball glove",
+    "bed",
+    "bench",
+    "bicycle",
+    "book",
+    "bottle",
+    "bowl",
+    "broccoli",
+    "cake",
+    "carrot",
+    "cell phone",
+    "chair",
+    "clock",
+    "couch",
+    "cup",
+    "dining table",
+    "donut",
+    "fork",
+    "frisbee",
+    "hair drier",
+    "handbag",
+    "keyboard",
+    "knife",
+    "laptop",
+    "microwave",
+    "mouse",
+    "orange",
+    "oven",
+    "person",
+    "pizza",
+    "potted plant",
+    "refrigerator",
+    "remote",
+    "sandwich",
+    "scissors",
+    "sink",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "spoon",
+    "sports ball",
+    "suitcase",
+    "teddy bear",
+    "tennis racket",
+    "tie",
+    "toaster",
+    "toilet",
+    "toothbrush",
+    "tv",
+    "umbrella",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "container": {
+   "raw": "backpack, bottle, bowl, cup, suitcase, vase, wine glass",
+   "members": [
+    "backpack",
+    "bottle",
+    "bowl",
+    "cup",
+    "suitcase",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "conveyance": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "covering": {
+   "raw": "backpack, baseball glove, bed, bench, blanket, couch, dining table, fire hydrant, frisbee, handbag, hot dog, microwave, oven, refrigerator, suitcase, teddy bear, toaster, umbrella, vase",
+   "members": [
+    "backpack",
+    "baseball glove",
+    "bed",
+    "bench",
+    "couch",
+    "dining table",
+    "fire hydrant",
+    "frisbee",
+    "handbag",
+    "hot dog",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "suitcase",
+    "teddy bear",
+    "toaster",
+    "umbrella",
+    "vase"
+   ]
+  },
+  "craft": {
+   "raw": "airplane, bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, teddy bear, tennis racket",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "teddy bear",
+    "tennis racket"
+   ]
+  },
+  "crockery": {
+   "raw": "bowl,cup,vase,wine glass",
+   "members": [
+    "bowl",
+    "cup",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "cutlery": {
+   "raw": "fork, knife, spoon",
+   "members": [
+    "fork",
+    "knife",
+    "spoon"
+   ]
+  },
+  "cutter": {
+   "raw": "knife, scissors",
+   "members": [
+    "knife",
+    "scissors"
+   ]
+  },
+  "cutting implement": {
+   "raw": "knife, scissors",
+   "members": [
+    "knife",
+    "scissors"
+   ]
+  },
+  "device": {
+   "raw": "cell phone, keyboard, laptop, microwave, remote, scissors, toaster, toothbrush, tv, vase, wine glass",
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "scissors",
+    "toaster",
+    "toothbrush",
+    "tv",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "dish": {
+   "raw": "bowl, hot dog, pizza, sandwich, wine glass",
+   "members": [
+    "bowl",
+    "hot dog",
+    "pizza",
+    "sandwich",
+    "wine glass"
+   ]
+  },
+  "durables": {
+   "raw": "airplane,backpack,baseball bat,baseball glove,bed,bench,bicycle,book,bowl,broccoli,cake,car,chair,clock,couch,cup,dining table,dog,elephant,fire hydrant,fork,frisbee,giraffe,hair drier,handbag,horse,hot dog,keyboard,kite,knife,laptop,microwave,mouse,oven,parking meter,pizza,potted plant,refrigerator,remote,scissors,sheep,sink,skateboard,skis,snowboard,spoon,sports ball,stop sign,suitcase,surfboard,teddy bear,tennis racket,tie,toaster,toilet,traffic light,train,truck,tv,umbrella,vase,wine glass,zebra",
+   "members": [
+    "airplane",
+    "backpack",
+    "baseball bat",
+    "baseball glove",
+    "bed",
+    "bench",
+    "bicycle",
+    "book",
+    "bowl",
+    "broccoli",
+    "cake",
+    "car",
+    "chair",
+    "clock",
+    "couch",
+    "cup",
+    "dining table",
+    "dog",
+    "elephant",
+    "fire hydrant",
+    "fork",
+    "frisbee",
+    "giraffe",
+    "hair drier",
+    "handbag",
+    "horse",
+    "hot dog",
+    "keyboard",
+    "kite",
+    "knife",
+    "laptop",
+    "microwave",
+    "mouse",
+    "oven",
+    "parking meter",
+    "pizza",
+    "potted plant",
+    "refrigerator",
+    "remote",
+    "scissors",
+    "sheep",
+    "sink",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "spoon",
+    "sports ball",
+    "stop sign",
+    "suitcase",
+    "surfboard",
+    "teddy bear",
+    "tennis racket",
+    "tie",
+    "toaster",
+    "toilet",
+    "traffic light",
+    "train",
+    "truck",
+    "tv",
+    "umbrella",
+    "vase",
+    "wine glass",
+    "zebra"
+   ]
+  },
+  "edge tool": {
+   "raw": "knife, scissors",
+   "members": [
+    "knife",
+    "scissors"
+   ]
+  },
+  "edible fruit": {
+   "raw": "apple,banana,orange,cake,donut,pizza,sandwich",
+   "members": [
+    "apple",
+    "banana",
+    "cake",
+    "donut",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "electronic equipment": {
+   "raw": "cell phone, clock, hair drier, keyboard, laptop, microwave, oven, remote, refrigerator, toaster, tv",
+   "members": [
+    "cell phone",
+    "clock",
+    "hair drier",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "toaster",
+    "tv"
+   ]
+  },
+  "equine": {
+   "raw": "horse, zebra",
+   "members": [
+    "horse",
+    "zebra"
+   ]
+  },
+  "equipment": {
+   "raw": "airplane, bicycle, boat, bus, car, keyboard, laptop, microwave, oven, refrigerator, remote, skateboard, skis, snowboard, sports ball, surfboard, tennis racket, toaster, train, truck, tv, umbrella, wine glass",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket",
+    "toaster",
+    "train",
+    "truck",
+    "tv",
+    "umbrella",
+    "wine glass"
+   ]
+  },
+  "even-toed ungulate": {
+   "raw": "cow, sheep, giraffe, zebra",
+   "members": [
+    "cow",
+    "giraffe",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "fixture": {
+   "raw": "bed, bench, bicycle, clock, couch, dining table, fire hydrant, keyboard, microwave, oven, parking meter, refrigerator, sink, stop sign, toilet, traffic light, tv, toaster, vase, wine glass",
+   "members": [
+    "bed",
+    "bench",
+    "bicycle",
+    "clock",
+    "couch",
+    "dining table",
+    "fire hydrant",
+    "keyboard",
+    "microwave",
+    "oven",
+    "parking meter",
+    "refrigerator",
+    "sink",
+    "stop sign",
+    "toaster",
+    "toilet",
+    "traffic light",
+    "tv",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "food": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "fruit": {
+   "raw": "apple,banana,orange",
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ]
+  },
+  "furnishing": {
+   "raw": "bed, bench, chair, clock, couch, dining table, keyboard, microwave, oven, refrigerator, remote, sink, toaster, toilet, tv, vase, wine glass",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "clock",
+    "couch",
+    "dining table",
+    "keyboard",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "sink",
+    "toaster",
+    "toilet",
+    "tv",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet"
+   ]
+  },
+  "home appliance": {
+   "raw": "microwave, oven, refrigerator, toaster, clock, television, laptop, keyboard, remote, hair drier",
+   "members": [
+    "clock",
+    "hair drier",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "toaster"
+   ]
+  },
+  "implement": {
+   "raw": "baseball bat, baseball glove, frisbee, hair drier, keyboard, knife, laptop, microwave, remote, scissors, sports ball, tennis racket, toaster, toothbrush, vase, wine glass",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "frisbee",
+    "hair drier",
+    "keyboard",
+    "knife",
+    "laptop",
+    "microwave",
+    "remote",
+    "scissors",
+    "sports ball",
+    "tennis racket",
+    "toaster",
+    "toothbrush",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "instrument": {
+   "raw": "baseball bat, baseball glove, frisbee, hair drier, keyboard, remote, scissors, tennis racket, tie, toaster, toothbrush, umbrella, wine glass",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "frisbee",
+    "hair drier",
+    "keyboard",
+    "remote",
+    "scissors",
+    "tennis racket",
+    "tie",
+    "toaster",
+    "toothbrush",
+    "umbrella",
+    "wine glass"
+   ]
+  },
+  "kitchen appliance": {
+   "raw": "microwave, oven, refrigerator, toaster, hair drier",
+   "members": [
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ]
+  },
+  "living thing": {
+   "raw": "apple, banana, bear, bird, cat, cow, dog, elephant, giraffe, horse, person, potted plant, sheep, zebra",
+   "members": [
+    "apple",
+    "banana",
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "person",
+    "potted plant",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "mammal": {
+   "raw": "bear, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "measuring instrument": {
+   "raw": "clock, keyboard, microwave, oven, remote, scissors, toaster, traffic light, tv, vase",
+   "members": [
+    "clock",
+    "keyboard",
+    "microwave",
+    "oven",
+    "remote",
+    "scissors",
+    "toaster",
+    "traffic light",
+    "tv",
+    "vase"
+   ]
+  },
+  "motor vehicle": {
+   "raw": "bus, car, motorcycle, truck",
+   "members": [
+    "bus",
+    "car",
+    "motorcycle",
+    "truck"
+   ]
+  },
+  "natural object": {
+   "raw": "apple, banana, bear, bird, boat, broccoli, carrot, cat, cow, elephant, fire hydrant, giraffe, horse, hot dog, person, potted plant, sheep, zebra",
+   "members": [
+    "apple",
+    "banana",
+    "bear",
+    "bird",
+    "boat",
+    "broccoli",
+    "carrot",
+    "cat",
+    "cow",
+    "elephant",
+    "fire hydrant",
+    "giraffe",
+    "horse",
+    "hot dog",
+    "person",
+    "potted plant",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "nutriment": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, orange, pizza, sandwich",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "odd-toed ungulate": {
+   "raw": "horse, zebra",
+   "members": [
+    "horse",
+    "zebra"
+   ]
+  },
+  "organism": {
+   "raw": "apple, banana, bear, bird, cat, cow, dog, elephant, giraffe, horse, mouse, person, potted plant, sheep, zebra",
+   "members": [
+    "apple",
+    "banana",
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "mouse",
+    "person",
+    "potted plant",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "placental": {
+   "raw": "bear, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "plant organ": {
+   "raw": "apple, banana, broccoli, carrot, orange, potted plant",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange",
+    "potted plant"
+   ]
+  },
+  "plant part": {
+   "raw": "apple, banana, broccoli, carrot, orange, potted plant",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange",
+    "potted plant"
+   ]
+  },
+  "plaything": {
+   "raw": "baseball bat,baseball glove,frisbee,sports ball,teddy bear,kite,skateboard,skis,snowboard,surfboard,tennis racket",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "teddy bear",
+    "tennis racket"
+   ]
+  },
+  "plumbing fixture": {
+   "raw": "sink, toilet",
+   "members": [
+    "sink",
+    "toilet"
+   ]
+  },
+  "produce": {
+   "raw": "apple, banana, broccoli, carrot, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ]
+  },
+  "public transport": {
+   "raw": "airplane, bus, train, truck",
+   "members": [
+    "airplane",
+    "bus",
+    "train",
+    "truck"
+   ]
+  },
+  "reproductive structure": {
+   "raw": "none",
+   "members": []
+  },
+  "ruminant": {
+   "raw": "cow, giraffe, horse, sheep",
+   "members": [
+    "cow",
+    "giraffe",
+    "horse",
+    "sheep"
+   ]
+  },
+  "seat": {
+   "raw": "bench, chair, couch, toilet",
+   "members": [
+    "bench",
+    "chair",
+    "couch",
+    "toilet"
+   ]
+  },
+  "self-propelled vehicle": {
+   "raw": "airplane,bicycle,bus,car,motorcycle,train,truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "sheet": {
+   "raw": "none",
+   "members": []
+  },
+  "sports equipment": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  },
+  "tableware": {
+   "raw": "bowl,cup,fork,knife,spoon,wine glass",
+   "members": [
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "wine glass"
+   ]
+  },
+  "timepiece": {
+   "raw": "clock",
+   "members": [
+    "clock"
+   ]
+  },
+  "tool": {
+   "raw": "baseball bat, baseball glove, bicycle, frisbee, hair drier, keyboard, knife, laptop, microwave, oven, remote, scissors, skateboard, skis, snowboard, sports ball, tennis racket, toaster, toothbrush, vacuum",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "hair drier",
+    "keyboard",
+    "knife",
+    "laptop",
+    "microwave",
+    "oven",
+    "remote",
+    "scissors",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "tennis racket",
+    "toaster",
+    "toothbrush"
+   ]
+  },
+  "ungulate": {
+   "raw": "cow, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "cow",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "vehicle": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "vertebrate": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "vessel": {
+   "raw": "boat, bottle, bowl, cup, vase, wine glass",
+   "members": [
+    "boat",
+    "bottle",
+    "bowl",
+    "cup",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "ware": {
+   "raw": "book, bottle, bowl, clock, cup, dining table, fork, knife, laptop, microwave, oven, remote, scissors, sink, spoon, toaster, toilet, traffic light, vase, wine glass",
+   "members": [
+    "book",
+    "bottle",
+    "bowl",
+    "clock",
+    "cup",
+    "dining table",
+    "fork",
+    "knife",
+    "laptop",
+    "microwave",
+    "oven",
+    "remote",
+    "scissors",
+    "sink",
+    "spoon",
+    "toaster",
+    "toilet",
+    "traffic light",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "wheeled vehicle": {
+   "raw": "bicycle,bus,car,motorcycle,train,truck",
+   "members": [
+    "bicycle",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  }
+ },
+ "_oi": {
+  "toy": {
+   "raw": "airplane,baseball bat,baseball glove,bear,bicycle,bus,car,frisbee,kite,sports ball,teddy bear,toy boat,toy car,toy train,toy truck,toy airplane,toy bicycle,toy bus,toy sports ball,toy frisbee,toy kite,toy teddy bear,toy basebal bat,toy baseball glove,toy bicycle,toy bus,toy car,toy frisbee,toy kite,toy sports ball,toy teddy bear\n\nNote: Some items like \"airplane\", \"car\", \"bus\", etc., are listed as both regular objects and their toy versions since the context does not specify whether to consider only the toy versions or include common names that could refer to toys. However, typically, these would not all be considered toys without the explicit \"toy\" prefix. Given the instruction, I've included them based on common usage where these terms can refer to toys.",
+   "members": [
+    "airplane",
+    "baseball bat",
+    "baseball glove",
+    "bear",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "frisbee",
+    "kite",
+    "sports ball",
+    "teddy bear",
+    "train",
+    "truck"
+   ]
+  },
+  "home appliance": {
+   "raw": "microwave, oven, refrigerator, toaster, clock, television, laptop, keyboard, remote, hair drier",
+   "members": [
+    "clock",
+    "hair drier",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "toaster"
+   ]
+  },
+  "plumbing fixture": {
+   "raw": "sink, toilet",
+   "members": [
+    "sink",
+    "toilet"
+   ]
+  },
+  "kitchenware": {
+   "raw": "bottle, bowl, cup, fork, knife, microwave, oven, refrigerator, sink, spoon, toaster, wine glass",
+   "members": [
+    "bottle",
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sink",
+    "spoon",
+    "toaster",
+    "wine glass"
+   ]
+  },
+  "kitchen utensil": {
+   "raw": "bottle, bowl, cup, fork, knife, spoon",
+   "members": [
+    "bottle",
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "spoon"
+   ]
+  },
+  "tableware": {
+   "raw": "bowl,cup,fork,knife,spoon,wine glass",
+   "members": [
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "wine glass"
+   ]
+  },
+  "kitchen appliance": {
+   "raw": "microwave, oven, refrigerator, toaster, hair drier",
+   "members": [
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ]
+  },
+  "furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet"
+   ]
+  },
+  "food": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "fruit": {
+   "raw": "apple,banana,orange",
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ]
+  },
+  "vegetable": {
+   "raw": "broccoli, carrot",
+   "members": [
+    "broccoli",
+    "carrot"
+   ]
+  },
+  "vehicle": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "land vehicle": {
+   "raw": "bicycle, bus, car, motorcycle, train, truck",
+   "members": [
+    "bicycle",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "clothing": {
+   "raw": "backpack, baseball glove, handbag, tie",
+   "members": [
+    "backpack",
+    "baseball glove",
+    "handbag",
+    "tie"
+   ]
+  },
+  "fashion accessory": {
+   "raw": "backpack, handbag, tie, umbrella",
+   "members": [
+    "backpack",
+    "handbag",
+    "tie",
+    "umbrella"
+   ]
+  },
+  "luggage and bags": {
+   "raw": "backpack, handbag, suitcase",
+   "members": [
+    "backpack",
+    "handbag",
+    "suitcase"
+   ]
+  },
+  "animal": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "mammal": {
+   "raw": "bear, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "carnivore": {
+   "raw": "bear, bird, cat, dog, eagle, giraffe, lion, tiger, wolf, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "dog",
+    "giraffe",
+    "zebra"
+   ]
+  },
+  "sports equipment": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  },
+  "tool": {
+   "raw": "baseball bat, baseball glove, bicycle, frisbee, hair drier, keyboard, knife, laptop, microwave, oven, remote, scissors, skateboard, skis, snowboard, sports ball, tennis racket, toaster, toothbrush, vacuum",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "hair drier",
+    "keyboard",
+    "knife",
+    "laptop",
+    "microwave",
+    "oven",
+    "remote",
+    "scissors",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "tennis racket",
+    "toaster",
+    "toothbrush"
+   ]
+  }
+ },
+ "_lex": {
+  "skewer": {
+   "raw": "none",
+   "members": []
+  },
+  "golf club": {
+   "raw": "none",
+   "members": []
+  },
+  "helicopter": {
+   "raw": "none",
+   "members": []
+  },
+  "milk": {
+   "raw": "none",
+   "members": []
+  },
+  "banner": {
+   "raw": "none",
+   "members": []
+  },
+  "edible corn": {
+   "raw": "none",
+   "members": []
+  },
+  "tote bag": {
+   "raw": "none",
+   "members": []
+  },
+  "eggplant": {
+   "raw": "none",
+   "members": []
+  },
+  "blazer": {
+   "raw": "none",
+   "members": []
+  },
+  "paintbrush": {
+   "raw": "none",
+   "members": []
+  },
+  "lettuce": {
+   "raw": "none",
+   "members": []
+  },
+  "bobby pin": {
+   "raw": "none",
+   "members": []
+  },
+  "signboard": {
+   "raw": "stop sign, traffic light",
+   "members": [
+    "stop sign",
+    "traffic light"
+   ]
+  },
+  "fruit juice": {
+   "raw": "none",
+   "members": []
+  },
+  "paper towel": {
+   "raw": "none",
+   "members": []
+  },
+  "police cruiser": {
+   "raw": "none",
+   "members": []
+  },
+  "pumpkin": {
+   "raw": "none",
+   "members": []
+  },
+  "snowmobile": {
+   "raw": "none",
+   "members": []
+  },
+  "brake light": {
+   "raw": "none",
+   "members": []
+  },
+  "recliner": {
+   "raw": "none",
+   "members": []
+  },
+  "radiator": {
+   "raw": "none",
+   "members": []
+  },
+  "diaper": {
+   "raw": "none",
+   "members": []
+  },
+  "animal": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "vehicle": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "food": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet"
+   ]
+  },
+  "electronic": {
+   "raw": "cell phone, clock, keyboard, laptop, microwave, remote, toaster, tv",
+   "members": [
+    "cell phone",
+    "clock",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "toaster",
+    "tv"
+   ]
+  },
+  "kitchenware": {
+   "raw": "bottle, bowl, cup, fork, knife, microwave, oven, refrigerator, sink, spoon, toaster, wine glass",
+   "members": [
+    "bottle",
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sink",
+    "spoon",
+    "toaster",
+    "wine glass"
+   ]
+  },
+  "sports equipment": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  }
+ },
+ "_o2_lex": {
+  "sleeping bag": {
+   "raw": "none",
+   "members": []
+  },
+  "muffin": {
+   "raw": "none",
+   "members": []
+  },
+  "magnet": {
+   "raw": "none",
+   "members": []
+  },
+  "mop": {
+   "raw": "none",
+   "members": []
+  },
+  "barrel": {
+   "raw": "none",
+   "members": []
+  },
+  "silo": {
+   "raw": "none",
+   "members": []
+  },
+  "bead": {
+   "raw": "none",
+   "members": []
+  },
+  "pottery": {
+   "raw": "bowl, cup, potted plant, vase",
+   "members": [
+    "bowl",
+    "cup",
+    "potted plant",
+    "vase"
+   ]
+  },
+  "power shovel": {
+   "raw": "none",
+   "members": []
+  },
+  "bandage": {
+   "raw": "none",
+   "members": []
+  },
+  "thermos bottle": {
+   "raw": "none",
+   "members": []
+  },
+  "blinker": {
+   "raw": "none",
+   "members": []
+  },
+  "tiger": {
+   "raw": "none",
+   "members": []
+  },
+  "lemon": {
+   "raw": "none",
+   "members": []
+  },
+  "lightbulb": {
+   "raw": "none",
+   "members": []
+  },
+  "crown": {
+   "raw": "none",
+   "members": []
+  },
+  "vest": {
+   "raw": "none",
+   "members": []
+  },
+  "crayon": {
+   "raw": "none",
+   "members": []
+  },
+  "cock": {
+   "raw": "none",
+   "members": []
+  },
+  "forklift": {
+   "raw": "none",
+   "members": []
+  },
+  "cruise ship": {
+   "raw": "none",
+   "members": []
+  },
+  "candy cane": {
+   "raw": "none",
+   "members": []
+  },
+  "animal": {
+   "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+   "members": [
+    "bear",
+    "bird",
+    "cat",
+    "cow",
+    "dog",
+    "elephant",
+    "giraffe",
+    "horse",
+    "sheep",
+    "zebra"
+   ]
+  },
+  "vehicle": {
+   "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "motorcycle",
+    "train",
+    "truck"
+   ]
+  },
+  "food": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, donut, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "donut",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet"
+   ]
+  },
+  "electronic": {
+   "raw": "cell phone, clock, keyboard, laptop, microwave, remote, toaster, tv",
+   "members": [
+    "cell phone",
+    "clock",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "toaster",
+    "tv"
+   ]
+  },
+  "kitchenware": {
+   "raw": "bottle, bowl, cup, fork, knife, microwave, oven, refrigerator, sink, spoon, toaster, wine glass",
+   "members": [
+    "bottle",
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sink",
+    "spoon",
+    "toaster",
+    "wine glass"
+   ]
+  },
+  "sports equipment": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  }
+ },
+ "_retail_2021": {
+  "Apparel & Accessories": {
+   "raw": "backpack, baseball bat, baseball glove, handbag, tie, umbrella",
+   "members": [
+    "backpack",
+    "baseball bat",
+    "baseball glove",
+    "handbag",
+    "tie",
+    "umbrella"
+   ]
+  },
+  "Electronics": {
+   "raw": "cell phone, clock, keyboard, laptop, microwave, remote, toaster, tv",
+   "members": [
+    "cell phone",
+    "clock",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "toaster",
+    "tv"
+   ]
+  },
+  "Electronics Accessories": {
+   "raw": "cell phone, keyboard, laptop, microwave, remote, scissors, toaster, tv, toothbrush, vase, wine glass",
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "remote",
+    "scissors",
+    "toaster",
+    "toothbrush",
+    "tv",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "Food, Beverages & Tobacco": {
+   "raw": "apple, banana, broccoli, cake, carrot, hot dog, orange, pizza, sandwich, wine glass",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich",
+    "wine glass"
+   ]
+  },
+  "Food Items": {
+   "raw": "apple, banana, broccoli, cake, carrot, doughnut, hot dog, pizza, sandwich, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ]
+  },
+  "Fruits & Vegetables": {
+   "raw": "apple, banana, broccoli, carrot, orange",
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ]
+  },
+  "Fresh & Frozen Fruits": {
+   "raw": "apple, banana, orange",
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ]
+  },
+  "Fresh & Frozen Vegetables": {
+   "raw": "broccoli, carrot",
+   "members": [
+    "broccoli",
+    "carrot"
+   ]
+  },
+  "Furniture": {
+   "raw": "bed, bench, chair, couch, dining table, potted plant, refrigerator, sink, toaster, toilet, vase",
+   "members": [
+    "bed",
+    "bench",
+    "chair",
+    "couch",
+    "dining table",
+    "potted plant",
+    "refrigerator",
+    "sink",
+    "toaster",
+    "toilet",
+    "vase"
+   ]
+  },
+  "Hardware": {
+   "raw": "airplane, bicycle, boat, bus, car, chair, clock, couch, dining table, keyboard, laptop, microwave, motorcycle, oven, refrigerator, remote, scissors, skateboard, skis, snowboard, spoon, sports ball, stop sign, suitcase, surfboard, teddy bear, tennis racket, tie, toaster, toilet, traffic light, train, truck, tv, umbrella, vase, wine glass",
+   "members": [
+    "airplane",
+    "bicycle",
+    "boat",
+    "bus",
+    "car",
+    "chair",
+    "clock",
+    "couch",
+    "dining table",
+    "keyboard",
+    "laptop",
+    "microwave",
+    "motorcycle",
+    "oven",
+    "refrigerator",
+    "remote",
+    "scissors",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "spoon",
+    "sports ball",
+    "stop sign",
+    "suitcase",
+    "surfboard",
+    "teddy bear",
+    "tennis racket",
+    "tie",
+    "toaster",
+    "toilet",
+    "traffic light",
+    "train",
+    "truck",
+    "tv",
+    "umbrella",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "Plumbing": {
+   "raw": "sink, toilet",
+   "members": [
+    "sink",
+    "toilet"
+   ]
+  },
+  "Plumbing Fixtures": {
+   "raw": "sink, toilet",
+   "members": [
+    "sink",
+    "toilet"
+   ]
+  },
+  "Health & Beauty": {
+   "raw": "hair drier, toothbrush",
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  "Personal Care": {
+   "raw": "hair drier,toothbrush",
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  "Home & Garden": {
+   "raw": "bed, bench, bottle, bowl, broom, chair, clock, couch, dining table, fork, knife, laptop, microwave, oven, potted plant, refrigerator, remote, scissors, sink, spoon, toaster, toilet, toothbrush, tv, vase, wine glass",
+   "members": [
+    "bed",
+    "bench",
+    "bottle",
+    "bowl",
+    "chair",
+    "clock",
+    "couch",
+    "dining table",
+    "fork",
+    "knife",
+    "laptop",
+    "microwave",
+    "oven",
+    "potted plant",
+    "refrigerator",
+    "remote",
+    "scissors",
+    "sink",
+    "spoon",
+    "toaster",
+    "toilet",
+    "toothbrush",
+    "tv",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "Decor": {
+   "raw": "bed, bench, bottle, bowl, clock, couch, dining table, keyboard, microwave, oven, potted plant, refrigerator, remote, scissors, sink, toaster, toilet, vase, wine glass",
+   "members": [
+    "bed",
+    "bench",
+    "bottle",
+    "bowl",
+    "clock",
+    "couch",
+    "dining table",
+    "keyboard",
+    "microwave",
+    "oven",
+    "potted plant",
+    "refrigerator",
+    "remote",
+    "scissors",
+    "sink",
+    "toaster",
+    "toilet",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "Kitchen & Dining": {
+   "raw": "apple, banana, bottle, bowl, broccoli, cake, carrot, chair, cup, dining table, fork, hot dog, knife, microwave, oven, refrigerator, sandwich, sink, spoon, toaster, wine glass",
+   "members": [
+    "apple",
+    "banana",
+    "bottle",
+    "bowl",
+    "broccoli",
+    "cake",
+    "carrot",
+    "chair",
+    "cup",
+    "dining table",
+    "fork",
+    "hot dog",
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sandwich",
+    "sink",
+    "spoon",
+    "toaster",
+    "wine glass"
+   ]
+  },
+  "Kitchen Appliances": {
+   "raw": "microwave, oven, refrigerator, toaster, sink, kettle, stove, dishwasher, blender, coffee machine, food processor, can opener, electric grill, mixer, toaster oven, juicer, rice cooker, deep fryer, air fryer, espresso machine, garbage disposal, ice maker, microwave oven, waffle maker, crock pot, slow cooker, stand mixer, hand mixer, electric knife, knife sharpener, bread maker, popcorn maker, steam cleaner, steam mop, steam oven, steam wand, steam iron, steam mop, steam cleaner, steam generator, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop, steam cleaner, steam mop,",
+   "members": [
+    "knife",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "sink",
+    "toaster"
+   ]
+  },
+  "Tableware": {
+   "raw": "bowl,cup,fork,knife,spoon,wine glass",
+   "members": [
+    "bowl",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "wine glass"
+   ]
+  },
+  "Flatware": {
+   "raw": "fork, knife, spoon",
+   "members": [
+    "fork",
+    "knife",
+    "spoon"
+   ]
+  },
+  "Luggage & Bags": {
+   "raw": "backpack, handbag, suitcase",
+   "members": [
+    "backpack",
+    "handbag",
+    "suitcase"
+   ]
+  },
+  "Sporting Goods": {
+   "raw": "baseball bat,baseball glove,bicycle,bike,frisbee,skateboard,skis,snowboard,sports ball,tennis racket,surfboard",
+   "members": [
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "frisbee",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "surfboard",
+    "tennis racket"
+   ]
+  },
+  "Outdoor Recreation": {
+   "raw": "backpack, baseball bat, baseball glove, bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket",
+   "members": [
+    "backpack",
+    "baseball bat",
+    "baseball glove",
+    "bicycle",
+    "boat",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ]
+  },
+  "Winter Sports & Activities": {
+   "raw": "skis, snowboard",
+   "members": [
+    "skis",
+    "snowboard"
+   ]
+  },
+  "Skiing & Snowboarding": {
+   "raw": "skis, snowboard",
+   "members": [
+    "skis",
+    "snowboard"
+   ]
+  }
+ }
+}

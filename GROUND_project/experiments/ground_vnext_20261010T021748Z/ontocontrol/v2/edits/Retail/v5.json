@@ -1,0 +1,473 @@
+{
+ "Apparel & Accessories": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "handbag",
+     "tie"
+    ]
+   }
+  ],
+  "members": [
+   "handbag",
+   "tie"
+  ]
+ },
+ "Electronics": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Electronics Accessories",
+     "cell phone",
+     "laptop"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ]
+ },
+ "Electronics Accessories": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "keyboard",
+     "remote"
+    ]
+   }
+  ],
+  "members": [
+   "keyboard",
+   "remote"
+  ]
+ },
+ "Food, Beverages & Tobacco": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Food Items"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ]
+ },
+ "Food Items": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Fruits & Vegetables",
+     "donut"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ]
+ },
+ "Fruits & Vegetables": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Fresh & Frozen Fruits",
+     "Fresh & Frozen Vegetables"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ]
+ },
+ "Fresh & Frozen Fruits": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "Fresh & Frozen Vegetables": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "broccoli",
+     "carrot"
+    ]
+   }
+  ],
+  "members": [
+   "broccoli",
+   "carrot"
+  ]
+ },
+ "Furniture": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bench",
+     "chair",
+     "couch"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ]
+ },
+ "Hardware": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Plumbing"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ]
+ },
+ "Plumbing": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Plumbing Fixtures"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ]
+ },
+ "Plumbing Fixtures": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ]
+ },
+ "Health & Beauty": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Personal Care"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ]
+ },
+ "Personal Care": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "toothbrush"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ]
+ },
+ "Home & Garden": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Decor v2",
+     "Kitchen & Dining"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bowl",
+   "clock",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase",
+   "zebra"
+  ]
+ },
+ "Kitchen & Dining": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Kitchen Appliances",
+     "Tableware",
+     "retail_new1"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bowl",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "zebra"
+  ]
+ },
+ "Kitchen Appliances": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ]
+ },
+ "Tableware": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Flatware",
+     "bowl"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "fork"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "spoon"
+  ]
+ },
+ "Flatware": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "fork",
+   "spoon"
+  ]
+ },
+ "Sporting Goods": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Outdoor Recreation",
+     "baseball bat"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "bicycle",
+   "hair drier",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "Outdoor Recreation": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Winter Sports & Activities",
+     "bicycle",
+     "skateboard",
+     "surfboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hair drier"
+    ]
+   }
+  ],
+  "members": [
+   "bicycle",
+   "hair drier",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "Winter Sports & Activities": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Skiing & Snowboarding"
+    ]
+   }
+  ],
+  "members": [
+   "skis",
+   "snowboard"
+  ]
+ },
+ "Skiing & Snowboarding": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skis",
+     "snowboard"
+    ]
+   }
+  ],
+  "members": [
+   "skis",
+   "snowboard"
+  ]
+ },
+ "retail_new1": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zebra",
+     "bear"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "zebra"
+  ]
+ },
+ "Decor v2": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "vase"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "vase"
+  ]
+ },
+ "Luggage & Bags v3": {
+  "family": "RETAIL",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "suitcase"
+    ]
+   }
+  ],
+  "members": [
+   "backpack",
+   "suitcase"
+  ]
+ }
+}

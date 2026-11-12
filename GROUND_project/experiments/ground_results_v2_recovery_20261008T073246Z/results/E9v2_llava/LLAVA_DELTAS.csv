@@ -1,0 +1,62 @@
+family,metric,target,baseline,matching,baseline_mean,target_mean,delta_pp,ci95_pp,n_seed_pairs,n_images,outcome,effect_size_d
+captions,chair_s,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),49.8,49.13,-0.67,"[-3.40,+2.40]",3,500,TIE,-0.426
+captions,chair_i,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),25.4,25.53,0.13,"[-1.25,+1.52]",3,500,TIE,0.192
+captions,object_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),74.6,74.47,-0.13,"[-1.52,+1.24]",3,500,TIE,-0.192
+captions,object_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),77.28,77.44,0.16,"[-1.18,+1.55]",3,500,TIE,0.22
+captions,object_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),75.92,75.92,0.01,"[-0.87,+0.95]",3,500,TIE,0.012
+captions,objects_per_caption,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),324.4,325.73,1.33,"[-7.20,+9.40]",3,500,TIE,0.29
+captions,words,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA-1.5-7B backbone,same images/eval seeds (seed-paired),8276.13,8297.93,21.8,"[-75.80,+125.40]",3,500,TIE,0.429
+captions,chair_s,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",49.13,49.13,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,chair_i,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",25.53,25.53,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,object_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",74.47,74.47,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,object_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",77.44,77.44,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,object_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",75.92,75.92,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,objects_per_caption,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",325.73,325.73,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,words,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + GROUND released (port defect: constraint inert),"same checkpoints, seed-paired",8297.93,8297.93,0.0,"[+0.00,+0.00]",3,500,TIE,0.0
+captions,chair_s,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",32.53,32.67,0.13,"[-3.60,+3.80]",3,500,TIE,0.076
+captions,chair_i,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",17.13,17.02,-0.11,"[-1.48,+1.23]",3,500,TIE,-0.175
+captions,object_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",49.54,49.64,0.11,"[-1.24,+1.48]",3,500,TIE,0.175
+captions,object_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",50.92,51.23,0.31,"[-0.91,+1.69]",3,500,TIE,0.48
+captions,object_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",50.22,50.42,0.21,"[-0.79,+1.29]",3,500,TIE,0.418
+captions,objects_per_caption,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",213.87,214.73,0.87,"[-5.60,+9.00]",3,500,TIE,0.256
+captions,words,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port, locked variant)",LLaVA + fixed port + LEGACY S-CRD (fix-only control),"same checkpoints, seed-paired",5452.2,5497.4,45.2,"[-32.20,+164.00]",3,500,TIE,0.814
+binary,accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",86.17,86.63,0.47,"[-1.11,+2.10]",3,437,TIE,0.601
+binary,precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",93.09,91.95,-1.14,"[-2.90,+0.64]",3,437,TIE,-1.264
+binary,recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",77.88,80.03,2.16,"[-0.92,+4.73]",3,437,TIE,1.543
+binary,f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",84.8,85.57,0.77,"[-1.13,+2.70]",3,437,TIE,0.841
+binary,yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",41.43,43.1,1.67,"[-0.10,+3.06]",3,437,TIE,1.986
+binary,adversarial_accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",83.63,83.95,0.32,"[-2.63,+3.80]",3,437,TIE,0.192
+binary,adversarial_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",87.46,86.08,-1.38,"[-5.38,+2.68]",3,437,TIE,-0.682
+binary,adversarial_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",76.39,78.68,2.29,"[-3.50,+7.69]",3,437,TIE,0.803
+binary,adversarial_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",81.54,82.2,0.67,"[-3.00,+4.97]",3,437,TIE,0.327
+binary,adversarial_yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",41.38,43.29,1.91,"[-1.29,+4.70]",3,437,TIE,1.172
+binary,popular_accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",86.44,86.25,-0.19,"[-2.14,+1.79]",3,437,TIE,-0.185
+binary,popular_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",94.5,92.22,-2.28,"[-5.52,+0.86]",3,437,TIE,-1.41
+binary,popular_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",77.12,78.9,1.77,"[-1.82,+4.93]",3,437,TIE,1.105
+binary,popular_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",84.93,85.04,0.11,"[-2.16,+2.33]",3,437,TIE,0.095
+binary,popular_yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",40.4,42.35,1.95,"[-0.56,+4.03]",3,437,TIE,1.733
+binary,random_accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",88.2,89.53,1.32,"[-0.30,+2.94]",3,437,TIE,1.586
+binary,random_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",96.87,97.19,0.32,"[-0.01,+2.10]",3,437,TIE,0.567
+binary,random_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",79.84,82.19,2.36,"[-0.56,+5.53]",3,437,TIE,1.542
+binary,random_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",87.52,89.05,1.53,"[-0.35,+3.52]",3,437,TIE,1.571
+binary,random_yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA-1.5-7B backbone,"same POPE items, seed-paired",42.57,43.68,1.11,"[-0.32,+2.82]",3,437,TIE,1.341
+binary,accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",86.63,86.63,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",91.95,91.95,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",80.03,80.03,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",85.57,85.57,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",43.1,43.1,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,adversarial_accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",83.95,83.95,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,adversarial_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",86.08,86.08,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,adversarial_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",78.68,78.68,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,adversarial_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",82.2,82.2,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,adversarial_yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",43.29,43.29,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,popular_accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",86.25,86.25,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,popular_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",92.22,92.22,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,popular_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",78.9,78.9,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,popular_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",85.04,85.04,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,popular_yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",42.35,42.35,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,random_accuracy,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",89.53,89.53,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,random_precision,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",97.19,97.19,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,random_recall,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",82.19,82.19,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,random_f1,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",89.05,89.05,0.0,"[+0.00,+0.00]",3,437,TIE,0.0
+binary,random_yes_rate,"LLaVA-1.5 + GROUND v4.2.8-rc1 (fixed port), POPE",LLaVA + GROUND v4.2.7 claim rule (released port),"same checkpoints/fusion, seed-paired",43.68,43.68,0.0,"[+0.00,+0.00]",3,437,TIE,0.0

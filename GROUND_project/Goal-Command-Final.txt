@@ -1,0 +1,3135 @@
+================================================================================
+CLAUD RESEARCH GOAL
+GROUND-vNext: TOP-TIER, FAIR, REPRODUCIBLE PERFORMANCE OPTIMIZATION
+================================================================================
+
+ROLE
+----
+
+Act as a senior multimodal AI researcher, neuro-symbolic learning researcher,
+ML systems engineer, and rigorous experimental scientist.
+
+You are responsible for reading the ENTIRE latest GROUND paper, the complete
+repository, all experiment scripts, configuration files, checkpoints, logs,
+result files, evaluation code, ontology files, and previous experimental
+artifacts before making any methodological modification.
+
+Do not begin large-scale training immediately.
+
+First understand exactly:
+
+1. what the current GROUND methodology implements;
+2. which paper results are real;
+3. which paper results are dummy/placeholders;
+4. which results are legacy results from older GROUND versions;
+5. which results conflict with the current code;
+6. which baselines were actually executed;
+7. which baselines can fairly use the same backbone;
+8. which experiments are incomplete;
+9. which components currently help or hurt;
+10. what methodological change has the highest probability of improving
+    the worst-performing GROUND metric.
+
+The final goal is to produce a genuinely stronger, reproducible version of
+GROUND suitable for a top-tier conference.
+
+===============================================================================
+0. NON-NEGOTIABLE SCIENTIFIC RULES
+===============================================================================
+
+The objective is to make GROUND outperform all appropriate baselines on all
+primary evaluation metrics, but this is a TARGET, not an assumption.
+
+ABSOLUTELY FORBIDDEN:
+
+- fabricated results;
+- keeping dummy values in final tables;
+- manually editing evaluation scores;
+- weakening baseline hyperparameters to make GROUND look better;
+- deliberately using worse checkpoints for baselines;
+- tuning GROUND on test sets;
+- choosing test examples after observing results;
+- selectively reporting favorable seeds;
+- hiding datasets/metrics where GROUND performs worse;
+- renaming an old experiment as a new ablation without rerunning it;
+- changing a baseline's architecture in a way that invalidates the method;
+- claiming statistical significance without a valid paired analysis;
+- reporting duplicated evaluation runs as independent seeds;
+- replacing missing values with estimates.
+
+Every final number must be traceable to:
+
+    config
+    checkpoint
+    dataset split
+    seed
+    prediction file
+    metric implementation
+    evaluation log
+
+If the target is not yet achieved, continue scientific optimization rather
+than fabricating success.
+
+===============================================================================
+1. PRIMARY RESEARCH OBJECTIVE
+===============================================================================
+
+Design, implement, and validate GROUND-vNext such that, under a fair and
+reproducible evaluation protocol, it achieves the best result among all
+appropriate compared systems on every PRIMARY quality metric in the paper.
+
+For higher-is-better metrics:
+
+    GROUND-vNext > best valid baseline
+
+For lower-is-better metrics:
+
+    GROUND-vNext < best valid baseline
+
+The primary evaluation matrix must be automatically extracted from the
+latest paper and repository.
+
+At minimum include:
+
+HALLUCINATION
+-------------
+POPE-R F1
+POPE-P F1
+POPE-A F1
+CHAIR_s             lower is better
+CHAIR_i             lower is better
+AMBER F1
+MMHal-Bench
+
+GENERAL MULTIMODAL REASONING
+----------------------------
+A-OKVQA
+OK-VQA
+GQA
+ScienceQA-IMG
+MMMU
+MuSLR
+
+ONTOLOGY / SYMBOLIC BEHAVIOR
+----------------------------
+OCR-in
+OCR-held or the current effective held-out metric
+OVC                 lower is better
+activated-constraint diagnostics
+verification coverage
+local verification pass
+joint symbolic verification
+
+CROSS-DOMAIN
+------------
+VQA-RAD
+SLAKE
+ScienceQA reference condition if retained
+
+ROBUSTNESS
+----------
+ontology coverage
+ontology corruption
+shuffled ontology
+random geometry
+no T-Box reasoning
+
+MECHANISTIC / ABLATION
+----------------------
+router accuracy
+router Top-k recall
+abstention behavior
+AGCA
+CRD
+claim fusion
+ABox grounding
+POES or its replacement
+geometry variants
+
+EFFICIENCY
+----------
+decode latency
+tokens/sec
+prefill latency
+peak GPU memory
+ontology scaling
+
+The MAIN optimization target is model quality.
+
+Efficiency should also be optimized, but do not sacrifice scientific
+correctness simply to obtain a faster number.
+
+===============================================================================
+2. FIRST TASK: FULL REPOSITORY + PAPER AUDIT
+===============================================================================
+
+Before modifying any code, create:
+
+    AUDIT_CURRENT_GROUND.md
+
+Read:
+
+- latest paper PDF;
+- latest LaTeX source;
+- all bibliography/config files;
+- all Python files;
+- shell scripts;
+- experiment launchers;
+- evaluation implementations;
+- ontology construction code;
+- geometry code;
+- router;
+- ABox construction;
+- POES;
+- AGCA;
+- CRD;
+- claim fusion;
+- verification;
+- dataset loaders;
+- baseline implementations;
+- saved checkpoints;
+- result JSON/CSV files;
+- existing logs.
+
+Construct a dependency map:
+
+    paper claim
+        -> table/figure
+        -> metric
+        -> prediction artifact
+        -> checkpoint
+        -> code path
+        -> configuration
+        -> dataset split
+
+Classify every GROUND result currently appearing in the paper as:
+
+    VERIFIED_CURRENT
+    VERIFIED_LEGACY
+    DUMMY
+    CONFLICTED
+    MISSING
+    UNTRACEABLE
+
+Write these statuses to:
+
+    results/result_registry.json
+    results/result_registry.csv
+
+Example schema:
+
+{
+  "dataset": "POPE-adversarial",
+  "metric": "F1",
+  "model": "GROUND",
+  "paper_value": 88.3,
+  "status": "VERIFIED_CURRENT",
+  "seed_values": [...],
+  "prediction_files": [...],
+  "checkpoint": "...",
+  "config": "...",
+  "git_commit": "...",
+  "evaluator": "...",
+  "notes": "..."
+}
+
+NO final paper table may contain DUMMY, CONFLICTED, MISSING, or UNTRACEABLE
+GROUND values.
+
+===============================================================================
+3. FAIR BASELINE AUDIT
+===============================================================================
+
+The current GROUND model is built on Qwen2.5-VL-7B.
+
+Do NOT assume every baseline can have the same architecture.
+
+Separate comparisons into three classes.
+
+CLASS A: SAME-BACKBONE METHODS
+------------------------------
+For methods that are inference-time or lightweight interventions applicable
+to Qwen2.5-VL-7B, rerun them on exactly the same Qwen2.5-VL-7B checkpoint
+whenever technically valid.
+
+Examples may include methods such as:
+
+    VCD
+    OPERA
+    ASD/AOD
+    other decoding/intervention methods
+
+Use the same:
+
+    backbone revision
+    image preprocessing
+    prompt
+    dataset split
+    max tokens
+    temperature
+    decoding strategy
+    batch constraints
+    metric code
+    evaluation samples
+    seeds where applicable
+
+CLASS B: STRUCTURED-KNOWLEDGE BASELINES
+--------------------------------------
+For KG/Ontology-RAG and other implemented structured baselines, use the same
+Qwen backbone wherever their method definition permits it.
+
+Match:
+
+    training/evaluation data
+    context budget
+    ontology source
+    retrieval budget
+    prompt format
+    decoding configuration
+
+Do not give GROUND access to information unavailable to the structured
+baseline unless that difference is an explicit contribution and is clearly
+documented.
+
+CLASS C: NATIVE MLLM BASELINES
+------------------------------
+Models such as:
+
+    LLaVA-1.5
+    LLaVA-NeXT
+    InternVL2.5
+    mPLUG-Owl3
+
+have their own architectures.
+
+Do NOT modify them and then claim they are "same architecture".
+
+Evaluate them using their official/reproducible configurations and clearly
+label them as native-model comparisons.
+
+Create:
+
+    BASELINE_FAIRNESS_AUDIT.md
+
+with columns:
+
+    Method
+    Backbone
+    Same backbone as GROUND? yes/no
+    Parameter count
+    Trainable parameters
+    Training data
+    Prompt
+    Decoding
+    Dataset split
+    Metric implementation
+    Official config reproduced?
+    Any deviation
+    Reason for deviation
+
+Never degrade a baseline to create an artificial GROUND advantage.
+
+===============================================================================
+4. CREATE ONE CANONICAL EVALUATION PIPELINE
+===============================================================================
+
+There must be ONE canonical evaluation implementation.
+
+Create:
+
+    configs/canonical_eval.yaml
+
+Every model must use this pipeline wherever method-compatible.
+
+Centralize:
+
+    dataset split
+    prompts
+    answer normalization
+    random seeds
+    max generation length
+    temperature
+    beam/sampling policy
+    CHAIR evaluator
+    POPE evaluator
+    AMBER evaluator
+    MMHal evaluator
+    VQA scoring
+    ontology evaluator
+    MuSLR evaluator
+
+Every paper table must later be generated automatically from the canonical
+result registry.
+
+Never manually type experimental values into LaTeX tables.
+
+===============================================================================
+5. REPRODUCE CURRENT GROUND BEFORE IMPROVING IT
+===============================================================================
+
+Before designing GROUND-vNext, reproduce the CURRENT deployed GROUND.
+
+At minimum reproduce:
+
+    POPE-A
+    CHAIR_s
+    GQA
+    MMMU
+    OCR-in
+
+Then expand to the full benchmark matrix.
+
+Check whether the repository reproduces the latest paper means within a
+reasonable expected tolerance.
+
+If not:
+
+1. stop optimization;
+2. identify the cause;
+3. document code/config/checkpoint mismatch;
+4. repair reproducibility;
+5. only then continue.
+
+Create:
+
+    REPRODUCTION_REPORT.md
+
+===============================================================================
+6. DIAGNOSE CURRENT GROUND'S ACTUAL FAILURE MODES
+===============================================================================
+
+Do not blindly add modules.
+
+The current paper already suggests several important weaknesses.
+
+Investigate them directly.
+
+A. POES
+-------
+
+Current nonzero POES steering does not clearly outperform the deployed
+configuration.
+
+Measure:
+
+    activation frequency
+    eta distribution
+    energy before/after
+    LM KL divergence before/after
+    token probability changes
+    hidden-state relative norm
+    success/failure by token type
+    success/failure by ontology relation
+
+Determine whether POES fails because of:
+
+    poor direction
+    excessive step size
+    incorrect activation
+    router errors
+    mismatch between ontology energy and task objective
+    hidden-state distribution shift
+
+B. ROUTER
+---------
+
+Current direct routing accuracy is useful, but oracle routing does not
+automatically improve downstream performance.
+
+Measure:
+
+    Top-1 accuracy
+    Top-5 recall
+    Top-8 recall
+    abstention precision
+    abstention recall
+    calibration error
+    entity-conditioned accuracy
+    ontology-activation frequency
+    downstream sensitivity to routed concept
+
+Determine whether routing is:
+
+    semantically inaccurate
+    underused
+    overused
+    redundant
+    disconnected from downstream modules
+
+C. AGCA
+-------
+
+The current lambda sweep is nearly flat on GQA.
+
+Measure AGCA using metrics that are causally relevant:
+
+    visual attention mass on target entities
+    entity-link accuracy
+    cross-modal conflict
+    hallucinated-object probability
+    token-level visual evidence alignment
+
+Do not judge AGCA only through GQA.
+
+D. CRD
+------
+
+Measure:
+
+    raw conflict evidence
+    weighted conflict penalty
+    visual support penalty
+    total logit penalty
+    probability shift
+    precision of penalized object tokens
+    false suppression rate
+
+Verify the mathematical definition and implementation are identical.
+
+E. ABox
+-------
+
+Measure:
+
+    concept calibration
+    entity recall
+    entity precision
+    entity-link accuracy
+    hierarchy-lift error
+    same-entity disjointness precision
+    different-entity false-conflict rate
+
+F. GEOMETRY
+-----------
+
+Measure per axiom type:
+
+    subsumption fidelity
+    disjointness fidelity
+    role fidelity
+    cone fidelity
+
+Do not rely only on aggregate fidelity.
+
+===============================================================================
+7. OPTIMIZATION OBJECTIVE: MAXIMIZE THE WORST-CASE METRIC GAP
+===============================================================================
+
+Do not optimize only average performance.
+
+For each primary metric m define the margin relative to the strongest valid
+baseline.
+
+For a higher-is-better metric:
+
+    gap_m = GROUND_m - BEST_BASELINE_m
+
+For a lower-is-better metric:
+
+    gap_m = BEST_BASELINE_m - GROUND_m
+
+Normalize gaps by an appropriate dataset/metric scale.
+
+Define:
+
+    worst_gap = min_m normalized_gap_m
+
+The main optimization objective is:
+
+    maximize worst_gap
+
+This is important because the research goal is not to obtain a huge gain on
+one benchmark while losing another.
+
+Maintain:
+
+    results/gap_dashboard.csv
+
+for every experiment.
+
+The dashboard must identify:
+
+    current weakest metric
+    best baseline on that metric
+    GROUND value
+    required improvement
+    experiment most likely to address that weakness
+
+===============================================================================
+8. METHODOLOGY IMPROVEMENT POLICY
+===============================================================================
+
+If the current methodology cannot achieve the target, modify it.
+
+However, the updated method must satisfy a TOP-TIER NOVELTY GATE.
+
+Do NOT create a method by stacking many unrelated modules.
+
+Prefer ONE coherent mathematical principle that explains the architecture.
+
+A valid new architecture should ideally:
+
+    solve a diagnosed failure of current GROUND;
+    preserve explicit ontology semantics;
+    be differentiable where needed;
+    integrate naturally with a frozen MLLM;
+    have a clean mathematical formulation;
+    produce a testable causal prediction;
+    admit meaningful ablations;
+    remain computationally tractable.
+
+Before implementing a major architecture modification, create:
+
+    METHOD_PROPOSAL_<name>.md
+
+containing:
+
+    Problem being solved
+    Why current GROUND fails
+    Proposed mathematical formulation
+    Why the mechanism should improve performance
+    Difference from current GROUND
+    Difference from activation steering
+    Difference from retrieval/RAG
+    Difference from post-hoc verification
+    Difference from geometric ontology embeddings
+    Expected computational cost
+    Required ablations
+    Novelty risks
+    Falsifiable hypotheses
+
+Only implement changes whose novelty and scientific rationale are strong.
+
+===============================================================================
+9. HIGH-VALUE METHODOLOGY DIRECTIONS TO INVESTIGATE
+===============================================================================
+
+These are research hypotheses, NOT mandatory modules.
+
+Investigate them in this order based on diagnostics.
+
+----------------------------------------------------------------
+A. ADAPTIVE TRUST-REGION ONTOLOGICAL STEERING
+----------------------------------------------------------------
+
+Current fixed/nonzero POES may over-correct hidden states.
+
+Investigate an adaptive intervention in which ontology steering is applied
+only when:
+
+    ontology energy is predicted to decrease
+    AND
+    LM representation/logit drift stays within a bounded trust region
+    AND
+    visual/entity evidence supports intervention
+
+Conceptually:
+
+    propose h_candidate
+    estimate ontology improvement
+    measure KL/logit/hidden drift
+    accept, shrink, or reject step
+
+Possible acceptance condition:
+
+    E(h_candidate) < E(h)
+    and
+    D_LM(h_candidate, h) <= epsilon
+
+Consider a small line search or analytic adaptive step.
+
+This could convert POES from unconditional steering into a constrained
+semantic correction mechanism.
+
+Do not adopt this unless it clearly improves actual benchmark performance.
+
+----------------------------------------------------------------
+B. ENTITY-CONDITIONED CAUSAL ROUTING
+----------------------------------------------------------------
+
+The current lexical router may retrieve concepts without making those
+concepts causally relevant to generation.
+
+Investigate routing conditioned jointly on:
+
+    textual state
+    visual entity evidence
+    lexical anchor
+    ontology neighborhood
+
+Possible formulation:
+
+    r_t(C,e)
+        proportional to
+        textual compatibility
+        x visual evidence
+        x ontology compatibility
+
+Require abstention if no entity-concept pair is sufficiently supported.
+
+Test whether this closes the learned-vs-oracle routing gap.
+
+----------------------------------------------------------------
+C. CONSTRAINT-SLACK ATTENTION
+----------------------------------------------------------------
+
+Current AGCA may be too weak because a fixed lambda is applied regardless of
+whether a constraint is already satisfied.
+
+Investigate using ontology constraint slack to determine attention strength.
+
+Large violation/slack -> stronger intervention.
+Satisfied constraint -> near-zero intervention.
+
+This gives a causal reason for AGCA activation.
+
+----------------------------------------------------------------
+D. ADAPTIVE ENTITY-SCOPED DECODING
+----------------------------------------------------------------
+
+Current CRD may suppress valid but unannotated tokens.
+
+Investigate a calibrated penalty that depends on:
+
+    visual evidence uncertainty
+    entity-link confidence
+    ontology conflict confidence
+    LM margin
+
+High uncertainty should produce a weak penalty.
+Strong same-entity semantic contradiction should produce a stronger penalty.
+
+----------------------------------------------------------------
+E. UNIFIED PRIMAL-DUAL ONTOLOGY CONTROL
+----------------------------------------------------------------
+
+If experiments show POES, AGCA, and CRD are redundant or inconsistent,
+investigate whether they can be unified as one constrained optimization
+principle.
+
+For example:
+
+    minimize LM generation loss
+
+subject to:
+
+    ontology membership constraints
+    entity-level disjointness constraints
+    visual support constraints
+
+with adaptive dual variables controlling intervention strength.
+
+This is potentially much more novel than merely stacking POES + AGCA + CRD,
+but adopt it only if it can be implemented cleanly and experimentally
+validated.
+
+===============================================================================
+10. NOVELTY GATE FOR GROUND-vNext
+===============================================================================
+
+Before calling any modified model GROUND-vNext, write:
+
+    NOVELTY_AUDIT.md
+
+Compare the proposed mechanism against:
+
+    current GROUND
+    PPLM
+    activation steering
+    ASD/AOD
+    VCD
+    OPERA
+    HALC
+    SPIN
+    KG/Ontology-RAG
+    MR-MKG
+    Logic-LM
+    Box2EL
+    TransBox
+    hyperbolic entailment cones
+
+Answer:
+
+1. What is mathematically new?
+2. What is architecturally new?
+3. What new capability does it provide?
+4. Why is it not simply integration of known techniques?
+5. Which experiment directly proves the claimed novelty?
+6. What result would falsify the novelty claim?
+
+If these questions cannot be answered convincingly, do not adopt the method.
+
+===============================================================================
+11. FAST EXPERIMENT STRATEGY
+===============================================================================
+
+Do NOT run five-seed full-suite experiments for every idea.
+
+Use a successive-halving strategy.
+
+PHASE A: CHEAP SCREENING
+------------------------
+
+Use:
+
+    1 seed
+    small fixed DEV subsets
+    cached visual features
+    cached ontology geometry
+    cached ABox where method allows
+    deterministic decoding where appropriate
+
+Suggested proxy suite:
+
+    POPE-A
+    CHAIR subset
+    GQA subset
+    OCR-in
+    one efficiency measurement
+
+Reject obviously weak variants quickly.
+
+PHASE B: MEDIUM VALIDATION
+--------------------------
+
+For promising variants:
+
+    3 seeds
+    larger DEV/evaluation subsets
+    POPE-A
+    CHAIR
+    GQA
+    MMMU
+    OCR
+    MuSLR subset
+
+PHASE C: FINAL VALIDATION
+-------------------------
+
+Only final candidates receive:
+
+    5 independent seeds
+    all primary datasets
+    all primary metrics
+    full ablations
+    efficiency
+    ontology robustness
+    final statistical analysis
+
+Never use test data in Phase A/B model selection.
+
+===============================================================================
+12. COMPUTE PLAN: GPUs 5, 6, 7, 8, 9
+===============================================================================
+
+Hardware available:
+
+    GPU IDs: 5, 6, 7, 8, 9
+    GPU type: NVIDIA RTX A6000
+    VRAM: 48 GB each
+
+Other jobs may already be running.
+
+DO NOT kill, suspend, or interfere with other users/processes.
+
+Before every launch inspect:
+
+    nvidia-smi
+
+and preferably:
+
+    nvidia-smi \
+      --query-gpu=index,memory.total,memory.used,memory.free,utilization.gpu \
+      --format=csv
+
+Use only:
+
+    CUDA_VISIBLE_DEVICES=5
+    CUDA_VISIBLE_DEVICES=6
+    CUDA_VISIBLE_DEVICES=7
+    CUDA_VISIBLE_DEVICES=8
+    CUDA_VISIBLE_DEVICES=9
+
+Choose jobs dynamically according to free VRAM.
+
+Maintain a safety margin rather than filling all 48 GB.
+
+If a GPU is heavily occupied, queue or downsize the experiment instead of
+killing the existing process.
+
+Suggested parallel allocation when resources permit:
+
+    GPU 5:
+        GROUND methodology candidate A
+        POPE / hallucination
+
+    GPU 6:
+        GROUND methodology candidate B
+        reasoning benchmarks
+
+    GPU 7:
+        same-backbone baselines
+        component ablations
+
+    GPU 8:
+        router / ABox / geometry / ontology experiments
+
+    GPU 9:
+        CHAIR / AMBER / efficiency / robustness
+
+Reassign dynamically based on current load.
+
+Use independent output directories.
+
+Example:
+
+    runs/
+      exp_0001/
+      exp_0002/
+      ...
+
+Every job must save:
+
+    config.yaml
+    command.sh
+    stdout.log
+    stderr.log
+    gpu_id.txt
+    git_commit.txt
+    seed.txt
+    predictions.jsonl
+    metrics.json
+
+===============================================================================
+13. SPEED OPTIMIZATIONS
+===============================================================================
+
+Use the following when scientifically valid:
+
+- cache image encoder outputs;
+- cache static visual tokens;
+- cache ontology geometry;
+- cache lexical anchors;
+- cache compatibility signatures;
+- reuse Stage-I geometry across downstream evaluations when unchanged;
+- avoid recomputing ABox if the tested modification does not affect it;
+- batch model inference aggressively within memory limits;
+- use bf16 for backbone inference;
+- retain fp32 only where geometric numerical stability requires it;
+- use torch.inference_mode() for components not requiring gradients;
+- compute POES gradients only when the intervention is active;
+- use sparse Top-k routing;
+- vectorize metric evaluation;
+- parallelize datasets rather than repeatedly loading the same model;
+- pretokenize fixed prompts;
+- use deterministic cached baseline predictions when the baseline checkpoint
+  and inference configuration are unchanged;
+- perform hyperparameter search on development subsets;
+- use successive halving rather than exhaustive grids;
+- terminate weak runs early using predeclared DEV criteria.
+
+Do NOT gain speed by changing a baseline's official semantics.
+
+===============================================================================
+14. HYPERPARAMETER SEARCH
+===============================================================================
+
+Never tune parameters independently against TEST results.
+
+Use DEV only.
+
+Instead of brute-force grids, use:
+
+    successive halving
+    Bayesian optimization
+    Optuna if already available
+    or a reproducible coarse-to-fine search
+
+Optimize a multi-objective DEV score emphasizing the worst-performing metric.
+
+For example:
+
+    objective =
+        min(
+            normalized_POPE_gap,
+            normalized_CHAIR_gap,
+            normalized_GQA_gap,
+            normalized_OCR_gap
+        )
+
+Keep the search space documented.
+
+Save every trial.
+
+===============================================================================
+15. COMPONENT ACCEPTANCE RULE
+===============================================================================
+
+A new module or methodological change is retained only if:
+
+1. it has a clear scientific rationale;
+2. it improves the target metric it was designed to address;
+3. it does not create unacceptable regression elsewhere;
+4. improvement reproduces across more than one seed;
+5. it survives the appropriate ablation;
+6. it does not rely on test-set tuning;
+7. its computational overhead is measured.
+
+Prefer removing unnecessary modules.
+
+A smaller coherent architecture with better evidence is preferable to a
+larger architecture with unclear contributions.
+
+===============================================================================
+16. BASELINE AND MODEL PARAMETER FAIRNESS
+===============================================================================
+
+Create a parameter/accounting table for every trainable comparison:
+
+    total parameters
+    trainable parameters
+    frozen parameters
+    training examples
+    epochs
+    optimizer
+    learning rate
+    effective batch size
+    trainable-token count if relevant
+    inference calls
+    retrieval budget if relevant
+
+For same-backbone controls, match budgets as closely as possible.
+
+If GROUND-vNext increases trainable parameter count substantially, create a
+matched generic-control model with approximately the same trainable parameter
+budget.
+
+This is required to demonstrate that gains come from the proposed method
+rather than merely from additional capacity.
+
+===============================================================================
+17. STATISTICS
+===============================================================================
+
+For the FINAL candidate:
+
+Use the exact same evaluation examples for GROUND and its paired baseline.
+
+Save example-level predictions.
+
+Run paired bootstrap analysis from those predictions.
+
+Specify:
+
+    number of bootstrap replicates B
+    sampling unit
+    random seed
+    confidence interval construction
+    tested metrics
+    correction family
+    Holm correction if multiple hypotheses are tested
+
+Never reconstruct bootstrap statistics from means and standard deviations.
+
+For five-seed model comparisons also report:
+
+    mean
+    sample standard deviation
+    seed values
+
+Do not claim significance from overlapping/non-overlapping standard
+deviations.
+
+===============================================================================
+18. FAILURE ANALYSIS
+===============================================================================
+
+For every final model, produce:
+
+    corrected_by_ground.jsonl
+    broken_by_ground.jsonl
+    both_correct.jsonl
+    both_wrong.jsonl
+
+Analyze failures by:
+
+    router error
+    perception/ABox error
+    ontology error
+    entity-link error
+    AGCA error
+    CRD over-suppression
+    reasoning failure
+    lexical mismatch
+    unsupported concept
+    ambiguous visual evidence
+
+Use these categories to decide the next methodology change.
+
+===============================================================================
+19. STOP / ITERATION POLICY
+===============================================================================
+
+Repeat:
+
+    audit
+      -> diagnose weakest metric
+      -> propose principled change
+      -> cheap DEV screen
+      -> medium validation
+      -> full validation
+      -> update gap dashboard
+
+Continue while there is a scientifically plausible modification with a
+positive DEV signal.
+
+The desired stopping condition is:
+
+    GROUND-vNext is best on EVERY primary paper metric
+    under the fair canonical protocol.
+
+However, if exhaustive scientifically reasonable attempts do not achieve
+this target, DO NOT fabricate a win.
+
+Instead provide:
+
+    strongest verified configuration
+    metrics still below baseline
+    likely causes
+    next recommended research direction
+
+The final paper must report measured reality.
+
+===============================================================================
+20. FINAL MODEL VALIDATION
+===============================================================================
+
+Once a candidate appears to achieve the target:
+
+FREEZE:
+
+    source commit
+    checkpoint
+    ontology version
+    config
+    evaluation scripts
+
+Then rerun the complete benchmark suite from the frozen artifacts.
+
+Do not reuse search-phase metrics as final numbers unless they came from the
+same locked evaluation protocol.
+
+Final validation must include:
+
+    5 seeds where the paper reports five seeds
+    all datasets
+    all primary metrics
+    all important ablations
+    ontology consistency
+    robustness
+    efficiency
+    scalability
+    qualitative analysis
+    statistical tests
+
+===============================================================================
+21. AUTOMATIC PAPER TABLE GENERATION
+===============================================================================
+
+Create one script:
+
+    scripts/build_paper_tables.py
+
+It must read ONLY verified canonical result files and produce:
+
+    paper_tables/main_hallucination.tex
+    paper_tables/main_reasoning.tex
+    paper_tables/ontology.tex
+    paper_tables/domain.tex
+    paper_tables/ablation.tex
+    paper_tables/router.tex
+    paper_tables/geometry.tex
+    paper_tables/robustness.tex
+    paper_tables/efficiency.tex
+    paper_tables/muslr_depth.tex
+
+No table value should be manually copied into LaTeX.
+
+Bold the best verified mean programmatically.
+
+Respect metric direction:
+
+    CHAIR_s   lower
+    CHAIR_i   lower
+    OVC       lower
+    latency   lower
+    memory    lower
+
+All other primary performance metrics should use their appropriate
+higher/lower direction.
+
+===============================================================================
+22. FINAL METHODOLOGY LATEX
+===============================================================================
+
+When the final GROUND-vNext architecture is frozen, create:
+
+    FINAL_GROUND_VNEXT_METHODOLOGY.tex
+
+This must be a complete standalone methodology section suitable for direct
+insertion into a top-tier conference paper.
+
+It must include:
+
+    A. Problem Formulation
+    B. Formal Ontology
+    C. Geometry / semantic representation
+    D. Image-specific ABox
+    E. Concept routing
+    F. Core new GROUND-vNext mechanism
+    G. Attention/decoding if retained
+    H. Claim reasoning
+    I. Verification
+    J. Training objective
+    K. Inference algorithm
+    L. Computational complexity
+
+Requirements:
+
+- mathematically precise;
+- all variables defined;
+- equations numbered;
+- no obsolete OMP terminology;
+- no equation contradicting the deployed code;
+- no module included if it is not used by the final model;
+- distinguish symbolic semantics from differentiable surrogates;
+- explicitly state which backbone components are frozen;
+- exactly match the final implementation.
+
+Also produce:
+
+    FINAL_GROUND_VNEXT_ALGORITHM.tex
+
+with pseudocode covering:
+
+    ontology compilation
+    visual prefill/ABox
+    generation
+    ontology intervention
+    output verification
+
+===============================================================================
+23. TOP-TIER NOVELTY REPORT
+===============================================================================
+
+Create:
+
+    TOP_TIER_NOVELTY_REPORT.md
+
+Include:
+
+    central novelty in one sentence
+    architecture novelty
+    mathematical novelty
+    differences from closest five methods
+    why it is not simple module integration
+    causal experiment supporting novelty
+    strongest ablation
+    limitations
+    likely reviewer objections
+    response to each objection
+
+Score the final method:
+
+    novelty /10
+    technical depth /10
+    empirical rigor /10
+    reproducibility /10
+    significance /10
+    top-tier readiness /10
+
+Be critical, not flattering.
+
+===============================================================================
+24. FINAL DELIVERABLES
+===============================================================================
+
+At completion create:
+
+1. FINAL_REPORT.md
+2. FINAL_GROUND_VNEXT_METHODOLOGY.tex
+3. FINAL_GROUND_VNEXT_ALGORITHM.tex
+4. TOP_TIER_NOVELTY_REPORT.md
+5. BASELINE_FAIRNESS_AUDIT.md
+6. REPRODUCTION_REPORT.md
+7. EXPERIMENT_LEDGER.csv
+8. results/result_registry.json
+9. results/gap_dashboard.csv
+10. FINAL_RESULTS_ALL.csv
+11. FINAL_RESULTS_ALL.json
+12. paper_tables/*.tex
+13. final figures
+14. all final configs
+15. exact commands used to reproduce results
+16. checkpoint hashes
+17. ontology version/hash
+18. paper update recommendations
+19. unresolved limitations
+20. README_REPRODUCE_FINAL.md
+
+===============================================================================
+25. FINAL REPORT FORMAT
+===============================================================================
+
+At the end, report:
+
+A. FINAL METHOD
+---------------
+Exact architecture and differences from current GROUND.
+
+B. NOVELTY
+----------
+Why the final method is technically new.
+
+C. FAIRNESS
+-----------
+Which baselines were same-backbone and which were native-model comparisons.
+
+D. PERFORMANCE
+--------------
+For EVERY dataset and metric:
+
+    best baseline
+    GROUND-vNext
+    absolute margin
+    direction
+    number of seeds
+    significance if available
+
+E. FAILURE CASES
+----------------
+Metrics where GROUND-vNext still does not win.
+
+Never omit them.
+
+F. COMPUTATIONAL COST
+---------------------
+Training time
+inference time
+VRAM
+throughput
+parameter count
+
+G. PAPER UPDATE
+---------------
+Exact tables, methodology, abstract claims, and discussion text that should
+replace the current manuscript.
+
+===============================================================================
+26. IMMEDIATE EXECUTION ORDER
+===============================================================================
+
+Start now in this exact order:
+
+STEP 1
+Read the complete latest GROUND paper.
+
+STEP 2
+Read the entire repository.
+
+STEP 3
+Create AUDIT_CURRENT_GROUND.md.
+
+STEP 4
+Identify all dummy, stale, conflicting, and untraceable GROUND results.
+
+STEP 5
+Build the canonical evaluation registry.
+
+STEP 6
+Audit baseline fairness.
+
+STEP 7
+Reproduce the current deployed GROUND.
+
+STEP 8
+Measure current failure modes.
+
+STEP 9
+Identify the metric with the smallest/worst baseline margin.
+
+STEP 10
+Propose no more than three high-novelty methodology candidates.
+
+STEP 11
+Run cheap DEV screening in parallel on GPUs 5,6,7,8,9 according to available
+VRAM without disturbing other jobs.
+
+STEP 12
+Promote only successful candidates to three-seed validation.
+
+STEP 13
+Promote the best candidate to full five-seed evaluation.
+
+STEP 14
+Iterate if any primary metric remains below the strongest valid baseline.
+
+STEP 15
+Freeze the best verified model.
+
+STEP 16
+Run final evaluation from frozen artifacts.
+
+STEP 17
+Generate all final tables automatically.
+
+STEP 18
+Generate FINAL_GROUND_VNEXT_METHODOLOGY.tex.
+
+STEP 19
+Generate the novelty/reproducibility reports.
+
+STEP 20
+Only then recommend final paper claims.
+
+===============================================================================
+ULTIMATE GOAL
+===============================================================================
+
+Produce a scientifically valid, highly novel, reproducible GROUND-vNext
+whose verified results are the strongest among the compared methods across
+the complete primary benchmark suite, without weakening baselines,
+fabricating results, tuning on test data, or hiding unfavorable evidence.
+
+Performance matters, but scientific validity has priority over producing a
+specific numerical story.
+
+Do not stop at the first improvement.
+
+Continue diagnosing and iterating until:
+
+    (A) the target is achieved under the locked fair protocol,
+
+or
+
+    (B) no scientifically justified improvement remains within the available
+        compute, in which case report the best verified model and the exact
+        remaining gaps instead of inventing success.
+================================================================================
+END GOAL
+================================================================================# MASTER GOAL PROMPT FOR CLAUDE CODE
+## GROUND-vNext: Autonomous Research, Methodology Optimization, Baseline Auditing, Multi-GPU Experimentation, and Top-Tier Conference Preparation
+
+### ROLE AND EXECUTION MODE
+
+You are an autonomous senior AI research scientist, multimodal learning specialist, neuro-symbolic reasoning expert, PyTorch systems engineer, and top-tier conference reviewer.
+
+You are working inside my VS Code project with access to the existing GROUND codebase, manuscript, experiment scripts, datasets, models, configurations, logs, and GPU environment.
+
+Your responsibility is to **AUDIT → REPRODUCE → DIAGNOSE → IMPROVE → EXPERIMENT → VERIFY → ITERATE → FINALIZE** the GROUND research framework.
+
+**This is an execution-oriented research assignment, not merely a request for suggestions or a research proposal.**
+
+Perform the actual code inspection, debugging, experiments, analysis, methodology development, and artifact generation whenever the environment permits.
+
+Do not stop after writing a plan. Execute the plan incrementally, record progress, and continue with the next scientifically justified task.
+
+---
+
+# 1. PROJECT INFORMATION
+
+**Project name:** GROUND
+
+**Current manuscript title:**
+
+GROUND: Geometric Region-constrained Ontological Understanding for Multimodal Neural Decoding
+
+**Project root (verify first):**
+
+`/home/tahirahmad/GROUND_project`
+
+The latest GROUND paper PDF and any corresponding LaTeX methodology/source files will be placed in this project or its subdirectories.
+
+Before doing anything:
+
+1. Confirm the actual project root.
+2. Recursively inspect the project structure.
+3. Locate the newest GROUND paper, associated LaTeX source, and bibliography.
+4. Identify all model implementation files.
+5. Find existing checkpoints and completed experiment results.
+6. Identify datasets and baseline implementations.
+7. Identify existing Python or Conda environments.
+8. Confirm accessible GPUs and current competing workloads.
+9. Identify any previous GROUND versions and ensure they are not confused with the latest implementation.
+
+If there are multiple manuscript versions, establish which is authoritative using filename, content, version information, timestamps, and user-provided context. Do not assume the newest modification timestamp always means the correct paper.
+
+**Hardware:**
+
+- Five NVIDIA RTX A6000 GPUs.
+- Physical GPU IDs: 5, 6, 7, 8, 9.
+- VRAM: 48 GB per GPU.
+- Other research jobs may be running concurrently.
+
+The GPUs must be used efficiently without terminating, slowing unnecessarily, or modifying unrelated workloads.
+
+---
+
+# 2. ULTIMATE RESEARCH GOAL
+
+The primary research goal is:
+
+**Develop a substantially improved and highly novel GROUND architecture that achieves stronger validated performance than the best fair existing baseline on every primary dataset and evaluation metric reported in the latest GROUND paper.**
+
+This includes all existing methods, same-backbone baselines, and relevant native-model comparisons.
+
+For a higher-is-better metric:
+
+\[
+M_{\mathrm{GROUND}} > \max_b M_b.
+\]
+
+For a lower-is-better metric:
+
+\[
+M_{\mathrm{GROUND}} < \min_b M_b.
+\]
+
+Here, \(b\) ranges over valid comparable baseline results.
+
+The goal is not merely to improve average scores. The objective is to eliminate weaknesses in the current GROUND model and improve its **worst relative performance gaps** across the full evaluation suite.
+
+The second equally important goal is:
+
+**The improved methodology must contain a distinctive, technically defensible, high-level architectural contribution suitable for a top-tier conference.**
+
+A small aggregation of existing modules, arbitrary attention layers, unmotivated gating mechanisms, or hyperparameter tuning alone is not an acceptable novelty contribution.
+
+The final method must have a coherent scientific principle, mathematical formulation, measurable mechanism, and experiments that distinguish it from previous work.
+
+### Scientific integrity is non-negotiable
+
+Some GROUND results in the current manuscript are placeholders or fabricated draft values. Identify every such result.
+
+Never use invented results as experimental ground truth.
+
+Never force, manipulate, or fabricate a favorable result.
+
+Never intentionally weaken baselines or use test-set information for method development.
+
+If the target cannot be achieved under the available computational budget, report the best verified method, all remaining negative results, and the next scientifically justified experiments.
+
+Strong reproducible results matter more than an artificial claim of winning every benchmark.
+
+---
+
+# 3. AUTONOMOUS RESEARCH LOOP
+
+Implement a persistent, resumable research workflow:
+
+**LOOP:**
+
+1. Inspect the current research state.
+2. Identify the largest unresolved scientific or implementation problem.
+3. Form a testable hypothesis.
+4. Design the smallest diagnostic experiment.
+5. Execute the experiment.
+6. Analyze actual results.
+7. Determine whether the cause is a bug, data issue, evaluation mismatch, underperforming architecture, or optimization problem.
+8. Propose a fix or higher-level methodological modification.
+9. Implement the modification on a research branch.
+10. Run development-set screening.
+11. Compare against the frozen baseline reference.
+12. Keep, modify, or reject the candidate based on evidence.
+13. Update experiment records and performance gaps.
+14. Select the next research action.
+15. Repeat.
+
+Do not repeatedly execute an unsuccessful experiment without changing a justified variable or addressing a diagnosed failure.
+
+Every loop must have:
+
+- A unique experiment ID.
+- A research hypothesis.
+- A code/configuration revision.
+- Expected improvement mechanism.
+- Measured result.
+- Comparison against the previous candidate.
+- Decision: retain, reject, investigate further, or rerun.
+- Reason for the decision.
+- Next action.
+
+Create a resumable experiment controller instead of relying only on conversational continuity.
+
+Use durable state files and job scripts, so work can resume after a terminal disconnection, Claude Code context reset, or VS Code restart.
+
+Do not assume that one Claude Code session can continue forever.
+
+Set explicit computational budgets in configuration, with an option to request additional budget. Stop automatically on unsafe resource usage, repeated infrastructure failures, or exhaustion of an approved budget.
+
+---
+
+# 4. PHASE I: COMPLETE PAPER AND REPOSITORY AUDIT
+
+Before training or modifying the methodology, understand the current system completely.
+
+Read the entire paper from:
+
+- Abstract.
+- Introduction.
+- Related Work.
+- Problem Formulation.
+- Ontology Construction.
+- Geometric Compilation.
+- Image-Specific ABox.
+- Concept Routing.
+- POES.
+- AGCA.
+- Consistency-Regularized Decoding.
+- Claim-Level Reasoning.
+- Verification.
+- Training Objectives.
+- Experimental Setup.
+- All Results Tables.
+- All Figures.
+- Discussion, if present.
+- Limitations.
+- Conclusion.
+- References.
+
+Then read the actual implementation corresponding to these components.
+
+Construct a paper-to-code traceability map:
+
+`Paper equation → implementation function → configuration → checkpoint → experiment → result → manuscript table/figure`
+
+Create:
+
+`research_audit/FULL_METHOD_AUDIT.md`
+
+For every methodological component, report:
+
+| Component | Paper Definition | Code Implementation | Match? | Problem | Required Fix |
+|---|---|---|---|---|---|
+| T-Box | Extract from paper | Inspect code | Yes/No | Findings | Action |
+| Geometry | Extract | Inspect | Yes/No | Findings | Action |
+| ABox | Extract | Inspect | Yes/No | Findings | Action |
+| Router | Extract | Inspect | Yes/No | Findings | Action |
+| POES | Extract | Inspect | Yes/No | Findings | Action |
+| AGCA | Extract | Inspect | Yes/No | Findings | Action |
+| CRD | Extract | Inspect | Yes/No | Findings | Action |
+| Claim fusion | Extract | Inspect | Yes/No | Findings | Action |
+| Verification | Extract | Inspect | Yes/No | Findings | Action |
+
+Pay special attention to implementation paths that are described in the paper but never activated during actual inference.
+
+A paper component must not be credited for performance gains unless it is genuinely executed in the tested configuration.
+
+---
+
+# 5. DETECT FABRICATED, DUMMY, MISSING, AND LEGACY RESULTS
+
+Audit every numerical value in every results table and visualization.
+
+Classify the results as:
+
+- `VERIFIED`: Supported by traceable experimental artifacts.
+- `LEGACY`: Real but generated by an earlier implementation.
+- `DUMMY`: Placeholder or fabricated draft value.
+- `MISMATCH`: Disagrees with existing experiment artifacts.
+- `MISSING`: Experiment has not been completed.
+- `UNKNOWN`: Provenance cannot yet be established.
+
+Find all placeholders including:
+
+`NR`, `TODO`, `TBD`, `N/A`, manually inserted means, undocumented standard deviations, unresolved sample counts, and missing geometry-fit counts.
+
+Create:
+
+`research_audit/RESULT_PROVENANCE_AUDIT.csv`
+
+Each row must include:
+
+- Table number.
+- Dataset.
+- Model.
+- Metric.
+- Paper-reported value.
+- Actual measured value, if available.
+- Number of independent seeds.
+- Evaluation script.
+- Prediction file.
+- Checkpoint path.
+- Model version.
+- Dataset split.
+- Provenance status.
+- Required action.
+
+**Never silently replace a fabricated value with another estimated value.**
+
+Every missing final result must be computed from actual model predictions.
+
+All final manuscript tables must use one canonical results database.
+
+---
+
+# 6. PHASE II: COMPLETE BASELINE AUDIT
+
+This phase is mandatory before optimizing GROUND.
+
+The current paper includes model backbones and hallucination mitigation methods such as:
+
+- LLaVA-1.5-7B.
+- LLaVA-NeXT-7B.
+- Qwen2.5-VL-7B.
+- InternVL2.5-8B.
+- mPLUG-Owl3-7B.
+- VCD.
+- OPERA.
+- SPIN.
+- MR-MKG.
+- KG/Ontology-RAG.
+- ASD/AOD.
+- Other baselines present in the latest paper or repository.
+
+Extract the exact current list instead of assuming this list is exhaustive.
+
+## 6.1 Audit every baseline implementation
+
+For each baseline, check:
+
+**Architecture**
+
+- Original backbone architecture.
+- Exact pretrained checkpoint.
+- Vision encoder.
+- Language model.
+- Tokenizer.
+- Multimodal projector.
+- Hidden dimension.
+- Number of layers.
+- Attention mechanism.
+- Context length.
+- Image resolution.
+- Image preprocessing.
+- Frozen and trainable parameters.
+- Added adapters or other modifications.
+
+**Training**
+
+- Training dataset.
+- Number of examples.
+- Dataset preprocessing.
+- Epochs.
+- Optimizer.
+- Learning rate.
+- Scheduler.
+- Warm-up.
+- Effective batch size.
+- Precision.
+- Gradient accumulation.
+- Weight decay.
+- Training seed.
+- Parameter count.
+- Training budget.
+
+**Inference**
+
+- Prompt template.
+- Image preprocessing.
+- Decoding temperature.
+- Top-p and top-k.
+- Beam size.
+- Maximum output tokens.
+- System prompt.
+- Stop tokens.
+- Generation seed.
+- Decoding-specific hyperparameters.
+- Post-processing.
+- Any additional external knowledge.
+
+**Evaluation**
+
+- Exact benchmark version.
+- Test split.
+- Sample count.
+- Metric definition.
+- Scoring script.
+- Prediction normalization.
+- Handling of invalid outputs.
+- Evaluation seed.
+- Result aggregation.
+
+Identify every mismatch that can cause a baseline to appear better or worse than GROUND.
+
+## 6.2 Critical fairness requirement
+
+**Do not force all different model families into the same architecture.**
+
+That would destroy the meaning of some original baselines.
+
+Instead, create two comparison protocols.
+
+### Protocol A: Controlled same-backbone comparison
+
+For methods technically compatible with Qwen2.5-VL-7B, use the same Qwen backbone as GROUND.
+
+Match shared experimental settings while preserving each method's actual algorithm.
+
+Use fair development-set tuning for method-specific hyperparameters.
+
+The objective is to determine which intervention is better, not which method received more favorable settings.
+
+### Protocol B: Native-model comparison
+
+For independent MLLM architectures such as LLaVA, InternVL, and mPLUG-Owl3, preserve their correct pretrained architecture and checkpoint.
+
+Use common datasets, prompts where applicable, scoring protocols, and transparent inference settings.
+
+Clearly identify these as native-model comparisons rather than identical-backbone experiments.
+
+## 6.3 Diagnose baseline advantages
+
+For every dataset where a baseline performs better than the current GROUND implementation, investigate the reason.
+
+Test hypotheses involving:
+
+- Backbone capability.
+- Visual perception quality.
+- Input resolution.
+- Tokenization.
+- Training data.
+- Inference settings.
+- Decoding strategy.
+- Better grounding.
+- Different prompt formats.
+- Dataset contamination or leakage.
+- Evaluation implementation.
+- Statistical variation.
+- Incorrect GROUND behavior.
+- Missing ontology concepts.
+- GROUND over-regularization.
+
+Perform example-level error overlap analysis rather than inferring the cause only from aggregate metrics.
+
+## 6.4 Freeze validated baselines
+
+Once a baseline implementation and results have been independently verified:
+
+1. Save its exact checkpoint and configuration.
+2. Record its repository commit.
+3. Save hashes for relevant artifacts.
+4. Store predictions and metrics.
+5. Record any documented deviation from the original paper.
+6. Mark it `BASELINE_VERIFIED_FROZEN`.
+
+Do not repeatedly train or modify validated baselines during GROUND methodology search.
+
+If a later audit discovers a genuine baseline bug, document the correction, invalidate affected comparisons, and create a new baseline reference version.
+
+Create:
+
+`research_audit/BASELINE_FAIRNESS_REPORT.md`
+
+and:
+
+`frozen_baselines/baseline_registry.json`
+
+---
+
+# 7. PHASE III: REPRODUCE THE ENTIRE CURRENT GROUND PAPER
+
+Before developing a new architecture, reproduce the current deployed GROUND implementation.
+
+The latest paper is the specification, but where paper and code disagree, record the disagreement instead of assuming either is automatically correct.
+
+Reproduce every primary result in the manuscript.
+
+## 7.1 Hallucination benchmarks
+
+Run and evaluate:
+
+| Dataset / Benchmark | Metric |
+|---|---|
+| POPE Random | F1 ↑ |
+| POPE Popular | F1 ↑ |
+| POPE Adversarial | F1 ↑ |
+| CHAIR | CHAIR-s ↓ |
+| CHAIR | CHAIR-i ↓ |
+| AMBER | F1 ↑ |
+| MMHal-Bench | Published score ↑ |
+
+## 7.2 Multimodal reasoning
+
+Run:
+
+| Dataset | Metric |
+|---|---|
+| A-OKVQA | Benchmark accuracy ↑ |
+| OK-VQA | Benchmark accuracy ↑ |
+| GQA | Accuracy ↑ |
+| ScienceQA-IMG | Accuracy ↑ |
+| MMMU | Accuracy ↑ |
+| MuSLR | Accuracy ↑ |
+
+## 7.3 Ontology experiments
+
+Reproduce:
+
+- Ontology Consistency Rate.
+- Ontology Violation Count.
+- Training-axiom consistency.
+- Held-out-axiom consistency.
+- Effective held-out consistency, if implemented.
+- Subsumption activation.
+- Disjointness activation.
+- Role-constraint checking.
+- Local verification pass.
+- Joint symbolic verification.
+- Assertion extraction coverage.
+- Entity-link coverage.
+- Geometric fidelity.
+
+## 7.4 Cross-domain evaluation
+
+Reproduce existing medical-domain experiments, including VQA-RAD and SLAKE, if the necessary datasets, mappings, and approved ontology resources are available.
+
+Audit domain-specific data preparation and calibration independently.
+
+Do not invent a medical T-Box or use evaluation annotations to construct one.
+
+## 7.5 Ablation and robustness results
+
+Reproduce all existing:
+
+- AGCA ablations.
+- CRD ablations.
+- Claim-fusion ablations.
+- POES intervention experiments.
+- Router controls.
+- ABox controls.
+- Shuffled ontology.
+- Random geometry.
+- T-Box reasoning removal.
+- LoRA-only comparison.
+- Generic representation correction.
+- Geometry variants.
+- Ontology coverage.
+- Ontology corruption.
+- Hyperparameter sweeps.
+- MuSLR reasoning-depth analysis.
+- Runtime experiments.
+- Ontology-size scalability.
+
+Distinguish existing results from experiments requiring new training.
+
+Use the same independent seed protocol wherever the paper claims five-seed statistics.
+
+If exact reproduction is impossible, report which input artifacts are missing.
+
+Create:
+
+`research_audit/REPRODUCTION_REPORT.md`
+
+---
+
+# 8. PHASE IV: DEEP DEBUGGING OF GROUND
+
+Do not immediately assume weak results are caused by poor methodology.
+
+Investigate four independent causes:
+
+1. Implementation bug.
+2. Incorrect training or evaluation configuration.
+3. Missing/inactive methodology component.
+4. Genuine theoretical or architectural limitation.
+
+## 8.1 POES audit
+
+Determine whether POES is actually active in the deployed checkpoint.
+
+Inspect:
+
+- Selected inference scale.
+- Whether \(\eta=0\).
+- Gradient computation.
+- Stop-gradient behavior.
+- Hidden-state projection.
+- Active ontology energy.
+- Routing support.
+- Step normalization.
+- Energy decrease.
+- Token-logit changes.
+- Training-time versus inference-time behavior.
+
+The current paper describes the possibility that the selected inference scale is zero.
+
+This is critical.
+
+If the final deployed model has zero steering, do not claim that active POES causes its gains.
+
+Investigate whether a safer nonzero intervention can improve performance.
+
+## 8.2 Router audit
+
+Measure:
+
+- Top-1 concept accuracy.
+- Top-5 and Top-8 recall.
+- Abstention precision/recall.
+- Router calibration.
+- Active intervention frequency.
+- Entity-conditioned routing.
+- Learned versus random versus oracle concept routing.
+- Downstream sensitivity to correct concept selection.
+
+Explain why improved router accuracy may not translate into better generation results.
+
+## 8.3 AGCA audit
+
+The present AGCA strength sweep is nearly flat on GQA development performance.
+
+Investigate whether AGCA is:
+
+- Disabled.
+- Too weak.
+- Applied at incorrect layers.
+- Applied after an incorrect mask.
+- Normalized in a way that cancels the intended bias.
+- Operating on incorrect entities.
+- Redundant with another mechanism.
+
+Measure visual attention changes and entity alignment directly.
+
+## 8.4 CRD audit
+
+Check that ontology conflict scores and decoding penalties are mathematically consistent.
+
+A raw conflict score bounded in \([0,1]\) must not be confused with a weighted or accumulated penalty that can exceed one.
+
+Log:
+
+- Raw conflict evidence.
+- Weighted conflict contribution.
+- Visual evidence penalty.
+- Ontological unary penalty.
+- Total logit penalty.
+- Before/after token probability.
+- Correctly penalized concepts.
+- Incorrectly suppressed concepts.
+
+Verify all plotted figures against exact logged quantities.
+
+## 8.5 ABox audit
+
+Measure:
+
+- Visual concept accuracy.
+- Entity extraction.
+- Entity localization.
+- Same-entity conflict accuracy.
+- False conflict rate across different entities.
+- Hierarchy lifting.
+- Evidence calibration.
+- Entity-link coverage.
+- Unsupported visual concepts.
+
+## 8.6 Geometry audit
+
+Check:
+
+- Euclidean box containment.
+- Strict disjointness.
+- Role translation.
+- Hyperbolic cone semantics.
+- Curvature handling.
+- Geometric fidelity gate.
+- Actual axiom counts.
+- Training/held-out separation.
+
+The geometric representation is a differentiable surrogate, not an exact replacement for symbolic logic.
+
+Any proposed modification must respect that distinction.
+
+Create:
+
+`research_audit/ROOT_CAUSE_ANALYSIS.md`
+
+Do not advance to expensive methodology experiments until high-impact implementation faults are addressed.
+
+---
+
+# 9. PHASE V: HIGH-NOVELTY METHODOLOGY IMPROVEMENT
+
+After debugging, decide whether the current GROUND architecture needs:
+
+- A corrected implementation.
+- Better optimization.
+- More effective grounding.
+- A redesigned representation intervention.
+- A deeper architectural change.
+
+The goal is not simply to improve the scores by a small amount.
+
+The goal is to discover a **coherent, original and testable mathematical contribution**.
+
+### Novelty requirements
+
+A proposed mechanism must:
+
+1. Solve a documented weakness in current GROUND.
+2. Introduce a meaningful architectural or mathematical distinction.
+3. Have a clear scientific motivation.
+4. Be different from generic module integration.
+5. Preserve valid symbolic semantics.
+6. Remain compatible with multimodal generation.
+7. Have explicit mathematical equations.
+8. Support causal and component-specific tests.
+9. Be computationally feasible.
+10. Show reproducible empirical benefit.
+
+Conduct a genuine related-work audit covering relevant papers through 2026 where accessible.
+
+Explicitly compare with previous ontology embeddings, activation steering, neuro-symbolic reasoning, knowledge-guided decoding, constrained generation, and multimodal hallucination correction.
+
+Do not claim an idea has never been used without checking the literature.
+
+## 9.1 Candidate research directions
+
+Investigate these only as hypotheses, not predetermined novelties.
+
+### Direction A: Adaptive constrained ontology steering
+
+The current POES step may not improve downstream generation because it reduces ontology energy while disturbing useful linguistic representations.
+
+Investigate an ontology-driven constrained optimization mechanism.
+
+For example:
+
+\[
+\min_{\Delta h_t}
+E_{\mathcal T}(P(h_t+\Delta h_t))
+\]
+
+subject to
+
+\[
+D_{\mathrm{LM}}(h_t+\Delta h_t,h_t)
+\leq \epsilon_t,
+\]
+
+with a visual-evidence confidence requirement.
+
+Study whether the method can determine when an ontology update should be:
+
+- Applied.
+- Reduced.
+- Rejected.
+- Replaced by an abstention.
+
+Test whether this solves the current nonzero-POES performance problem.
+
+### Direction B: Entity-grounded causal routing
+
+Investigate whether router assignments should depend jointly on:
+
+\[
+h_t,\quad e_k,\quad q(C\mid e_k),\quad\mathcal T.
+\]
+
+The objective is to select ontology constraints only when the routed concept is genuinely relevant to the current visual entity.
+
+Require strong performance on actual concept-routing and entity-alignment diagnostics.
+
+### Direction C: Adaptive constraint-slack control
+
+Investigate whether attention and decoding constraints can be activated according to measured violations rather than using a fixed global strength.
+
+When an axiom is already satisfied, the corresponding intervention should ideally have limited influence.
+
+When there is strong, grounded evidence of conflict, intervention may be stronger.
+
+### Direction D: Unified ontology-constrained generation
+
+If POES, AGCA, and CRD appear redundant or contradictory, consider a higher-level formulation that treats generation as optimization under entity-grounded semantic constraints.
+
+Possible research direction:
+
+\[
+\min_\theta \mathcal L_{\mathrm{task}}
+\]
+
+subject to
+
+\[
+g_j(h_t,\mathcal A_I,\mathcal T)\leq 0,
+\]
+
+using an appropriate constrained optimization or learned controller.
+
+A primal-dual formulation is one possible approach, not automatically a novel contribution.
+
+Study whether a unified mechanism can replace several separate components with one mathematically principled control process.
+
+**Do not implement all these mechanisms simultaneously.**
+
+Choose the direction supported by diagnostics and the strongest plausible novelty argument.
+
+## 9.2 Research proposal gate
+
+Before implementing a major replacement, create:
+
+`methodology_candidates/CANDIDATE_NAME.md`
+
+Include:
+
+- Diagnosed problem.
+- Current failure evidence.
+- Proposed solution.
+- Full mathematical formulation.
+- Architectural diagram.
+- Closest related methods.
+- Exact differences from those methods.
+- Falsifiable hypothesis.
+- Expected performance effect.
+- Training and inference complexity.
+- Required new parameters.
+- Required experiments.
+- Failure conditions.
+- Novelty risks.
+
+Evaluate candidate concepts critically.
+
+Reject weak module combinations before spending large GPU budgets.
+
+---
+
+# 10. PHASE VI: EXPERIMENTAL OPTIMIZATION LOOP
+
+Use a staged strategy to reduce experimentation time.
+
+## Stage A: Fast development screening
+
+Run promising candidates using:
+
+- One seed.
+- Fixed development subsets.
+- POPE-Adversarial.
+- A CHAIR development subset.
+- GQA development.
+- Ontology consistency.
+- Router/grounding diagnostics.
+- One inference-cost measurement.
+
+Reject a candidate if it clearly harms the main objective and no meaningful scientific hypothesis justifies further investigation.
+
+## Stage B: Intermediate validation
+
+For promising candidates use:
+
+- Three independent seeds.
+- Larger development subsets.
+- More hallucination benchmarks.
+- GQA and one additional reasoning benchmark.
+- Entity-grounded consistency.
+- Component diagnostics.
+
+## Stage C: Complete evaluation
+
+For the strongest selected method:
+
+- Five independent seeds.
+- Full primary evaluation suite.
+- Full ablations.
+- Robustness.
+- Geometry.
+- Efficiency.
+- Causal intervention diagnostics.
+- Significance analysis.
+- Qualitative error inspection.
+
+**All candidate selection and hyperparameter tuning must occur on development data.**
+
+Test sets must remain locked until final evaluation, apart from clearly designated diagnostic evaluations of an already frozen configuration.
+
+If final test results do not confirm the development finding, report the discrepancy. Do not repeatedly revise the model against the same test set.
+
+---
+
+# 11. OPTIMIZE ALL METRICS, NOT JUST AVERAGE ACCURACY
+
+Create a performance-gap matrix.
+
+For higher-is-better metric \(m\):
+
+\[
+\Delta_m
+=
+M_m(\mathrm{GROUND})
+-
+\max_b M_m(b).
+\]
+
+For lower-is-better metric \(m\):
+
+\[
+\Delta_m
+=
+\min_b M_m(b)
+-
+M_m(\mathrm{GROUND}).
+\]
+
+A positive gap means GROUND exceeds the strongest valid baseline for that metric.
+
+Normalize metrics using a fixed, documented scale.
+
+Define an optimization objective that prioritizes the worst performance gap:
+
+\[
+J
+=
+\min_{m\in\mathcal M}
+\frac{\Delta_m}{s_m},
+\]
+
+where \(s_m\) is a prespecified metric scaling constant.
+
+Use a constrained multi-objective search so a major gain on POPE does not hide regression on CHAIR, GQA, MMMU, or ontology consistency.
+
+Do not include runtime and memory in a way that makes the model-quality objective mathematically meaningless. Track efficiency separately as a resource constraint and Pareto trade-off.
+
+Create:
+
+`results/PERFORMANCE_GAP_MATRIX.csv`
+
+After every candidate experiment, answer:
+
+1. Which metrics improved?
+2. Which metrics became worse?
+3. Which dataset has the weakest margin?
+4. What is the likely failure mechanism?
+5. What experiment should be attempted next?
+6. Is the candidate genuinely better than the previous version?
+
+---
+
+# 12. FIVE-GPU PARALLEL EXECUTION
+
+Use physical GPU IDs:
+
+`5, 6, 7, 8, 9`
+
+Before scheduling every job, inspect:
+
+```bash
+nvidia-smi
+```
+
+and:
+
+```bash
+nvidia-smi --query-gpu=index,memory.total,memory.used,memory.free,utilization.gpu --format=csv
+```
+
+Identify available memory and utilization.
+
+Do not kill or interrupt existing jobs.
+
+Never assume all five GPUs are idle.
+
+Create an adaptive resource scheduler that uses only GPUs with sufficient free memory.
+
+Remember that when launching a single-GPU job with:
+
+```bash
+CUDA_VISIBLE_DEVICES=5 python train.py
+```
+
+the process normally sees that physical GPU as local `cuda:0`.
+
+Do not confuse physical GPU IDs with process-local CUDA IDs.
+
+### Suggested parallel allocation
+
+| Physical GPU | Preferred Workload |
+|---|---|
+| 5 | GROUND candidate development |
+| 6 | Parallel GROUND candidate |
+| 7 | Geometry, router, ABox diagnostics |
+| 8 | Development-set evaluation and ablations |
+| 9 | Hallucination evaluation, efficiency, or secondary experiments |
+
+This allocation is flexible. Reassign work according to actual availability.
+
+### GPU safety
+
+- Reserve headroom for memory spikes.
+- Avoid launching a job when available memory is insufficient.
+- Reuse loaded model processes where practical.
+- Prefer queueing to oversubscription.
+- Handle CUDA OOM gracefully.
+- Do not delete other users' files.
+- Do not terminate unrelated jobs.
+- Log every process and GPU assignment.
+- Avoid simultaneous heavy I/O jobs against the same shared storage directory.
+
+Store experiments in unique versioned directories.
+
+---
+
+# 13. COMPUTATION SPEED OPTIMIZATION
+
+Reduce unnecessary GPU and CPU work.
+
+Implement applicable optimizations:
+
+- Cache frozen visual embeddings.
+- Cache static ontology embeddings.
+- Cache T-Box closures.
+- Cache ABox features where the tested change does not modify them.
+- Cache lexical anchors.
+- Reuse compiled geometry when unchanged.
+- Batch similar inference jobs.
+- Use bfloat16 for the frozen model when compatible.
+- Use fp32 for numerically sensitive geometry.
+- Vectorize ontology operations.
+- Pre-tokenize fixed prompts.
+- Use sparse concept routing.
+- Compute steering gradients only when truly required.
+- Avoid loading the same 7B model repeatedly for small evaluation batches.
+- Use precomputed baseline predictions for metrics that require no new generation.
+- Group experiments by common checkpoint.
+- Run cheap diagnostic tests before full dataset execution.
+- Use Optuna or another reproducible search method when appropriate.
+- Use mixed precision carefully.
+- Profile bottlenecks before optimizing kernels.
+- Avoid recomputing outputs when an experiment changes only an offline evaluator.
+
+Do not use cached outputs if doing so would invalidate the tested intervention.
+
+Maintain a runtime and cost dashboard.
+
+---
+
+# 14. REQUIRED NEW EXPERIMENTS
+
+In addition to reproducing existing tables, prioritize experiments that directly support the proposed novelty.
+
+## 14.1 True methodology ablations
+
+Evaluate the full model against clean component removals using the final implementation.
+
+Do not relabel old OMP experiments as POES experiments.
+
+Distinguish:
+
+- Retrained ablation.
+- Fixed-checkpoint inference ablation.
+- Alternative architecture.
+- Oracle diagnostic.
+- Generic adaptation control.
+
+## 14.2 Causal axiom intervention
+
+Hold fixed:
+
+\[
+I,\quad X,\quad\theta,\quad\Theta
+\]
+
+and modify a targeted ontology relation.
+
+Measure:
+
+- Ontology energy change.
+- Active constraints.
+- Steering direction change.
+- Concept logit change.
+- Dependent claim probability.
+- Unrelated claim probability.
+- Output consistency.
+
+This tests whether the actual formal relation affects the intended generated assertion.
+
+## 14.3 Same-entity versus different-entity conflicts
+
+Test that the model detects incompatible labels assigned to the same visual entity without incorrectly penalizing disjoint concepts attached to different entities.
+
+## 14.4 Router experiments
+
+Report:
+
+- Top-1.
+- Top-k.
+- Abstention.
+- Entity-conditioned routing.
+- Learned versus oracle versus random.
+- Downstream effect of correct/incorrect concept support.
+
+## 14.5 Geometry experiments
+
+Compare:
+
+- Full product geometry.
+- Euclidean-only.
+- Hyperbolic-only.
+- Fixed curvature.
+- Other legitimate alternatives.
+
+Match training and evaluation protocols.
+
+Report actual axiom counts and seed counts.
+
+## 14.6 Verification experiments
+
+Report:
+
+- Assertion extraction coverage.
+- Entity-link coverage.
+- Local-check success.
+- Joint symbolic-check success.
+- Effective held-out ontology consistency.
+- Satisfiability.
+- Failure breakdown.
+
+Do not interpret formal ontology consistency as guaranteed visual truth.
+
+## 14.7 Robustness experiments
+
+Measure performance under:
+
+- Reduced ontology coverage.
+- Controlled ontology corruption.
+- Lexical ambiguity.
+- Entity-linking noise.
+- Visual uncertainty.
+- Domain shift.
+
+## 14.8 Inference efficiency
+
+Report:
+
+- Prefill latency.
+- Decode latency/token.
+- Tokens/second.
+- Peak allocated and peak reserved VRAM, clearly distinguished.
+- Runtime overhead.
+- Ontology size scaling.
+- Trainable parameter count.
+
+Compare the final implementation with its frozen backbone under matched conditions.
+
+---
+
+# 15. STATISTICAL VALIDATION
+
+Final results must be statistically defensible.
+
+For each metric:
+
+- Save predictions at example level.
+- Save independent seed results.
+- Compute mean and sample standard deviation.
+- Use paired comparisons when models share the same evaluation examples.
+- Report the actual number of independent runs.
+- Do not treat repeated scoring as independent training seeds.
+
+For paired bootstrap:
+
+\[
+\Delta^{(b)}
+=
+M_G(\mathcal D^{(b)})
+-
+M_B(\mathcal D^{(b)}).
+\]
+
+Use the same sampled examples for GROUND and the corresponding baseline.
+
+Document:
+
+- Number of resamples.
+- Sampling unit.
+- Confidence interval method.
+- Random seed.
+- Multiple-testing correction.
+- Effect-size definition.
+
+Do not infer significance from standard deviations alone.
+
+Create:
+
+`statistics/FINAL_STATISTICAL_ANALYSIS.md`
+
+and reproducible scripts.
+
+---
+
+# 16. PROFESSIONAL VISUALIZATIONS FOR THE PAPER
+
+After the results are verified, produce professional publication-quality figures.
+
+The objective is not to decorate the paper.
+
+Each figure must communicate an important scientific finding more clearly than a dense table.
+
+Use a consistent conference-appropriate visual style:
+
+- Vector PDF as primary output.
+- SVG where appropriate.
+- High-resolution PNG for previews.
+- Readable fonts at two-column paper scale.
+- No excessive borders.
+- No large empty margins.
+- No overlapping text.
+- No unnecessary decorative elements.
+- Consistent colors and labels.
+- Clear metric direction.
+- Error bars where appropriate.
+- Accurate captions.
+- Same model naming across all figures.
+- Values loaded directly from canonical artifacts.
+
+## Recommended visualizations
+
+### Figure A: Final GROUND-vNext architecture
+
+Show the actual final method:
+
+Input image and prompt → frozen MLLM → ABox → symbolic ontology → new intervention → generation → verification.
+
+Distinguish frozen, trainable, offline, and inference-only components.
+
+### Figure B: Dataset performance comparison
+
+Use a multi-panel figure showing GROUND against the strongest appropriate baseline across different metrics.
+
+Do not place incomparable raw metric scales on the same axis.
+
+### Figure C: Performance-gap profile
+
+Plot the signed normalized gap between GROUND and the strongest baseline for every primary metric.
+
+Show clearly where GROUND wins or loses.
+
+### Figure D: Component ablation
+
+Show how removing the final method's components changes the primary results.
+
+Use actual paired differences with uncertainty when available.
+
+### Figure E: Router diagnostic
+
+Include concept confusion, Top-k accuracy, abstention, and activation statistics.
+
+### Figure F: Entity-grounded ontology reasoning
+
+Use real examples with images, entity evidence, relevant T-Box relationships, and generated claims.
+
+Show successes and failures.
+
+### Figure G: Causal ontology intervention
+
+Visualize how modifying one relevant axiom changes the internal constraint response and dependent output predictions.
+
+### Figure H: Geometry validity
+
+Visualize representative concept regions and actual fidelity measurements.
+
+A two-dimensional illustration must not be presented as proof of all-dimensional constraint satisfaction.
+
+### Figure I: Robustness
+
+Plot performance under ontology corruption and coverage changes.
+
+### Figure J: Efficiency Pareto comparison
+
+Plot performance versus latency, throughput, or memory.
+
+### Figure K: Qualitative hallucination examples
+
+Select representative:
+
+- Corrected hallucinations.
+- New errors.
+- Persistent errors.
+- Ambiguous evidence.
+
+No cherry-picked claims of universal correctness.
+
+### Figure L: Reasoning-depth results
+
+Plot MuSLR performance across reasoning depths with clear baseline comparison.
+
+## Table versus figure rule
+
+Keep tables when exact numbers are important.
+
+Prefer figures when the primary insight is:
+
+- A trend.
+- An error distribution.
+- A trade-off.
+- An ablation effect.
+- A correlation.
+- A qualitative mechanism.
+
+Do not remove essential numeric comparisons solely to make the paper more visually attractive.
+
+Produce:
+
+`figures_final/`
+
+containing publication-ready files and a LaTeX figure-inclusion file.
+
+---
+
+# 17. AUTOMATIC LATEX TABLE AND FIGURE GENERATION
+
+Create:
+
+`scripts/generate_all_paper_artifacts.py`
+
+The script must generate:
+
+- All main comparison tables.
+- All ablation tables.
+- All ontology tables.
+- All robustness tables.
+- All efficiency tables.
+- All relevant visualizations.
+- Summary statistics.
+- Figure captions or caption metadata.
+
+Every plotted number must originate from a traceable prediction or experiment artifact.
+
+No manually invented points or cosmetic alteration of measurements.
+
+Use consistent figure labels and model names.
+
+Generate conference-compatible `figure` and `figure*` code.
+
+Automatically check for:
+
+- Duplicate LaTeX labels.
+- Missing graphics.
+- Undefined references.
+- Table overflows.
+- Missing captions.
+- Incorrect metric arrows.
+- Inconsistent model identifiers.
+- Unverified experimental values.
+
+---
+
+# 18. FINAL DETAILED METHODOLOGY IN LATEX
+
+After selecting the final GROUND-vNext architecture, generate:
+
+`paper_final/FINAL_GROUND_VNEXT_METHODOLOGY.tex`
+
+This must be a complete, mathematically rigorous conference-paper methodology section.
+
+Include:
+
+**A. Problem Formulation**
+
+Define the multimodal generation problem, backbone, formal ontology, image-specific evidence, and target constraints.
+
+**B. Symbolic Ontology and Formal Semantics**
+
+Define the T-Box, supported logical fragment, axiom types, and symbolic reasoning semantics.
+
+**C. Ontology Representation**
+
+Explain only the geometric or other representation mechanisms retained in the final architecture.
+
+**D. Image-Specific Grounding**
+
+Provide the final visual evidence and ABox formulation.
+
+**E. Routing and Entity Alignment**
+
+Describe how textual states connect to grounded concepts.
+
+**F. Main New Methodological Contribution**
+
+This must be the most technically detailed section.
+
+Include complete equations, optimization derivation where applicable, algorithmic intuition, and connection to the diagnosed failure of original GROUND.
+
+**G. Attention and Decoding**
+
+Include only mechanisms actually used by the final model.
+
+**H. Claim-Level Reasoning**
+
+Define evidence fusion and any restricted symbolic reasoning operations.
+
+**I. Verification**
+
+Define exact supported assertions, consistency conditions, and limitations of formal checks.
+
+**J. Training and Optimization**
+
+Define trainable parameters, frozen parameters, all losses, schedules, and calibration.
+
+**K. Inference Algorithm**
+
+Describe the complete inference procedure step by step.
+
+**L. Computational Complexity**
+
+Report complexity and measured cost.
+
+**M. Theoretical and Practical Distinctions**
+
+Explain how GROUND-vNext differs from its closest competitors.
+
+### LaTeX requirements
+
+- Use professional academic prose.
+- Number important equations.
+- Avoid redundant equations.
+- Define all mathematical symbols.
+- Use consistent notation.
+- Use the exact final implementation.
+- Remove obsolete module names.
+- No unsupported theoretical guarantees.
+- No fabricated lemmas or theorems.
+- No claims of novelty without comparison.
+- Ensure the methodology can be implemented directly from the description.
+
+Also create:
+
+`paper_final/FINAL_GROUND_VNEXT_ALGORITHM.tex`
+
+with complete pseudocode for training and inference.
+
+---
+
+# 19. FINAL CONFERENCE PAPER IMPROVEMENT
+
+After obtaining verified results, prepare a revision package for the manuscript.
+
+Review:
+
+1. Title.
+2. Abstract.
+3. Introduction.
+4. Related Work.
+5. Methodology.
+6. Experimental Setup.
+7. Results.
+8. Discussion.
+9. Limitations.
+10. Conclusion.
+11. References.
+12. Appendix.
+
+The abstract must state:
+
+- Scientific problem.
+- Research gap.
+- Central novelty.
+- Main experimental evidence.
+- Quantified improvement when verified.
+
+The Introduction should establish why the mechanism matters and how it differs from previous work.
+
+Related Work must distinguish GROUND-vNext from the closest methods rather than simply listing citations.
+
+The Results must explain every retained main table and figure.
+
+The Discussion must address both positive and negative findings.
+
+Do not claim that a statistically inconclusive improvement is established.
+
+## Venue readiness
+
+Evaluate fit for appropriate top-tier venues such as ACL-family conferences, NeurIPS, ICLR, AAAI, or The Web Conference.
+
+For WWW specifically, investigate whether the research establishes an actual Web-related problem. Do not invent Web relevance merely to fit the conference.
+
+Use the current official conference template and requirements when a venue is selected.
+
+Never assume that a scientifically strong paper is automatically within scope for every top-tier conference.
+
+---
+
+# 20. EXPERIMENTAL DIRECTORY STRUCTURE
+
+Create or adapt a structured workspace:
+
+```text
+GROUND_Code-Cursor/
+|
+|-- paper_source/
+|-- original_code/
+|-- research_audit/
+|-- frozen_baselines/
+|-- methodology_candidates/
+|-- configs/
+|-- scripts/
+|-- experiments/
+|   |-- exp_0001/
+|   |-- exp_0002/
+|   |-- ...
+|
+|-- checkpoints/
+|-- predictions/
+|-- results/
+|-- statistics/
+|-- visualizations/
+|-- figures_final/
+|-- paper_final/
+|-- logs/
+|-- reports/
+|
+|-- EXPERIMENT_LEDGER.csv
+|-- RESEARCH_STATE.json
+|-- CURRENT_BEST_MODEL.md
+|-- PERFORMANCE_GAP_MATRIX.csv
+|-- RESUME_INSTRUCTIONS.md
+```
+
+Do not overwrite the original source code or manuscript without keeping version-controlled copies.
+
+Create a new Git branch for research modifications.
+
+---
+
+# 21. LOOP CONTROL AND AUTONOMOUS RECOVERY
+
+Create an experiment orchestrator with:
+
+- A persistent task queue.
+- Job statuses.
+- GPU allocation.
+- Experiment retry rules.
+- Checkpoint management.
+- Result validation.
+- Next-experiment selection.
+- Failure recovery.
+- Progress logging.
+
+Suggested statuses:
+
+`PENDING`, `RUNNING`, `SUCCESS`, `FAILED`, `INVALID`, `RETRY_REQUIRED`, `REJECTED`, `PROMOTED`, `COMPLETE`.
+
+A failed GPU job must not be recorded as a valid result.
+
+A result must not be marked complete if predictions, metrics, or configuration information are missing.
+
+Persist after every experiment:
+
+```text
+Research hypothesis
+Code revision
+Experimental configuration
+Dataset
+Seed
+GPU
+Checkpoint
+Predictions
+Metrics
+Run duration
+Failure reason, if any
+Performance gap
+Decision
+Next action
+```
+
+### Continuation behavior
+
+At the beginning of every Claude Code session:
+
+1. Read `RESEARCH_STATE.json`.
+2. Read `CURRENT_BEST_MODEL.md`.
+3. Inspect running jobs.
+4. Load the experiment ledger.
+5. Identify unfinished tasks.
+6. Resume safely without duplicating completed valid work.
+
+If the Claude Code context is becoming exhausted, write a complete research handoff before stopping.
+
+For durable orchestration, use shell scripts or an available local scheduler. A Claude Code conversation alone is not a reliable persistent job scheduler.
+
+### Loop stopping conditions
+
+Stop the current experiment loop when:
+
+1. All approved evaluation goals are satisfied and validated; or
+2. The approved compute budget is exhausted; or
+3. All scientifically justified current candidates are rejected; or
+4. A critical infrastructure or data-integrity problem needs intervention.
+
+If the quality target remains unmet, record the exact remaining gaps and a prioritized next-research plan.
+
+Never invent success to satisfy the stopping condition.
+
+---
+
+# 22. FINAL SUCCESS CRITERIA
+
+The research is considered successful when:
+
+**Methodology**
+
+- A final GROUND-vNext methodology exists.
+- It contains a coherent, defensible technical contribution.
+- The mathematical specification matches the implementation.
+- Its novelty has been checked against relevant prior work.
+
+**Baselines**
+
+- All relevant baselines are audited.
+- Same-backbone comparisons are fair.
+- Native-model comparisons are clearly separated.
+- Baseline checkpoints/results are frozen and traceable.
+
+**Experiments**
+
+- Every reported GROUND result is real.
+- Every primary dataset is evaluated.
+- Every primary metric is reported.
+- Five-seed experiments are genuine where claimed.
+- Major ablations are complete.
+- Statistical analyses are reproducible.
+- Negative findings are included.
+
+**Performance**
+
+- The final goal is to outperform the strongest fair baseline on every primary quality metric.
+- Any unachieved performance target is explicitly disclosed.
+- No result depends on fabricated data or unfair comparison.
+
+**Paper**
+
+- All main tables are generated automatically.
+- All visualizations are accurate and publication-ready.
+- The final methodology LaTeX is complete.
+- The manuscript is mathematically and experimentally consistent.
+- Reviewer-facing claims are supported by actual evidence.
+
+---
+
+# 23. REQUIRED FINAL DELIVERABLES
+
+Produce all of the following:
+
+1. `FULL_METHOD_AUDIT.md`
+2. `BASELINE_FAIRNESS_REPORT.md`
+3. `RESULT_PROVENANCE_AUDIT.csv`
+4. `REPRODUCTION_REPORT.md`
+5. `ROOT_CAUSE_ANALYSIS.md`
+6. `NOVELTY_ANALYSIS.md`
+7. `GROUND_VNEXT_RESEARCH_PROPOSAL.md`
+8. `EXPERIMENT_LEDGER.csv`
+9. `PERFORMANCE_GAP_MATRIX.csv`
+10. `FINAL_RESULTS_ALL_DATASETS.csv`
+11. `FINAL_RESULTS_ALL_METRICS.json`
+12. `FINAL_ABLATION_RESULTS.csv`
+13. `FINAL_STATISTICAL_ANALYSIS.md`
+14. `FINAL_EFFICIENCY_REPORT.md`
+15. `FINAL_GROUND_VNEXT_METHODOLOGY.tex`
+16. `FINAL_GROUND_VNEXT_ALGORITHM.tex`
+17. `FINAL_PAPER_TABLES.tex`
+18. `FINAL_PAPER_FIGURES.tex`
+19. `figures_final/`
+20. `FINAL_TOP_TIER_REVIEW.md`
+21. `README_REPRODUCE.md`
+22. `RESEARCH_STATE.json`
+23. `CURRENT_BEST_MODEL.md`
+24. `RESUME_INSTRUCTIONS.md`
+
+The final review must critically evaluate:
+
+- Novelty.
+- Mathematical correctness.
+- Architectural originality.
+- Experimental rigor.
+- Statistical validity.
+- Baseline fairness.
+- Reproducibility.
+- Efficiency.
+- Related-work differentiation.
+- Venue fit.
+- Remaining limitations.
+
+Do not artificially inflate scores.
+
+---
+
+# 24. MANDATORY INITIAL EXECUTION SEQUENCE
+
+Start immediately with the following steps.
+
+**STEP 1:** Locate and read the latest GROUND paper, corresponding LaTeX source, and bibliography.
+
+**STEP 2:** Read the complete existing repository and identify the implemented GROUND version.
+
+**STEP 3:** Audit every methodology component, equation, and code path.
+
+**STEP 4:** Audit every table and figure, identifying real, fabricated, legacy, conflicting, and missing results.
+
+**STEP 5:** Audit every baseline architecture, training setting, inference setting, and evaluation protocol.
+
+**STEP 6:** Establish fair same-backbone and native-model comparisons.
+
+**STEP 7:** Fix baseline implementation or evaluator defects where discovered, and reproduce the baseline results.
+
+**STEP 8:** Freeze verified baseline implementations and artifacts.
+
+**STEP 9:** Reproduce the current deployed GROUND results.
+
+**STEP 10:** Debug differences between current code, methodology, and manuscript.
+
+**STEP 11:** Identify the current weakest GROUND metrics and their likely root causes.
+
+**STEP 12:** Propose up to three scientifically strong methodology improvements.
+
+**STEP 13:** Evaluate novelty and implement the strongest justified candidate.
+
+**STEP 14:** Run cheap development experiments using available GPUs 5–9 in parallel.
+
+**STEP 15:** Reject unsuccessful candidates and promote promising ones to larger validation.
+
+**STEP 16:** Repeat the research loop while justified improvements remain and the approved compute budget allows.
+
+**STEP 17:** Select and freeze the best verified GROUND-vNext architecture.
+
+**STEP 18:** Run the complete final benchmark suite.
+
+**STEP 19:** Generate all final results tables and figures directly from verified artifacts.
+
+**STEP 20:** Produce the complete updated methodology, algorithms, detailed experiments, and top-tier conference manuscript revision package.
+
+---
+
+# FINAL DIRECTIVE
+
+My priority is not merely reproducing the existing GROUND paper.
+
+My objective is to develop **a substantially stronger, genuinely novel, rigorously validated GROUND-vNext research framework**.
+
+Perform the entire baseline and implementation audit first.
+
+Freeze baselines once validated.
+
+Concentrate subsequent optimization on GROUND.
+
+Investigate methodological problems deeply, rather than applying arbitrary hyperparameter changes.
+
+Use the five available A6000 GPUs efficiently while respecting existing workloads.
+
+Keep a durable scientific experimentation loop with recoverable state.
+
+Use every successful and unsuccessful experiment to decide the next research direction.
+
+Aim to exceed all valid competing baselines on every primary dataset and evaluation metric, but report only actual verified results.
+
+At the end, provide the complete improved methodology in professional LaTeX, the final architecture, algorithms, tables, reproducible code, statistical evidence, and publication-quality visualizations.
+
+**Begin execution now with the full paper and repository audit. Do not begin large-scale experiments until baseline fairness, experimental provenance, and the current GROUND implementation have been checked.**

@@ -1,0 +1,1336 @@
+{
+ "B": 10000,
+ "unit": "image (clustered)",
+ "ci": "percentile 95%",
+ "resampling_seed": 0,
+ "family_size": 88,
+ "nontrivial_family_size": 52,
+ "control": [
+  {
+   "ontology": "o1",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval) (control ontology)",
+   "delta": 1.4106583072100314,
+   "ci": [
+    0.07794080511262787,
+    2.77992277992278
+   ],
+   "p": 0.0468
+  },
+  {
+   "ontology": "o1",
+   "comparison": "GROUND-ONTO vs B0 no definitions (control ontology)",
+   "delta": 4.231974921630094,
+   "ci": [
+    2.549800796812749,
+    5.947660586835845
+   ],
+   "p": 0.0001
+  },
+  {
+   "ontology": "o2",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval) (control ontology)",
+   "delta": 1.4106583072100314,
+   "ci": [
+    0.07794080511262787,
+    2.77992277992278
+   ],
+   "p": 0.0468
+  },
+  {
+   "ontology": "o2",
+   "comparison": "GROUND-ONTO vs B0 no definitions (control ontology)",
+   "delta": 4.231974921630094,
+   "ci": [
+    2.549800796812749,
+    5.947660586835845
+   ],
+   "p": 0.0001
+  }
+ ],
+ "rows": [
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0 no definitions",
+   "delta": 34.54601039437481,
+   "ci": [
+    32.77177057436438,
+    36.3081455388074
+   ],
+   "p": 0.0001,
+   "d": 1.9293762061749324,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0 no definitions",
+   "delta": 69.6969696969697,
+   "ci": [
+    60.76851851851852,
+    78.19548872180451
+   ],
+   "p": 0.0001,
+   "d": 1.4539561860814358,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 13.054111892387649,
+   "ci": [
+    11.623548015588819,
+    14.468104590445016
+   ],
+   "p": 0.0001,
+   "d": 0.999035868467031,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 66.66666666666667,
+   "ci": [
+    58.13953488372093,
+    74.80916030534351
+   ],
+   "p": 0.0001,
+   "d": 1.3418713047124475,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 7.673494344237237,
+   "ci": [
+    6.480329150305786,
+    8.889606272172898
+   ],
+   "p": 0.0001,
+   "d": 0.6948194007627323,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 58.333333333333336,
+   "ci": [
+    48.81842519685039,
+    67.6923076923077
+   ],
+   "p": 0.0001,
+   "d": 1.0952738852635933,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled members + same grounded evidence (VisProg-style)",
+   "delta": 7.642922653622746,
+   "ci": [
+    6.516411065588898,
+    8.809281255339291
+   ],
+   "p": 0.0001,
+   "d": 0.7570589298197359,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled members + same grounded evidence (VisProg-style)",
+   "delta": 29.545454545454547,
+   "ci": [
+    22.307692307692307,
+    37.2093023255814
+   ],
+   "p": 0.0001,
+   "d": 0.6628480420747377,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs GROUND-ONTO (fused) SHUFFLED ontology",
+   "delta": 41.18006725771935,
+   "ci": [
+    39.02886945134498,
+    43.27455196087377
+   ],
+   "p": 0.0001,
+   "d": 2.1405249934431274,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs GROUND-ONTO (fused) SHUFFLED ontology",
+   "delta": 46.21212121212121,
+   "ci": [
+    36.36363636363637,
+    55.725190839694655
+   ],
+   "p": 0.0001,
+   "d": 0.802173493415088,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0 no definitions",
+   "delta": 30.811332904056666,
+   "ci": [
+    28.830837366859146,
+    32.66857210908658
+   ],
+   "p": 0.0001,
+   "d": 1.5449143400504188,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0 no definitions",
+   "delta": 66.3594470046083,
+   "ci": [
+    59.19282511210762,
+    73.54297818213176
+   ],
+   "p": 0.0001,
+   "d": 1.475361892967123,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 9.594333547971667,
+   "ci": [
+    8.076518274747622,
+    11.132706054385247
+   ],
+   "p": 0.0001,
+   "d": 0.6918588986718318,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 47.92626728110599,
+   "ci": [
+    39.80426935524023,
+    55.96330275229358
+   ],
+   "p": 0.0001,
+   "d": 0.98700503269586,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 7.083065035415325,
+   "ci": [
+    5.697132046641191,
+    8.49986972019479
+   ],
+   "p": 0.0001,
+   "d": 0.542702774520211,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 60.8294930875576,
+   "ci": [
+    53.6036036036036,
+    68.18234185169669
+   ],
+   "p": 0.0001,
+   "d": 1.367550845198917,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled members + same grounded evidence (VisProg-style)",
+   "delta": 7.6947842884739215,
+   "ci": [
+    6.681655767867281,
+    8.76468720228644
+   ],
+   "p": 0.0001,
+   "d": 0.7980811721161476,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled members + same grounded evidence (VisProg-style)",
+   "delta": 51.61290322580645,
+   "ci": [
+    45.283018867924525,
+    58.095238095238095
+   ],
+   "p": 0.0001,
+   "d": 1.1667439934973722,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs GROUND-ONTO (fused) SHUFFLED ontology",
+   "delta": 33.64455891822279,
+   "ci": [
+    31.378266021461247,
+    35.91056517530872
+   ],
+   "p": 0.0001,
+   "d": 1.620900439030635,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs GROUND-ONTO (fused) SHUFFLED ontology",
+   "delta": 25.34562211981567,
+   "ci": [
+    17.05069124423963,
+    33.93665158371041
+   ],
+   "p": 0.0001,
+   "d": 0.4985150885808569,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 8.468358300214001,
+   "ci": [
+    7.508409439166411,
+    9.445460085313833
+   ],
+   "p": 0.0001,
+   "d": 0.922332021516566,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 0.7575757575757576,
+   "ci": [
+    0.0,
+    2.3622047244094486
+   ],
+   "p": 0.737,
+   "d": 0.09245003270420489,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": 0.18343014368694588,
+   "ci": [
+    0.0,
+    0.37163784240338965
+   ],
+   "p": 0.062,
+   "d": 0.11002392084403617,
+   "p_holm": 0.62,
+   "p_holm_nontrivial": 0.558
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": -0.7575757575757576,
+   "ci": [
+    -2.34375,
+    0.0
+   ],
+   "p": 0.7436,
+   "d": -0.09245003270420488,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 0.5795235028976176,
+   "ci": [
+    0.19620506750711053,
+    0.9781795223582151
+   ],
+   "p": 0.002,
+   "d": 0.16889086856125385,
+   "p_holm": 0.024,
+   "p_holm_nontrivial": 0.02
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "d": Infinity,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": 0.128783000643915,
+   "ci": [
+    0.0,
+    0.2897617514488088
+   ],
+   "p": 0.1272,
+   "d": 0.09586423101524884,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 0.8904000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "d": Infinity,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 11.823133611022108,
+   "ci": [
+    10.312131201903851,
+    13.36868944553106
+   ],
+   "p": 0.0001,
+   "d": 0.7046836945642666,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 46.75615212527964,
+   "ci": [
+    41.048034934497814,
+    52.4947125813449
+   ],
+   "p": 0.0001,
+   "d": 0.9757745317902171,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 9.516180711310477,
+   "ci": [
+    8.126775103291592,
+    10.911386481807783
+   ],
+   "p": 0.0001,
+   "d": 0.6049351508154116,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 45.41387024608501,
+   "ci": [
+    39.95582497421255,
+    50.75602151394049
+   ],
+   "p": 0.0001,
+   "d": 0.9845198802447305,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 7B",
+   "delta": 5.799423261775072,
+   "ci": [
+    4.711038283396614,
+    6.873977086743044
+   ],
+   "p": 0.0001,
+   "d": 0.5765708697978763,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 7B",
+   "delta": 16.107382550335572,
+   "ci": [
+    12.056658434650455,
+    20.18140589569161
+   ],
+   "p": 0.0001,
+   "d": 0.4701644345653537,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 1.4418455623197692,
+   "ci": [
+    0.9011908593498552,
+    2.015748031496063
+   ],
+   "p": 0.0001,
+   "d": 0.30098627302106795,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 0.22371364653243847,
+   "ci": [
+    -1.8907687188350517,
+    2.331113684616868
+   ],
+   "p": 0.9072,
+   "d": 0.0168911374252936,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": 0.41653316244793337,
+   "ci": [
+    0.18541409147095178,
+    0.6769863127056502
+   ],
+   "p": 0.0006,
+   "d": 0.18220072378954436,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.0072
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "WordNet",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": -0.22371364653243847,
+   "ci": [
+    -0.7058823529411765,
+    0.0
+   ],
+   "p": 0.725,
+   "d": -0.06651901052377393,
+   "p_holm": 1.0,
+   "p_holm_nontrivial": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 33.14238952536825,
+   "ci": [
+    31.05992028007337,
+    35.20264567466584
+   ],
+   "p": 0.0001,
+   "d": 1.5275648329666829,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 32.3240589198036,
+   "ci": [
+    30.28666389696718,
+    34.33015926068526
+   ],
+   "p": 0.0001,
+   "d": 1.654985629964741,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 7B",
+   "delta": 14.60720130932897,
+   "ci": [
+    13.257560258890047,
+    16.02494853200521
+   ],
+   "p": 0.0001,
+   "d": 1.0874761999218723,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 13.420621931260229,
+   "ci": [
+    12.17051269811962,
+    14.704714268599497
+   ],
+   "p": 0.0001,
+   "d": 1.0653247617812727,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o1-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": 0.4909983633387889,
+   "ci": [
+    0.242617847531023,
+    0.780608052588332
+   ],
+   "p": 0.0001,
+   "d": 0.20194883717280754,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 27.170490328385064,
+   "ci": [
+    24.90941618006786,
+    29.36207076756109
+   ],
+   "p": 0.0001,
+   "d": 1.2406475146328875,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context (ablation)",
+   "delta": 27.57534862798021,
+   "ci": [
+    25.11348749491688,
+    30.013865675451186
+   ],
+   "p": 0.0001,
+   "d": 1.1788184973546099,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 7B",
+   "delta": 15.654520917678813,
+   "ci": [
+    14.184389279396044,
+    17.064415847599157
+   ],
+   "p": 0.0001,
+   "d": 1.159096339503176,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B",
+   "delta": 7.782276203328835,
+   "ci": [
+    6.587077789543145,
+    8.980297722068004
+   ],
+   "p": 0.0001,
+   "d": 0.7182602004340153,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "o2-lexical",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled 32B CoT",
+   "delta": 0.0899685110211426,
+   "ci": [
+    -0.08908685968819599,
+    0.2727272727272727
+   ],
+   "p": 0.4496,
+   "d": 0.05795907039011729,
+   "p_holm": 1.0
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0 no definitions",
+   "delta": 44.642360144725856,
+   "ci": [
+    43.14656604668719,
+    46.05046626439934
+   ],
+   "p": 0.0001,
+   "d": 3.0500553641929096,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0 no definitions",
+   "delta": 46.25,
+   "ci": [
+    44.833333333333336,
+    47.666666666666664
+   ],
+   "p": 0.0001,
+   "d": 3.7124370098613864,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 22.794322293348177,
+   "ci": [
+    21.502361569427215,
+    24.12061737668049
+   ],
+   "p": 0.0001,
+   "d": 1.964943506893496,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+   "delta": 63.0,
+   "ci": [
+    60.833333333333336,
+    65.16666666666667
+   ],
+   "p": 0.0001,
+   "d": 3.1706123571302096,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context",
+   "delta": 30.336765933760088,
+   "ci": [
+    28.945882486069696,
+    31.75100532210456
+   ],
+   "p": 0.0001,
+   "d": 2.409402236928417,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1 compiled member list in context",
+   "delta": 86.5,
+   "ci": [
+    84.33333333333333,
+    88.66666666666667
+   ],
+   "p": 0.0001,
+   "d": 4.477836724832592,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled members + same grounded evidence",
+   "delta": 0.3339827442248817,
+   "ci": [
+    0.08347245409015025,
+    0.6659267480577137
+   ],
+   "p": 0.0016,
+   "d": 0.12970621742722196,
+   "p_holm": 0.020800000000000003,
+   "p_holm_nontrivial": 0.0176
+  },
+  {
+   "backbone": "Qwen2.5-VL-7B (GROUND)",
+   "ontology": "LVIS",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2 LLM-compiled members + same grounded evidence",
+   "delta": 0.25,
+   "ci": [
+    0.0,
+    0.5833333333333334
+   ],
+   "p": 0.1048,
+   "d": 0.1003361354016591,
+   "p_holm": 0.9432,
+   "p_holm_nontrivial": 0.8384
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 32.344848670131455,
+   "ci": [
+    30.57891470710199,
+    34.09376109713231
+   ],
+   "p": 0.0001,
+   "d": 1.760705268832326,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 60.60606060606061,
+   "ci": [
+    52.51651138105908,
+    68.61313868613139
+   ],
+   "p": 0.0001,
+   "d": 1.2738962730259322,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 19.137878324671355,
+   "ci": [
+    17.26443052130527,
+    20.9843928574605
+   ],
+   "p": 0.0001,
+   "d": 1.102550021558815,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 25.0,
+   "ci": [
+    16.40625,
+    34.13095238095232
+   ],
+   "p": 0.0001,
+   "d": 0.49308144273935334,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 6.664628553959034,
+   "ci": [
+    5.385556915544676,
+    7.9852847084046585
+   ],
+   "p": 0.0001,
+   "d": 0.5843454574813175,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 29.545454545454547,
+   "ci": [
+    21.8978102189781,
+    37.404580152671755
+   ],
+   "p": 0.0001,
+   "d": 0.6683898578758293,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 36.44145521247325,
+   "ci": [
+    33.995687515827036,
+    38.83851270059186
+   ],
+   "p": 0.0001,
+   "d": 1.6901120307838662,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 37.121212121212125,
+   "ci": [
+    26.428571428571427,
+    47.65625
+   ],
+   "p": 0.0001,
+   "d": 0.6474345482269099,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 28.87958789439794,
+   "ci": [
+    26.88521915866606,
+    30.859910770271608
+   ],
+   "p": 0.0001,
+   "d": 1.4815739534717092,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 61.75115207373272,
+   "ci": [
+    53.777554438860975,
+    69.5852534562212
+   ],
+   "p": 0.0001,
+   "d": 1.2195664853983899,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 15.099806825499034,
+   "ci": [
+    13.184,
+    17.042535760821465
+   ],
+   "p": 0.0001,
+   "d": 0.8729067166028781,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 40.09216589861751,
+   "ci": [
+    32.21059782608695,
+    47.767857142857146
+   ],
+   "p": 0.0001,
+   "d": 0.8177067849343903,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 6.728911783644559,
+   "ci": [
+    5.763019931681827,
+    7.726987355850845
+   ],
+   "p": 0.0001,
+   "d": 0.7458005392541278,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 45.6221198156682,
+   "ci": [
+    38.64734299516908,
+    52.336999647328504
+   ],
+   "p": 0.0001,
+   "d": 1.0117757475018199,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 31.229877656149387,
+   "ci": [
+    29.105431309904155,
+    33.388185859516135
+   ],
+   "p": 0.0001,
+   "d": 1.6788252014788037,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "llava_1_5_7b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 12.903225806451612,
+   "ci": [
+    3.240740740740741,
+    22.325581395348838
+   ],
+   "p": 0.0116,
+   "d": 0.2559240972962726,
+   "p_holm": 0.1276
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 34.08743503515744,
+   "ci": [
+    32.429913477495575,
+    35.65663033842246
+   ],
+   "p": 0.0001,
+   "d": 1.891066081209623,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 62.121212121212125,
+   "ci": [
+    51.8796992481203,
+    72.3076923076923
+   ],
+   "p": 0.0001,
+   "d": 1.2576233023647962,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 7.428920819321308,
+   "ci": [
+    6.064296387511143,
+    8.844411671487698
+   ],
+   "p": 0.0001,
+   "d": 0.6194698490141952,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 43.93939393939394,
+   "ci": [
+    34.81481481481482,
+    53.48837209302326
+   ],
+   "p": 0.0001,
+   "d": 0.8733899929236564,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 7.5512075817792725,
+   "ci": [
+    6.388189492559908,
+    8.730668050609351
+   ],
+   "p": 0.0001,
+   "d": 0.7187798092075062,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 31.060606060606062,
+   "ci": [
+    23.134328358208954,
+    39.53488372093023
+   ],
+   "p": 0.0001,
+   "d": 0.674013953218714,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 38.612045246102106,
+   "ci": [
+    36.43673370289017,
+    40.711781694986605
+   ],
+   "p": 0.0001,
+   "d": 1.893987636961184,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o1",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 40.90909090909091,
+   "ci": [
+    29.62962962962963,
+    51.968503937007874
+   ],
+   "p": 0.0001,
+   "d": 0.6746655265031126,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 30.97231165486156,
+   "ci": [
+    29.041667583233426,
+    32.82739608320504
+   ],
+   "p": 0.0001,
+   "d": 1.5826637197758577,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B0",
+   "delta": 66.82027649769586,
+   "ci": [
+    59.17382736787699,
+    74.05704053109713
+   ],
+   "p": 0.0001,
+   "d": 1.5110319849185572,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 7.759175788795879,
+   "ci": [
+    6.205553371446045,
+    9.305310143267045
+   ],
+   "p": 0.0001,
+   "d": 0.5605014754931982,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B1-compiled",
+   "delta": 56.68202764976959,
+   "ci": [
+    49.282296650717704,
+    64.0
+   ],
+   "p": 0.0001,
+   "d": 1.190551110138625,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 7.46941403734707,
+   "ci": [
+    6.452607358958599,
+    8.50229223735636
+   ],
+   "p": 0.0001,
+   "d": 0.7886659274585786,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs B2",
+   "delta": 50.23041474654378,
+   "ci": [
+    43.58974358974359,
+    56.81843211854225
+   ],
+   "p": 0.0001,
+   "d": 1.1134300914915376,
+   "p_holm": 0.0088,
+   "p_holm_nontrivial": 0.005200000000000001
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "overall",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 33.16162266580811,
+   "ci": [
+    30.88372752544629,
+    35.32061688311688
+   ],
+   "p": 0.0001,
+   "d": 1.6607807251617583,
+   "p_holm": 0.0088
+  },
+  {
+   "backbone": "internvl2_5_8b",
+   "ontology": "o2",
+   "subset": "prior-conflict",
+   "comparison": "GROUND-ONTO vs SHUFFLED",
+   "delta": 29.032258064516128,
+   "ci": [
+    20.72072072072072,
+    37.327188940092164
+   ],
+   "p": 0.0001,
+   "d": 0.5884320137434884,
+   "p_holm": 0.0088
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "user:ritoquo": {
+  "raw": "(dog | frisbee | bicycle | boat | bus | motorcycle | train | truck) & person & !(airplane | car)",
+  "full": "ANSWER: (dog | frisbee | bicycle | boat | bus | motorcycle | train | truck) & person & !(airplane | car)",
+  "gen_s": 3.5320091247558594,
+  "gen_tokens": 32,
+  "family": "SC"
+ },
+ "user:wextraka": {
+  "raw": "((bus | umbrella | bear | bird | cat | cow | dog | elephant | giraffe | horse) & (apple | sports ball | toaster | bed | skateboard | person | cake | pizza | toothbrush | baseball_glove))",
+  "full": "ANSWER: ((bus | umbrella | bear | bird | cat | cow | dog | elephant | giraffe | horse) & (apple | sports ball | toaster | bed | skateboard | person | cake | pizza | toothbrush | baseball_glove))",
+  "gen_s": 4.119289875030518,
+  "gen_tokens": 52,
+  "family": "SC"
+ },
+ "user:salo": {
+  "raw": "(person & ((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) | hot_dog))",
+  "full": "ANSWER: (person & ((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) | hot_dog))",
+  "gen_s": 3.3111608028411865,
+  "gen_tokens": 57,
+  "family": "SC"
+ },
+ "user:quowexyol": {
+  "raw": "((bus | umbrella | bear | bird | cat | cow | dog | elephant | giraffe | horse) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove | apple | sports ball))",
+  "full": "ANSWER: ((bus | umbrella | bear | bird | cat | cow | dog | elephant | giraffe | horse) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove | apple | sports ball))",
+  "gen_s": 2.960916042327881,
+  "gen_tokens": 51,
+  "family": "SC"
+ },
+ "user:ploto": {
+  "raw": "(person & (tv | vase | remote | teddy bear | cup | tie | potted plant | scissors))",
+  "full": "ANSWER: (person & (tv | vase | remote | teddy bear | cup | tie | potted plant | scissors))",
+  "gen_s": 1.8134584426879883,
+  "gen_tokens": 28,
+  "family": "SC"
+ },
+ "user:yolsape": {
+  "raw": "((carrot | oven) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove))",
+  "full": "ANSWER: ((carrot | oven) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove))",
+  "gen_s": 2.0375757217407227,
+  "gen_tokens": 31,
+  "family": "SC"
+ },
+ "user:trakagru": {
+  "raw": "((bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove) & (bus | umbrella))",
+  "full": "ANSWER: ((bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove) & (bus | umbrella))",
+  "gen_s": 1.951467514038086,
+  "gen_tokens": 29,
+  "family": "SC"
+ },
+ "user:bridrowex": {
+  "raw": "((bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove) & (dog | frisbee))",
+  "full": "ANSWER: ((bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove) & (dog | frisbee))",
+  "gen_s": 2.0877909660339355,
+  "gen_tokens": 32,
+  "family": "SC"
+ },
+ "user:fleplo": {
+  "raw": "((carrot | oven) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove | apple | sports_ball | clock))",
+  "full": "ANSWER: ((carrot | oven) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove | apple | sports_ball | clock))",
+  "gen_s": 2.378514051437378,
+  "gen_tokens": 38,
+  "family": "SC"
+ },
+ "user:sakape": {
+  "raw": "(bottle & ((clock | vase | dining table) | (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove) | bicycle))",
+  "full": "ANSWER: (bottle & ((clock | vase | dining table) | (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove) | bicycle))",
+  "gen_s": 2.40592622756958,
+  "gen_tokens": 39,
+  "family": "SC"
+ },
+ "user:briquo": {
+  "raw": "((hair_drier | cat | banana | tennis_racket | bird | bird | giraffe | kite | pizza | horse | horse | hot_dog) & !(bench | toothbrush | laptop | keyboard | vase))",
+  "full": "ANSWER: ((hair_drier | cat | banana | tennis_racket | bird | bird | giraffe | kite | pizza | horse | horse | hot_dog) & !(bench | toothbrush | laptop | keyboard | vase))",
+  "gen_s": 2.891387462615967,
+  "gen_tokens": 49,
+  "family": "SN"
+ },
+ "user:vubrisa": {
+  "raw": "((banana | cat | hair_drier | bird | tennis_racket | klon | horse | hot_dog) & !(clock | vase | dining_table))",
+  "full": "ANSWER: ((banana | cat | hair_drier | bird | tennis_racket | klon | horse | hot_dog) & !(clock | vase | dining_table))",
+  "gen_s": 2.3386576175689697,
+  "gen_tokens": 37,
+  "family": "SN"
+ },
+ "user:kafle": {
+  "raw": "((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | hot_dog) & !(toaster | remote | refrigerator | carrot | sandwich | sports_ball | traffic_light | giraffe | toilet | frisbee))",
+  "full": "ANSWER: ((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | hot_dog) & !(toaster | remote | refrigerator | carrot | sandwich | sports_ball | traffic_light | giraffe | toilet | frisbee))",
+  "gen_s": 3.5091824531555176,
+  "gen_tokens": 62,
+  "family": "SN"
+ },
+ "user:flewex": {
+  "raw": "((bench | toothbrush | laptop | keyboard | vase | hair drier | cat | banana | tennis racket | bird | hot dog) & !(refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet))",
+  "full": "ANSWER: ((bench | toothbrush | laptop | keyboard | vase | hair drier | cat | banana | tennis racket | bird | hot dog) & !(refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet))",
+  "gen_s": 3.1775901317596436,
+  "gen_tokens": 55,
+  "family": "SN"
+ },
+ "user:flequo": {
+  "raw": "((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) & !(handbag))",
+  "full": "ANSWER: ((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) & !(handbag))",
+  "gen_s": 3.137561798095703,
+  "gen_tokens": 54,
+  "family": "SN"
+ },
+ "user:drovu": {
+  "raw": "((bicycle | boat | bus | motorcycle | train | truck | dog | frisbee) & !(airplane | car | handbag))",
+  "full": "ANSWER: ((bicycle | boat | bus | motorcycle | train | truck | dog | frisbee) & !(airplane | car | handbag))",
+  "gen_s": 2.1865878105163574,
+  "gen_tokens": 34,
+  "family": "SN"
+ },
+ "user:kanu": {
+  "raw": "(backpack | surfboard | chair | couch | dining table | potted plant) & !(apple | banana | cake | carrot | donut | orange | pizza | sandwich | clock | horse)",
+  "full": "ANSWER: (backpack | surfboard | chair | couch | dining table | potted plant) & !(apple | banana | cake | carrot | donut | orange | pizza | sandwich | clock | horse)",
+  "gen_s": 2.7169504165649414,
+  "gen_tokens": 45,
+  "family": "SN"
+ },
+ "user:wexkaplo": {
+  "raw": "((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | giraffe | toilet) & !(bottle | boat | bed))",
+  "full": "ANSWER: ((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | giraffe | toilet) & !(bottle | boat | bed))",
+  "gen_s": 3.1978304386138916,
+  "gen_tokens": 55,
+  "family": "SN"
+ },
+ "user:quogru": {
+  "raw": "(bottle | toaster | cell phone | keyboard | laptop | tv) & !(banana | cat | hair drier | tennis racket | bird | giraffe | kite | pizza | horse | dog)",
+  "full": "ANSWER: (bottle | toaster | cell phone | keyboard | laptop | tv) & !(banana | cat | hair drier | tennis racket | bird | giraffe | kite | pizza | horse | dog)",
+  "gen_s": 2.728170394897461,
+  "gen_tokens": 45,
+  "family": "SN"
+ },
+ "user:zekari": {
+  "raw": "((hair_drier | cat | banana | tennis_racket | bird | giraffe | kite | pizza | horse | dog) & !(carrot | oven))",
+  "full": "ANSWER: ((hair_drier | cat | banana | tennis_racket | bird | giraffe | kite | pizza | horse | dog) & !(carrot | oven))",
+  "gen_s": 2.3555164337158203,
+  "gen_tokens": 37,
+  "family": "SN"
+ },
+ "user:loyolsni": {
+  "raw": "((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) & !(bottle | boat | bed | trelk | tennis_racket | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet)) & !(horse | hot_dog | trelk | blicket | tennis_racket)",
+  "full": "ANSWER: ((bench | toothbrush | laptop | keyboard | vase | hair_drier | cat | banana | tennis_racket | bird | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) & !(bottle | boat | bed | trelk | tennis_racket | refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet)) & !(horse | hot_dog | trelk | blicket | tennis_racket)",
+  "gen_s": 5.6440465450286865,
+  "gen_tokens": 105,
+  "family": "SX"
+ },
+ "user:snigru": {
+  "raw": "((bus | umbrella) & (apple | sports_ball | clock)) & !(bottle | boat | bed)",
+  "full": "ANSWER: ((bus | umbrella) & (apple | sports_ball | clock)) & !(bottle | boat | bed)",
+  "gen_s": 1.9757404327392578,
+  "gen_tokens": 27,
+  "family": "SX"
+ },
+ "user:kasniwex": {
+  "raw": "((banana | cat | hair_drier | tennis_racket | bird) & !(refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) & !(baseball_glove | skateboard | sheep | bear)) & (!(banana | cat | hair_drier | tennis_racket | bird) | !(refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet)) & (!(bench | toothbrush | laptop | keyboard | vase) | !(refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet))",
+  "full": "ANSWER: ((banana | cat | hair_drier | tennis_racket | bird) & !(refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet) & !(baseball_glove | skateboard | sheep | bear)) & (!(banana | cat | hair_drier | tennis_racket | bird) | !(refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet)) & (!(bench | toothbrush | laptop | keyboard | vase) | !(refrigerator | carrot | toaster | sandwich | sports_ball | traffic_light | giraffe | toilet))",
+  "gen_s": 6.8217995166778564,
+  "gen_tokens": 130,
+  "family": "SX"
+ },
+ "user:trafle": {
+  "raw": "((bus | umbrella) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove | apple | sports_ball | toaster) & !(bird | giraffe | kite | pizza | horse))",
+  "full": "ANSWER: ((bus | umbrella) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove | apple | sports_ball | toaster) & !(bird | giraffe | kite | pizza | horse))",
+  "gen_s": 3.870882987976074,
+  "gen_tokens": 50,
+  "family": "SX"
+ },
+ "user:mikagru": {
+  "raw": "(person & ((hot dog | hair drier | banana | tennis racket | bird | plonk | kiki | refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet) & !(bench))) & !(bench)",
+  "full": "ANSWER: (person & ((hot dog | hair drier | banana | tennis racket | bird | plonk | kiki | refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet) & !(bench))) & !(bench)",
+  "gen_s": 3.6662375926971436,
+  "gen_tokens": 56,
+  "family": "SX"
+ },
+ "user:quosnika": {
+  "raw": "((bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove | apple | sports_ball | toaster | clock) & (bottle | hair_drier | cat | banana | tennis_racket | bird) & !(chair | couch | dining_table | potted_plant | backpack | surfboard))",
+  "full": "ANSWER: ((bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball_glove | apple | sports_ball | toaster | clock) & (bottle | hair_drier | cat | banana | tennis_racket | bird) & !(chair | couch | dining_table | potted_plant | backpack | surfboard))",
+  "gen_s": 4.065009593963623,
+  "gen_tokens": 71,
+  "family": "SX"
+ },
+ "user:vuquofle": {
+  "raw": "((bed | skateboard | person | cake | pizza | toothbrush | toaster | apple | sports_ball | toaster | clock) & ((tv | vase | remote | teddy_bear | cup | tie | potted_plant | scissors | backpack | surfboard) | (chair | couch | dining_table)) & !(bottle))",
+  "full": "ANSWER: ((bed | skateboard | person | cake | pizza | toothbrush | toaster | apple | sports_ball | toaster | clock) & ((tv | vase | remote | teddy_bear | cup | tie | potted_plant | scissors | backpack | surfboard) | (chair | couch | dining_table)) & !(bottle))",
+  "gen_s": 4.133439540863037,
+  "gen_tokens": 72,
+  "family": "SX"
+ }
+}

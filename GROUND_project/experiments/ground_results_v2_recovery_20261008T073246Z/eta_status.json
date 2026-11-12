@@ -1,0 +1,65 @@
+{
+ "timestamp_utc": "2026-10-09T01:25:23Z",
+ "assumptions": {
+  "throughput_measured_2026-10-07": {
+   "presence_q_per_s": 0.9302325581395349,
+   "caption_s_per_image_configB_256tok": 12.12,
+   "trace_overhead": 1.3
+  },
+  "slots": "5 cards x 1 eval slot (user's Ont-code jobs hold 17-22 GB per card) -> ~5 parallel inference jobs; no training planned unless justified",
+  "queue_delay": "P4 waits for P1/P3 slots (~0.5 h)"
+ },
+ "stages": {
+  "development": {
+   "status": "COMPLETE"
+  },
+  "confirmation CONF pool (captions+binary)": {
+   "status": "COMPLETE"
+  },
+  "val2014 variant captions s0-2 + POPE identity": {
+   "status": "COMPLETE; paired table running (CPU)"
+  },
+  "LLaVA corrected port": {
+   "status": "captions/POPE COMPLETE; AMBER s0,s1 done, s2 finishing (identity to released rows confirmed on s0)"
+  },
+  "runtime (idle card)": {
+   "status": "BLOCKED: all permitted cards 80-100% busy with another session's jobs; not measured on shared cards"
+  },
+  "final report": {
+   "status": "IN PROGRESS",
+   "wall_h": [
+    0.3,
+    0.5,
+    0.8
+   ]
+  }
+ },
+ "total_wall_h_range": [
+  14,
+  18,
+  24
+ ],
+ "unknowns": [
+  "human annotation (none assigned)",
+  "card sharing changes throughput by up to 2x"
+ ],
+ "note": "initial resource-based estimate; replaced by measured values after P1/P3 land",
+ "measured_throughput_2026-10-08": {
+  "backbone captions 256 tok (GPU 8, co-tenant 10 GB/99% SM)": "11.9 s/image",
+  "GROUND no-S-CRD captions (GPU 7, Ont-code 22 GB)": "17.7 s/image",
+  "GROUND config B S-CRD-on captions 160 tok (GPU 9, Ont-code 98% SM)": "77 s/image (P1 pass A 1,844 s / 24)",
+  "GROUND config B + trace 256 tok (GPU 5)": "89 s/image",
+  "note": "S-CRD-on decode is 4-5x slower than no-S-CRD under card sharing (per-step Python span scan + kernel time-slicing); runtime of config B was never measured in E11b -> RT must time it on an idle card"
+ },
+ "critical_path": "Round-1 pilots (slots) -> finalists on 3 seeds -> confirmation (CONF pool + val2014) -> LLaVA -> runtime",
+ "total_wall_h_remaining_range": [
+  0.3,
+  0.5,
+  0.8
+ ],
+ "queue_delay": {
+  "my_pending": 14,
+  "foreign_pending": 30,
+  "note": "my jobs now get slots as the foreign batch drains; interleaved"
+ }
+}

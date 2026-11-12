@@ -1,0 +1,130 @@
+{
+ "CRD beta0=1.0": {
+  "OCR-in dev\u2191": {
+   "method": "ground_gx23_b01.0_dev",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s2"
+   ]
+  },
+  "OVC dev\u2193": {
+   "method": "ground_gx23_b01.0_dev",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s2"
+   ]
+  },
+  "CHAIR_s dev\u2193": {
+   "method": "ground_gx23_b01.0_dev",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s2"
+   ]
+  }
+ },
+ "CRD beta0=2.0": {
+  "OCR-in dev\u2191": {
+   "method": "ground_gx23_b02.0_dev",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s2"
+   ]
+  },
+  "OVC dev\u2193": {
+   "method": "ground_gx23_b02.0_dev",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s2"
+   ]
+  },
+  "CHAIR_s dev\u2193": {
+   "method": "ground_gx23_b02.0_dev",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s2"
+   ]
+  }
+ },
+ "CRD beta0=4.0 *": {
+  "OCR-in dev\u2191": {
+   "method": "ground_gx23_b04.0_dev",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s2"
+   ]
+  },
+  "OVC dev\u2193": {
+   "method": "ground_gx23_b04.0_dev",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s2"
+   ]
+  },
+  "CHAIR_s dev\u2193": {
+   "method": "ground_gx23_b04.0_dev",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s2"
+   ]
+  }
+ },
+ "CRD beta0=8.0": {
+  "OCR-in dev\u2191": {
+   "method": "ground_gx23_b08.0_dev",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s2"
+   ]
+  },
+  "OVC dev\u2193": {
+   "method": "ground_gx23_b08.0_dev",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s2"
+   ]
+  },
+  "CHAIR_s dev\u2193": {
+   "method": "ground_gx23_b08.0_dev",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s2"
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+row,GQA-dev acc,GQA-dev acc_n
+AGCA lambda=0.0,76.07±1.17,3
+AGCA lambda=0.25,76.07±0.99,3
+AGCA lambda=0.5 *,76.13±1.45,3
+AGCA lambda=1.0,76.07±1.33,3
+AGCA lambda=2.0,76.13±1.10,3
+router k=1,76.27±1.17,3
+router k=4,76.13±1.45,3
+router k=8 *,76.13±1.45,3
+router k=16,76.00±1.44,3
+router k=32,76.07±1.17,3

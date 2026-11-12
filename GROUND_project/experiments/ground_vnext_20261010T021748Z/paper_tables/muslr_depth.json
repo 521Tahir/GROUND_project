@@ -1,0 +1,546 @@
+{
+ "results": {
+  "Qwen2.5-VL-7B": {
+   "depth8": [
+    48.96073903002309,
+    433,
+    5
+   ],
+   "all": [
+    58.88,
+    5000,
+    5
+   ],
+   "depth2": [
+    64.21514818880351,
+    911,
+    5
+   ],
+   "depth5": [
+    63.2952691680261,
+    613,
+    5
+   ],
+   "depth9": [
+    57.48031496062992,
+    381,
+    5
+   ],
+   "depth6": [
+    59.58795562599049,
+    631,
+    5
+   ],
+   "depth4": [
+    54.50762829403606,
+    721,
+    5
+   ],
+   "depth3": [
+    58.27067669172932,
+    798,
+    5
+   ],
+   "depth7": [
+    59.765625,
+    512,
+    5
+   ]
+  },
+  "VCD": {
+   "depth8": [
+    43.418013856812934,
+    433,
+    5
+   ],
+   "all": [
+    53.92,
+    5000,
+    5
+   ],
+   "depth2": [
+    59.60482985729967,
+    911,
+    5
+   ],
+   "depth5": [
+    55.13866231647635,
+    613,
+    5
+   ],
+   "depth9": [
+    53.805774278215225,
+    381,
+    5
+   ],
+   "depth6": [
+    55.94294770206022,
+    631,
+    5
+   ],
+   "depth4": [
+    48.12760055478502,
+    721,
+    5
+   ],
+   "depth3": [
+    54.88721804511278,
+    798,
+    5
+   ],
+   "depth7": [
+    55.46875,
+    512,
+    5
+   ]
+  },
+  "OPERA": {
+   "depth8": [
+    48.96073903002309,
+    433,
+    5
+   ],
+   "all": [
+    55.46,
+    5000,
+    5
+   ],
+   "depth2": [
+    57.5192096597146,
+    911,
+    5
+   ],
+   "depth5": [
+    58.23817292006525,
+    613,
+    5
+   ],
+   "depth9": [
+    46.71916010498688,
+    381,
+    5
+   ],
+   "depth6": [
+    57.84469096671949,
+    631,
+    5
+   ],
+   "depth4": [
+    54.50762829403606,
+    721,
+    5
+   ],
+   "depth3": [
+    55.26315789473684,
+    798,
+    5
+   ],
+   "depth7": [
+    59.1796875,
+    512,
+    5
+   ]
+  },
+  "SPIN": {
+   "depth8": [
+    50.11547344110855,
+    433,
+    5
+   ],
+   "all": [
+    59.02,
+    5000,
+    5
+   ],
+   "depth2": [
+    64.10537870472008,
+    911,
+    5
+   ],
+   "depth5": [
+    63.2952691680261,
+    613,
+    5
+   ],
+   "depth9": [
+    58.53018372703412,
+    381,
+    5
+   ],
+   "depth6": [
+    58.79556259904913,
+    631,
+    5
+   ],
+   "depth4": [
+    53.95284327323162,
+    721,
+    5
+   ],
+   "depth3": [
+    59.27318295739348,
+    798,
+    5
+   ],
+   "depth7": [
+    59.765625,
+    512,
+    5
+   ]
+  },
+  "MR-MKG": {
+   "depth8": [
+    64.43418013856812,
+    433,
+    5
+   ],
+   "all": [
+    65.92,
+    5000,
+    5
+   ],
+   "depth2": [
+    65.31284302963776,
+    911,
+    5
+   ],
+   "depth5": [
+    63.947797716150085,
+    613,
+    5
+   ],
+   "depth9": [
+    71.39107611548556,
+    381,
+    5
+   ],
+   "depth6": [
+    64.50079239302694,
+    631,
+    5
+   ],
+   "depth4": [
+    61.44244105409154,
+    721,
+    5
+   ],
+   "depth3": [
+    70.5513784461153,
+    798,
+    5
+   ],
+   "depth7": [
+    67.3828125,
+    512,
+    5
+   ]
+  },
+  "Post-hoc DL verifier": {
+   "depth8": [
+    48.96073903002309,
+    433,
+    5
+   ],
+   "all": [
+    58.88,
+    5000,
+    5
+   ],
+   "depth2": [
+    64.21514818880351,
+    911,
+    5
+   ],
+   "depth5": [
+    63.2952691680261,
+    613,
+    5
+   ],
+   "depth9": [
+    57.48031496062992,
+    381,
+    5
+   ],
+   "depth6": [
+    59.58795562599049,
+    631,
+    5
+   ],
+   "depth4": [
+    54.50762829403606,
+    721,
+    5
+   ],
+   "depth3": [
+    58.27067669172932,
+    798,
+    5
+   ],
+   "depth7": [
+    59.765625,
+    512,
+    5
+   ]
+  },
+  "ASD/AOD": {
+   "depth8": [
+    48.49884526558891,
+    433,
+    5
+   ],
+   "all": [
+    58.12,
+    5000,
+    5
+   ],
+   "depth2": [
+    62.678375411635564,
+    911,
+    5
+   ],
+   "depth5": [
+    58.890701468189235,
+    613,
+    5
+   ],
+   "depth9": [
+    59.31758530183727,
+    381,
+    5
+   ],
+   "depth6": [
+    59.11251980982567,
+    631,
+    5
+   ],
+   "depth4": [
+    54.50762829403606,
+    721,
+    5
+   ],
+   "depth3": [
+    58.521303258145366,
+    798,
+    5
+   ],
+   "depth7": [
+    59.5703125,
+    512,
+    5
+   ]
+  },
+  "VTI": {
+   "depth8": [
+    51.270207852194,
+    433,
+    5
+   ],
+   "all": [
+    58.22,
+    5000,
+    5
+   ],
+   "depth2": [
+    62.897914379802415,
+    911,
+    5
+   ],
+   "depth5": [
+    60.0326264274062,
+    613,
+    5
+   ],
+   "depth9": [
+    58.53018372703412,
+    381,
+    5
+   ],
+   "depth6": [
+    54.83359746434231,
+    631,
+    5
+   ],
+   "depth4": [
+    53.95284327323162,
+    721,
+    5
+   ],
+   "depth3": [
+    59.774436090225564,
+    798,
+    5
+   ],
+   "depth7": [
+    61.1328125,
+    512,
+    5
+   ]
+  },
+  "GROUND v4.2.7": {
+   "depth8": [
+    48.96073903002309,
+    433,
+    5
+   ],
+   "all": [
+    58.82,
+    5000,
+    5
+   ],
+   "depth2": [
+    63.44676180021954,
+    911,
+    5
+   ],
+   "depth5": [
+    63.1321370309951,
+    613,
+    5
+   ],
+   "depth9": [
+    58.79265091863517,
+    381,
+    5
+   ],
+   "depth6": [
+    59.270998415213946,
+    631,
+    5
+   ],
+   "depth4": [
+    54.36893203883495,
+    721,
+    5
+   ],
+   "depth3": [
+    58.64661654135338,
+    798,
+    5
+   ],
+   "depth7": [
+    59.765625,
+    512,
+    5
+   ]
+  },
+  "GROUND-TL": {
+   "depth8": [
+    57.043879907621246,
+    433,
+    5
+   ],
+   "all": [
+    66.96,
+    5000,
+    5
+   ],
+   "depth2": [
+    66.8496158068057,
+    911,
+    5
+   ],
+   "depth5": [
+    69.8205546492659,
+    613,
+    5
+   ],
+   "depth9": [
+    72.17847769028872,
+    381,
+    5
+   ],
+   "depth6": [
+    67.0364500792393,
+    631,
+    5
+   ],
+   "depth4": [
+    62.82940360610264,
+    721,
+    5
+   ],
+   "depth3": [
+    70.80200501253132,
+    798,
+    5
+   ],
+   "depth7": [
+    67.96875,
+    512,
+    5
+   ]
+  }
+ },
+ "provenance": {
+  "Qwen2.5-VL-7B": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s4"
+  ],
+  "VCD": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s4"
+  ],
+  "OPERA": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_opera_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_opera_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_opera_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_opera_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_opera_muslr_n1000_s4"
+  ],
+  "SPIN": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_spin_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_spin_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_spin_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_spin_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_spin_muslr_n1000_s4"
+  ],
+  "MR-MKG": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s4"
+  ],
+  "Post-hoc DL verifier": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s4"
+  ],
+  "ASD/AOD": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_muslr_n1000_s4"
+  ],
+  "VTI": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_muslr_n1000_s4"
+  ],
+  "GROUND v4.2.7": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s4"
+  ],
+  "GROUND-TL": [
+   "/ceph_data/tahirahmad/GROUND_v2/results/RTCONFIRM/RTCONFIRM_ground_tl_muslr_n1000_s0",
+   "/ceph_data/tahirahmad/GROUND_v2/results/RTCONFIRM/RTCONFIRM_ground_tl_muslr_n1000_s1",
+   "/ceph_data/tahirahmad/GROUND_v2/results/RTCONFIRM/RTCONFIRM_ground_tl_muslr_n1000_s2",
+   "/ceph_data/tahirahmad/GROUND_v2/results/RTCONFIRM/RTCONFIRM_ground_tl_muslr_n1000_s3",
+   "/ceph_data/tahirahmad/GROUND_v2/results/RTCONFIRM/RTCONFIRM_ground_tl_muslr_n1000_s4"
+  ]
+ }
+}

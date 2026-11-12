@@ -1,0 +1,90 @@
+{
+ "geometry_v23": {
+  "n_geo": 5,
+  "fidelity_per_fit": [
+   0.9539901523597176,
+   0.9595504574374216,
+   0.9560814733957312,
+   0.9583110760155144,
+   0.9579221141118825
+  ],
+  "mean": 0.9571710546640535,
+  "gate_passed": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "e08v23_box_only": {
+  "n_geo": 3,
+  "fidelity_per_fit": [
+   0.7842855487310233,
+   0.7843137254901961,
+   0.7843369026097436
+  ],
+  "mean": 0.7843120589436543,
+  "gate_passed": [
+   false,
+   false,
+   false
+  ]
+ },
+ "e08v23_cone_only": {
+  "n_geo": 3,
+  "fidelity_per_fit": [
+   0.30419142220571854,
+   0.3137168449632191,
+   0.3128350312115657
+  ],
+  "mean": 0.31024776612683447,
+  "gate_passed": [
+   false,
+   false,
+   false
+  ]
+ },
+ "e08v23_single_space": {
+  "n_geo": 3,
+  "fidelity_per_fit": [
+   0.9539901523597176,
+   0.9595504574374216,
+   0.9560814733957312
+  ],
+  "mean": 0.9565406943976235,
+  "gate_passed": [
+   true,
+   true,
+   true
+  ]
+ },
+ "e08v23_fixed_curvature": {
+  "n_geo": 3,
+  "fidelity_per_fit": [
+   0.9539901523597176,
+   0.9595504574374216,
+   0.9560814733957312
+  ],
+  "mean": 0.9565406943976235,
+  "gate_passed": [
+   true,
+   true,
+   true
+  ]
+ },
+ "e08v23_v1_product_disj": {
+  "n_geo": 3,
+  "fidelity_per_fit": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mean": 0.0,
+  "gate_passed": [
+   false,
+   false,
+   false
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+experiment,variant,type,metric,value,status
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,proposed,35648,COMPLETE
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,accepted,31130,COMPLETE
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,rejected_semantic,4518,COMPLETE
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,rejected_coherence,0,COMPLETE
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,unresolved,0,COMPLETE
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,proposed_by:proposed_wordnet_hypernym,35648,COMPLETE
+E1_ledger,v23c rebuild seed0,Subsumption C ⊑ D,rejected_by:rej_sense_mismatch,4522,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,proposed,165842,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,accepted,4147,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_semantic,161675,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_coherence,20,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,unresolved,0,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,proposed_by:proposed_conceptnet_distinct_w<2,1733,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,proposed_by:proposed_sortal_root_pair,37,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,proposed_by:proposed_sibling_pair,164220,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,proposed_by:proposed_conceptnet_distinct_w>=2,67,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_by:rej_conceptnet_weight<2,1733,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_by:rej_curated_non_disjoint_roots,10,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_by:rej_vg_min_count<5,105618,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_by:rej_vg_cooccurrence>theta,1063,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_by:rej_person_role_sibling,53399,COMPLETE
+E1_ledger,v23c rebuild seed0,Disjointness C ⊓ D ⊑ ⊥,rejected_by:rej_wordnet_related,65,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,proposed,18594,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,accepted,12639,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,rejected_semantic,5955,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,rejected_coherence,0,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,unresolved,0,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,proposed_by:proposed_wordnet_meronym,4826,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,proposed_by:proposed_conceptnet_w>=2,7978,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,proposed_by:proposed_conceptnet_w<2,6236,COMPLETE
+E1_ledger,v23c rebuild seed0,Existential C ⊑ ∃r.D,rejected_by:rej_conceptnet_weight<2,6236,COMPLETE

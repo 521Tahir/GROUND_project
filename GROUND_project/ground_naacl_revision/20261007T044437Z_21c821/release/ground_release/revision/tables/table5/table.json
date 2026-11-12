@@ -1,0 +1,1149 @@
+{
+ "title": "Ontology consistency on the saved captions (N = 500 responses per run; 5 runs). Strict = E44 assertion extractor on the deployed v23c T-Box split; legacy = generation-time checker on the v21 split (not comparable).",
+ "columns": [
+  "OCR-in strict\u2191",
+  "OVC strict\u2193",
+  "OCR-held strict\u2191",
+  "OCR-in legacy\u2191",
+  "OVC legacy\u2193"
+ ],
+ "rows": [
+  {
+   "row": "Qwen2.5-VL-7B (frozen backbone)",
+   "OCR-in strict\u2191": {
+    "text": "44.2\u00b11.3 (5)",
+    "mean": 44.2,
+    "sd": 1.3341664064126353,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.9\u00b10.0 (5)",
+    "mean": 0.9444,
+    "sd": 0.025976912826585045,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "30.9\u00b11.7 (5)",
+    "mean": 30.88,
+    "sd": 1.694697613145191,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.6\u00b10.1 (5)",
+    "mean": 1.5616,
+    "sd": 0.08297469493767362,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "VCD",
+   "OCR-in strict\u2191": {
+    "text": "36.4\u00b13.0 (5)",
+    "mean": 36.44,
+    "sd": 2.9846272799128544,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "1.2\u00b10.1 (5)",
+    "mean": 1.152,
+    "sd": 0.056973678132976394,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "29.7\u00b13.6 (5)",
+    "mean": 29.68,
+    "sd": 3.6375816142046884,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.5\u00b10.1 (5)",
+    "mean": 1.5384,
+    "sd": 0.10163070402196372,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "OPERA",
+   "OCR-in strict\u2191": {
+    "text": "66.0\u00b11.2 (5)",
+    "mean": 66.04,
+    "sd": 1.152388823271033,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.5\u00b10.0 (5)",
+    "mean": 0.528,
+    "sd": 0.034554305086342024,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_opera_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "56.2\u00b11.8 (5)",
+    "mean": 56.160000000000004,
+    "sd": 1.7854971296532471,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.0\u00b10.1 (5)",
+    "mean": 1.0052,
+    "sd": 0.0873567398659085,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "SPIN",
+   "OCR-in strict\u2191": {
+    "text": "57.0\u00b12.8 (5)",
+    "mean": 57.04,
+    "sd": 2.7655017627909757,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.7\u00b10.1 (5)",
+    "mean": 0.6956,
+    "sd": 0.06143940103874712,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_spin_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "47.2\u00b11.6 (5)",
+    "mean": 47.2,
+    "sd": 1.6309506430300071,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.1\u00b10.1 (5)",
+    "mean": 1.1372,
+    "sd": 0.09815905460017428,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "MR-MKG",
+   "OCR-in strict\u2191": {
+    "text": "47.0\u00b13.8 (5)",
+    "mean": 47.04,
+    "sd": 3.803682426281144,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.8\u00b10.1 (5)",
+    "mean": 0.8432,
+    "sd": 0.06658227992491697,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "35.0\u00b12.6 (5)",
+    "mean": 35.04,
+    "sd": 2.574490240804963,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.3\u00b10.1 (5)",
+    "mean": 1.3452,
+    "sd": 0.07912774481811037,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "KG/Ontology-RAG",
+   "OCR-in strict\u2191": {
+    "text": "49.8\u00b11.1 (5)",
+    "mean": 49.76,
+    "sd": 1.089954127475097,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.7\u00b10.0 (5)",
+    "mean": 0.744,
+    "sd": 0.019697715603592226,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "35.5\u00b11.9 (5)",
+    "mean": 35.519999999999996,
+    "sd": 1.87936159373336,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.4\u00b10.1 (5)",
+    "mean": 1.3552,
+    "sd": 0.08268736300064235,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "Post-hoc DL verifier",
+   "OCR-in strict\u2191": {
+    "text": "53.4\u00b11.3 (5)",
+    "mean": 53.36,
+    "sd": 1.314534138012399,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.7\u00b10.0 (5)",
+    "mean": 0.7376,
+    "sd": 0.015962455951387945,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "92.6\u00b10.5 (5)",
+    "mean": 92.60000000000001,
+    "sd": 0.4898979485566353,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "0.1\u00b10.0 (5)",
+    "mean": 0.08,
+    "sd": 0.008246211251235322,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "ASD/AOD (DEV direction)",
+   "OCR-in strict\u2191": {
+    "text": "45.4\u00b12.6 (5)",
+    "mean": 45.36,
+    "sd": 2.5549951076274087,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.9\u00b10.1 (5)",
+    "mean": 0.896,
+    "sd": 0.050734603575863305,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_aod_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "31.4\u00b11.9 (5)",
+    "mean": 31.400000000000002,
+    "sd": 1.9493588689617913,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.6\u00b10.1 (5)",
+    "mean": 1.5544,
+    "sd": 0.07927673050775996,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "VTI (port, DEV directions)",
+   "OCR-in strict\u2191": {
+    "text": "36.2\u00b11.4 (5)",
+    "mean": 36.199999999999996,
+    "sd": 1.4000000000000008,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "1.1\u00b10.0 (5)",
+    "mean": 1.1384,
+    "sd": 0.04831976821136453,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_vti_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "24.6\u00b12.1 (5)",
+    "mean": 24.64,
+    "sd": 2.113764414498456,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.8\u00b10.1 (5)",
+    "mean": 1.8012,
+    "sd": 0.11864737670930617,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "GROUND (deployed v4.2.7 config B, ground_gx23c8)",
+   "OCR-in strict\u2191": {
+    "text": "70.2\u00b12.2 (5)",
+    "mean": 70.16,
+    "sd": 2.2199099080818527,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.4\u00b10.1 (5)",
+    "mean": 0.4464,
+    "sd": 0.0680205851195063,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "46.4\u00b12.1 (5)",
+    "mean": 46.440000000000005,
+    "sd": 2.094755355644186,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.0\u00b10.0 (5)",
+    "mean": 0.9611999999999999,
+    "sd": 0.03451376536977672,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "GROUND-X v2.3 legacy runtime (ground_gx23)",
+   "OCR-in strict\u2191": {
+    "text": "68.4\u00b11.8 (5)",
+    "mean": 68.36,
+    "sd": 1.8022208521710048,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC strict\u2193": {
+    "text": "0.4\u00b10.0 (5)",
+    "mean": 0.4288,
+    "sd": 0.027003703449712233,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-held strict\u2191": {
+    "text": "100.0\u00b10.0 (5)",
+    "mean": 100.0,
+    "sd": 0.0,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OCR-in legacy\u2191": {
+    "text": "43.7\u00b11.9 (5)",
+    "mean": 43.68,
+    "sd": 1.8525657883055067,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "OVC legacy\u2193": {
+    "text": "1.1\u00b10.0 (5)",
+    "mean": 1.0688,
+    "sd": 0.043945420694311295,
+    "n": 5,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  }
+ ],
+ "notes": [
+  "OCR-held is saturated for every method (held axioms rarely exercised); see Table 7 for activated constraints."
+ ],
+ "generated_utc": "2026-10-08T07:14:50Z"
+}

@@ -1,0 +1,249 @@
+GROUND: COMPLETE CLAUDE CODE RESEARCH, EXPERIMENT, AND MANUSCRIPT REVISION PROMPT
+
+Read this entire instruction before acting. It is a task specification, not a report of completed experiments. Execute the work in the actual GROUND project environment. Do not stop after proposing a plan or generating scripts: run all authorized, feasible stages, inspect their outputs, and produce the final research package. Continue independent work when a dependency blocks another stage. Do not claim completion for queued jobs, unreviewed annotations, or unexecuted scripts.
+
+OBJECTIVE AND SCIENTIFIC STANDARD
+
+Improve the GROUND manuscript toward the strongest possible NAACL/ARR submission. The current title is "GROUND: Geometric Region-constrained Ontological Understanding for Multimodal Neural Decoding," and the reviewed PDF is saved on this path "/home/tahirahmad/GROUND_project/GROUND_Tahir (6).pdf" The current main backbone is reported as Qwen2.5-VL-7B.
+
+The target is award-level scientific quality, not a promised reviewer score. A 5/5 recommendation cannot be guaranteed. Investigate this hypothesis without assuming it is true: explicit, entity-grounded ontology constraints produce selective semantic control that improves factual multimodal generation beyond matched visual calibration and adaptation, preserves useful visual content, and transfers across models.
+
+Never fabricate measurements, human reviews, dataset identities, seeds, confidence intervals, verification records, or successful runs. Preserve unfavorable, null, failed, and ambiguous results. Do not tune to attain a desired reviewer score. Distinguish measurements from estimates, plans, proofs, and unresolved claims.
+
+1. DISCOVERY, ISOLATION, AND INPUTS
+
+1.1 Start from the current directory. Read applicable AGENTS.md and project instructions. Use rg/rg --files and scoped searches to locate the GROUND repository, manuscript PDF/LaTeX/BibTeX, configurations, training/inference entry points, checkpoints, ontology resources, predictions, annotation records, and logs. Do not assume a directory from a different project. Do not use FreshCache code or its manuscript as a substitute for GROUND.
+
+1.2 Print the resolved PROJECT_ROOT, manuscript paths, available GPUs/VRAM, disk capacity, relevant environment versions, and discovered input artifacts. Never print credentials. If multiple projects or manuscript versions are genuinely ambiguous, ask one concise identifying question while continuing independent inventory work. Do not invent paths.
+
+1.3 Create an isolated output directory:
+    RUN_ROOT = <PROJECT_ROOT>/ground_naacl_revision/<UTC_timestamp>_<short_unique_id>/
+Print its absolute path immediately. Preserve the original repository, checkpoints, ontology, predictions, and manuscript. Make all task code changes in a working copy under RUN_ROOT/code and put revised manuscripts under RUN_ROOT/manuscript. Record the source commit and dirty diff if available. Read large original resources in place; avoid unnecessary copies and never mutate them through symlinks or hard links. Redirect new logs, caches where configurable, and temporary task outputs into RUN_ROOT. Do not alter unrelated files or kill other users' GPU processes.
+
+1.4 Inventory the following dependencies explicitly:
+    - original candidate-axiom ledger and semantic-admission decisions;
+    - exact accepted ontology, source releases, split files, and closure caches;
+    - Stage-I geometry and compatibility parameters;
+    - Stage-II checkpoints and training manifests;
+    - generation outputs and intermediate extraction/linking/geometric-check traces;
+    - dataset versions, image IDs, question IDs, and benchmark scorers;
+    - human annotation records, if any;
+    - all seed, decoding, training, and evaluation configurations.
+Give each missing dependency a precise name, affected tasks, and recovery route. Access only authorized resources. Use the available local compute allocation. Do not silently purchase cloud resources, exceed an existing allocation, or incur unapproved paid API usage. Such a dependency should not block unrelated local work.
+
+1.5 Read the actual current manuscript and map its contents to this specification. Table numbers may have changed: track both semantic table names and current labels. Treat the issues below as audit leads, not unquestionable facts about a newer file.
+
+2. MANDATORY OUTPUTS, SCREEN RESULTS, AND ETA
+
+Create these outputs under RUN_ROOT:
+    MASTER_RESULTS.md                  human-readable running results and final findings
+    MASTER_RESULTS.csv                 one record per experiment/configuration/seed/metric
+    MASTER_RESULTS.json                structured aggregate results and metadata
+    ISSUE_STATUS.csv                   evidence-backed issue ledger
+    EXPERIMENT_PLAN.csv                dependencies, resource needs, priorities, status
+    ETA_STATUS.json                    measured estimates, assumptions, blockers
+    STATUS.md                          current progress and next actions
+    REPRODUCE.md                       exact executable reproduction commands
+    RESUME.md                          sufficient state to continue after interruption
+    inputs/                            manifests and hashes, not unnecessary dataset copies
+    audit/                             provenance, arithmetic, overlap, checker audits
+    annotations/                       guidelines, blinded packets, real returned labels
+    experiments/<experiment_id>/       isolated configurations, logs, predictions, metrics
+    tables/                            regenerated CSV, JSON, Markdown, and LaTeX tables
+    figures/                           vector/PDF and high-resolution PNG figures
+    theory/                            propositions, proofs, assumptions, scope checks
+    manuscript/                        revised source copy, patches, PDF if compilable
+    logs/                              orchestration and resource logs
+
+Save separate result files for EVERY new experiment:
+    experiments/<id>/results.md
+    experiments/<id>/metrics.csv
+    experiments/<id>/metrics.json
+Preserve per-seed predictions and metrics separately from aggregates. After each completed experiment, PRINT its numerical results on screen as a readable table, including N, metric direction, actual run counts, uncertainty when available, and baseline differences. Then PRINT absolute paths of its results files and MASTER_RESULTS.md. Do not merely say "saved successfully" or direct the user to logs without showing results.
+
+Each metric record must identify experiment, variant, backbone/checkpoint, split/version, evaluation count and exclusions, seed and seed type, actual completed runs, metric/value/unit, numerator/denominator where applicable, uncertainty method, code/config/ontology/checker hashes, and source prediction paths. Use null plus an explicit status/reason for unavailable measurements, never a fabricated zero. Add validation status and invalidation reasons. Experimental run completion and scientific issue resolution are different fields.
+
+ETA requirements:
+    a. Initially print "ETA pending environment inventory and representative timing pilot."
+    b. After inventory and a small DEVELOPMENT-only timing pilot, print a low/central/high remaining wall-time estimate per stage and for the compute critical path. Measure representative training steps, prefill/decode time, output lengths, memory, and actual safe concurrency. State assumptions; do not invent precision or statistical confidence.
+    c. Report human annotation, missing-input, scheduler, and authorization waiting times separately. If unknown, print "end-to-end ETA conditional on unresolved dependency" rather than a fictitious deadline. Give a conditional compute ETA anyway when estimable.
+    d. Update ETA after every experiment and approximately every 5 minutes during long jobs through a lightweight monitor. Include timestamp/timezone, completed/planned work, elapsed time, current stage, active jobs, and remaining work.
+    e. Print both remaining duration and estimated completion timestamp when justified. A timing pilot is not an accuracy result.
+
+Use an orchestrator or resumable queue with checkpointing, exit-code capture, and resource-aware scheduling. Independent jobs may run concurrently only when CPU/RAM/GPU resources permit. Avoid oversubscribing VRAM. Preserve subprocess failures through logging/tee. Never interpret log text alone as successful completion. Maintain heartbeat/progress output without busy polling. If the session ends with jobs still running, report their actual status and resume commands, not a final-completion claim.
+
+3. EVIDENCE AUDIT AND PROTOCOL LOCK
+
+3.1 Build an evidence map from every manuscript result to raw predictions, configuration, data split, actual seed type, checkpoint, ontology, and checker version. Label manuscript-only numbers UNVERIFIED until their source is recovered. Do not rerun correct, recoverable experiments unnecessarily.
+
+Freeze and hash the validated ontology/checker before expensive confirmatory experiments. If an audit changes an artifact, invalidate only the affected downstream results and record the dependency: a checker-only correction usually requires rescoring, a generation-time policy change requires new predictions, and a changed training ontology/objective may require refitting geometry and affected trained modules. Do not mix historical-ontology and revised-ontology rows as one controlled experiment. Preserve historical results with their original identities and explain every required rerun.
+
+3.2 Audit image and question overlap across training, development, calibration, annotation, and evaluation. Use authoritative image identifiers and exact hashes; flag suspected near duplicates using a documented method. Report overlap counts and exclusions. Distinguish your Stage-II data exposure from unknowable backbone pretraining exposure.
+
+3.3 Specify primary metrics, primary comparisons, seed plan, development selection criteria, tuning budget, exclusions, sample sizes, and analysis methods BEFORE new confirmatory evaluation. Save a dated immutable protocol_lock.json with hashes. Separate exploratory changes and protocol amendments. Existing reviewed test results have already been seen: do not describe them retroactively as untouched preregistered evaluation. Use a fresh held-out confirmation set when available and suitable, and disclose reuse when not.
+
+3.4 Use development pilots only for correctness, timing, parameter selection, annotation guidelines, and power/precision planning. Do not inspect final evaluation results and keep tuning until the desired conclusion appears. Complete the finite planned comparisons; do not run unlimited searches.
+
+3.5 Retain five independent training seeds for central trainable comparisons when feasible within available resources. Report actual counts and uncertainty if fewer are possible; do not silently substitute repeated decoding for retraining. Deterministic frozen baselines need one valid output set, not five fictional independent runs. Specify stochastic decoding repetitions separately.
+
+3.6 Pair methods by evaluation example and preserve shared-image clusters in uncertainty estimation. Account explicitly for training-seed variability; report seed dispersion separately from confidence intervals. Document hierarchical/two-way bootstrap choices or another appropriate paired method. Do not treat tokens or multiple questions about one image as independent images. Predeclare primary comparisons and apply an appropriate multiplicity procedure where required; label secondary analyses exploratory.
+
+4. REPAIR ALL EXISTING TABLES
+
+For each table save regenerated data, LaTeX, a compact on-screen summary, and a provenance record. Keep unresolved cells visibly unavailable. Do not present partially populated drafts as submission-ready.
+
+Table 1 -- Ontology validation:
+Recover unique deduplicated candidate counts by subsumption, disjointness, and existential restriction. Record mutually exclusive final decisions: accepted, semantic rejection, coherence rejection, unresolved. Verify proposed = accepted + semantic rejection + coherence rejection + unresolved for every type and total. Recover actual source versions, synset mappings, validator roles, coverage, disagreements, adjudication, reasoner settings/timeouts, and ontology hash. If validation was not performed, perform feasible automated checks now and prepare genuine human review; never invent historical reviews. A semantic sample audit does not imply exhaustive human review of all axioms.
+
+Table 2 -- Hallucination:
+Verify the seven headline metrics against their benchmark scoring protocols. Record exact N, splits, prompts, generation budgets, decoding, scorer/judge versions, and per-method backbone identity. Add paired comparisons for primary metrics, POPE precision/recall and class behavior, and coverage measures from Experiment E5. Assess ambiguous ASD/AOD labeling and actual baseline implementations. Retain unfavorable baselines/results only with accurate implementation provenance; correct confirmed bugs consistently across methods.
+
+Table 3 -- General reasoning:
+Identify tasks used during Stage-II training versus unseen tasks. Compare the same data/supervision/tuning budget where making an ontology-specific attribution. Do not call supervised same-dataset evaluation zero-shot transfer. Preserve correct benchmark answer scoring and report actual sample counts.
+
+Table 4 -- Medical transfer:
+Identify baseline checkpoint, medical ontology/provenance, splits, sample counts, actual repetitions, and all medical training/calibration. If these cannot be recovered, mark the claim unsupported and keep it out of the main conclusions. Do not let optional medical experiments delay the core causal experiments. Finish feasible existing medical analyses; otherwise record a concrete blocker.
+
+Table 5 -- Ontology consistency:
+Supply N, exact prediction set, checker identities, per-type counts/coverage and uncertainty. Independently validate checker semantics under Section 5 below. Explain every rule difference between legacy and updated checking, with a paired disagreement audit. Do not choose the checker because GROUND scores higher. Re-score saved predictions if the checker changes; do not change generation silently.
+
+Table 6 -- Verification coverage:
+For each run recover N = responses; N_ext = responses with nonempty supported positive assertion extraction; A = extracted eligible-fragment assertions before unresolved-link filtering; R = linked assertions; N_elig = responses with nonempty fully linked assertion sets; N_local = linked assertions passing local checks; N_joint = eligible responses passing ALL required local and symbolic checks.
+Compute C_ext=100*N_ext/N; C_link=100*R/A; C_elig=100*N_elig/N; P_local=100*N_local/R; P_joint_given_elig=100*N_joint/N_elig; P_joint_all=100*N_joint/N. Zero-denominator rates are unavailable, not zero or 100. Preserve per-run numerators and denominators and average per-run rates only under a stated aggregation rule. Empty outputs cannot pass joint verification vacuously. Recreate missing hidden-state traces by instrumented inference only when required; text predictions alone may be insufficient.
+
+Table 7 -- Activated constraints:
+Distinguish opportunity eligibility from Table 6 full-link eligibility. Recompute violation counts, opportunities, rates, active axioms, and opportunities per output using a single declared convention. In the reviewed PDF, 100*42.0/2982.2 = about 1.408%, not 1.74%; 100*27.0/1858.2 = about 1.453%. Check underlying logs before correcting. Under those displayed counts, GROUND does not beat the backbone on opportunity-normalized violations. Distinguish ratio of mean counts from mean of per-run ratios, rather than interchanging them.
+
+Table 8 -- Component controls:
+Recover actual n for every metric/configuration. Label fixed-checkpoint intervention versus retraining. Record exact enabled modules, data, tuning and capacity. Incorporate E2 and E4. Confirm that the binary existence-fusion branch bypasses caption prompts; do not confuse this with AGCA, which may affect captions. Do not assume "no T-Box reasoning" removes previously compiled ontology signals.
+
+Table 9 -- Routing:
+Repair row/column alignment, recover run counts and oracle construction, and incorporate E6. Report calibration and support changes rather than treating any gold-label substitution as a distribution-matched oracle.
+
+Table 10 -- Geometry:
+Recover independent Stage-I fits separately from downstream runs. Audit why full and box-only fidelity differ despite the apparently separable objective. Document all capacity, initialization, schedule, normalization, sampling, or coupling differences. Research-only evaluation below the deployment gate is allowed where implementable, clearly labeled and isolated; it is not deployment acceptance. Do not assign undefined box predicates to a representation without boxes. Explain cone-only fidelity comparability or mark incompatible predicates unavailable. Incorporate E7.
+
+Table 11 -- Per-type fidelity:
+Evaluate the SAVED actual geometry against its exact generation-time training ontology. For each type report N_j checked, P_j passed, F_j=P_j/N_j, declared numerical tolerances, and overall sum(P_j)/sum(N_j). Report role-translation fidelity as a restricted surrogate, not unrestricted existential semantics. Explain the manuscript's 0.957 or flag it unsupported. Report hyperbolic cone diagnostics separately.
+
+Table 12 -- Development sweeps:
+Recover genuine development predictions and run identities. The reviewed text says beta=1 has lowest CHAIRs although beta=4 is shown as 24.4 versus 32.8; it also calls OVC tied despite 0.4 versus 1.1. The beta=4 row repeats main-result means/SDs. Determine whether this is a labeling/copy error, a real split coincidence, or a protocol problem. Do not assert leakage without evidence. Recompute missing sweeps only on development. Flat sweeps can justify a reasonable operating choice but not a uniquely optimal setting.
+
+Table 13 -- Backbone differences:
+Compute paired effect estimates from predictions, with defined uncertainty and seed handling. Keep small, null, negative, or uncertain differences. Do not infer significance from marginal SD overlap or five displayed means.
+
+Table 14 -- Symbolic depth:
+Add N by depth, the frozen backbone, and the strongest matched adaptation control. Reuse valid existing predictions. Report paired uncertainty and task-composition limitations. Outperforming a weak VCD row does not by itself establish deep logical reasoning.
+
+5. ONTOLOGY, EXTRACTION, AND CHECKER VALIDATION: EXPERIMENT E1
+
+5.1 Treat low co-occurrence as candidate generation, not semantic proof of disjointness. Sibling concepts are not automatically disjoint. Typical usage/location/attributes do not imply universal existential restrictions. Require traceable sense-specific justifications for accepted hard axioms. Keep uncertain candidates outside the authoritative hard T-Box and version any resulting change.
+
+5.2 Check global consistency AND satisfiability of every retained named concept with a fresh individual using an actually identified reasoner supporting the fragment. Record errors/timeouts as unresolved. Test a small semantic fixture suite with known outcomes: same-entity conflict; different-entity coexistence; inherited disjointness; missing superclass mention; missing existential witness; unsatisfiable concept; unresolved link; and reasoner failure. These correctness tests are required because checker errors change the main evidence.
+
+5.3 Preserve open-world semantics. Missing Animal(e) after Dog(e) is not a contradiction. An unmentioned existential witness is not proven absent. If measuring explicit completeness, name it separately. Explain how ANY claimed subsumption or existential contradiction is established, including required negative/role evidence. Restrict unsupported types honestly rather than fabricating their activation. Distinguish symbolic satisfiability, local geometry, perceptual truth, and whole-response factuality.
+
+5.4 Create blinded annotation packets and clear guidelines for ontology validity, assertion extraction, entity linking, visual support, and checker outputs. Use existing qualified independent humans if already available; otherwise prepare the materials, mark HUMAN_REVIEW_REQUIRED, and continue automated work. Do not impersonate two human reviewers or call two LLM outputs independent human validation. Any model-assisted labels must be labeled as such and cannot satisfy the human-audit requirement.
+
+5.5 Plan an image-level audit size from a separate development pilot and required uncertainty. A 300-500-image held-out budget is a starting estimate, not a power guarantee. Sample natural outputs separately from enriched challenge cases; use weights if estimating population rates from stratified samples. Report actual coverage, labels, disagreements, adjudication, and per-type precision/recall with uncertainty. Save annotation packets and returned labels separately.
+
+6. NEW EXPERIMENTS E2-E9
+
+For every experiment lock its question, configuration, outcome measures, resource estimate, and protocol before confirmatory evaluation. Save per-run outputs, print completed numerical results and paths, update all master reports and ETA, and retain negative outcomes.
+
+E2 -- Matched visual-calibration and adaptation controls (essential):
+Use the same backbone, training/calibration examples, visual evidence, prompts, decoding budget, and comparable tuning allowance. Include: frozen backbone; evidence-only binary fusion without ontology closure/conflict; matched general-generation learned control without ontology semantics; and deployed GROUND. Reuse valid existing LoRA/generic controls only when their budgets and implementation are recoverable. Report trainable parameters, train steps, data, and compute. Explicitly remove inherited labels, compiled semantic compatibility, and ontology-derived supervision from the non-ontology condition; document residual lexical resources. Do not remove the image evidence itself and call that matched. Report POPE precision/recall/F1, AMBER, CHAIR, supported-object coverage and reasoning. Separate the binary-only and captioning paths.
+
+E3 -- Targeted axiom intervention (highest novelty value):
+Create source-image-grouped, held-out cases of relevant same-entity conflict, different-entity coexistence, irrelevant-axiom changes, ambiguous perception, and restoration. Compare original ontology, relevant removal, matched irrelevant removal, and restoration while fixing inputs, neural weights, and decoding randomness where appropriate. Verify that removing an axiom actually changes the effective closure; redundant entailed removals are a separate no-op control. Maintain an immutable original/restoration artifact. Record affected symbols, closure, geometry, and compatibility caches.
+Separate a fixed-geometry symbolic-channel intervention from a full controlled-recompilation intervention. Recompile ontology-dependent geometry/signatures only when needed and identify that parameter change; do not call it a fixed-entire-model comparison. Include a same-ontology recompilation control and matched initialization to quantify recompilation noise. Avoid arbitrary new axioms that contradict visual truth or intentionally make an ontology incoherent unless studying corruption in a separately labeled condition.
+Measure teacher-forced target log-odds on a common prefix, free-generation claim accuracy/contradictions, unrelated-claim stability, and retention of supported content. Common-prefix probabilities and divergent generated outputs are different analyses. Prespecify the target and unrelated claims. Do not expect true claims to become false merely because an axiom was removed. A null intervention effect is a legitimate result. Report challenge results separately from natural benchmark averages.
+
+E4 -- POES training by inference factorial (essential):
+Evaluate train-off/infer-off, train-on/infer-off, train-off/infer-on, and train-on/infer-on. Keep the remaining architecture, data, objectives where applicable, and tuning budgets matched. Train required projection modules appropriately; a train-off projection used at inference cannot be an unexplained untrained module. Disclose the inference step-size selection in each arm and whether the matched objectives can actually be maintained. Identify confounding differences if an arm is infeasible.
+Report actual nonzero-step frequency, step norms, fixed-energy change, stability, hallucination/coverage, reasoning, and runtime. The reviewed deployment has zero inference steering; do not attribute its gains to nonzero steering. If new evidence confirms only a training benefit, frame it that way. If POES remains harmful, retain it as an optional/negative analysis. Any redesigned gate, smoothing, line search, or KL constraint is a separately versioned exploratory algorithm; do not silently substitute it for original GROUND or launch an unlimited rescue search.
+
+E5 -- Hallucination versus information coverage (essential):
+Use development-selected intervention settings and generation budgets, then freeze them. Evaluate GROUND and strongest matched controls on common images/prompts. Report CHAIRs/CHAIRi, caption length, object mentions, supported-object precision/recall, omissions, and independently judged informativeness where annotations exist. COCO annotations are incomplete: do not label every unannotated object hallucinated without qualification. Report automated benchmark metrics and independently audited visual support separately. Draw the quality-coverage trade-off without picking a favorable test operating point. Inspect whether claimed gains survive comparable coverage.
+
+E6 -- Router, oracle, entity, and abstention diagnosis (essential):
+Audit indexing, token boundaries, concept senses, category mappings, mention timing, hidden-state layer, and oracle gold coverage. Evaluate mention and non-mention tokens; report Top-1/5/8 retrieval, abstention precision/recall, calibration, intervention coverage, and entity-link accuracy.
+Separate replacements of concept support, entity links, and evidence confidence. Match support size and confidence as closely as defined in advance. Do not insert oracle annotations into the deployed condition or tune on their held-out performance. Oracle entities must be mapped consistently to the visual-token grid. Evaluate single replacements and the justified combined oracle; record residual distribution mismatch. Diagnose why previous oracle conditions underperform rather than asserting perception is the dominant bottleneck without evidence.
+
+E7 -- Matched geometry (strong enhancement):
+Compare the full product, Euclidean-only, and fixed-curvature variants under matched total capacity and optimization budget; add diagnostic alternatives only where interpretable. Report the exact matching trade-offs. Distinguish independent geometry fits from downstream training/evaluation repetitions. Test the claimed coupling in the implementation: with disjoint parameter sets and an additive loss, removing the cone loss should not change Euclidean gradients under otherwise identical settings, unless a documented training interaction explains it. Report per-type hard fidelity, cone diagnostics, compatibility error, downstream quality/coverage, and runtime. Full and no-cone aggregate fidelity equality must not be concealed. Undefined predicates stay unavailable. Results below the deployment gate remain research ablations.
+
+E8 -- Activated genuinely unseen axioms (strong enhancement):
+Compute T_new = {alpha in T_held : T_train does not entail alpha}, with reasoner timeouts separated from non-entailment. Report original held-out size, entailed count, genuinely unseen count, unresolved count, and per-type breakdown. Verify that held axioms do not enter generation closures, signatures, geometry, supervision, or tuning. Select or construct held-out cases with explicit activation opportunities and available visual/linguistic evidence. Do not require deduction of arbitrary unknown facts with no evidential basis. Distinguish empirical transfer to unseen constraints from deductive entailment under available rules. Report opportunity-normalized violations, coverage, accuracy, and relevant baselines, not only a near-100% no-detected-violation rate.
+
+E9 -- Second-backbone replication (strong enhancement):
+Choose an accessible architecturally different backbone based on resources, not test results. Keep the ontology and evaluation tasks fixed where meaningful, disclose required lexical/projection adaptation and per-backbone training/calibration, and distinguish zero-shot transfer from retrained transfer. Repeat the strongest validated method and essential matched controls on hallucination, coverage, reasoning, and runtime. If resources or checkpoint access block this, report the exact dependency and conditional ETA; do not claim generality from an unexecuted plan.
+
+7. FIGURES, ROBUSTNESS, AND EFFICIENCY
+
+Regenerate all figures from saved numeric data and save vector/PDF plus high-resolution PNG.
+Figure 1: show the actual deployed path, offline geometry, trained modules, cached visual evidence, binary-only fusion, auditing, and optional POES status.
+Figure 2: add non-mention abstention/calibration and annotation provenance; remove internal E52/E37-type labels.
+Figure 3: show supported versus unsupported suppression, correction and retention rates using appropriately labeled evidence; replace the blurry plot.
+Figure 4: repeat fixed coverage/corruption conditions over documented independent ontology perturbations. Record axiom types, coherence, compilation failures, and uncertainty. Rebuild affected caches. Distinguish missing knowledge from incorrect constraints. Preserve the defined tuning policy across variants.
+Figure 5: measure deployed and nonzero-POES paths separately. Record batch size, image resolution/visual tokens, sequence lengths, dtype, warm-up, GPU synchronization, repeats, and hardware. Break down prefill, routing, attention, decoding, verification, throughput and peak memory; state which costs overlap and avoid double counting.
+Figure 6: disclose actual tensor shapes, precision, k_v, tail mass, caching, and approximation error after standardization. Separate kernel scaling from end-to-end cost. An OOM claim must identify the failed allocation/implementation and hardware; do not imply a universal memory impossibility from one inefficient implementation.
+
+8. THEORETICAL WRITE-UP AND CORRECTNESS
+
+Ground every statement in actual implementation. Prepare theory/PROPOSITIONS_AND_PROOFS.tex and theory/ASSUMPTIONS_AND_SCOPE.md. Check proof steps algebraically and use small executable counterexamples/tests where helpful. Do not label standard chain-rule or descent facts as a novel theorem merely to make the paper look theoretical.
+
+8.1 Define supported positive assertions, resolved entities, role/negative evidence if any, active ontology, and the difference between generation control and post-generation certification. State that consistency is relative to an extracted assertion set and does not certify perceptual or whole-response truth.
+
+8.2 Explain Euclidean inclusion, smooth disjointness, role-translation limitations, hyperbolic transport, and any coupling. Low smooth loss is not exact hard satisfaction. State tolerances. Preserve the distinction between satisfiable T-Box and satisfiable retained concepts.
+
+8.3 Entity-locality proposition: under fixed ontology, entity assignment, and target-entity evidence/history, modifying assertions of a different entity does not change the specified conflict_t(C,e) function. Prove that module-level statement only. Shared attention normalization/routing can change the complete model, so do not claim whole-generation invariance from this proposition.
+
+8.4 Relative-odds identity for Equation (13):
+    pi_t(w1)/pi_t(w2)
+      = [bar_pi_t(w1)/bar_pi_t(w2)] * exp(-(U_t(w1)-U_t(w2))).
+Derive it by cancellation of normalization. Explain that this controls relative odds, not token truth or necessarily the absolute probability of every individually penalized token. Address shared prefixes and completion penalties.
+
+8.5 Verification proposition: with a sound reasoner and correctly constructed extracted/linked assertion set, successful joint checking implies that set is consistent with the available T-Box. Do not extend it to unextracted claims, uncertain perception, or all natural language. Report nonempty/fully linked eligibility so certification is not vacuous. An unverified reasoner implementation cannot support an unqualified soundness claim.
+
+8.6 Optional POES descent: for fixed active routing/axioms let f(h)=E(P(h)), g=gradient f(h), h'=h-alpha*g. Under an L-Lipschitz gradient along the step,
+    f(h') <= f(h) - alpha*(1-L*alpha/2)*||g||^2,
+where the normalized original update has
+    alpha = eta_t*||h||/(||g||+epsilon).
+Explain the nonzero-gradient and 0<alpha<2/L conditions. Absolute values, hinges, discrete support changes, and boundary crossings prevent assuming global smoothness. Either restrict the proposition to a justified smooth region or describe and separately evaluate a changed smooth algorithm. Energy decrease is not a guarantee of factual improvement. If assumptions cannot be justified, keep the conditional analysis in the appendix or omit the guarantee.
+
+8.7 Raw AGCA truncation: with sum_C r_t(C)=1, nonnegative q_j(D), bounded |kappa_hat|<=1, and simple unrenormalized dropping outside S_j,
+    |b_tj - b_tj_tilde| <= sum_{D not in S_j} q_j(D).
+q is multi-label and need not sum to one. If the implementation renormalizes truncated evidence, derive the correct different bound. Standardization can amplify errors: measure post-standardization bias and attention-distribution differences. The tanh pair model does not generally permit an exact linear low-rank aggregation. State actual approximation and complexity.
+
+9. MANUSCRIPT REVISION AND RELEASE PACKAGE
+
+After results stabilize, revise a COPY of the manuscript. Preserve valid previously established facts and fix only unsupported/incorrect claims, documenting changes in manuscript/CHANGELOG.md. Do not invent results to retain a desired contribution. Do not put internal task IDs or reviewer-response language into the scientific narrative.
+
+Center the title, abstract, contributions, and Figure 1 on mechanisms supported by the final evidence. Explain whether ontology structure adds value beyond matched calibration and adaptation. Include a worked same-entity conflict and a different-entity coexistence example tracing image evidence to routing, constraints and token odds. Keep real negative findings and limitations.
+
+Correct broken sentences, duplicate references, unresolved Table ??, incorrect cross-references, inconsistent GROUND/GROUND-X and CRD/S-CRD naming, internal E52/E37/E12/pre-4.2.3 labels, and duplicated subsection titles. Verify the ODL-TempLLM citation against its actual publication instead of the Box2EL entry. Verify related-work sources from primary publications; do not add unverified citations or claim exhaustive novelty.
+
+Check the current official ARR/target-NAACL call and review form for submission requirements. Convert to the official anonymous ACL review format when source is available. Target eight main-content pages with essential definitions, methods and decisive experiments retained; place extended proofs, sweeps, audits and secondary results in appendices under applicable rules. Keep limitations/ethics/reference placement compliant. Do not solve length by unreadable figures, font shrinking, or hiding core evidence.
+
+If LaTeX source is absent, save exact replacement text, table/figure artifacts, and location-specific instructions in manuscript/REPLACEMENT_PATCHES.md; do not claim to have edited or compiled unavailable source. If source exists, compile and inspect rendered pages for overflow, broken references, table alignment and readable figures. Fix verified defects and save the final PDF and source copy under RUN_ROOT/manuscript.
+
+Provide an anonymized local release package with code, configurations, ontology and split manifests, checker, allowed predictions/data references, and reproduction scripts. Respect dataset licenses and private information. Do not publish, upload, submit, email, or share externally without explicit authorization; creating the local reviewable package is authorized.
+
+10. COMPLETION, BLOCKERS, AND REQUIRED FINAL SCREEN REPORT
+
+An issue may be RESOLVED only when its required evidence exists and has passed the relevant audit. Use explicit statuses such as NOT_STARTED, RUNNING, COMPLETE, FAILED, BLOCKED_INPUT, HUMAN_REVIEW_REQUIRED, and UNVERIFIED for tasks; use RESOLVED/PARTIAL/UNRESOLVED/NOT_APPLICABLE separately for scientific issues. A negative result can be a COMPLETE experiment and still require narrowing a manuscript claim.
+
+Never label missing human annotation, missing checkpoints, missing exact splits, unaudited placeholders, or running jobs as completed. Continue other feasible stages and consolidate remaining input requests rather than repeatedly asking for permission to do already authorized work. When a blocker is permanent, explain the exact scientific consequence and provide all executable remaining work and recovery instructions.
+
+At finalization, programmatically regenerate MASTER_RESULTS.md/.csv/.json from audited experiment records. Validate table denominators, signs/directions, arithmetic, actual run counts, and equality of repeated reference rows where expected. Ensure no draft placeholder is presented as a measured value. Print, directly on screen:
+    1. Completed / running / blocked experiments and issue statuses.
+    2. Every newly completed experiment's main numerical results, N, actual seeds/runs, uncertainty, and baseline differences.
+    3. Tables 1, 6, and 11 with actual recovered/computed values; explicitly unavailable cells if blocked.
+    4. Corrections to previous results, especially Table 7, checker-version discrepancies, development/test provenance, and actual POES deployment.
+    5. Which claims are supported, weakened, refuted, or still untested.
+    6. Runtime/resource use, elapsed time, and remaining conditional ETA; mark ETA zero only for a truly completed scope.
+    7. Absolute path of RUN_ROOT.
+    8. Absolute paths of MASTER_RESULTS.md, MASTER_RESULTS.csv, MASTER_RESULTS.json, ISSUE_STATUS.csv, each experiment results.md, REPRODUCE.md, RESUME.md, and revised manuscript/patch files.
+
+The final response must be self-contained. Do not simply report "all issues solved" or "score improved to 5/5." State the concrete evidence and limits. Begin now with project discovery, the isolated output directory, the input/issue ledger, and the measured-ETA plan; then execute the dependent stages in order.

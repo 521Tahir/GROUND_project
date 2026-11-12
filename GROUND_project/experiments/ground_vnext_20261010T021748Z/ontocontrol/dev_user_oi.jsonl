@@ -1,0 +1,884 @@
+{"image_id": 165, "file": "COCO_train2014_000000000165.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 165, "file": "COCO_train2014_000000000165.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["scissors"]}
+{"image_id": 165, "file": "COCO_train2014_000000000165.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 165, "file": "COCO_train2014_000000000165.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 165, "file": "COCO_train2014_000000000165.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 165, "file": "COCO_train2014_000000000165.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 9016, "file": "COCO_train2014_000000009016.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "couch"]}
+{"image_id": 9016, "file": "COCO_train2014_000000009016.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["sports ball", "tennis racket"]}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 18041, "file": "COCO_train2014_000000018041.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 23812, "file": "COCO_train2014_000000023812.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 27495, "file": "COCO_train2014_000000027495.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["horse"]}
+{"image_id": 27495, "file": "COCO_train2014_000000027495.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["horse"]}
+{"image_id": 27495, "file": "COCO_train2014_000000027495.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 27495, "file": "COCO_train2014_000000027495.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 30065, "file": "COCO_train2014_000000030065.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 30065, "file": "COCO_train2014_000000030065.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 30065, "file": "COCO_train2014_000000030065.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 30065, "file": "COCO_train2014_000000030065.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["banana"]}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["banana"]}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 31922, "file": "COCO_train2014_000000031922.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["cup"]}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["cup"]}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["donut"]}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 46438, "file": "COCO_train2014_000000046438.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 54869, "file": "COCO_train2014_000000054869.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus"]}
+{"image_id": 54869, "file": "COCO_train2014_000000054869.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["boat", "bus"]}
+{"image_id": 54869, "file": "COCO_train2014_000000054869.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 54869, "file": "COCO_train2014_000000054869.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 57169, "file": "COCO_train2014_000000057169.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["tennis racket"]}
+{"image_id": 57169, "file": "COCO_train2014_000000057169.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 58577, "file": "COCO_train2014_000000058577.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["surfboard"]}
+{"image_id": 58577, "file": "COCO_train2014_000000058577.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag", "tie"]}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "car"]}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag", "tie"]}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "car"]}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 59611, "file": "COCO_train2014_000000059611.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair"]}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 60278, "file": "COCO_train2014_000000060278.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 64612, "file": "COCO_train2014_000000064612.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skis"]}
+{"image_id": 64612, "file": "COCO_train2014_000000064612.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66366, "file": "COCO_train2014_000000066366.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 66366, "file": "COCO_train2014_000000066366.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 66366, "file": "COCO_train2014_000000066366.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball bat", "baseball glove", "sports ball"]}
+{"image_id": 66366, "file": "COCO_train2014_000000066366.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66366, "file": "COCO_train2014_000000066366.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66366, "file": "COCO_train2014_000000066366.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag", "tie"]}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "truck"]}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag", "tie"]}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["horse"]}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "truck"]}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 66825, "file": "COCO_train2014_000000066825.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "fork", "spoon"]}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "spoon"]}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup", "fork", "spoon"]}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup", "fork", "spoon"]}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 72809, "file": "COCO_train2014_000000072809.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "spoon"]}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl", "fork", "spoon"]}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "spoon"]}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli"]}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl", "fork", "spoon"]}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "vegetable", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli"]}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 81964, "file": "COCO_train2014_000000081964.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 82822, "file": "COCO_train2014_000000082822.jpg", "category": "kitchen appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["microwave", "oven"]}
+{"image_id": 82822, "file": "COCO_train2014_000000082822.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["microwave", "oven"]}
+{"image_id": 82822, "file": "COCO_train2014_000000082822.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["microwave", "oven"]}
+{"image_id": 82822, "file": "COCO_train2014_000000082822.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 82822, "file": "COCO_train2014_000000082822.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 82822, "file": "COCO_train2014_000000082822.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["dining table"]}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["pizza"]}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 87137, "file": "COCO_train2014_000000087137.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 88116, "file": "COCO_train2014_000000088116.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["apple", "banana"]}
+{"image_id": 88116, "file": "COCO_train2014_000000088116.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["apple", "banana"]}
+{"image_id": 88116, "file": "COCO_train2014_000000088116.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 88116, "file": "COCO_train2014_000000088116.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 97040, "file": "COCO_train2014_000000097040.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["apple", "banana"]}
+{"image_id": 97040, "file": "COCO_train2014_000000097040.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["apple", "banana"]}
+{"image_id": 97040, "file": "COCO_train2014_000000097040.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 97040, "file": "COCO_train2014_000000097040.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 99657, "file": "COCO_train2014_000000099657.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 99657, "file": "COCO_train2014_000000099657.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 99657, "file": "COCO_train2014_000000099657.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 99657, "file": "COCO_train2014_000000099657.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["donut"]}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 101552, "file": "COCO_train2014_000000101552.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["sports ball"]}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 108463, "file": "COCO_train2014_000000108463.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 116872, "file": "COCO_train2014_000000116872.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["toothbrush"]}
+{"image_id": 116872, "file": "COCO_train2014_000000116872.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["pizza"]}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl", "cup", "knife"]}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife"]}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl", "cup"]}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife"]}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "dining table"]}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 131030, "file": "COCO_train2014_000000131030.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 133294, "file": "COCO_train2014_000000133294.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["orange"]}
+{"image_id": 133294, "file": "COCO_train2014_000000133294.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["orange"]}
+{"image_id": 133294, "file": "COCO_train2014_000000133294.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 133294, "file": "COCO_train2014_000000133294.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle", "bus", "car"]}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle", "bus", "car"]}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack", "handbag"]}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack", "handbag"]}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 136979, "file": "COCO_train2014_000000136979.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["bird", "zebra"]}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 139165, "file": "COCO_train2014_000000139165.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 149449, "file": "COCO_train2014_000000149449.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 149449, "file": "COCO_train2014_000000149449.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 149449, "file": "COCO_train2014_000000149449.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 149449, "file": "COCO_train2014_000000149449.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["couch", "dining table"]}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 154613, "file": "COCO_train2014_000000154613.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "fork", "knife"]}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli"]}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "vegetable", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli"]}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["dining table"]}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "fork"]}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife"]}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155892, "file": "COCO_train2014_000000155892.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155894, "file": "COCO_train2014_000000155894.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["motorcycle", "truck"]}
+{"image_id": 155894, "file": "COCO_train2014_000000155894.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["motorcycle", "truck"]}
+{"image_id": 155894, "file": "COCO_train2014_000000155894.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 155894, "file": "COCO_train2014_000000155894.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 158854, "file": "COCO_train2014_000000158854.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["banana"]}
+{"image_id": 158854, "file": "COCO_train2014_000000158854.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["banana"]}
+{"image_id": 158854, "file": "COCO_train2014_000000158854.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 158854, "file": "COCO_train2014_000000158854.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 164893, "file": "COCO_train2014_000000164893.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skateboard"]}
+{"image_id": 164893, "file": "COCO_train2014_000000164893.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench"]}
+{"image_id": 164893, "file": "COCO_train2014_000000164893.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 164893, "file": "COCO_train2014_000000164893.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog", "elephant"]}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog", "elephant"]}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 168828, "file": "COCO_train2014_000000168828.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["cup", "fork"]}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["cup", "fork"]}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench", "dining table"]}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 169937, "file": "COCO_train2014_000000169937.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 172582, "file": "COCO_train2014_000000172582.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "truck"]}
+{"image_id": 172582, "file": "COCO_train2014_000000172582.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "truck"]}
+{"image_id": 172582, "file": "COCO_train2014_000000172582.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 172582, "file": "COCO_train2014_000000172582.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 176032, "file": "COCO_train2014_000000176032.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["giraffe"]}
+{"image_id": 176032, "file": "COCO_train2014_000000176032.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["giraffe"]}
+{"image_id": 176032, "file": "COCO_train2014_000000176032.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench"]}
+{"image_id": 176032, "file": "COCO_train2014_000000176032.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 176032, "file": "COCO_train2014_000000176032.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 176032, "file": "COCO_train2014_000000176032.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 183031, "file": "COCO_train2014_000000183031.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["boat"]}
+{"image_id": 183031, "file": "COCO_train2014_000000183031.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["refrigerator"]}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "refrigerator"]}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "kitchen appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["refrigerator"]}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 187752, "file": "COCO_train2014_000000187752.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["couch"]}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 188639, "file": "COCO_train2014_000000188639.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 192927, "file": "COCO_train2014_000000192927.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bed", "chair", "couch"]}
+{"image_id": 192927, "file": "COCO_train2014_000000192927.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 193977, "file": "COCO_train2014_000000193977.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 193977, "file": "COCO_train2014_000000193977.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 193977, "file": "COCO_train2014_000000193977.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 193977, "file": "COCO_train2014_000000193977.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "cup"]}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "cup", "knife", "microwave"]}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["pizza"]}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["microwave"]}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "knife"]}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife"]}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 206400, "file": "COCO_train2014_000000206400.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bed"]}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 207051, "file": "COCO_train2014_000000207051.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 207992, "file": "COCO_train2014_000000207992.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 207992, "file": "COCO_train2014_000000207992.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 207992, "file": "COCO_train2014_000000207992.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 207992, "file": "COCO_train2014_000000207992.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 211830, "file": "COCO_train2014_000000211830.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "car"]}
+{"image_id": 211830, "file": "COCO_train2014_000000211830.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "car"]}
+{"image_id": 211830, "file": "COCO_train2014_000000211830.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 211830, "file": "COCO_train2014_000000211830.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 221212, "file": "COCO_train2014_000000221212.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 221212, "file": "COCO_train2014_000000221212.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 221212, "file": "COCO_train2014_000000221212.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 221212, "file": "COCO_train2014_000000221212.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 222361, "file": "COCO_train2014_000000222361.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["horse"]}
+{"image_id": 222361, "file": "COCO_train2014_000000222361.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["horse"]}
+{"image_id": 222361, "file": "COCO_train2014_000000222361.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 222361, "file": "COCO_train2014_000000222361.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["cake"]}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["spoon"]}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["spoon"]}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["spoon"]}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["spoon"]}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 224537, "file": "COCO_train2014_000000224537.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "truck"]}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "truck"]}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 225088, "file": "COCO_train2014_000000225088.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 228560, "file": "COCO_train2014_000000228560.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 228560, "file": "COCO_train2014_000000228560.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 228560, "file": "COCO_train2014_000000228560.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 228560, "file": "COCO_train2014_000000228560.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 250815, "file": "COCO_train2014_000000250815.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["cake"]}
+{"image_id": 250815, "file": "COCO_train2014_000000250815.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["sheep"]}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["sheep"]}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 251475, "file": "COCO_train2014_000000251475.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 251751, "file": "COCO_train2014_000000251751.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair"]}
+{"image_id": 251751, "file": "COCO_train2014_000000251751.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "toy", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 252457, "file": "COCO_train2014_000000252457.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 257021, "file": "COCO_train2014_000000257021.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bed", "chair", "couch"]}
+{"image_id": 257021, "file": "COCO_train2014_000000257021.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "couch"]}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup"]}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["tennis racket"]}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 258304, "file": "COCO_train2014_000000258304.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 260696, "file": "COCO_train2014_000000260696.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skateboard"]}
+{"image_id": 260696, "file": "COCO_train2014_000000260696.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 262937, "file": "COCO_train2014_000000262937.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "truck"]}
+{"image_id": 262937, "file": "COCO_train2014_000000262937.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bus", "truck"]}
+{"image_id": 262937, "file": "COCO_train2014_000000262937.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 262937, "file": "COCO_train2014_000000262937.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "toothbrush"]}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "plumbing fixture", "family": "OI", "gold": true, "conflict": false, "members_present": ["sink"]}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 265432, "file": "COCO_train2014_000000265432.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 268988, "file": "COCO_train2014_000000268988.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 268988, "file": "COCO_train2014_000000268988.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 268988, "file": "COCO_train2014_000000268988.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 268988, "file": "COCO_train2014_000000268988.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench"]}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "toy", "family": "OI", "gold": true, "conflict": false, "members_present": ["kite"]}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 271542, "file": "COCO_train2014_000000271542.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 284454, "file": "COCO_train2014_000000284454.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 284454, "file": "COCO_train2014_000000284454.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 284454, "file": "COCO_train2014_000000284454.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 284454, "file": "COCO_train2014_000000284454.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 286483, "file": "COCO_train2014_000000286483.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["snowboard"]}
+{"image_id": 286483, "file": "COCO_train2014_000000286483.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["toothbrush"]}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 288263, "file": "COCO_train2014_000000288263.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 289682, "file": "COCO_train2014_000000289682.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 289682, "file": "COCO_train2014_000000289682.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skis"]}
+{"image_id": 289682, "file": "COCO_train2014_000000289682.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 289682, "file": "COCO_train2014_000000289682.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 289682, "file": "COCO_train2014_000000289682.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 289682, "file": "COCO_train2014_000000289682.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 295941, "file": "COCO_train2014_000000295941.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["banana"]}
+{"image_id": 295941, "file": "COCO_train2014_000000295941.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["banana"]}
+{"image_id": 295941, "file": "COCO_train2014_000000295941.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 295941, "file": "COCO_train2014_000000295941.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 296112, "file": "COCO_train2014_000000296112.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 296112, "file": "COCO_train2014_000000296112.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 296112, "file": "COCO_train2014_000000296112.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 296112, "file": "COCO_train2014_000000296112.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 296112, "file": "COCO_train2014_000000296112.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 296112, "file": "COCO_train2014_000000296112.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 299738, "file": "COCO_train2014_000000299738.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 299738, "file": "COCO_train2014_000000299738.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["couch"]}
+{"image_id": 299738, "file": "COCO_train2014_000000299738.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 299738, "file": "COCO_train2014_000000299738.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 299738, "file": "COCO_train2014_000000299738.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 299738, "file": "COCO_train2014_000000299738.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 303471, "file": "COCO_train2014_000000303471.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["tennis racket"]}
+{"image_id": 303471, "file": "COCO_train2014_000000303471.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 304561, "file": "COCO_train2014_000000304561.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["train"]}
+{"image_id": 304561, "file": "COCO_train2014_000000304561.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["train"]}
+{"image_id": 304561, "file": "COCO_train2014_000000304561.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 304561, "file": "COCO_train2014_000000304561.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "vegetable", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli", "carrot"]}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli", "carrot"]}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork"]}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 307966, "file": "COCO_train2014_000000307966.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 308310, "file": "COCO_train2014_000000308310.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "couch", "dining table"]}
+{"image_id": 308310, "file": "COCO_train2014_000000308310.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 308310, "file": "COCO_train2014_000000308310.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 308310, "file": "COCO_train2014_000000308310.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 308310, "file": "COCO_train2014_000000308310.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 308310, "file": "COCO_train2014_000000308310.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 309694, "file": "COCO_train2014_000000309694.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 309694, "file": "COCO_train2014_000000309694.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 309694, "file": "COCO_train2014_000000309694.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 309694, "file": "COCO_train2014_000000309694.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 316466, "file": "COCO_train2014_000000316466.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["train"]}
+{"image_id": 316466, "file": "COCO_train2014_000000316466.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["train"]}
+{"image_id": 316466, "file": "COCO_train2014_000000316466.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 316466, "file": "COCO_train2014_000000316466.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 319783, "file": "COCO_train2014_000000319783.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench"]}
+{"image_id": 319783, "file": "COCO_train2014_000000319783.jpg", "category": "toy", "family": "OI", "gold": true, "conflict": false, "members_present": ["kite"]}
+{"image_id": 319783, "file": "COCO_train2014_000000319783.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 319783, "file": "COCO_train2014_000000319783.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 324406, "file": "COCO_train2014_000000324406.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["giraffe"]}
+{"image_id": 324406, "file": "COCO_train2014_000000324406.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["giraffe"]}
+{"image_id": 324406, "file": "COCO_train2014_000000324406.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 324406, "file": "COCO_train2014_000000324406.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle", "car"]}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle", "car"]}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 330573, "file": "COCO_train2014_000000330573.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 335481, "file": "COCO_train2014_000000335481.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bed"]}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "toy", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 336763, "file": "COCO_train2014_000000336763.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bed"]}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 338224, "file": "COCO_train2014_000000338224.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 343542, "file": "COCO_train2014_000000343542.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skis"]}
+{"image_id": 343542, "file": "COCO_train2014_000000343542.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 346853, "file": "COCO_train2014_000000346853.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["snowboard"]}
+{"image_id": 346853, "file": "COCO_train2014_000000346853.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack", "suitcase"]}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["truck"]}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack", "suitcase"]}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["truck"]}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["couch"]}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 357537, "file": "COCO_train2014_000000357537.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 359156, "file": "COCO_train2014_000000359156.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["bird"]}
+{"image_id": 359156, "file": "COCO_train2014_000000359156.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 362192, "file": "COCO_train2014_000000362192.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["train"]}
+{"image_id": 362192, "file": "COCO_train2014_000000362192.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["train"]}
+{"image_id": 362192, "file": "COCO_train2014_000000362192.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 362192, "file": "COCO_train2014_000000362192.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 372514, "file": "COCO_train2014_000000372514.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["donut"]}
+{"image_id": 372514, "file": "COCO_train2014_000000372514.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 374372, "file": "COCO_train2014_000000374372.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 374372, "file": "COCO_train2014_000000374372.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 374372, "file": "COCO_train2014_000000374372.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 374372, "file": "COCO_train2014_000000374372.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 374372, "file": "COCO_train2014_000000374372.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 374372, "file": "COCO_train2014_000000374372.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 379044, "file": "COCO_train2014_000000379044.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["bird"]}
+{"image_id": 379044, "file": "COCO_train2014_000000379044.jpg", "category": "toy", "family": "OI", "gold": true, "conflict": false, "members_present": ["kite"]}
+{"image_id": 379044, "file": "COCO_train2014_000000379044.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 379044, "file": "COCO_train2014_000000379044.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 382386, "file": "COCO_train2014_000000382386.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 382386, "file": "COCO_train2014_000000382386.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 382386, "file": "COCO_train2014_000000382386.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 382386, "file": "COCO_train2014_000000382386.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383364, "file": "COCO_train2014_000000383364.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["suitcase", "umbrella"]}
+{"image_id": 383364, "file": "COCO_train2014_000000383364.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["suitcase"]}
+{"image_id": 383364, "file": "COCO_train2014_000000383364.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["umbrella"]}
+{"image_id": 383364, "file": "COCO_train2014_000000383364.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383364, "file": "COCO_train2014_000000383364.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383364, "file": "COCO_train2014_000000383364.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl"]}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl"]}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "vegetable", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli"]}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli"]}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 383695, "file": "COCO_train2014_000000383695.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["suitcase"]}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["suitcase"]}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 385921, "file": "COCO_train2014_000000385921.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 390288, "file": "COCO_train2014_000000390288.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 390288, "file": "COCO_train2014_000000390288.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 390288, "file": "COCO_train2014_000000390288.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 390288, "file": "COCO_train2014_000000390288.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394783, "file": "COCO_train2014_000000394783.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 394783, "file": "COCO_train2014_000000394783.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 394783, "file": "COCO_train2014_000000394783.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["bicycle"]}
+{"image_id": 394783, "file": "COCO_train2014_000000394783.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394783, "file": "COCO_train2014_000000394783.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394783, "file": "COCO_train2014_000000394783.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["dining table"]}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup", "oven"]}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup"]}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "kitchen appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 394880, "file": "COCO_train2014_000000394880.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 396105, "file": "COCO_train2014_000000396105.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skateboard"]}
+{"image_id": 396105, "file": "COCO_train2014_000000396105.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["microwave", "oven"]}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "plumbing fixture", "family": "OI", "gold": true, "conflict": false, "members_present": ["sink"]}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "kitchen appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["microwave", "oven"]}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "microwave", "oven"]}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 401182, "file": "COCO_train2014_000000401182.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 403813, "file": "COCO_train2014_000000403813.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag", "suitcase"]}
+{"image_id": 403813, "file": "COCO_train2014_000000403813.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag", "suitcase"]}
+{"image_id": 403813, "file": "COCO_train2014_000000403813.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 403813, "file": "COCO_train2014_000000403813.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 403813, "file": "COCO_train2014_000000403813.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 403813, "file": "COCO_train2014_000000403813.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 404698, "file": "COCO_train2014_000000404698.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 404698, "file": "COCO_train2014_000000404698.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["tie"]}
+{"image_id": 404698, "file": "COCO_train2014_000000404698.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 404698, "file": "COCO_train2014_000000404698.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["cup", "fork", "knife", "spoon"]}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["cup", "fork", "spoon"]}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["sandwich"]}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife", "spoon"]}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "dining table"]}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["fork", "knife", "spoon"]}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 409791, "file": "COCO_train2014_000000409791.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 410774, "file": "COCO_train2014_000000410774.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["airplane"]}
+{"image_id": 410774, "file": "COCO_train2014_000000410774.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["orange"]}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["dining table"]}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl"]}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl"]}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["orange"]}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 422528, "file": "COCO_train2014_000000422528.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 428244, "file": "COCO_train2014_000000428244.jpg", "category": "plumbing fixture", "family": "OI", "gold": true, "conflict": false, "members_present": ["sink", "toilet"]}
+{"image_id": 428244, "file": "COCO_train2014_000000428244.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 433667, "file": "COCO_train2014_000000433667.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skis", "snowboard"]}
+{"image_id": 433667, "file": "COCO_train2014_000000433667.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 437547, "file": "COCO_train2014_000000437547.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "train"]}
+{"image_id": 437547, "file": "COCO_train2014_000000437547.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "train"]}
+{"image_id": 437547, "file": "COCO_train2014_000000437547.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 437547, "file": "COCO_train2014_000000437547.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 438805, "file": "COCO_train2014_000000438805.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["giraffe", "zebra"]}
+{"image_id": 438805, "file": "COCO_train2014_000000438805.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["giraffe", "zebra"]}
+{"image_id": 438805, "file": "COCO_train2014_000000438805.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 438805, "file": "COCO_train2014_000000438805.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench"]}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 441412, "file": "COCO_train2014_000000441412.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 447767, "file": "COCO_train2014_000000447767.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skateboard"]}
+{"image_id": 447767, "file": "COCO_train2014_000000447767.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 455313, "file": "COCO_train2014_000000455313.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["snowboard"]}
+{"image_id": 455313, "file": "COCO_train2014_000000455313.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 457286, "file": "COCO_train2014_000000457286.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["sports ball", "tennis racket"]}
+{"image_id": 457286, "file": "COCO_train2014_000000457286.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 461217, "file": "COCO_train2014_000000461217.jpg", "category": "fruit", "family": "OI", "gold": true, "conflict": false, "members_present": ["orange"]}
+{"image_id": 461217, "file": "COCO_train2014_000000461217.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["orange"]}
+{"image_id": 461217, "file": "COCO_train2014_000000461217.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 461217, "file": "COCO_train2014_000000461217.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 461609, "file": "COCO_train2014_000000461609.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "truck"]}
+{"image_id": 461609, "file": "COCO_train2014_000000461609.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "truck"]}
+{"image_id": 461609, "file": "COCO_train2014_000000461609.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 461609, "file": "COCO_train2014_000000461609.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 469913, "file": "COCO_train2014_000000469913.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skis"]}
+{"image_id": 469913, "file": "COCO_train2014_000000469913.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 471773, "file": "COCO_train2014_000000471773.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["tennis racket"]}
+{"image_id": 471773, "file": "COCO_train2014_000000471773.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair"]}
+{"image_id": 471773, "file": "COCO_train2014_000000471773.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 471773, "file": "COCO_train2014_000000471773.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 497532, "file": "COCO_train2014_000000497532.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball bat", "baseball glove"]}
+{"image_id": 497532, "file": "COCO_train2014_000000497532.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 497532, "file": "COCO_train2014_000000497532.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 497532, "file": "COCO_train2014_000000497532.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 497532, "file": "COCO_train2014_000000497532.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 497532, "file": "COCO_train2014_000000497532.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 500525, "file": "COCO_train2014_000000500525.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "motorcycle", "truck"]}
+{"image_id": 500525, "file": "COCO_train2014_000000500525.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car", "motorcycle", "truck"]}
+{"image_id": 500525, "file": "COCO_train2014_000000500525.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 500525, "file": "COCO_train2014_000000500525.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 508354, "file": "COCO_train2014_000000508354.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["pizza"]}
+{"image_id": 508354, "file": "COCO_train2014_000000508354.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["cat"]}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 509607, "file": "COCO_train2014_000000509607.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 523405, "file": "COCO_train2014_000000523405.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["bird"]}
+{"image_id": 523405, "file": "COCO_train2014_000000523405.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "vegetable", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli", "carrot"]}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["broccoli", "carrot"]}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl"]}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bowl"]}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 527344, "file": "COCO_train2014_000000527344.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "kitchen appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "dining table"]}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "plumbing fixture", "family": "OI", "gold": true, "conflict": false, "members_present": ["sink"]}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529087, "file": "COCO_train2014_000000529087.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529503, "file": "COCO_train2014_000000529503.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 529503, "file": "COCO_train2014_000000529503.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["elephant"]}
+{"image_id": 529503, "file": "COCO_train2014_000000529503.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 529503, "file": "COCO_train2014_000000529503.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl"]}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "plumbing fixture", "family": "OI", "gold": true, "conflict": false, "members_present": ["sink"]}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl"]}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 532501, "file": "COCO_train2014_000000532501.jpg", "category": "home appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 546085, "file": "COCO_train2014_000000546085.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["motorcycle"]}
+{"image_id": 546085, "file": "COCO_train2014_000000546085.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["motorcycle"]}
+{"image_id": 546085, "file": "COCO_train2014_000000546085.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 546085, "file": "COCO_train2014_000000546085.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 550023, "file": "COCO_train2014_000000550023.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 550023, "file": "COCO_train2014_000000550023.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 550023, "file": "COCO_train2014_000000550023.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["snowboard"]}
+{"image_id": 550023, "file": "COCO_train2014_000000550023.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 550023, "file": "COCO_train2014_000000550023.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 550023, "file": "COCO_train2014_000000550023.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife", "spoon"]}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife", "spoon"]}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["spoon"]}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["cake"]}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife", "spoon"]}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "fashion accessory", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 552004, "file": "COCO_train2014_000000552004.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair", "dining table"]}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup", "wine glass"]}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "bowl", "cup", "wine glass"]}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 553548, "file": "COCO_train2014_000000553548.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["boat"]}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bench"]}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["handbag"]}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 556709, "file": "COCO_train2014_000000556709.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog", "teddy bear"]}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["bed", "chair", "couch"]}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog", "teddy bear"]}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog", "teddy bear"]}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "toy", "family": "OI", "gold": true, "conflict": false, "members_present": ["teddy bear"]}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "food", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "kitchen appliance", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "plumbing fixture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "luggage and bags", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 557508, "file": "COCO_train2014_000000557508.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "knife", "oven"]}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "kitchen appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "food", "family": "OI", "gold": true, "conflict": false, "members_present": ["pizza"]}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "knife"]}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "kitchen utensil", "family": "OI", "gold": true, "conflict": false, "members_present": ["knife"]}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "home appliance", "family": "OI", "gold": true, "conflict": false, "members_present": ["oven"]}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 560172, "file": "COCO_train2014_000000560172.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 561424, "file": "COCO_train2014_000000561424.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 561424, "file": "COCO_train2014_000000561424.jpg", "category": "carnivore", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 561424, "file": "COCO_train2014_000000561424.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["dog"]}
+{"image_id": 561424, "file": "COCO_train2014_000000561424.jpg", "category": "toy", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 561424, "file": "COCO_train2014_000000561424.jpg", "category": "kitchenware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 561424, "file": "COCO_train2014_000000561424.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 574951, "file": "COCO_train2014_000000574951.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["skis"]}
+{"image_id": 574951, "file": "COCO_train2014_000000574951.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 574951, "file": "COCO_train2014_000000574951.jpg", "category": "luggage and bags", "family": "OI", "gold": true, "conflict": false, "members_present": ["backpack"]}
+{"image_id": 574951, "file": "COCO_train2014_000000574951.jpg", "category": "furniture", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 574951, "file": "COCO_train2014_000000574951.jpg", "category": "tableware", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 574951, "file": "COCO_train2014_000000574951.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "fashion accessory", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "clothing", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball glove"]}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "sports equipment", "family": "OI", "gold": true, "conflict": false, "members_present": ["baseball bat", "baseball glove", "sports ball"]}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["chair"]}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "mammal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "carnivore", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "tool", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 576518, "file": "COCO_train2014_000000576518.jpg", "category": "land vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 576581, "file": "COCO_train2014_000000576581.jpg", "category": "animal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 576581, "file": "COCO_train2014_000000576581.jpg", "category": "mammal", "family": "OI", "gold": true, "conflict": false, "members_present": ["zebra"]}
+{"image_id": 576581, "file": "COCO_train2014_000000576581.jpg", "category": "kitchen utensil", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 576581, "file": "COCO_train2014_000000576581.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "furniture", "family": "OI", "gold": true, "conflict": false, "members_present": ["dining table"]}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "tableware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "wine glass"]}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "kitchenware", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle", "wine glass"]}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "tool", "family": "OI", "gold": true, "conflict": false, "members_present": ["bottle"]}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "sports equipment", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "vehicle", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "fruit", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 578002, "file": "COCO_train2014_000000578002.jpg", "category": "animal", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 580461, "file": "COCO_train2014_000000580461.jpg", "category": "vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 580461, "file": "COCO_train2014_000000580461.jpg", "category": "land vehicle", "family": "OI", "gold": true, "conflict": false, "members_present": ["car"]}
+{"image_id": 580461, "file": "COCO_train2014_000000580461.jpg", "category": "clothing", "family": "OI", "gold": false, "conflict": false, "members_present": []}
+{"image_id": 580461, "file": "COCO_train2014_000000580461.jpg", "category": "vegetable", "family": "OI", "gold": false, "conflict": false, "members_present": []}

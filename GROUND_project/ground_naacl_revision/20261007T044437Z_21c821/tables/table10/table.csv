@@ -1,0 +1,5 @@
+row,POPE-A F1↑,GQA↑,MuSLR↑,OCR-held↑,POPE-A F1↑_n,GQA↑_n,MuSLR↑_n,OCR-held↑_n
+"full product geometry, seed 0 (v4.2.5 runtime)",85.62±0.00,58.20±0.00,59.00±0.00,100.00±0.00,1,1,1,1
+"full product geometry, 5-seed (v4.2.5 runtime)",87.70±2.28,60.08±1.13,58.82±0.28,99.12±0.76,5,5,5,5
+"single space (no cones), seed 0",85.62±0.00,58.00±0.00,59.20±0.00,99.40±0.00,1,1,1,1
+"fixed curvature, seed 0",85.91±0.00,57.80±0.00,59.20±0.00,99.60±0.00,1,1,1,1

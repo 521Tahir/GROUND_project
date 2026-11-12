@@ -1,0 +1,1051 @@
+{
+ "user:kore": {
+  "raw": "horse, hot dog",
+  "members": [
+   "dog",
+   "horse",
+   "hot dog"
+  ],
+  "reasoner_members": [
+   "horse",
+   "hot dog"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "dog"
+  ],
+  "family": "F1"
+ },
+ "user:sipi": {
+  "raw": "bed, boat, bottle",
+  "members": [
+   "bed",
+   "boat",
+   "bottle"
+  ],
+  "reasoner_members": [
+   "bed",
+   "boat",
+   "bottle"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:kivusi": {
+  "raw": "bird, giraffe, kite, pizza, horse",
+  "members": [
+   "bird",
+   "giraffe",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "reasoner_members": [
+   "bird",
+   "giraffe",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:gabari": {
+  "raw": "bed, baseball glove, cake, pizza, toothbrush, skateboard, person, microwave, toaster",
+  "members": [
+   "baseball glove",
+   "bed",
+   "cake",
+   "microwave",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bed",
+   "cake",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "microwave"
+  ],
+  "family": "F1"
+ },
+ "user:bamori": {
+  "raw": "toaster, remote",
+  "members": [
+   "remote",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "remote",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:pibafe": {
+  "raw": "clock, dining table, vase",
+  "members": [
+   "clock",
+   "dining table",
+   "vase"
+  ],
+  "reasoner_members": [
+   "clock",
+   "dining table",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:ridoba": {
+  "raw": "bench, keyboard, laptop, toothbrush, vase",
+  "members": [
+   "bench",
+   "keyboard",
+   "laptop",
+   "toothbrush",
+   "vase"
+  ],
+  "reasoner_members": [
+   "bench",
+   "keyboard",
+   "laptop",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:dosisi": {
+  "raw": "tv, vase, remote, teddy bear, cup, tie, potted plant, scissors",
+  "members": [
+   "bear",
+   "cup",
+   "potted plant",
+   "remote",
+   "scissors",
+   "teddy bear",
+   "tie",
+   "tv",
+   "vase"
+  ],
+  "reasoner_members": [
+   "cup",
+   "potted plant",
+   "remote",
+   "scissors",
+   "teddy bear",
+   "tie",
+   "tv",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "bear"
+  ],
+  "family": "F1"
+ },
+ "user:pifeki": {
+  "raw": "book, kite",
+  "members": [
+   "book",
+   "kite"
+  ],
+  "reasoner_members": [
+   "book",
+   "kite"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:kipi": {
+  "raw": "apple, sports ball, toaster",
+  "members": [
+   "apple",
+   "sports ball",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "apple",
+   "sports ball",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:korega": {
+  "raw": "banana, bird, hair drier, cat, tennis racket",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "hair drier",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "hair drier",
+   "tennis racket"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:tulaze": {
+  "raw": "carrot, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe, toilet, refrigerator, toaster, microwave, microwave, sandwich, sports ball, traffic light, giraffe",
+  "members": [
+   "carrot",
+   "giraffe",
+   "microwave",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "giraffe",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "microwave"
+  ],
+  "family": "F1"
+ },
+ "user:sizetu": {
+  "raw": "clock, baseball glove, apple, baseball glove, bed, skateboard, person, cake, pizza, toothbrush, toaster, baseball glove, apple, sports ball, toaster",
+  "members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F2"
+ },
+ "user:gasisi": {
+  "raw": "banana, bird, bench, keyboard, laptop, hair drier, cat, tennis racket, vase, hot dog",
+  "members": [
+   "banana",
+   "bench",
+   "bird",
+   "cat",
+   "dog",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "tennis racket",
+   "vase"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bench",
+   "bird",
+   "cat",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "tennis racket",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "toothbrush"
+  ],
+  "extra": [
+   "dog"
+  ],
+  "family": "F2"
+ },
+ "user:rega": {
+  "raw": "bicycle, baseball glove, bed, cake, pizza, person, toothbrush, toaster, baseball bat, bench, clock, dining table, book, bowl, bus, chair, couch, cup, fork, frisbee, handbag, keyboard, laptop, microwave, mouse, remote, sandwich, scissors, sink, skateboard, stop sign, suitcase, tennis racket, toilet, traffic light, umbrella, vase, wine glass, zebra",
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "bed",
+   "bench",
+   "bicycle",
+   "book",
+   "bowl",
+   "bus",
+   "cake",
+   "chair",
+   "clock",
+   "couch",
+   "cup",
+   "dining table",
+   "fork",
+   "frisbee",
+   "handbag",
+   "keyboard",
+   "laptop",
+   "microwave",
+   "mouse",
+   "person",
+   "pizza",
+   "remote",
+   "sandwich",
+   "scissors",
+   "sink",
+   "skateboard",
+   "stop sign",
+   "suitcase",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "traffic light",
+   "umbrella",
+   "vase",
+   "wine glass",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bed",
+   "bicycle",
+   "cake",
+   "clock",
+   "dining table",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "baseball bat",
+   "bench",
+   "book",
+   "bowl",
+   "bus",
+   "chair",
+   "couch",
+   "cup",
+   "fork",
+   "frisbee",
+   "handbag",
+   "keyboard",
+   "laptop",
+   "microwave",
+   "mouse",
+   "remote",
+   "sandwich",
+   "scissors",
+   "sink",
+   "stop sign",
+   "suitcase",
+   "tennis racket",
+   "toilet",
+   "traffic light",
+   "umbrella",
+   "wine glass",
+   "zebra"
+  ],
+  "family": "F2"
+ },
+ "user:rereki": {
+  "raw": "frisbee, toaster, refrigerator, carrot, sandwich, sports ball, traffic light, giraffe, toilet",
+  "members": [
+   "carrot",
+   "frisbee",
+   "giraffe",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "frisbee",
+   "giraffe",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": false,
+  "missing": [
+   "remote"
+  ],
+  "extra": [],
+  "family": "F2"
+ },
+ "user:siretu": {
+  "raw": "baseball bat, baseball glove, banana, bicycle, book, bottle, bowl, broccoli, bus, cake, car, carrot, chair, clock, couch, cow, cup, dining table, dog, donut, elephant, fork, giraffe, hot dog, horse, kitchen utensil, laptop, microwave, motorcycle, mouse, orange, oven, parking meter, person, pizza, refrigerator, remote, sandwich, sports ball, stop sign, suitcase, tennis racket, toilet, traffic light, train, truck, tv, umbrella, vase, wine glass, zebra",
+  "members": [
+   "banana",
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "book",
+   "bottle",
+   "bowl",
+   "broccoli",
+   "bus",
+   "cake",
+   "car",
+   "carrot",
+   "chair",
+   "clock",
+   "couch",
+   "cow",
+   "cup",
+   "dining table",
+   "dog",
+   "donut",
+   "elephant",
+   "fork",
+   "giraffe",
+   "horse",
+   "hot dog",
+   "laptop",
+   "microwave",
+   "motorcycle",
+   "mouse",
+   "orange",
+   "oven",
+   "parking meter",
+   "person",
+   "pizza",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "sports ball",
+   "stop sign",
+   "suitcase",
+   "tennis racket",
+   "toilet",
+   "traffic light",
+   "train",
+   "truck",
+   "tv",
+   "umbrella",
+   "vase",
+   "wine glass",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "giraffe",
+   "horse",
+   "hot dog",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": false,
+  "missing": [
+   "toaster"
+  ],
+  "extra": [
+   "banana",
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "book",
+   "bottle",
+   "bowl",
+   "broccoli",
+   "bus",
+   "cake",
+   "car",
+   "chair",
+   "clock",
+   "couch",
+   "cow",
+   "cup",
+   "dining table",
+   "dog",
+   "donut",
+   "elephant",
+   "fork",
+   "laptop",
+   "microwave",
+   "motorcycle",
+   "mouse",
+   "orange",
+   "oven",
+   "parking meter",
+   "person",
+   "pizza",
+   "remote",
+   "stop sign",
+   "suitcase",
+   "train",
+   "truck",
+   "tv",
+   "umbrella",
+   "vase",
+   "wine glass",
+   "zebra"
+  ],
+  "family": "F2"
+ },
+ "user:nudofe": {
+  "raw": "banana, bird, cat, dog, hair drier, giraffe, kite, pizza, horse",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "tennis racket"
+  ],
+  "extra": [],
+  "family": "F2"
+ },
+ "user:koferi": {
+  "raw": "banana, bird, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana,",
+  "members": [
+   "banana",
+   "bird"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "remote",
+   "tennis racket",
+   "toaster"
+  ],
+  "exact": false,
+  "missing": [
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "remote",
+   "tennis racket",
+   "toaster"
+  ],
+  "extra": [],
+  "family": "F3"
+ },
+ "user:dovuvu": {
+  "raw": "banana, bird, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana,",
+  "members": [
+   "banana",
+   "bird"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "hot dog",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "hot dog",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "extra": [],
+  "family": "F3"
+ },
+ "user:kolado": {
+  "raw": "apple, baseball glove, bed, clock, cake, pizza, toothbrush, toaster, baseball bat, banana, book, bowl, broccoli, bus, car, carrot, chair, clock, couch, cow, cup, dining table, dog, donut, elephant, fork, frisbee, giraffe, hair drier, handbag, horse, hot dog, keyboard, kite, knife, laptop, microwave, motorcycle, mouse, orange, oven, person, pizza, potted plant, refrigerator, remote, sandwich, skateboard, sports ball, spoon, toaster, teddy bear, tennis racket, toilet, toothbrush, train, truck, tv, umbrella, vase, wine glass, zebra",
+  "members": [
+   "apple",
+   "banana",
+   "baseball bat",
+   "baseball glove",
+   "bear",
+   "bed",
+   "book",
+   "bowl",
+   "broccoli",
+   "bus",
+   "cake",
+   "car",
+   "carrot",
+   "chair",
+   "clock",
+   "couch",
+   "cow",
+   "cup",
+   "dining table",
+   "dog",
+   "donut",
+   "elephant",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "hair drier",
+   "handbag",
+   "horse",
+   "hot dog",
+   "keyboard",
+   "kite",
+   "knife",
+   "laptop",
+   "microwave",
+   "motorcycle",
+   "mouse",
+   "orange",
+   "oven",
+   "person",
+   "pizza",
+   "potted plant",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "skateboard",
+   "spoon",
+   "sports ball",
+   "teddy bear",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "train",
+   "truck",
+   "tv",
+   "umbrella",
+   "vase",
+   "wine glass",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "banana",
+   "baseball bat",
+   "bear",
+   "book",
+   "bowl",
+   "broccoli",
+   "bus",
+   "car",
+   "carrot",
+   "chair",
+   "couch",
+   "cow",
+   "cup",
+   "dining table",
+   "dog",
+   "donut",
+   "elephant",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "hair drier",
+   "handbag",
+   "horse",
+   "hot dog",
+   "keyboard",
+   "kite",
+   "knife",
+   "laptop",
+   "microwave",
+   "motorcycle",
+   "mouse",
+   "orange",
+   "oven",
+   "potted plant",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "spoon",
+   "teddy bear",
+   "tennis racket",
+   "toilet",
+   "train",
+   "truck",
+   "tv",
+   "umbrella",
+   "vase",
+   "wine glass",
+   "zebra"
+  ],
+  "family": "F3"
+ },
+ "user:gari": {
+  "raw": "banana, bird, bench, keyboard, laptop, vase, banana, cat, banana, tennis racket, giraffe, toilet, refrigerator, carrot, sandwich, sports ball, giraffe, toilet, keyboard, laptop, vase, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana, banana,",
+  "members": [
+   "banana",
+   "bench",
+   "bird",
+   "carrot",
+   "cat",
+   "giraffe",
+   "keyboard",
+   "laptop",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toilet",
+   "vase"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bench",
+   "bird",
+   "carrot",
+   "cat",
+   "giraffe",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "traffic light",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "hair drier",
+   "hot dog",
+   "toaster",
+   "toothbrush",
+   "traffic light"
+  ],
+  "extra": [],
+  "family": "F3"
+ },
+ "user:animal": {
+  "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "bear",
+   "bird",
+   "bus",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "umbrella"
+  ],
+  "exact": false,
+  "missing": [
+   "bus",
+   "umbrella"
+  ],
+  "extra": [
+   "sheep",
+   "zebra"
+  ],
+  "family": "F4"
+ },
+ "user:vehicle": {
+  "raw": "bicycle, boat, bus, motorcycle, train, truck, dog, frisbee",
+  "members": [
+   "bicycle",
+   "boat",
+   "bus",
+   "dog",
+   "frisbee",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "boat",
+   "bus",
+   "dog",
+   "frisbee",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4"
+ },
+ "user:food": {
+  "raw": "apple, banana, cake, carrot, donut, orange, pizza, sandwich",
+  "members": [
+   "apple",
+   "banana",
+   "cake",
+   "carrot",
+   "donut",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "cake",
+   "carrot",
+   "clock",
+   "donut",
+   "horse",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "exact": false,
+  "missing": [
+   "clock",
+   "horse"
+  ],
+  "extra": [],
+  "family": "F4"
+ },
+ "user:furniture": {
+  "raw": "backpack, bench, chair, couch, dining table, potted plant, surfboard",
+  "members": [
+   "backpack",
+   "bench",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "surfboard"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "surfboard"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "bench"
+  ],
+  "family": "F4"
+ },
+ "user:electronic": {
+  "raw": "cell phone, keyboard, laptop, microwave, mouse, toaster, tv",
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "microwave",
+   "mouse",
+   "toaster",
+   "tv"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "toaster",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "bottle"
+  ],
+  "extra": [
+   "microwave",
+   "mouse"
+  ],
+  "family": "F4"
+ },
+ "user:kitchenware": {
+  "raw": "carrot, oven, cup, fork, knife, spoon, wine glass",
+  "members": [
+   "carrot",
+   "cup",
+   "fork",
+   "knife",
+   "oven",
+   "spoon",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "cup",
+   "fork",
+   "knife",
+   "oven",
+   "spoon",
+   "wine glass"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4"
+ },
+ "user:sports equipment": {
+  "raw": "baseball glove, bear, skateboard, skis, snowboard, sports ball, surfboard, tennis racket, sheep",
+  "members": [
+   "baseball glove",
+   "bear",
+   "sheep",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bear",
+   "kite",
+   "sheep",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "kite"
+  ],
+  "extra": [],
+  "family": "F4"
+ }
+}

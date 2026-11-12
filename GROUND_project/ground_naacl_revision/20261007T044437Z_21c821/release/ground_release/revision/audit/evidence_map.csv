@@ -1,0 +1,277 @@
+paper_table,row,column,paper_value,deployed_or_row_key,current_value,n_runs,bench,metric_key,status,matched_key,note
+T2,LLaVA-1.5-7B,POPE-R,85.7,llava_1_5_7b,86.13±2.62,5,pope,f1_random,STALE,,llava_1_5_7b=86.13±2.62(n=5)
+T2,LLaVA-1.5-7B,POPE-P,85.0,llava_1_5_7b,84.99±1.10,5,pope,f1_popular,VERIFIED,llava_1_5_7b,
+T2,LLaVA-1.5-7B,POPE-A,81.9,llava_1_5_7b,81.95±4.22,5,pope,f1_adversarial,VERIFIED,llava_1_5_7b,
+T2,LLaVA-1.5-7B,CHAIRs,49.1,llava_1_5_7b,49.08±1.25,5,captions,chair_s,VERIFIED,llava_1_5_7b,
+T2,LLaVA-1.5-7B,CHAIRi,25.3,llava_1_5_7b,25.28±0.61,5,captions,chair_i,VERIFIED,llava_1_5_7b,
+T2,LLaVA-1.5-7B,AMBER,76.3,llava_1_5_7b,76.34±0.96,5,amber_d,descriminative_task_f1,VERIFIED,llava_1_5_7b,
+T2,LLaVA-1.5-7B,MMHal,2.5,llava_1_5_7b,2.54±0.00,5,mmhal,mmhal_score,VERIFIED,llava_1_5_7b,
+T2,LLaVA-NeXT-7B,POPE-R,86.2,llava_next_7b,88.21±1.89,5,pope,f1_random,STALE,,llava_next_7b=88.21±1.89(n=5)
+T2,LLaVA-NeXT-7B,POPE-P,86.9,llava_next_7b,86.88±1.02,5,pope,f1_popular,VERIFIED,llava_next_7b,
+T2,LLaVA-NeXT-7B,POPE-A,86.9,llava_next_7b,86.92±1.93,5,pope,f1_adversarial,VERIFIED,llava_next_7b,
+T2,LLaVA-NeXT-7B,CHAIRs,30.8,llava_next_7b,30.76±0.98,5,captions,chair_s,VERIFIED,llava_next_7b,
+T2,LLaVA-NeXT-7B,CHAIRi,16.0,llava_next_7b,16.00±0.90,5,captions,chair_i,VERIFIED,llava_next_7b,
+T2,LLaVA-NeXT-7B,AMBER,73.8,llava_next_7b,73.80±0.66,5,amber_d,descriminative_task_f1,VERIFIED,llava_next_7b,
+T2,LLaVA-NeXT-7B,MMHal,3.4,llava_next_7b,3.42±0.00,5,mmhal,mmhal_score,VERIFIED,llava_next_7b,
+T2,Qwen2.5-VL-7B,POPE-R,87.0,qwen2_5_vl_7b,86.98±1.36,5,pope,f1_random,VERIFIED,qwen2_5_vl_7b,
+T2,Qwen2.5-VL-7B,POPE-P,85.8,qwen2_5_vl_7b,85.78±1.47,5,pope,f1_popular,VERIFIED,qwen2_5_vl_7b,
+T2,Qwen2.5-VL-7B,POPE-A,86.3,qwen2_5_vl_7b,86.32±2.78,5,pope,f1_adversarial,VERIFIED,qwen2_5_vl_7b,
+T2,Qwen2.5-VL-7B,CHAIRs,33.4,qwen2_5_vl_7b,33.36±2.11,5,captions,chair_s,VERIFIED,qwen2_5_vl_7b,
+T2,Qwen2.5-VL-7B,CHAIRi,16.8,qwen2_5_vl_7b,16.75±0.67,5,captions,chair_i,VERIFIED,qwen2_5_vl_7b,
+T2,Qwen2.5-VL-7B,AMBER,87.4,qwen2_5_vl_7b,87.42±0.45,5,amber_d,descriminative_task_f1,VERIFIED,qwen2_5_vl_7b,
+T2,Qwen2.5-VL-7B,MMHal,3.8,qwen2_5_vl_7b,3.76±0.00,5,mmhal,mmhal_score,VERIFIED,qwen2_5_vl_7b,
+T2,InternVL2.5-8B,POPE-R,87.6,internvl2_5_8b,93.63±1.30,5,pope,f1_random,STALE,,internvl2_5_8b=93.63±1.30(n=5)
+T2,InternVL2.5-8B,POPE-P,86.1,internvl2_5_8b,90.08±0.73,5,pope,f1_popular,STALE,,internvl2_5_8b=90.08±0.73(n=5)
+T2,InternVL2.5-8B,POPE-A,86.9,internvl2_5_8b,87.20±2.00,5,pope,f1_adversarial,STALE,,internvl2_5_8b=87.20±2.00(n=5)
+T2,InternVL2.5-8B,CHAIRs,31.1,internvl2_5_8b,31.12±2.88,5,captions,chair_s,VERIFIED,internvl2_5_8b,
+T2,InternVL2.5-8B,CHAIRi,15.4,internvl2_5_8b,15.42±0.49,5,captions,chair_i,VERIFIED,internvl2_5_8b,
+T2,InternVL2.5-8B,AMBER,82.8,internvl2_5_8b,82.82±0.83,5,amber_d,descriminative_task_f1,VERIFIED,internvl2_5_8b,
+T2,InternVL2.5-8B,MMHal,3.5,internvl2_5_8b,3.51±0.00,5,mmhal,mmhal_score,VERIFIED,internvl2_5_8b,
+T2,mPLUG-Owl3-7B,POPE-R,86.9,mplug_owl3_7b,86.92±1.94,5,pope,f1_random,VERIFIED,mplug_owl3_7b,
+T2,mPLUG-Owl3-7B,POPE-P,86.6,mplug_owl3_7b,86.63±1.18,5,pope,f1_popular,VERIFIED,mplug_owl3_7b,
+T2,mPLUG-Owl3-7B,POPE-A,86.8,mplug_owl3_7b,86.79±3.24,5,pope,f1_adversarial,VERIFIED,mplug_owl3_7b,
+T2,mPLUG-Owl3-7B,CHAIRs,34.1,mplug_owl3_7b,24.12±1.32,5,captions,chair_s,STALE,,mplug_owl3_7b=24.12±1.32(n=5)
+T2,mPLUG-Owl3-7B,CHAIRi,16.9,mplug_owl3_7b,12.92±0.57,5,captions,chair_i,STALE,,mplug_owl3_7b=12.92±0.57(n=5)
+T2,mPLUG-Owl3-7B,AMBER,87.0,mplug_owl3_7b,89.96±0.40,5,amber_d,descriminative_task_f1,STALE,,mplug_owl3_7b=89.96±0.40(n=5)
+T2,mPLUG-Owl3-7B,MMHal,1.6,mplug_owl3_7b,1.57±0.00,5,mmhal,mmhal_score,VERIFIED,mplug_owl3_7b,
+T2,VCD,POPE-R,87.9,vcd,87.91±2.26,5,pope,f1_random,VERIFIED,vcd,
+T2,VCD,POPE-P,86.7,vcd,86.65±2.98,5,pope,f1_popular,VERIFIED,vcd,
+T2,VCD,POPE-A,87.1,vcd,87.62±2.69,5,pope,f1_adversarial,STALE,,vcd=87.62±2.69(n=5)
+T2,VCD,CHAIRs,37.6,vcd,37.64±2.12,5,captions,chair_s,VERIFIED,vcd,
+T2,VCD,CHAIRi,18.5,vcd,18.50±0.71,5,captions,chair_i,VERIFIED,vcd,
+T2,VCD,AMBER,87.3,vcd,87.26±0.38,5,amber_d,descriminative_task_f1,VERIFIED,vcd,
+T2,VCD,MMHal,3.8,vcd,3.76±0.12,5,mmhal,mmhal_score,VERIFIED,vcd,
+T2,OPERA,POPE-R,87.7,opera,87.69±1.36,5,pope,f1_random,VERIFIED,opera,
+T2,OPERA,POPE-P,86.0,opera,85.99±1.72,5,pope,f1_popular,VERIFIED,opera,
+T2,OPERA,POPE-A,86.9,opera,86.89±2.37,5,pope,f1_adversarial,VERIFIED,opera,
+T2,OPERA,CHAIRs,25.6,opera,17.60±1.63,5,captions,chair_s,STALE,,opera=17.60±1.63(n=5)
+T2,OPERA,CHAIRi,13.3,opera,12.31±1.03,5,captions,chair_i,STALE,,opera=12.31±1.03(n=5)
+T2,OPERA,AMBER,85.2,opera,85.24±0.77,5,amber_d,descriminative_task_f1,VERIFIED,opera,
+T2,OPERA,MMHal,3.2,opera,3.25±0.00,5,mmhal,mmhal_score,VERIFIED,opera,
+T2,SPIN,POPE-R,69.7,spin,86.91±1.54,5,pope,f1_random,STALE,,spin=86.91±1.54(n=5)
+T2,SPIN,POPE-P,67.6,spin,85.66±1.51,5,pope,f1_popular,STALE,,spin=85.66±1.51(n=5)
+T2,SPIN,POPE-A,65.9,spin,86.40±2.73,5,pope,f1_adversarial,STALE,,spin=86.40±2.73(n=5)
+T2,SPIN,CHAIRs,51.0,spin,23.64±1.66,5,captions,chair_s,STALE,,spin=23.64±1.66(n=5)
+T2,SPIN,CHAIRi,47.7,spin,14.74±0.34,5,captions,chair_i,STALE,,spin=14.74±0.34(n=5)
+T2,SPIN,AMBER,50.7,spin,86.70±0.57,5,amber_d,descriminative_task_f1,STALE,,spin=86.70±0.57(n=5)
+T2,SPIN,MMHal,1.5,spin,3.16±0.00,5,mmhal,mmhal_score,STALE,,spin=3.16±0.00(n=5)
+T2,MR-MKG,POPE-R,87.6,mrmkg,88.84±0.77,5,pope,f1_random,STALE,,mrmkg=88.84±0.77(n=5)
+T2,MR-MKG,POPE-P,86.1,mrmkg,87.08±1.28,5,pope,f1_popular,STALE,,mrmkg=87.08±1.28(n=5)
+T2,MR-MKG,POPE-A,86.8,mrmkg,86.81±2.55,5,pope,f1_adversarial,VERIFIED,mrmkg,
+T2,MR-MKG,CHAIRs,33.0,mrmkg,33.00±1.97,5,captions,chair_s,VERIFIED,mrmkg,
+T2,MR-MKG,CHAIRi,16.5,mrmkg,16.51±0.97,5,captions,chair_i,VERIFIED,mrmkg,
+T2,MR-MKG,AMBER,87.9,mrmkg,88.22±0.29,5,amber_d,descriminative_task_f1,STALE,,mrmkg=88.22±0.29(n=5)
+T2,MR-MKG,MMHal,2.8,mrmkg,2.79±0.54,5,mmhal,mmhal_score,VERIFIED,mrmkg,
+T2,KG/Ontology-RAG,POPE-R,87.2,kg_rag,89.98±1.98,5,pope,f1_random,STALE,,kg_rag=89.98±1.98(n=5)
+T2,KG/Ontology-RAG,POPE-P,85.4,kg_rag,85.44±1.30,5,pope,f1_popular,VERIFIED,kg_rag,
+T2,KG/Ontology-RAG,POPE-A,85.6,kg_rag,85.62±1.26,5,pope,f1_adversarial,VERIFIED,kg_rag,
+T2,KG/Ontology-RAG,CHAIRs,29.3,kg_rag,29.32±2.28,5,captions,chair_s,VERIFIED,kg_rag,
+T2,KG/Ontology-RAG,CHAIRi,14.9,kg_rag,14.86±1.08,5,captions,chair_i,VERIFIED,kg_rag,
+T2,KG/Ontology-RAG,AMBER,84.2,kg_rag,84.24±0.53,5,amber_d,descriminative_task_f1,VERIFIED,kg_rag,
+T2,KG/Ontology-RAG,MMHal,3.9,kg_rag,3.88±0.00,5,mmhal,mmhal_score,VERIFIED,kg_rag,
+T2,ASD/AOD,POPE-R,85.2,aod,85.21±2.03,5,pope,f1_random,VERIFIED,aod,
+T2,ASD/AOD,POPE-P,83.9,aod,83.89±1.88,5,pope,f1_popular,VERIFIED,aod,
+T2,ASD/AOD,POPE-A,85.3,aod,85.33±3.29,5,pope,f1_adversarial,VERIFIED,aod,
+T2,ASD/AOD,CHAIRs,33.8,aod,33.76±1.73,5,captions,chair_s,VERIFIED,aod,
+T2,ASD/AOD,CHAIRi,16.9,aod,16.91±0.98,5,captions,chair_i,VERIFIED,aod,
+T2,ASD/AOD,AMBER,87.2,aod,87.24±0.59,5,amber_d,descriminative_task_f1,VERIFIED,aod,
+T2,ASD/AOD,MMHal,3.5,aod,4.06±0.00,5,mmhal,mmhal_score,STALE,,aod=4.06±0.00(n=5)
+T2,GROUND,POPE-R,91.1,ground_gx23s,91.11±1.51,5,pope,f1_random,VERIFIED,ground_gx23s,
+T2,GROUND,POPE-P,89.5,ground_gx23s,89.51±1.30,5,pope,f1_popular,VERIFIED,ground_gx23s,
+T2,GROUND,POPE-A,88.3,ground_gx23s,88.26±2.19,5,pope,f1_adversarial,VERIFIED,ground_gx23s,
+T2,GROUND,CHAIRs,24.4,ground_gx23c8,32.76±1.71,5,captions,chair_s,STALE,,ground_gx23c8=32.76±1.71(n=5); ground_gx23c=33.72±2.03(n=5); ground_gx23=32.36±2.62(n=5); ground_no_lora=34.36±2.75(n=5); ground_lar2=33.88±1.97(n=5); ground=36.12±2.86(n=5)
+T2,GROUND,CHAIRi,12.9,ground_gx23c8,17.84±0.92,5,captions,chair_i,STALE,,ground_gx23c8=17.84±0.92(n=5); ground_gx23c=16.64±0.85(n=5); ground_gx23=16.57±1.10(n=5); ground_no_lora=16.89±0.98(n=5); ground_lar2=16.92±0.75(n=5); ground=18.13±1.78(n=5)
+T2,GROUND,AMBER,88.3,ground_gx23s,87.12±0.65,5,amber_d,descriminative_task_f1,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 87.12±0.65(n=5)
+T2,GROUND,MMHal,4.1,ground_gx23c8,3.90±0.06,5,mmhal,mmhal_score,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23c8 = 3.90±0.06(n=5)
+T3,LLaVA-1.5-7B,A-OKVQA,79.8,llava_1_5_7b,79.76±0.54,5,aokvqa,accuracy,VERIFIED,llava_1_5_7b,
+T3,LLaVA-1.5-7B,OK-VQA,64.1,llava_1_5_7b,64.09±0.76,5,okvqa,accuracy,VERIFIED,llava_1_5_7b,
+T3,LLaVA-1.5-7B,GQA,59.0,llava_1_5_7b,59.02±0.86,5,gqa,accuracy,VERIFIED,llava_1_5_7b,
+T3,LLaVA-1.5-7B,ScienceQA-IMG,65.7,llava_1_5_7b,65.70±1.09,5,scienceqa,accuracy,VERIFIED,llava_1_5_7b,
+T3,LLaVA-1.5-7B,MMMU,36.1,llava_1_5_7b,36.13±0.00,5,mmmu,accuracy,VERIFIED,llava_1_5_7b,
+T3,LLaVA-1.5-7B,MuSLR,58.4,llava_1_5_7b,59.40±0.26,5,muslr,accuracy,STALE,,llava_1_5_7b=59.40±0.26(n=5)
+T3,LLaVA-NeXT-7B,A-OKVQA,82.8,llava_next_7b,82.82±0.28,5,aokvqa,accuracy,VERIFIED,llava_next_7b,
+T3,LLaVA-NeXT-7B,OK-VQA,68.0,llava_next_7b,68.00±0.64,5,okvqa,accuracy,VERIFIED,llava_next_7b,
+T3,LLaVA-NeXT-7B,GQA,61.0,llava_next_7b,63.34±0.86,5,gqa,accuracy,STALE,,llava_next_7b=63.34±0.86(n=5)
+T3,LLaVA-NeXT-7B,ScienceQA-IMG,72.0,llava_next_7b,72.02±1.03,5,scienceqa,accuracy,VERIFIED,llava_next_7b,
+T3,LLaVA-NeXT-7B,MMMU,37.9,llava_next_7b,37.90±0.00,5,mmmu,accuracy,VERIFIED,llava_next_7b,
+T3,LLaVA-NeXT-7B,MuSLR,58.1,llava_next_7b,58.12±0.41,5,muslr,accuracy,VERIFIED,llava_next_7b,
+T3,Qwen2.5-VL-7B,A-OKVQA,86.5,qwen2_5_vl_7b,88.50±0.28,5,aokvqa,accuracy,STALE,,qwen2_5_vl_7b=88.50±0.28(n=5)
+T3,Qwen2.5-VL-7B,OK-VQA,69.5,qwen2_5_vl_7b,71.65±2.69,5,okvqa,accuracy,STALE,,qwen2_5_vl_7b=71.65±2.69(n=5)
+T3,Qwen2.5-VL-7B,GQA,60.2,qwen2_5_vl_7b,60.22±1.38,5,gqa,accuracy,VERIFIED,qwen2_5_vl_7b,
+T3,Qwen2.5-VL-7B,ScienceQA-IMG,87.1,qwen2_5_vl_7b,88.16±1.42,5,scienceqa,accuracy,STALE,,qwen2_5_vl_7b=88.16±1.42(n=5)
+T3,Qwen2.5-VL-7B,MMMU,52.7,qwen2_5_vl_7b,52.66±0.00,5,mmmu,accuracy,VERIFIED,qwen2_5_vl_7b,
+T3,Qwen2.5-VL-7B,MuSLR,58.6,qwen2_5_vl_7b,58.88±0.40,5,muslr,accuracy,STALE,,qwen2_5_vl_7b=58.88±0.40(n=5)
+T3,VCD,A-OKVQA,86.6,vcd,86.58±0.41,5,aokvqa,accuracy,VERIFIED,vcd,
+T3,VCD,OK-VQA,64.7,vcd,64.74±2.55,5,okvqa,accuracy,VERIFIED,vcd,
+T3,VCD,GQA,58.4,vcd,58.42±0.80,5,gqa,accuracy,VERIFIED,vcd,
+T3,VCD,ScienceQA-IMG,86.6,vcd,86.64±1.22,5,scienceqa,accuracy,VERIFIED,vcd,
+T3,VCD,MMMU,49.8,vcd,49.82±1.71,5,mmmu,accuracy,VERIFIED,vcd,
+T3,VCD,MuSLR,53.9,vcd,53.92±2.97,5,muslr,accuracy,VERIFIED,vcd,
+T3,OPERA,A-OKVQA,83.6,opera,83.60±0.45,5,aokvqa,accuracy,VERIFIED,opera,
+T3,OPERA,OK-VQA,61.5,opera,61.47±2.29,5,okvqa,accuracy,VERIFIED,opera,
+T3,OPERA,GQA,59.7,opera,59.68±1.50,5,gqa,accuracy,VERIFIED,opera,
+T3,OPERA,ScienceQA-IMG,84.3,opera,84.32±1.74,5,scienceqa,accuracy,VERIFIED,opera,
+T3,OPERA,MMMU,49.9,opera,49.94±0.00,5,mmmu,accuracy,VERIFIED,opera,
+T3,OPERA,MuSLR,55.5,opera,55.46±0.48,5,muslr,accuracy,VERIFIED,opera,
+T3,SPIN,A-OKVQA,81.1,spin,88.52±0.31,5,aokvqa,accuracy,STALE,,spin=88.52±0.31(n=5)
+T3,SPIN,OK-VQA,59.4,spin,61.81±3.10,5,okvqa,accuracy,STALE,,spin=61.81±3.10(n=5)
+T3,SPIN,GQA,32.0,spin,58.84±1.02,5,gqa,accuracy,STALE,,spin=58.84±1.02(n=5)
+T3,SPIN,ScienceQA-IMG,77.8,spin,88.14±1.37,5,scienceqa,accuracy,STALE,,spin=88.14±1.37(n=5)
+T3,SPIN,MMMU,38.7,spin,52.66±0.00,5,mmmu,accuracy,STALE,,spin=52.66±0.00(n=5)
+T3,SPIN,MuSLR,53.0,spin,59.02±0.38,5,muslr,accuracy,STALE,,spin=59.02±0.38(n=5)
+T3,KG/Ontology-RAG,A-OKVQA,82.8,kg_rag,82.82±0.44,5,aokvqa,accuracy,VERIFIED,kg_rag,
+T3,KG/Ontology-RAG,OK-VQA,48.5,kg_rag,48.54±1.72,5,okvqa,accuracy,VERIFIED,kg_rag,
+T3,KG/Ontology-RAG,GQA,50.8,kg_rag,50.78±1.07,5,gqa,accuracy,VERIFIED,kg_rag,
+T3,KG/Ontology-RAG,ScienceQA-IMG,85.9,kg_rag,85.92±1.58,5,scienceqa,accuracy,VERIFIED,kg_rag,
+T3,KG/Ontology-RAG,MMMU,46.3,kg_rag,46.28±0.00,5,mmmu,accuracy,VERIFIED,kg_rag,
+T3,KG/Ontology-RAG,MuSLR,58.7,kg_rag,62.72±0.29,5,muslr,accuracy,STALE,,kg_rag=62.72±0.29(n=5)
+T3,GROUND,A-OKVQA,88.4,ground_gx23s,88.44±0.34,5,aokvqa,accuracy,VERIFIED,ground_gx23s,
+T3,GROUND,OK-VQA,71.6,ground_gx23s,71.56±2.92,5,okvqa,accuracy,VERIFIED,ground_gx23s,
+T3,GROUND,GQA,61.4,ground_gx23s,60.08±1.13,5,gqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 60.08±1.13(n=5)
+T3,GROUND,ScienceQA-IMG,88.6,ground_gx23s,88.24±1.37,5,scienceqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 88.24±1.37(n=5)
+T3,GROUND,MMMU,53.0,ground_gx23s,52.99±0.28,5,mmmu,accuracy,VERIFIED,ground_gx23s,
+T3,GROUND,MuSLR,59.0,ground_gx23s,58.82±0.28,5,muslr,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 58.82±0.28(n=5)
+T3,MR-MKG,all,,mrmkg,aokvqa=88.3; okvqa=75.3; gqa=63.5; scienceqa=93.7; mmmu=54.2; muslr=65.9,5,reasoning,accuracy,OMITTED_ROW,mrmkg,MR-MKG has 5-seed runs on every reasoning benchmark but is absent from Table 3 while present in Table 2
+T5,Qwen2.5-VL-7B,OCR-in strict,44.2,qwen2_5_vl_7b,44.20±1.33,5,ocr2,ocr_in,VERIFIED,qwen2_5_vl_7b,
+T5,Qwen2.5-VL-7B,OVC strict,0.9,qwen2_5_vl_7b,0.94±0.03,5,ocr2,ovc_in,VERIFIED,qwen2_5_vl_7b,
+T5,Qwen2.5-VL-7B,OCR-in legacy,30.9,qwen2_5_vl_7b,30.88±1.69,5,captions,ocr_in,VERIFIED,qwen2_5_vl_7b,
+T5,Qwen2.5-VL-7B,OVC legacy,1.6,qwen2_5_vl_7b,1.56±0.08,5,captions,ovc_in,VERIFIED,qwen2_5_vl_7b,
+T5,VCD,OCR-in strict,36.4,vcd,36.44±2.98,5,ocr2,ocr_in,VERIFIED,vcd,
+T5,VCD,OVC strict,1.2,vcd,1.15±0.06,5,ocr2,ovc_in,VERIFIED,vcd,
+T5,VCD,OCR-in legacy,29.7,vcd,29.68±3.64,5,captions,ocr_in,VERIFIED,vcd,
+T5,VCD,OVC legacy,1.5,vcd,1.54±0.10,5,captions,ovc_in,VERIFIED,vcd,
+T5,OPERA,OCR-in strict,66.0,opera,66.04±1.15,5,ocr2,ocr_in,VERIFIED,opera,
+T5,OPERA,OVC strict,0.9,opera,0.53±0.03,5,ocr2,ovc_in,STALE,,opera=0.53±0.03(n=5)
+T5,OPERA,OCR-in legacy,56.2,opera,56.16±1.79,5,captions,ocr_in,VERIFIED,opera,
+T5,OPERA,OVC legacy,1.2,opera,1.01±0.09,5,captions,ovc_in,STALE,,opera=1.01±0.09(n=5)
+T5,SPIN,OCR-in strict,57.0,spin,57.04±2.77,5,ocr2,ocr_in,VERIFIED,spin,
+T5,SPIN,OVC strict,0.7,spin,0.70±0.06,5,ocr2,ovc_in,VERIFIED,spin,
+T5,SPIN,OCR-in legacy,47.2,spin,47.20±1.63,5,captions,ocr_in,VERIFIED,spin,
+T5,SPIN,OVC legacy,1.3,spin,1.14±0.10,5,captions,ovc_in,STALE,,spin=1.14±0.10(n=5)
+T5,MR-MKG,OCR-in strict,47.0,mrmkg,47.04±3.80,5,ocr2,ocr_in,VERIFIED,mrmkg,
+T5,MR-MKG,OVC strict,0.8,mrmkg,0.84±0.07,5,ocr2,ovc_in,VERIFIED,mrmkg,
+T5,MR-MKG,OCR-in legacy,35.0,mrmkg,35.04±2.57,5,captions,ocr_in,VERIFIED,mrmkg,
+T5,MR-MKG,OVC legacy,1.3,mrmkg,1.35±0.08,5,captions,ovc_in,VERIFIED,mrmkg,
+T5,KG/Ontology-RAG,OCR-in strict,49.8,kg_rag,49.76±1.09,5,ocr2,ocr_in,VERIFIED,kg_rag,
+T5,KG/Ontology-RAG,OVC strict,0.7,kg_rag,0.74±0.02,5,ocr2,ovc_in,VERIFIED,kg_rag,
+T5,KG/Ontology-RAG,OCR-in legacy,35.5,kg_rag,35.52±1.88,5,captions,ocr_in,VERIFIED,kg_rag,
+T5,KG/Ontology-RAG,OVC legacy,1.4,kg_rag,1.36±0.08,5,captions,ovc_in,VERIFIED,kg_rag,
+T5,ASD/AOD,OCR-in strict,45.4,aod,45.36±2.55,5,ocr2,ocr_in,VERIFIED,aod,
+T5,ASD/AOD,OVC strict,0.9,aod,0.90±0.05,5,ocr2,ovc_in,VERIFIED,aod,
+T5,ASD/AOD,OCR-in legacy,31.4,aod,31.40±1.95,5,captions,ocr_in,VERIFIED,aod,
+T5,ASD/AOD,OVC legacy,1.6,aod,1.55±0.08,5,captions,ovc_in,VERIFIED,aod,
+T5,VTI,OCR-in strict,36.2,vti,36.20±1.40,5,ocr2,ocr_in,VERIFIED,vti,
+T5,VTI,OVC strict,1.1,vti,1.14±0.05,5,ocr2,ovc_in,VERIFIED,vti,
+T5,VTI,OCR-in legacy,24.6,vti,24.64±2.11,5,captions,ocr_in,VERIFIED,vti,
+T5,VTI,OVC legacy,1.8,vti,1.80±0.12,5,captions,ovc_in,VERIFIED,vti,
+T5,GROUND,OCR-in strict,68.4,ground_gx23c8,70.16±2.22,5,ocr2,ocr_in,IDENTITY_MIX,ground_gx23,paper value is ground_gx23; deployed ground_gx23c8 = 70.16±2.22(n=5)
+T5,GROUND,OVC strict,0.4,ground_gx23c8,0.45±0.07,5,ocr2,ovc_in,VERIFIED,ground_gx23c8,
+T5,GROUND,OCR-in legacy,43.7,ground_gx23c8,46.44±2.09,5,captions,ocr_in,IDENTITY_MIX,ground_gx23,paper value is ground_gx23; deployed ground_gx23c8 = 46.44±2.09(n=5)
+T5,GROUND,OVC legacy,1.1,ground_gx23c8,0.96±0.03,5,captions,ovc_in,IDENTITY_MIX,ground_gx23,paper value is ground_gx23; deployed ground_gx23c8 = 0.96±0.03(n=5)
+T8,GROUND,POPE acc,89.1,ground_gx23s,89.96±0.69,5,pope,accuracy,IDENTITY_MIX,ground_gx23,paper value is ground_gx23; deployed ground_gx23s = 89.96±0.69(n=5)
+T8,GROUND,POPE-adv F1,88.3,ground_gx23s,88.26±2.19,5,pope,f1_adversarial,VERIFIED,ground_gx23s,
+T8,GROUND,AMBER F1,88.3,ground_gx23s,87.12±0.65,5,amber_d,descriminative_task_f1,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 87.12±0.65(n=5)
+T8,GROUND,CHAIRs,24.4,ground_gx23c8,32.76±1.71,5,captions,chair_s,STALE,,ground_gx23c8=32.76±1.71(n=5); ground_gx23c=33.72±2.03(n=5); ground_gx23=32.36±2.62(n=5); ground_no_lora=34.36±2.75(n=5); ground_lar2=33.88±1.97(n=5); ground=36.12±2.86(n=5)
+T8,GROUND,GQA,61.4,ground_gx23s,60.08±1.13,5,gqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 60.08±1.13(n=5)
+T8,GROUND,MMMU,53.0,ground_gx23s,52.99±0.28,5,mmmu,accuracy,VERIFIED,ground_gx23s,
+T8,POES steering on,POPE acc,89.1,ground_gx23_poeson,89.27±0.68,3,pope,accuracy,STALE,,ground_gx23_poeson=89.27±0.68(n=3)
+T8,POES steering on,POPE-adv F1,87.0,ground_gx23_poeson,88.00±2.25,3,pope,f1_adversarial,STALE,,ground_gx23_poeson=88.00±2.25(n=3)
+T8,POES steering on,AMBER F1,87.7,ground_gx23_poeson,87.73±0.40,3,amber_d,descriminative_task_f1,VERIFIED,ground_gx23_poeson,
+T8,POES steering on,CHAIRs,34.3,ground_gx23_poeson,34.27±1.96,3,captions,chair_s,VERIFIED,ground_gx23_poeson,
+T8,POES steering on,GQA,60.0,ground_gx23_poeson,59.97±1.16,3,gqa,accuracy,VERIFIED,ground_gx23_poeson,
+T8,POES steering on,MMMU,51.6,ground_gx23_poeson,51.63±0.65,3,mmmu,accuracy,VERIFIED,ground_gx23_poeson,
+T8,AGCA off,POPE acc,88.1,ground_gx23_agcaoff,89.10±0.66,3,pope,accuracy,STALE,,ground_gx23_agcaoff=89.10±0.66(n=3)
+T8,AGCA off,POPE-adv F1,86.0,ground_gx23_agcaoff,86.98±2.74,3,pope,f1_adversarial,STALE,,ground_gx23_agcaoff=86.98±2.74(n=3)
+T8,AGCA off,AMBER F1,87.3,ground_gx23_agcaoff,87.30±0.70,3,amber_d,descriminative_task_f1,VERIFIED,ground_gx23_agcaoff,
+T8,AGCA off,CHAIRs,31.3,ground_gx23_agcaoff,31.27±0.64,3,captions,chair_s,VERIFIED,ground_gx23_agcaoff,
+T8,AGCA off,GQA,59.7,ground_gx23_agcaoff,59.70±1.64,3,gqa,accuracy,VERIFIED,ground_gx23_agcaoff,
+T8,AGCA off,MMMU,52.8,ground_gx23_agcaoff,52.81±0.14,3,mmmu,accuracy,VERIFIED,ground_gx23_agcaoff,
+T8,w/o S-CRD,CHAIRs,33.9,ground_gx23_noscrd,33.93±0.42,3,captions,chair_s,VERIFIED,ground_gx23_noscrd,
+T8,shuffled ontology,POPE acc,87.5,ground_gx23_shuffled,87.54±1.14,5,pope,accuracy,VERIFIED,ground_gx23_shuffled,
+T8,shuffled ontology,POPE-adv F1,86.1,ground_gx23_shuffled,86.06±3.29,5,pope,f1_adversarial,VERIFIED,ground_gx23_shuffled,
+T8,shuffled ontology,AMBER F1,87.2,ground_gx23_shuffled,87.16±0.83,5,amber_d,descriminative_task_f1,VERIFIED,ground_gx23_shuffled,
+T8,shuffled ontology,CHAIRs,33.3,ground_gx23_shuffled,33.28±2.25,5,captions,chair_s,VERIFIED,ground_gx23_shuffled,
+T8,shuffled ontology,GQA,60.2,ground_gx23_shuffled,60.18±1.24,5,gqa,accuracy,VERIFIED,ground_gx23_shuffled,
+T8,shuffled ontology,MMMU,52.7,ground_gx23_shuffled,52.73±0.24,5,mmmu,accuracy,VERIFIED,ground_gx23_shuffled,
+T8,random geometry,POPE acc,88.8,ground_gx23_random,89.12±0.55,5,pope,accuracy,STALE,,ground_gx23_random=89.12±0.55(n=5)
+T8,random geometry,POPE-adv F1,87.1,ground_gx23_random,87.70±2.28,5,pope,f1_adversarial,STALE,,ground_gx23_random=87.70±2.28(n=5)
+T8,random geometry,AMBER F1,87.7,ground_gx23_random,87.68±0.54,5,amber_d,descriminative_task_f1,VERIFIED,ground_gx23_random,
+T8,random geometry,CHAIRs,32.4,ground_gx23_random,32.36±2.62,5,captions,chair_s,VERIFIED,ground_gx23_random,
+T8,random geometry,GQA,60.1,ground_gx23_random,60.08±1.08,5,gqa,accuracy,VERIFIED,ground_gx23_random,
+T8,random geometry,MMMU,52.9,ground_gx23_random,52.99±0.28,5,mmmu,accuracy,STALE,,ground_gx23_random=52.99±0.28(n=5)
+T8,no T-Box reasoning,POPE acc,89.2,ground_gx23_notbox,89.16±0.56,5,pope,accuracy,VERIFIED,ground_gx23_notbox,
+T8,no T-Box reasoning,POPE-adv F1,87.0,ground_gx23_notbox,87.96±2.15,5,pope,f1_adversarial,STALE,,ground_gx23_notbox=87.96±2.15(n=5)
+T8,no T-Box reasoning,AMBER F1,87.4,ground_gx23_notbox,87.43±0.61,3,amber_d,descriminative_task_f1,VERIFIED,ground_gx23_notbox,
+T8,no T-Box reasoning,CHAIRs,33.3,ground_gx23_notbox,33.27±0.83,3,captions,chair_s,VERIFIED,ground_gx23_notbox,
+T8,no T-Box reasoning,GQA,60.1,ground_gx23_notbox,60.08±1.13,5,gqa,accuracy,VERIFIED,ground_gx23_notbox,
+T8,no T-Box reasoning,MMMU,52.6,ground_gx23_notbox,52.99±0.28,5,mmmu,accuracy,STALE,,ground_gx23_notbox=52.99±0.28(n=5)
+T8,LoRA-only,POPE acc,87.9,ground_e35_lora_only,87.93±0.81,3,pope,accuracy,VERIFIED,ground_e35_lora_only,
+T8,LoRA-only,POPE-adv F1,84.4,ground_e35_lora_only,84.37±2.58,3,pope,f1_adversarial,VERIFIED,ground_e35_lora_only,
+T8,LoRA-only,AMBER F1,85.8,ground_e35_lora_only,85.77±0.91,3,amber_d,descriminative_task_f1,VERIFIED,ground_e35_lora_only,
+T8,LoRA-only,CHAIRs,34.7,ground_e35_lora_only,34.67±1.14,3,captions,chair_s,VERIFIED,ground_e35_lora_only,
+T8,LoRA-only,GQA,59.8,ground_e35_lora_only,63.83±1.12,3,gqa,accuracy,STALE,,ground_e35_lora_only=63.83±1.12(n=3)
+T8,LoRA-only,MMMU,52.4,ground_e35_lora_only,53.92±0.41,3,mmmu,accuracy,STALE,,ground_e35_lora_only=53.92±0.41(n=3)
+T8,generic write-back,POPE acc,88.4,ground_e35_writeback,89.40±1.20,3,pope,accuracy,STALE,,ground_e35_writeback=89.40±1.20(n=3)
+T8,generic write-back,POPE-adv F1,87.1,ground_e35_writeback,87.64±3.54,3,pope,f1_adversarial,STALE,,ground_e35_writeback=87.64±3.54(n=3)
+T8,generic write-back,AMBER F1,87.2,ground_e35_writeback,87.20±0.92,3,amber_d,descriminative_task_f1,VERIFIED,ground_e35_writeback,
+T8,generic write-back,CHAIRs,33.8,ground_e35_writeback,33.80±3.67,3,captions,chair_s,VERIFIED,ground_e35_writeback,
+T8,generic write-back,GQA,60.8,ground_e35_writeback,60.83±1.19,3,gqa,accuracy,VERIFIED,ground_e35_writeback,
+T8,generic write-back,MMMU,52.5,ground_e35_writeback,52.50±0.27,3,mmmu,accuracy,VERIFIED,ground_e35_writeback,
+T8,oracle ABox,POPE acc,89.0,ground_gx23_oracle_abox,89.00±0.92,3,pope,accuracy,VERIFIED,ground_gx23_oracle_abox,
+T8,oracle ABox,POPE-adv F1,87.7,ground_gx23_oracle_abox,87.67±2.55,3,pope,f1_adversarial,VERIFIED,ground_gx23_oracle_abox,
+T8,oracle ABox,CHAIRs,31.1,ground_gx23_oracle_abox,31.13±2.05,3,captions,chair_s,VERIFIED,ground_gx23_oracle_abox,
+T9,"learned, deployed",POPE-A F1,88.3,ground_gx23s,88.26±2.19,5,pope,f1_adversarial,VERIFIED,ground_gx23s,
+T9,"learned, deployed",GQA,61.4,ground_gx23s,60.08±1.13,5,gqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 60.08±1.13(n=5)
+T9,"learned, deployed",CHAIRs,24.4,ground_gx23c8,32.76±1.71,5,captions,chair_s,STALE,,ground_gx23c8=32.76±1.71(n=5); ground_gx23c=33.72±2.03(n=5); ground_gx23=32.36±2.62(n=5); ground_no_lora=34.36±2.75(n=5); ground_lar2=33.88±1.97(n=5); ground=36.12±2.86(n=5)
+T9,oracle concepts,POPE-A F1,86.9,ground_gx23_router_oracle,86.88±2.80,3,pope,f1_adversarial,VERIFIED,ground_gx23_router_oracle,
+T9,oracle concepts,GQA,59.8,ground_gx23_router_oracle,59.77±1.59,3,gqa,accuracy,VERIFIED,ground_gx23_router_oracle,
+T9,oracle concepts,CHAIRs,32.7,ground_gx23_router_oracle,32.73±2.53,3,captions,chair_s,VERIFIED,ground_gx23_router_oracle,
+T9,random concepts,POPE-A F1,87.1,ground_gx23_router_random,87.08±2.69,3,pope,f1_adversarial,VERIFIED,ground_gx23_router_random,
+T9,random concepts,GQA,59.7,ground_gx23_router_random,59.70±1.68,3,gqa,accuracy,VERIFIED,ground_gx23_router_random,
+T9,random concepts,CHAIRs,32.5,ground_gx23_router_random,32.53±1.29,3,captions,chair_s,VERIFIED,ground_gx23_router_random,
+T10,"full, seed 0",POPE-adv F1,85.6,ground_gx23,85.62±0.00,1,pope,f1_adversarial,VERIFIED,ground_gx23,
+T10,"full, seed 0",GQA,60.2,ground_gx23,58.20±0.00,1,gqa,accuracy,STALE,,ground_gx23=58.20±0.00(n=1)
+T10,"full, seed 0",MuSLR,59.0,ground_gx23,59.00±0.00,1,muslr,accuracy,VERIFIED,ground_gx23,
+T10,"full, seed 0",OCR-held,100.0,ground_gx23,100.00±0.00,1,captions,ocr_held,VERIFIED,ground_gx23,
+T10,"full, 5-seed",POPE-adv F1,88.3,ground_gx23s,88.26±2.19,5,pope,f1_adversarial,VERIFIED,ground_gx23s,
+T10,"full, 5-seed",GQA,61.4,ground_gx23s,60.08±1.13,5,gqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 60.08±1.13(n=5)
+T10,"full, 5-seed",MuSLR,59.0,ground_gx23s,58.82±0.28,5,muslr,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 58.82±0.28(n=5)
+T10,"full, 5-seed",OCR-held,99.1,ground_gx23c8,98.88±0.92,5,captions,ocr_held,IDENTITY_MIX,ground_gx23,paper value is ground_gx23; deployed ground_gx23c8 = 98.88±0.92(n=5)
+T10,"single space, no cones",POPE-adv F1,84.6,ground_e08v23_single_space,85.62±0.00,1,pope,f1_adversarial,STALE,,ground_e08v23_single_space=85.62±0.00(n=1)
+T10,"single space, no cones",GQA,58.0,ground_e08v23_single_space,58.00±0.00,1,gqa,accuracy,VERIFIED,ground_e08v23_single_space,
+T10,"single space, no cones",MuSLR,57.2,ground_e08v23_single_space,59.20±0.00,1,muslr,accuracy,STALE,,ground_e08v23_single_space=59.20±0.00(n=1)
+T10,"single space, no cones",OCR-held,99.4,ground_e08v23_single_space,99.40±0.00,1,captions,ocr_held,VERIFIED,ground_e08v23_single_space,
+T10,fixed curvature,POPE-adv F1,84.9,ground_e08v23_fixed_curvature,85.91±0.00,1,pope,f1_adversarial,STALE,,ground_e08v23_fixed_curvature=85.91±0.00(n=1)
+T10,fixed curvature,GQA,57.8,ground_e08v23_fixed_curvature,57.80±0.00,1,gqa,accuracy,VERIFIED,ground_e08v23_fixed_curvature,
+T10,fixed curvature,MuSLR,58.2,ground_e08v23_fixed_curvature,59.20±0.00,1,muslr,accuracy,STALE,,ground_e08v23_fixed_curvature=59.20±0.00(n=1)
+T10,fixed curvature,OCR-held,99.6,ground_e08v23_fixed_curvature,99.60±0.00,1,captions,ocr_held,VERIFIED,ground_e08v23_fixed_curvature,
+T12,lambda=0.0,GQA-dev,76.1,ground_gx23_lam0.0,76.07±1.17,3,gqa_dev,accuracy,VERIFIED,ground_gx23_lam0.0,
+T12,lambda=0.25,GQA-dev,76.1,ground_gx23_lam0.25,76.07±0.99,3,gqa_dev,accuracy,VERIFIED,ground_gx23_lam0.25,
+T12,lambda=0.5,GQA-dev,76.1,ground_gx23_lam0.5,76.13±1.45,3,gqa_dev,accuracy,VERIFIED,ground_gx23_lam0.5,
+T12,lambda=1.0,GQA-dev,76.1,ground_gx23_lam1.0,76.07±1.33,3,gqa_dev,accuracy,VERIFIED,ground_gx23_lam1.0,
+T12,lambda=2.0,GQA-dev,76.1,ground_gx23_lam2.0,76.13±1.10,3,gqa_dev,accuracy,VERIFIED,ground_gx23_lam2.0,
+T12,k=1,GQA-dev,76.1,ground_gx23_k1,76.27±1.17,3,gqa_dev,accuracy,STALE,,ground_gx23_k1=76.27±1.17(n=3)
+T12,k=4,GQA-dev,76.1,ground_gx23_k4,76.13±1.45,3,gqa_dev,accuracy,VERIFIED,ground_gx23_k4,
+T12,k=8,GQA-dev,76.1,ground_gx23_k8,76.13±1.45,3,gqa_dev,accuracy,VERIFIED,ground_gx23_k8,
+T12,k=16,GQA-dev,76.0,ground_gx23_k16,76.00±1.44,3,gqa_dev,accuracy,VERIFIED,ground_gx23_k16,
+T12,k=32,GQA-dev,76.1,ground_gx23_k32,76.07±1.17,3,gqa_dev,accuracy,VERIFIED,ground_gx23_k32,
+T12,beta0=1.0,OCR-in dev,40.7,ground_gx23_b01.0_dev,40.67±0.76,3,captions,ocr_in,VERIFIED,ground_gx23_b01.0_dev,
+T12,beta0=1.0,OVC dev,1.1,ground_gx23_b01.0_dev,1.08±0.01,3,captions,ovc_in,VERIFIED,ground_gx23_b01.0_dev,
+T12,beta0=1.0,CHAIRs dev,32.8,ground_gx23_b01.0_dev,32.83±2.02,3,captions,chair_s,VERIFIED,ground_gx23_b01.0_dev,
+T12,beta0=2.0,OCR-in dev,41.3,ground_gx23_b02.0_dev,41.33±0.58,3,captions,ocr_in,VERIFIED,ground_gx23_b02.0_dev,
+T12,beta0=2.0,OVC dev,1.1,ground_gx23_b02.0_dev,1.06±0.02,3,captions,ovc_in,VERIFIED,ground_gx23_b02.0_dev,
+T12,beta0=2.0,CHAIRs dev,33.7,ground_gx23_b02.0_dev,33.67±1.76,3,captions,chair_s,VERIFIED,ground_gx23_b02.0_dev,
+T12,beta0=4.0,OCR-in dev,68.4,ground_gx23_b04.0_dev,40.83±0.76,3,captions,ocr_in,STALE,,ground_gx23_b04.0_dev=40.83±0.76(n=3)
+T12,beta0=4.0,OVC dev,0.4,ground_gx23_b04.0_dev,1.06±0.03,3,captions,ovc_in,STALE,,ground_gx23_b04.0_dev=1.06±0.03(n=3)
+T12,beta0=4.0,CHAIRs dev,24.4,ground_gx23_b04.0_dev,33.33±2.84,3,captions,chair_s,STALE,,ground_gx23_b04.0_dev=33.33±2.84(n=3)
+T12,beta0=8.0,OCR-in dev,40.8,ground_gx23_b08.0_dev,40.83±0.76,3,captions,ocr_in,VERIFIED,ground_gx23_b08.0_dev,
+T12,beta0=8.0,OVC dev,1.1,ground_gx23_b08.0_dev,1.06±0.03,3,captions,ovc_in,VERIFIED,ground_gx23_b08.0_dev,
+T12,beta0=8.0,CHAIRs dev,33.0,ground_gx23_b08.0_dev,33.00±2.78,3,captions,chair_s,VERIFIED,ground_gx23_b08.0_dev,
+T13,GROUND,POPE-adv F1,88.3,ground_gx23s,88.26±2.19,5,pope,f1_adversarial,VERIFIED,ground_gx23s,
+T13,Qwen2.5-VL-7B,POPE-adv F1,86.3,qwen2_5_vl_7b,86.32±2.78,5,pope,f1_adversarial,VERIFIED,qwen2_5_vl_7b,
+T13,GROUND,GQA,61.4,ground_gx23s,60.08±1.13,5,gqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 60.08±1.13(n=5)
+T13,Qwen2.5-VL-7B,GQA,60.2,qwen2_5_vl_7b,60.22±1.38,5,gqa,accuracy,VERIFIED,qwen2_5_vl_7b,
+T13,GROUND,ScienceQA-IMG,88.6,ground_gx23s,88.24±1.37,5,scienceqa,accuracy,IDENTITY_MIX,ground_no_lora,paper value is ground_no_lora; deployed ground_gx23s = 88.24±1.37(n=5)
+T13,Qwen2.5-VL-7B,ScienceQA-IMG,87.1,qwen2_5_vl_7b,88.16±1.42,5,scienceqa,accuracy,STALE,,qwen2_5_vl_7b=88.16±1.42(n=5)
+T13,GROUND,MMMU,53.0,ground_gx23s,52.99±0.28,5,mmmu,accuracy,VERIFIED,ground_gx23s,
+T13,Qwen2.5-VL-7B,MMMU,52.7,qwen2_5_vl_7b,52.66±0.00,5,mmmu,accuracy,VERIFIED,qwen2_5_vl_7b,

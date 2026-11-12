@@ -1,0 +1,13 @@
+experiment,support,metric,value,n
+E5b,supported,mean_drop,0.09127746080561225,227
+E5b,supported,median_drop,0.07137997820973396,227
+E5b,supported,mean_rel_drop,0.35011874261852804,227
+E5b,supported,suppression_rate,0.2511013215859031,227
+E5b,supported,emitted_rate,0.788546255506608,227
+E5b,supported,conflict_term_rate,0.5242290748898678,227
+E5b,unsupported,mean_drop,0.07702996624125676,66
+E5b,unsupported,median_drop,0.05156675819307566,66
+E5b,unsupported,mean_rel_drop,0.3802108492450263,66
+E5b,unsupported,suppression_rate,0.2878787878787879,66
+E5b,unsupported,emitted_rate,0.5151515151515151,66
+E5b,unsupported,conflict_term_rate,0.48484848484848486,66

@@ -1,0 +1,51 @@
+{
+ "images": {
+  "dev": 200,
+  "test": 400
+ },
+ "excluded_ids": 4375,
+ "partialmix_declared": {
+  "open": 17,
+  "closed": 8
+ },
+ "partialmix_dev": {
+  "questions": 1139,
+  "gold": {
+   "NO": 400,
+   "UNKNOWN": 400,
+   "YES": 339
+  },
+  "concepts": 65
+ },
+ "partialmix_test": {
+  "questions": 2273,
+  "gold": {
+   "NO": 800,
+   "UNKNOWN": 800,
+   "YES": 673
+  },
+  "concepts": 65
+ },
+ "boolv3_dev": {
+  "questions": 1040,
+  "concepts": 24,
+  "templates": [
+   "T1",
+   "T2",
+   "T3"
+  ]
+ },
+ "boolv3_test": {
+  "questions": 3196,
+  "concepts": 56,
+  "templates": [
+   "T10",
+   "T4",
+   "T5",
+   "T6",
+   "T7",
+   "T8",
+   "T9"
+  ]
+ }
+}

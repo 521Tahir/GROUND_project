@@ -1,0 +1,486 @@
+{
+ "user:toy": {
+  "raw": "kite, teddy bear",
+  "members": [
+   "kite",
+   "teddy bear"
+  ],
+  "reasoner_members": [
+   "kite",
+   "teddy bear"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:home appliance": {
+  "raw": "hair drier,microwave,oven,refrigerator,toaster",
+  "members": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:plumbing fixture": {
+  "raw": "sink,toilet",
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "reasoner_members": [
+   "sink",
+   "toilet"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:kitchenware": {
+  "raw": "bottle, bowl, cup, fork, knife, microwave, oven, refrigerator, spoon, wine glass",
+  "members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "knife",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "knife",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "wine glass"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:kitchen utensil": {
+  "raw": "fork,knife,spoon",
+  "members": [
+   "fork",
+   "knife",
+   "spoon"
+  ],
+  "reasoner_members": [
+   "fork",
+   "knife",
+   "spoon"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:tableware": {
+  "raw": "bottle, bowl, cup, fork, spoon, wine glass",
+  "members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "spoon",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "spoon",
+   "wine glass"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:kitchen appliance": {
+  "raw": "microwave, oven, refrigerator",
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "reasoner_members": [
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:furniture": {
+  "raw": "bed,bench,chair,couch,dining table",
+  "members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "reasoner_members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:food": {
+  "raw": "apple,banana,broccoli,cake,carrot,donut,hot dog,orange,pizza,sandwich",
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "carrot",
+   "donut",
+   "hot dog",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "carrot",
+   "donut",
+   "hot dog",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:fruit": {
+  "raw": "apple,banana,orange",
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:vegetable": {
+  "raw": "broccoli,carrot",
+  "members": [
+   "broccoli",
+   "carrot"
+  ],
+  "reasoner_members": [
+   "broccoli",
+   "carrot"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:vehicle": {
+  "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck",
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:land vehicle": {
+  "raw": "bicycle,bus,car,motorcycle,train,truck",
+  "members": [
+   "bicycle",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:clothing": {
+  "raw": "backpack,baseball glove,handbag,suitcase,tie,umbrella",
+  "members": [
+   "backpack",
+   "baseball glove",
+   "handbag",
+   "suitcase",
+   "tie",
+   "umbrella"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "baseball glove",
+   "handbag",
+   "suitcase",
+   "tie",
+   "umbrella"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:fashion accessory": {
+  "raw": "baseball glove,handbag,tie,umbrella",
+  "members": [
+   "baseball glove",
+   "handbag",
+   "tie",
+   "umbrella"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "handbag",
+   "tie",
+   "umbrella"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:luggage and bags": {
+  "raw": "backpack, handbag, suitcase",
+  "members": [
+   "backpack",
+   "handbag",
+   "suitcase"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "handbag",
+   "suitcase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:animal": {
+  "raw": "bear, bird, cat, dog, elephant, giraffe, horse, sheep, teddy bear, zebra",
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "bear",
+   "bird",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:mammal": {
+  "raw": "bear, cat, dog, elephant, giraffe, horse, sheep, teddy bear, zebra",
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:carnivore": {
+  "raw": "bear, cat, dog, teddy bear",
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "teddy bear"
+  ],
+  "reasoner_members": [
+   "bear",
+   "cat",
+   "dog",
+   "teddy bear"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:sports equipment": {
+  "raw": "baseball bat,baseball glove,bicycle,skateboard,skis,snowboard,sports ball,surfboard,tennis racket",
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ },
+ "user:tool": {
+  "raw": "bottle, fork, knife, scissors, spoon, toothbrush",
+  "members": [
+   "bottle",
+   "fork",
+   "knife",
+   "scissors",
+   "spoon",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "fork",
+   "knife",
+   "scissors",
+   "spoon",
+   "toothbrush"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "OI",
+  "parser": "longest-match-v2"
+ }
+}

@@ -1,0 +1,474 @@
+{
+ "images": {
+  "dev": 200,
+  "test": 400
+ },
+ "excluded_ids": 3356,
+ "retail_2015_dev": {
+  "questions": 662,
+  "concepts": 25,
+  "images_with_questions": 146
+ },
+ "retail_2015_test": {
+  "questions": 1232,
+  "concepts": 25,
+  "images_with_questions": 278
+ },
+ "retail_2015_concepts": {
+  "Apparel & Accessories": [
+   "handbag",
+   "tie"
+  ],
+  "Electronics": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "Electronics Accessories": [
+   "keyboard",
+   "remote"
+  ],
+  "Food, Beverages & Tobacco": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "Food Items": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "Fruits & Vegetables": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "Fresh & Frozen Fruits": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "Fresh & Frozen Vegetables": [
+   "broccoli",
+   "carrot"
+  ],
+  "Furniture": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "Hardware": [
+   "sink",
+   "toilet"
+  ],
+  "Plumbing": [
+   "sink",
+   "toilet"
+  ],
+  "Plumbing Fixtures": [
+   "sink",
+   "toilet"
+  ],
+  "Health & Beauty": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "Personal Care": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "Home & Garden": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "Decor": [
+   "clock",
+   "vase"
+  ],
+  "Kitchen & Dining": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "Kitchen Appliances": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "Tableware": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "Flatware": [
+   "fork",
+   "spoon"
+  ],
+  "Luggage & Bags": [
+   "backpack",
+   "suitcase"
+  ],
+  "Sporting Goods": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "Outdoor Recreation": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "Winter Sports & Activities": [
+   "skis",
+   "snowboard"
+  ],
+  "Skiing & Snowboarding": [
+   "skis",
+   "snowboard"
+  ]
+ },
+ "retail_2019_dev": {
+  "questions": 662,
+  "concepts": 25,
+  "images_with_questions": 146
+ },
+ "retail_2019_test": {
+  "questions": 1232,
+  "concepts": 25,
+  "images_with_questions": 278
+ },
+ "retail_2019_concepts": {
+  "Apparel & Accessories": [
+   "handbag",
+   "tie"
+  ],
+  "Electronics": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "Electronics Accessories": [
+   "keyboard",
+   "remote"
+  ],
+  "Food, Beverages & Tobacco": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "Food Items": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "Fruits & Vegetables": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "Fresh & Frozen Fruits": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "Fresh & Frozen Vegetables": [
+   "broccoli",
+   "carrot"
+  ],
+  "Furniture": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "Hardware": [
+   "sink",
+   "toilet"
+  ],
+  "Plumbing": [
+   "sink",
+   "toilet"
+  ],
+  "Plumbing Fixtures": [
+   "sink",
+   "toilet"
+  ],
+  "Health & Beauty": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "Personal Care": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "Home & Garden": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "Decor": [
+   "clock",
+   "vase"
+  ],
+  "Kitchen & Dining": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "Kitchen Appliances": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "Tableware": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "Flatware": [
+   "fork",
+   "spoon"
+  ],
+  "Luggage & Bags": [
+   "backpack",
+   "suitcase"
+  ],
+  "Sporting Goods": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "Outdoor Recreation": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "Winter Sports & Activities": [
+   "skis",
+   "snowboard"
+  ],
+  "Skiing & Snowboarding": [
+   "skis",
+   "snowboard"
+  ]
+ },
+ "retail_2021_dev": {
+  "questions": 662,
+  "concepts": 25,
+  "images_with_questions": 146
+ },
+ "retail_2021_test": {
+  "questions": 1232,
+  "concepts": 25,
+  "images_with_questions": 278
+ },
+ "retail_2021_concepts": {
+  "Apparel & Accessories": [
+   "handbag",
+   "tie"
+  ],
+  "Electronics": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "Electronics Accessories": [
+   "keyboard",
+   "remote"
+  ],
+  "Food, Beverages & Tobacco": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "Food Items": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "Fruits & Vegetables": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "Fresh & Frozen Fruits": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "Fresh & Frozen Vegetables": [
+   "broccoli",
+   "carrot"
+  ],
+  "Furniture": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "Hardware": [
+   "sink",
+   "toilet"
+  ],
+  "Plumbing": [
+   "sink",
+   "toilet"
+  ],
+  "Plumbing Fixtures": [
+   "sink",
+   "toilet"
+  ],
+  "Health & Beauty": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "Personal Care": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "Home & Garden": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "Decor": [
+   "clock",
+   "vase"
+  ],
+  "Kitchen & Dining": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "Kitchen Appliances": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "Tableware": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "Flatware": [
+   "fork",
+   "spoon"
+  ],
+  "Luggage & Bags": [
+   "backpack",
+   "suitcase"
+  ],
+  "Sporting Goods": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "Outdoor Recreation": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "Winter Sports & Activities": [
+   "skis",
+   "snowboard"
+  ],
+  "Skiing & Snowboarding": [
+   "skis",
+   "snowboard"
+  ]
+ },
+ "boolv2_dev": {
+  "questions": 1262,
+  "concepts": 24,
+  "templates": [
+   "T1",
+   "T2",
+   "T3"
+  ]
+ },
+ "boolv2_test": {
+  "questions": 2716,
+  "concepts": 40,
+  "templates": [
+   "T4",
+   "T5",
+   "T6",
+   "T7",
+   "T8"
+  ]
+ }
+}

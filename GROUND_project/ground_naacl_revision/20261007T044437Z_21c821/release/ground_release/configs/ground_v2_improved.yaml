@@ -1,0 +1,226 @@
+project: GROUND_v2_improved
+run_mode: table2
+output_dir: outputs/ground_v2_improved
+cache_dir: data/cache
+ontology_path: data/ontology/ground_ontology_v2.json
+concept_embeddings_path: data/ontology/concept_embeddings_v2.pt
+geometry_checkpoint: outputs/ground_v2_improved/geometry/geometry.pt
+
+model:
+  backbone_name: Qwen/Qwen2.5-VL-7B-Instruct
+  backbone_type: qwen2_5_vl
+  torch_dtype: bfloat16
+  attn_implementation: sdpa
+  freeze_backbone: true
+  gradient_checkpointing: true
+  use_cache: false
+  trust_remote_code: true
+  lora:
+    enabled: true
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: auto
+
+ground:
+  enabled: true
+
+  # --- Geometry ---
+  d_e: 64
+  d_h: 64
+  tau_box: 0.5
+  cone_K: 0.1
+
+  # --- OMP (Part 3 ablation sweep: top_k ∈ {1,2,4,8,16}) ---
+  top_k: 8
+  multi_step_omp: true
+  omp_steps: 3
+  eta_omp: 0.05
+  omp_num_layers: 8
+  omp_gate_init: 0.2
+  omp_max_frac: 0.05
+
+  # --- Graph Reasoning ---
+  enable_graph_reasoning: true
+  gnn_hidden: 256
+  gnn_layers: 2
+  graph_attn_heads: 8
+  graph_gate_init: 0.0
+
+  # --- Soft Concept Router ---
+  soft_router_temp: 0.1
+
+  # --- Scene-Graph ---
+  scene_graph_weight: 0.01
+
+  # --- Efficiency ---
+  sparse_activation: true
+  uncertainty_threshold: 0.7
+
+  # --- AGCA v2 (Part 4: method ∈ {0=additive, 1=multiplicative, 2=masking}) ---
+  enable_agca: true
+  image_token_id: 151655
+  lambda_agca: 0.5
+  agca_gate_init: 0.5
+  agca_method: 1                 # 1 = multiplicative (best per ablation)
+  agca_disjoint_threshold: 0.2
+
+  # --- CRD v2 (Part 1: beta_crd swept {1,2,4,8,16}, crd_tau swept {0.6,0.7,0.8,0.9}) ---
+  beta_crd: 4.0
+  crd_tau: 0.8
+  crd_mode: hybrid               # "soft" | "hard" | "hybrid"
+  lambda_crd: 0.30               # training-time CRD consistency weight
+
+  # --- Concept head (Part 2: lambda swept {0.05,0.1,0.2,0.3,0.5}) ---
+  enable_concept_head: true
+  concept_head_n_concepts: 0    # 0 = auto-load from ontology vocabulary
+  concept_head_dropout: 0.1
+  lambda_concept: 0.1            # tuned by train_concept_head.py sweep
+
+  # --- ACG ---
+  acg_enable: true
+  acg_thresh: 0.5
+  acg_temp: 12.0
+
+  # --- KL anti-forgetting ---
+  kl_weight: 0.1
+
+  # --- Contrastive alignment ---
+  contrastive_weight: 0.05
+  logit_scale_init: 0.0
+
+  # --- Loss weights (Part 6: differentiable ontology losses) ---
+  loss_weights:
+    task:          1.0
+    subsumption:   0.10          # L_sub (Part 6)
+    disjointness:  0.20          # L_dis (Part 6)
+    role:          0.05          # L_role (Part 6)
+    ground:        0.01          # OMP proximal energy
+    consistency:   0.01          # Layer-wise OMP consistency
+    cone:          0.005         # Poincaré cone violation
+    # Note: lambda_crd and lambda_concept applied separately in forward()
+
+# --- Dynamic retrieval ---
+retrieval:
+  top_k_concepts: 64
+  subgraph_hops: 1
+  enable_cot_prefix: true
+  cot_max_concepts: 5
+
+# --- Multi-stage training curriculum (Part 8) ---
+training:
+  curriculum: true
+  gradient_accumulation_steps: 8
+  mixed_precision: bf16
+  max_seq_length: 2048
+  curriculum_stages:
+    # Stage 2: concept head (concept-rich datasets)
+    - name: concept_head
+      datasets: [scienceqa_img, aokvqa, mmmu]
+      max_epochs: 2
+    # Stage 3: OMP
+    - name: omp
+      datasets: [pope, aokvqa, okvqa, gqa, scienceqa_img, mmmu, muslr]
+      max_epochs: 3
+    # Stage 4: AGCA
+    - name: agca
+      datasets: [pope, aokvqa, okvqa, gqa, scienceqa_img, mmmu, muslr]
+      max_epochs: 2
+    # Stage 5: CRD
+    - name: crd
+      datasets: [pope, aokvqa, okvqa, gqa, scienceqa_img, mmmu, muslr]
+      max_epochs: 1
+    # Stage 6: Joint E2E
+    - name: joint
+      datasets: [pope, aokvqa, okvqa, gqa, scienceqa_img, mmmu, muslr]
+      max_epochs: 5
+  hard_negative_sampling: true
+  hard_negative_rate: 0.3
+  ocr_v2_reward_weight: 0.05
+  deterministic: false
+
+data:
+  max_train_samples_per_dataset: 600
+  max_eval_samples_per_dataset: 600
+  max_test_samples_per_dataset: 600
+  streaming: false
+  num_workers: 4
+  datasets:
+  - name: aokvqa
+    hf_id: HuggingFaceM4/A-OKVQA
+    split_train: train
+    split_eval: validation
+    trust_remote_code: false
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [correct_choice_idx]
+    choices_fields: [choices]
+
+  - name: okvqa
+    hf_id: Multimodal-Fatima/OK-VQA_train
+    split_train: train
+    split_eval: train
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [answers]
+
+  - name: gqa
+    hf_id: vikhyatk/gqa
+    split_train: train_balanced
+    split_eval: val_balanced
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [answer]
+
+  - name: scienceqa_img
+    hf_id: lmms-lab/ScienceQA-IMG
+    split_train: train
+    split_eval: test
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [answer]
+    choices_fields: [choices]
+
+  - name: mmmu
+    hf_id: lmms-lab/MMMU
+    split_train: validation
+    split_eval: validation
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [answer]
+
+  - name: pope
+    hf_id: lmms-lab/POPE
+    split_train: test
+    split_eval: test
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [answer]
+
+  - name: muslr
+    hf_id: Aiden0526/MuSLR
+    split_train: train
+    split_eval: train
+    image_fields: [image]
+    question_fields: [question]
+    answer_fields: [answer]
+    depth_field: depth
+
+trainer:
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  num_train_epochs: 3
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler_type: cosine
+  weight_decay: 0.01
+  fp16: false
+  bf16: true
+  dataloader_num_workers: 4
+  save_strategy: epoch
+  evaluation_strategy: epoch
+  logging_steps: 50
+  report_to: none
+  ddp_find_unused_parameters: false
+  gradient_checkpointing: true
+  max_grad_norm: 1.0

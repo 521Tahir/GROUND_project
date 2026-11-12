@@ -1,0 +1,204 @@
+{
+ "source": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/results/E3fix_suite/suite_gx23_s0",
+ "hashes": {
+  "zebra:T0": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140049488285024,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048958800912
+  },
+  "zebra:T0rep": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140049488285024,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048958800912
+  },
+  "zebra:T0reload": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140049488296272,
+   "disj_oracle_obj": 140049488295664,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048958815312
+  },
+  "zebra:T_rel": {
+   "tbox_sub": "38b2a54c150e",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140048958802192,
+   "disj_oracle_obj": 140048960040560,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049488285328
+  },
+  "zebra:T_irr": {
+   "tbox_sub": "8ccd0e0c1488",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140048958803152,
+   "disj_oracle_obj": 140048959141776,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049488295664
+  },
+  "zebra:T_rest": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140048959140960,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048960040560
+  },
+  "giraffe:T0": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140051354302800,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048959141232
+  },
+  "giraffe:T0rep": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140051354302800,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048959141232
+  },
+  "giraffe:T0reload": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051336608080,
+   "disj_oracle_obj": 140049460703984,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140048959142320
+  },
+  "giraffe:T_rel": {
+   "tbox_sub": "b6bc670b6c1e",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140048958529200,
+   "disj_oracle_obj": 140049460698224,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049450601552
+  },
+  "giraffe:T_irr": {
+   "tbox_sub": "8ccd0e0c1488",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140048959141776,
+   "disj_oracle_obj": 140049529114416,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140051345835344
+  },
+  "giraffe:T_rest": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140051332302896,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049460698224
+  },
+  "dog:T0": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140051453772624,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049460704704
+  },
+  "dog:T0rep": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140051453772624,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049460704704
+  },
+  "dog:T0reload": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140049459723888,
+   "disj_oracle_obj": 140051445883408,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049459723664
+  },
+  "dog:T_rel": {
+   "tbox_sub": "43144a0f7907",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051363611728,
+   "disj_oracle_obj": 140048961856016,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140051350776400
+  },
+  "dog:T_irr": {
+   "tbox_sub": "768ce0d7e006",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140048959806336,
+   "disj_oracle_obj": 140051448951632,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140049460583824
+  },
+  "dog:T_rest": {
+   "tbox_sub": "ed616791927a",
+   "tbox_disj": "66fb54e1fd0a",
+   "tbox_role": "5c7d73b43fe2",
+   "tbox_obj": 140051499346512,
+   "disj_oracle_obj": 140051448947984,
+   "anc_C_sizes": null,
+   "crd_oracle_is_current": true,
+   "crd_cache_len": 0,
+   "axiom_index_obj": 140051448949520
+  }
+ },
+ "note": "tbox_* = sha12 of sorted axiom lists of the CONSUMED T-Box object per (group, condition); crd_oracle_is_current must be True under every condition (hidden-copy fix); T0/T0rep/T0reload/T_rest must share tbox hashes; T_rel/T_irr differ in tbox_sub only"
+}

@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "method": "Qwen2.5-VL-7B (frozen)",
+   "key": "qwen2_5_vl_7b",
+   "vqa_rad": [
+    56.31929046563193,
+    0.0,
+    1
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    52.9688972667295,
+    0.0,
+    1
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "VCD",
+   "key": "vcd",
+   "vqa_rad": [
+    54.1019955654102,
+    0.0,
+    1
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    53.440150801131004,
+    0.0,
+    1
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "OPERA",
+   "key": "opera",
+   "vqa_rad": [
+    55.210643015521065,
+    0.0,
+    1
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    54.38265786993403,
+    0.0,
+    1
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "SPIN",
+   "key": "spin",
+   "vqa_rad": [
+    55.210643015521065,
+    0.0,
+    1
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    51.93213949104618,
+    0.0,
+    1
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "KG/Ontology-RAG",
+   "key": "kg_rag",
+   "vqa_rad": [
+    49.889135254988915,
+    0.0,
+    1
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    50.80113100848256,
+    0.0,
+    1
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "Post-hoc DL verifier",
+   "key": "posthoc_verifier",
+   "vqa_rad": [
+    56.31929046563193,
+    0.0,
+    1
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    52.9688972667295,
+    0.0,
+    1
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "GROUND medical, legacy claim rule (E23)",
+   "key": "ground_med_th",
+   "vqa_rad": [
+    55.47671840354767,
+    0.5739325545696161,
+    5
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    53.10084825636193,
+    0.1429382741574278,
+    5
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "GROUND medical, v4.2.7 claim rule, fusion not refit (E23b)",
+   "key": "ground_med_v427",
+   "vqa_rad": [
+    55.56541019955654,
+    0.1214462433492593,
+    5
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    53.10084825636192,
+    0.10746233978314404,
+    5
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "GROUND medical variant `ground_med` (E23; see Table XVII caption)",
+   "key": "ground_med",
+   "vqa_rad": [
+    55.56541019955654,
+    0.1214462433492593,
+    5
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    52.27144203581527,
+    1.258520481266769,
+    5
+   ],
+   "slake_n": [
+    1061
+   ]
+  },
+  {
+   "method": "GROUND medical variant `ground_med_x` (E23)",
+   "key": "ground_med_x",
+   "vqa_rad": [
+    56.09756097560976,
+    0.0,
+    5
+   ],
+   "vqa_rad_n": [
+    451
+   ],
+   "slake": [
+    54.49575871819039,
+    0.04215019750234951,
+    5
+   ],
+   "slake_n": [
+    1061
+   ]
+  }
+ ],
+ "note": "Table 4 (medical transfer) \u2014 recovered provenance + re-evaluation under the current claim rule.\nRows: same-backbone methods on VQA-RAD and SLAKE (accuracy %), GROUND medical (legacy runtime `ground_med_th`, E23) and\nGROUND medical under the v4.2.7 entity_strict rule (`ground_med_v427`, E23b; fusion coefficients NOT refit \u2014 disclosed).\nMedical ontology: SLAKE KG + train labels (see Table XVII caption); evidence head trained on SLAKE train; 5 Stage-II seeds."
+}

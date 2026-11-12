@@ -1,0 +1,1186 @@
+{
+ "Qwen2.5-VL-7B (frozen backbone)": {
+  "A-OKVQA": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_qwen2_5_vl_7b_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_qwen2_5_vl_7b_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_qwen2_5_vl_7b_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_muslr_n1000_s4"
+   ]
+  }
+ },
+ "VCD": {
+  "A-OKVQA": {
+   "method": "vcd",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "vcd",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "vcd",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "vcd",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "vcd",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "vcd",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_muslr_n1000_s4"
+   ]
+  }
+ },
+ "OPERA": {
+  "A-OKVQA": {
+   "method": "opera",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "opera",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "opera",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "opera",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "opera",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "opera",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_opera_muslr_n1000_s4"
+   ]
+  }
+ },
+ "SPIN": {
+  "A-OKVQA": {
+   "method": "spin",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "spin",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "spin",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "spin",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "spin",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "spin",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_spin_muslr_n1000_s4"
+   ]
+  }
+ },
+ "MR-MKG": {
+  "A-OKVQA": {
+   "method": "mrmkg",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "mrmkg",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "mrmkg",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "mrmkg",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "mrmkg",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "mrmkg",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mrmkg_muslr_n1000_s4"
+   ]
+  }
+ },
+ "KG/Ontology-RAG": {
+  "A-OKVQA": {
+   "method": "kg_rag",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "kg_rag",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "kg_rag",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "kg_rag",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "kg_rag",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "kg_rag",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_kg_rag_muslr_n1000_s4"
+   ]
+  }
+ },
+ "Post-hoc DL verifier": {
+  "A-OKVQA": {
+   "method": "posthoc_verifier",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "posthoc_verifier",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "posthoc_verifier",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "posthoc_verifier",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "posthoc_verifier",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "posthoc_verifier",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_muslr_n1000_s4"
+   ]
+  }
+ },
+ "ASD/AOD (DEV direction)": {
+  "A-OKVQA": {
+   "method": "aod",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "aod",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "aod",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "aod",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "aod",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "aod",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_muslr_n1000_s4"
+   ]
+  }
+ },
+ "VTI (port, DEV directions)": {
+  "A-OKVQA": {
+   "method": "vti",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "vti",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "vti",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "vti",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "vti",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "vti",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_muslr_n1000_s4"
+   ]
+  }
+ },
+ "GROUND (deployed v4.2.7, ground_gx23s)": {
+  "A-OKVQA": {
+   "method": "ground_gx23s",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "ground_gx23s",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "ground_gx23s",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "ground_gx23s",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "ground_gx23s",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "ground_gx23s",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_muslr_n1000_s4"
+   ]
+  }
+ },
+ "GROUND-X v2.3 legacy runtime (ground_gx23)": {
+  "A-OKVQA": {
+   "method": "ground_gx23",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "ground_gx23",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "ground_gx23",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "ground_gx23",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "ground_gx23",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "ground_gx23",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s4"
+   ]
+  }
+ },
+ "GROUND-TL (task-LoRA \u2192 modules, ablation)": {
+  "A-OKVQA": {
+   "method": "ground_tl",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "ground_tl",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "ground_tl",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "ground_tl",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "ground_tl",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "ground_tl",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E13/E13_ground_tl_muslr_n1000_s4"
+   ]
+  }
+ },
+ "LLaVA-1.5-7B [other backbone, reference]": {
+  "A-OKVQA": {
+   "method": "llava_1_5_7b",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "llava_1_5_7b",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "llava_1_5_7b",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_1_5_7b_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "llava_1_5_7b",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_1_5_7b_scienceqa_n2017_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "llava_1_5_7b",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_1_5_7b_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "llava_1_5_7b",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_1_5_7b_muslr_n1000_s4"
+   ]
+  }
+ },
+ "LLaVA-NeXT-7B [other backbone, reference]": {
+  "A-OKVQA": {
+   "method": "llava_next_7b",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "llava_next_7b",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "llava_next_7b",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_next_7b_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "llava_next_7b",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_next_7b_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "llava_next_7b",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_next_7b_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "llava_next_7b",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_llava_next_7b_muslr_n1000_s4"
+   ]
+  }
+ },
+ "InternVL2.5-8B [other backbone, reference]": {
+  "A-OKVQA": {
+   "method": "internvl2_5_8b",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "internvl2_5_8b",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "internvl2_5_8b",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_internvl2_5_8b_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "internvl2_5_8b",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_internvl2_5_8b_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "internvl2_5_8b",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_internvl2_5_8b_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "internvl2_5_8b",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_internvl2_5_8b_muslr_n1000_s4"
+   ]
+  }
+ },
+ "mPLUG-Owl3-7B [other backbone, reference]": {
+  "A-OKVQA": {
+   "method": "mplug_owl3_7b",
+   "bench": "aokvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_aokvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_aokvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_aokvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_aokvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_aokvqa_n1000_s4"
+   ]
+  },
+  "OK-VQA": {
+   "method": "mplug_owl3_7b",
+   "bench": "okvqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_okvqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_okvqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_okvqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_okvqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_okvqa_n1000_s4"
+   ]
+  },
+  "GQA": {
+   "method": "mplug_owl3_7b",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_gqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_gqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_gqa_n1000_s4"
+   ]
+  },
+  "ScienceQA-IMG": {
+   "method": "mplug_owl3_7b",
+   "bench": "scienceqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_scienceqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_scienceqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_scienceqa_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_scienceqa_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_scienceqa_n1000_s4"
+   ]
+  },
+  "MMMU": {
+   "method": "mplug_owl3_7b",
+   "bench": "mmmu",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_mmmu_n847_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_mmmu_n847_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_mmmu_n847_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_mmmu_n847_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_mmmu_n847_s4"
+   ]
+  },
+  "MuSLR": {
+   "method": "mplug_owl3_7b",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_muslr_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_muslr_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_muslr_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_muslr_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_mplug_owl3_7b_muslr_n1000_s4"
+   ]
+  }
+ }
+}

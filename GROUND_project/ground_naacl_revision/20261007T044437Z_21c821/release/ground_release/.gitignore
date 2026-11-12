@@ -1,0 +1,41 @@
+# Model checkpoints (too large for git)
+outputs/ground_v2_trained/seed_*/
+outputs/table2_best/checkpoints/
+outputs/table2/checkpoints/
+outputs/table2_full/checkpoints/
+outputs/**/geometry/
+outputs/**/*.tgz
+outputs/**/*.tar.gz
+outputs/**/*.pt
+outputs/**/*.bin
+outputs/**/*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Logs (keep summaries, skip raw training logs)
+outputs/**/log_train_*.txt
+outputs/**/log_eval_*.txt
+outputs/**/log_seeds_*.txt
+outputs/**/logs/
+
+# Env / misc
+.env
+*.bak
+*.bak2
+*.bak3
+
+# v2 migration additions
+outputs/
+logs/
+data/datasets/
+data/raw/
+paper_figures/assets/
+*.tar.gz
+1.pdf

@@ -1,0 +1,528 @@
+{
+ "toy": {
+  "family": "OI",
+  "oi_id": "/m/0138tl",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kite",
+     "teddy bear"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "kite",
+   "teddy bear"
+  ]
+ },
+ "home appliance": {
+  "family": "OI",
+  "oi_id": "/m/019dx1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ]
+ },
+ "plumbing fixture": {
+  "family": "OI",
+  "oi_id": "/m/02pkr5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ]
+ },
+ "kitchenware": {
+  "family": "OI",
+  "oi_id": "/m/03_wxk",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "bowl",
+     "cup",
+     "fork",
+     "knife",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "spoon",
+     "wine glass"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "knife",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "wine glass"
+  ]
+ },
+ "kitchen utensil": {
+  "family": "OI",
+  "oi_id": "/m/03hlz0c",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "knife",
+     "spoon"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "fork",
+   "knife",
+   "spoon"
+  ]
+ },
+ "tableware": {
+  "family": "OI",
+  "oi_id": "/m/04brg2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "bowl",
+     "cup",
+     "fork",
+     "spoon",
+     "wine glass"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "spoon",
+   "wine glass"
+  ]
+ },
+ "kitchen appliance": {
+  "family": "OI",
+  "oi_id": "/m/0h99cwc",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator"
+  ]
+ },
+ "furniture": {
+  "family": "OI",
+  "oi_id": "/m/0c_jw",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "bench",
+     "chair",
+     "couch",
+     "dining table"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ]
+ },
+ "food": {
+  "family": "OI",
+  "oi_id": "/m/02wbm",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "cake",
+     "carrot",
+     "donut",
+     "hot dog",
+     "orange",
+     "pizza",
+     "sandwich"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "carrot",
+   "donut",
+   "hot dog",
+   "orange",
+   "pizza",
+   "sandwich"
+  ]
+ },
+ "fruit": {
+  "family": "OI",
+  "oi_id": "/m/02xwb",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "vegetable": {
+  "family": "OI",
+  "oi_id": "/m/0f4s2w",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "broccoli",
+     "carrot"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "broccoli",
+   "carrot"
+  ]
+ },
+ "vehicle": {
+  "family": "OI",
+  "oi_id": "/m/07yv9",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "train",
+     "truck"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ]
+ },
+ "land vehicle": {
+  "family": "OI",
+  "oi_id": "/m/01prls",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bicycle",
+     "bus",
+     "car",
+     "motorcycle",
+     "train",
+     "truck"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bicycle",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ]
+ },
+ "clothing": {
+  "family": "OI",
+  "oi_id": "/m/09j2d",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "baseball glove",
+     "handbag",
+     "suitcase",
+     "tie",
+     "umbrella"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "backpack",
+   "baseball glove",
+   "handbag",
+   "suitcase",
+   "tie",
+   "umbrella"
+  ]
+ },
+ "fashion accessory": {
+  "family": "OI",
+  "oi_id": "/m/0463sg",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball glove",
+     "handbag",
+     "tie",
+     "umbrella"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "baseball glove",
+   "handbag",
+   "tie",
+   "umbrella"
+  ]
+ },
+ "luggage and bags": {
+  "family": "OI",
+  "oi_id": "/m/0hf58v5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "handbag",
+     "suitcase"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "backpack",
+   "handbag",
+   "suitcase"
+  ]
+ },
+ "animal": {
+  "family": "OI",
+  "oi_id": "/m/0jbk",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "teddy bear",
+     "zebra"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ]
+ },
+ "mammal": {
+  "family": "OI",
+  "oi_id": "/m/04rky",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "teddy bear",
+     "zebra"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ]
+ },
+ "carnivore": {
+  "family": "OI",
+  "oi_id": "/m/01lrl",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "dog",
+     "teddy bear"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "teddy bear"
+  ]
+ },
+ "sports equipment": {
+  "family": "OI",
+  "oi_id": "/m/05y5lj",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "bicycle",
+     "skateboard",
+     "skis",
+     "snowboard",
+     "sports ball",
+     "surfboard",
+     "tennis racket"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ]
+ },
+ "tool": {
+  "family": "OI",
+  "oi_id": "/m/07k1x",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "fork",
+     "knife",
+     "scissors",
+     "spoon",
+     "toothbrush"
+    ],
+    "note": "Open Images hierarchy descendants"
+   }
+  ],
+  "members": [
+   "bottle",
+   "fork",
+   "knife",
+   "scissors",
+   "spoon",
+   "toothbrush"
+  ]
+ }
+}

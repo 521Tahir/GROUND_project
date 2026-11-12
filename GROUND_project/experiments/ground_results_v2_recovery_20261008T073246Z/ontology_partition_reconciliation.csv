@@ -1,0 +1,4 @@
+type,full_rows,full_unique,duplicate_rows_in_full,train_unique,held_unique,train_plus_held_eq_full,train_held_overlap,train_pruned_unique,pruned_away,pruned_not_in_train,held_entailed_by_train_closure(E34),genuinely_unseen(E8),held_minus_entailed
+sub,31130,31130,0,30221,909,True,0,30146,75,0,34,875,875
+disj,4148,4147,1,3318,829,True,0,3301,17,0,1,828,828
+role,12639,12639,0,10113,2526,True,0,9608,505,0,103,2423,2423

@@ -1,0 +1,10 @@
+{
+ "table": "6",
+ "sources": [
+  "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s0/metrics.json",
+  "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s1/metrics.json",
+  "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s2/metrics.json",
+  "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s3/metrics.json",
+  "/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s4/metrics.json"
+ ]
+}

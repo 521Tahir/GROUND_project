@@ -1,0 +1,1352 @@
+# MASTER CLAUDE CODE PROMPT — GROUND V3
+## Complete Scientific, Mathematical, Experimental, and Manuscript Revision for NAACL
+
+### 1. Your role and primary objective
+
+Act simultaneously as:
+
+- A senior NAACL/ACL reviewer with expertise in multimodal NLP.
+- A researcher specializing in neuro-symbolic reasoning, description logic, formal verification, and multimodal grounding.
+- A mathematical reviewer experienced in theorem verification and SAT-based reasoning.
+- An experimental scientist experienced in paired evaluations, statistical testing, and reproducibility.
+- A senior research engineer capable of implementing and running experiments on multiple GPUs.
+- An academic editor experienced in preparing technically rigorous papers for top-tier NLP conferences.
+
+**Your task is to transform `FINAL_GROUND_V2.pdf` and its corresponding code and LaTeX into a scientifically stronger GROUND V3.**
+
+Our target is a paper competitive for a reviewer assessment of **4.5/5 or higher**, although this target is an aspiration, not a result to manufacture or guarantee.
+
+Do not merely rewrite paragraphs or make cosmetic improvements. Resolve the mathematical, methodological, experimental, reproducibility, and presentation weaknesses identified below.
+
+Maintain the strengths of V2 while introducing technically justified improvements wherever necessary.
+
+The final V3 must be:
+
+1. Mathematically consistent with its implementation.
+2. Novel enough to constitute a substantial NLP research contribution.
+3. Supported by rigorous experiments and appropriate baselines.
+4. Honest about negative and statistically inconclusive results.
+5. Reproducible and traceable to actual code and experimental outputs.
+6. Written in natural, precise, conference-quality academic English.
+7. Compliant with the applicable NAACL/ACL Rolling Review submission guidelines.
+
+Do not invent results, improve numbers artificially, or change test data to obtain favorable outcomes.
+
+### 2. Project inputs and scientific context
+
+First, locate and read completely:
+
+- `FINAL_GROUND_V2.pdf`.
+- Its associated original LaTeX sources, bibliography, tables and figures.
+- The GROUND and GROUND-ONTO source code.
+- Existing datasets, data manifests, model checkpoints and calibration artifacts.
+- Previous experiment scripts, configuration files, logs and saved predictions.
+- Evaluation and statistical-testing scripts.
+- Certificate generation and verification code.
+- Previous release/reproducibility scripts, if available.
+
+Do not assume filenames, directory paths or command names that have not been discovered.
+
+If the exact LaTeX sources or required experiment files are unavailable, identify the missing files rather than silently recreating scientific results from the PDF.
+
+The paper's current systems must remain distinct:
+
+**GROUND:** The separately trained multimodal language model with region-lens, claim-fusion and other components, evaluated primarily in the historical model experiments.
+
+**GROUND-ONTOV1:** The earlier training-free ontology compilation interface using V1 decision mechanisms and historical evidence.
+
+**GROUND-ONTOV2:** The current paper's primary method, combining structured ontology compilation, banded leaf decisions, supervaluation semantics, certificates and incremental updates.
+
+**GROUND-ONTOV3:** The revised method and paper that will be developed from V2. Change the scientific method only when the changes can be implemented, validated and justified.
+
+V2's confirmatory GROUND-ONTOV2 evaluations use plain Qwen2.5-VL evidence and OWLv2, without the trained GROUND region lens. Preserve this distinction.
+
+### 3. Non-negotiable preservation and integrity rules
+
+Before editing, establish a read-only V2 baseline and create a separate V3 working branch or directory.
+
+Preserve all valid previous experiments and their original numeric outputs.
+
+Do not:
+
+- Overwrite historical predictions or evaluation manifests.
+- Change frozen DEV/TEST assignments to improve results.
+- Tune thresholds on TEST.
+- Change an unfavorable baseline to a weaker configuration.
+- Report an exploratory experiment as pre-registered.
+- Invent human validation, external datasets, significance or citations.
+- Claim a system is exact when the code is only approximate.
+- Remove contradictory or unfavorable results without a documented reason.
+- Change paper formatting, font sizes or margins to bypass submission limits.
+- Alter existing successful results merely to make V3 look stronger.
+- Merge GROUND trained-model findings into GROUND-ONTOV3's primary claims.
+
+Every newly generated result must have a traceable command, model configuration, data manifest, random seed, log and output artifact.
+
+If any V2 result cannot be reproduced, investigate it and explain the discrepancy before changing the manuscript.
+
+A weakness is **fully resolved only when its underlying problem is fixed and the fix is supported by code, proof, experiment or an appropriately narrowed claim**. Otherwise record it as partial or unresolved.
+
+### 4. Verify the NAACL submission route first
+
+Check the official NAACL 2027 and ACL Rolling Review requirements:
+
+https://2027.naacl.org/calls/main_conference_papers/
+
+https://aclrollingreview.org/cfp
+
+At the time this revision was requested, the NAACL 2027 ARR deadline was October 12, 2026. Verify the submission's existing ARR status and eligibility before making a venue-specific submission plan.
+
+If V3 is not eligible for NAACL 2027, identify the next valid submission route without changing the scientific revision objective.
+
+Use the official ACL long-paper template, not ACM/WWW formatting.
+
+The current ARR long-paper format allows **eight pages of main content**, with separate allowances for limitations, ethics, references and appendices.
+
+Confirm all applicable rules, including anonymization, mandatory Limitations, supplementary material and page counts.
+
+Do not use formatting tricks. The eight main pages must contain the essential novelty, method, soundness argument, experimental protocol and main results.
+
+---
+
+# PHASE 0 — COMPLETE V2 AUDIT BEFORE ANY EXPERIMENT
+
+### 0.1 Inventory the project
+
+Produce a comprehensive inventory identifying:
+
+- Main code entry points.
+- The exact version of the reference compiler.
+- The existing exact/supervaluation evaluator.
+- The strong-Kleene fallback implementation.
+- The certificate-producing and checking functions.
+- Ontology versioning and evidence-cache implementation.
+- All available benchmark populations.
+- Model paths and checkpoints.
+- Saved baseline outputs.
+- Historical and confirmatory result files.
+- Relevant GPU execution scripts.
+- The LaTeX source corresponding to the PDF.
+
+Find the original command lines and frozen experiment configurations in repository scripts or logs.
+
+Do not invent a previous execution protocol if it is absent.
+
+### 0.2 Reconstruct V2's evidence registry
+
+Identify the provenance of every major paper result, with particular attention to:
+
+| Experiment | V2 reference |
+|---|---|
+| Historical ontology-conditioned results | Tables 1–4 |
+| Strong multimodal and compiler comparisons | Tables 9–14 |
+| Renaming and rule-wording sensitivity | Tables 15–17 |
+| Boolean and missing-evidence evaluations | Tables 18–19 |
+| Component replacement | Table 20 |
+| Confirmatory Retail-CLOSED | Table 21 |
+| Confirmatory Retail-OPEN | Table 22 |
+| Confirmatory Bool-V2 | Table 23 |
+| Confirmatory 32B models | Table 24 |
+| Certificates | Table 25 |
+| Versioned ontology updates | Table 26 |
+| Trained GROUND model | Tables 27–33 |
+| Calibration | Tables 34–35 |
+| End-to-end efficiency | Table 36 |
+| Historical cost analysis | Tables 37–38 |
+
+Tables 39–44 contain additional compiler stress, evidence-noise, and missing-coverage experiments.
+
+Classify each result as:
+
+- Verified from saved outputs.
+- Reproduced from existing code.
+- Awaiting reproduction.
+- Historically exploratory.
+- Confirmatory under the original frozen protocol.
+- Post-review or newly exploratory.
+- Affected by a code or protocol discrepancy.
+
+Record the original numbers before making improvements.
+
+### 0.3 Create the V3 resolution registry
+
+Create `V3_WEAKNESS_RESOLUTION.md`.
+
+For every weakness in this prompt, record:
+
+1. Exact underlying problem.
+2. Affected manuscript sections.
+3. Affected code and data.
+4. Required correction.
+5. Required theorem, test or experiment.
+6. Actual evidence supporting the correction.
+7. Final status: resolved, partial, unresolved or not applicable.
+8. Remaining risks.
+
+Do not prematurely mark everything as resolved.
+
+---
+
+# PHASE 1 — FIX THE CENTRAL MATHEMATICAL CORRECTNESS PROBLEM
+
+## W1. Exact supervaluation must actually be exact
+
+**Priority: Critical. Fix this before other scientific changes.**
+
+V2 defines exact three-valued semantics but uses strong-Kleene fallback for non-unate formulas with more than 16 undetermined leaves.
+
+This is incompatible with an unconditional exact-supervaluation guarantee.
+
+For example:
+
+\[
+\phi=\bigwedge_{i=1}^{17}
+(\operatorname{has}(c_i)\vee\neg\operatorname{has}(c_i)).
+\]
+
+When all 17 variables are undetermined, exact supervaluation gives TRUE, while strong-Kleene evaluation gives UNKNOWN.
+
+### 1.1 Implement an exact solver-based evaluator
+
+Investigate the current evaluator and introduce a mathematically correct exact procedure.
+
+A preferred candidate is an SAT-based supervaluation evaluator.
+
+For formula \(f\) with recorded leaf assignments \(\delta\):
+
+- Return YES if no completion consistent with \(\delta\) satisfies \(\neg f\).
+- Return NO if no completion consistent with \(\delta\) satisfies \(f\).
+- Return UNKNOWN when both true and false completions exist.
+
+Use a reliable SAT implementation such as PySAT or Z3 if dependency and license requirements permit.
+
+Use Tseitin encoding or another correct transformation to support larger Boolean expressions.
+
+Maintain consistent identity for repeated variables, nested scene references and missing external operands.
+
+The logical result must respect the full supported ontology semantics. Never treat two occurrences of the same variable as independent.
+
+Retain fast strong-Kleene evaluation when it already produces a determinate result, and the unate shortcut where its exactness is established.
+
+Use the exact solver for unresolved cases where strong Kleene is insufficient.
+
+Do not silently convert solver timeouts or implementation failures into semantic UNKNOWN. Represent operational failures explicitly and report their frequency.
+
+### 1.2 Expand formal correctness tests
+
+At minimum, test:
+
+- The 17-variable tautology above.
+- Contradictions involving repeated variables.
+- Non-unate formulas with more than 16 undetermined leaves.
+- Nested conjunction, disjunction and negation.
+- Double negation.
+- Shared variables across nested scene definitions.
+- Missing external operands.
+- Partial definitions.
+- Cyclic and unsupported definitions.
+- Ontology edits that introduce new dependencies.
+- Simultaneous known, false and unknown leaf assignments.
+
+For small formulas, compare every result against independent exhaustive enumeration.
+
+For larger formulas, compare against a separately constructed reference solver or equivalent independent oracle.
+
+Use deterministic randomized property-based tests with saved seeds and failing examples.
+
+All relevant cases must pass before the change is accepted.
+
+### 1.3 Repair the mathematical propositions
+
+Re-evaluate all eleven V2 propositions, specifically those describing:
+
+- Exact compilation.
+- Conditional conformance.
+- Renaming invariance.
+- Monotonicity under evidence refinement.
+- Sequential evaluation.
+- UNKNOWN semantics.
+- Strong-Kleene soundness and completeness.
+- Incremental compilation.
+- Certificate soundness.
+
+For each proposition:
+
+1. Confirm assumptions are explicit.
+2. Confirm the statement is mathematically true.
+3. Ensure the implementation satisfies it.
+4. Provide an appropriately rigorous proof.
+5. Add a property-based or independent reference test where feasible.
+6. Check that no statement extends beyond the supported language.
+
+The goal is not to increase the number of propositions. Remove redundant propositions if necessary and retain those establishing the core scientific contribution.
+
+Update the complexity analysis honestly. SAT reasoning can have exponential worst-case complexity even if the observed formulas are small.
+
+### 1.4 Validate historical compatibility
+
+After implementing exact semantics:
+
+- Rerun all logic-related regression tests.
+- Re-evaluate saved Bool-V2 and o1-Bool formulas.
+- Compare the corrected evaluator against the original V2 outputs.
+- Report every changed answer and its cause.
+- Verify that original claims remain valid or update them transparently.
+
+The V2 paper states that the bounded fallback did not occur on the relevant historical and confirmatory Boolean TEST questions. Verify that statement rather than assuming it.
+
+### Required Phase 1 gate
+
+Do not continue treating exactness as an unconditional guarantee until the implementation, proof statements and independent tests agree.
+
+---
+
+# PHASE 2 — MAKE CERTIFICATION TECHNICALLY RIGOROUS
+
+## W8. Strengthen the semantics and implementation of answer certificates
+
+V2 reports 7,110 accepted certificates, but certificate verification is conditional on the recorded evidence and the verifier shares an evaluator with the producer.
+
+### 2.1 Strengthen the producer–verifier separation
+
+Inspect whether the verifier can independently:
+
+- Parse or reconstruct the raw ontology.
+- Derive the relevant logical formula without trusting the compiler.
+- Validate the ontology version.
+- Validate recorded scores, sources and threshold assignments.
+- Check YES/NO logical entailment.
+- Check UNKNOWN through two valid disagreeing completions.
+- Reject altered evidence and ontology definitions.
+
+Where feasible, use an independent backend to cross-check certificate claims, rather than relying exclusively on the same evaluator implementation.
+
+### 2.2 Improve witness correctness and minimization
+
+For YES and NO certificates, verify that the witness remains sufficient for every completion of omitted decisions.
+
+If using greedy minimization, call the result *locally minimal*, not globally minimum, unless global optimality is proved.
+
+For UNKNOWN certificates, verify that two assignments actually produce opposite truth values while satisfying every known leaf decision.
+
+Do not generate a false UNKNOWN certificate when the solver has simply reached a resource limit.
+
+### 2.3 Expand testing
+
+Perform positive and negative certificate tests:
+
+- Valid YES witness.
+- Valid NO witness.
+- Valid UNKNOWN pair.
+- Tampered leaf decisions.
+- Tampered probabilities.
+- Tampered thresholds.
+- Changed ontology versions.
+- Changed formulas or compiled leaf sets.
+- Missing or malformed evidence.
+- Larger non-unate formulas.
+- Repeated variables.
+- Edited ontologies with cached evidence.
+
+Measure certificate generation time, verification time, witness size and memory consumption.
+
+### 2.4 Correct the manuscript's guarantee
+
+Consistently explain that certification proves:
+
+**Logical conformance to a specified ontology version and recorded leaf decisions.**
+
+It does not prove that the image was perceived correctly.
+
+If visual evidence is wrong, an answer can be logically certified and factually wrong.
+
+Make this distinction explicit in the abstract, methodology, experiments, discussion and limitations.
+
+---
+
+# PHASE 3 — STRENGTHEN THE CENTRAL NOVELTY
+
+## W2. Establish a contribution beyond assembling existing mechanisms
+
+The V2 method uses several established techniques, including set-based compilation, supervaluation, selective prediction, incremental recompilation and proof-like certificates.
+
+Do not falsely describe these components as newly invented.
+
+Instead, identify the exact capability enabled by their integration in an ontology-conditioned multimodal system.
+
+### 3.1 Reconstruct the novelty argument
+
+Develop a concise scientific statement describing:
+
+- Why ontology-conditioned truth differs from world-conditioned truth.
+- Why visual uncertainty and logical incompleteness must be distinguished.
+- Why direct multimodal answering and LLM compilation can violate ontology semantics.
+- What deterministic compilation guarantees.
+- Why certificate-producing answers provide an auditable interface.
+- Why ontology-independent evidence can remain reusable across versions.
+- What prior approaches already solve and what remains different here.
+
+Define the primary contribution around a **verifiable contract between user-specified semantics and uncertain multimodal evidence**, provided that the implementation supports this claim.
+
+### 3.2 Investigate one focused algorithmic advance
+
+If the current system remains primarily an integration of established mechanisms, evaluate whether V3 can add a genuine algorithmic contribution.
+
+One promising candidate is **proof-guided visual evidence acquisition**.
+
+Instead of querying leaves only in DEV-prevalence order:
+
+1. Evaluate the current formula under partial evidence.
+2. Determine whether its answer is already logically fixed.
+3. When UNKNOWN, identify two disagreeing completions.
+4. Choose an observable leaf that distinguishes the completions.
+5. Acquire that leaf's evidence.
+6. Update the exact decision state.
+7. Repeat until the answer becomes determinate or the evidence budget is exhausted.
+
+Investigate whether this can reduce evidence queries compared with prevalence ordering while preserving semantic correctness.
+
+Compare it with:
+
+- Exhaustive leaf evaluation.
+- Existing DEV-prevalence ordering.
+- Random ordering.
+- A simple confidence- or cost-aware ordering.
+
+If a theorem can be established, prove that early termination preserves the exact answer.
+
+Evaluate query counts, wall time, final answer agreement and unresolved-answer coverage.
+
+**This is a research hypothesis, not an assumed improvement.**
+
+Do not add this mechanism to the main contribution unless it produces independently verified benefits or a substantively useful new guarantee.
+
+If the attempt is unsuccessful, preserve the negative result and keep the main method focused.
+
+Do not add several unrelated components merely to increase apparent complexity.
+
+### 3.3 Strengthen related work
+
+Compare GROUND-ONTOV3 against the closest relevant research traditions:
+
+- Neuro-symbolic visual question answering.
+- Visual program execution.
+- Language-to-logic and LLM-based compilation.
+- Ontology-guided multimodal inference.
+- Three-valued reasoning under incomplete knowledge.
+- Proof-producing and independently verified reasoning.
+- Incremental ontology reasoning.
+- Selective prediction and uncertainty-aware answering.
+
+Where appropriate, consider a simple off-the-shelf symbolic reasoner plus identical visual evidence as a control. Such a comparison is important because a deterministic compiler can be straightforward when the input is already a formal ontology.
+
+Make the new scientific contribution distinguishable from that control.
+
+Use only verified references and accurately describe what each cited method implements.
+
+Do not claim superiority over a published system when only a simplified adaptation has been evaluated.
+
+### Required Phase 3 gate
+
+Produce a short novelty statement explaining exactly what is new in V3 and which experimental or formal result supports each claim.
+
+If a strong theoretical novelty claim cannot be established, frame the work as a rigorous systems, evaluation or methodology contribution rather than inventing a theorem.
+
+---
+
+# PHASE 4 — REPAIR STRONG-BASELINE COMPARISONS
+
+## W3 and W6. Isolate compilation quality from final answer accuracy
+
+V2's strongest confirmatory results are:
+
+| Method | Bool-V2 | Retail-CLOSED |
+|---|---:|---:|
+| GROUND-ONTOV2 | 92.63% | 93.55% |
+| B2-32B-CoT compiler | 91.78% | 93.55% |
+| B2-32B compiler without CoT | 82.96% | 94.93% |
+| B1-c in-context | 78.79% | 91.58% |
+
+The difference against B2-32B-CoT on Bool-V2 is not statistically significant after the reported correction.
+
+V3 must not hide this result.
+
+### 4.1 Preserve original comparisons
+
+Keep the original per-method DEV-selected configurations as a legitimate comparison of independently tuned systems.
+
+Do not replace them with a controlled comparison and imply that the new comparison was the only experiment.
+
+### 4.2 Add matched-operating-point comparisons
+
+For the principal compiler comparisons, construct an additional controlled setting with:
+
+- Identical visual evidence.
+- Identical calibrated probabilities.
+- Identical threshold or uncertainty band.
+- Identical UNKNOWN resolution policy.
+- Identical exact logical evaluator.
+- Identical TEST questions.
+- Only the compiler output changed.
+
+Compare:
+
+1. GROUND-ONTOV3 reference compiler.
+2. B2-7B.
+3. B2-32B.
+4. B2-32B-CoT.
+
+Report both the controlled comparison and the independently DEV-selected comparison.
+
+This separates compilation effects from threshold-selection effects.
+
+### 4.3 Recover missing configuration evidence
+
+V2 indicates that the selected band for a relevant 32B Retail condition was not recorded.
+
+Search run logs, configuration snapshots, saved outputs and scripts for the actual settings.
+
+If the exact band is recoverable, record it with provenance.
+
+If it cannot be recovered, rerun the necessary DEV selection using the originally specified grid and freeze the resulting configuration before TEST evaluation.
+
+Do not retroactively guess the original band.
+
+Any new run must be identified as a V3 reproduction or extension.
+
+### 4.4 Report compiler correctness separately
+
+Measure:
+
+- Exact formula or member-set correctness.
+- Unsupported-definition handling.
+- Missing-operand recognition.
+- Silent invalid-output rate.
+- Incorrect additions and omissions.
+- Final answer accuracy.
+- Paired errors attributable to compilation.
+- Compute and memory cost.
+- Behavior after ontology edits.
+
+Retain the original finding that the reference compiler produced correct formulas for 40/40 Bool-V2 TEST concepts, compared with 32/40 for B2-32B-CoT.
+
+But do not confuse formula correctness with significantly higher answer accuracy.
+
+### 4.5 Strengthen the 32B baselines fairly
+
+Reuse correctly completed outputs whenever possible.
+
+For any incomplete or newly required run, use the same backbone, quantization, prompt and generation-budget protocol recorded in the project.
+
+The V2 evaluation includes Qwen2.5-VL-32B in 4-bit NF4, complete direct-CoT outputs, and stronger text-only 32B compilers.
+
+Do not revert to the originally truncated 320-token outputs.
+
+Use the previously documented complete-output budgets or justified extensions. Record any budget changes and apply fair conditions.
+
+### Required Phase 4 gate
+
+Every compiler comparison must make clear whether it measures:
+
+- Compiler correctness.
+- Final answer accuracy.
+- An independently selected pipeline.
+- A controlled component replacement.
+
+Never conflate these.
+
+---
+
+# PHASE 5 — RE-EVALUATE OPEN ONTOLOGIES AND UNKNOWN
+
+## W4. Distinguish semantic guarantees from trivial output conversion
+
+V2 shows that GROUND-ONTOV2 obtains 0% unjustified-NO rate under Retail-OPEN.
+
+However, a baseline that changes every NO into UNKNOWN also achieves 0%.
+
+Its reported open-reading accuracies are:
+
+- GROUND-ONTOV2 open mode: 89.9%.
+- B1-c with NO interpreted as UNKNOWN: 91.6%.
+- B2-32B-CoT with NO interpreted as UNKNOWN: 93.5%.
+
+Keep these findings.
+
+### 5.1 Add appropriate controls
+
+Compare semantic UNKNOWN against:
+
+- Always abstaining from NO.
+- Converting forced-binary NO into UNKNOWN.
+- Confidence-based abstention.
+- Coverage-matched selective prediction.
+- The existing V2 three-valued rule.
+- The corrected exact evaluator.
+
+Use identical question populations.
+
+Measure:
+
+- YES precision and recall.
+- Justified NO frequency.
+- Unjustified NO frequency.
+- UNKNOWN frequency.
+- Overall accuracy under the defined evaluation semantics.
+- Risk–coverage behavior.
+- Logical correctness conditional on observed leaf decisions.
+
+### 5.2 Design a more discriminative partial-ontology evaluation
+
+The original Retail-OPEN construction makes every negative answer logically unjustified.
+
+Add an independently prepared evaluation containing a meaningful mixture of:
+
+- Fully specified definitions.
+- Partially specified definitions.
+- Known positive witnesses.
+- Known negative evidence.
+- Unknown external operands.
+- Cases with enough evidence to justify YES.
+- Cases with enough evidence to justify NO.
+- Cases genuinely requiring UNKNOWN.
+
+Gold semantics must be defined before model evaluation and independently checked.
+
+This new benchmark should establish whether V3 distinguishes the three states correctly, rather than merely avoiding NO.
+
+Report logical soundness and informativeness separately.
+
+Do not tune the output policy on the new TEST split.
+
+---
+
+# PHASE 6 — IMPROVE EXTERNAL VALIDITY
+
+## W5. Test more realistic and independently developed ontologies
+
+V2's independent Retail taxonomy is a strength, but it contains only 25 tested categories and its official historical versions do not change the relevant COCO-mapped subtrees.
+
+Its version experiments therefore use controlled synthetic edits.
+
+### 6.1 Evaluate additional ontology sources
+
+Investigate suitable public or legitimately available domain ontologies.
+
+Prioritize ontologies that are:
+
+- Developed independently of this project.
+- Structured and versioned.
+- Legally usable for research.
+- Mappable to objectively evaluable visual evidence.
+- Rich enough to include meaningful hierarchy changes and partial coverage.
+- Relevant to practical ontology-conditioned reasoning.
+
+Possible domains to investigate include product inventories, scene annotations, industrial inventories and visual asset taxonomies.
+
+Choose domains based on actual data availability and annotation quality, not anticipated model accuracy.
+
+### 6.2 Test real ontology changes
+
+If real historical versions with relevant changes exist:
+
+- Recover official version snapshots.
+- Compute actual changed axioms and dependency closures.
+- Identify changes that affect observable categories.
+- Evaluate compilation, answer changes and evidence reuse across versions.
+- Measure stale-certificate detection and recompilation cost.
+
+Keep synthetic edit streams as controlled stress tests, but distinguish them from real changes.
+
+### 6.3 Evaluate language-to-ontology dependency
+
+The current method assumes a formal ontology.
+
+If natural-language policies are evaluated, introduce the conversion to the formal fragment as an explicitly separate component.
+
+Measure translation accuracy, validation failures, and downstream effects.
+
+Do not imply that the current compiler understands unrestricted natural-language policies unless that functionality is implemented and tested.
+
+### 6.4 Human evaluation rule
+
+If genuine independently authored user ontologies or human annotation can be obtained, specify the data-collection procedure, consent requirements where applicable, annotation instructions, agreement measurement and adjudication.
+
+If human evaluation is unavailable, do not fabricate participants or annotations.
+
+Instead, conduct the strongest feasible independently sourced and automatically verifiable evaluation, and retain the missing user-study limitation.
+
+### Required Phase 6 gate
+
+Every claim about practical deployment or generalization must identify the evaluated domain, supported language and evidence coverage.
+
+No claim of universal ontology handling is permitted.
+
+---
+
+# PHASE 7 — ADD COMPLETE COMPUTATIONAL EVALUATION
+
+## W7. Measure the actual primary pipeline
+
+V2's end-to-end workload experiments show that single-ontology in-context answering can be substantially cheaper.
+
+For example, with one question:
+
+- GROUND-ONTO sequential leaves: approximately 0.881 seconds.
+- B1-c: approximately 0.250 seconds.
+
+With five ontologies and ten questions each:
+
+- GROUND-ONTO MLLM-only evidence: approximately 1.678 seconds.
+- B1-c: approximately 1.779 seconds.
+
+These comparisons do not include a directly measured OWLv2 pass within every primary-pipeline timing.
+
+### 7.1 Required full-pipeline measurements
+
+Measure:
+
+1. In-context B1-c.
+2. GROUND-ONTOV3 with MLLM-only evidence.
+3. GROUND-ONTOV3 with the full primary two-source evidence pipeline.
+4. Strong B2-32B-CoT compilation with matched evidence.
+5. Direct multimodal CoT where relevant.
+
+Include:
+
+- Image reading and preprocessing.
+- Image prefill.
+- Visual evidence acquisition.
+- Detector execution.
+- Calibration and leaf decisions.
+- Ontology compilation.
+- Exact reasoning.
+- Certificate generation.
+- Certificate verification.
+- Cache lookups.
+- All required model-generation calls.
+
+Report model-loading time separately and provide both relevant cold-start and steady-state perspectives.
+
+### 7.2 Required workloads
+
+Evaluate at least:
+
+- One image, one question.
+- One image, ten questions.
+- Several ontologies over the same images.
+- Several ontology versions.
+- Cold cache.
+- Warm cache.
+- Partially populated cache.
+- One newly introduced visual leaf.
+- Large non-unate Boolean formulas requiring SAT.
+- Certificate-heavy workloads.
+
+Use measured time, not only a sum of independently measured per-operation costs.
+
+For latency measurements, avoid unrelated GPU contention and synchronize execution correctly.
+
+Report median latency, appropriate tail statistics, GPU memory, number of model calls and evidence queries.
+
+### 7.3 Evaluate practical break-even points
+
+Measure when ontology-conditioned evidence reuse becomes beneficial compared with repeated in-context answering.
+
+The break-even point should be supported by the actual complete pipeline, including the detector when used.
+
+If the full method is slower than a baseline in some settings, report those settings clearly.
+
+Do not claim generalized efficiency improvements from the warm-cache case alone.
+
+---
+
+# PHASE 8 — PRESERVE THE FROZEN EVALUATION PROTOCOL
+
+## 8.1 Models and evidence
+
+Recover exact versions from the repository. The V2 manuscript describes the following principal components:
+
+- Qwen2.5-VL-7B as the main multimodal backbone.
+- Qwen2.5-VL-32B as a stronger multimodal baseline.
+- Qwen2.5-32B-Instruct as a text-only compiler baseline.
+- OWLv2 as the second visual evidence source.
+- The existing pooled/per-leaf calibration approach.
+- A4-plain evidence for V2 confirmatory results.
+- Greedy generation for the relevant language-model baselines.
+
+Preserve the original model revisions and prompt templates, not merely the family names.
+
+### 8.2 Historical evaluation
+
+Preserve the V2 historical distinction:
+
+- Historical OntoControl evaluations use 450 COCO-train2014 images, originally split into 150 DEV and 300 TEST.
+- Historical TEST splits had been examined during V1 development.
+- Historical results are not a new confirmatory evaluation.
+
+### 8.3 Existing confirmatory evaluation
+
+Preserve the originally described fresh-image protocol:
+
+- Exclude known overlapping image populations.
+- Keep the frozen image-hash assignments.
+- Maintain the reported 199 DEV and 396 TEST images after the exclusion procedure.
+- Retail-CLOSED contains 1,224 questions over 25 taxonomy concepts and 275 TEST images.
+- Bool-V2 contains 2,688 questions over 40 TEST concepts and 391 TEST images.
+- Bool-V2 TEST uses five templates not used on DEV.
+
+The existing confirmatory dataset has now been inspected in V2. Additional V3 experiments on it are **post-review analyses**, not newly blinded confirmatory results.
+
+If a truly new confirmation is required, construct another independent evaluation, freeze its protocol and model-selection decisions before examining TEST outputs, and record the lock timestamp.
+
+### 8.4 Statistical testing
+
+Preserve and appropriately extend:
+
+- Paired comparisons.
+- Image-level clustered analyses.
+- Image-by-category clustered analyses where appropriate.
+- 10,000-resample bootstrap procedures.
+- Exact paired tests where their assumptions apply.
+- Holm correction for pre-specified multiple-comparison families.
+- Explicit confidence intervals.
+- Separate reporting of statistical significance and practical effect size.
+
+Do not treat individual questions sharing the same image or category as fully independent observations.
+
+Keep previously specified equivalence margins when reproducing an original equivalence test. Any new equivalence margin must be justified and fixed before inspecting the relevant new results.
+
+Do not choose whichever significance calculation makes a result look favorable.
+
+---
+
+# PHASE 9 — USE GPUs 6, 7, 8 AND 9
+
+## 9.1 Hardware constraints
+
+You have access to physical GPUs:
+
+**6, 7, 8, 9**
+
+Use only these GPUs for the V3 experiments, unless explicit authorization is obtained to use others.
+
+Before running anything, inspect:
+
+- `nvidia-smi`
+- Actual physical GPU indices.
+- GPU type and available VRAM.
+- Current utilization and other running processes.
+- CUDA and PyTorch versions.
+- Relevant Python environments.
+- Existing checkpoint locations.
+- Existing GPU scripts and job-launch conventions.
+
+Do not kill unrelated jobs.
+
+Note that `CUDA_VISIBLE_DEVICES` remaps visible device indices inside a process. Confirm this mapping before running multi-GPU or parallel jobs.
+
+## 9.2 Initial scheduling proposal
+
+Adapt the following allocation to measured VRAM and the project's actual scripts.
+
+| Physical GPU | Primary experiment group |
+|---|---|
+| GPU 6 | Qwen2.5-VL-7B evidence acquisition, calibration and primary pipeline |
+| GPU 7 | Text-only 32B compilation baselines and controlled compiler comparisons |
+| GPU 8 | Qwen2.5-VL-32B in-context and direct-CoT comparisons |
+| GPU 9 | Additional robustness baselines, detector runs and independent evaluation workloads |
+
+CPU-based formal verification, SAT testing and statistical analysis should use CPU resources when appropriate.
+
+Run latency comparisons under exclusive or otherwise properly controlled GPU conditions.
+
+Do not run multiple memory-intensive models simultaneously on a device if that compromises correctness or reproducibility.
+
+### 9.3 Preserve the existing execution protocol
+
+Locate the previous experiment runner and retain its verified conventions for:
+
+- Model loading.
+- Quantization.
+- Random seeds.
+- Data loading.
+- Prompt construction.
+- Output parsing.
+- Logging.
+- Process naming where applicable.
+- Checkpointing.
+- Resumable execution.
+- GPU synchronization.
+- Error handling.
+- Result aggregation.
+
+Do not replace working pipelines unnecessarily.
+
+If commands are missing, reconstruct them from code and manifests and clearly label them as newly derived commands.
+
+### 9.4 Efficient experiment execution
+
+Before launching a new run:
+
+1. Check whether an existing valid output already answers the scientific question.
+2. Verify that the saved output corresponds to the correct model and benchmark configuration.
+3. Run a small smoke test.
+4. Estimate time and resource requirements.
+5. Launch the full experiment only after the smoke test passes.
+6. Write logs and intermediate outputs to the V3 workspace.
+7. Make long runs resumable.
+8. Validate completeness and parse success after execution.
+9. Compute final metrics from saved per-example predictions.
+10. Record any failures, retries or deviations.
+
+Parallelize independent experiments only when the outputs remain scientifically comparable.
+
+Use a GPU execution manifest containing experiment ID, GPU, command, model, dataset, seed, start/end time, exit status and output path.
+
+### 9.5 Run experiments in scientific-priority order
+
+Prioritize:
+
+1. Formal-correctness and certificate tests.
+2. Frozen-output reproduction checks.
+3. Controlled compiler comparisons.
+4. New partial-ontology evaluation.
+5. Independent ontology and version-change tests.
+6. Any validated new algorithmic component.
+7. Complete end-to-end efficiency measurements.
+8. Additional backbone robustness.
+9. Trained GROUND diagnostics only if necessary to support the final paper.
+
+Do not spend GPU time rerunning already verified baselines without a scientific reason.
+
+---
+
+# PHASE 10 — PERFORM DEEP FAILURE AND ABLATION ANALYSIS
+
+For the primary V3 results, distinguish:
+
+**Ontology interpretation errors:** The compiler or language model produces an incorrect meaning for the supplied ontology.
+
+**Evidence errors:** The visual evidence incorrectly recognizes or misses a relevant class.
+
+**Decision-policy errors:** The selected band or UNKNOWN policy produces an unfavorable operating point.
+
+**Coverage failures:** Required evidence is unavailable.
+
+**Verification failures:** The produced certificate cannot be validated.
+
+**Unsupported inputs:** The ontology falls outside the declared fragment.
+
+**Operational failures:** Solver timeout, GPU out-of-memory, model truncation or runtime error.
+
+Report these categories separately.
+
+Perform ablations that isolate:
+
+- Deterministic compilation.
+- Exact supervaluation versus strong Kleene.
+- Banded versus crisp leaf decisions.
+- Visual evidence sources.
+- Certificates.
+- Incremental recompilation and caching.
+- Any newly introduced proof-guided query ordering.
+
+For an ablation to support a causal statement, hold all unrelated components fixed.
+
+Do not claim a component contributes to accuracy when removing it does not materially change the result.
+
+Preserve the important negative finding from V2 that the trained GROUND model's ontology-specific components do not consistently explain gains on standard hallucination or reasoning benchmarks.
+
+---
+
+# PHASE 11 — REWRITE THE COMPLETE MANUSCRIPT FOR NAACL
+
+## 11.1 Main-paper structure
+
+The existing 45-page V2 must be reorganized substantially.
+
+Prepare a self-contained NAACL long paper with the essential material inside the permitted eight-page main content.
+
+A suggested structure is:
+
+1. Abstract.
+2. Introduction and contributions.
+3. Related work and research gap.
+4. Problem formulation and supported semantics.
+5. GROUND-ONTOV3 methodology.
+6. Theoretical guarantees and verification.
+7. Experimental setup.
+8. Main results and analysis.
+9. Discussion.
+10. Conclusion.
+11. Limitations.
+12. Ethical considerations, if appropriate.
+13. References.
+14. Appendix.
+
+You may combine sections to fit the conference format.
+
+The exact structure should maximize scientific clarity rather than preserve V2's 21-section structure.
+
+## 11.2 Abstract
+
+Rewrite the abstract using a logical progression:
+
+**Problem → Existing methodological gap → Core method → Main technical contribution → Independently supported results → Implications.**
+
+Avoid overloading the abstract with many numerical comparisons.
+
+Use only a few decisive findings.
+
+State clearly:
+
+- What ontology-conditioned visual answering means.
+- What GROUND-ONTOV3 actually guarantees.
+- Why it differs from existing in-context and generated-program approaches.
+- What the strongest evidence supports.
+- What is not guaranteed about visual perception.
+
+Do not suggest the system improves all multimodal tasks.
+
+## 11.3 Introduction
+
+Make the introduction compelling and precise.
+
+Explain the distinction between a category's conventional meaning and a user's formal definition.
+
+Motivate real changes, incomplete ontology information and misleading names.
+
+Present one clear research gap.
+
+Explain why deterministic ontology interpretation and uncertain visual evidence must interact.
+
+Avoid repeating the abstract or filling the introduction with extensive result numbers.
+
+The contribution statements must emphasize actual scientific advances, not merely implementation components or performance percentages.
+
+## 11.4 Related work
+
+Develop a concise, critical comparison with the strongest related work.
+
+Identify similarities honestly.
+
+Avoid unsupported claims that no prior system can perform a particular operation without checking the literature.
+
+Make the contribution distinct from:
+
+- Existing description-logic reasoners.
+- Strong-Kleene and supervaluation semantics.
+- LLM-generated visual programs.
+- Ontology-conditioned in-context answering.
+- CHiLS-style hierarchical recognition.
+- Standard evidence caching.
+- Selective abstention.
+
+Ensure every citation is real and relevant.
+
+## 11.5 Methodology
+
+Use one clear architecture diagram.
+
+Prefer compact professional vector artwork with readable labels.
+
+Keep separate pathways for:
+
+- Visual evidence acquisition.
+- Ontology compilation.
+- Three-valued leaf decisions.
+- Exact logical evaluation.
+- Certificate generation/verification.
+- Ontology edits and cached evidence reuse.
+
+The arrows must accurately represent information flow.
+
+Introduce notation before using it.
+
+Keep only equations necessary to understand the method and guarantees.
+
+Ensure the diagram, pseudocode, equations and implementation describe the same system.
+
+## 11.6 Formal properties
+
+Include the key definitions and strongest original guarantees in the main paper.
+
+Move extended proofs and routine lemmas to the appendix when appropriate.
+
+Do not hide a necessary assumption or the exactness mechanism in supplementary material.
+
+Explicitly distinguish unconditional mathematical properties from guarantees requiring correct visual evidence.
+
+All theorem statements must match the implemented V3 method.
+
+## 11.7 Experimental setup
+
+Clearly identify:
+
+- Historical versus confirmatory data.
+- Previously inspected versus newly held-out TEST populations.
+- Independent ontology sources.
+- Image and category sampling units.
+- Model configurations.
+- Threshold selection.
+- Strong baseline conditions.
+- Statistical tests.
+- Quantization and generation budgets.
+
+Keep the evaluation description concise but reproducible.
+
+Place full prompts and detailed configurations in the appendix.
+
+## 11.8 Results and discussion
+
+Organize the results around research questions rather than table numbers.
+
+Prioritize:
+
+1. Semantic/compiler correctness.
+2. Generalization to independently developed ontologies.
+3. Strong compiler and multimodal comparisons.
+4. Partial evidence and UNKNOWN.
+5. Certificates and ontology updates.
+6. Practical computational costs.
+
+Integrate negative results where relevant.
+
+Every important claim should point directly to its supporting table or figure.
+
+Avoid repeating the same numerical result across abstract, introduction, results, discussion and conclusion.
+
+## 11.9 Limitations
+
+Retain meaningful limitations, including:
+
+- Restricted ontology language.
+- Dependence on visual evidence quality.
+- No guarantee of perceptual correctness.
+- Domain and vocabulary coverage.
+- Synthetic ontology edits where real edits are unavailable.
+- Baseline and quantization constraints.
+- Incomplete validation of naturally user-written ontologies, if applicable.
+- Computational costs.
+- Any unresolved reproducibility concern.
+
+Do not claim to have resolved a limitation through an experiment that was not actually performed.
+
+## 11.10 Conclusion
+
+Write one concise academic paragraph.
+
+State the defensible advance and its implications.
+
+Do not introduce new results or repeat every experiment.
+
+---
+
+# PHASE 12 — IMPROVE ACADEMIC WRITING QUALITY
+
+Perform a complete language and consistency pass.
+
+Requirements:
+
+- Natural academic English.
+- Technically precise sentences.
+- Logical connectors between paragraphs.
+- No repetitive claims.
+- No exaggerated novelty.
+- No sales-like descriptions.
+- No exaggerated reviewer-response language.
+- No unexplained changes in terminology.
+- No unnecessary hyphenation between sentences.
+- No excessive bullet lists in the actual manuscript.
+- Consistent mathematical notation.
+- Consistent names for GROUND, GROUND-ONTOV1, GROUND-ONTOV2 and GROUND-ONTOV3.
+- Correct sequential numbering of figures, tables, equations and appendices.
+- No unresolved LaTeX references.
+- No unsupported citations.
+
+Avoid prose such as "to address reviewer concern W3" or "the reviewer requested".
+
+Write the research as a coherent independent scientific investigation.
+
+Use direct explanatory language such as "Table 2 shows..." or "As shown in Figure 3..." where appropriate.
+
+Do not remove scientifically important context simply to reduce length.
+
+Shorten repeated explanations, move supporting detail to appropriate supplementary material, and retain the essential reasoning in the main paper.
+
+---
+
+# PHASE 13 — QUALITY CONTROL AND REPRODUCIBILITY
+
+Before finalizing V3, execute the following checks.
+
+### 13.1 Scientific consistency
+
+Verify that every reported number matches its saved experiment result.
+
+Check all percentage-point differences, confidence intervals, statistical tests and baseline names.
+
+Verify that no historical analysis has been presented as a fresh confirmation.
+
+Confirm that every methodological change is described consistently in the code and paper.
+
+### 13.2 Formal consistency
+
+Rerun the complete theorem/property-test suite.
+
+Compare the exact evaluator with independent reference behavior.
+
+Confirm that every accepted certificate is valid.
+
+Check corner cases and unsupported input handling.
+
+### 13.3 Reproducibility
+
+Create or update:
+
+- Environment specifications.
+- Model revision manifests.
+- Data manifests and checksums.
+- Evaluation scripts.
+- Example commands.
+- Statistical analysis scripts.
+- Certificate validation tests.
+- Saved experiment registry.
+- Resource requirements.
+
+If an anonymous public artifact is required, prepare the release and verify that it is actually accessible before claiming availability.
+
+Do not invent an anonymous GitHub URL.
+
+### 13.4 LaTeX and submission checks
+
+Compile the final manuscript.
+
+Run the available official formatting checks.
+
+Confirm:
+
+- Appropriate ACL review mode.
+- Main-content page limit.
+- Correct placement of references and appendices.
+- No unauthorized style modifications.
+- Readable mathematical expressions.
+- Legible figures and tables.
+- Correct citation formatting.
+- Complete references.
+- No identity disclosures.
+- Required Limitations section.
+- No leftover debugging comments, placeholder citations or draft-only text.
+
+Inspect the compiled PDF visually, not merely its LaTeX source.
+
+---
+
+# PHASE 14 — REQUIRED DELIVERABLES
+
+Produce the following outputs, adapting filenames to the existing repository structure if needed.
+
+**Scientific and experimental artifacts**
+
+1. `V3_TECHNICAL_AUDIT.md` — Full V2 audit and discovered inconsistencies.
+2. `V3_WEAKNESS_RESOLUTION.md` — Evidence-based resolution status for W1–W9 and newly found issues.
+3. `V3_EXPERIMENT_PLAN.md` — Experiments, hypotheses, datasets, controls and acceptance criteria.
+4. `V3_EXECUTION_RUNBOOK.md` — Verified commands, GPU allocation, seeds and resumable execution instructions.
+5. `V3_RESULTS_REGISTRY.csv` — Original and new results with source paths.
+6. `V3_FORMAL_VERIFICATION.md` — Statements, assumptions, proofs, independent tests and outcomes.
+7. `V3_STATISTICAL_REPORT.md` — Effect sizes, confidence intervals, corrected tests and inconclusive findings.
+8. `V3_CHANGELOG.md` — Every significant change from V2.
+9. `V3_REPRODUCIBILITY_CHECKLIST.md` — Artifact and experiment verification.
+
+**Manuscript artifacts**
+
+10. Complete V3 LaTeX source.
+11. Compiled `FINAL_GROUND_V3.pdf`.
+12. Revised main architecture figure, if the methodology changes.
+13. Correctly formatted bibliography.
+14. Necessary appendix tables, full formal proofs, prompts and configuration details.
+15. `V3_SUBMISSION_COMPLIANCE.md` — Page limits, anonymity and venue eligibility checks.
+
+**Independent final evaluation**
+
+16. `V3_INDEPENDENT_REVIEW.md` — A critical simulated NAACL review written from a first-time-reviewer perspective, containing strengths, weaknesses, technical correctness, novelty, experimental rigor, clarity, reproducibility and a justified overall recommendation.
+
+The review must not automatically award 4.5/5 merely because 4.5 is the target.
+
+---
+
+# PHASE 15 — FINAL ACCEPTANCE GATES
+
+Do not declare GROUND V3 complete until the following conditions have been checked.
+
+**Gate A — Formal soundness**
+
+The implementation and mathematical guarantees agree, including non-unate formulas beyond the former enumeration limit.
+
+**Gate B — Certificate validity**
+
+YES, NO and UNKNOWN certificates satisfy their documented logical semantics and pass independent positive/negative tests.
+
+**Gate C — Fair comparisons**
+
+Strong compiler results separate compilation correctness from policy/threshold effects.
+
+**Gate D — Reproducible evidence**
+
+Every main-paper number is connected to saved outputs, model/data configurations and analysis scripts.
+
+**Gate E — Meaningful generalization**
+
+External-validity claims match genuinely evaluated ontology sources and remain appropriately scoped.
+
+**Gate F — Efficiency integrity**
+
+The reported primary-pipeline efficiency includes all required components, and baseline-favorable workloads remain disclosed.
+
+**Gate G — Defensible novelty**
+
+The main contribution is clearly distinguished from standard reasoning, calibration, caching and abstention mechanisms.
+
+**Gate H — Manuscript quality**
+
+The main paper is technically coherent, self-contained, naturally written, within the correct page limit and supported by readable figures and tables.
+
+**Gate I — No scientific regression**
+
+Previously valid V2 experiments and positive findings are preserved unless an independently verified correction requires changing them.
+
+**Gate J — Independent assessment**
+
+The final V3 receives a fresh critical review. Unresolved issues are identified rather than concealed.
+
+---
+
+# EXECUTION INSTRUCTIONS
+
+Do not stop after producing only a plan.
+
+Begin by inspecting the complete project and creating the V3 baseline and weakness registry.
+
+Then proceed in the following order:
+
+**Audit → Correct formal semantics → Verify certificates → Establish novelty → Run fair comparisons → Strengthen generalization → Measure full-pipeline costs → Rewrite manuscript → Validate final PDF → Independent review.**
+
+Work incrementally.
+
+Before each scientifically consequential change, identify its expected effect and the regression tests required.
+
+After each phase, report:
+
+- What was changed.
+- Which scripts or tests were run.
+- Which results were verified.
+- Which weaknesses are resolved.
+- Which weaknesses remain partial.
+- What experiment or correction comes next.
+
+Continue through the phases when the evidence and resources are available. Stop for clarification only when necessary inputs, permissions or scientific decisions cannot be determined safely.
+
+Do not change established results merely to reach the target score.
+
+The ultimate objective is **a scientifically trustworthy, technically strong, clearly novel and submission-ready GROUND V3 that can withstand rigorous independent NAACL review.**

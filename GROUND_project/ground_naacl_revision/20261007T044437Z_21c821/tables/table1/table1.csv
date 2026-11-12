@@ -1,0 +1,5 @@
+axiom_type,proposed,accepted,rejected_semantic,rejected_coherence,unresolved,identity_holds
+Subsumption C ⊑ D,35648,31130,4518,0,0,True
+Disjointness C ⊓ D ⊑ ⊥,165842,4147,161675,20,0,True
+Existential C ⊑ ∃r.D,18594,12639,5955,0,0,True
+Total,220084,47916,172148,20,0,True

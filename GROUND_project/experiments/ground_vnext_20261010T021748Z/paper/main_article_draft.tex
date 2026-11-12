@@ -1,0 +1,216 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dblfloatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{5}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\input{numbers}
+\input{fallback}
+\newcommand{\ours}{\textsc{GROUND}}
+\newcommand{\onto}{\textsc{GROUND-ONTO}}
+\newcommand{\bench}{\textsc{OntoControl}}
+\graphicspath{{../figures_final/}}
+
+\title{Grounding Under User Ontologies:\\Eliminating Definition-Induced Hallucination in Multimodal Language Models}
+\author{Anonymous submission}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multimodal large language models (MLLMs) are increasingly asked about \emph{user-defined} categories: a product taxonomy, a policy that re-scopes ``vehicle'', or a new label set. We identify a failure mode that world-referenced hallucination benchmarks do not measure, \emph{definition-induced hallucination}: the model answers according to its pre-trained notion of a category instead of the definition it was given. The two standard ways of injecting an ontology both fail. With oracle-retrieved rules in context, accuracy on prior-conflict questions is \nBrulesOneConf\%; when a language model compiles the rules into a program over the same visual evidence it is \nBllmOneConf\%; and a misleading category name alone drops an in-context baseline from \nLexBcompOneOrig\% to \nLexBcompOneMis\%. A factorial analysis shows why: both \emph{symbolic} interpretation of the ontology and \emph{per-concept} visual decisions are necessary, and neither helps much alone. We present \onto{}, an interface that compiles a description-logic ontology by entailment into the groundable concepts it covers and decides from per-concept evidence that is computed once per image and shared across ontologies; its answers are conformant to the ontology by construction. On \bench{}, built from two generated user ontologies, the real WordNet hierarchy with user edits under exhaustive labels, and the 866-class LVIS vocabulary, \onto{} reaches \nGfusedOneAcc\%/\nGfusedTwoAcc\% accuracy (best baseline \nBcompOneAcc\%/\nBcompTwoAcc\%) and \nGfusedOneConf\% on prior conflicts. The gains hold on three MLLM backbones and an open-vocabulary detector without training and under ontology corruption, evidence noise and name changes. A 4.5$\times$ larger LLM compiler with the same evidence matches \onto{} on prior conflicts, but compiles only \nExactOneBig{} of \nExactNOne{} categories exactly, trails overall, and fails under misleading names (\nLexOneBllmbig\% vs.\ \nLexGOneOrig\%). Of \nnNontrivial{} non-trivial pre-registered comparisons, \nnNontrivialSig{} are significant after Holm correction and none favours a baseline. We also report \ours{}'s in-network ontology modules on four standard hallucination benchmarks, where they lead POPE and caption ontology-consistency but not CHAIR, AMBER or MMHal-Bench.
+\end{abstract}
+
+\section{Introduction}
+Hallucination in MLLMs is usually measured against the world: does the model mention an object that is not in the image \citep{rohrbach2018chair,li2023pope,wang2023amber,sun2024mmhal}? Deployed systems rarely ask about the world in the model's own vocabulary; they ask about \emph{their} categories. An inventory system counts a cutting board as kitchenware but not a toaster; a safety policy treats e-scooters as vehicles; an annotation protocol introduces new category names. The correct answer is then defined by a user ontology, and the model's pre-trained prior is not merely unhelpful but actively misleading.
+
+We call the resulting errors \emph{definition-induced hallucinations} (DIH): the model asserts that an instance of a user category is present or absent because its prior for the category \emph{name} says so, contradicting the user's definition. The two standard interfaces for injecting an ontology both suffer from it. Ontology- and graph-RAG \citep{sharma2025ograg,bu2025graphrag} put the relevant rules in context and rely on the backbone to apply them; program synthesis \citep{gupta2023visprog,suris2023vipergpt} lets a language model compile the rules into a procedure over perception calls. Both delegate the interpretation of the ontology to a network whose prior is exactly what the ontology overrides.
+
+\paragraph{What is needed.} A factorial experiment (\cref{tab:factorial}) separates \emph{who interprets the ontology} (a language model or a description-logic reasoner) from \emph{how the visual decision is made} (one in-context question or one decision per groundable concept). Giving the backbone the reasoner's exact member list in context does not fix prior conflicts (\nBcompOneConf\%), nor does decomposing into per-concept checks after an LLM compiles the ontology (\nBllmOneConf\%). Only the combination does (\nGfusedOneConf\%). A much larger compiler can recover prior conflicts, but not reliably: it mis-compiles compositions and is captured by misleading names. Conversely, when definitions are explicit lists (\bench{}-LVIS) any compiler suffices and per-concept decisions alone carry the gain. Exact symbolic interpretation combined with per-concept decisions is the only configuration that is consistently best; this is the core empirical finding of the paper.
+
+\paragraph{Approach.} \onto{} implements exactly that combination: a user T-Box is compiled by entailment into the groundable concepts under each queried category, the image is queried once per concept, and the answer is the maximum over the compiled concepts. The language model never reads the ontology, so neither a redefinition nor a misleading name can be overridden by its prior (\cref{prop:conformance}), and the per-image evidence is reused for any number of ontologies (\cref{fig:A_architecture}).
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item We define ontology-conditional grounding and definition-induced hallucination, with three sources: redefinition, composition and misleading names (\cref{sec:problem}).
+\item We show that existing ontology interfaces fail on DIH and that symbolic interpretation and per-concept decisions are jointly necessary (\cref{sec:factorial}).
+\item We introduce \onto{}, a training-free compile-then-verify interface that is conformant by construction and model-agnostic (MLLM verifiers or an open-vocabulary detector) (\cref{sec:method}).
+\item We release \bench{}: two generated user ontologies, the real WordNet hierarchy with user edits under exhaustive COCO labels, and a federated-safe LVIS split with 866 long-tail classes (\cref{sec:bench}).
+\item We evaluate against same-backbone baselines including oracle KG/ontology-RAG, in-context compiled definitions, and LLM compilation with a 7B and a 32B compiler over identical evidence, on three backbones, with pre-registered statistics, robustness, cost, and failure analyses (\cref{sec:results}); and we report \ours{}'s in-network ontology modules on standard benchmarks, including where they lose (\cref{sec:standard}).
+\end{itemize}
+
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{fig_A_architecture.pdf}
+\caption{\ours{} and its ontology interface. Bottom: \onto{} compiles a user ontology into groundable leaves by entailment and decides from per-leaf evidence computed once per image; nothing is trained and the language model never reads the ontology. Top: \ours{}'s in-network path (frozen backbone; trained region lens and image ABox; claim fusion for short answers; span-level consistency decoding for captions; certificate), evaluated on standard benchmarks in \cref{sec:standard}.}\label{fig:A_architecture}\end{figure*}
+
+\section{Related Work}
+\paragraph{Hallucination benchmarks and mitigation.} POPE, CHAIR, AMBER and MMHal-Bench score generated content against the world. Decoding-time methods contrast distorted inputs (VCD \citep{leng2024vcd}), penalise over-trust (OPERA \citep{huang2024opera}), suppress image-insensitive heads (SPIN \citep{sarkar2025spin}), steer latent states (VTI \citep{liu2025vti}, ASD \citep{su2025asd}) or correct outputs post hoc \citep{yin2024woodpecker,chen2024halc}. None has an input through which a user ontology could enter, so they cannot address DIH; we compare them on standard benchmarks (\cref{sec:standard}) and compare ontology interfaces on \bench{}.
+\paragraph{Knowledge and ontology injection.} Knowledge-graph adapters (MR-MKG \citep{lee2024mrmkg}) learn from a fixed graph and cannot adopt a new ontology at test time; ontology- and graph-RAG \citep{sharma2025ograg,bu2025graphrag} retrieve facts into the prompt. We evaluate the strongest form of RAG, with \emph{oracle} retrieval of every rule a question needs, and find that interpretation, not retrieval, is the bottleneck.
+\paragraph{Neuro-symbolic visual reasoning.} NS-VQA \citep{yi2018nsvqa}, VisProg \citep{gupta2023visprog}, ViperGPT \citep{suris2023vipergpt} and Logic-LM \citep{pan2023logiclm} decompose questions into programs over perception modules. Our B2 baseline is this paradigm with the program restricted to the task (a member list) and \emph{the same} evidence as \onto{}; we show that its failures under DIH come from LLM compilation; a 4.5$\times$ larger compiler removes some of them but not those caused by composition and misleading names.
+\paragraph{Ontology embeddings.} Box and cone embeddings encode description-logic axioms geometrically \citep{jackermeier2024dualbox,yang2025transbox,ganea2018cones}; \ours{}'s in-network modules use such a geometry. For user ontologies we find exact symbolic compilation preferable: it is training-free, exact, and compiles $10^5$ categories in under a second.
+
+\section{Ontology-Conditional Grounding}\label{sec:problem}
+Let $\mathcal{V}$ be a vocabulary of \emph{groundable} concepts (classes a perception module can check) and $\mathcal{T}_u$ a user T-Box \citep{baader2003dlhandbook} whose atomic concepts include $\mathcal{V}$ and user concepts. For an image $I$ and query concept $Q$ the ontology-conditional ground truth is
+\begin{equation}
+y_{\mathcal{T}_u}(Q,I)=\mathbb{1}\big[\exists C\in\mathcal{V}:\ \mathcal{T}_u\models C\sqsubseteq Q\ \wedge\ C\ \text{present in}\ I\big].\label{eq:gold}
+\end{equation}
+\begin{definition}[Definition-induced hallucination]
+A model $f$ commits a DIH on $(Q,I,\mathcal{T}_u)$ if $f(Q,I,\mathcal{T}_u)\neq y_{\mathcal{T}_u}(Q,I)$ while $f(Q,I,\mathcal{T}_u)=y_{\emptyset}(Q,I)$, i.e.\ the answer follows the backbone's prior meaning of $Q$ rather than $\mathcal{T}_u$.
+\end{definition}
+Sources are \emph{redefinition} (members removed from or added to a familiar category), \emph{composition} (new categories defined through other new ones) and \emph{name prior} (a category whose name denotes something else). \emph{Prior-conflict} questions are those with $y_{\mathcal{T}_u}\neq y_{\emptyset}$; on them, DIH and error coincide.
+
+\section{Method}\label{sec:method}
+\paragraph{Compilation.} For each query concept the reasoner computes the grounded extension
+\begin{equation}
+\mathrm{leaves}_{\mathcal{T}_u}(Q)=\{C\in\mathcal{V}:\ \mathcal{T}_u\models C\sqsubseteq Q\}.\label{eq:leaves}
+\end{equation}
+For the fragment used here (inclusions, unions, and member removals or additions expressed as edits of inclusions) this is a memoised closure over the definitional graph, independent of the image and computed once per ontology.
+\paragraph{Per-leaf evidence.} For each $C$ needed by a query, \onto{} computes once per image an evidence score. With an MLLM verifier this is the margin $m(C\mid I)=\log\sum_{w\in\mathcal{W}_{\text{yes}}}e^{\ell_w}-\log\sum_{w\in\mathcal{W}_{\text{no}}}e^{\ell_w}$ for ``Is there a $C$ in the image?'', reusing the key--value cache of a single image prefill. With \ours{}'s region lens it is fused with the image-ABox evidence $\hat e(C\mid I)$ of the same prefill using the deployed claim-fusion coefficients, $s(C\mid I)=a\,m(C\mid I)+b\,\hat e(C\mid I)+c$; without the lens $s=m$; with a detector, $s$ is the maximum box score for the query ``a photo of a $C$''.
+\paragraph{Decision.} $Q$ holds in $I$ iff $\max_{C\in\mathrm{leaves}_{\mathcal{T}_u}(Q)} s(C\mid I)>\tau$, with one threshold $\tau$ fitted on development images.
+\begin{proposition}[Conformance by construction]\label{prop:conformance}
+Let $\hat y(C\mid I)=\mathbb{1}[s(C\mid I)>\tau]$. For every $\mathcal{T}_u$ in the fragment, the \onto{} answer equals \cref{eq:gold} with $\hat y$ in place of true presence. Consequently every error is a leaf-grounding error, and the answer is invariant to the name of $Q$ and to any conflict between $\mathcal{T}_u$ and the backbone's prior.
+\end{proposition}
+\emph{Proof.} The maximum exceeds $\tau$ iff some compiled leaf has $\hat y=1$, and compilation is exact by \cref{eq:leaves}. $\square$
+
+\noindent The property is simple, but it is precisely what the interfaces in current use lack; \cref{sec:results} quantifies the cost of lacking it. It concerns logical conformance, not visual truth. A single threshold is adequate because every leaf score answers the same yes/no question; false positives can grow with $|\mathrm{leaves}(Q)|$, which the per-depth and per-family columns of \cref{tab:o1,tab:lvis} expose.
+\paragraph{Cost.} Leaf evidence costs one image prefill plus one cached query per needed leaf, amortised over all questions and all ontologies asked of that image; after that, a question is a set lookup and a maximum. Compiling a $10^5$-category ontology takes \nScaleCompile\,s on one CPU core and a decision \nScaleDecision\,$\mu$s (\cref{tab:cost}).
+
+\section{The \bench{} Benchmark}\label{sec:bench}
+\paragraph{\bench{}-COCO.} Images come from two disjoint COCO pools fixed before any experiment: 150 development (DEV) and 300 untouched TEST images, with exhaustive COCO labels. A user ontology has 12 depth-1 nonce categories (unions of 2--8 classes), 6 depth-2 and 4 depth-3 nonce categories, and 7 \emph{redefined} real words (``animal'', ``vehicle'', \dots) with up to two standard members removed and two foreign classes added. Two ontologies are drawn from the same generator with different seeds (o1, o2). Questions are balanced per image and favour prior conflicts. A shared control set keeps standard definitions.
+\paragraph{\bench{}-WordNet (real ontology, user edits).} The ontology is the real WordNet hierarchy \citep{miller1995wordnet} over the COCO classes (hypernym synsets covering 2--20 classes, e.g.\ \emph{carnivore}, \emph{bovid}), mapped through LVIS synsets. A user edits 15 of its categories (removing members, adding foreign classes), as an organisation re-scoping familiar words would. Labels are exhaustive, so negatives are verified. The same DEV/TEST images are used.
+\paragraph{\bench{}-LVIS (long-tail vocabulary).} Leaves are the 866 frequent and common LVIS classes \citep{gupta2019lvis}; images are 450 COCO-val2017 images (150 DEV, 300 TEST). LVIS labels are federated, so a fixed ontology over long-tail leaves yields almost no verifiable negatives (one in 450 images in a first build). We therefore use a federated-safe protocol: a leaf is \emph{present} if annotated and \emph{absent} if listed as a verified negative or if it maps to a COCO class that COCO's exhaustive labels mark absent; each question carries its own user definition over verified leaves; families are custom categories with at least one LVIS-only leaf, depth-2 compositions, name-prior conflicts (a category named after a present object but defined by absent ones, and vice versa), and the WordNet hierarchy, which is determinable only when a member is present (recall). TEST has \nLvisNq{} questions, \nLvisNconf{} name conflicts, and \nLvisNonCoco\% of definition members outside COCO.
+\paragraph{Lexical variant.} Every nonce category of \bench{}-COCO is renamed to a misleading real class name that is not one of its members; members, images and gold are unchanged.
+\paragraph{Baselines (same backbone, same images).} \textbf{B0} asks about the category name without a definition. \textbf{KG/Ontology-RAG} (B1) places every rule the question needs in context, i.e.\ RAG with \emph{oracle} retrieval \citep{sharma2025ograg}. \textbf{B1-c} places the reasoner's flattened member list in context, i.e.\ it receives \onto{}'s compilation. \textbf{B2} (VisProg-style) lets the backbone, text only, compile the rules into a member list and decides with \emph{exactly the same} leaf evidence and threshold procedure as \onto{}; \textbf{B2-32B} uses Qwen2.5-32B-Instruct (4-bit) as compiler. For LLaVA and InternVL, B2 reuses the lists compiled by Qwen2.5-VL-7B. All thresholds are fitted on DEV; TEST is never used for selection. Exact prompts are in Appendix~\ref{app:bench}.
+
+\section{Results}\label{sec:results}
+\subsection{Both ingredients are necessary}\label{sec:factorial}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{../paper_tables/factorial}}
+\caption{Who interprets the ontology $\times$ how the decision is made (\bench{}-COCO TEST accuracy, prior-conflict accuracy in brackets; o1 / o2). Language model + single question = oracle KG/Ontology-RAG; reasoner + single question = member list in context; language model + decomposition = LLM compilation (B2); reasoner + decomposition = \onto{}.}\label{tab:factorial}\end{table}
+\Cref{tab:factorial} isolates the two ingredients on identical images and evidence. Supplying the exact compiled member list in context (reasoner, single question) raises overall accuracy but leaves prior conflicts at \nBcompOneConf\%: the backbone still follows the name. Decomposing into per-leaf checks after LLM compilation helps more on o1 (\nBllmOneConf\%) but not on o2 (\nBllmTwoConf\%), because the LLM re-inserts removed members and drops added ones. Only the combination resolves prior conflicts (\nGfusedOneConf\% and \nGfusedTwoConf\%) with a 7B compiler; with a 32B compiler B2 also resolves them (\cref{tab:compdet}), but its compilation remains unreliable.
+
+\subsection{Obeying user ontologies}
+\begin{table*}[!t]\centering\small
+\resizebox{0.86\textwidth}{!}{\input{../paper_tables/ontocontrol}}
+\caption{\bench{}-COCO, user ontology o1 (TEST, 300 untouched images, DEV thresholds). \onto{} rows: mean $\pm$ SD over five \ours{} Stage-II checkpoints (the SD reflects checkpoint variation only; paired bootstrap CIs are in the text); baselines are deterministic runs of the frozen backbone. o2 is in \cref{tab:o2}.}\label{tab:o1}\end{table*}
+On o1 (\cref{tab:o1}) \onto{} reaches \nGfusedOneAcc\% against \nBcompOneAcc\% for the best baseline and \nBrulesOneAcc\% for oracle KG/Ontology-RAG; on o2 \nGfusedTwoAcc\% against \nBcompTwoAcc\% (\cref{tab:o2}). Against LLM compilation the paired difference is $+\ndQwenOneBllm$ points [$\ndQwenOneBllmLo$, $\ndQwenOneBllmHi$] overall and $+\ndQwenOneConfBllm$ [$\ndQwenOneConfBllmLo$, $\ndQwenOneConfBllmHi$] on prior conflicts; against oracle RAG $+\ndQwenOneBrules$ [$\ndQwenOneBrulesLo$, $\ndQwenOneBrulesHi$]. With a permuted ontology over the same evidence accuracy falls to \nGshufOneAcc\%. On the shared control ontology, where definitions match the prior, the advantage over oracle RAG shrinks to $+\nCtrlOneRulesDelta$ [$\nCtrlOneRulesLo$, $\nCtrlOneRulesHi$]: the gain is concentrated exactly where the user's definitions depart from the backbone's prior.
+
+\subsection{Real ontology with user edits}
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\IfFileExists{../paper_tables/ontocontrol_wn.tex}{\input{../paper_tables/ontocontrol_wn}}{\textbf{TBD}}}
+\caption{\bench{}-WordNet: the real WordNet hierarchy over COCO with 15 user-edited categories; exhaustive labels, verified negatives (TEST, DEV thresholds).}\label{tab:wn}\end{table}
+With a real third-party ontology and exhaustive labels (\cref{tab:wn}), \onto{} reaches \nWnGAcc\% against \nWnBestAcc\% for the best baseline (paired difference $+\nWnDelta$ [$\nWnLo$, $\nWnHi$]); on edited categories \nWnGEdit\% against \nWnBrulesEdit\% for oracle RAG, and on prior conflicts \nWnGConf\% against \nWnBrulesConf\%. The plain LLaVA and InternVL backbones reproduce the ordering (\nWnLlavaGAcc\% and \nWnInternGAcc\%).
+
+\subsection{Long-tail vocabulary}
+\begin{table*}[!t]\centering\small
+\resizebox{0.86\textwidth}{!}{\IfFileExists{../paper_tables/ontocontrol_lvis.tex}{\input{../paper_tables/ontocontrol_lvis}}{\textbf{TBD: OntoControl-LVIS}}}
+\caption{\bench{}-LVIS (TEST, 300 COCO-val2017 images, 866 LVIS leaves; DEV thresholds; \onto{} over \nLvisSeeds{} checkpoints). ``Name conflict'': the category is named after an object whose truth contradicts the definition; ``WordNet'' is determinable only when a member is present and is therefore a recall.}\label{tab:lvis}\end{table*}
+On the 866-class vocabulary (\cref{tab:lvis}) every definition is an explicit list of leaves, so compiling it is trivial and the \emph{interpretation} factor of \cref{tab:factorial} is not exercised: B2, which copies the list and uses the same evidence, ties \onto{} (\nLvisLlm\% vs.\ \nLvisG\%, paired difference $+\nLvisDelta$ [$\nLvisLo$, $\nLvisHi$]). The \emph{decision} factor is exercised at scale: answering in context fails on long-tail definitions, oracle KG/Ontology-RAG reaching \nLvisRules\% and the in-context member list \nLvisComp\%. On name conflicts whose answer is \emph{no} (a category named after an object in the image but defined by absent ones) they answer correctly \nLvisRulesConfNo\% and \nLvisCompConfNo\% of the time, against \nLvisGConfNo\% for \onto{}: with long-tail vocabulary the backbone follows the name almost always. The WordNet column is a recall and favours methods biased towards \emph{yes}.
+
+\subsection{Generality: backbones, detector evidence, stronger compiler}
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{fig_M_ontocontrol.pdf}
+\caption{\bench{}-COCO across backbones. \onto{} leads every baseline on all three backbones and both ontologies; LLaVA-1.5 and InternVL2.5 use their public weights with \emph{no} \ours{} training (InternVL2.5 with one 448\,px tile for every method).}\label{fig:M_ontocontrol}\end{figure*}
+\paragraph{Backbones.} With public LLaVA-1.5-7B \citep{liu2024llava15} and InternVL2.5-8B \citep{chen2024internvl25} weights, the lead over the DEV-selected best baseline is $+\nLlavaOneDiff$ [$\nLlavaOneLo$, $\nLlavaOneHi$] and $+\nLlavaTwoDiff$ points on LLaVA and $+\nInternOneDiff$ [$\nInternOneLo$, $\nInternOneHi$] and $+\nInternTwoDiff$ on InternVL (\cref{fig:M_ontocontrol}); the capability comes from the interface, not from \ours{}'s training.
+\paragraph{A stronger compiler.} Replacing the 7B compiler of B2 by Qwen2.5-32B-Instruct (\cref{tab:compdet}) fixes most prior conflicts (\nXOneBllmbigConf\% on o1, \nXTwoBllmbigConf\% on o2, \nWnBllmbigConf\% on WordNet, close to \onto{}) and nearly closes the overall gap on o2 (\nXTwoBllmbigAcc\% vs.\ \nGfusedTwoAcc\%) and WordNet (\nWnBllmbigAcc\% vs.\ \nWnGAcc\%). It remains unreliable: it compiles \nExactOneBig{}/\nExactNOne{} (o1), \nExactTwoBig{}/\nExactNTwo{} (o2) and \nExactWnBig{}/\nExactNWn{} (WordNet; \nExactWnEditBig{}/\nExactWnEditN{} edited) categories exactly, so on o1 it reaches only \nXOneBllmbigAcc\% overall (composition errors) and on edited WordNet categories \nWnBllmbigEdit\% vs.\ \nWnGEdit\%; under misleading names it compiles \nExactLexOneBig{}/\nExactNLexOne{} and \nExactLexTwoBig{}/\nExactNLexTwo{} categories exactly and reaches \nLexOneBllmbig\% and \nLexTwoBllmbig\% on the renamed questions, against \nLexGOneOrig\% and \nLexGTwoOrig\% for \onto{}. Scaling the compiler thus shifts \emph{where} LLM interpretation fails rather than removing the failure.
+\paragraph{Detector evidence.} With OWLv2 box scores in place of the MLLM verifier, querying the category name reaches \nXOneDetNameAcc\% on o1, LLM-compiled lists \nXOneDetLlmAcc\%, and reasoner-compiled lists \nXOneDetOntoAcc\% (\nWnDetOntoAcc\% vs.\ \nWnDetNameAcc\% on WordNet): the interface transfers to detector evidence, which is weaker than the MLLM verifier on these images.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\IfFileExists{../paper_tables/compiler_detector.tex}{\input{../paper_tables/compiler_detector}}{\textbf{TBD}}}
+\caption{Stronger compiler and detector evidence (TEST accuracy / prior-conflict accuracy). B2-32B: Qwen2.5-32B-Instruct (4-bit) as compiler with the same leaf evidence; detector rows use OWLv2 box scores in place of the MLLM verifier.}\label{tab:compdet}\end{table}
+
+\subsection{Robustness}\label{sec:lexical}
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{fig_I_robustness.pdf}
+\caption{Robustness of \onto{}. Left and centre: the ontology given to the method is corrupted or truncated while gold follows the true ontology (mean $\pm$ SD over five checkpoints of the mean of ten random draws). Right: Gaussian noise on every method's evidence scores.}\label{fig:I_robustness}\end{figure*}
+\paragraph{Misleading names.} Renaming every nonce category to a misleading real name (\cref{tab:lex}) collapses the in-context and LLM-compiled baselines on the renamed questions (B1-c \nLexBcompOneOrig$\rightarrow$\nLexBcompOneMis\%, B2 \nLexBllmOneOrig$\rightarrow$\nLexBllmOneMis\% on o1; \nLexBcompTwoOrig$\rightarrow$\nLexBcompTwoMis\% and \nLexBllmTwoOrig$\rightarrow$\nLexBllmTwoMis\% on o2), while \onto{} is unchanged (\nLexGOneOrig\%, \nLexGTwoOrig\%), as \cref{prop:conformance} implies. The experiment is not a test of the proposition itself but a measurement of how much the alternatives lose.
+\begin{table}[!t]\centering\small\resizebox{\columnwidth}{!}{\input{../paper_tables/ontocontrol_lexical}}
+\caption{Accuracy on renamed (depth 1--3) TEST questions with the original nonce names versus misleading real names.}\label{tab:lex}\end{table}
+\paragraph{Ontology corruption and coverage.} Accuracy degrades monotonically as members are replaced or dropped (\cref{fig:I_robustness}): \nCorrZeroOne\% with the true ontology, \nCorrZeropFiveOne\% with half of the members corrupted, \nCorrOneOne\% with all corrupted; \onto{} stays above the best clean-ontology baseline for $\rho\le0.1$ and $\kappa\ge0.9$ on both ontologies. The dose-response shows that the ontology, not added capacity, drives the result.
+\paragraph{Evidence noise and visual uncertainty.} With Gaussian noise on every method's evidence, \onto{} remains best at every level (\nNoiseGFourOne\% vs.\ \nNoiseBllmFourOne\% at $\sigma{=}4$). Stratified by the size of the deciding object it leads in every stratum; small objects are hardest for all methods (\nVuSmallGOne\% vs.\ \nVuSmallBOne\%).
+
+\subsection{Statistics and cost}
+All comparisons were fixed before results were seen. We use a paired, image-clustered bootstrap \citep{efron1994bootstrap} with $10{,}000$ resamples and percentile intervals, and Holm correction \citep{holm1979}. Over the \nnNontrivial{} non-trivial comparisons (\onto{} versus oracle RAG, B1-c, B2 and B2-32B; three backbones; o1, o2, WordNet and the lexical variants; overall and prior-conflict) \nnNontrivialSig{} favour \onto{} after correction; the exceptions are the prior-conflict subsets against B2-32B, where the two are statistically tied, and \nnAgainst{} favour a baseline. Including the trivial comparators (B0, shuffled) the family has \nnComparisons{} comparisons. Checkpoint-level SDs are small because the evidence is dominated by the frozen backbone; they indicate stability, not training variance. \Cref{tab:cost} reports measured cost: leaf evidence for an image takes \nCostOntoImg\,s (\nCostLeaves{} leaves), i.e.\ \nCostOntoQ\,s per question when amortised over that image's \nCostQs{} questions and \nCostOntoQTen\,s when ten ontologies are queried, against \nCostBoneQ\,s per in-context question.
+
+\section{\ours{} on Standard Benchmarks}\label{sec:standard}
+\ours{}'s in-network modules (a trained region lens and image ABox, claim fusion for existence questions, span-level consistency decoding for captions; Appendix~\ref{app:method}) target world-referenced hallucination. We report them for completeness; they are not needed for \bench{} (the verify-only variant matches the fused one, and untrained backbones work).
+\begin{table*}[!t]\centering\small
+\resizebox{\textwidth}{!}{\input{../paper_tables/main_hallucination}}
+\caption{Hallucination benchmarks (Protocol A: every method on Qwen2.5-VL-7B; mean $\pm$ SD, number of runs in brackets). Native models below the rule use their own backbones and are not bolded.}\label{tab:hall}\end{table*}
+\Cref{tab:hall} places \ours{} among nine same-backbone methods on four benchmarks (seven metrics). \ours{} has the highest mean on all three POPE splits; after Holm correction its lead over the strongest baseline is significant on POPE-popular ($+\nPopePDelta$ [$\nPopePLo$, $\nPopePHi$] vs.\ MR-MKG) but not on POPE-random ($+\nPopeRDelta$ [$\nPopeRLo$, $\nPopeRHi$] vs.\ KG/Ontology-RAG) or POPE-adversarial ($+\nPopeADelta$ [$\nPopeALo$, $\nPopeAHi$] vs.\ VCD). Its captions violate the fewest ontology axioms (strict OCR-in \nOcrG\% vs.\ \nOcrOpera\% for OPERA; \cref{tab:ontology}). It is not the best method on open-ended generation: OPERA has the lowest CHAIR$_s$ (\nChairsOpera{} vs.\ \nChairsG{}), VTI the best AMBER and ASD the best MMHal-Bench score. On reasoning (\cref{tab:reason}) the deployed \ours{} matches the backbone; the variant \ours{}-TL, which adds task-specific LoRA adapters (the deployed \ours{} checkpoints have none), has the highest mean on MMMU (\nMmmuTl) and MuSLR (\nMuslrTl), within seed variation of MR-MKG, ties MR-MKG on GQA, and is below the backbone on A-OKVQA. Per token, \ours{} decodes faster than VCD and OPERA (\nMsGA{} vs.\ \nMsVcd{} and \nMsOpera{} ms/token) but its prefill is slower, and SPIN, ASD and VTI are faster (\cref{tab:eff}).
+\begin{table*}[!t]\centering\small
+\resizebox{0.95\textwidth}{!}{\input{../paper_tables/main_reasoning}}
+\caption{Reasoning benchmarks (mean $\pm$ SD, number of runs). \ours{}-TL adds task-specific LoRA adapters on the same frozen backbone.}\label{tab:reason}\end{table*}
+
+\FloatBarrier
+\section{Analysis and Limitations}
+\paragraph{Failure modes.} By \cref{prop:conformance} every \onto{} error is a leaf-grounding error. Randomly drawn failures (\cref{fig:N_ontocontrol_examples}, appendix) are missed small objects or hallucinated leaves (e.g.\ a keyboard read as a remote control); none is a misinterpretation of the ontology.
+\paragraph{Limitations.} The COCO ontologies are generated by us from one generator; the WordNet split uses a real ontology with synthetic edits; the LVIS split has federated labels, so its WordNet column is a recall. The fragment covers inclusions, unions, removals and additions over groundable leaves; relations, attributes and counting are future work. \onto{}'s lead does not grow with definitional depth: B1-c is competitive at depth 3. Leaf evidence costs one cached query per leaf per image, amortised over questions and ontologies but linear in the leaves an image needs. On LLaVA and InternVL, B2 reuses Qwen-compiled lists, and InternVL uses one image tile for all methods. On world-referenced benchmarks \ours{} does not lead CHAIR, AMBER or MMHal-Bench.
+
+\section{Conclusion}
+When a user's ontology disagrees with what a multimodal model learned, current ontology interfaces let the prior win. Interpreting the ontology symbolically and deciding per groundable concept removes this failure, by construction and in practice, across backbones, a detector, a real ontology and a long-tail vocabulary; a larger LLM compiler narrows the gap only where names are neutral and compositions are shallow. We release \bench{}, all predictions, and the scripts that regenerate every table, figure and number in this paper from them.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\appendix
+\section{Additional Results}
+\Cref{tab:o2,tab:gen,tab:rob,tab:noise,tab:cost} complement \cref{sec:results}; \cref{tab:ontology,tab:domain,tab:ablation,tab:eff,tab:muslr_depth,tab:router,tab:geometry,tab:fidelity,tab:verification,tab:activated,tab:validation} complement \cref{sec:standard}. \Cref{tab:domain} uses a medical T-Box on VQA-RAD and SLAKE; deterministic baselines are single full-test runs.
+\begin{table}[!h]\centering\small\resizebox{0.9\textwidth}{!}{\input{../paper_tables/ontocontrol_o2}}\caption{\bench{}-COCO, user ontology o2.}\label{tab:o2}\end{table}
+\begin{table}[!h]\centering\small\resizebox{0.8\textwidth}{!}{\input{../paper_tables/ontocontrol_generality}}\caption{\bench{}-COCO on plain backbones (no \ours{} training; B2 uses Qwen-compiled lists; InternVL2.5 with one 448\,px tile for every method).}\label{tab:gen}\end{table}
+\begin{table}[!h]\centering\small\resizebox{0.75\textwidth}{!}{\input{../paper_tables/robustness}}\caption{Corruption and coverage robustness of \onto{}.}\label{tab:rob}\end{table}
+\begin{table}[!h]\centering\small\resizebox{0.6\textwidth}{!}{\input{../paper_tables/noise_robustness}}\caption{Evidence-noise robustness (seed-0 evidence, five noise draws).}\label{tab:noise}\end{table}
+\begin{table}[!h]\centering\small
+\begin{tabular}{lc}\toprule Quantity & Value \\\midrule
+Image prefill + leaf evidence per image (s) & \nCostOntoImg \\ Leaves per image & \nCostLeaves \\ Questions per image & \nCostQs \\
+\onto{} per question, one ontology (s) & \nCostOntoQ \\ \onto{} per question, ten ontologies (s) & \nCostOntoQTen \\ In-context question (B1-c), prefix shared (s) & \nCostBoneQ \\
+Compile $10^5$-category ontology (s, CPU) & \nScaleCompile \\ Decision per question ($\mu$s, CPU) & \nScaleDecision \\\bottomrule\end{tabular}
+\caption{Measured cost (20 TEST images, one process, same card for all methods).}\label{tab:cost}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/ontology}}\caption{Ontology consistency of saved captions (N = 500 per run, five runs).}\label{tab:ontology}\end{table}
+\begin{table}[!h]\centering\small\resizebox{0.6\textwidth}{!}{\input{../paper_tables/domain}}\caption{Cross-domain evaluation with a medical T-Box.}\label{tab:domain}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/ablation}}\caption{Component ablations and controls of the in-network modules (runtime versions as labelled).}\label{tab:ablation}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/efficiency}}\caption{Inference efficiency (all profiling repeats averaged; reserved VRAM from the second session).}\label{tab:eff}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/muslr_depth}}\caption{MuSLR accuracy by reasoning depth (pooled over five seeds).}\label{tab:muslr_depth}\end{table}
+\begin{table}[!h]\centering\small\resizebox{0.55\textwidth}{!}{\input{../paper_tables/router}}\caption{Routing comparisons (three seeds, earlier runtime).}\label{tab:router}\end{table}
+\begin{table}[!h]\centering\small\resizebox{0.6\textwidth}{!}{\input{../paper_tables/geometry}}\caption{Geometric variants (variants at seed 0).}\label{tab:geometry}\end{table}
+\begin{table}[!h]\centering\small\input{../paper_tables/fidelity}\caption{Per-type geometric fidelity of the deployed geometry.}\label{tab:fidelity}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/verification}}\caption{Verification and coverage diagnostics.}\label{tab:verification}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/activated_constraints}}\caption{Activated-constraint diagnostics.}\label{tab:activated}\end{table}
+\begin{table}[!h]\centering\small\resizebox{\textwidth}{!}{\input{../paper_tables/ontology_validation}}\caption{Ontology-candidate validation.}\label{tab:validation}\end{table}
+\clearpage
+\Cref{fig:N_ontocontrol_examples,fig:J_efficiency_pareto,fig:B,fig:C,fig:D_ablation,fig:I2,fig:L,fig:F,fig:K,fig:G,fig:E} give qualitative examples and visual summaries.
+\begin{figure}[!h]\centering\includegraphics[width=0.95\textwidth]{fig_N_ontocontrol_examples.pdf}\caption{\bench{} examples drawn at random (fixed seed) from TEST: prior-conflict successes, a generic success, and failures. Failures arise from leaf grounding, not from compilation.}\label{fig:N_ontocontrol_examples}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.9\textwidth]{fig_J_efficiency_pareto.pdf}\caption{Quality versus decode latency (batch 1, 256 new tokens; all profiling repeats averaged).}\label{fig:J_efficiency_pareto}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=\textwidth]{fig_B_dataset_comparison.pdf}\caption{Per-metric comparison with the strongest same-backbone baseline.}\label{fig:B}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.9\textwidth]{fig_C_gap_profile.pdf}\caption{Normalised gap to the strongest baseline on every primary metric.}\label{fig:C}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.6\textwidth]{fig_D_ablation.pdf}\caption{In-network component ablations as paired differences on POPE (95\% CIs, B = 10,000).}\label{fig:D_ablation}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.7\textwidth]{fig_I2_standard_coverage.pdf}\caption{Deployed \ours{} with a reduced or corrupted T-Box on standard benchmarks: POPE and GQA barely move, unlike \bench{}.}\label{fig:I2}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.6\textwidth]{fig_L_muslr_depth.pdf}\caption{MuSLR accuracy by depth.}\label{fig:L}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=\textwidth]{fig_F_entity_examples.pdf}\caption{Entity-grounded claim reasoning on POPE (seed 0): corrections and failures.}\label{fig:F}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=\textwidth]{fig_K_caption_examples.pdf}\caption{Caption examples: corrected, new and persistent errors.}\label{fig:K}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.9\textwidth]{fig_G_causal_intervention.pdf}\caption{Causal axiom intervention in the in-network modules.}\label{fig:G}\end{figure}
+\begin{figure}[!h]\centering\includegraphics[width=0.9\textwidth]{fig_E_router_confusion.pdf}\caption{Concept-router diagnostics.}\label{fig:E}\end{figure}
+\clearpage
+\input{app_method}
+\section{Algorithms}
+\input{app_algorithm}
+\section{Benchmark and Baseline Details}\label{app:bench}
+\paragraph{Prompts (identical for every backbone).} Leaf evidence: ``Is there a/an $C$ in the image? Answer yes or no.'' B0: ``Is there a ``$Q$'' in the image? Answer yes or no.'' (real words without quotes). KG/Ontology-RAG (B1): every rule needed by $Q$, written as a user would write it and retrieved by an oracle (recursively for nested categories; removals as ``In this task, the following do NOT count as $Q$: \dots''; additions as ``\dots DO count as $Q$''), followed by the B0 question. B1-c: ``In this task, ``$Q$'' means any of the following and nothing else: $C_1,\dots,C_k$.'' followed by the question. B2: the compiler, text only, reads the rules and lists every vocabulary item that counts as $Q$ (greedy decoding); the list is parsed against the vocabulary (on LVIS with a lenient parser that accepts base names and plurals) and decided with the same leaf evidence and threshold procedure as \onto{}. Detector: OWLv2 (base, patch 16, ensemble), score $=$ maximum box probability for ``a photo of a $C$''. Margins use $\log\sum_{\text{yes}}-\log\sum_{\text{no}}$ over the first generated token.
+\paragraph{Decision rule and thresholds.} Every method predicts \emph{yes} iff its score exceeds one threshold fitted to maximise DEV accuracy; TEST labels are never used. Pre-registered rules were written before any score was computed.
+\paragraph{\bench{}-COCO construction.} Depth-1 categories are unions of $k\in\{2,3,5,8\}$ COCO classes, depth-2 unions of two depth-1 categories and one class, depth-3 unions of a depth-2 and a depth-1 category. Redefined real words remove $\min(2,n-1)$ of their $n$ standard members and add two foreign classes. Per image up to six positive and six negative questions are drawn, favouring prior-conflict cases.
+\paragraph{\bench{}-WordNet construction.} Categories are WordNet hypernym synsets of depth $\geq4$ covering 2--20 COCO classes (via LVIS synsets; \emph{hot dog} has no synset); 15 categories with at least three members are edited (remove $\min(2,n-1)$, add 1--2 foreign classes).
+\paragraph{\bench{}-LVIS construction.} COCO-to-LVIS mapping uses LVIS synonyms with a fixed alias list (79 of 80 classes map). The first, fixed-ontology build produced one determinable negative in 450 images and was replaced, before any model was run, by the per-question protocol of \cref{sec:bench}.
+\paragraph{Statistics.} Paired image-clustered bootstrap (B = 10,000, numpy seed 0, percentile CI), two-sided bootstrap $p$ floored at $10^{-4}$, Holm correction; effect size $d$ = mean/SD of per-image accuracy differences. Full tables: \texttt{statistics/FINAL\_STATISTICAL\_ANALYSIS.md}.
+\section{Efficiency and Scaling}\label{app:eff}
+Compilation of synthetic ontologies with $10^2$ to $10^5$ categories (each a union of 2--4 existing symbols, 10\% with removals/additions) takes at most \nScaleCompile\,s for \nScaleN{} categories, and a decision takes \nScaleDecision\,$\mu$s; the compiler reproduces the stored compilations of both \bench{}-COCO ontologies exactly.
+\section{Reproducibility}
+Every table and figure is generated by \texttt{scripts/generate\_all\_paper\_artifacts.py} from saved predictions, and every number in the text is a macro generated from result files (\texttt{scripts/build\_paper\_macros.py}). Thresholds are fitted on DEV only. Code, benchmark files, predictions and run manifests will be released.
+\end{document}

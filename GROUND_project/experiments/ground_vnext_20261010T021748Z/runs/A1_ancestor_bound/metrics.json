@@ -1,0 +1,12 @@
+{
+ "n_mentions": 1506,
+ "n_halluc": 250,
+ "with_ancestor": 887,
+ "bound_binds_real": 616,
+ "bound_binds_shuffled": 1124,
+ "auc_raw": 0.9530493630573248,
+ "auc_repaired": 0.9385955414012739,
+ "auc_shuffled": 0.4803248407643312,
+ "wall_s": 4171.917640209198,
+ "DEV_ONLY": true
+}

@@ -1,0 +1,243 @@
+{
+ "rows": [
+  {
+   "arm": "train-ON / infer-OFF (deployed, eta=0)",
+   "POPE acc": [
+    89.96000000000001,
+    0.6913754406977449,
+    5
+   ],
+   "POPE-A F1": [
+    88.25821772687166,
+    2.185773144160463,
+    5
+   ],
+   "CHAIR_s\u2193": [
+    32.76,
+    1.7111399708965938,
+    5
+   ],
+   "CHAIR_i\u2193": [
+    17.84228111624801,
+    0.9163779971434332,
+    5
+   ],
+   "OCR-in (legacy ckr)": [
+    46.440000000000005,
+    2.094755355644186,
+    5
+   ],
+   "CCR_assert": [
+    1.872237813245799,
+    0.5916654963669167,
+    5
+   ]
+  },
+  {
+   "arm": "train-ON / infer-ON (eta x1, v4.2.7)",
+   "POPE acc": [
+    89.9,
+    0.7549834435270754,
+    3
+   ],
+   "POPE-A F1": [
+    87.55463822956084,
+    2.5919996404824532,
+    3
+   ],
+   "CHAIR_s\u2193": [
+    32.46666666666667,
+    2.138535324312727,
+    3
+   ],
+   "CHAIR_i\u2193": [
+    18.17115009345302,
+    1.4592691995468645,
+    3
+   ],
+   "OCR-in (legacy ckr)": [
+    48.2,
+    2.3065125189341598,
+    3
+   ],
+   "CCR_assert": null
+  },
+  {
+   "arm": "train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",
+   "POPE acc": [
+    89.26666666666667,
+    0.6806859285554034,
+    3
+   ],
+   "POPE-A F1": [
+    88.00064447622835,
+    2.2512401740103978,
+    3
+   ],
+   "CHAIR_s\u2193": [
+    34.266666666666666,
+    1.9629909152447267,
+    3
+   ],
+   "CHAIR_i\u2193": [
+    17.537988011734463,
+    0.5234462967013642,
+    3
+   ],
+   "OCR-in (legacy ckr)": [
+    42.66666666666667,
+    1.8475208614068042,
+    3
+   ],
+   "CCR_assert": [
+    2.5114770169591814,
+    0.5347344927653936,
+    3
+   ]
+  },
+  {
+   "arm": "train-OFF / infer-OFF",
+   "POPE acc": [
+    90.0,
+    0.8717797887081308,
+    3
+   ],
+   "POPE-A F1": [
+    87.9256669506838,
+    3.041555243480468,
+    3
+   ],
+   "CHAIR_s\u2193": [
+    32.86666666666667,
+    0.7571877794400366,
+    3
+   ],
+   "CHAIR_i\u2193": [
+    17.854606680500883,
+    0.893182170967154,
+    3
+   ],
+   "OCR-in (legacy ckr)": [
+    46.666666666666664,
+    1.5534906930308052,
+    3
+   ],
+   "CCR_assert": [
+    1.979922178202258,
+    0.574778414877445,
+    3
+   ]
+  },
+  {
+   "arm": "train-OFF / infer-ON (DEV-selected eta multiplier)",
+   "POPE acc": [
+    89.8,
+    1.0816653826391944,
+    3
+   ],
+   "POPE-A F1": [
+    87.65867783925617,
+    3.005454460438365,
+    3
+   ],
+   "CHAIR_s\u2193": [
+    31.666666666666668,
+    1.6772994167212179,
+    3
+   ],
+   "CHAIR_i\u2193": [
+    18.072060429410683,
+    0.8905254095607201,
+    3
+   ],
+   "OCR-in (legacy ckr)": [
+    45.06666666666667,
+    1.285820101465727,
+    3
+   ],
+   "CCR_assert": [
+    2.226397507645367,
+    0.24594809129096074,
+    3
+   ]
+  }
+ ],
+ "dev_sweep": {
+  "ground_e4_poesoff_eta0.25_dev": [
+   93.66666666666667,
+   93.66666666666667,
+   95.33333333333334
+  ],
+  "ground_e4_poesoff_eta0_dev": [
+   93.66666666666667,
+   95.33333333333334,
+   93.66666666666667
+  ],
+  "ground_e4_poesoff_eta0.5_dev": [
+   95.33333333333334,
+   93.5,
+   93.83333333333333
+  ],
+  "ground_e4_poesoff_eta1_dev": [
+   93.83333333333333,
+   95.33333333333334,
+   93.33333333333333
+  ],
+  "ground_e4_poesoff_eta2_dev": [
+   93.33333333333333,
+   95.5,
+   94.16666666666667
+  ]
+ },
+ "movement": {
+  "ground_e4_poesoff_s0": {
+   "n_mentions": 865,
+   "cos_mean": 0.9988748416046187,
+   "cos_p05": 0.998751962184906,
+   "rel_step_mean": 0.04706622061798769,
+   "rel_step_p95": 0.05000956058502197,
+   "box_energy_before_mean": 0.9722961871696345,
+   "box_energy_after_mean": 0.8152039101788764,
+   "frac_energy_decreased": 0.9872832369942196,
+   "inside_box_before": 0.2751445086705202,
+   "inside_box_after": 0.3895953757225434
+  },
+  "ground_e4_poesoff_s2": {
+   "n_mentions": 867,
+   "cos_mean": 0.9989160439547371,
+   "cos_p05": 0.9987525939941406,
+   "rel_step_mean": 0.046057789268524246,
+   "rel_step_p95": 0.04999554678797722,
+   "box_energy_before_mean": 1.0504492510801917,
+   "box_energy_after_mean": 0.8706424070700505,
+   "frac_energy_decreased": 0.9838523644752019,
+   "inside_box_before": 0.3206459054209919,
+   "inside_box_after": 0.4429065743944637
+  },
+  "ground_e4_poesoff_s1": {
+   "n_mentions": 890,
+   "cos_mean": 0.9988967809784278,
+   "cos_p05": 0.9987523823976516,
+   "rel_step_mean": 0.04650724218645541,
+   "rel_step_p95": 0.05000036768615246,
+   "box_energy_before_mean": 1.149355678846327,
+   "box_energy_after_mean": 0.9576072547291772,
+   "frac_energy_decreased": 0.9932584269662922,
+   "inside_box_before": 0.2662921348314607,
+   "inside_box_after": 0.3292134831460674
+  },
+  "ground_gx23_s0": {
+   "n_mentions": 865,
+   "cos_mean": 0.998981210124286,
+   "cos_p05": 0.9987373352050781,
+   "rel_step_mean": 0.04411849234457736,
+   "rel_step_p95": 0.050299838185310364,
+   "box_energy_before_mean": 0.8757551818052468,
+   "box_energy_after_mean": 0.7544810233088587,
+   "frac_energy_decreased": 0.9849710982658959,
+   "inside_box_before": 0.33872832369942196,
+   "inside_box_after": 0.5595375722543353
+  }
+ },
+ "note": "E4 \u2014 POES training \u00d7 inference factorial. Arms (all same data/objectives/budget except the POES step):\n train-on/infer-off = deployed (gx23 ckpts, eta=0; config A POPE = ground_gx23s, config B captions = ground_gx23c8, certify = ground_gx23c)\n train-on/infer-on  = ground_gx23s_poeson / ground_gx23c8_poeson (eta x1, v4.2.7) [+ legacy E21 ground_gx23_poeson]\n train-off/infer-off = ground_e4_poesoff_inferoff (e4_poesoff ckpts: projection trained by the membership hinge only; log_eta untrained = eta_init)\n train-off/infer-on  = ground_e4_poesoff_inferon (DEV-selected multiplier of the UNTRAINED eta_init = 0.05 \u2014 disclosed)\nAlso: DEV sweep table and E47-style step statistics (nonzero-step frequency, step norm, energy change) when available."
+}

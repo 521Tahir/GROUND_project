@@ -7,7 +7,6 @@ warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at 
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
 warning: sections/04_method:3: Underfull \hbox (badness 1558) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
-warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
 warning: sections/07_setup:8: Underfull \hbox (badness 1005) in paragraph at lines 7--8
@@ -47,9 +46,9 @@ warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at 
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
+warning: sections/07_setup:4: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/07_setup:8: Underfull \hbox (badness 1005) in paragraph at lines 7--8
 warning: sections/07_setup:15: Underfull \hbox (badness 2277) in paragraph at lines 14--15
 warning: sections/07_setup:16: Underfull \hbox (badness 10000) in paragraph at lines 15--16
@@ -60,7 +59,6 @@ warning: sections/08_results:20: Overfull \hbox (176.69823pt too wide) in paragr
 warning: sections/08_results:34: Overfull \hbox (98.16423pt too wide) in paragraph at lines 1--34
 warning: sections/09_analysis:8: Underfull \vbox (badness 2343) has occurred while \output is active
 warning: sections/09_analysis:22: Underfull \hbox (badness 1527) in paragraph at lines 21--22
-warning: sections/09_analysis:44: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/10_no_improvement:5: Underfull \vbox (badness 10000) has occurred while \output is active
 warning: sections/10_no_improvement:17: Underfull \hbox (badness 3895) in paragraph at lines 16--17
 warning: sections/11_related:5: Underfull \hbox (badness 3428) in paragraph at lines 4--5
@@ -95,7 +93,6 @@ warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at 
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
 warning: sections/04_method:35: Underfull \hbox (badness 1484) in paragraph at lines 34--35
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
@@ -150,7 +147,6 @@ warning: sections/01_abstract:4: Underfull \hbox (badness 1092) in paragraph at 
 warning: sections/03_problem:13: Underfull \hbox (badness 1924) in paragraph at lines 12--13
 warning: sections/04_method:3: Underfull \hbox (badness 1117) in paragraph at lines 2--3
 warning: sections/04_method:3: Underfull \vbox (badness 10000) has occurred while \output is active
-warning: sections/04_method:21: Overfull \hbox (14.94302pt too wide) detected at line 21
 warning: sections/04_method:35: Underfull \hbox (badness 1484) in paragraph at lines 34--35
 warning: sections/05_guarantees:10: Underfull \hbox (badness 2443) in paragraph at lines 9--10
 warning: sections/06_benchmarks:7: Underfull \hbox (badness 1147) in paragraph at lines 6--7
@@ -208,6 +204,6 @@ warning: Object @ALG@line.6 already defined.
 warning: Object @ALG@line.7 already defined.
 warning: Object @ALG@line.8 already defined.
 note: Writing `main.blg` (1.40234375 KiB)
-note: Writing `main.pdf` (197.6318359375 KiB)
-note: Writing `main.log` (40.5537109375 KiB)
+note: Writing `main.log` (40.0556640625 KiB)
+note: Writing `main.pdf` (197.6171875 KiB)
 note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

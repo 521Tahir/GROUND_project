@@ -1,0 +1,1292 @@
+{
+ "Qwen2.5-VL-7B (frozen backbone)": {
+  "POPE-R F1\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_mmhal_n96_s4"
+   ]
+  }
+ },
+ "VCD": {
+  "POPE-R F1\u2191": {
+   "method": "vcd",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "vcd",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "vcd",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_vcd_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "vcd",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "vcd",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "vcd",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "vcd",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_vcd_mmhal_n96_s4"
+   ]
+  }
+ },
+ "OPERA": {
+  "POPE-R F1\u2191": {
+   "method": "opera",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "opera",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "opera",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "opera",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "opera",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "opera",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "opera",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_opera_mmhal_n96_s4"
+   ]
+  }
+ },
+ "SPIN": {
+  "POPE-R F1\u2191": {
+   "method": "spin",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "spin",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "spin",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "spin",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "spin",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "spin",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "spin",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_spin_mmhal_n96_s4"
+   ]
+  }
+ },
+ "MR-MKG": {
+  "POPE-R F1\u2191": {
+   "method": "mrmkg",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "mrmkg",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "mrmkg",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "mrmkg",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "mrmkg",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "mrmkg",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "mrmkg",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mrmkg_mmhal_n96_s4"
+   ]
+  }
+ },
+ "KG/Ontology-RAG": {
+  "POPE-R F1\u2191": {
+   "method": "kg_rag",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "kg_rag",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "kg_rag",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "kg_rag",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "kg_rag",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "kg_rag",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "kg_rag",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_kg_rag_mmhal_n96_s4"
+   ]
+  }
+ },
+ "Post-hoc DL verifier": {
+  "POPE-R F1\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E04/E04_posthoc_verifier_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "posthoc_verifier",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "posthoc_verifier",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_posthoc_verifier_mmhal_n96_s4"
+   ]
+  }
+ },
+ "ASD/AOD (DEV direction)": {
+  "POPE-R F1\u2191": {
+   "method": "aod",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "aod",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "aod",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "aod",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "aod",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "aod",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "aod",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_aod_mmhal_n96_s4"
+   ]
+  }
+ },
+ "VTI (port, DEV directions)": {
+  "POPE-R F1\u2191": {
+   "method": "vti",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "vti",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "vti",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "vti",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "vti",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "vti",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "vti",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E38/E38_vti_mmhal_n96_s4"
+   ]
+  }
+ },
+ "GROUND (deployed v4.2.7: A=gx23s, B=gx23c8)": {
+  "POPE-R F1\u2191": {
+   "method": "ground_gx23s",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "ground_gx23s",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23s",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "ground_gx23c8",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "ground_gx23c8",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "ground_gx23s",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "ground_gx23c8",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E54/E54_ground_gx23c8_mmhal_n96_s4"
+   ]
+  }
+ },
+ "GROUND-X v2.3 legacy runtime (v4.2.5, ground_gx23)": {
+  "POPE-R F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "ground_gx23",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_mmhal_n96_s4"
+   ]
+  }
+ },
+ "LLaVA-1.5-7B [other backbone, reference]": {
+  "POPE-R F1\u2191": {
+   "method": "llava_1_5_7b",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "llava_1_5_7b",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "llava_1_5_7b",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "llava_1_5_7b",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "llava_1_5_7b",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "llava_1_5_7b",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "llava_1_5_7b",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_1_5_7b_mmhal_n96_s4"
+   ]
+  }
+ },
+ "LLaVA-NeXT-7B [other backbone, reference]": {
+  "POPE-R F1\u2191": {
+   "method": "llava_next_7b",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_next_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "llava_next_7b",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_next_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "llava_next_7b",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_llava_next_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "llava_next_7b",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "llava_next_7b",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "llava_next_7b",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "llava_next_7b",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_llava_next_7b_mmhal_n96_s4"
+   ]
+  }
+ },
+ "InternVL2.5-8B [other backbone, reference]": {
+  "POPE-R F1\u2191": {
+   "method": "internvl2_5_8b",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_internvl2_5_8b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "internvl2_5_8b",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_internvl2_5_8b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "internvl2_5_8b",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E02/E02_internvl2_5_8b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "internvl2_5_8b",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "internvl2_5_8b",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "internvl2_5_8b",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "internvl2_5_8b",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_internvl2_5_8b_mmhal_n96_s4"
+   ]
+  }
+ },
+ "mPLUG-Owl3-7B [other backbone, reference]": {
+  "POPE-R F1\u2191": {
+   "method": "mplug_owl3_7b",
+   "bench": "pope",
+   "key": "f1_random",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-P F1\u2191": {
+   "method": "mplug_owl3_7b",
+   "bench": "pope",
+   "key": "f1_popular",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s4"
+   ]
+  },
+  "POPE-A F1\u2191": {
+   "method": "mplug_owl3_7b",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_pope_n1000_s4"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "mplug_owl3_7b",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s4"
+   ]
+  },
+  "CHAIR_i\u2193": {
+   "method": "mplug_owl3_7b",
+   "bench": "captions",
+   "key": "chair_i",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_captions_n500_s4"
+   ]
+  },
+  "AMBER-d F1\u2191": {
+   "method": "mplug_owl3_7b",
+   "bench": "amber_d",
+   "key": "descriminative_task_f1",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_amber_d_n3000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_amber_d_n3000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_amber_d_n3000_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_amber_d_n3000_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_amber_d_n3000_s4"
+   ]
+  },
+  "MMHal\u2191": {
+   "method": "mplug_owl3_7b",
+   "bench": "mmhal",
+   "key": "mmhal_score",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_mmhal_n96_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_mmhal_n96_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_mmhal_n96_s2",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_mmhal_n96_s3",
+    "/ceph_data/<USER>/GROUND_v2/results/E03/E03_mplug_owl3_7b_mmhal_n96_s4"
+   ]
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "versions": {
+  "2015": {
+   "concepts": 121,
+   "partial": 116,
+   "max_depth": 5
+  },
+  "2019": {
+   "concepts": 122,
+   "partial": 118,
+   "max_depth": 5
+  },
+  "2021": {
+   "concepts": 121,
+   "partial": 117,
+   "max_depth": 5
+  }
+ },
+ "leaves": 249,
+ "candidate_images": 2797,
+ "questions": {
+  "dev_2015": {
+   "closed": 8,
+   "yes": 4,
+   "open_partial": 600,
+   "images": 4
+  },
+  "test_2015": {
+   "closed": 16,
+   "yes": 8,
+   "open_partial": 600,
+   "images": 8
+  },
+  "dev_2019": {
+   "closed": 8,
+   "yes": 4,
+   "open_partial": 600,
+   "images": 4
+  },
+  "test_2019": {
+   "closed": 16,
+   "yes": 8,
+   "open_partial": 600,
+   "images": 8
+  },
+  "dev_2021": {
+   "closed": 8,
+   "yes": 4,
+   "open_partial": 600,
+   "images": 4
+  },
+  "test_2021": {
+   "closed": 16,
+   "yes": 8,
+   "open_partial": 600,
+   "images": 8
+  }
+ },
+ "leaf_queries_total": 21191
+}

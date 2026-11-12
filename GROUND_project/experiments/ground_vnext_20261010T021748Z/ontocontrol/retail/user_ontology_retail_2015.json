@@ -1,0 +1,3132 @@
+{
+ "Animals & Pet Supplies": {
+  "family": "RETAIL",
+  "path": "Animals & Pet Supplies",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Pet Supplies"
+    ]
+   }
+  ],
+  "members": [
+   "cat furniture",
+   "dog bed"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 107,
+  "depth": 1
+ },
+ "Pet Supplies": {
+  "family": "RETAIL",
+  "path": "Animals & Pet Supplies > Pet Supplies",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cat furniture",
+     "dog bed"
+    ]
+   }
+  ],
+  "members": [
+   "cat furniture",
+   "dog bed"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 106,
+  "depth": 2
+ },
+ "Apparel & Accessories": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Clothing",
+     "Clothing Accessories",
+     "Jewelry",
+     "handbag"
+    ]
+   }
+  ],
+  "members": [
+   "belt",
+   "coat",
+   "dress",
+   "earrings",
+   "handbag",
+   "jacket",
+   "necklace",
+   "shirt",
+   "shorts",
+   "sock",
+   "sports uniform",
+   "suit",
+   "sunglasses",
+   "swimwear",
+   "tiara",
+   "watch"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 172,
+  "depth": 1
+ },
+ "Clothing": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories > Clothing",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Outerwear",
+     "dress",
+     "shirt",
+     "shorts",
+     "sock",
+     "sports uniform",
+     "suit",
+     "swimwear"
+    ]
+   }
+  ],
+  "members": [
+   "coat",
+   "dress",
+   "jacket",
+   "shirt",
+   "shorts",
+   "sock",
+   "sports uniform",
+   "suit",
+   "swimwear"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 92,
+  "depth": 2
+ },
+ "Outerwear": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories > Clothing > Outerwear",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Coats & Jackets",
+     "suit"
+    ]
+   }
+  ],
+  "members": [
+   "coat",
+   "jacket",
+   "suit"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 4,
+  "depth": 3
+ },
+ "Coats & Jackets": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories > Clothing > Outerwear > Coats & Jackets",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "coat",
+     "jacket"
+    ]
+   }
+  ],
+  "members": [
+   "coat",
+   "jacket"
+  ],
+  "status": "ok",
+  "n_unmapped_product_types": 0,
+  "depth": 4
+ },
+ "Clothing Accessories": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories > Clothing Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "belt",
+     "sunglasses",
+     "tiara"
+    ]
+   }
+  ],
+  "members": [
+   "belt",
+   "sunglasses",
+   "tiara"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 46,
+  "depth": 2
+ },
+ "Jewelry": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories > Jewelry",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "earrings",
+     "necklace",
+     "watch"
+    ]
+   }
+  ],
+  "members": [
+   "earrings",
+   "necklace",
+   "watch"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 10,
+  "depth": 2
+ },
+ "Arts & Entertainment": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Hobbies & Creative Arts",
+     "Party & Celebration"
+    ]
+   }
+  ],
+  "members": [
+   "accordion",
+   "balloon",
+   "cello",
+   "chime",
+   "curtain",
+   "drinking straw",
+   "flute",
+   "guitar",
+   "harmonica",
+   "harp",
+   "musical keyboard",
+   "oboe",
+   "piano",
+   "ratchet",
+   "ruler",
+   "saxophone",
+   "sewing machine",
+   "stool",
+   "stretcher",
+   "trombone",
+   "trumpet",
+   "violin"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 383,
+  "depth": 1
+ },
+ "Hobbies & Creative Arts": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Arts & Crafts",
+     "Musical Instrument & Orchestra Accessories",
+     "Musical Instruments"
+    ]
+   }
+  ],
+  "members": [
+   "accordion",
+   "cello",
+   "chime",
+   "flute",
+   "guitar",
+   "harmonica",
+   "harp",
+   "musical keyboard",
+   "oboe",
+   "piano",
+   "ratchet",
+   "ruler",
+   "saxophone",
+   "sewing machine",
+   "stool",
+   "stretcher",
+   "trombone",
+   "trumpet",
+   "violin"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 340,
+  "depth": 2
+ },
+ "Arts & Crafts": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Art & Crafting Tools"
+    ]
+   }
+  ],
+  "members": [
+   "ruler",
+   "sewing machine",
+   "stretcher"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 137,
+  "depth": 3
+ },
+ "Art & Crafting Tools": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts > Art & Crafting Tools",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ruler",
+     "sewing machine",
+     "stretcher"
+    ]
+   }
+  ],
+  "members": [
+   "ruler",
+   "sewing machine",
+   "stretcher"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 47,
+  "depth": 4
+ },
+ "Musical Instrument & Orchestra Accessories": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "oboe",
+     "stool"
+    ]
+   }
+  ],
+  "members": [
+   "oboe",
+   "stool"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 120,
+  "depth": 3
+ },
+ "Musical Instruments": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Brass Instruments",
+     "Percussion",
+     "String Instruments",
+     "Woodwinds",
+     "accordion",
+     "musical keyboard",
+     "piano"
+    ]
+   }
+  ],
+  "members": [
+   "accordion",
+   "cello",
+   "chime",
+   "flute",
+   "guitar",
+   "harmonica",
+   "harp",
+   "musical keyboard",
+   "oboe",
+   "piano",
+   "ratchet",
+   "saxophone",
+   "trombone",
+   "trumpet",
+   "violin"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 45,
+  "depth": 3
+ },
+ "Brass Instruments": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > Brass Instruments",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "trombone",
+     "trumpet"
+    ]
+   }
+  ],
+  "members": [
+   "trombone",
+   "trumpet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 4,
+  "depth": 4
+ },
+ "Percussion": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > Percussion",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Hand Percussion"
+    ]
+   }
+  ],
+  "members": [
+   "chime",
+   "ratchet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 25,
+  "depth": 4
+ },
+ "Hand Percussion": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > Percussion > Hand Percussion",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chime",
+     "ratchet"
+    ]
+   }
+  ],
+  "members": [
+   "chime",
+   "ratchet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 15,
+  "depth": 5
+ },
+ "String Instruments": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > String Instruments",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cello",
+     "guitar",
+     "harp",
+     "violin"
+    ]
+   }
+  ],
+  "members": [
+   "cello",
+   "guitar",
+   "harp",
+   "violin"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 2,
+  "depth": 4
+ },
+ "Woodwinds": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Hobbies & Creative Arts > Musical Instruments > Woodwinds",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "flute",
+     "harmonica",
+     "oboe",
+     "saxophone"
+    ]
+   }
+  ],
+  "members": [
+   "flute",
+   "harmonica",
+   "oboe",
+   "saxophone"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 10,
+  "depth": 4
+ },
+ "Party & Celebration": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Party & Celebration",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Party Supplies"
+    ]
+   }
+  ],
+  "members": [
+   "balloon",
+   "curtain",
+   "drinking straw"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 42,
+  "depth": 2
+ },
+ "Party Supplies": {
+  "family": "RETAIL",
+  "path": "Arts & Entertainment > Party & Celebration > Party Supplies",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "balloon",
+     "curtain",
+     "drinking straw"
+    ]
+   }
+  ],
+  "members": [
+   "balloon",
+   "curtain",
+   "drinking straw"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 26,
+  "depth": 3
+ },
+ "Business & Industrial": {
+  "family": "RETAIL",
+  "path": "Business & Industrial",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Medical",
+     "barrel",
+     "beaker",
+     "coin",
+     "door",
+     "plate",
+     "television"
+    ]
+   }
+  ],
+  "members": [
+   "barrel",
+   "beaker",
+   "cart",
+   "coin",
+   "door",
+   "plate",
+   "stethoscope",
+   "syringe",
+   "television"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 166,
+  "depth": 1
+ },
+ "Medical": {
+  "family": "RETAIL",
+  "path": "Business & Industrial > Medical",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cart",
+     "stethoscope",
+     "syringe"
+    ]
+   }
+  ],
+  "members": [
+   "cart",
+   "stethoscope",
+   "syringe"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 29,
+  "depth": 2
+ },
+ "Cameras & Optics": {
+  "family": "RETAIL",
+  "path": "Cameras & Optics",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Camera & Optic Accessories",
+     "binoculars",
+     "camera"
+    ]
+   }
+  ],
+  "members": [
+   "binoculars",
+   "camera",
+   "door",
+   "tripod"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 82,
+  "depth": 1
+ },
+ "Camera & Optic Accessories": {
+  "family": "RETAIL",
+  "path": "Cameras & Optics > Camera & Optic Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "camera",
+     "door",
+     "tripod"
+    ]
+   }
+  ],
+  "members": [
+   "camera",
+   "door",
+   "tripod"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 43,
+  "depth": 2
+ },
+ "Electronics": {
+  "family": "RETAIL",
+  "path": "Electronics",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Audio",
+     "Communications",
+     "Computers",
+     "Electronics Accessories",
+     "Print, Copy, Scan & Fax",
+     "Video",
+     "printer"
+    ]
+   }
+  ],
+  "members": [
+   "computer monitor",
+   "corded phone",
+   "fax",
+   "headphones",
+   "laptop",
+   "microphone",
+   "mobile phone",
+   "printer",
+   "remote control",
+   "tablet computer",
+   "television"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 317,
+  "depth": 1
+ },
+ "Audio": {
+  "family": "RETAIL",
+  "path": "Electronics > Audio",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Audio Components"
+    ]
+   }
+  ],
+  "members": [
+   "headphones",
+   "microphone"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 50,
+  "depth": 2
+ },
+ "Audio Components": {
+  "family": "RETAIL",
+  "path": "Electronics > Audio > Audio Components",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "headphones",
+     "microphone"
+    ]
+   }
+  ],
+  "members": [
+   "headphones",
+   "microphone"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 17,
+  "depth": 3
+ },
+ "Communications": {
+  "family": "RETAIL",
+  "path": "Electronics > Communications",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Telephony"
+    ]
+   }
+  ],
+  "members": [
+   "corded phone",
+   "mobile phone"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 21,
+  "depth": 2
+ },
+ "Telephony": {
+  "family": "RETAIL",
+  "path": "Electronics > Communications > Telephony",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "corded phone",
+     "mobile phone"
+    ]
+   }
+  ],
+  "members": [
+   "corded phone",
+   "mobile phone"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 11,
+  "depth": 3
+ },
+ "Computers": {
+  "family": "RETAIL",
+  "path": "Electronics > Computers",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "laptop",
+     "tablet computer"
+    ]
+   }
+  ],
+  "members": [
+   "laptop",
+   "tablet computer"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 10,
+  "depth": 2
+ },
+ "Electronics Accessories": {
+  "family": "RETAIL",
+  "path": "Electronics > Electronics Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mobile phone",
+     "remote control"
+    ]
+   }
+  ],
+  "members": [
+   "mobile phone",
+   "remote control"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 133,
+  "depth": 2
+ },
+ "Print, Copy, Scan & Fax": {
+  "family": "RETAIL",
+  "path": "Electronics > Print, Copy, Scan & Fax",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fax",
+     "printer"
+    ]
+   }
+  ],
+  "members": [
+   "fax",
+   "printer"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 14,
+  "depth": 2
+ },
+ "Video": {
+  "family": "RETAIL",
+  "path": "Electronics > Video",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "computer monitor",
+     "television"
+    ]
+   }
+  ],
+  "members": [
+   "computer monitor",
+   "television"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 26,
+  "depth": 2
+ },
+ "Food, Beverages & Tobacco": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Beverages",
+     "Food Items"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "artichoke",
+   "asparagus",
+   "bagel",
+   "banana",
+   "beer",
+   "bread",
+   "broccoli",
+   "cabbage",
+   "cake",
+   "candy",
+   "carrot",
+   "cheese",
+   "coconut",
+   "coffee",
+   "cookie",
+   "cream",
+   "cucumber",
+   "egg",
+   "grape",
+   "grapefruit",
+   "guacamole",
+   "ice cream",
+   "juice",
+   "lemon",
+   "mango",
+   "milk",
+   "muffin",
+   "mushroom",
+   "orange",
+   "pasta",
+   "peach",
+   "pear",
+   "pineapple",
+   "pomegranate",
+   "popcorn",
+   "potato",
+   "pretzel",
+   "radish",
+   "tart",
+   "tea",
+   "tomato",
+   "waffle",
+   "wine"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 270,
+  "depth": 1
+ },
+ "Beverages": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Beverages",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Alcoholic Beverages",
+     "coffee",
+     "juice",
+     "milk",
+     "tea"
+    ]
+   }
+  ],
+  "members": [
+   "beer",
+   "coffee",
+   "juice",
+   "milk",
+   "tea",
+   "wine"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 23,
+  "depth": 2
+ },
+ "Alcoholic Beverages": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Beverages > Alcoholic Beverages",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "beer",
+     "wine"
+    ]
+   }
+  ],
+  "members": [
+   "beer",
+   "wine"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 13,
+  "depth": 3
+ },
+ "Food Items": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Bakery",
+     "Cooking & Baking Ingredients",
+     "Dairy Products",
+     "Fruits & Vegetables",
+     "Snack Foods",
+     "candy",
+     "egg",
+     "guacamole",
+     "ice cream",
+     "pasta"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "artichoke",
+   "asparagus",
+   "bagel",
+   "banana",
+   "bread",
+   "broccoli",
+   "cabbage",
+   "cake",
+   "candy",
+   "carrot",
+   "cheese",
+   "coconut",
+   "cookie",
+   "cream",
+   "cucumber",
+   "egg",
+   "grape",
+   "grapefruit",
+   "guacamole",
+   "ice cream",
+   "lemon",
+   "mango",
+   "muffin",
+   "mushroom",
+   "orange",
+   "pasta",
+   "peach",
+   "pear",
+   "pineapple",
+   "pomegranate",
+   "popcorn",
+   "potato",
+   "pretzel",
+   "radish",
+   "tart",
+   "tomato",
+   "waffle"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 241,
+  "depth": 2
+ },
+ "Bakery": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Bakery",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bagel",
+     "bread",
+     "cake",
+     "cookie",
+     "muffin",
+     "tart"
+    ]
+   }
+  ],
+  "members": [
+   "bagel",
+   "bread",
+   "cake",
+   "cookie",
+   "muffin",
+   "tart"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 9,
+  "depth": 3
+ },
+ "Cooking & Baking Ingredients": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Cooking & Baking Ingredients",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Dough",
+     "lemon",
+     "waffle"
+    ]
+   }
+  ],
+  "members": [
+   "bread",
+   "cookie",
+   "lemon",
+   "waffle"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 33,
+  "depth": 3
+ },
+ "Dough": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Cooking & Baking Ingredients > Dough",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bread",
+     "cookie"
+    ]
+   }
+  ],
+  "members": [
+   "bread",
+   "cookie"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 1,
+  "depth": 4
+ },
+ "Dairy Products": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Dairy Products",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cheese",
+     "cream"
+    ]
+   }
+  ],
+  "members": [
+   "cheese",
+   "cream"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 6,
+  "depth": 3
+ },
+ "Fruits & Vegetables": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Fresh & Frozen Fruits",
+     "Fresh & Frozen Vegetables"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "artichoke",
+   "asparagus",
+   "banana",
+   "broccoli",
+   "cabbage",
+   "carrot",
+   "coconut",
+   "cucumber",
+   "grape",
+   "grapefruit",
+   "lemon",
+   "mango",
+   "mushroom",
+   "orange",
+   "peach",
+   "pear",
+   "pineapple",
+   "pomegranate",
+   "potato",
+   "radish",
+   "tomato"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 108,
+  "depth": 3
+ },
+ "Fresh & Frozen Fruits": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Citrus Fruits",
+     "Stone Fruits",
+     "apple",
+     "banana",
+     "coconut",
+     "grape",
+     "pear",
+     "pineapple",
+     "pomegranate"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "coconut",
+   "grape",
+   "grapefruit",
+   "lemon",
+   "mango",
+   "orange",
+   "peach",
+   "pear",
+   "pineapple",
+   "pomegranate"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 42,
+  "depth": 4
+ },
+ "Citrus Fruits": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits > Citrus Fruits",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "grapefruit",
+     "lemon",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "grapefruit",
+   "lemon",
+   "orange"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 4,
+  "depth": 5
+ },
+ "Stone Fruits": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits > Stone Fruits",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mango",
+     "peach"
+    ]
+   }
+  ],
+  "members": [
+   "mango",
+   "peach"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 4,
+  "depth": 5
+ },
+ "Fresh & Frozen Vegetables": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Vegetables",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "artichoke",
+     "asparagus",
+     "broccoli",
+     "cabbage",
+     "carrot",
+     "cucumber",
+     "mushroom",
+     "potato",
+     "radish",
+     "tomato"
+    ]
+   }
+  ],
+  "members": [
+   "artichoke",
+   "asparagus",
+   "broccoli",
+   "cabbage",
+   "carrot",
+   "cucumber",
+   "mushroom",
+   "potato",
+   "radish",
+   "tomato"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 59,
+  "depth": 4
+ },
+ "Snack Foods": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Snack Foods",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "popcorn",
+     "pretzel"
+    ]
+   }
+  ],
+  "members": [
+   "popcorn",
+   "pretzel"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 16,
+  "depth": 3
+ },
+ "Furniture": {
+  "family": "RETAIL",
+  "path": "Furniture",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Cabinets & Storage",
+     "Chairs",
+     "Tables",
+     "bench",
+     "bookcase",
+     "cart",
+     "chair",
+     "desk"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "bookcase",
+   "cart",
+   "chair",
+   "coffee table",
+   "desk",
+   "nightstand",
+   "stool",
+   "wardrobe",
+   "wine",
+   "wine rack"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 88,
+  "depth": 1
+ },
+ "Cabinets & Storage": {
+  "family": "RETAIL",
+  "path": "Furniture > Cabinets & Storage",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "wardrobe",
+     "wine",
+     "wine rack"
+    ]
+   }
+  ],
+  "members": [
+   "wardrobe",
+   "wine",
+   "wine rack"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 13,
+  "depth": 2
+ },
+ "Chairs": {
+  "family": "RETAIL",
+  "path": "Furniture > Chairs",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chair",
+     "stool"
+    ]
+   }
+  ],
+  "members": [
+   "chair",
+   "stool"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 11,
+  "depth": 2
+ },
+ "Tables": {
+  "family": "RETAIL",
+  "path": "Furniture > Tables",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "coffee table",
+     "nightstand"
+    ]
+   }
+  ],
+  "members": [
+   "coffee table",
+   "nightstand"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 8,
+  "depth": 2
+ },
+ "Hardware": {
+  "family": "RETAIL",
+  "path": "Hardware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Building Materials",
+     "Plumbing",
+     "Tools",
+     "drill",
+     "fountain",
+     "light switch",
+     "nail",
+     "tank"
+    ]
+   }
+  ],
+  "members": [
+   "axe",
+   "bathtub",
+   "bidet",
+   "chime",
+   "countertop",
+   "door",
+   "drill",
+   "flashlight",
+   "fountain",
+   "grinder",
+   "hammer",
+   "ladder",
+   "light switch",
+   "nail",
+   "ruler",
+   "screwdriver",
+   "sink",
+   "stapler",
+   "tank",
+   "tap",
+   "toilet",
+   "window",
+   "wrench"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 424,
+  "depth": 1
+ },
+ "Building Materials": {
+  "family": "RETAIL",
+  "path": "Hardware > Building Materials",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chime",
+     "countertop",
+     "door",
+     "window"
+    ]
+   }
+  ],
+  "members": [
+   "chime",
+   "countertop",
+   "door",
+   "window"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 32,
+  "depth": 2
+ },
+ "Plumbing": {
+  "family": "RETAIL",
+  "path": "Hardware > Plumbing",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Plumbing Fixture Hardware & Parts",
+     "Plumbing Fixtures"
+    ]
+   }
+  ],
+  "members": [
+   "bathtub",
+   "bidet",
+   "sink",
+   "toilet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 61,
+  "depth": 2
+ },
+ "Plumbing Fixture Hardware & Parts": {
+  "family": "RETAIL",
+  "path": "Hardware > Plumbing > Plumbing Fixture Hardware & Parts",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bathtub",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "bathtub",
+   "toilet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 31,
+  "depth": 3
+ },
+ "Plumbing Fixtures": {
+  "family": "RETAIL",
+  "path": "Hardware > Plumbing > Plumbing Fixtures",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Toilets & Bidets",
+     "bathtub",
+     "sink"
+    ]
+   }
+  ],
+  "members": [
+   "bathtub",
+   "bidet",
+   "sink",
+   "toilet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 6,
+  "depth": 3
+ },
+ "Toilets & Bidets": {
+  "family": "RETAIL",
+  "path": "Hardware > Plumbing > Plumbing Fixtures > Toilets & Bidets",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bidet",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "bidet",
+   "toilet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 1,
+  "depth": 4
+ },
+ "Tools": {
+  "family": "RETAIL",
+  "path": "Hardware > Tools",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "axe",
+     "drill",
+     "flashlight",
+     "grinder",
+     "hammer",
+     "ladder",
+     "ruler",
+     "screwdriver",
+     "stapler",
+     "tap",
+     "wrench"
+    ]
+   }
+  ],
+  "members": [
+   "axe",
+   "drill",
+   "flashlight",
+   "grinder",
+   "hammer",
+   "ladder",
+   "ruler",
+   "screwdriver",
+   "stapler",
+   "tap",
+   "wrench"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 153,
+  "depth": 2
+ },
+ "Health & Beauty": {
+  "family": "RETAIL",
+  "path": "Health & Beauty",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Health Care",
+     "Personal Care"
+    ]
+   }
+  ],
+  "members": [
+   "cream",
+   "crutch",
+   "face powder",
+   "hair dryer",
+   "lipstick",
+   "mug",
+   "perfume",
+   "spoon",
+   "toothbrush",
+   "wheelchair"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 271,
+  "depth": 1
+ },
+ "Health Care": {
+  "family": "RETAIL",
+  "path": "Health & Beauty > Health Care",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Mobility & Accessibility"
+    ]
+   }
+  ],
+  "members": [
+   "crutch",
+   "wheelchair"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 70,
+  "depth": 2
+ },
+ "Mobility & Accessibility": {
+  "family": "RETAIL",
+  "path": "Health & Beauty > Health Care > Mobility & Accessibility",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "crutch",
+     "wheelchair"
+    ]
+   }
+  ],
+  "members": [
+   "crutch",
+   "wheelchair"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 8,
+  "depth": 3
+ },
+ "Personal Care": {
+  "family": "RETAIL",
+  "path": "Health & Beauty > Personal Care",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Cosmetics",
+     "cream",
+     "hair dryer",
+     "mug",
+     "spoon",
+     "toothbrush"
+    ]
+   }
+  ],
+  "members": [
+   "cream",
+   "face powder",
+   "hair dryer",
+   "lipstick",
+   "mug",
+   "perfume",
+   "spoon",
+   "toothbrush"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 196,
+  "depth": 2
+ },
+ "Cosmetics": {
+  "family": "RETAIL",
+  "path": "Health & Beauty > Personal Care > Cosmetics",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Makeup",
+     "perfume"
+    ]
+   }
+  ],
+  "members": [
+   "face powder",
+   "lipstick",
+   "perfume"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 91,
+  "depth": 3
+ },
+ "Makeup": {
+  "family": "RETAIL",
+  "path": "Health & Beauty > Personal Care > Cosmetics > Makeup",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "face powder",
+     "lipstick"
+    ]
+   }
+  ],
+  "members": [
+   "face powder",
+   "lipstick"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 21,
+  "depth": 4
+ },
+ "Home & Garden": {
+  "family": "RETAIL",
+  "path": "Home & Garden",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Bathroom Accessories",
+     "Decor",
+     "Household Appliances",
+     "Household Supplies",
+     "Kitchen & Dining",
+     "Lawn & Garden",
+     "Lighting",
+     "Linens & Bedding",
+     "fireplace",
+     "swimming pool"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "blender",
+   "bottle opener",
+   "bowl",
+   "cake stand",
+   "can opener",
+   "candle",
+   "ceiling fan",
+   "chainsaw",
+   "chair",
+   "chopsticks",
+   "coat",
+   "cocktail",
+   "cocktail shaker",
+   "coffee",
+   "countertop",
+   "curtain",
+   "cutting board",
+   "desk",
+   "dishwasher",
+   "drawer",
+   "facial tissue holder",
+   "fireplace",
+   "flag",
+   "fork",
+   "fountain",
+   "frying pan",
+   "hand dryer",
+   "humidifier",
+   "ladle",
+   "lamp",
+   "light bulb",
+   "lobster",
+   "measuring cup",
+   "microwave oven",
+   "mirror",
+   "mixing bowl",
+   "muffin",
+   "mug",
+   "oven",
+   "paper towel",
+   "picnic basket",
+   "picture frame",
+   "pillow",
+   "pizza cutter",
+   "plate",
+   "popcorn",
+   "poster",
+   "pressure cooker",
+   "refrigerator",
+   "serving tray",
+   "slow cooker",
+   "spatula",
+   "spoon",
+   "swimming pool",
+   "tap",
+   "toaster",
+   "toilet paper",
+   "towel",
+   "vase",
+   "waffle iron",
+   "wall clock",
+   "washing machine",
+   "whisk",
+   "window blind",
+   "wok"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 809,
+  "depth": 1
+ },
+ "Bathroom Accessories": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Bathroom Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "facial tissue holder",
+     "hand dryer"
+    ]
+   }
+  ],
+  "members": [
+   "facial tissue holder",
+   "hand dryer"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 19,
+  "depth": 2
+ },
+ "Decor": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Decor",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Clocks",
+     "Window Treatments",
+     "candle",
+     "chair",
+     "coat",
+     "curtain",
+     "flag",
+     "fountain",
+     "mirror",
+     "picture frame",
+     "poster",
+     "vase"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "candle",
+   "chair",
+   "coat",
+   "curtain",
+   "desk",
+   "flag",
+   "fountain",
+   "mirror",
+   "picture frame",
+   "poster",
+   "vase",
+   "wall clock",
+   "window blind"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 98,
+  "depth": 2
+ },
+ "Clocks": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Decor > Clocks",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "alarm clock",
+     "desk",
+     "wall clock"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "desk",
+   "wall clock"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 1,
+  "depth": 3
+ },
+ "Window Treatments": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Decor > Window Treatments",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "curtain",
+     "window blind"
+    ]
+   }
+  ],
+  "members": [
+   "curtain",
+   "window blind"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 4,
+  "depth": 3
+ },
+ "Household Appliances": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Household Appliances",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Climate Control Appliances",
+     "washing machine"
+    ]
+   }
+  ],
+  "members": [
+   "ceiling fan",
+   "desk",
+   "humidifier",
+   "washing machine"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 28,
+  "depth": 2
+ },
+ "Climate Control Appliances": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Household Appliances > Climate Control Appliances",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Fans",
+     "humidifier"
+    ]
+   }
+  ],
+  "members": [
+   "ceiling fan",
+   "desk",
+   "humidifier"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 13,
+  "depth": 3
+ },
+ "Fans": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Household Appliances > Climate Control Appliances > Fans",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ceiling fan",
+     "desk"
+    ]
+   }
+  ],
+  "members": [
+   "ceiling fan",
+   "desk"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 3,
+  "depth": 4
+ },
+ "Household Supplies": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Household Supplies",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Household Paper Products",
+     "drawer",
+     "oven"
+    ]
+   }
+  ],
+  "members": [
+   "drawer",
+   "oven",
+   "paper towel",
+   "toilet paper"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 106,
+  "depth": 2
+ },
+ "Household Paper Products": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Household Supplies > Household Paper Products",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "paper towel",
+     "toilet paper"
+    ]
+   }
+  ],
+  "members": [
+   "paper towel",
+   "toilet paper"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 2,
+  "depth": 3
+ },
+ "Kitchen & Dining": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Barware",
+     "Cookware & Bakeware",
+     "Kitchen Appliances",
+     "Kitchen Tools & Utensils",
+     "Tableware",
+     "oven",
+     "picnic basket"
+    ]
+   }
+  ],
+  "members": [
+   "blender",
+   "bottle opener",
+   "bowl",
+   "cake stand",
+   "can opener",
+   "chopsticks",
+   "cocktail",
+   "cocktail shaker",
+   "coffee",
+   "countertop",
+   "cutting board",
+   "dishwasher",
+   "fork",
+   "frying pan",
+   "ladle",
+   "lobster",
+   "measuring cup",
+   "microwave oven",
+   "mixing bowl",
+   "muffin",
+   "mug",
+   "oven",
+   "picnic basket",
+   "pizza cutter",
+   "plate",
+   "popcorn",
+   "pressure cooker",
+   "refrigerator",
+   "serving tray",
+   "slow cooker",
+   "spatula",
+   "spoon",
+   "tap",
+   "toaster",
+   "waffle iron",
+   "whisk",
+   "wok"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 304,
+  "depth": 2
+ },
+ "Barware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Barware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Cocktail Shakers & Tools",
+     "cocktail",
+     "tap"
+    ]
+   }
+  ],
+  "members": [
+   "bottle opener",
+   "cocktail",
+   "cocktail shaker",
+   "tap"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 16,
+  "depth": 3
+ },
+ "Cocktail Shakers & Tools": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Barware > Cocktail Shakers & Tools",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle opener",
+     "cocktail shaker"
+    ]
+   }
+  ],
+  "members": [
+   "bottle opener",
+   "cocktail shaker"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 3,
+  "depth": 4
+ },
+ "Cookware & Bakeware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Cookware & Bakeware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Cookware",
+     "muffin",
+     "pressure cooker"
+    ]
+   }
+  ],
+  "members": [
+   "frying pan",
+   "muffin",
+   "pressure cooker",
+   "wok"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 33,
+  "depth": 3
+ },
+ "Cookware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Cookware & Bakeware > Cookware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frying pan",
+     "pressure cooker",
+     "wok"
+    ]
+   }
+  ],
+  "members": [
+   "frying pan",
+   "pressure cooker",
+   "wok"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 14,
+  "depth": 4
+ },
+ "Kitchen Appliances": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Toasters & Grills",
+     "blender",
+     "dishwasher",
+     "microwave oven",
+     "oven",
+     "refrigerator",
+     "slow cooker",
+     "wok"
+    ]
+   }
+  ],
+  "members": [
+   "blender",
+   "countertop",
+   "dishwasher",
+   "microwave oven",
+   "muffin",
+   "oven",
+   "refrigerator",
+   "slow cooker",
+   "toaster",
+   "waffle iron",
+   "wok"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 62,
+  "depth": 3
+ },
+ "Toasters & Grills": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Toasters & Grills",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "countertop",
+     "muffin",
+     "oven",
+     "toaster",
+     "waffle iron"
+    ]
+   }
+  ],
+  "members": [
+   "countertop",
+   "muffin",
+   "oven",
+   "toaster",
+   "waffle iron"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 5,
+  "depth": 4
+ },
+ "Kitchen Tools & Utensils": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Measuring Cups & Spoons",
+     "can opener",
+     "cutting board",
+     "ladle",
+     "lobster",
+     "mixing bowl",
+     "pizza cutter",
+     "popcorn",
+     "spatula",
+     "whisk"
+    ]
+   }
+  ],
+  "members": [
+   "can opener",
+   "cutting board",
+   "ladle",
+   "lobster",
+   "measuring cup",
+   "mixing bowl",
+   "pizza cutter",
+   "popcorn",
+   "spatula",
+   "spoon",
+   "whisk"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 87,
+  "depth": 3
+ },
+ "Measuring Cups & Spoons": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils > Measuring Cups & Spoons",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "measuring cup",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "measuring cup",
+   "spoon"
+  ],
+  "status": "ok",
+  "n_unmapped_product_types": 0,
+  "depth": 4
+ },
+ "Tableware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Dinnerware",
+     "Drinkware",
+     "Flatware",
+     "Serveware",
+     "coffee"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "cake stand",
+   "chopsticks",
+   "coffee",
+   "fork",
+   "mug",
+   "plate",
+   "serving tray",
+   "spoon"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 25,
+  "depth": 3
+ },
+ "Dinnerware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware > Dinnerware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "plate"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "plate"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 1,
+  "depth": 4
+ },
+ "Drinkware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware > Drinkware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "coffee",
+     "mug"
+    ]
+   }
+  ],
+  "members": [
+   "coffee",
+   "mug"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 5,
+  "depth": 4
+ },
+ "Flatware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware > Flatware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chopsticks",
+     "fork",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "chopsticks",
+   "fork",
+   "spoon"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 3,
+  "depth": 4
+ },
+ "Serveware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware > Serveware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cake stand",
+     "serving tray"
+    ]
+   }
+  ],
+  "members": [
+   "cake stand",
+   "serving tray"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 9,
+  "depth": 4
+ },
+ "Lawn & Garden": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Lawn & Garden",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chainsaw",
+     "plate"
+    ]
+   }
+  ],
+  "members": [
+   "chainsaw",
+   "plate"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 119,
+  "depth": 2
+ },
+ "Lighting": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Lighting",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "lamp",
+     "light bulb"
+    ]
+   }
+  ],
+  "members": [
+   "lamp",
+   "light bulb"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 20,
+  "depth": 2
+ },
+ "Linens & Bedding": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Linens & Bedding",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pillow",
+     "towel"
+    ]
+   }
+  ],
+  "members": [
+   "pillow",
+   "towel"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 20,
+  "depth": 2
+ },
+ "Luggage & Bags": {
+  "family": "RETAIL",
+  "path": "Luggage & Bags",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "briefcase",
+     "suitcase"
+    ]
+   }
+  ],
+  "members": [
+   "backpack",
+   "briefcase",
+   "suitcase"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 17,
+  "depth": 1
+ },
+ "Media": {
+  "family": "RETAIL",
+  "path": "Media",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "book",
+     "camera"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "camera"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 13,
+  "depth": 1
+ },
+ "Office Supplies": {
+  "family": "RETAIL",
+  "path": "Office Supplies",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Filing & Organization",
+     "General Office Supplies",
+     "Office Instruments",
+     "calculator"
+    ]
+   }
+  ],
+  "members": [
+   "calculator",
+   "envelope",
+   "eraser",
+   "pen",
+   "pencil case",
+   "pencil sharpener",
+   "printer",
+   "stapler",
+   "tap"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 114,
+  "depth": 1
+ },
+ "Filing & Organization": {
+  "family": "RETAIL",
+  "path": "Office Supplies > Filing & Organization",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Pen & Pencil Cases"
+    ]
+   }
+  ],
+  "members": [
+   "pen",
+   "pencil case"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 22,
+  "depth": 2
+ },
+ "Pen & Pencil Cases": {
+  "family": "RETAIL",
+  "path": "Office Supplies > Filing & Organization > Pen & Pencil Cases",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pen",
+     "pencil case"
+    ]
+   }
+  ],
+  "members": [
+   "pen",
+   "pencil case"
+  ],
+  "status": "ok",
+  "n_unmapped_product_types": 0,
+  "depth": 3
+ },
+ "General Office Supplies": {
+  "family": "RETAIL",
+  "path": "Office Supplies > General Office Supplies",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Correction Fluids, Pens & Tapes",
+     "Paper Products",
+     "eraser"
+    ]
+   }
+  ],
+  "members": [
+   "envelope",
+   "eraser",
+   "pen",
+   "printer",
+   "tap"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 26,
+  "depth": 2
+ },
+ "Correction Fluids, Pens & Tapes": {
+  "family": "RETAIL",
+  "path": "Office Supplies > General Office Supplies > Correction Fluids, Pens & Tapes",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pen",
+     "tap"
+    ]
+   }
+  ],
+  "members": [
+   "pen",
+   "tap"
+  ],
+  "status": "ok",
+  "n_unmapped_product_types": 0,
+  "depth": 3
+ },
+ "Paper Products": {
+  "family": "RETAIL",
+  "path": "Office Supplies > General Office Supplies > Paper Products",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "envelope",
+     "printer"
+    ]
+   }
+  ],
+  "members": [
+   "envelope",
+   "printer"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 12,
+  "depth": 3
+ },
+ "Office Instruments": {
+  "family": "RETAIL",
+  "path": "Office Supplies > Office Instruments",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pen",
+     "pencil sharpener",
+     "stapler"
+    ]
+   }
+  ],
+  "members": [
+   "pen",
+   "pencil sharpener",
+   "stapler"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 18,
+  "depth": 2
+ },
+ "Sporting Goods": {
+  "family": "RETAIL",
+  "path": "Sporting Goods",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Athletics",
+     "Outdoor Recreation",
+     "billiard table",
+     "treadmill"
+    ]
+   }
+  ],
+  "members": [
+   "balance beam",
+   "baseball bat",
+   "belt",
+   "bicycle",
+   "bicycle helmet",
+   "bicycle wheel",
+   "billiard table",
+   "boot",
+   "box",
+   "canoe",
+   "cart",
+   "chair",
+   "cricket ball",
+   "flag",
+   "football",
+   "football helmet",
+   "goggles",
+   "golf ball",
+   "horn",
+   "lantern",
+   "paddle",
+   "parachute",
+   "plate",
+   "roller skates",
+   "rugby ball",
+   "scoreboard",
+   "shower",
+   "skateboard",
+   "ski",
+   "snowboard",
+   "surfboard",
+   "swim cap",
+   "tennis ball",
+   "tent",
+   "treadmill",
+   "unicycle",
+   "volleyball"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 605,
+  "depth": 1
+ },
+ "Athletics": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Athletics",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Baseball & Softball",
+     "Coaching & Officiating",
+     "Football",
+     "Tennis",
+     "balance beam",
+     "belt",
+     "cart",
+     "cricket ball",
+     "goggles",
+     "rugby ball",
+     "volleyball"
+    ]
+   }
+  ],
+  "members": [
+   "balance beam",
+   "baseball bat",
+   "belt",
+   "cart",
+   "chair",
+   "cricket ball",
+   "flag",
+   "football",
+   "football helmet",
+   "goggles",
+   "plate",
+   "rugby ball",
+   "scoreboard",
+   "tennis ball",
+   "volleyball"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 169,
+  "depth": 2
+ },
+ "Baseball & Softball": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Athletics > Baseball & Softball",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "plate"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "plate"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 13,
+  "depth": 3
+ },
+ "Coaching & Officiating": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Athletics > Coaching & Officiating",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chair",
+     "flag",
+     "scoreboard"
+    ]
+   }
+  ],
+  "members": [
+   "chair",
+   "flag",
+   "scoreboard"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 8,
+  "depth": 3
+ },
+ "Football": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Athletics > Football",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "football",
+     "football helmet"
+    ]
+   }
+  ],
+  "members": [
+   "football",
+   "football helmet"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 12,
+  "depth": 3
+ },
+ "Tennis": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Athletics > Tennis",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cart",
+     "tennis ball"
+    ]
+   }
+  ],
+  "members": [
+   "cart",
+   "tennis ball"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 9,
+  "depth": 3
+ },
+ "Outdoor Recreation": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Boating & Water Sports",
+     "Camping & Hiking",
+     "Cycling",
+     "Winter Sports & Activities",
+     "box",
+     "golf ball",
+     "parachute",
+     "roller skates",
+     "skateboard"
+    ]
+   }
+  ],
+  "members": [
+   "bicycle",
+   "bicycle helmet",
+   "bicycle wheel",
+   "boot",
+   "box",
+   "canoe",
+   "golf ball",
+   "horn",
+   "lantern",
+   "paddle",
+   "parachute",
+   "roller skates",
+   "shower",
+   "skateboard",
+   "ski",
+   "snowboard",
+   "surfboard",
+   "swim cap",
+   "tent",
+   "unicycle"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 350,
+  "depth": 2
+ },
+ "Boating & Water Sports": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Boating & Water Sports",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Boating & Rafting",
+     "boot",
+     "surfboard",
+     "swim cap"
+    ]
+   }
+  ],
+  "members": [
+   "boot",
+   "canoe",
+   "paddle",
+   "surfboard",
+   "swim cap"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 69,
+  "depth": 3
+ },
+ "Boating & Rafting": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Boating & Rafting",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "canoe",
+     "paddle"
+    ]
+   }
+  ],
+  "members": [
+   "canoe",
+   "paddle"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 8,
+  "depth": 4
+ },
+ "Camping & Hiking": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Camping & Hiking",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "lantern",
+     "shower",
+     "tent"
+    ]
+   }
+  ],
+  "members": [
+   "lantern",
+   "shower",
+   "tent"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 23,
+  "depth": 3
+ },
+ "Cycling": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Cycling",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bicycle",
+     "bicycle helmet",
+     "bicycle wheel",
+     "horn",
+     "unicycle"
+    ]
+   }
+  ],
+  "members": [
+   "bicycle",
+   "bicycle helmet",
+   "bicycle wheel",
+   "horn",
+   "unicycle"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 79,
+  "depth": 3
+ },
+ "Winter Sports & Activities": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Skiing & Snowboarding"
+    ]
+   }
+  ],
+  "members": [
+   "ski",
+   "snowboard"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 14,
+  "depth": 3
+ },
+ "Skiing & Snowboarding": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ski",
+     "snowboard"
+    ]
+   }
+  ],
+  "members": [
+   "ski",
+   "snowboard"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 9,
+  "depth": 4
+ },
+ "Toys & Games": {
+  "family": "RETAIL",
+  "path": "Toys & Games",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Toys"
+    ]
+   }
+  ],
+  "members": [
+   "doll",
+   "flying disc",
+   "kite",
+   "truck"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 137,
+  "depth": 1
+ },
+ "Toys": {
+  "family": "RETAIL",
+  "path": "Toys & Games > Toys",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "doll",
+     "flying disc",
+     "kite",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "doll",
+   "flying disc",
+   "kite",
+   "truck"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 100,
+  "depth": 2
+ },
+ "Vehicles & Parts": {
+  "family": "RETAIL",
+  "path": "Vehicles & Parts",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Vehicle Parts & Accessories",
+     "Vehicles"
+    ]
+   }
+  ],
+  "members": [
+   "golf cart",
+   "horse",
+   "motorcycle",
+   "snowmobile",
+   "truck",
+   "van",
+   "wheel"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 186,
+  "depth": 1
+ },
+ "Vehicle Parts & Accessories": {
+  "family": "RETAIL",
+  "path": "Vehicles & Parts > Vehicle Parts & Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "wheel"
+    ]
+   }
+  ],
+  "members": [
+   "horse",
+   "wheel"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 178,
+  "depth": 2
+ },
+ "Vehicles": {
+  "family": "RETAIL",
+  "path": "Vehicles & Parts > Vehicles",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Motor Vehicles"
+    ]
+   }
+  ],
+  "members": [
+   "golf cart",
+   "motorcycle",
+   "snowmobile",
+   "truck",
+   "van"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 8,
+  "depth": 2
+ },
+ "Motor Vehicles": {
+  "family": "RETAIL",
+  "path": "Vehicles & Parts > Vehicles > Motor Vehicles",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Cars, Trucks & Vans",
+     "golf cart",
+     "motorcycle",
+     "snowmobile"
+    ]
+   }
+  ],
+  "members": [
+   "golf cart",
+   "motorcycle",
+   "snowmobile",
+   "truck",
+   "van"
+  ],
+  "status": "partial",
+  "n_unmapped_product_types": 3,
+  "depth": 3
+ },
+ "Cars, Trucks & Vans": {
+  "family": "RETAIL",
+  "path": "Vehicles & Parts > Vehicles > Motor Vehicles > Cars, Trucks & Vans",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "truck",
+     "van"
+    ]
+   }
+  ],
+  "members": [
+   "truck",
+   "van"
+  ],
+  "status": "ok",
+  "n_unmapped_product_types": 0,
+  "depth": 4
+ }
+}

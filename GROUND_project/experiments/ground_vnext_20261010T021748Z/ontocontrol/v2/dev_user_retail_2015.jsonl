@@ -1,0 +1,662 @@
+{"image_id": 1490, "file": "COCO_val2014_000000001490.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 1490, "file": "COCO_val2014_000000001490.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 1490, "file": "COCO_val2014_000000001490.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 1490, "file": "COCO_val2014_000000001490.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 6189, "file": "COCO_val2014_000000006189.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 6189, "file": "COCO_val2014_000000006189.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 6189, "file": "COCO_val2014_000000006189.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 6189, "file": "COCO_val2014_000000006189.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 6189, "file": "COCO_val2014_000000006189.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 6189, "file": "COCO_val2014_000000006189.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 7155, "file": "COCO_val2014_000000007155.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 7155, "file": "COCO_val2014_000000007155.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 7722, "file": "COCO_val2014_000000007722.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 7722, "file": "COCO_val2014_000000007722.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 7722, "file": "COCO_val2014_000000007722.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 7722, "file": "COCO_val2014_000000007722.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 7722, "file": "COCO_val2014_000000007722.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 7722, "file": "COCO_val2014_000000007722.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 11198, "file": "COCO_val2014_000000011198.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 11198, "file": "COCO_val2014_000000011198.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 11198, "file": "COCO_val2014_000000011198.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 11198, "file": "COCO_val2014_000000011198.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 11198, "file": "COCO_val2014_000000011198.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 11198, "file": "COCO_val2014_000000011198.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 13357, "file": "COCO_val2014_000000013357.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 13357, "file": "COCO_val2014_000000013357.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 18903, "file": "COCO_val2014_000000018903.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 18903, "file": "COCO_val2014_000000018903.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 18903, "file": "COCO_val2014_000000018903.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 18903, "file": "COCO_val2014_000000018903.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 22129, "file": "COCO_val2014_000000022129.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 22129, "file": "COCO_val2014_000000022129.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 22129, "file": "COCO_val2014_000000022129.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 22129, "file": "COCO_val2014_000000022129.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 24386, "file": "COCO_val2014_000000024386.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 24386, "file": "COCO_val2014_000000024386.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 24386, "file": "COCO_val2014_000000024386.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 24386, "file": "COCO_val2014_000000024386.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 24386, "file": "COCO_val2014_000000024386.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 24386, "file": "COCO_val2014_000000024386.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 25138, "file": "COCO_val2014_000000025138.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 25138, "file": "COCO_val2014_000000025138.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 25138, "file": "COCO_val2014_000000025138.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 25138, "file": "COCO_val2014_000000025138.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 41990, "file": "COCO_val2014_000000041990.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 41990, "file": "COCO_val2014_000000041990.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 41990, "file": "COCO_val2014_000000041990.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 41990, "file": "COCO_val2014_000000041990.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 41990, "file": "COCO_val2014_000000041990.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 41990, "file": "COCO_val2014_000000041990.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 50099, "file": "COCO_val2014_000000050099.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 50099, "file": "COCO_val2014_000000050099.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 50099, "file": "COCO_val2014_000000050099.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 50099, "file": "COCO_val2014_000000050099.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 50099, "file": "COCO_val2014_000000050099.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 50099, "file": "COCO_val2014_000000050099.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 52290, "file": "COCO_val2014_000000052290.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 52290, "file": "COCO_val2014_000000052290.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 53754, "file": "COCO_val2014_000000053754.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 53754, "file": "COCO_val2014_000000053754.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 53754, "file": "COCO_val2014_000000053754.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 53754, "file": "COCO_val2014_000000053754.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 57571, "file": "COCO_val2014_000000057571.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 57571, "file": "COCO_val2014_000000057571.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 57571, "file": "COCO_val2014_000000057571.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 57571, "file": "COCO_val2014_000000057571.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 61794, "file": "COCO_val2014_000000061794.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 61794, "file": "COCO_val2014_000000061794.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 63906, "file": "COCO_val2014_000000063906.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 63906, "file": "COCO_val2014_000000063906.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 63906, "file": "COCO_val2014_000000063906.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 63906, "file": "COCO_val2014_000000063906.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 70471, "file": "COCO_val2014_000000070471.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 70471, "file": "COCO_val2014_000000070471.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 70471, "file": "COCO_val2014_000000070471.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 70471, "file": "COCO_val2014_000000070471.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 81661, "file": "COCO_val2014_000000081661.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 81661, "file": "COCO_val2014_000000081661.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 81661, "file": "COCO_val2014_000000081661.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 81661, "file": "COCO_val2014_000000081661.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 93607, "file": "COCO_val2014_000000093607.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 93607, "file": "COCO_val2014_000000093607.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 99115, "file": "COCO_val2014_000000099115.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 99115, "file": "COCO_val2014_000000099115.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 99115, "file": "COCO_val2014_000000099115.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 99115, "file": "COCO_val2014_000000099115.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 99115, "file": "COCO_val2014_000000099115.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 99115, "file": "COCO_val2014_000000099115.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 99874, "file": "COCO_val2014_000000099874.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 99874, "file": "COCO_val2014_000000099874.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 99874, "file": "COCO_val2014_000000099874.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 99874, "file": "COCO_val2014_000000099874.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 100624, "file": "COCO_val2014_000000100624.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 100624, "file": "COCO_val2014_000000100624.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 100624, "file": "COCO_val2014_000000100624.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 100624, "file": "COCO_val2014_000000100624.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 103490, "file": "COCO_val2014_000000103490.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 103490, "file": "COCO_val2014_000000103490.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 103490, "file": "COCO_val2014_000000103490.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 103490, "file": "COCO_val2014_000000103490.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 103490, "file": "COCO_val2014_000000103490.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 103490, "file": "COCO_val2014_000000103490.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 104747, "file": "COCO_val2014_000000104747.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 104747, "file": "COCO_val2014_000000104747.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 104747, "file": "COCO_val2014_000000104747.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 104747, "file": "COCO_val2014_000000104747.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 104747, "file": "COCO_val2014_000000104747.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 104747, "file": "COCO_val2014_000000104747.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 110449, "file": "COCO_val2014_000000110449.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 110449, "file": "COCO_val2014_000000110449.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 110449, "file": "COCO_val2014_000000110449.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 110449, "file": "COCO_val2014_000000110449.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 115571, "file": "COCO_val2014_000000115571.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 115571, "file": "COCO_val2014_000000115571.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 124620, "file": "COCO_val2014_000000124620.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 124620, "file": "COCO_val2014_000000124620.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 124620, "file": "COCO_val2014_000000124620.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 124620, "file": "COCO_val2014_000000124620.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 124654, "file": "COCO_val2014_000000124654.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 124654, "file": "COCO_val2014_000000124654.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 124654, "file": "COCO_val2014_000000124654.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 124654, "file": "COCO_val2014_000000124654.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 124654, "file": "COCO_val2014_000000124654.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 124654, "file": "COCO_val2014_000000124654.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 131597, "file": "COCO_val2014_000000131597.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 131597, "file": "COCO_val2014_000000131597.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 133556, "file": "COCO_val2014_000000133556.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 133556, "file": "COCO_val2014_000000133556.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 133556, "file": "COCO_val2014_000000133556.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 133556, "file": "COCO_val2014_000000133556.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 143961, "file": "COCO_val2014_000000143961.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 143961, "file": "COCO_val2014_000000143961.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 143961, "file": "COCO_val2014_000000143961.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 143961, "file": "COCO_val2014_000000143961.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 145512, "file": "COCO_val2014_000000145512.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 145512, "file": "COCO_val2014_000000145512.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 145512, "file": "COCO_val2014_000000145512.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 145512, "file": "COCO_val2014_000000145512.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 145512, "file": "COCO_val2014_000000145512.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 145512, "file": "COCO_val2014_000000145512.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 146917, "file": "COCO_val2014_000000146917.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 146917, "file": "COCO_val2014_000000146917.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 146917, "file": "COCO_val2014_000000146917.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 146917, "file": "COCO_val2014_000000146917.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 146917, "file": "COCO_val2014_000000146917.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 146917, "file": "COCO_val2014_000000146917.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 147154, "file": "COCO_val2014_000000147154.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 147154, "file": "COCO_val2014_000000147154.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 147154, "file": "COCO_val2014_000000147154.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 147154, "file": "COCO_val2014_000000147154.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 147154, "file": "COCO_val2014_000000147154.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 147154, "file": "COCO_val2014_000000147154.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 150208, "file": "COCO_val2014_000000150208.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 150208, "file": "COCO_val2014_000000150208.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 150208, "file": "COCO_val2014_000000150208.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 150208, "file": "COCO_val2014_000000150208.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 150208, "file": "COCO_val2014_000000150208.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 150208, "file": "COCO_val2014_000000150208.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 161602, "file": "COCO_val2014_000000161602.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 161602, "file": "COCO_val2014_000000161602.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 161602, "file": "COCO_val2014_000000161602.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 161602, "file": "COCO_val2014_000000161602.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 179265, "file": "COCO_val2014_000000179265.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 179265, "file": "COCO_val2014_000000179265.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 182450, "file": "COCO_val2014_000000182450.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 182450, "file": "COCO_val2014_000000182450.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 182450, "file": "COCO_val2014_000000182450.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 182450, "file": "COCO_val2014_000000182450.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 182450, "file": "COCO_val2014_000000182450.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 182450, "file": "COCO_val2014_000000182450.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 183287, "file": "COCO_val2014_000000183287.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 183287, "file": "COCO_val2014_000000183287.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 183287, "file": "COCO_val2014_000000183287.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 183287, "file": "COCO_val2014_000000183287.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 183287, "file": "COCO_val2014_000000183287.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 183287, "file": "COCO_val2014_000000183287.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 184030, "file": "COCO_val2014_000000184030.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 184030, "file": "COCO_val2014_000000184030.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 184030, "file": "COCO_val2014_000000184030.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 184030, "file": "COCO_val2014_000000184030.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 185444, "file": "COCO_val2014_000000185444.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 185444, "file": "COCO_val2014_000000185444.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 185444, "file": "COCO_val2014_000000185444.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 185444, "file": "COCO_val2014_000000185444.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 186449, "file": "COCO_val2014_000000186449.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 186449, "file": "COCO_val2014_000000186449.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 186449, "file": "COCO_val2014_000000186449.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 186449, "file": "COCO_val2014_000000186449.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 186449, "file": "COCO_val2014_000000186449.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 186449, "file": "COCO_val2014_000000186449.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 188534, "file": "COCO_val2014_000000188534.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 188534, "file": "COCO_val2014_000000188534.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 188534, "file": "COCO_val2014_000000188534.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 188534, "file": "COCO_val2014_000000188534.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 188534, "file": "COCO_val2014_000000188534.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 188534, "file": "COCO_val2014_000000188534.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 195165, "file": "COCO_val2014_000000195165.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 195165, "file": "COCO_val2014_000000195165.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 195165, "file": "COCO_val2014_000000195165.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 195165, "file": "COCO_val2014_000000195165.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 195165, "file": "COCO_val2014_000000195165.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 195165, "file": "COCO_val2014_000000195165.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 209829, "file": "COCO_val2014_000000209829.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 209829, "file": "COCO_val2014_000000209829.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 209829, "file": "COCO_val2014_000000209829.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 209829, "file": "COCO_val2014_000000209829.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 210782, "file": "COCO_val2014_000000210782.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 210782, "file": "COCO_val2014_000000210782.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 210782, "file": "COCO_val2014_000000210782.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 210782, "file": "COCO_val2014_000000210782.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 210920, "file": "COCO_val2014_000000210920.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 210920, "file": "COCO_val2014_000000210920.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 210920, "file": "COCO_val2014_000000210920.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 210920, "file": "COCO_val2014_000000210920.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 210920, "file": "COCO_val2014_000000210920.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 210920, "file": "COCO_val2014_000000210920.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 212363, "file": "COCO_val2014_000000212363.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 212363, "file": "COCO_val2014_000000212363.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 212363, "file": "COCO_val2014_000000212363.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 212363, "file": "COCO_val2014_000000212363.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 212363, "file": "COCO_val2014_000000212363.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 212363, "file": "COCO_val2014_000000212363.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 212587, "file": "COCO_val2014_000000212587.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 212587, "file": "COCO_val2014_000000212587.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 212587, "file": "COCO_val2014_000000212587.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 212587, "file": "COCO_val2014_000000212587.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 212587, "file": "COCO_val2014_000000212587.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 212587, "file": "COCO_val2014_000000212587.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 221932, "file": "COCO_val2014_000000221932.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 221932, "file": "COCO_val2014_000000221932.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 221932, "file": "COCO_val2014_000000221932.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 221932, "file": "COCO_val2014_000000221932.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 222879, "file": "COCO_val2014_000000222879.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 222879, "file": "COCO_val2014_000000222879.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 227359, "file": "COCO_val2014_000000227359.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 227359, "file": "COCO_val2014_000000227359.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 227359, "file": "COCO_val2014_000000227359.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 227359, "file": "COCO_val2014_000000227359.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 227359, "file": "COCO_val2014_000000227359.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 227359, "file": "COCO_val2014_000000227359.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 227884, "file": "COCO_val2014_000000227884.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 227884, "file": "COCO_val2014_000000227884.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 230884, "file": "COCO_val2014_000000230884.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 230884, "file": "COCO_val2014_000000230884.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 230884, "file": "COCO_val2014_000000230884.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 230884, "file": "COCO_val2014_000000230884.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 234433, "file": "COCO_val2014_000000234433.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 234433, "file": "COCO_val2014_000000234433.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 234433, "file": "COCO_val2014_000000234433.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 234433, "file": "COCO_val2014_000000234433.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 240798, "file": "COCO_val2014_000000240798.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 240798, "file": "COCO_val2014_000000240798.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 240798, "file": "COCO_val2014_000000240798.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 240798, "file": "COCO_val2014_000000240798.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 240798, "file": "COCO_val2014_000000240798.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 240798, "file": "COCO_val2014_000000240798.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 244931, "file": "COCO_val2014_000000244931.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 244931, "file": "COCO_val2014_000000244931.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 244931, "file": "COCO_val2014_000000244931.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 244931, "file": "COCO_val2014_000000244931.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 244931, "file": "COCO_val2014_000000244931.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 244931, "file": "COCO_val2014_000000244931.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 251098, "file": "COCO_val2014_000000251098.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 251098, "file": "COCO_val2014_000000251098.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 251098, "file": "COCO_val2014_000000251098.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 251098, "file": "COCO_val2014_000000251098.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 251098, "file": "COCO_val2014_000000251098.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 251098, "file": "COCO_val2014_000000251098.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 256945, "file": "COCO_val2014_000000256945.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 256945, "file": "COCO_val2014_000000256945.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 256945, "file": "COCO_val2014_000000256945.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 256945, "file": "COCO_val2014_000000256945.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 256945, "file": "COCO_val2014_000000256945.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 256945, "file": "COCO_val2014_000000256945.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 259085, "file": "COCO_val2014_000000259085.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 259085, "file": "COCO_val2014_000000259085.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 260695, "file": "COCO_val2014_000000260695.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 260695, "file": "COCO_val2014_000000260695.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 262054, "file": "COCO_val2014_000000262054.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 262054, "file": "COCO_val2014_000000262054.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 262054, "file": "COCO_val2014_000000262054.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 262054, "file": "COCO_val2014_000000262054.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 262054, "file": "COCO_val2014_000000262054.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 262054, "file": "COCO_val2014_000000262054.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 277162, "file": "COCO_val2014_000000277162.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 277162, "file": "COCO_val2014_000000277162.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 280107, "file": "COCO_val2014_000000280107.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 280107, "file": "COCO_val2014_000000280107.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 280107, "file": "COCO_val2014_000000280107.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 280107, "file": "COCO_val2014_000000280107.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 287033, "file": "COCO_val2014_000000287033.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 287033, "file": "COCO_val2014_000000287033.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 290282, "file": "COCO_val2014_000000290282.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 290282, "file": "COCO_val2014_000000290282.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 292464, "file": "COCO_val2014_000000292464.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 292464, "file": "COCO_val2014_000000292464.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 292464, "file": "COCO_val2014_000000292464.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 292464, "file": "COCO_val2014_000000292464.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 292464, "file": "COCO_val2014_000000292464.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 292464, "file": "COCO_val2014_000000292464.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 293545, "file": "COCO_val2014_000000293545.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 293545, "file": "COCO_val2014_000000293545.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 293545, "file": "COCO_val2014_000000293545.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 293545, "file": "COCO_val2014_000000293545.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 293545, "file": "COCO_val2014_000000293545.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 293545, "file": "COCO_val2014_000000293545.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 297349, "file": "COCO_val2014_000000297349.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 297349, "file": "COCO_val2014_000000297349.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 297349, "file": "COCO_val2014_000000297349.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 297349, "file": "COCO_val2014_000000297349.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 297812, "file": "COCO_val2014_000000297812.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 297812, "file": "COCO_val2014_000000297812.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 297812, "file": "COCO_val2014_000000297812.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 297812, "file": "COCO_val2014_000000297812.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 297812, "file": "COCO_val2014_000000297812.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 297812, "file": "COCO_val2014_000000297812.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 304725, "file": "COCO_val2014_000000304725.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 304725, "file": "COCO_val2014_000000304725.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 307138, "file": "COCO_val2014_000000307138.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 307138, "file": "COCO_val2014_000000307138.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 307138, "file": "COCO_val2014_000000307138.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 307138, "file": "COCO_val2014_000000307138.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 307138, "file": "COCO_val2014_000000307138.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 307138, "file": "COCO_val2014_000000307138.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 311385, "file": "COCO_val2014_000000311385.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 311385, "file": "COCO_val2014_000000311385.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 311385, "file": "COCO_val2014_000000311385.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 311385, "file": "COCO_val2014_000000311385.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 311385, "file": "COCO_val2014_000000311385.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 311385, "file": "COCO_val2014_000000311385.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 316397, "file": "COCO_val2014_000000316397.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 316397, "file": "COCO_val2014_000000316397.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 325211, "file": "COCO_val2014_000000325211.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 325211, "file": "COCO_val2014_000000325211.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 325211, "file": "COCO_val2014_000000325211.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 325211, "file": "COCO_val2014_000000325211.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 325623, "file": "COCO_val2014_000000325623.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 325623, "file": "COCO_val2014_000000325623.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 325623, "file": "COCO_val2014_000000325623.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 325623, "file": "COCO_val2014_000000325623.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 326420, "file": "COCO_val2014_000000326420.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 326420, "file": "COCO_val2014_000000326420.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 326420, "file": "COCO_val2014_000000326420.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 326420, "file": "COCO_val2014_000000326420.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 331799, "file": "COCO_val2014_000000331799.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 331799, "file": "COCO_val2014_000000331799.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 331799, "file": "COCO_val2014_000000331799.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 331799, "file": "COCO_val2014_000000331799.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 331799, "file": "COCO_val2014_000000331799.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 331799, "file": "COCO_val2014_000000331799.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 341196, "file": "COCO_val2014_000000341196.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 341196, "file": "COCO_val2014_000000341196.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 341196, "file": "COCO_val2014_000000341196.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 341196, "file": "COCO_val2014_000000341196.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 342006, "file": "COCO_val2014_000000342006.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 342006, "file": "COCO_val2014_000000342006.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 342006, "file": "COCO_val2014_000000342006.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 342006, "file": "COCO_val2014_000000342006.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 348306, "file": "COCO_val2014_000000348306.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 348306, "file": "COCO_val2014_000000348306.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 348306, "file": "COCO_val2014_000000348306.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 348306, "file": "COCO_val2014_000000348306.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 348306, "file": "COCO_val2014_000000348306.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 348306, "file": "COCO_val2014_000000348306.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 351597, "file": "COCO_val2014_000000351597.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 351597, "file": "COCO_val2014_000000351597.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 351597, "file": "COCO_val2014_000000351597.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 351597, "file": "COCO_val2014_000000351597.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 351683, "file": "COCO_val2014_000000351683.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 351683, "file": "COCO_val2014_000000351683.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 351683, "file": "COCO_val2014_000000351683.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 351683, "file": "COCO_val2014_000000351683.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 351683, "file": "COCO_val2014_000000351683.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 351683, "file": "COCO_val2014_000000351683.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 354098, "file": "COCO_val2014_000000354098.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 354098, "file": "COCO_val2014_000000354098.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 354098, "file": "COCO_val2014_000000354098.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 354098, "file": "COCO_val2014_000000354098.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 354098, "file": "COCO_val2014_000000354098.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 354098, "file": "COCO_val2014_000000354098.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 356414, "file": "COCO_val2014_000000356414.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 356414, "file": "COCO_val2014_000000356414.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 368280, "file": "COCO_val2014_000000368280.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 368280, "file": "COCO_val2014_000000368280.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 368280, "file": "COCO_val2014_000000368280.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 368280, "file": "COCO_val2014_000000368280.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 368679, "file": "COCO_val2014_000000368679.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 368679, "file": "COCO_val2014_000000368679.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 368679, "file": "COCO_val2014_000000368679.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 368679, "file": "COCO_val2014_000000368679.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 368679, "file": "COCO_val2014_000000368679.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 368679, "file": "COCO_val2014_000000368679.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 377003, "file": "COCO_val2014_000000377003.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 377003, "file": "COCO_val2014_000000377003.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 377003, "file": "COCO_val2014_000000377003.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 377003, "file": "COCO_val2014_000000377003.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 377003, "file": "COCO_val2014_000000377003.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 377003, "file": "COCO_val2014_000000377003.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 377611, "file": "COCO_val2014_000000377611.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 377611, "file": "COCO_val2014_000000377611.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 377611, "file": "COCO_val2014_000000377611.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 377611, "file": "COCO_val2014_000000377611.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 377611, "file": "COCO_val2014_000000377611.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 377611, "file": "COCO_val2014_000000377611.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 377832, "file": "COCO_val2014_000000377832.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 377832, "file": "COCO_val2014_000000377832.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 377832, "file": "COCO_val2014_000000377832.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 377832, "file": "COCO_val2014_000000377832.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 377832, "file": "COCO_val2014_000000377832.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 377832, "file": "COCO_val2014_000000377832.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 381519, "file": "COCO_val2014_000000381519.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 381519, "file": "COCO_val2014_000000381519.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 383601, "file": "COCO_val2014_000000383601.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 383601, "file": "COCO_val2014_000000383601.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 383601, "file": "COCO_val2014_000000383601.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 383601, "file": "COCO_val2014_000000383601.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 383601, "file": "COCO_val2014_000000383601.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 383601, "file": "COCO_val2014_000000383601.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 389315, "file": "COCO_val2014_000000389315.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 389315, "file": "COCO_val2014_000000389315.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 392892, "file": "COCO_val2014_000000392892.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 392892, "file": "COCO_val2014_000000392892.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 392892, "file": "COCO_val2014_000000392892.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 392892, "file": "COCO_val2014_000000392892.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 392892, "file": "COCO_val2014_000000392892.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 392892, "file": "COCO_val2014_000000392892.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 393578, "file": "COCO_val2014_000000393578.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 393578, "file": "COCO_val2014_000000393578.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 393578, "file": "COCO_val2014_000000393578.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 393578, "file": "COCO_val2014_000000393578.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 393578, "file": "COCO_val2014_000000393578.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 393578, "file": "COCO_val2014_000000393578.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 403013, "file": "COCO_val2014_000000403013.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 403013, "file": "COCO_val2014_000000403013.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 403013, "file": "COCO_val2014_000000403013.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 403013, "file": "COCO_val2014_000000403013.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 403013, "file": "COCO_val2014_000000403013.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 403013, "file": "COCO_val2014_000000403013.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 405192, "file": "COCO_val2014_000000405192.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 405192, "file": "COCO_val2014_000000405192.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 405192, "file": "COCO_val2014_000000405192.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 405192, "file": "COCO_val2014_000000405192.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 405192, "file": "COCO_val2014_000000405192.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 405192, "file": "COCO_val2014_000000405192.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 405216, "file": "COCO_val2014_000000405216.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 405216, "file": "COCO_val2014_000000405216.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 405216, "file": "COCO_val2014_000000405216.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 405216, "file": "COCO_val2014_000000405216.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 413235, "file": "COCO_val2014_000000413235.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 413235, "file": "COCO_val2014_000000413235.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 413235, "file": "COCO_val2014_000000413235.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 413235, "file": "COCO_val2014_000000413235.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 413235, "file": "COCO_val2014_000000413235.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 413235, "file": "COCO_val2014_000000413235.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 414379, "file": "COCO_val2014_000000414379.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 414379, "file": "COCO_val2014_000000414379.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 414379, "file": "COCO_val2014_000000414379.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 414379, "file": "COCO_val2014_000000414379.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 416184, "file": "COCO_val2014_000000416184.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 416184, "file": "COCO_val2014_000000416184.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 416184, "file": "COCO_val2014_000000416184.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 416184, "file": "COCO_val2014_000000416184.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 416184, "file": "COCO_val2014_000000416184.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 416184, "file": "COCO_val2014_000000416184.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 416434, "file": "COCO_val2014_000000416434.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 416434, "file": "COCO_val2014_000000416434.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 418535, "file": "COCO_val2014_000000418535.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 418535, "file": "COCO_val2014_000000418535.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 418535, "file": "COCO_val2014_000000418535.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 418535, "file": "COCO_val2014_000000418535.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 418535, "file": "COCO_val2014_000000418535.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 418535, "file": "COCO_val2014_000000418535.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 419401, "file": "COCO_val2014_000000419401.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 419401, "file": "COCO_val2014_000000419401.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 419401, "file": "COCO_val2014_000000419401.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 419401, "file": "COCO_val2014_000000419401.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 422240, "file": "COCO_val2014_000000422240.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 422240, "file": "COCO_val2014_000000422240.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 422240, "file": "COCO_val2014_000000422240.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 422240, "file": "COCO_val2014_000000422240.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 425151, "file": "COCO_val2014_000000425151.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 425151, "file": "COCO_val2014_000000425151.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 425151, "file": "COCO_val2014_000000425151.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 425151, "file": "COCO_val2014_000000425151.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 425151, "file": "COCO_val2014_000000425151.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 425151, "file": "COCO_val2014_000000425151.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 427464, "file": "COCO_val2014_000000427464.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 427464, "file": "COCO_val2014_000000427464.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 427464, "file": "COCO_val2014_000000427464.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 427464, "file": "COCO_val2014_000000427464.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 427464, "file": "COCO_val2014_000000427464.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 427464, "file": "COCO_val2014_000000427464.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 429170, "file": "COCO_val2014_000000429170.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 429170, "file": "COCO_val2014_000000429170.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 429170, "file": "COCO_val2014_000000429170.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 429170, "file": "COCO_val2014_000000429170.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 433103, "file": "COCO_val2014_000000433103.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 433103, "file": "COCO_val2014_000000433103.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 433103, "file": "COCO_val2014_000000433103.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 433103, "file": "COCO_val2014_000000433103.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 437465, "file": "COCO_val2014_000000437465.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 437465, "file": "COCO_val2014_000000437465.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 437465, "file": "COCO_val2014_000000437465.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 437465, "file": "COCO_val2014_000000437465.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 437465, "file": "COCO_val2014_000000437465.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 437465, "file": "COCO_val2014_000000437465.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 443597, "file": "COCO_val2014_000000443597.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 443597, "file": "COCO_val2014_000000443597.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 443597, "file": "COCO_val2014_000000443597.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 443597, "file": "COCO_val2014_000000443597.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 443597, "file": "COCO_val2014_000000443597.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 443597, "file": "COCO_val2014_000000443597.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 449798, "file": "COCO_val2014_000000449798.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 449798, "file": "COCO_val2014_000000449798.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 449798, "file": "COCO_val2014_000000449798.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 449798, "file": "COCO_val2014_000000449798.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 457691, "file": "COCO_val2014_000000457691.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 457691, "file": "COCO_val2014_000000457691.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 457691, "file": "COCO_val2014_000000457691.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 457691, "file": "COCO_val2014_000000457691.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 457691, "file": "COCO_val2014_000000457691.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 457691, "file": "COCO_val2014_000000457691.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 458861, "file": "COCO_val2014_000000458861.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 458861, "file": "COCO_val2014_000000458861.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 458861, "file": "COCO_val2014_000000458861.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 458861, "file": "COCO_val2014_000000458861.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 459440, "file": "COCO_val2014_000000459440.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 459440, "file": "COCO_val2014_000000459440.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 459440, "file": "COCO_val2014_000000459440.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 459440, "file": "COCO_val2014_000000459440.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 459440, "file": "COCO_val2014_000000459440.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 459440, "file": "COCO_val2014_000000459440.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 460632, "file": "COCO_val2014_000000460632.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 460632, "file": "COCO_val2014_000000460632.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 460632, "file": "COCO_val2014_000000460632.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 460632, "file": "COCO_val2014_000000460632.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 461751, "file": "COCO_val2014_000000461751.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 461751, "file": "COCO_val2014_000000461751.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 466007, "file": "COCO_val2014_000000466007.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 466007, "file": "COCO_val2014_000000466007.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 467479, "file": "COCO_val2014_000000467479.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 467479, "file": "COCO_val2014_000000467479.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 467479, "file": "COCO_val2014_000000467479.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 467479, "file": "COCO_val2014_000000467479.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 468953, "file": "COCO_val2014_000000468953.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 468953, "file": "COCO_val2014_000000468953.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 468953, "file": "COCO_val2014_000000468953.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 468953, "file": "COCO_val2014_000000468953.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 468953, "file": "COCO_val2014_000000468953.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 468953, "file": "COCO_val2014_000000468953.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 472598, "file": "COCO_val2014_000000472598.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 472598, "file": "COCO_val2014_000000472598.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 472598, "file": "COCO_val2014_000000472598.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 472598, "file": "COCO_val2014_000000472598.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 490415, "file": "COCO_val2014_000000490415.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 490415, "file": "COCO_val2014_000000490415.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 490415, "file": "COCO_val2014_000000490415.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 490415, "file": "COCO_val2014_000000490415.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 490515, "file": "COCO_val2014_000000490515.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 490515, "file": "COCO_val2014_000000490515.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 490515, "file": "COCO_val2014_000000490515.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 490515, "file": "COCO_val2014_000000490515.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 490515, "file": "COCO_val2014_000000490515.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 490515, "file": "COCO_val2014_000000490515.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 495419, "file": "COCO_val2014_000000495419.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 495419, "file": "COCO_val2014_000000495419.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 495419, "file": "COCO_val2014_000000495419.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 495419, "file": "COCO_val2014_000000495419.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 495419, "file": "COCO_val2014_000000495419.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 495419, "file": "COCO_val2014_000000495419.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 499266, "file": "COCO_val2014_000000499266.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 499266, "file": "COCO_val2014_000000499266.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 499266, "file": "COCO_val2014_000000499266.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 499266, "file": "COCO_val2014_000000499266.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 502318, "file": "COCO_val2014_000000502318.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 502318, "file": "COCO_val2014_000000502318.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 503799, "file": "COCO_val2014_000000503799.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 503799, "file": "COCO_val2014_000000503799.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 503799, "file": "COCO_val2014_000000503799.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 503799, "file": "COCO_val2014_000000503799.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 509379, "file": "COCO_val2014_000000509379.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 509379, "file": "COCO_val2014_000000509379.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 509379, "file": "COCO_val2014_000000509379.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 509379, "file": "COCO_val2014_000000509379.jpg", "zip": "val2014", "category": "Kitchen Appliances", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 529234, "file": "COCO_val2014_000000529234.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 529234, "file": "COCO_val2014_000000529234.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 530146, "file": "COCO_val2014_000000530146.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 530146, "file": "COCO_val2014_000000530146.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 530146, "file": "COCO_val2014_000000530146.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 530146, "file": "COCO_val2014_000000530146.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 530146, "file": "COCO_val2014_000000530146.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 530146, "file": "COCO_val2014_000000530146.jpg", "zip": "val2014", "category": "Fresh & Frozen Fruits", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 531585, "file": "COCO_val2014_000000531585.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 531585, "file": "COCO_val2014_000000531585.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 533962, "file": "COCO_val2014_000000533962.jpg", "zip": "val2014", "category": "Personal Care", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 533962, "file": "COCO_val2014_000000533962.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 533962, "file": "COCO_val2014_000000533962.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 533962, "file": "COCO_val2014_000000533962.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 533962, "file": "COCO_val2014_000000533962.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 533962, "file": "COCO_val2014_000000533962.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 538414, "file": "COCO_val2014_000000538414.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 538414, "file": "COCO_val2014_000000538414.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 544444, "file": "COCO_val2014_000000544444.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 544444, "file": "COCO_val2014_000000544444.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 544444, "file": "COCO_val2014_000000544444.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 544444, "file": "COCO_val2014_000000544444.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 544444, "file": "COCO_val2014_000000544444.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 544444, "file": "COCO_val2014_000000544444.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 547345, "file": "COCO_val2014_000000547345.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 547345, "file": "COCO_val2014_000000547345.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 548942, "file": "COCO_val2014_000000548942.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 548942, "file": "COCO_val2014_000000548942.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 549167, "file": "COCO_val2014_000000549167.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 549167, "file": "COCO_val2014_000000549167.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 549167, "file": "COCO_val2014_000000549167.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 549167, "file": "COCO_val2014_000000549167.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 549167, "file": "COCO_val2014_000000549167.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 549167, "file": "COCO_val2014_000000549167.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 564098, "file": "COCO_val2014_000000564098.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 564098, "file": "COCO_val2014_000000564098.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 564098, "file": "COCO_val2014_000000564098.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 564098, "file": "COCO_val2014_000000564098.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 564276, "file": "COCO_val2014_000000564276.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 564276, "file": "COCO_val2014_000000564276.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 564276, "file": "COCO_val2014_000000564276.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 564276, "file": "COCO_val2014_000000564276.jpg", "zip": "val2014", "category": "Plumbing Fixtures", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 564276, "file": "COCO_val2014_000000564276.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 564276, "file": "COCO_val2014_000000564276.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 564629, "file": "COCO_val2014_000000564629.jpg", "zip": "val2014", "category": "Home & Garden", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 564629, "file": "COCO_val2014_000000564629.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 564629, "file": "COCO_val2014_000000564629.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 564629, "file": "COCO_val2014_000000564629.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 564629, "file": "COCO_val2014_000000564629.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 564629, "file": "COCO_val2014_000000564629.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 565045, "file": "COCO_val2014_000000565045.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 565045, "file": "COCO_val2014_000000565045.jpg", "zip": "val2014", "category": "Food Items", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 565045, "file": "COCO_val2014_000000565045.jpg", "zip": "val2014", "category": "Food, Beverages & Tobacco", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 565045, "file": "COCO_val2014_000000565045.jpg", "zip": "val2014", "category": "Flatware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 565045, "file": "COCO_val2014_000000565045.jpg", "zip": "val2014", "category": "Health & Beauty", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 565045, "file": "COCO_val2014_000000565045.jpg", "zip": "val2014", "category": "Fresh & Frozen Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 4}
+{"image_id": 566518, "file": "COCO_val2014_000000566518.jpg", "zip": "val2014", "category": "Outdoor Recreation", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 566518, "file": "COCO_val2014_000000566518.jpg", "zip": "val2014", "category": "Winter Sports & Activities", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 566518, "file": "COCO_val2014_000000566518.jpg", "zip": "val2014", "category": "Skiing & Snowboarding", "family": "RETAIL", "gold": true, "conflict": false, "depth": 4}
+{"image_id": 566518, "file": "COCO_val2014_000000566518.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 566518, "file": "COCO_val2014_000000566518.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 566518, "file": "COCO_val2014_000000566518.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 575610, "file": "COCO_val2014_000000575610.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 575610, "file": "COCO_val2014_000000575610.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 575610, "file": "COCO_val2014_000000575610.jpg", "zip": "val2014", "category": "Apparel & Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 575610, "file": "COCO_val2014_000000575610.jpg", "zip": "val2014", "category": "Decor", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 575610, "file": "COCO_val2014_000000575610.jpg", "zip": "val2014", "category": "Plumbing", "family": "RETAIL", "gold": false, "conflict": false, "depth": 2}
+{"image_id": 575610, "file": "COCO_val2014_000000575610.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 576136, "file": "COCO_val2014_000000576136.jpg", "zip": "val2014", "category": "Kitchen & Dining", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 576136, "file": "COCO_val2014_000000576136.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": true, "conflict": false, "depth": 3}
+{"image_id": 576136, "file": "COCO_val2014_000000576136.jpg", "zip": "val2014", "category": "Furniture", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 576136, "file": "COCO_val2014_000000576136.jpg", "zip": "val2014", "category": "Fruits & Vegetables", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 576136, "file": "COCO_val2014_000000576136.jpg", "zip": "val2014", "category": "Hardware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 576136, "file": "COCO_val2014_000000576136.jpg", "zip": "val2014", "category": "Sporting Goods", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}
+{"image_id": 578964, "file": "COCO_val2014_000000578964.jpg", "zip": "val2014", "category": "Electronics", "family": "RETAIL", "gold": true, "conflict": false, "depth": 1}
+{"image_id": 578964, "file": "COCO_val2014_000000578964.jpg", "zip": "val2014", "category": "Electronics Accessories", "family": "RETAIL", "gold": true, "conflict": false, "depth": 2}
+{"image_id": 578964, "file": "COCO_val2014_000000578964.jpg", "zip": "val2014", "category": "Tableware", "family": "RETAIL", "gold": false, "conflict": false, "depth": 3}
+{"image_id": 578964, "file": "COCO_val2014_000000578964.jpg", "zip": "val2014", "category": "Luggage & Bags", "family": "RETAIL", "gold": false, "conflict": false, "depth": 1}

@@ -1,0 +1,114 @@
+{
+ "o1": {
+  "B1 compiled member list in context (ablation)": {
+   "small": {
+    "acc": 78.5,
+    "n": 223
+   },
+   "medium": {
+    "acc": 83.9,
+    "n": 391
+   },
+   "large": {
+    "acc": 92.1,
+    "n": 857
+   },
+   "gold-no": {
+    "acc": 86.9,
+    "n": 1800
+   }
+  },
+  "B2 LLM-compiled members + same grounded evidence (VisProg-style)": {
+   "small": {
+    "acc": 78.0,
+    "n": 223
+   },
+   "medium": {
+    "acc": 82.6,
+    "n": 391
+   },
+   "large": {
+    "acc": 89.6,
+    "n": 857
+   },
+   "gold-no": {
+    "acc": 88.4,
+    "n": 1800
+   }
+  },
+  "GROUND-ONTO (fused)": {
+   "small": {
+    "acc": 83.4,
+    "n": 223
+   },
+   "medium": {
+    "acc": 91.0,
+    "n": 391
+   },
+   "large": {
+    "acc": 99.1,
+    "n": 857
+   },
+   "gold-no": {
+    "acc": 95.3,
+    "n": 1800
+   }
+  }
+ },
+ "o2": {
+  "B1 compiled member list in context (ablation)": {
+   "small": {
+    "acc": 67.7,
+    "n": 201
+   },
+   "medium": {
+    "acc": 78.3,
+    "n": 433
+   },
+   "large": {
+    "acc": 87.6,
+    "n": 672
+   },
+   "gold-no": {
+    "acc": 88.4,
+    "n": 1800
+   }
+  },
+  "B2 LLM-compiled members + same grounded evidence (VisProg-style)": {
+   "small": {
+    "acc": 64.7,
+    "n": 201
+   },
+   "medium": {
+    "acc": 80.8,
+    "n": 433
+   },
+   "large": {
+    "acc": 85.9,
+    "n": 672
+   },
+   "gold-no": {
+    "acc": 87.8,
+    "n": 1800
+   }
+  },
+  "GROUND-ONTO (fused)": {
+   "small": {
+    "acc": 73.6,
+    "n": 201
+   },
+   "medium": {
+    "acc": 90.5,
+    "n": 433
+   },
+   "large": {
+    "acc": 97.0,
+    "n": 672
+   },
+   "gold-no": {
+    "acc": 93.6,
+    "n": 1800
+   }
+  }
+ }
+}

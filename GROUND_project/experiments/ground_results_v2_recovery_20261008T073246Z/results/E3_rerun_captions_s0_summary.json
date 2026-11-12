@@ -1,0 +1,176 @@
+{
+ "run": "/ceph_data/tahirahmad/GROUND_v2/results/R2E3/R2E3_ground_gx23c8_v2fix_axiom_intervention_captions_n315_s0",
+ "n_images": 315,
+ "restoration_identical": true,
+ "caption_changed_T_rel": 0.273015873015873,
+ "caption_changed_T_irr": 0.06984126984126984,
+ "per_condition": {
+  "T_rel": {
+   "changed_frac": {
+    "n": 320,
+    "point": 0.2687,
+    "ci95": [
+     0.2185,
+     0.3168
+    ]
+   },
+   "d_dep_mention": {
+    "n": 320,
+    "point": -0.0125,
+    "ci95": [
+     -0.0311,
+     0.0031
+    ]
+   },
+   "d_C_mention": {
+    "n": 320,
+    "point": 0.0031,
+    "ci95": [
+     -0.0063,
+     0.0126
+    ]
+   },
+   "d_coexist_mention": {
+    "n": 10,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_gold_mentioned": {
+    "n": 320,
+    "point": 0.0063,
+    "ci95": [
+     -0.0032,
+     0.0189
+    ]
+   }
+  },
+  "T_irr": {
+   "changed_frac": {
+    "n": 320,
+    "point": 0.0688,
+    "ci95": [
+     0.0433,
+     0.0978
+    ]
+   },
+   "d_dep_mention": {
+    "n": 320,
+    "point": -0.0125,
+    "ci95": [
+     -0.0252,
+     -0.0031
+    ]
+   },
+   "d_C_mention": {
+    "n": 320,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_coexist_mention": {
+    "n": 10,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_gold_mentioned": {
+    "n": 320,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "T_rest": {
+   "changed_frac": {
+    "n": 320,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_dep_mention": {
+    "n": 320,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_C_mention": {
+    "n": 320,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_coexist_mention": {
+    "n": 10,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "d_gold_mentioned": {
+    "n": 320,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "treatment_specific_dep_mention_T_rel_minus_T_irr": {
+  "point": 0.0,
+  "ci95": [
+   -0.0189,
+   0.0189
+  ]
+ },
+ "captions_stats": {
+  "T0": {
+   "n": 315,
+   "dep_mention_rate": 0.17142857142857143,
+   "C_mention_rate": 0.8,
+   "coexist_mention_rate": 0.2,
+   "gold_retention": 0.37713675213675213,
+   "mean_words": 51.92063492063492
+  },
+  "T_rel": {
+   "n": 315,
+   "dep_mention_rate": 0.15873015873015872,
+   "C_mention_rate": 0.8031746031746032,
+   "coexist_mention_rate": 0.2,
+   "gold_retention": 0.37927350427350426,
+   "mean_words": 52.16825396825397
+  },
+  "T_irr": {
+   "n": 315,
+   "dep_mention_rate": 0.15873015873015872,
+   "C_mention_rate": 0.8,
+   "coexist_mention_rate": 0.2,
+   "gold_retention": 0.37713675213675213,
+   "mean_words": 51.958730158730155
+  },
+  "T_rest": {
+   "n": 315,
+   "dep_mention_rate": 0.17142857142857143,
+   "C_mention_rate": 0.8,
+   "coexist_mention_rate": 0.2,
+   "gold_retention": 0.37713675213675213,
+   "mean_words": 51.92063492063492
+  }
+ }
+}

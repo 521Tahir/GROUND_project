@@ -975,17 +975,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-(figures/fig_architecture)
-Overfull \hbox (14.94302pt too wide) detected at line 21
-[][]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ) = [] \OML/cmm
-/m/it/10.95 v[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ; \O
-ML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 ;  [][]\OT1/cmr/m/
-n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ) = [] \OML/cmm/m/it/10.95 v[]
-\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 f\OT1/cmr/m/n/10.95 ; \OML/cmm/m/it/10.
-95 ^^[\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 ;
- []
-
-[2]
+(figures/fig_architecture) [2]
 Underfull \hbox (badness 1484) in paragraph at lines 34--35
 \T1/ptm/m/n/10.95 Per-leaf con-for-mal risk con-trol ([][]An-gelopou-los
  []
@@ -1284,4 +1274,4 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5E61FD7D41CBEC5DCDB94E7BB17BD4C6;5381.
  )
-Output written on main.xdv (21 pages, 350144 bytes).
+Output written on main.xdv (21 pages, 350276 bytes).

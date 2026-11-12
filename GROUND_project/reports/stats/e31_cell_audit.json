@@ -1,6 +1,6 @@
 {
- "n_cells_rendered": 763,
- "n_keys_in_several_tables": 24,
+ "n_cells_rendered": 823,
+ "n_keys_in_several_tables": 35,
  "conflicts": {},
  "shared_keys": {
   "qwen2_5_vl_7b | pope | f1_adversarial | None": [
@@ -15,11 +15,27 @@
    "III",
    "IX",
    "VI",
-   "VIII"
+   "VIII",
+   "XXVII",
+   "XXX"
   ],
   "ground_gx23 | captions | chair_s | None": [
    "III",
-   "VI"
+   "VI",
+   "XXVII",
+   "XXX"
+  ],
+  "ground_gx23 | captions | chair_i | None": [
+   "III",
+   "XXX"
+  ],
+  "ground_gx23 | amber_d | descriminative_task_f1 | None": [
+   "III",
+   "XXX"
+  ],
+  "ground_gx23 | mmhal | mmhal_score | None": [
+   "III",
+   "XXX"
   ],
   "ground_no_lora | pope | f1_adversarial | None": [
    "III",
@@ -71,10 +87,19 @@
    "IV",
    "VI"
   ],
+  "ground_gx23 | ocr2 | ocr_in | None": [
+   "V",
+   "XXX"
+  ],
   "ground_gx23 | certify | ccr_assertion | None": [
    "IX",
    "V",
-   "VIII"
+   "VIII",
+   "XXX"
+  ],
+  "ground_gx23 | ocr2 | ovc_in | None": [
+   "V",
+   "XXX"
   ],
   "qwen2_5_vl_7b | captions | ocr_held | None": [
    "V-legacy",
@@ -82,7 +107,8 @@
   ],
   "ground_gx23 | captions | ocr_in | None": [
    "IX",
-   "V-legacy"
+   "V-legacy",
+   "XXVII"
   ],
   "ground_gx23 | captions | ocr_held | None": [
    "IX",
@@ -97,7 +123,8 @@
   ],
   "ground_gx23 | pope | f1_adversarial | 0": [
    "IX",
-   "VIII"
+   "VIII",
+   "XXVIII"
   ],
   "ground_gx23 | gqa | accuracy | 0": [
    "IX",
@@ -109,7 +136,32 @@
   ],
   "ground_gx23 | certify | ccr_assertion | 0": [
    "IX",
-   "VIII"
+   "VIII",
+   "XXVIII"
+  ],
+  "ground_gx23 | captions | ocr_in | 0": [
+   "IX",
+   "XXVIII"
+  ],
+  "ground_gx23_lam0.5 | gqa_dev | accuracy | None": [
+   "X",
+   "XXVII"
+  ],
+  "ground_gx23c8 | captions | chair_s | None": [
+   "XXX",
+   "XXXI"
+  ],
+  "ground_gx23s | pope | f1_adversarial | None": [
+   "XXX",
+   "XXXI"
+  ],
+  "ground_gx23s | pope | accuracy | None": [
+   "XXX",
+   "XXXI"
+  ],
+  "ground_gx23s | amber_d | descriminative_task_f1 | None": [
+   "XXX",
+   "XXXI"
   ]
  }
 }

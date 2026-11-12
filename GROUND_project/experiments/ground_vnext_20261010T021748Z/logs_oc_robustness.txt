@@ -1,0 +1,32 @@
+o1 seed 0 done
+o1 seed 1 done
+o1 seed 2 done
+o1 seed 3 done
+o1 seed 4 done
+_o2 seed 0 done
+_o2 seed 1 done
+_o2 seed 2 done
+_o2 seed 3 done
+_o2 seed 4 done
+{'ontology': 'o1', 'kind': 'corruption', 'level': 0.0, 'n_seeds': 5, 'draws': 1, 'acc': 95.0, 'acc_sd': 0.0, 'acc_conflict': 93.2, 'acc_conflict_sd': 0.0}
+{'ontology': 'o1', 'kind': 'corruption', 'level': 0.1, 'n_seeds': 5, 'draws': 10, 'acc': 90.4, 'acc_sd': 0.0, 'acc_conflict': 88.4, 'acc_conflict_sd': 0.1}
+{'ontology': 'o1', 'kind': 'corruption', 'level': 0.25, 'n_seeds': 5, 'draws': 10, 'acc': 83.5, 'acc_sd': 0.0, 'acc_conflict': 77.0, 'acc_conflict_sd': 0.2}
+{'ontology': 'o1', 'kind': 'corruption', 'level': 0.5, 'n_seeds': 5, 'draws': 10, 'acc': 73.7, 'acc_sd': 0.0, 'acc_conflict': 67.6, 'acc_conflict_sd': 0.2}
+{'ontology': 'o1', 'kind': 'corruption', 'level': 0.75, 'n_seeds': 5, 'draws': 10, 'acc': 63.1, 'acc_sd': 0.0, 'acc_conflict': 56.4, 'acc_conflict_sd': 0.1}
+{'ontology': 'o1', 'kind': 'corruption', 'level': 1.0, 'n_seeds': 5, 'draws': 10, 'acc': 55.4, 'acc_sd': 0.0, 'acc_conflict': 47.4, 'acc_conflict_sd': 0.1}
+{'ontology': 'o1', 'kind': 'coverage', 'level': 1.0, 'n_seeds': 5, 'draws': 1, 'acc': 95.0, 'acc_sd': 0.0, 'acc_conflict': 93.2, 'acc_conflict_sd': 0.0}
+{'ontology': 'o1', 'kind': 'coverage', 'level': 0.9, 'n_seeds': 5, 'draws': 10, 'acc': 91.8, 'acc_sd': 0.0, 'acc_conflict': 87.2, 'acc_conflict_sd': 0.1}
+{'ontology': 'o1', 'kind': 'coverage', 'level': 0.75, 'n_seeds': 5, 'draws': 10, 'acc': 85.9, 'acc_sd': 0.0, 'acc_conflict': 79.7, 'acc_conflict_sd': 0.0}
+{'ontology': 'o1', 'kind': 'coverage', 'level': 0.5, 'n_seeds': 5, 'draws': 10, 'acc': 75.5, 'acc_sd': 0.0, 'acc_conflict': 64.4, 'acc_conflict_sd': 0.0}
+{'ontology': 'o1', 'kind': 'coverage', 'level': 0.25, 'n_seeds': 5, 'draws': 10, 'acc': 67.9, 'acc_sd': 0.0, 'acc_conflict': 54.4, 'acc_conflict_sd': 0.1}
+{'ontology': 'o2', 'kind': 'corruption', 'level': 0.0, 'n_seeds': 5, 'draws': 1, 'acc': 92.6, 'acc_sd': 0.2, 'acc_conflict': 79.5, 'acc_conflict_sd': 0.6}
+{'ontology': 'o2', 'kind': 'corruption', 'level': 0.1, 'n_seeds': 5, 'draws': 10, 'acc': 88.8, 'acc_sd': 0.0, 'acc_conflict': 74.3, 'acc_conflict_sd': 0.5}
+{'ontology': 'o2', 'kind': 'corruption', 'level': 0.25, 'n_seeds': 5, 'draws': 10, 'acc': 82.8, 'acc_sd': 0.0, 'acc_conflict': 73.8, 'acc_conflict_sd': 0.3}
+{'ontology': 'o2', 'kind': 'corruption', 'level': 0.5, 'n_seeds': 5, 'draws': 10, 'acc': 73.4, 'acc_sd': 0.0, 'acc_conflict': 59.5, 'acc_conflict_sd': 0.3}
+{'ontology': 'o2', 'kind': 'corruption', 'level': 0.75, 'n_seeds': 5, 'draws': 10, 'acc': 65.6, 'acc_sd': 0.1, 'acc_conflict': 59.7, 'acc_conflict_sd': 0.2}
+{'ontology': 'o2', 'kind': 'corruption', 'level': 1.0, 'n_seeds': 5, 'draws': 10, 'acc': 59.2, 'acc_sd': 0.0, 'acc_conflict': 48.6, 'acc_conflict_sd': 0.7}
+{'ontology': 'o2', 'kind': 'coverage', 'level': 1.0, 'n_seeds': 5, 'draws': 1, 'acc': 92.6, 'acc_sd': 0.2, 'acc_conflict': 79.5, 'acc_conflict_sd': 0.6}
+{'ontology': 'o2', 'kind': 'coverage', 'level': 0.9, 'n_seeds': 5, 'draws': 10, 'acc': 88.8, 'acc_sd': 0.1, 'acc_conflict': 77.4, 'acc_conflict_sd': 0.3}
+{'ontology': 'o2', 'kind': 'coverage', 'level': 0.75, 'n_seeds': 5, 'draws': 10, 'acc': 85.9, 'acc_sd': 0.0, 'acc_conflict': 65.2, 'acc_conflict_sd': 0.2}
+{'ontology': 'o2', 'kind': 'coverage', 'level': 0.5, 'n_seeds': 5, 'draws': 10, 'acc': 78.2, 'acc_sd': 0.0, 'acc_conflict': 56.5, 'acc_conflict_sd': 0.1}
+{'ontology': 'o2', 'kind': 'coverage', 'level': 0.25, 'n_seeds': 5, 'draws': 10, 'acc': 68.3, 'acc_sd': 0.1, 'acc_conflict': 46.0, 'acc_conflict_sd': 0.1}

@@ -1,0 +1,232 @@
+{
+ "timestamp_utc": "2026-10-08T07:13:48Z",
+ "timezone": "UTC",
+ "elapsed_since_run_root_min": 1589,
+ "timing_pilot_DEV_only": {
+  "presence_dev_n200_ground_configA_wall_s": 227,
+  "presence_dev_n200_backbone_wall_s": 215,
+  "captions_dev_n50_ground_configB_256tok_wall_s": 606,
+  "model_load_s_approx": "60-90 (5 shards, 20 s/shard)",
+  "derived": {
+   "yesno_s_per_question_excl_load": "~0.7",
+   "caption_s_per_image_excl_load_configB": "~10.5",
+   "stage2_training_h_per_seed_from_manifests": "3.6-7.8 (shared cards)"
+  },
+  "note": "timing pilot is not an accuracy result"
+ },
+ "concurrency": {
+  "free_cards_now": "GPU 6 and 9 fully free; GPU 5 admits one light eval (<24 GB used by a foreign tenant); GPUs 7/8 blocked by foreign tenants (26-28 GB) under the daemon's rules",
+  "safe_parallel_light_evals": 3,
+  "safe_parallel_trainings": 2
+ },
+ "stages": {
+  "audits_tables_1_6_7_11_12_evidence_map": {
+   "status": "COMPLETE (draft tables)",
+   "remaining_h": [
+    0,
+    0,
+    0
+   ],
+   "compute_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E1_reasoner_checks_fixtures_packets": {
+   "status": "IN_PROGRESS",
+   "remaining_h": [
+    0,
+    0,
+    0
+   ],
+   "blocker": "human review of packets: HUMAN_REVIEW_REQUIRED (waiting time unknown)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E2_matched_controls_v4.2.7": {
+   "status": "COMPLETE (all 20 evaluations)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E3_axiom_intervention": {
+   "status": "COMPLETE (config A claims seed 0; config B captions seed 0; seed-1 claims pending)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E5_coverage_tradeoff": {
+   "status": "COMPLETE (automated metrics; human audit pending)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E8_T_new_reasoner": {
+   "status": "COMPLETE",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E6_E7_diagnostics": {
+   "status": "NOT_STARTED",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E4_POES_factorial": {
+   "status": "COMPLETE",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E9_LLaVA_v4.2.7": {
+   "status": "COMPLETE (POPE x5, AMBER-d x5)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "figures_theory_manuscript_release": {
+   "status": "IN_PROGRESS (figures 1-6 regenerated except Fig 1 schematic; theory drafted; patches Part A final; release v0 built)",
+   "remaining_h": [
+    0,
+    0,
+    0
+   ],
+   "compute_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E7_coupling": {
+   "status": "COMPLETE (finding)",
+   "remaining_h": [
+    0,
+    0,
+    0
+   ],
+   "compute_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E6_oracle_diagnosis": {
+   "status": "COMPLETE (POPE seeds 0-2; captions oracle not run \u2014 time budget)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E13_statistics": {
+   "status": "COMPLETE (E39b; Table 13; forest plot)",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "E11b_cost_nonzero_POES": {
+   "status": "COMPLETE",
+   "compute_h": [
+    0,
+    0,
+    0
+   ],
+   "remaining_h": [
+    0,
+    0,
+    0
+   ]
+  },
+  "round2_remaining_items": {
+   "status": "COMPLETE",
+   "compute_h": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "critical_path_compute_h": {
+  "low": 0,
+  "central": 0,
+  "high": 0
+ },
+ "estimated_completion_utc_conditional": "all compute COMPLETE at 2026-10-08T07:13:48Z; end-to-end conditional on human annotation (three blinded packets, no annotators)",
+ "waiting_times_separate": {
+  "human_annotation": "unknown (two packets prepared; no annotators assigned)",
+  "missing_inputs": "none blocking compute",
+  "scheduler": "daemon running; foreign tenants on GPUs 5/7/8",
+  "authorization": "none pending"
+ },
+ "assumptions": [
+  "GPUs 6 and 9 remain free; foreign jobs on 5/7/8 unchanged",
+  "no OOM retries",
+  "Stage-II retraining wall-clock as in E43 manifests"
+ ]
+}

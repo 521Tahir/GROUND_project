@@ -1,0 +1,814 @@
+{
+ "user:skewer": {
+  "raw": " horse, hot dog",
+  "members": [
+   "horse",
+   "hot dog"
+  ],
+  "reasoner_members": [
+   "horse",
+   "hot dog"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:golf club": {
+  "raw": " bottle, boat, bed",
+  "members": [
+   "bed",
+   "boat",
+   "bottle"
+  ],
+  "reasoner_members": [
+   "bed",
+   "boat",
+   "bottle"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:helicopter": {
+  "raw": " bird, giraffe, kite, pizza, horse",
+  "members": [
+   "bird",
+   "giraffe",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "reasoner_members": [
+   "bird",
+   "giraffe",
+   "horse",
+   "kite",
+   "pizza"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:milk": {
+  "raw": " bed, skateboard, person, cake, pizza, toothbrush, toaster, baseball glove",
+  "members": [
+   "baseball glove",
+   "bed",
+   "cake",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bed",
+   "cake",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:banner": {
+  "raw": " toaster, remote",
+  "members": [
+   "remote",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "remote",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:edible corn": {
+  "raw": " clock, vase, dining table",
+  "members": [
+   "clock",
+   "dining table",
+   "vase"
+  ],
+  "reasoner_members": [
+   "clock",
+   "dining table",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:tote bag": {
+  "raw": " bench, toothbrush, laptop, keyboard, vase",
+  "members": [
+   "bench",
+   "keyboard",
+   "laptop",
+   "toothbrush",
+   "vase"
+  ],
+  "reasoner_members": [
+   "bench",
+   "keyboard",
+   "laptop",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:eggplant": {
+  "raw": " tv, vase, remote, teddy bear, cup, tie, potted plant, scissors",
+  "members": [
+   "cup",
+   "potted plant",
+   "remote",
+   "scissors",
+   "teddy bear",
+   "tie",
+   "tv",
+   "vase"
+  ],
+  "reasoner_members": [
+   "cup",
+   "potted plant",
+   "remote",
+   "scissors",
+   "teddy bear",
+   "tie",
+   "tv",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:blazer": {
+  "raw": " book, kite",
+  "members": [
+   "book",
+   "kite"
+  ],
+  "reasoner_members": [
+   "book",
+   "kite"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:paintbrush": {
+  "raw": " apple, sports ball, toaster",
+  "members": [
+   "apple",
+   "sports ball",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "apple",
+   "sports ball",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:lettuce": {
+  "raw": " cat, banana, tennis racket, bird",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "hair drier",
+   "tennis racket"
+  ],
+  "exact": false,
+  "missing": [
+   "hair drier"
+  ],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:bobby pin": {
+  "raw": " refrigerator, carrot, toaster, sandwich, sports ball, traffic light, giraffe, toilet",
+  "members": [
+   "carrot",
+   "giraffe",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "giraffe",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1",
+  "parser": "longest-match-v2"
+ },
+ "user:signboard": {
+  "raw": " clock, bed, skateboard, person, cake, pizza, toothbrush, toaster, apple, sports ball",
+  "members": [
+   "apple",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball glove"
+  ],
+  "extra": [],
+  "family": "F2",
+  "parser": "longest-match-v2"
+ },
+ "user:fruit juice": {
+  "raw": " bench, toothbrush, laptop, keyboard, vase, hair drier, cat, banana, tennis racket, bird, hot dog",
+  "members": [
+   "banana",
+   "bench",
+   "bird",
+   "cat",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "tennis racket",
+   "toothbrush",
+   "vase"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bench",
+   "bird",
+   "cat",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "tennis racket",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F2",
+  "parser": "longest-match-v2"
+ },
+ "user:paper towel": {
+  "raw": " clock, vase, dining table, bed, skateboard, person, cake, pizza, toothbrush, toaster, bicycle",
+  "members": [
+   "bed",
+   "bicycle",
+   "cake",
+   "clock",
+   "dining table",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush",
+   "vase"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bed",
+   "bicycle",
+   "cake",
+   "clock",
+   "dining table",
+   "person",
+   "pizza",
+   "skateboard",
+   "toaster",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball glove"
+  ],
+  "extra": [],
+  "family": "F2",
+  "parser": "longest-match-v2"
+ },
+ "user:police cruiser": {
+  "raw": " frisbee, toaster, remote, refrigerator, carrot, sandwich, sports ball, traffic light, giraffe, toilet",
+  "members": [
+   "carrot",
+   "frisbee",
+   "giraffe",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "frisbee",
+   "giraffe",
+   "refrigerator",
+   "remote",
+   "sandwich",
+   "sports ball",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F2",
+  "parser": "longest-match-v2"
+ },
+ "user:pumpkin": {
+  "raw": " horse, hot dog, refrigerator, carrot, toaster, sandwich, sports ball, traffic light, giraffe, toilet, tennis racket",
+  "members": [
+   "carrot",
+   "giraffe",
+   "horse",
+   "hot dog",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "giraffe",
+   "horse",
+   "hot dog",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "traffic light"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F2",
+  "parser": "longest-match-v2"
+ },
+ "user:snowmobile": {
+  "raw": " hair drier, cat, banana, tennis racket, bird, giraffe, kite, pizza, horse, dog",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F2",
+  "parser": "longest-match-v2"
+ },
+ "user:brake light": {
+  "raw": " hair drier, cat, banana, tennis racket, bird, giraffe, kite, pizza, horse, dog, toaster, remote",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "remote",
+   "tennis racket",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "kite",
+   "pizza",
+   "remote",
+   "tennis racket",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F3",
+  "parser": "longest-match-v2"
+ },
+ "user:recliner": {
+  "raw": " hair drier, cat, banana, tennis racket, bird, giraffe, kite, pizza, horse, dog, hot dog.",
+  "members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "hot dog",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bird",
+   "cat",
+   "dog",
+   "giraffe",
+   "hair drier",
+   "horse",
+   "hot dog",
+   "kite",
+   "pizza",
+   "tennis racket"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F3",
+  "parser": "longest-match-v2"
+ },
+ "user:radiator": {
+  "raw": " bed, skateboard, person, cake, pizza, toothbrush, toaster, clock, apple, sports ball",
+  "members": [
+   "apple",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "apple",
+   "baseball glove",
+   "bed",
+   "cake",
+   "clock",
+   "person",
+   "pizza",
+   "skateboard",
+   "sports ball",
+   "toaster",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball glove"
+  ],
+  "extra": [],
+  "family": "F3",
+  "parser": "longest-match-v2"
+ },
+ "user:diaper": {
+  "raw": " Bench, Toothbrush, Laptop, Keyboard, Vase, Hair Drier, Cat, Banana, Tennis Racket, Bird, Hot Dog, Refrigerator, Carrot, Toaster, Sandwich, Sports Ball, Traffic Light, Giraffe.",
+  "members": [
+   "banana",
+   "bench",
+   "bird",
+   "carrot",
+   "cat",
+   "giraffe",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toothbrush",
+   "traffic light",
+   "vase"
+  ],
+  "reasoner_members": [
+   "banana",
+   "bench",
+   "bird",
+   "carrot",
+   "cat",
+   "giraffe",
+   "hair drier",
+   "hot dog",
+   "keyboard",
+   "laptop",
+   "refrigerator",
+   "sandwich",
+   "sports ball",
+   "tennis racket",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "traffic light",
+   "vase"
+  ],
+  "exact": false,
+  "missing": [
+   "toilet"
+  ],
+  "extra": [],
+  "family": "F3",
+  "parser": "longest-match-v2"
+ },
+ "user:animal": {
+  "raw": " bear, bird, cat, cow, dog, elephant, giraffe, horse, bus, umbrella.",
+  "members": [
+   "bear",
+   "bird",
+   "bus",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "umbrella"
+  ],
+  "reasoner_members": [
+   "bear",
+   "bird",
+   "bus",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "umbrella"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ },
+ "user:vehicle": {
+  "raw": " bicycle, boat, bus, motorcycle, train, truck, dog, frisbee",
+  "members": [
+   "bicycle",
+   "boat",
+   "bus",
+   "dog",
+   "frisbee",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "boat",
+   "bus",
+   "dog",
+   "frisbee",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ },
+ "user:food": {
+  "raw": " apple, banana, cake, carrot, donut, orange, pizza, sandwich, clock, horse",
+  "members": [
+   "apple",
+   "banana",
+   "cake",
+   "carrot",
+   "clock",
+   "donut",
+   "horse",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "cake",
+   "carrot",
+   "clock",
+   "donut",
+   "horse",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ },
+ "user:furniture": {
+  "raw": " chair, couch, dining table, potted plant, backpack, surfboard",
+  "members": [
+   "backpack",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "surfboard"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "surfboard"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ },
+ "user:electronic": {
+  "raw": " cell phone, keyboard, laptop, tv, toaster, bottle",
+  "members": [
+   "bottle",
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "toaster",
+   "tv"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "toaster",
+   "tv"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ },
+ "user:kitchenware": {
+  "raw": " fork, knife, spoon, wine glass, carrot, oven",
+  "members": [
+   "carrot",
+   "fork",
+   "knife",
+   "oven",
+   "spoon",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "carrot",
+   "cup",
+   "fork",
+   "knife",
+   "oven",
+   "spoon",
+   "wine glass"
+  ],
+  "exact": false,
+  "missing": [
+   "cup"
+  ],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ },
+ "user:sports equipment": {
+  "raw": " baseball glove, kite, skateboard, skis, snowboard, sports ball, surfboard, tennis racket, sheep, bear",
+  "members": [
+   "baseball glove",
+   "bear",
+   "kite",
+   "sheep",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "bear",
+   "kite",
+   "sheep",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4",
+  "parser": "longest-match-v2"
+ }
+}

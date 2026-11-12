@@ -1,0 +1,5983 @@
+{
+ "animal": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "sheep",
+     "giraffe"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "chair",
+     "motorcycle"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "chair",
+   "cow",
+   "dog",
+   "elephant",
+   "horse",
+   "motorcycle",
+   "zebra"
+  ],
+  "removed": [
+   "sheep",
+   "giraffe"
+  ],
+  "added": [
+   "chair",
+   "motorcycle"
+  ],
+  "standard": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "appliance": {
+  "family": "WNedit",
+  "synset": "appliance.n.02",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "hair drier",
+     "refrigerator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "hot dog",
+   "microwave",
+   "oven",
+   "toaster"
+  ],
+  "removed": [
+   "hair drier",
+   "refrigerator"
+  ],
+  "added": [
+   "hot dog"
+  ],
+  "standard": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ]
+ },
+ "article": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ],
+  "synset": "article.n.02"
+ },
+ "baked goods": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cake",
+     "donut"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cake",
+   "donut"
+  ],
+  "synset": "baked_goods.n.01"
+ },
+ "baseball equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove"
+  ],
+  "synset": "baseball_equipment.n.01"
+ },
+ "board": {
+  "family": "WNedit",
+  "synset": "board.n.03",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skateboard",
+     "snowboard",
+     "surfboard"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "surfboard",
+     "skateboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "traffic light",
+     "sink"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "snowboard",
+   "traffic light"
+  ],
+  "removed": [
+   "surfboard",
+   "skateboard"
+  ],
+  "added": [
+   "traffic light",
+   "sink"
+  ],
+  "standard": [
+   "skateboard",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "bovid": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "sheep"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cow",
+   "sheep"
+  ],
+  "synset": "bovid.n.01"
+ },
+ "carnivore": {
+  "family": "WNedit",
+  "synset": "carnivore.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "dog"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "bear",
+     "cat"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "fork"
+    ]
+   }
+  ],
+  "members": [
+   "dog",
+   "fork"
+  ],
+  "removed": [
+   "bear",
+   "cat"
+  ],
+  "added": [
+   "fork"
+  ],
+  "standard": [
+   "bear",
+   "cat",
+   "dog"
+  ]
+ },
+ "chordate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "chordate.n.01"
+ },
+ "commodity": {
+  "family": "WNedit",
+  "synset": "commodity.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "tie",
+     "toaster"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toaster",
+     "refrigerator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "bottle"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "hair drier",
+   "microwave",
+   "oven",
+   "tie"
+  ],
+  "removed": [
+   "toaster",
+   "refrigerator"
+  ],
+  "added": [
+   "bottle"
+  ],
+  "standard": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie",
+   "toaster"
+  ]
+ },
+ "consumer goods": {
+  "family": "WNedit",
+  "synset": "consumer_goods.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "tie",
+     "toaster"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toaster",
+     "hair drier"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "hot dog",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie"
+  ],
+  "removed": [
+   "toaster",
+   "hair drier"
+  ],
+  "added": [
+   "hot dog"
+  ],
+  "standard": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie",
+   "toaster"
+  ]
+ },
+ "container": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "bicycle",
+     "bottle",
+     "bowl",
+     "car",
+     "cup",
+     "handbag",
+     "motorcycle",
+     "potted plant",
+     "skateboard",
+     "spoon",
+     "suitcase",
+     "truck",
+     "vase",
+     "wine glass"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "backpack",
+   "bicycle",
+   "bottle",
+   "bowl",
+   "car",
+   "cup",
+   "handbag",
+   "motorcycle",
+   "potted plant",
+   "skateboard",
+   "spoon",
+   "suitcase",
+   "truck",
+   "vase",
+   "wine glass"
+  ],
+  "synset": "container.n.01"
+ },
+ "conveyance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "train",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "train",
+   "truck"
+  ],
+  "synset": "conveyance.n.03"
+ },
+ "covering": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tie",
+     "umbrella"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "tie",
+   "umbrella"
+  ],
+  "synset": "covering.n.02"
+ },
+ "craft": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "boat"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "airplane",
+   "boat"
+  ],
+  "synset": "craft.n.02"
+ },
+ "crockery": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup"
+  ],
+  "synset": "crockery.n.01"
+ },
+ "cutlery": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "spoon"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "fork",
+   "spoon"
+  ],
+  "synset": "cutlery.n.02"
+ },
+ "cutter": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "cutter.n.06"
+ },
+ "cutting implement": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "cutting_implement.n.01"
+ },
+ "device": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "frisbee",
+     "hair drier",
+     "keyboard",
+     "laptop",
+     "mouse",
+     "parking meter",
+     "remote",
+     "skis"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "frisbee",
+   "hair drier",
+   "keyboard",
+   "laptop",
+   "mouse",
+   "parking meter",
+   "remote",
+   "skis"
+  ],
+  "synset": "device.n.01"
+ },
+ "dish": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ],
+  "synset": "dish.n.02"
+ },
+ "durables": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "synset": "durables.n.01"
+ },
+ "edge tool": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "edge_tool.n.01"
+ },
+ "edible fruit": {
+  "family": "WNedit",
+  "synset": "edible_fruit.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "apple",
+     "orange"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "cow"
+    ]
+   }
+  ],
+  "members": [
+   "banana",
+   "cow"
+  ],
+  "removed": [
+   "apple",
+   "orange"
+  ],
+  "added": [
+   "cow"
+  ],
+  "standard": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "electronic equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "tv"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "tv"
+  ],
+  "synset": "electronic_equipment.n.01"
+ },
+ "equine": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "horse",
+   "zebra"
+  ],
+  "synset": "equine.n.01"
+ },
+ "equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "cell phone",
+     "keyboard",
+     "tv"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "cell phone",
+   "keyboard",
+   "tv"
+  ],
+  "synset": "equipment.n.01"
+ },
+ "even-toed ungulate": {
+  "family": "WNedit",
+  "synset": "even-toed_ungulate.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "sheep"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "banana",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "banana",
+   "giraffe",
+   "scissors"
+  ],
+  "removed": [
+   "cow",
+   "sheep"
+  ],
+  "added": [
+   "banana",
+   "scissors"
+  ],
+  "standard": [
+   "cow",
+   "giraffe",
+   "sheep"
+  ]
+ },
+ "fixture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "synset": "fixture.n.01"
+ },
+ "food": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "cake",
+     "carrot",
+     "donut",
+     "hot dog",
+     "orange",
+     "pizza",
+     "sandwich"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "carrot",
+     "orange"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "scissors",
+     "umbrella"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "donut",
+   "hot dog",
+   "pizza",
+   "sandwich",
+   "scissors",
+   "umbrella"
+  ],
+  "removed": [
+   "carrot",
+   "orange"
+  ],
+  "added": [
+   "scissors",
+   "umbrella"
+  ],
+  "standard": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "carrot",
+   "donut",
+   "hot dog",
+   "orange",
+   "pizza",
+   "sandwich"
+  ]
+ },
+ "fruit": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "synset": "fruit.n.01"
+ },
+ "furnishing": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "bench",
+     "chair",
+     "couch",
+     "dining table"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "synset": "furnishing.n.02"
+ },
+ "furniture": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "chair",
+     "couch",
+     "dining table",
+     "potted plant",
+     "toilet"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toilet",
+     "dining table"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "cell phone",
+     "car"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "car",
+   "cell phone",
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "removed": [
+   "toilet",
+   "dining table"
+  ],
+  "added": [
+   "cell phone",
+   "car"
+  ],
+  "standard": [
+   "bed",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "toilet"
+  ]
+ },
+ "home appliance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "synset": "home_appliance.n.01"
+ },
+ "implement": {
+  "family": "WNedit",
+  "synset": "implement.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "knife",
+     "scissors",
+     "tennis racket",
+     "toothbrush"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toothbrush",
+     "tennis racket"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "skateboard",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "knife",
+   "scissors",
+   "skateboard",
+   "spoon"
+  ],
+  "removed": [
+   "toothbrush",
+   "tennis racket"
+  ],
+  "added": [
+   "skateboard",
+   "spoon"
+  ],
+  "standard": [
+   "baseball bat",
+   "knife",
+   "scissors",
+   "tennis racket",
+   "toothbrush"
+  ]
+ },
+ "instrument": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ],
+  "synset": "instrument.n.01"
+ },
+ "kitchen appliance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "toaster"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "toaster"
+  ],
+  "synset": "kitchen_appliance.n.01"
+ },
+ "living thing": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "broccoli",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "person",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "person",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "living_thing.n.01"
+ },
+ "mammal": {
+  "family": "WNedit",
+  "synset": "mammal.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "wine glass"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "wine glass",
+   "zebra"
+  ],
+  "removed": [
+   "cow",
+   "sheep"
+  ],
+  "added": [
+   "wine glass"
+  ],
+  "standard": [
+   "bear",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "measuring instrument": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ],
+  "synset": "measuring_instrument.n.01"
+ },
+ "motor vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "car",
+     "motorcycle",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "synset": "motor_vehicle.n.01"
+ },
+ "natural object": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ],
+  "synset": "natural_object.n.01"
+ },
+ "nutriment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ],
+  "synset": "nutriment.n.01"
+ },
+ "odd-toed ungulate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "horse",
+   "zebra"
+  ],
+  "synset": "odd-toed_ungulate.n.01"
+ },
+ "organism": {
+  "family": "WNedit",
+  "synset": "organism.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "broccoli",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "person",
+     "sheep",
+     "zebra"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "person",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "tie"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "tie",
+   "zebra"
+  ],
+  "removed": [
+   "person",
+   "sheep"
+  ],
+  "added": [
+   "tie"
+  ],
+  "standard": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "person",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "placental": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "placental.n.01"
+ },
+ "plant organ": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ],
+  "synset": "plant_organ.n.01"
+ },
+ "plant part": {
+  "family": "WNedit",
+  "synset": "plant_part.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "banana",
+     "apple"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "teddy bear",
+     "chair"
+    ]
+   }
+  ],
+  "members": [
+   "carrot",
+   "chair",
+   "orange",
+   "teddy bear"
+  ],
+  "removed": [
+   "banana",
+   "apple"
+  ],
+  "added": [
+   "teddy bear",
+   "chair"
+  ],
+  "standard": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ]
+ },
+ "plaything": {
+  "family": "WNedit",
+  "synset": "plaything.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frisbee",
+     "kite",
+     "sports ball",
+     "teddy bear"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "teddy bear",
+     "frisbee"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "apple",
+     "car"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "car",
+   "kite",
+   "sports ball"
+  ],
+  "removed": [
+   "teddy bear",
+   "frisbee"
+  ],
+  "added": [
+   "apple",
+   "car"
+  ],
+  "standard": [
+   "frisbee",
+   "kite",
+   "sports ball",
+   "teddy bear"
+  ]
+ },
+ "plumbing fixture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "synset": "plumbing_fixture.n.01"
+ },
+ "produce": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "synset": "produce.n.01"
+ },
+ "public transport": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bus",
+     "train"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bus",
+   "train"
+  ],
+  "synset": "public_transport.n.01"
+ },
+ "reproductive structure": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "synset": "reproductive_structure.n.01"
+ },
+ "ruminant": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "sheep"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cow",
+   "giraffe",
+   "sheep"
+  ],
+  "synset": "ruminant.n.01"
+ },
+ "seat": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bench",
+     "chair",
+     "couch"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "synset": "seat.n.03"
+ },
+ "self-propelled vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "car",
+     "motorcycle",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "synset": "self-propelled_vehicle.n.01"
+ },
+ "sheet": {
+  "family": "WNedit",
+  "synset": "sheet.n.06",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frisbee",
+     "skateboard",
+     "snowboard",
+     "surfboard"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "snowboard",
+     "skateboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "motorcycle",
+     "stop sign"
+    ]
+   }
+  ],
+  "members": [
+   "frisbee",
+   "motorcycle",
+   "stop sign",
+   "surfboard"
+  ],
+  "removed": [
+   "snowboard",
+   "skateboard"
+  ],
+  "added": [
+   "motorcycle",
+   "stop sign"
+  ],
+  "standard": [
+   "frisbee",
+   "skateboard",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "sports equipment": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "frisbee",
+     "kite",
+     "skateboard",
+     "skis",
+     "snowboard",
+     "sports ball",
+     "surfboard",
+     "tennis racket"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "tennis racket",
+     "sports ball"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "clock",
+     "bottle"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "bottle",
+   "clock",
+   "frisbee",
+   "kite",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "removed": [
+   "tennis racket",
+   "sports ball"
+  ],
+  "added": [
+   "clock",
+   "bottle"
+  ],
+  "standard": [
+   "baseball bat",
+   "baseball glove",
+   "frisbee",
+   "kite",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ]
+ },
+ "tableware": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ],
+  "synset": "tableware.n.01"
+ },
+ "timepiece": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ],
+  "synset": "timepiece.n.01"
+ },
+ "tool": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "tool.n.01"
+ },
+ "ungulate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cow",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "ungulate.n.01"
+ },
+ "vehicle": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "train",
+     "truck"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "truck",
+     "motorcycle"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "sheep",
+     "backpack"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "backpack",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "sheep",
+   "train"
+  ],
+  "removed": [
+   "truck",
+   "motorcycle"
+  ],
+  "added": [
+   "sheep",
+   "backpack"
+  ],
+  "standard": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ]
+ },
+ "vertebrate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "vertebrate.n.01"
+ },
+ "vessel": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "vase"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bottle",
+   "vase"
+  ],
+  "synset": "vessel.n.03"
+ },
+ "ware": {
+  "family": "WNedit",
+  "synset": "ware.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "fork",
+     "cup"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "boat"
+    ]
+   }
+  ],
+  "members": [
+   "boat",
+   "bowl",
+   "spoon"
+  ],
+  "removed": [
+   "fork",
+   "cup"
+  ],
+  "added": [
+   "boat"
+  ],
+  "standard": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ]
+ },
+ "wheeled vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bicycle",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bicycle",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "truck"
+  ],
+  "synset": "wheeled_vehicle.n.01"
+ },
+ "bouba": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "train",
+     "microwave"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "train"
+  ]
+ },
+ "mork": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "handbag",
+     "truck",
+     "giraffe"
+    ]
+   }
+  ],
+  "members": [
+   "giraffe",
+   "handbag",
+   "truck"
+  ]
+ },
+ "prell": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "cup",
+     "keyboard",
+     "suitcase",
+     "bus"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "bus",
+   "cup",
+   "keyboard",
+   "suitcase"
+  ]
+ },
+ "trelk": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "remote",
+     "tv",
+     "baseball bat",
+     "motorcycle",
+     "car",
+     "train",
+     "tennis racket",
+     "bicycle"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "bicycle",
+   "car",
+   "motorcycle",
+   "remote",
+   "tennis racket",
+   "train",
+   "tv"
+  ]
+ },
+ "gleep": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "toaster",
+     "hair drier"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toaster"
+  ]
+ },
+ "glorp": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "stop sign",
+     "book",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "stop sign",
+   "toilet"
+  ]
+ },
+ "vimble": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "cell phone",
+     "apple",
+     "sheep",
+     "fork"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "sheep",
+   "sink"
+  ]
+ },
+ "fosh": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dining table",
+     "traffic light",
+     "person",
+     "boat",
+     "parking meter",
+     "chair",
+     "spoon",
+     "bench"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "boat",
+   "chair",
+   "dining table",
+   "parking meter",
+   "person",
+   "spoon",
+   "traffic light"
+  ]
+ },
+ "dax": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tie",
+     "pizza"
+    ]
+   }
+  ],
+  "members": [
+   "pizza",
+   "tie"
+  ]
+ },
+ "norf": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "toothbrush",
+     "kite",
+     "keyboard"
+    ]
+   }
+  ],
+  "members": [
+   "keyboard",
+   "kite",
+   "toothbrush"
+  ]
+ },
+ "yerk": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "couch",
+     "book",
+     "chair",
+     "broccoli",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "toilet"
+  ]
+ },
+ "jabe": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "truck",
+     "baseball bat",
+     "airplane",
+     "snowboard",
+     "tv",
+     "frisbee",
+     "giraffe",
+     "apple"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "truck",
+   "tv"
+  ]
+ },
+ "snib": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "prell",
+     "mork",
+     "stop sign"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "stop sign",
+   "suitcase",
+   "truck"
+  ]
+ },
+ "hux": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vimble",
+     "mork",
+     "stop sign"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "giraffe",
+   "handbag",
+   "sheep",
+   "sink",
+   "stop sign",
+   "truck"
+  ]
+ },
+ "kiki": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vimble",
+     "jabe",
+     "potted plant"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "potted plant",
+   "sheep",
+   "sink",
+   "snowboard",
+   "truck",
+   "tv"
+  ]
+ },
+ "plonk": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fosh",
+     "glorp",
+     "tv"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "boat",
+   "book",
+   "chair",
+   "dining table",
+   "parking meter",
+   "person",
+   "spoon",
+   "stop sign",
+   "toilet",
+   "traffic light",
+   "tv"
+  ]
+ },
+ "toma": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "yerk",
+     "jabe",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "toilet",
+   "truck",
+   "tv"
+  ]
+ },
+ "drane": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "glorp",
+     "yerk",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "stop sign",
+   "toaster",
+   "toilet"
+  ]
+ },
+ "wug": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "toma",
+     "dax"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "frisbee",
+   "giraffe",
+   "pizza",
+   "snowboard",
+   "tie",
+   "toilet",
+   "truck",
+   "tv"
+  ]
+ },
+ "zorp": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "snib",
+     "norf"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "kite",
+   "stop sign",
+   "suitcase",
+   "toothbrush",
+   "truck"
+  ]
+ },
+ "quiv": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "snib",
+     "glorp"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "stop sign",
+   "suitcase",
+   "toilet",
+   "truck"
+  ]
+ },
+ "blicket": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kiki",
+     "norf"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "keyboard",
+   "kite",
+   "potted plant",
+   "sheep",
+   "sink",
+   "snowboard",
+   "toothbrush",
+   "truck",
+   "tv"
+  ]
+ },
+ "electronic": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "laptop",
+     "mouse",
+     "remote",
+     "tv"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "laptop",
+     "cell phone"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "horse",
+     "hair drier"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "horse",
+   "keyboard",
+   "mouse",
+   "remote",
+   "tv"
+  ],
+  "removed": [
+   "laptop",
+   "cell phone"
+  ],
+  "added": [
+   "horse",
+   "hair drier"
+  ],
+  "standard": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "mouse",
+   "remote",
+   "tv"
+  ]
+ },
+ "kitchenware": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "bowl",
+     "cup",
+     "fork",
+     "knife",
+     "spoon",
+     "wine glass"
+    ],
+    "note": "standard members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cup",
+     "fork"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "chair",
+     "vase"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "bowl",
+   "chair",
+   "knife",
+   "spoon",
+   "vase",
+   "wine glass"
+  ],
+  "removed": [
+   "cup",
+   "fork"
+  ],
+  "added": [
+   "chair",
+   "vase"
+  ],
+  "standard": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "knife",
+   "spoon",
+   "wine glass"
+  ]
+ },
+ "todapuk": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "blicket"
+    },
+    {
+     "has": "furniture"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.205,
+  "scene": true
+ },
+ "kenotok": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "car"
+    },
+    {
+     "has": "vehicle"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.16,
+  "scene": true
+ },
+ "sinovush": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "bottle"
+    },
+    {
+     "has": "sports equipment"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "totopuk": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "sports equipment"
+    },
+    {
+     "has": "prell"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "ravuvun": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "conveyance"
+    },
+    {
+     "has": "furniture"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.19,
+  "scene": true
+ },
+ "putokek": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "plonk"
+    },
+    {
+     "has": "snib"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.305,
+  "scene": true
+ },
+ "puraton": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "container"
+    },
+    {
+     "has": "conveyance"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.245,
+  "scene": true
+ },
+ "ratozesh": {
+  "family": "T1",
+  "template": "T1",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "electronic"
+    },
+    {
+     "has": "trelk"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.12,
+  "scene": true
+ },
+ "vuratok": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "container"
+    },
+    {
+     "not": {
+      "has": "craft"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.575,
+  "scene": true
+ },
+ "vutoken": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "sports equipment"
+    },
+    {
+     "not": {
+      "has": "motorcycle"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.27,
+  "scene": true
+ },
+ "rapuzen": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "article"
+    },
+    {
+     "not": {
+      "has": "cell phone"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.165,
+  "scene": true
+ },
+ "tovunon": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "conveyance"
+    },
+    {
+     "not": {
+      "has": "public transport"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.21,
+  "scene": true
+ },
+ "daravuk": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "seat"
+    },
+    {
+     "not": {
+      "has": "electronic"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.16,
+  "scene": true
+ },
+ "minopuk": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "vertebrate"
+    },
+    {
+     "not": {
+      "has": "handbag"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.125,
+  "scene": true
+ },
+ "kepusin": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "placental"
+    },
+    {
+     "not": {
+      "has": "kitchenware"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.105,
+  "scene": true
+ },
+ "datoran": {
+  "family": "T2",
+  "template": "T2",
+  "split": "dev",
+  "formula": {
+   "and": [
+    {
+     "has": "vimble"
+    },
+    {
+     "not": {
+      "has": "wheeled vehicle"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.105,
+  "scene": true
+ },
+ "mipumish": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "dish"
+      },
+      {
+       "has": "keyboard"
+      }
+     ]
+    },
+    {
+     "has": "vessel"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.135,
+  "scene": true
+ },
+ "zevukek": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "toilet"
+      },
+      {
+       "has": "stop sign"
+      }
+     ]
+    },
+    {
+     "has": "kitchenware"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.32,
+  "scene": true
+ },
+ "sizezek": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "electronic"
+      },
+      {
+       "has": "donut"
+      }
+     ]
+    },
+    {
+     "has": "food"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.22,
+  "scene": true
+ },
+ "sipumish": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "tableware"
+      },
+      {
+       "has": "ruminant"
+      }
+     ]
+    },
+    {
+     "has": "kitchenware"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.32,
+  "scene": true
+ },
+ "tonodan": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "traffic light"
+      },
+      {
+       "has": "oven"
+      }
+     ]
+    },
+    {
+     "has": "blicket"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.375,
+  "scene": true
+ },
+ "zepukesh": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "fork"
+      },
+      {
+       "has": "surfboard"
+      }
+     ]
+    },
+    {
+     "has": "chair"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.175,
+  "scene": true
+ },
+ "punosish": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "yerk"
+      },
+      {
+       "has": "snib"
+      }
+     ]
+    },
+    {
+     "has": "animal"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.345,
+  "scene": true
+ },
+ "tovuvush": {
+  "family": "T3",
+  "template": "T3",
+  "split": "dev",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "remote"
+      },
+      {
+       "has": "bowl"
+      }
+     ]
+    },
+    {
+     "has": "furniture"
+    }
+   ]
+  },
+  "dev_positive_rate": 0.395,
+  "scene": true
+ },
+ "tokeran": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "living thing"
+    },
+    {
+     "not": {
+      "has": "cutter"
+     }
+    },
+    {
+     "not": {
+      "has": "chordate"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.57,
+  "scene": true
+ },
+ "sitozek": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "food"
+    },
+    {
+     "not": {
+      "has": "orange"
+     }
+    },
+    {
+     "not": {
+      "has": "trelk"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.17,
+  "scene": true
+ },
+ "vupumin": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "chair"
+    },
+    {
+     "not": {
+      "has": "snowboard"
+     }
+    },
+    {
+     "not": {
+      "has": "cutter"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.165,
+  "scene": true
+ },
+ "vuzenon": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "kitchenware"
+    },
+    {
+     "not": {
+      "has": "baseball glove"
+     }
+    },
+    {
+     "not": {
+      "has": "bottle"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.215,
+  "scene": true
+ },
+ "norapuk": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "placental"
+    },
+    {
+     "not": {
+      "has": "toaster"
+     }
+    },
+    {
+     "not": {
+      "has": "umbrella"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.12,
+  "scene": true
+ },
+ "ramiken": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "toma"
+    },
+    {
+     "not": {
+      "has": "motor vehicle"
+     }
+    },
+    {
+     "not": {
+      "has": "device"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.215,
+  "scene": true
+ },
+ "sizesish": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "motor vehicle"
+    },
+    {
+     "not": {
+      "has": "measuring instrument"
+     }
+    },
+    {
+     "not": {
+      "has": "tennis racket"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.19,
+  "scene": true
+ },
+ "kekezen": {
+  "family": "T4",
+  "template": "T4",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "kitchenware"
+    },
+    {
+     "not": {
+      "has": "vase"
+     }
+    },
+    {
+     "not": {
+      "has": "train"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.265,
+  "scene": true
+ },
+ "mitotosh": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "animal"
+      },
+      {
+       "has": "cake"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "blicket"
+      },
+      {
+       "has": "dog"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.145,
+  "scene": true
+ },
+ "kemitok": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "vehicle"
+      },
+      {
+       "has": "vimble"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "snib"
+      },
+      {
+       "has": "living thing"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.32,
+  "scene": true
+ },
+ "ratosish": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "zorp"
+      },
+      {
+       "has": "suitcase"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "conveyance"
+      },
+      {
+       "has": "apple"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.115,
+  "scene": true
+ },
+ "zekenosh": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "food"
+      },
+      {
+       "has": "toma"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "yerk"
+      },
+      {
+       "has": "quiv"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.38,
+  "scene": true
+ },
+ "puzedash": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "mork"
+      },
+      {
+       "has": "drane"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "vehicle"
+      },
+      {
+       "has": "equine"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.105,
+  "scene": true
+ },
+ "zenozen": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "kitchen appliance"
+      },
+      {
+       "has": "animal"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "horse"
+      },
+      {
+       "has": "electronic"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "mimiton": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "equine"
+      },
+      {
+       "has": "placental"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "quiv"
+      },
+      {
+       "has": "chordate"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.12,
+  "scene": true
+ },
+ "minokesh": {
+  "family": "T5",
+  "template": "T5",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "electronic equipment"
+      },
+      {
+       "has": "kitchenware"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "drane"
+      },
+      {
+       "has": "dax"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.225,
+  "scene": true
+ },
+ "pukeran": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "trelk"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "hair drier"
+       },
+       {
+        "has": "ruminant"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.36,
+  "scene": true
+ },
+ "zevusish": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "furniture"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "electronic"
+       },
+       {
+        "has": "tennis racket"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.395,
+  "scene": true
+ },
+ "dazemish": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "article"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "quiv"
+       },
+       {
+        "has": "public transport"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.175,
+  "scene": true
+ },
+ "mipuvuk": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "article"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "gleep"
+       },
+       {
+        "has": "dining table"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.175,
+  "scene": true
+ },
+ "rapusin": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "wheeled vehicle"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "equipment"
+       },
+       {
+        "has": "book"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.23,
+  "scene": true
+ },
+ "kezedak": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "electronic"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "snib"
+       },
+       {
+        "has": "glorp"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.14,
+  "scene": true
+ },
+ "pumiran": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "animal"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "bowl"
+       },
+       {
+        "has": "kitchenware"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.305,
+  "scene": true
+ },
+ "miramish": {
+  "family": "T6",
+  "template": "T6",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "has": "wheeled vehicle"
+    },
+    {
+     "not": {
+      "and": [
+       {
+        "has": "kiki"
+       },
+       {
+        "has": "furnishing"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.215,
+  "scene": true
+ },
+ "miravun": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "seat"
+      },
+      {
+       "not": {
+        "has": "cutting implement"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "kiki"
+      },
+      {
+       "has": "sink"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.255,
+  "scene": true
+ },
+ "sisizen": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "edge tool"
+      },
+      {
+       "not": {
+        "has": "baked goods"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "wheeled vehicle"
+      },
+      {
+       "has": "hux"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.12,
+  "scene": true
+ },
+ "tomidash": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "placental"
+      },
+      {
+       "not": {
+        "has": "laptop"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "dog"
+      },
+      {
+       "has": "cup"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.115,
+  "scene": true
+ },
+ "rarapun": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "kitchenware"
+      },
+      {
+       "not": {
+        "has": "wug"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "vase"
+      },
+      {
+       "has": "nutriment"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.105,
+  "scene": true
+ },
+ "zesipuk": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "equipment"
+      },
+      {
+       "not": {
+        "has": "tennis racket"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "truck"
+      },
+      {
+       "has": "cutter"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.145,
+  "scene": true
+ },
+ "mirakek": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "bottle"
+      },
+      {
+       "not": {
+        "has": "carrot"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "blicket"
+      },
+      {
+       "has": "equipment"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.225,
+  "scene": true
+ },
+ "zedapuk": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "snib"
+      },
+      {
+       "not": {
+        "has": "cutter"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "odd-toed ungulate"
+      },
+      {
+       "has": "elephant"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.33,
+  "scene": true
+ },
+ "simizek": {
+  "family": "T7",
+  "template": "T7",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "plant organ"
+      },
+      {
+       "not": {
+        "has": "electronic equipment"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "chair"
+      },
+      {
+       "has": "kitchenware"
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.22,
+  "scene": true
+ },
+ "pukepush": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "kenotok"
+    },
+    {
+     "has": "conveyance"
+    },
+    {
+     "not": {
+      "has": "bus"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.13,
+  "scene": true
+ },
+ "siketosh": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "putokek"
+    },
+    {
+     "has": "quiv"
+    },
+    {
+     "not": {
+      "has": "bus"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.265,
+  "scene": true
+ },
+ "zesiken": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "datoran"
+    },
+    {
+     "has": "kiki"
+    },
+    {
+     "not": {
+      "has": "apple"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "razetosh": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "datoran"
+    },
+    {
+     "has": "vimble"
+    },
+    {
+     "not": {
+      "has": "dax"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "pumipun": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "todapuk"
+    },
+    {
+     "has": "hux"
+    },
+    {
+     "not": {
+      "has": "home appliance"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "toradak": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "putokek"
+    },
+    {
+     "has": "vehicle"
+    },
+    {
+     "not": {
+      "has": "vase"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.105,
+  "scene": true
+ },
+ "raratok": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "todapuk"
+    },
+    {
+     "has": "trelk"
+    },
+    {
+     "not": {
+      "has": "cutting implement"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.13,
+  "scene": true
+ },
+ "puzekesh": {
+  "family": "T8",
+  "template": "T8",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "scene": "ravuvun"
+    },
+    {
+     "has": "furniture"
+    },
+    {
+     "not": {
+      "has": "chair"
+     }
+    }
+   ]
+  },
+  "dev_positive_rate": 0.15,
+  "scene": true
+ },
+ "dadanok": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "clock"
+      },
+      {
+       "not": {
+        "has": "bovid"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "surfboard"
+      },
+      {
+       "not": {
+        "has": "kitchenware"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "toothbrush"
+      },
+      {
+       "not": {
+        "has": "prell"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "refrigerator"
+      },
+      {
+       "not": {
+        "has": "nutriment"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.52,
+  "scene": true
+ },
+ "kedanon": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "cow"
+      },
+      {
+       "not": {
+        "has": "wug"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "remote"
+      },
+      {
+       "not": {
+        "has": "fire hydrant"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "quiv"
+      },
+      {
+       "not": {
+        "has": "potted plant"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "refrigerator"
+      },
+      {
+       "not": {
+        "has": "hux"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.435,
+  "scene": true
+ },
+ "tonomish": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "sheep"
+      },
+      {
+       "not": {
+        "has": "backpack"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "frisbee"
+      },
+      {
+       "not": {
+        "has": "sports equipment"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "airplane"
+      },
+      {
+       "not": {
+        "has": "bowl"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "apple"
+      },
+      {
+       "not": {
+        "has": "wug"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.33,
+  "scene": true
+ },
+ "kesinok": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "plonk"
+      },
+      {
+       "not": {
+        "has": "baseball equipment"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "natural object"
+      },
+      {
+       "not": {
+        "has": "furnishing"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "wug"
+      },
+      {
+       "not": {
+        "has": "animal"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "vase"
+      },
+      {
+       "not": {
+        "has": "sink"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.6,
+  "scene": true
+ },
+ "tosimik": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "laptop"
+      },
+      {
+       "not": {
+        "has": "hair drier"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "bottle"
+      },
+      {
+       "not": {
+        "has": "cutter"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "kite"
+      },
+      {
+       "not": {
+        "has": "container"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "self-propelled vehicle"
+      },
+      {
+       "not": {
+        "has": "traffic light"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.4,
+  "scene": true
+ },
+ "sikedash": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "cutter"
+      },
+      {
+       "not": {
+        "has": "yerk"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "baseball glove"
+      },
+      {
+       "not": {
+        "has": "plant organ"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "durables"
+      },
+      {
+       "not": {
+        "has": "snib"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "scissors"
+      },
+      {
+       "not": {
+        "has": "broccoli"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.485,
+  "scene": true
+ },
+ "vuzekesh": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "skateboard"
+      },
+      {
+       "not": {
+        "has": "ruminant"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "covering"
+      },
+      {
+       "not": {
+        "has": "dax"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "kitchenware"
+      },
+      {
+       "not": {
+        "has": "gleep"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "tennis racket"
+      },
+      {
+       "not": {
+        "has": "blicket"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.57,
+  "scene": true
+ },
+ "pupuvush": {
+  "family": "T9",
+  "template": "T9",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "reproductive structure"
+      },
+      {
+       "not": {
+        "has": "oven"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "self-propelled vehicle"
+      },
+      {
+       "not": {
+        "has": "car"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "bench"
+      },
+      {
+       "not": {
+        "has": "kitchenware"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "hair drier"
+      },
+      {
+       "not": {
+        "has": "fosh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.135,
+  "scene": true
+ },
+ "sidatosh": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "cake"
+      },
+      {
+       "not": {
+        "has": "parking meter"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "blicket"
+      },
+      {
+       "not": {
+        "has": "bed"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "trelk"
+      },
+      {
+       "not": {
+        "has": "oven"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.575,
+  "scene": true
+ },
+ "ranoran": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "public transport"
+      },
+      {
+       "not": {
+        "has": "durables"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "laptop"
+      },
+      {
+       "not": {
+        "has": "suitcase"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "car"
+      },
+      {
+       "not": {
+        "has": "tie"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.215,
+  "scene": true
+ },
+ "vuzeton": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "potted plant"
+      },
+      {
+       "not": {
+        "has": "airplane"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "kitchen appliance"
+      },
+      {
+       "not": {
+        "has": "bear"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "fork"
+      },
+      {
+       "not": {
+        "has": "vertebrate"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "midazesh": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "fire hydrant"
+      },
+      {
+       "not": {
+        "has": "frisbee"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "kitchen appliance"
+      },
+      {
+       "not": {
+        "has": "fork"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "equipment"
+      },
+      {
+       "not": {
+        "has": "toothbrush"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.18,
+  "scene": true
+ },
+ "pupuvuk": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "chordate"
+      },
+      {
+       "not": {
+        "has": "food"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "bicycle"
+      },
+      {
+       "not": {
+        "has": "fire hydrant"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "toothbrush"
+      },
+      {
+       "not": {
+        "has": "living thing"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.16,
+  "scene": true
+ },
+ "midarash": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "potted plant"
+      },
+      {
+       "not": {
+        "has": "nutriment"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "device"
+      },
+      {
+       "not": {
+        "has": "broccoli"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "sandwich"
+      },
+      {
+       "not": {
+        "has": "snib"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.2,
+  "scene": true
+ },
+ "mipusik": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "quiv"
+      },
+      {
+       "not": {
+        "has": "article"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "equine"
+      },
+      {
+       "not": {
+        "has": "elephant"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "traffic light"
+      },
+      {
+       "not": {
+        "has": "cake"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.34,
+  "scene": true
+ },
+ "vukeran": {
+  "family": "T10",
+  "template": "T10",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "dax"
+      },
+      {
+       "not": {
+        "has": "truck"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "seat"
+      },
+      {
+       "not": {
+        "has": "surfboard"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "gleep"
+      },
+      {
+       "not": {
+        "has": "cup"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.29,
+  "scene": true
+ },
+ "siradan": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "reproductive structure"
+      },
+      {
+       "not": {
+        "has": "snib"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "snib"
+      },
+      {
+       "not": {
+        "has": "traffic light"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "traffic light"
+      },
+      {
+       "not": {
+        "has": "reproductive structure"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.59,
+  "scene": true
+ },
+ "dakepuk": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "container"
+      },
+      {
+       "not": {
+        "has": "oven"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "oven"
+      },
+      {
+       "not": {
+        "has": "sandwich"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "sandwich"
+      },
+      {
+       "not": {
+        "has": "container"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.415,
+  "scene": true
+ },
+ "puraran": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "tableware"
+      },
+      {
+       "not": {
+        "has": "plonk"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "plonk"
+      },
+      {
+       "not": {
+        "has": "knife"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "knife"
+      },
+      {
+       "not": {
+        "has": "tableware"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.12,
+  "scene": true
+ },
+ "kenokek": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "furniture"
+      },
+      {
+       "not": {
+        "has": "backpack"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "backpack"
+      },
+      {
+       "not": {
+        "has": "bovid"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "bovid"
+      },
+      {
+       "not": {
+        "has": "furniture"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.54,
+  "scene": true
+ },
+ "pusipuk": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "carrot"
+      },
+      {
+       "not": {
+        "has": "public transport"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "public transport"
+      },
+      {
+       "not": {
+        "has": "fosh"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "fosh"
+      },
+      {
+       "not": {
+        "has": "carrot"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.15,
+  "scene": true
+ },
+ "zemikesh": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "fosh"
+      },
+      {
+       "not": {
+        "has": "hair drier"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "hair drier"
+      },
+      {
+       "not": {
+        "has": "backpack"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "backpack"
+      },
+      {
+       "not": {
+        "has": "fosh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.165,
+  "scene": true
+ },
+ "kepurash": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "furniture"
+      },
+      {
+       "not": {
+        "has": "backpack"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "backpack"
+      },
+      {
+       "not": {
+        "has": "zorp"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "zorp"
+      },
+      {
+       "not": {
+        "has": "furniture"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.37,
+  "scene": true
+ },
+ "sisizesh": {
+  "family": "T11",
+  "template": "T11",
+  "split": "test",
+  "formula": {
+   "and": [
+    {
+     "or": [
+      {
+       "has": "fosh"
+      },
+      {
+       "not": {
+        "has": "tool"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "tool"
+      },
+      {
+       "not": {
+        "has": "surfboard"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "has": "surfboard"
+      },
+      {
+       "not": {
+        "has": "fosh"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.155,
+  "scene": true
+ },
+ "zesikesh": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "wug"
+      },
+      {
+       "not": {
+        "has": "banana"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "banana"
+      },
+      {
+       "not": {
+        "has": "wine glass"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "wine glass"
+      },
+      {
+       "not": {
+        "has": "umbrella"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "umbrella"
+      },
+      {
+       "not": {
+        "has": "wug"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.5,
+  "scene": true
+ },
+ "vusimik": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "train"
+      },
+      {
+       "not": {
+        "has": "tableware"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "tableware"
+      },
+      {
+       "not": {
+        "has": "odd-toed ungulate"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "odd-toed ungulate"
+      },
+      {
+       "not": {
+        "has": "equipment"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "equipment"
+      },
+      {
+       "not": {
+        "has": "train"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.33,
+  "scene": true
+ },
+ "nononok": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "article"
+      },
+      {
+       "not": {
+        "has": "equine"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "equine"
+      },
+      {
+       "not": {
+        "has": "glorp"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "glorp"
+      },
+      {
+       "not": {
+        "has": "vertebrate"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "vertebrate"
+      },
+      {
+       "not": {
+        "has": "article"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.37,
+  "scene": true
+ },
+ "damidak": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "sports ball"
+      },
+      {
+       "not": {
+        "has": "craft"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "craft"
+      },
+      {
+       "not": {
+        "has": "baseball glove"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "baseball glove"
+      },
+      {
+       "not": {
+        "has": "durables"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "durables"
+      },
+      {
+       "not": {
+        "has": "sports ball"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.14,
+  "scene": true
+ },
+ "punodan": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "home appliance"
+      },
+      {
+       "not": {
+        "has": "scissors"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "scissors"
+      },
+      {
+       "not": {
+        "has": "cutting implement"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "cutting implement"
+      },
+      {
+       "not": {
+        "has": "timepiece"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "timepiece"
+      },
+      {
+       "not": {
+        "has": "home appliance"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.1,
+  "scene": true
+ },
+ "tononon": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "prell"
+      },
+      {
+       "not": {
+        "has": "device"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "device"
+      },
+      {
+       "not": {
+        "has": "equipment"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "equipment"
+      },
+      {
+       "not": {
+        "has": "knife"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "knife"
+      },
+      {
+       "not": {
+        "has": "prell"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.425,
+  "scene": true
+ },
+ "dapumin": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "keyboard"
+      },
+      {
+       "not": {
+        "has": "car"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "car"
+      },
+      {
+       "not": {
+        "has": "device"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "device"
+      },
+      {
+       "not": {
+        "has": "airplane"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "airplane"
+      },
+      {
+       "not": {
+        "has": "keyboard"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.295,
+  "scene": true
+ },
+ "tozepuk": {
+  "family": "T12",
+  "template": "T12",
+  "split": "test",
+  "formula": {
+   "or": [
+    {
+     "and": [
+      {
+       "has": "cat"
+      },
+      {
+       "not": {
+        "has": "chair"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "chair"
+      },
+      {
+       "not": {
+        "has": "vimble"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "vimble"
+      },
+      {
+       "not": {
+        "has": "hair drier"
+       }
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "has": "hair drier"
+      },
+      {
+       "not": {
+        "has": "cat"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "dev_positive_rate": 0.265,
+  "scene": true
+ }
+}

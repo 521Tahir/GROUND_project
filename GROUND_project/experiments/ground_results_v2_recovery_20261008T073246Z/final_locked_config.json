@@ -1,0 +1,64 @@
+{
+ "status": "FINAL LOCK 2026-10-08T18:36:53Z \u2014 Round 2 (gv05 40.0/17.1/71.5/76.8; gv10 40.0/17.4/68.7/75.0) produced no candidate ranking above confonly; confirmation labels never inspected",
+ "utc": "2026-10-08T15:32:57Z",
+ "selected_variant": "confonly",
+ "definition": {
+  "inference_only": true,
+  "checkpoints": "gx23_s0-4 (unchanged), region_router_v23 lens, geometry_v23_s0 (unchanged)",
+  "env": {
+   "GROUND_GROUNDING_DIR": "grounding_v23",
+   "GROUND_ABOX": "$GROUND_CKPT/region_router_v23/region_router.pt",
+   "GROUND_FUSION": "0.535,0.875,0.077 (config B, captions) / 0.7005,0.8221,1.1399 + GROUND_CLAIM_MODE=entity_strict (config A, binary)",
+   "GROUND_CLAIM": "0,1,0.5",
+   "GROUND_POES_ETA": "0",
+   "GROUND_SCRD": "0.3,0,8 (tau 0.3, gamma_v 0, gamma_o 8)",
+   "GROUND_SCRD_V2": "qmin=0.5,absence=gated,prefix=min,both=1,umax=1.0,cmax=2.0,dedupe=1",
+   "GROUND_CRD_RESET": "1",
+   "GROUND_LEGACY_FIRSTTOK": "unset (fixed tokenisation)"
+  },
+  "code_commit": "see code_changes.patch / git log v2-recovery",
+  "binary_path": "identical to deployed config A (S-CRD not used for binary claims) + CRD state reset"
+ },
+ "dev_evidence": {
+  "pilot_120": "CHAIR_s 40.0 CHAIR_i 17.0 R 70.8 F1 76.4 (backbone 43.3/18.5/70.3/75.5; deployed 40.0/21.6/62.0/69.2)",
+  "fulldev_200x3": "vs deployed: recall +6.7 [3.6,9.5], F1 +4.1 [1.4,6.9], CHAIR_s +6.0 [-1.5,13.0], CHAIR_i +0.1 [-6.2,4.0]; vs noscrd and backbone: all ties",
+  "criterion": "NOT MET (CHAIR_i not lower than deployed); recall/F1 non-inferiority vs backbone MET"
+ },
+ "ranking_rule_applied": "lowest DEV CHAIR_i among gate-passers: confonly 16.8 < confgo16 17.4",
+ "thresholds_selected_on": "development pool only (dev_image_usage.json touched set)",
+ "utc_locked": "2026-10-08T18:36:53Z",
+ "round2": {
+  "gv05": "40.0/17.1/71.5/76.8",
+  "gv10": "40.0/17.4/68.7/75.0"
+ },
+ "locked_hashes": {
+  "geometry_v23_s0/geometry.pt": "430e8836e56801cae098f2135a90210e86aaa80bdca62a6c6949c955258ad125",
+  "tbox_train_pruned": "b63632d182cbd85c043abb3628fd0da5b3c53142972992657bc8e92c57432c72",
+  "gx23_s0/ground_modules.pt": "cf5f3f172ddadaa9a17cec3d5b6abded17ea9348179ab40c829b825a83cd1e67",
+  "region_router_v23": "fbd88f71b0448e897f8b10d9a3b354c214ce2042405abec2105677d79cd72a7d",
+  "ground/modules/scrd.py": "595ced7017df74c103a8d22a9da290f0edebdab3c5090781a4f96bcdafac6081",
+  "ground/models/ground_vlm.py": "20bc4709329d7007500e49a6c2e542213eb5af5e8c09c64e1edcfb8bfb842c46",
+  "ground/eval/chair.py": "004f427299ba87835b1ccdee8511e3a16d900fcaea29f47a4a884c7e75ca4c3a",
+  "ground/eval/captions.py": "f285e5dfe1554e49cc1fe12039fc1126963ea2cc2e71cc3936e08f205f27353d"
+ },
+ "code_commit": "16ef54c5c8636386648fbb1bcedc1def1425a46d",
+ "confirmation_CONF_pool": {
+  "captions": "vs released: recall +7.23 [3.14,11.44], F1 +3.89 [0.83,7.28], CHAIR_s +3.67 [-5.5,13.0], CHAIR_i +1.10 [-3.16,5.65]; vs noscrd: all ties; vs backbone: all ties",
+  "binary (config A, unchanged path)": "vs backbone acc +2.0 [0.3,3.8], recall +8.2, F1 +3.0, precision -3.1; adversarial acc -0.7 TIE, precision -7.0, recall +6.8; vs evidence-only all ties",
+  "criterion": "NOT MET (CHAIR_i)"
+ },
+ "binary_identity_check": {
+  "run": "R2VAL_ground_v428_configA_pope_n1000_s0 vs E55_ground_gx23s_pope_n1000_s0",
+  "answers_differ": 0,
+  "consequence": "released POPE/AMBER-d rows (5 seeds) are the locked variant's binary rows"
+ },
+ "confirmation_val2014": {
+  "captions 3 seeds vs released config B": "recall +7.52 [4.89,10.32] WIN, F1 +5.37 [3.29,7.59] WIN, CHAIR_s +0.47 [-4.8,5.6] TIE, CHAIR_i -1.60 [-3.84,0.75] TIE",
+  "vs backbone": "all ties (CHAIR_s -0.2, CHAIR_i -0.3, recall -0.0)",
+  "losses": "CHAIR_s vs OPERA/SPIN/post-hoc; CHAIR_i vs OPERA, KG-RAG",
+  "wins": "recall/F1 vs OPERA, SPIN, post-hoc, KG-RAG (recall), released GROUND",
+  "binary rows": "carried over (identity check 0/1000)",
+  "LLaVA": "captions and POPE/AMBER byte-identical to released rows; ties backbone; constraint inert on LLaVA"
+ },
+ "runtime": "NOT MEASURED (no idle permitted card; see issue V2-19)"
+}

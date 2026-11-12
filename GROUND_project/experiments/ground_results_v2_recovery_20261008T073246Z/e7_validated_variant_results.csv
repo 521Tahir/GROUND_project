@@ -1,0 +1,13 @@
+seed,variant,fidelity_sub,fidelity_disj,fidelity_role,fidelity_overall,validity,downstream_dependence
+0,full,0.954919,1.0,0.935262,0.95399,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+0,single_space,0.954919,1.0,0.935262,0.95399,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+0,fixed_curvature,0.954919,1.0,0.935262,0.95399,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+1,full,0.956895,1.0,0.953997,0.95955,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+1,single_space,0.956895,1.0,0.953997,0.95955,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+1,fixed_curvature,0.956895,1.0,0.953997,0.95955,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+2,full,0.955094,1.0,0.944109,0.956081,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+2,single_space,0.955094,1.0,0.944109,0.956081,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+2,fixed_curvature,0.955094,1.0,0.944109,0.956081,VALID fit; metric independent of the hyperbolic factor by construction,see P4 rows
+0,deployed weights + inference ablation hyp_zero,,,,,inference-time ablation on fixed weights,presence identical 300/300 answers and 300 probs; captions identical 60/60
+0,deployed weights + inference ablation hyp_shuffle,,,,,inference-time ablation on fixed weights,presence identical 300/300 answers and 300 probs; captions identical 60/60
+0,deployed weights + inference ablation curv_const,,,,,inference-time ablation on fixed weights,presence identical 300/300 answers and 300 probs; captions identical 60/60

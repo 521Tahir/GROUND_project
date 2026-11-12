@@ -1,0 +1,583 @@
+I reviewed the manuscript and treated GROUND_project_complete.txt as a repository dump rather than only reading the high-level documentation. I audited the project structure, current methodology, worklog and deficit analysis, then deep-checked the core geometry, router, OMP, AGCA, CRD, certification, training, evaluation, and baseline implementations. I also checked the current 2025-2026 literature because the novelty bar has moved substantially since the manuscript's original reference set.
+
+The main conclusion is important: I would not continue with another normal hyperparameter sweep of the present GROUND architecture. The major limitation is now architectural, not tuning. Your own latest five-seed experiments reached essentially the same conclusion. The LAR v3.5 router now genuinely routes concepts, with Concept-F1 around 12.3%, but the downstream results remain within roughly one seed standard deviation of the Qwen backbone, do not lead the field, and are approximately equal to the earlier random-router system. The project itself concludes that the T-Box structure is not yet load-bearing.
+
+That is exactly the condition your project rules correctly identify as a hard stop: if a shuffled ontology performs comparably to the real ontology, the gains cannot be attributed to the semantic structure.
+
+1. What is actually preventing GROUND from becoming strong
+
+There are several problems, but they are not equally important.
+
+Priority	Problem I found	Why it hurts GROUND	What I recommend
+Critical	AGCA disjointness implementation bug	One of the ontology signals can mathematically collapse to zero	Fix before any new experiment
+Critical	Ontology is not causally tied strongly enough to hidden-state correction	Real and shuffled ontology can produce similar behavior	Replace free OMP write-back with ontology-energy pullback steering
+Critical	Visual concepts are not explicitly region-grounded	AGCA receives weak or semantically ambiguous visual concept distributions	Train an entity/region-level visual router
+Critical	CRD operates mainly on single tokenizer tokens	Multi-token objects, attributes, relations and entity-specific assertions escape the constraint	Replace with span/entity-level constrained decoding
+Critical	Current DL disjointness is sometimes applied at scene level	Two disjoint classes may legitimately coexist as different objects	Introduce explicit ABox entities
+Critical	Training applies one answer concept to many answer positions	Creates incorrect manifold supervision	Supervise only actual mention spans
+Critical	Certificate implementation does not enforce all proof preconditions	A future nonzero CCR may not actually satisfy the claimed theorem	Introduce local exact certification
+Critical	Visual-evidence layer selection currently touches POPE test labels	Creates test-selection leakage if used to choose deployed settings	Select evidence layers only on a separate development set
+High	Reasoning and hallucination objectives fight each other	Task-LoRA improves reasoning while hurting some hallucination metrics	Use modular adapters with learned token-level routing
+High	Evaluation is partly nonstandard	Hard to claim SOTA against published results	Switch final tables to official protocols
+High	Some baselines are adaptations, not official implementations	Cannot say GROUND beat the published method	Reproduce official baselines where possible
+High	Old and new ground packages coexist	Experiments can silently call different implementations	Remove legacy package from executable import path
+
+There is also an important conceptual point from your manuscript itself. GROUND was designed around OMP, AGCA and CRD operating at representation, attention and token-selection stages. That is a strong architectural story. The problem is that the implementation currently does not force those three stages to depend sufficiently on the meaning of the ontology.
+
+A concrete AGCA bug should be fixed immediately
+
+In ground/modules/agca.py, the exact compatibility code contains:
+
+dj = torch.exp(-boxes.disjointness_loss(...).neg()).neg().add(1).clamp(0, 1)
+
+The comment says this should implement:
+
+$$ 1-\exp(-\ell_\perp) $$
+
+but the actual expression evaluates essentially as:
+
+$$ 1-\exp(+\ell_\perp) $$
+
+because of the extra .neg() inside the exponential. Since \(\ell_\perp \ge 0\), the result is non-positive and is then clamped to zero. In other words, the dj component can become identically zero, meaning the disjointness contribution to AGCA disappears. The relevant implementation is visible directly in the uploaded code.
+
+It should be approximately:
+
+dj = (
+    1.0
+    - torch.exp(
+        -boxes.disjointness_loss(
+            cen_a, off_a, cen_b, off_b,
+            tau=m.tau_box,
+            v_min=m.v_min,
+        ).float()
+    )
+).clamp(0.0, 1.0)
+
+I would add a semantic unit test, not only a shape test:
+
+kappa(compatible concept pair)
+    >
+kappa(declared-disjoint concept pair)
+
+and verify that this gap remains nonzero at the deployed dtype.
+
+This bug alone will not transform GROUND into a top-tier method, but you should not trust current AGCA conclusions until it is corrected and the relevant experiments are rerun.
+
+2. The larger OMP problem is more important than the AGCA bug
+
+Current OMP does approximately:
+
+$$ h_t \rightarrow \xi_t=(x_t,z_t) \rightarrow \tilde{\xi}_t \rightarrow W_b[\tilde{x}_t;\log \tilde{z}_t] \rightarrow h_t^{out}. $$
+
+The problem is the final learned \(W_b\). Even if the ontology geometry produces a meaningful correction, the learned matrix can reinterpret it as an arbitrary feature vector. This gives the network an easy route to obtain useful capacity without respecting ontology semantics.
+
+That is one plausible explanation for the observed real-ontology versus shuffled-ontology parity. Your project records exactly that broader failure: a working concept router and the earlier random router yield nearly the same downstream scores.
+
+I recommend replacing this with Pullback Ontological Energy Steering
+
+This should become one of the central innovations of a redesigned GROUND.
+
+Let
+
+$$ \xi=P(h) $$
+
+be the hidden-state projection into the ontology manifold and let
+
+$$ E_{\mathcal O}(\xi\mid A) $$
+
+be an ontology energy conditioned on the active scene assertions \(A\).
+
+Instead of calculating a manifold correction and passing it through an unrestricted learned write-back matrix, calculate:
+
+$$ \boxed{ h_t' = h_t - \eta_t \frac{\nabla_{h_t} E_{\mathcal O}(P(h_t))} {\|\nabla_{h_t}E_{\mathcal O}(P(h_t))\|+\epsilon} } $$
+
+with
+
+$$ \eta_t = \eta_0 \, g_{\text{visual}} \, g_{\text{uncertainty}}. $$
+
+Now the correction direction is literally the pullback of the ontology energy through the projection.
+
+This is much stronger scientifically. If you shuffle the ontology, you change the energy landscape, which changes the gradient, which changes the hidden state. The ontology becomes causally load-bearing rather than merely supplying an embedding that another learned layer can reinterpret.
+
+I would call this component Pullback Ontological Energy Steering, POES.
+
+That is considerably stronger as a contribution than "one Riemannian proximal step."
+
+3. GROUND needs an ABox, not only a global T-Box
+
+This is the biggest redesign I recommend.
+
+Your current architecture knows global facts such as:
+
+$$ \text{Dog}\sqsubseteq\text{Animal} $$
+
+and
+
+$$ \text{Animal}\sqcap\text{Vehicle}\sqsubseteq\bot. $$
+
+But an image contains individuals:
+
+$$ dog(e_1),\qquad car(e_2). $$
+
+It is perfectly valid for an animal and a vehicle to coexist in the same scene. Disjointness means the same entity cannot belong to both classes:
+
+$$ Animal(e_1) \land Vehicle(e_1) $$
+
+not that:
+
+$$ Animal(e_1) \land Vehicle(e_2) $$
+
+is illegal.
+
+Your current project already discovered this experimentally. Scene-scope CRD hurts CHAIR, while entity scope becomes almost inactive because the architecture does not maintain sufficiently rich entity identity.
+
+The architecture should therefore become TBox + image-specific ABox
+
+For every image, construct:
+
+$$ \mathcal A_I = \{ C(e_i), A(e_i), r(e_i,e_j) \} $$
+
+where \(e_i\) are visual entity slots.
+
+For example:
+
+person(e1)
+surfboard(e2)
+ocean(e3)
+
+wearing(e1, shirt)
+holding(e1, e2)
+near(e1, e3)
+
+Then GROUND applies ontology constraints to individual entities rather than indiscriminately to words occurring in the same generated sequence.
+
+This would make:
+
+disjointness logically correct,
+domain/range constraints meaningful,
+relation hallucination controllable,
+attributes entity-specific,
+AGCA entity-specific,
+CRD entity-specific,
+certificates much easier to formulate.
+
+This is the change I think gives you the strongest route from "ontology-augmented MLLM" to a genuinely new neuro-symbolic architecture.
+
+4. The visual router is still not good enough
+
+LAR fixed a major earlier problem. The project went from almost random routing to roughly 12.3 Concept-F1. But that does not mean the visual router is properly grounded.
+
+Your own diagnostic reports that the ontology-based visual verification signal was close to chance, around AUC 0.58, with shuffled structure performing similarly.
+
+The next router should not simply run lexical LM-head anchors over visual hidden states.
+
+Train an explicitly supervised region-concept router
+
+For each region or visual-token group:
+
+$$ v_i \rightarrow q(C\mid v_i). $$
+
+Use Visual Genome/COCO region labels and train with a hierarchy-aware objective:
+
+$$ \mathcal L_{\text{visual-router}} = \mathcal L_{\text{CE}} + \lambda_h\mathcal L_{\text{hier}} + \lambda_d\mathcal L_{\text{disj}} + \lambda_n\mathcal L_{\text{null}}. $$
+
+Gold concept and its ancestors are positives. Ontologically incompatible siblings or disjoint concepts become hard negatives.
+
+This means, for a patch containing a dog:
+
+Positive:
+dog
+canine
+animal
+living_thing
+
+Hard negatives:
+vehicle
+furniture
+food
+
+The important part is that the ontology now participates in learning the visual representation, rather than being applied only after a weak visual classifier has already made its decision.
+
+5. Replace CRD with entity-aware span decoding
+
+Your current TokenConceptBuckets explicitly maps only concept names that tokenize into exactly one token.
+
+That is a major limitation.
+
+Concepts such as:
+
+traffic light
+fire hydrant
+tennis racket
+dining table
+polar bear
+in front of
+next to
+
+cannot be represented properly by a single-token CRD mechanism.
+
+It also creates another problem for POPE and similar yes/no tasks. The generated answer is usually yes or no; the object concept occurs in the question, not in the generated output. Penalizing an object-name output token therefore cannot directly solve that problem.
+
+Replace token buckets with a concept phrase trie
+
+Maintain a decoding state:
+
+$$ S_t = (e_t,\ C_t,\ r_t,\ \text{span-prefix}_t). $$
+
+Candidate spans are resolved through a trie:
+
+traffic
+    └── light
+tennis
+    └── racket
+fire
+    └── hydrant
+
+Only once a semantic assertion is formed do you calculate ontology energy.
+
+For example:
+
+$$ V(C(e_i)) $$
+
+for an object assertion, or
+
+$$ V(r(e_i,e_j)) $$
+
+for a relation.
+
+This gives you Span-level Entity-aware Consistency-Regularized Decoding, or S-CRD.
+
+Yes/no queries need claim-level decoding
+
+Parse:
+
+"Is there a bicycle in the image?"
+
+into:
+
+$$ q=\exists e:\ Bicycle(e). $$
+
+Then calculate:
+
+$$ s(q) = s_{\text{visual}}(q) - \lambda E_{\mathcal O}(q\mid\mathcal A_I). $$
+
+Use it directly in the yes/no logits:
+
+$$ l'_{\text{yes}} = l_{\text{yes}}+\alpha s(q), $$ $$ l'_{\text{no}} = l_{\text{no}}-\alpha s(q). $$
+
+That is far more principled than hoping the generated word itself will correspond to a concept bucket.
+
+6. There is also a training target problem
+
+In stage2_mllm.py, when concepts are found in the answer, the current code takes:
+
+cid = torch.tensor(cids[:1], ...)
+
+and can pull every answer position into that first concept's box.
+
+Suppose the answer is:
+
+"A man is holding a red tennis racket."
+
+It is wrong to force:
+
+A
+man
+is
+holding
+a
+red
+tennis
+racket
+
+all toward one concept region.
+
+Your newer mention supervision partially improves this, but the older objective is still present.
+
+I would remove this legacy loss completely whenever the anchored mention router is enabled.
+
+Use only:
+
+$$ \mathcal L_{\text{span}} = \sum_{(s,e,C)} E_{\text{box}} \left( \operatorname{Pool}(h_{s:e}), C \right) $$
+
+plus a margin loss for actual concept spans.
+
+Non-concept tokens should receive a NULL target.
+
+This should improve both reasoning preservation and certificate coverage.
+
+7. Redesign the certificate before trying to increase CCR
+
+The manuscript's Proposition 1 assumes that the relevant T-Box box relations are exactly satisfied.
+
+But the current Certificate.certify_point() implementation only tests margin membership in the concept box.
+
+That is not enough to establish the full precondition of the stated proposition.
+
+This has not produced a false positive so far because CCR is currently zero, but if future training increases CCR, this becomes much more serious.
+
+Use a Local Exact Certificate
+
+For concept \(C\), precompute the relevant logical closure:
+
+$$ T_C = Sub(C) \cup Disj(C) \cup Role(C). $$
+
+Certify only if:
+
+$$ \text{margin}(x,C)\ge m, $$
+
+every relevant geometric relation in \(T_C\) is exactly satisfied, and an independent EL reasoner establishes that \(C\) itself is satisfiable.
+
+Then:
+
+$$ Cert(C,x)=1 $$
+
+only under those conditions.
+
+I would also stop making generation-level CCR the main metric. If a caption contains nine asserted concepts and each assertion has probability \(p\) of passing the margin, approximately:
+
+$$ CCR_{\text{generation}}\approx p^9. $$
+
+This is why it collapses to zero very easily.
+
+Report both:
+
+$$ CCR_{\text{assertion}} $$
+
+and
+
+$$ CCR_{\text{generation}}. $$
+
+Assertion-level certified coverage will be much more informative.
+
+8. Be careful with the new v3.6 visual-evidence brake
+
+This direction is useful, but the current implementation should not yet be used as final experimental evidence.
+
+The code describes a v3.6 evidence brake using visual hidden states from layers 24/27 and reports AUC around 0.79-0.80.
+
+But the diagnostic chooses the signal by evaluating AUC against:
+
+recs = load_benchmark("pope", ...)
+
+and the benchmark loader defines POPE as the actual test split.
+
+So if layers, pooling function, threshold, or gamma are chosen based on those POPE test AUCs and then POPE is reported as a final benchmark, that is test-set tuning.
+
+For a top-tier paper, redo this properly:
+
+COCO/VG training data
+        ↓
+independent grounding development split
+        ↓
+select evidence layer, pooling, τ, γ
+        ↓
+freeze everything
+        ↓
+POPE / CHAIR / AMBER test once
+
+Also, evidence.py currently creates an effective [T_visual, N_concepts] product. At a 30k to 100k ontology scale this undermines the efficiency story.
+
+With the proposed image-specific ABox, evidence computation becomes:
+
+$$ [T_v,K_{\text{local}}], $$
+
+where perhaps \(K_{\text{local}}\approx100\) to 500, rather than 30,000 to 100,000 concepts.
+
+Much faster.
+
+9. The architecture I recommend for the new GROUND
+
+I would consolidate the project into a cleaner architecture rather than adding one more isolated module.
+
+GROUND-X: Entity-Centric TBox-ABox Pullback Grounding
+
+Conceptually:
+
+                         GLOBAL T-BOX
+                  WordNet + VG + ConceptNet
+                             │
+                       Geometry Compiler
+                             │
+              ┌──────────────┴──────────────┐
+              │                             │
+         Concept regions              Logical closure
+              │                             │
+              └──────────────┬──────────────┘
+                             │
+IMAGE ──► Visual Encoder ──► Entity / Region Router
+                             │
+                       Image ABox
+                   C(e), A(e), r(e,f)
+                             │
+QUESTION ─► Claim Parser ────┤
+                             ▼
+                    Local Ontology Graph
+                             │
+             ┌───────────────┼────────────────┐
+             ▼               ▼                ▼
+     Pullback Energy     Entity-aware     Span/Claim CRD
+       Steering           Attention
+             │               │                │
+             └───────────────┼────────────────┘
+                             ▼
+                       MLLM Decoder
+                             │
+                             ▼
+                         RESPONSE
+                             │
+                     Local Certificate
+
+The key thing is that these are no longer three loosely connected ontology modules.
+
+They all consume the same image-specific symbolic state.
+
+That provides the architectural coherence a top-tier reviewer will look for.
+
+10. What would make this novel enough in 2026
+
+This matters because several directions that may have looked novel in 2024 are now crowded.
+
+Visual activation steering alone is no longer enough. VISTA at ICML 2025 already performs visual-information steering and reports large hallucination reductions. AIR at ICLR 2026 selectively reinforces salient visual patches while preserving general ability. VLI at ACL 2026 uses interpretable instance-specific visual-language steering.
+
+Likewise, simply calling the method "entity-centric" would not establish novelty because EMPO at EMNLP 2025 already uses entity-centric multimodal preference optimization for hallucination mitigation.
+
+And a generic claim of being the "first certified hallucination method" is risky. CEBC at ACL 2026 already offers conformally calibrated visual-evidence control with an explicit hallucination-risk guarantee.
+
+So I would make GROUND's novelty much more specific:
+
+The novel contribution is not visual steering, entity awareness, ontology injection, or certification individually. It is the use of an image-specific Description-Logic ABox to construct a local semantic energy whose gradient directly steers MLLM hidden states, attention and claim formation, together with a local symbolic soundness certificate and causal axiom-intervention analysis.
+
+That is substantially more defensible.
+
+For MuSLR, you should also use the official NeurIPS 2025 protocol and include LogiCAM. The official paper reports that multimodal logical alignment remains a dominant error source, which is particularly relevant to the new GROUND design.
+
+11. A particularly strong experiment: causal axiom intervention
+
+I think this could become one of the most persuasive experiments in the paper.
+
+Shuffled ontology is useful, but fairly coarse.
+
+Instead construct minimally different ontologies:
+
+$$ \mathcal T $$
+
+and
+
+$$ \mathcal T'= \mathcal T-\{\alpha\}+\{\alpha'\}. $$
+
+For example:
+
+Original:
+zebra ⊑ animal
+
+Counterfactual:
+zebra ⊑ vehicle
+
+Keep:
+
+model weights fixed,
+image fixed,
+prompt fixed,
+router fixed,
+every other axiom fixed.
+
+Then measure whether only claims logically dependent on that axiom change.
+
+Define an Axiom Intervention Sensitivity metric:
+
+$$ AIS= \frac{ \text{changes in predictions causally dependent on edited axiom} }{ \text{all prediction changes} }. $$
+
+A strong GROUND should have:
+
+high target sensitivity
++
+low unrelated-output change
+
+A shuffled ontology should fail this.
+
+That gives direct causal evidence that the symbolic structure controls generation.
+
+It is much more convincing than:
+
+"our ontology model scores 1.2 points higher."
+
+12. Separate reasoning adaptation from hallucination control
+
+Your experiments indicate another consistent tension: task adaptation helps GQA, ScienceQA, MMMU and MuSLR, while some configurations damage hallucination performance.
+
+Do not merge everything into one LoRA.
+
+Use two lightweight adapters:
+
+$$ A_R = \text{reasoning adapter} $$ $$ A_G = \text{grounding adapter}. $$
+
+Then use a learned gate:
+
+$$ h_l' = h_l + \alpha_{l,t}A_R(h_l) + (1-\alpha_{l,t})A_G(h_l). $$
+
+But the gate must depend on semantic token state and uncertainty, not the benchmark name.
+
+For reasoning tokens:
+
+$$ \alpha_{l,t}\rightarrow1. $$
+
+For object/attribute/relation assertions:
+
+$$ \alpha_{l,t}\rightarrow0. $$
+
+This gives one model that can retain the improvements of task adaptation while applying strong ontological grounding only where it is relevant.
+
+That is a better solution than maintaining one "hallucination GROUND" and another "GROUND-TL" for reasoning.
+
+13. Your evaluation protocol also needs cleaning before a SOTA claim
+
+There are several reproducibility issues that I would resolve before comparing against the field.
+
+Your current MR-MKG implementation explicitly says it is an adapted baseline, not a faithful reproduction of the published graph-encoder system. That is acceptable as a matched-knowledge ablation, but it should not be presented as evidence that GROUND beats the actual published MR-MKG system.
+
+Similarly, your project records that MMHal is judged with local Qwen2.5-7B rather than the benchmark's original judge, and explicitly notes that those numbers are not directly comparable to published MMHal scores.
+
+There are also nonstandard data choices. The current code evaluates OK-VQA from OK-VQA_train and MuSLR from its training split. Even if you carefully exclude training examples internally, those results are not automatically comparable with official published benchmark scores.
+
+For the final paper, every headline "best method" comparison should use the official split, official evaluator and matched backbone whenever possible.
+
+14. Do not rerun the full 400-run experiment matrix yet
+
+I would use this implementation sequence:
+
+Correct the existing implementation first. Fix the AGCA sign error, remove first-concept/all-answer grounding, add local certificate preconditions, remove POPE test tuning, and make ground/ the only executable package.
+Build the visual ABox. Add region/entity slots, visually supervised concept routing, attributes and relation candidates.
+Replace OMP with pullback energy steering. No unrestricted semantic write-back.
+Replace global AGCA with local entity-aware AGCA. Use exact compatibility on the small active ontology initially. Keep rank factorization only as a scalability option.
+Replace token CRD with span/claim-state CRD. Add phrase trie, entity identity and yes/no claim handling.
+Implement local certification. Require exact relevant ontology relations plus visual-evidence calibration. Report assertion-level and generation-level certified coverage.
+Add modular reasoning and grounding adapters. Train one semantic gate, not benchmark-specific switches.
+Run a small go/no-go experiment before scaling. The real ontology must clearly beat shuffled ontology; counterfactual axiom edits must cause targeted output changes; visual concept routing must improve substantially; CHAIR and POPE must move without destroying GQA/MMMU; certificate coverage must become nontrivial.
+Only then run the full five-seed benchmark matrix and current 2026 baselines.
+
+The small mechanistic gate is important. Otherwise you can spend weeks running hundreds of jobs on an architecture whose ontology is still not causally used.
+
+What I would change in the paper's central claim
+
+At present, the manuscript emphasizes a mixed-curvature compiler plus OMP, AGCA, CRD and certification. I would simplify that.
+
+A stronger top-tier paper would center on three core innovations:
+
+First, Entity-Specific TBox-ABox Grounding. GROUND constructs a structured scene ABox from multimodal representations, so constraints are applied to individual objects and relations rather than globally to token co-occurrence.
+
+Second, Pullback Ontological Energy Steering. Logical violations define an energy in geometric ontology space and its gradient is pulled directly back into decoder hidden states. This makes ontology structure causally load-bearing.
+
+Third, Certified Claim Formation. A span/entity-aware constrained decoder jointly uses visual evidence and DL consistency, with locally verified symbolic certificates and causal axiom-intervention tests.
+
+Per-subtree curvature, log-volume disjointness, rank factorization and bucketing can remain important technical components, but I would no longer make all of them equal headline contributions. A top-tier paper is usually stronger when one coherent architectural idea explains the gains.
+
+Bottom line
+
+The current GROUND does not need more ordinary tuning first. It needs the ontology to become structurally necessary for prediction. Your latest five-seed evidence already shows that this is the missing piece.
+
+The strongest path I see is:
+
+$$ \boxed{ \text{Image ABox} + \text{Visual Entity Grounding} + \text{Pullback Ontology Energy} + \text{Entity/Span Decoding} + \text{Local Certification} } $$
+
+If implemented correctly, this addresses the current POPE/CHAIR weakness, reasoning trade-off, shuffled-ontology failure, CCR=0 problem and relation/type inconsistency under one coherent mechanism. It also gives you a much stronger novelty position against VISTA, AIR, VLI, EMPO and recent conformal hallucination-control methods rather than trying to outperform them by simply adding another decoding penalty.

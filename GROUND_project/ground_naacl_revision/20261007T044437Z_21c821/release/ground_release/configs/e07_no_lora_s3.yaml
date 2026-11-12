@@ -1,0 +1,4 @@
+exp: E07T
+method: ground_no_lora
+seed: 3
+cmd: python -m ground.train.stage2_mllm --geometry $GROUND_CKPT/geometry_s3 --tbox $GROUND_CKPT/geometry_s3/tbox_train_pruned.json --out $GROUND_CKPT/e07_no_lora_s3 --seed 3 --epochs 1 --no-lora

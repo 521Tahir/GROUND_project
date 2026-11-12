@@ -1,0 +1,250 @@
+[
+ {
+  "k": 1,
+  "type": "reparent",
+  "concept": "tool",
+  "info": [
+   "knife",
+   "bus"
+  ]
+ },
+ {
+  "k": 2,
+  "type": "remove_member",
+  "concept": "furniture",
+  "info": "chair"
+ },
+ {
+  "k": 3,
+  "type": "rename",
+  "concept": "vehicle",
+  "info": [
+   "vehicle",
+   "vehicle v1"
+  ]
+ },
+ {
+  "k": 4,
+  "type": "add_member",
+  "concept": "vessel",
+  "info": "horse"
+ },
+ {
+  "k": 5,
+  "type": "remove_member",
+  "concept": "vertebrate",
+  "info": "elephant"
+ },
+ {
+  "k": 6,
+  "type": "new_leaf",
+  "concept": "tool",
+  "info": "tennis racket"
+ },
+ {
+  "k": 7,
+  "type": "rename",
+  "concept": "ware",
+  "info": [
+   "ware",
+   "ware v2"
+  ]
+ },
+ {
+  "k": 8,
+  "type": "new_leaf",
+  "concept": "even-toed ungulate",
+  "info": "toothbrush"
+ },
+ {
+  "k": 9,
+  "type": "reparent",
+  "concept": "dish",
+  "info": [
+   "sandwich",
+   "airplane"
+  ]
+ },
+ {
+  "k": 10,
+  "type": "remove_member",
+  "concept": "commodity",
+  "info": "tie"
+ },
+ {
+  "k": 11,
+  "type": "rename",
+  "concept": "seat",
+  "info": [
+   "seat",
+   "seat v3"
+  ]
+ },
+ {
+  "k": 12,
+  "type": "rename",
+  "concept": "motor vehicle",
+  "info": [
+   "motor vehicle",
+   "motor vehicle v4"
+  ]
+ },
+ {
+  "k": 13,
+  "type": "reparent",
+  "concept": "food",
+  "info": [
+   "sandwich",
+   "wine glass"
+  ]
+ },
+ {
+  "k": 14,
+  "type": "new_leaf",
+  "concept": "home appliance",
+  "info": "fire hydrant"
+ },
+ {
+  "k": 15,
+  "type": "remove_member",
+  "concept": "seat v3",
+  "info": "chair"
+ },
+ {
+  "k": 16,
+  "type": "new_concept",
+  "concept": "chordate",
+  "info": [
+   "wordnet_new5",
+   [
+    "remote",
+    "cutlery"
+   ]
+  ]
+ },
+ {
+  "k": 17,
+  "type": "add_member",
+  "concept": "wheeled vehicle",
+  "info": "zebra"
+ },
+ {
+  "k": 18,
+  "type": "new_leaf",
+  "concept": "chordate",
+  "info": "book"
+ },
+ {
+  "k": 19,
+  "type": "add_member",
+  "concept": "ware v2",
+  "info": "pizza"
+ },
+ {
+  "k": 20,
+  "type": "delete_concept",
+  "concept": "wordnet_new5",
+  "info": [
+   "wordnet_new5",
+   [
+    "chordate"
+   ]
+  ]
+ },
+ {
+  "k": 21,
+  "type": "add_member",
+  "concept": "baked goods",
+  "info": "vase"
+ },
+ {
+  "k": 22,
+  "type": "reparent",
+  "concept": "animal",
+  "info": [
+   "horse",
+   "board"
+  ]
+ },
+ {
+  "k": 23,
+  "type": "new_concept",
+  "concept": "seat v3",
+  "info": [
+   "wordnet_new6",
+   [
+    "boat",
+    "craft"
+   ]
+  ]
+ },
+ {
+  "k": 24,
+  "type": "new_concept",
+  "concept": "cutting implement",
+  "info": [
+   "wordnet_new7",
+   [
+    "wordnet_new6",
+    "oven"
+   ]
+  ]
+ },
+ {
+  "k": 25,
+  "type": "reparent",
+  "concept": "fixture",
+  "info": [
+   "sink",
+   "orange"
+  ]
+ },
+ {
+  "k": 26,
+  "type": "reparent",
+  "concept": "furnishing",
+  "info": [
+   "couch",
+   "mouse"
+  ]
+ },
+ {
+  "k": 27,
+  "type": "reparent",
+  "concept": "article",
+  "info": [
+   "bowl",
+   "baseball bat"
+  ]
+ },
+ {
+  "k": 28,
+  "type": "reparent",
+  "concept": "vehicle v1",
+  "info": [
+   "boat",
+   "implement"
+  ]
+ },
+ {
+  "k": 29,
+  "type": "new_concept",
+  "concept": "chordate",
+  "info": [
+   "wordnet_new8",
+   [
+    "book",
+    "cat"
+   ]
+  ]
+ },
+ {
+  "k": 30,
+  "type": "rename",
+  "concept": "board",
+  "info": [
+   "board",
+   "board v9"
+  ]
+ }
+]

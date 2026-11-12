@@ -1,0 +1,28 @@
+{
+ "halluc_real": {
+  "n": 250,
+  "with_siblings": 119,
+  "some_sibling_verifies": 50,
+  "best_verified_sibling_is_gold": 39
+ },
+ "halluc_shuffled": {
+  "n": 250,
+  "with_siblings": 148,
+  "some_sibling_verifies": 22,
+  "best_verified_sibling_is_gold": 17
+ },
+ "gold_real": {
+  "n": 250,
+  "with_siblings": 111,
+  "some_sibling_verifies": 29,
+  "best_verified_sibling_is_gold": 24
+ },
+ "gold_shuffled": {
+  "n": 250,
+  "with_siblings": 174,
+  "some_sibling_verifies": 16,
+  "best_verified_sibling_is_gold": 14
+ },
+ "wall_s": 1252.5380985736847,
+ "DEV_ONLY": true
+}

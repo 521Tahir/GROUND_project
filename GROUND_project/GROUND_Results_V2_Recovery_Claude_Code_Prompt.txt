@@ -1,0 +1,329 @@
+GROUND RESULTS V2 DIAGNOSIS REPAIR AND METHOD IMPROVEMENT PROMPT
+
+Project: /home/tahirahmad/GROUND_project
+Permitted physical GPUs: 5,6,7,8,9 only.
+Goal: Improve GROUND's actual generalization, useful visual content, ontology-specific contribution, and efficiency for a rigorous NAACL submission. Implement and evaluate concrete improvements; do not stop after planning or writing scripts.
+
+Read this entire prompt first. Also read /home/tahirahmad/GROUND_project/GROUND_Claude_Code_Complete_Revision_Prompt.txt, the applicable AGENTS.md files, current implementation, manuscript, and experiment manifests. This self-contained V2 prompt supersedes the earlier targeted prompt wherever they differ. Read the previous targeted prompt if present for continuity, but do not execute two overlapping campaigns. This prompt uses the updated Results(1).docx and narrows the earlier plan to targeted recovery. Preserve valid completed work and prioritize the weaknesses below. Do not repeat the whole previous experimental campaign.
+
+Winning every table is an aspiration, not a requirement that can override measurement. Never fabricate values, alter labels to favor GROUND, weaken competitors, omit failed configurations, or repeatedly tune on test results. No technique below has a guaranteed benefit or an established novelty claim. Treat the proposed modifications as hypotheses to implement and test against actual failure traces.
+
+1. PRESERVE EXISTING WORK AND ESTABLISH THE EXPERIMENT STATE
+
+Create one new timestamped directory:
+/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_<timestamp>/
+
+Print its absolute path immediately. Put new source changes, configurations, caches, temporary files, traces, checkpoints, logs, plots, reports, and manuscript patches under it. Use an isolated source copy or worktree. Preserve dirty user changes and original checkpoints. Never overwrite published/historical results or edit the original manuscript in place.
+
+Find the actual raw results corresponding to Results(1).docx. The nine earlier tables are reproduced unchanged in this updated report; do not treat them as evidence that the previous recovery prompt already improved the model. Search existing running and completed recovery jobs before launching duplicates. If a matching job is running, monitor or safely resume it rather than start another copy. The numbers below are historical anchors to reconcile with those files, not assertions about what a rerun must produce:
+- Qwen backbone: POPE accuracy 87.6; POPE-A F1 86.3; AMBER-d F1 87.4; CHAIR-s 33.4; CHAIR-i 16.8; object recall 68.5; object F1 75.1.
+- Deployed GROUND v4.2.7: POPE accuracy 90.0; POPE-A F1 88.3; AMBER-d F1 87.1; CHAIR-s 32.8; CHAIR-i 17.8; object recall 60.8; object F1 69.9.
+- Evidence-only fusion: POPE accuracy 89.8. Generic write-back: 89.9. GROUND without claim fusion: 87.5.
+- Without S-CRD: object recall 68.1 and object F1 74.9. Shuffled ontology and no T-Box: object F1 74.9.
+- Oracle ABox: POPE accuracy 90.5; caption object recall 64.9 and F1 73.1.
+- POES train-ON/infer-OFF and train-OFF/infer-OFF: POPE accuracy 90.0 in both cases.
+- LLaVA backbone/GROUND: POPE accuracy 85.7/86.1 and AMBER-d F1 76.3/76.4.
+- Runtime: backbone 25.1, deployed GROUND 37.9, earlier implementation 120.5, config A 29.4 ms/token.
+- Ontology ledger: 220,084 proposed; 47,916 accepted; 172,148 semantic rejections; 20 coherence rejections.
+- Geometry: 43,056 checked, 41,075 passed, fidelity 0.9540. Checked/passed by type: subsumption 30,146/28,787; disjointness 3,302/3,302; role surrogate 9,608/8,986.
+- Verification table: extraction/linking/eligibility all 100%; local pass 1.9 +/- 0.6%; joint pass reported 0.0%.
+- E3 caption run gx23c8, seed 0: 315 images, zero claim rows, relevant-caption change 61.6%, irrelevant-caption change 23.2%, restoration unequal to T0.
+- E3 gx23s claim runs: seed 0 has 315 images/7,540 claim rows; seed 1 has 318 images/7,536 claim rows. Both report exact restoration and 0% caption change. Seed-0 dependent-claim accuracy changes 96.8 to 96.5 with a 0.3% flip rate; seed 1 has 0% dependent-claim flips.
+- E3 caption table labeled seed 1 has n=315 and differing T0/restored statistics, although the seed-1 summary lists 318 images and exact restoration. Resolve actual run identities before interpreting this as a contradiction in one run.
+- E7 per-seed fidelity is identical for full product geometry, single-space, and fixed-curvature: seed 0 = 0.953990; seed 1 = 0.959550; seed 2 = 0.956081. The report also marks pruning and loss identical.
+- E8 training ontology: reported consistent, zero unsatisfiable named concepts. Of 4,264 held-out axioms, 138 are entailed and 4,126 are not entailed; HermiT and E34 agree on displayed entailment counts.
+- E8 genuinely unseen counts: subsumption 875, disjointness 828, role 2,423. Role evaluation is N/A. A yes/check mark for the other types does not supply activated-example counts or task outcomes.
+- Appended runtime table identifies 37.9 ms/token as v4.2.5, config A 29.4 ms/token as v4.2.7 with POES off, and config A 111.5 ms/token as v4.2.7 with POES on. Verify the version identities before combining speed with quality.
+
+Build an inventory mapping every relevant row to source code commit, checkpoint, ontology hash, geometry hash, dataset/image IDs, prompt, decoding settings, training and inference seeds, scorer version, and raw outputs. Separate deployed and legacy versions. Do not subtract metrics from unmatched versions and call the difference a causal ablation.
+
+For each artifact record one disposition: REUSE_VALID, RESCORE_ONLY, NEW_INFERENCE_REQUIRED, NEW_TRAINING_REQUIRED, or BLOCKED. State the reason and estimated compute. Resolve discrepancies from records rather than forcing agreement with the numbers above.
+
+Reuse without rerunning when compatible:
+- E1 ledger: check arithmetic, provenance, and validation evidence; do not reconstruct the ontology unnecessarily.
+- T11 geometry: reuse the fit and per-axiom results. The three E7 seeds average to 0.9565403333, which rounds to 0.957; this may explain the earlier aggregate versus seed-0 T11 value 0.9540. Verify seed/cohort provenance before calling it an error or a resolution.
+- E8 reasoner/closure results: reuse valid artifacts for the identical ontology and query set. State that agreement on tested queries does not prove equivalence on every possible query. Logical consistency does not establish real-world truth of all axioms or of generated captions.
+- Ontology partitions: 47,916 accepted minus 43,056 checked minus 4,264 held-out leaves 596 axioms. Per-type gaps are 75 subsumptions, 16 disjointness axioms, and 505 roles if these refer to one disjoint partition. Account for them through actual axiom IDs, duplicates, validation/pruning sets, imports, or version changes. Do not silently discard or relabel them.
+- E11b historical runtime: retain the recorded optimization result. Measure only changed code paths and any small missing matched control needed for a fair comparison.
+- Existing independent baseline predictions: reuse on identical examples and settings; rescore instead of regenerating when only the evaluation code changes.
+- Existing POES factorial: reuse it if the implementation and checkpoints are valid. Do not retrain all four old arms to rediscover a null result.
+- Completed reasoning, medical, or other results from the earlier plan: leave valid original results intact. Re-evaluate only affected claims of a new final variant.
+
+A new model version cannot inherit the old model's quality or runtime numbers. If an ontology, geometry, checkpoint, scorer, or runtime changes, identify exactly which descendant results become invalid. A changed scorer generally requires rescoring all affected comparators, not retraining them.
+
+2. GPU EXECUTION AND MEASURED ETA
+
+Inspect GPU indices, UUIDs, models, free memory, existing jobs, and launch conventions. Use only physical GPUs 5,6,7,8,9; document CUDA-visible to physical-device mapping. If some do not exist or are busy, use the available permitted subset or queue work. Do not silently switch devices or terminate unrelated processes.
+
+Preserve the same existing project proctitle/setproctitle convention. Discover its actual value and implementation; do not invent a deceptive replacement. Distinguish jobs through logs and run IDs without changing that convention. Do not confuse reusing a process title with reusing or killing a process.
+
+Use a resumable scheduler with completed-output checks, per-GPU memory limits, failure logs, and atomic checkpoints. Parallelize independent computational jobs when safe. Do not oversubscribe GPUs or mix latency benchmarks with other GPU work.
+
+Print an initial resource-based ETA range and its assumptions. After a representative inference/training pilot, replace it with measured estimates using observed throughput, remaining samples/steps, available workers, scoring, and final confirmation. Report both active compute and queue/input delays. Mark annotation or missing-checkpoint delays as unknown rather than inventing completion times.
+
+Update status and remaining ETA at least every 10 minutes during long runs and after every completed experiment. Print results as soon as each experiment finishes. A submitted job is RUNNING, not COMPLETE.
+
+3. DATA ISOLATION AND DEVELOPMENT SELECTION
+
+The old benchmark scores have already informed this redesign. Label them historical/exploratory. Do not claim that reevaluating those same examples is a newly untouched confirmation.
+
+Identify a genuinely reserved confirmation partition or construct a new disjoint confirmation set from available, permitted data without inspecting its labels during model selection. Group splits by image and any relevant source/near-duplicate family; keep all questions/captions for one image together. Audit overlap with Stage-II training, calibration data, benchmark development data, ontology construction, and cross-dataset images.
+
+If no clean confirmation data exists, continue development and clearly mark final evaluation as reuse of an exposed benchmark. Do not silently relabel the old test set. Report the limitation and exact missing resource while completing all independent feasible work.
+
+Before launching a search, save a development protocol with primary metrics, tolerances, hyperparameter ranges, seed policy, budget, and selection rule. Separate software-correctness gates from scientific success: a valid experiment may show no benefit, and a higher score cannot excuse an invalid experiment.
+
+Use an initial maximum of three evidence-driven development rounds and at most eight new pilot configurations per round (24 total, excluding fixed baselines and correctness tests). Do not use all 24 automatically. Each round must fix a demonstrated failure mode or test one stated mechanism. Use at most two full-development finalists per round. Stop a direction when it has no supported rationale or exhausts its registered budget. Continue other feasible work. Any justified extension must be recorded in the protocol before running it, without reference to untouched confirmation outcomes. Do not promise an unbounded loop until GROUND wins.
+
+For demonstrated implementation errors, keep diagnosing and applying corrections until the relevant correctness checks pass or a concrete external blocker remains; do not stop after merely describing the bug. For a scientifically valid null or negative result, preserve it and change the claim or test a justified method revision. Use a small common development pilot across candidates, then full development evaluation for at most two promising candidates before confirmation. Register any budget extension before running it and explain the unresolved question. Do not run an open-ended search until something wins.
+
+Primary development objectives:
+- Reduce CHAIR-i while preserving supported-object recall, object F1, and useful content relative to the backbone and strong matched control.
+- Retain competitive POPE F1/accuracy without hiding a precision collapse, and avoid material AMBER deterioration.
+- Demonstrate a selective effect of relevant ontology axioms beyond equally calibrated evidence-only and learned controls.
+- Account for latency, memory, and trainable parameters.
+
+Set and justify acceptable non-inferiority margins before inspecting candidate outcomes. Report deltas and confidence intervals, not just pass/fail gates. Do not hide a major loss in one metric with a weighted average of other metrics. If no candidate meets the declared criteria, report that outcome; do not weaken the criteria after seeing results.
+
+Use one fixed general-generation policy and one fixed binary-question policy only if their task interface is specified beforehand and all methods receive fair task-specific tuning. No sample-ID rules, hidden test-label access, benchmark-answer injection, or best-seed selection.
+
+4. FIRST REPAIR EVALUATION AND VERIFICATION
+
+Audit T06 before using ontology-consistency scores to select any new method.
+- Trace the reported local-pass 1.9 +/- 0.6 to the exact code field. It matches the displayed deployed CCR_assert; establish whether that equality is legitimate or a mapping/denominator error.
+- Determine whether joint-pass 0.0 represents real failures, rounding, an unsupported reasoner path, empty results, or execution that never occurred.
+- Trace why extraction, linking, and response eligibility are all 100%. Forced default entities and fallback mappings are not evidence of accurate linking.
+- Separate PASS, FAIL, UNRESOLVED, UNSUPPORTED, TIMEOUT, and NOT_RUN. Never convert missing execution or errors into zero-valued scientific results. Retain unsuccessful attempts in the appropriate coverage accounting.
+- Export N, extracted assertion counts, linked counts, eligible response counts, local passes, joint passes, and attempted/completed verification counts per run. Print exact joint-pass numerators as well as rounded rates.
+- Recalculate the originally specified coverage formulas from these counts. Do not replace a failure rate with its complement without proving a shared exhaustive denominator. Compute each run's rate first; label pooled summaries separately.
+
+Use the supported open-world semantics. Missing an explicit superclass mention is not itself a contradiction. Missing a described existential witness does not show the witness cannot exist. Same-entity disjoint types can conflict; different-entity co-occurrence alone does not. Respect actual equality/difference assertions and supported constructs. An empty extracted set is not successful full-response verification.
+
+Create focused semantic regression cases with known expected reasoner outcomes: same/different entity, missing superclass, absent existential mention, explicit contradiction, negation, unsupported role, unresolved link, timeout, and empty extraction. Check them with an appropriate sound reasoner for the supported ontology fragment; do not assert that passing unit cases measures real-output extraction accuracy.
+
+Audit CHAIR, object recall/F1, tokenization, plural/synonym mapping, repeated mentions, reference/image-ID joins, and binary answer parsing using the benchmark definitions. Fix only demonstrated implementation errors. Preserve historical scores and rescore all affected methods symmetrically with the corrected evaluator.
+
+For independent semantic reliability, reuse actual existing adjudicated labels when available. Otherwise produce a blinded annotation package and mark human reliability validation incomplete. Model-judged or synthetic labels must be labeled as such. Never fabricate reviewers, agreement scores, or semantic-validation records. Continue automated work without waiting for external annotation.
+
+4A. RESOLVE THE NEW E3 EXPERIMENT IDENTITIES AND MECHANISM PATH
+
+Do this before increasing ontology strength or launching full axiom-intervention reruns.
+
+Join every E3 table, caption statistic, and claim row to run ID, variant, seed type, image IDs, ontology/checkpoint hashes, prompt, decoding budget, condition, and output files. gx23c8 and gx23s are different labels in the report; do not pool them or assume either equals the deployed v4.2.7 path. Resolve whether the caption table labeled seed 1 belongs to the separate caption run. Missing or mislabeled rows are report repairs, not new performance gains.
+
+Check the claim-row accounting from raw records. Listed categories sum to 1,860 unique claims for seed 0 and 1,875 for seed 1. If the summary counts one row for each of four conditions, these would give 7,440 and 7,500 rows, versus the displayed 7,540 and 7,536. Determine the actual row convention, extra categories, filtering, failed records, or joins; do not assume which number is correct. The coexistence category has only 10 claims per displayed seed, so report its uncertainty and avoid generalizing from it.
+
+Distinguish a label flip from a probability effect. Save full-precision affirmative/negative sequence scores, calibrated probabilities, signed and absolute differences, and per-pair log-odds differences. Check why all displayed log-odds differences round to zero when some probability deltas do not. It may reflect definitions/rounding or an implementation mistake; establish which. Do not use hard decisions as probability logits. Define multi-token Yes/No scoring, probability normalization, numerical clipping, and averaging consistently.
+
+Trace the actual path for binary claims and for caption generation separately:
+available axiom -> entailment/proof or geometry -> entity applicability -> compatibility/residual -> output logit.
+Log activation counts, gate values, clipping/saturation, proof alternatives, and branch use. A high claim-branch count does not establish that an ontology-dependent calculation was active.
+
+Use a tiny development diagnostic suite before expensive inference:
+- Same checkpoint, same inputs, no ontology change, repeated run.
+- Same content ontology reloaded from a separate file.
+- Removal of a redundant axiom whose consequence remains entailed.
+- Removal of a nonredundant relevant axiom on a case with independently specified applicability.
+- Matched irrelevant removal and exact restoration.
+- Same-entity and different-entity cases, including expected no-intervention behavior.
+
+Reset per-example RNG states, sampler state, KV state, routed concepts, entity memory, reasoner caches, compiled compatibility, and closure according to the intended intervention scope. Hash the underlying objects, not filenames alone. Make ontology iteration order stable. Separate stochastic variability, GPU nondeterminism, cache contamination, and semantic effects. Compare fixed-prefix output distributions first; then evaluate free generation.
+
+For deterministic inference with identical restored artifacts, expect restoration to reproduce the unchanged-run behavior within documented numerical tolerance. For sampling, use matched per-example random streams and quantify unchanged-condition variability. If recompilation refits geometry, restoration must either load the exact original geometry or be evaluated against equivalent refit variability. Do not demand byte identity from differently refitted/stochastic systems without explaining the experiment.
+
+If the intervention is inactive because of a wiring or caching bug, fix the bug and rerun only affected conditions. If it is inactive because visual evidence already resolves the question, redundancy remains, or correct gates abstain, report that real outcome. Do not simply multiply penalties until outputs flip. Add independently designed active challenge cases and report their construction separately from natural benchmarks; never select evaluation images because they happened to show the largest treatment effect.
+
+Restoration success with near-zero treatment effects demonstrates reproducibility only. A 61.6% caption change rate with 23.2% irrelevant changes does not demonstrate correct selective control. Require target-level correctness and irrelevant-claim preservation, not just text difference.
+
+4B. AUDIT WHY E7 GEOMETRY VARIANTS ARE IDENTICAL
+
+Inspect effective runtime configurations, branch selection, parameter objects, checkpoint paths, optimizer parameter groups, losses, and cached outputs for all three geometry conditions. Check aliases, unused flags, identical checkpoint loading, and accidental reuse of a full-geometry score file.
+
+Instrument the dependency of fitted boxes, pruning, per-type fidelity, compatibility, AGCA biases, decoder residuals, and output distributions on each Euclidean/hyperbolic component. Use gradients where differentiable and small valid finite perturbations or ablations where not. A frozen module can still affect inference; zero gradients alone do not prove that a module is unused.
+
+Identify which conclusion the evidence actually supports:
+1. Invalid ablation implementation: repair the branch, parameterization, or artifact selection and rerun only the affected fits/evaluations.
+2. Metric independence: box-fidelity/loss intentionally cannot depend on curvature. Keep that result, and evaluate downstream compatibility, ranking, active constraints, and task quality where geometry is claimed to matter. Do not advertise this fidelity table as evidence for mixed-curvature superiority.
+3. Real functional equivalence: preserve the null result and simplify the architecture/claim if appropriate.
+4. Demonstrated missing mathematical coupling required by the stated method: implement and document the corrected coupling, invalidate its descendants, and evaluate it as a substantive change.
+
+Do not add arbitrary cross-space terms simply to make scores different. If a new coupling is scientifically justified by a diagnosed error, specify the shared representation, objective, differentiable path, and intended invariance before implementing it. Match total capacity, optimization, and supervision in the comparison. Preserve the original uncoupled version as a control. A genuinely new coupling is a new model with new results, not a retrospective correction to old scores.
+
+5. DIAGNOSE LOST CONTENT BEFORE ALTERING S-CRD
+
+On development images, compare deployed GROUND, the backbone, without S-CRD, and available oracle ABox outputs. Reuse saved traces first; instrument only the minimum missing inference.
+
+For each intervention log: image and request ID, entity ID and link confidence, candidate concept/lexical span, visual support, competing assertions, axiom ID/provenance, penalty, token/span probability before and after, selected output, and evaluation-supported correctness when available. Gold labels are for offline analysis only.
+
+Classify errors including:
+- Different objects incorrectly merged into one entity.
+- Ambiguous or wrong concept sense.
+- Scene-level evidence incorrectly applied to an individual entity.
+- Missing evidence treated as proof of absence.
+- Repeated or inherited axioms double-counting the same conflict.
+- Shared subword prefixes penalized before the concept is resolved.
+- Repeated penalties across a multi-token mention.
+- Incorrect argument order or entity pair for a relation.
+- Attention-bias scaling or standardization overwhelming visual attention.
+- Invalid ontology constraints, unsupported roles, or stale caches.
+
+Measure suppressed supported mentions versus removed unsupported mentions, retained correct mentions, unresolved cases, and changes in non-object content. Keep matched-prefix token effects separate from full regenerated-caption effects. Select the leading failure modes from this audit; do not assume the current interpretation is already proved.
+
+6. IMPLEMENT A SMALL NUMBER OF CONCRETE METHOD VARIANTS
+
+Keep the original deployed model immutable and label every new variant. Start with existing checkpoints and inference-only changes. Train new modules only when diagnostic evidence shows why inference fixes are insufficient.
+
+Variant A: Entity-scoped, confidence-gated constraint application.
+- Apply a constraint only when the candidate assertion, competing assertion, and required entity bindings are resolved with sufficient calibrated confidence.
+- Use region/entity-level visual evidence where the available model actually supports it. Do not present scene-level detector scores as entity-specific evidence.
+- On uncertain links, unsupported constructs, or conflicting evidence, abstain from the ontology intervention and keep the underlying generation distribution. This is abstention from intervention, not a refusal to answer the user.
+- Preserve two supported objects belonging to different entities. Handle pronouns, plural/group mentions, and repeated mentions without forced merging.
+- Do not interpret detector non-detection or missing ontology membership alone as logical falsity.
+- When both sides of an alleged conflict have strong visual support, flag a possible link/ontology error instead of blindly suppressing both.
+
+Variant B: Bounded, support-aware concept penalties.
+- Apply penalties to resolved concept candidates or tracked concept spans, with a clear policy for shared prefixes and multi-token mentions.
+- Deduplicate equivalent constraint proofs and bound cumulative intervention so repeated axioms cannot amplify the same error arbitrarily.
+- Use a confidence gate that can reach exactly zero. Calibrate its thresholds and strength only on development data.
+- One possible starting parameterization, only after verifying that the current residual is correctly wired, is U_t(w) = min(U_max, lambda * g_link * g_axiom * c_t(w) * (1 - s_visual(w))), where gates/support are calibrated in [0,1] and c_t(w) is an explicitly defined applicable conflict score. This is a hypothesis, not a correctness guarantee. Adapt or reject it if the evidence interface cannot support its terms; document the actual equation implemented.
+- Bound distribution change through a development-selected penalty cap or explicit divergence budget. Log intervention rate and support damage. A cap alone does not establish factuality.
+- Separate semantically licensed entailments from visual existence claims. An existential rule can require an unnamed witness without licensing a newly named visible object in a caption.
+
+Variant C: Calibrated ontology residual and attention correction.
+- Keep the evidence-only fusion baseline intact. Add ontology information as a bounded residual justified by relevant entities and axioms, rather than increasing yes propensity indiscriminately.
+- Calibrate evidence, link confidence, and residual scale on held-out development data. Include a matched learned residual with the same non-ontology evidence, capacity, supervision, and tuning budget.
+- If the trace audit implicates AGCA, test confidence gating, a maximum attention-logit perturbation, and safe behavior when the raw bias variance is near zero. Measure raw and standardized bias errors. Preserve the already validated fast path.
+- Do not add an attention modification just because it is available; require a diagnosed failure it addresses.
+
+Start with original, A, B, and A+B on the common pilot. Test C only if the audit or pilot justifies it. For the selected combination, retain one-factor removals to attribute changes. Count all candidates and tuning effort in the experiment registry.
+
+If grounding remains the bottleneck, permit one compact grounding/routing adaptation experiment with existing authorized training supervision. Train explicit null/non-concept decisions, entity separation, and confidence calibration. Any generated hard negatives must be semantically valid: a different-entity co-occurrence or an unknown assertion is not automatically a negative. Label weak/synthetic supervision and give controls comparable data and capacity. Do not add a large model or annotation source silently.
+
+7. RERUN ONLY THE WEAK, AFFECTED COMPARISONS
+
+E2 matched controls:
+Compare the selected variant with original GROUND, backbone, evidence-only fusion, generic write-back/learned residual, without claim fusion, and compatible no-ontology/structure-perturbation controls. Reuse compatible predictions. If the new variant changes training or calibration resources, update only comparators that need matching.
+Report accuracy, precision, recall, F1, and yes-rate for every POPE subset and AMBER-d. Include captioning outcomes for the strongest general-generation control. Verify that calibration choices were not fit on evaluation labels. Tiny mean differences are not automatically evidence of meaningful ontology value.
+
+E5 hallucination versus coverage:
+Sweep a small predeclared development range of intervention strength and generation budgets, including zero intervention. Compare against backbone, original GROUND, without S-CRD, the strongest matched control, and the strongest existing relevant caption baseline such as KG/Ontology-RAG. Preserve valid VCD/OPERA/SPIN and other existing outputs; do not rerun them merely to make a larger table.
+Report CHAIR-s, CHAIR-i, object precision/recall/F1, supported objects per caption, object mentions, length, refusal rate, and an independent informativeness measure if genuinely available. Track unsupported additions and supported deletions separately. Do not optimize the CHAIR noun parser by replacing objects with vague terms. Report matched-budget comparisons and the natural operating points, with clear distinctions.
+Choose the final setting on development data. Confirmation plots may show only the preselected settings/range without selecting a new winner from confirmation labels.
+
+E6 oracle and abstention:
+Use the same runtime/checkpoint for learned, oracle-concept, oracle-entity, combined-oracle, and random-support conditions. Match confidence scale and sparsity when meaningful, and label oracle information that is unavailable in deployment. If an oracle requires privileged image annotations, restrict it to the diagnostic branch.
+Report link accuracy, concept routing, null-token behavior, calibration, ontology-intervention abstention, supported-content retention, and downstream metrics. Distinguish no-intervention decisions from answer refusals. Explain whether the revised method closes the oracle gap or merely disables intervention.
+
+E4 POES:
+Use the valid existing factorial to decide its scope. Keep inference POES off initially. The new runtime measurement is 111.5 versus 29.4 ms/token for config A, about 3.79 times the decode latency, without demonstrated matching quality benefit. If the new primary method succeeds without it, report the original negative/mixed evidence and remove unsupported core POES claims; do not redo four expensive arms.
+Only if traces identify a credible POES failure and its role remains scientifically necessary, test one gated bounded update with a local acceptance/backtracking rule, zero-step fallback, measured local energy, and visual/distribution preservation diagnostics. Use actual evaluated energy for acceptance rather than assuming global smoothness through discrete routing. Energy descent does not guarantee lower hallucination.
+Compare this optional update with no update and the original update under equal development budgets. If training changes are necessary, run the missing matched training arms and label this a new method. Drop the new POES variant if it fails the predeclared development criteria; preserve its negative result.
+
+E9 second backbone:
+First select the method on Qwen development data. Then apply that architecture to LLaVA using its actual tokenizer, hidden dimensions, attention structure, image-token indexing, and supported hooks. Verify these interfaces before a full run.
+Predeclare either direct transfer or a fixed equal per-backbone calibration budget; do not silently switch from one to the other. Include backbone, original compatible GROUND, selected new GROUND, and the strongest matched control. Evaluate POPE, AMBER, caption coverage, and runtime. Use the same seed protocol for trainable comparisons. A tiny positive mean is not robust transfer without appropriate uncertainty.
+
+8. ESTABLISH ONTOLOGY-SPECIFIC VALUE
+
+E3 targeted axiom intervention is the highest-priority unresolved mechanism test. The updated report contains real null/near-null results and a separate non-restoring caption run; preserve them. First complete sections 4A and 4B, then rerun only invalid conditions or evaluate a documented new method. Do not label a completed negative experiment as missing.
+Include full ontology, relevant axiom removed, matched irrelevant axiom removed, restored axiom, and no-intervention cases. Match irrelevant axioms by type and practical structural characteristics. Check that a removed relation is not still entailed by another path; otherwise classify it as a redundant-removal control. Record activated constraints and intervention opportunities.
+
+Freeze neural parameters, inputs, and random seeds. Rebuild every affected ontology cache. If geometry encodes the changed axiom, either perform controlled paired recompilation with matched initialization/compute or explicitly restrict the experiment to a symbolic path that does not depend on it. Do not leave hidden copies of a removed constraint in geometry, training labels, or cached closure and call the intervention complete. Distinguish total ontology changes from path-specific interventions.
+
+Use independently specified same-entity conflicts, different-entity co-occurrence, ambiguous-link cases, irrelevant changes, and genuine no-action cases. Keep synthetic challenge cases separate from natural outputs. Log target claim odds under fixed prefixes, full-generation claim correctness, unrelated-claim changes, preserved visual content, and restoration recovery. Account for recompilation variability.
+Evaluate the treatment-specific difference between relevant and matched irrelevant interventions at the claim level, with image-clustered uncertainty and a predefined expected direction when semantics warrants one. Include no-action cases and report effect distributions, not only signed averages that can cancel. Removal of an axiom need not change a visually obvious true answer; explain when a change is expected and what the intervention can causally identify.
+Strong evidence requires selective, correct effects from relevant constraints with stable supported unrelated claims. Mere output change after any perturbation is insufficient. If the new model wins only through evidence calibration, state that and narrow the novelty claim.
+
+E7 geometry:
+Do not refit the already successful main geometry just to increase its fidelity score. The new E7 table already contains three seeds with identical results. Use section 4B to establish whether the variants are valid and the metric is sensitive to the claimed mechanism. Preserve all valid cached fits/results for full, Euclidean-only, and fixed-curvature comparisons. If geometry remains a central novelty claim and meaningful matched alternatives are missing or invalid, fit only those missing or corrected alternatives with matched capacity and optimization budgets. Include a symbolic/exact compatibility control where feasible.
+Report per-type fidelity, non-degeneracy/coverage, approximation error, downstream quality, and cost. A simpler geometry that performs equally well is a valid outcome. If a new method no longer depends materially on geometry, narrow the claim instead of launching unrelated geometry sweeps.
+
+E8 unseen axioms:
+Reuse the now-reported reasoner checks for their exact ontology/query versions. The 4,126 unseen axioms identify candidates for evaluation, not 4,126 successfully tested generation cases. The 2,423 unseen role axioms are 58.7% of that set and currently have no role evaluation. Do not report full unseen-axiom generalization as completed.
+
+For each type, export distinct axioms activated, opportunity count, distinct images, extracted assertions, eligible outputs, violations/passes, unresolved cases, and matched task metrics with uncertainty. A check mark under Evaluated is not an activation count. Separate natural and constructed challenge sets, and report benchmark evidence sources.
+
+For role evaluation, first verify that the actual extractor, linker, model, and reasoner support the relevant relation and bound entity pair. If they do, implement the missing evaluation on independently defined supported cases. If a relation/argument extractor requires adaptation, train only on permitted training supervision, validate it independently when labels exist, and rerun affected comparators fairly. If no valid role evaluator/data exists, mark this scope incomplete and narrow the claim; do not treat the absence of an explicit witness as a violation or count untested roles as passes.
+
+Reuse a valid split if one exists. Verify that held-out axioms are not entailed by training closure and were absent from training labels, geometry fitting, cached reasoning, and generation-time access. Measure how many held-out axioms have actual evaluation opportunities.
+Evaluate per-type outcomes and coverage on independently specified cases with available task evidence. Treat this as transfer to unseen relations; do not claim the system can enforce arbitrary withheld facts without information supporting them. Report low activation or inability to evaluate as a limitation, not a perfect score.
+
+9. CONFIRM THE FINAL VARIANT AND MEASURE ITS COST
+
+After the development decision, lock code, checkpoints, ontology, evaluator, prompts, all thresholds, and selection rationale. Keep a full baseline table, not only the easiest comparator. Use all compatible saved outputs for VCD, OPERA, SPIN, MR-MKG, KG/Ontology-RAG, post-hoc verifier, ASD/AOD, VTI, and matched controls; evaluate missing outputs only where the new protocol requires them. Label approximate reproductions and unequal resources accurately.
+
+Report the final GROUND model's win/tie/loss and paired delta for every predeclared metric against every included baseline. Preserve uncertainty and multiple-comparison limits. Do not combine the best captioning variant, best binary variant, and best runtime from incompatible configurations under one unnamed GROUND row. Do not claim superiority over methods that were never evaluated. A table of Pareto trade-offs is appropriate if no method dominates every objective. Save hashes before confirmation. Evaluate the final variant and essential matched controls on the untouched confirmation set if available. Do not tune again on its outcome. Any later redesign starts a separately labeled exploratory cycle.
+
+Use paired image-cluster-aware uncertainty for metric differences. Distinguish training seeds, inference sampling seeds, and bootstrap resamples; repeated deterministic inference is not independent training replication. Reuse existing five-seed checkpoints where valid. If new training is needed, use a predeclared matched seed budget and disclose resource limitations. For F1 and other nonlinear metrics, recompute within each resample. Do not treat questions from the same image as independent.
+
+Predeclare central comparisons and handle multiplicity for claimed statistical discoveries. Report effect sizes and intervals regardless of whether the desired conclusion holds. Use non-inferiority analysis only with margins fixed before inspecting the confirmation outcomes.
+
+Benchmark the selected new implementation on an idle permitted GPU with documented GPU model, batch size, image resolution, precision, prompt/output lengths, warm-up, synchronization, and measurement boundaries. Separate prefill, decode ms/token, end-to-end throughput, and peak memory. Account for any extra passes, detector, verifier, or fallback. Do not include concurrent training in latency timing.
+
+Retain the old 3.18x optimization result as historical if valid. Compare config A only after its policy/checkpoint is identified and quality is measured on the matching setting. An old fast configuration's runtime cannot be combined with another variant's best quality.
+
+10. REPORT EVERY RESULT AND KEEP WORK RESUMABLE
+
+Create the following in the new output directory:
+- README_RUN.txt with absolute paths and exact resume commands.
+- artifact_inventory.csv and experiment_registry.csv with reuse decisions, dependencies, variants, split/seed/version identities, status, and failure reasons.
+- development_protocol.json and final_locked_config.json.
+- eta_status.json and progress.log.
+- verification_audit.json plus per-run numerator/denominator CSV files.
+- e3_run_alignment.csv, e3_condition_state_hashes.json, e3_full_precision_claim_effects.csv, e3_restoration_audit.json, and e3_activation_counts.csv.
+- geometry_dependency_audit.json and e7_validated_variant_results.csv.
+- ontology_partition_reconciliation.csv and e8_activation_and_outcomes.csv, including explicit role status.
+- ALL_BASELINE_DELTAS.csv with per-metric win/tie/loss, effect sizes, uncertainty, and matching status.
+- issue_status.csv separating CORRECTNESS_FIXED, PERFORMANCE_IMPROVED, VALID_NULL, REGRESSION, PARTIAL, and BLOCKED.
+- diagnosis/ containing sampled traces and suppression-error summaries.
+- results/<experiment>/<variant>/ containing raw predictions or references to immutable existing predictions, counts, metrics.json, metrics.csv, confidence intervals, logs, and configuration.
+- ALL_NEW_RESULTS.csv with every new variant, including failed, negative, incomplete, and discarded candidates.
+- FINAL_COMPARISON.csv containing only compatible locked comparisons; show old and new versions explicitly.
+- MASTER_RESULTS_REPORT.md and MASTER_RESULTS_REPORT.txt with all actual numerical findings, uncertainty, remaining limitations, and absolute artifact paths.
+- figures/ with reproducible coverage-trade-off and selective-intervention plots when data supports them.
+- manuscript_patches/ with proposed methods/equations, tables, claim revisions, limitations, and exact anchors in the current manuscript. Preserve the original manuscript.
+- code_changes.patch and reproduction commands for the actual implementation.
+
+After every completed experiment, PRINT:
+1. Experiment, variant, exact scope, and completion status.
+2. Numerical results with n images/questions, actual run/seed counts, and uncertainty.
+3. Paired deltas versus original GROUND and the strongest matched comparator.
+4. Whether the declared development/confirmation criterion was met, inconclusive, or failed.
+5. Full absolute paths to separate numerical results, predictions, and the master report.
+6. Elapsed time, used GPUs, next task, and revised total remaining ETA range.
+
+Do not bury new numbers exclusively in files. Do not report an experiment as completed when only code or a launch script exists. If interrupted, write completed/pending job state and exact resume commands without rerunning completed work. If a required external input is missing, record the precise blocker and complete independent tasks.
+
+11. MANUSCRIPT AND SCIENTIFIC CLAIMS
+
+Only promote findings actually established by the locked evaluation. Keep current and legacy paths distinguishable. State whether POES is active during training, inference, both, or neither. Keep binary fusion distinct from general generation.
+
+For the implemented decoder, derive its actual relative-odds effect and state what it does not certify. For local entity conflict functions, state locality assumptions. If proposing a bounded POES update, give only justified conditional descent statements and account for discrete/non-smooth changes. For verification, separate ontology consistency from visual truth and extraction completeness. Geometry fidelity is approximate representation fidelity, with roles explicitly labeled as a translation surrogate.
+
+Do not claim a new theorem or a novel architecture merely by renaming a confidence gate. State which implemented mechanism is distinctive and which causal/matched-control evidence supports it. Inspect relevant primary literature before asserting novelty. Do not promise NAACL acceptance or a reviewer score.
+
+The final report must answer directly:
+- Which previous weaknesses were fixed by a demonstrated bug correction?
+- Which improved through an actual method change?
+- Does the new method preserve useful visual content?
+- Does ontology structure add value beyond matched evidence and adaptation?
+- Which metrics improved, tied, regressed, or remain uncertain?
+- Which old positive results were reused and why are they still valid?
+- Which findings remain exploratory or depend on missing validation?
+
+12. EXECUTION ORDER
+
+Inventory and running-job/reuse decisions -> measured ETA -> verification and table-identity audit -> small E3 state-restoration and E7 dependency checks -> development suppression diagnosis -> minimal justified code fixes -> bounded inference-variant development rounds with matched controls -> repaired/new-method selective axiom intervention -> optional grounding training or POES work only when justified -> required geometry and unseen-axiom activation outcomes -> locked final selection -> confirmation and second-backbone replication -> matched runtime -> complete reports and manuscript patches.
+
+Interpret run until fixed as persistence on diagnosed correctness problems and completion of the registered development/confirmation workflow. Never interpret it as unlimited computation or repeated test-set access until an appealing number appears. If no tested technique gives the desired performance after justified development, deliver the completed evidence, best valid variant, all regressions, and specific unresolved limitations. This is a valid scientific endpoint, not permission to fabricate or cherry-pick.
+
+Proceed autonomously with reversible project work. Ask only when a genuinely indispensable resource or user decision is missing; do not use a routine implementation choice as a reason to stop. Never use more computation as a substitute for fixing an invalid metric or diagnosing a clear regression.
+
+Start now by printing the discovered project/code versions, reusable results, permitted GPU availability, new output directory, initial ETA, and the first concrete audit action. Continue through implementation and completed feasible experiments.
+
+PRIMARY REFERENCES FOR EVALUATION SEMANTICS
+
+These sources ground definitions only; they do not validate the proposed method changes or guarantee improvements.
+- OWL 2 Web Ontology Language Primer, W3C: https://www.w3.org/TR/owl2-primer/
+- Object Hallucination in Image Captioning, Rohrbach et al., EMNLP 2018: https://aclanthology.org/D18-1437/
+- Evaluating Object Hallucination in Large Vision-Language Models, Li et al., EMNLP 2023: https://aclanthology.org/2023.emnlp-main.20/

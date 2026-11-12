@@ -1,0 +1,168 @@
+{
+ "atol_box_inclusion": 0.0001,
+ "predicates": {
+  "sub": "box inclusion (all dims, atol)",
+  "disj": "strict separation on >=1 dim",
+  "role": "translated box inclusion (center + role bump)"
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "geometry": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s0/geometry.pt",
+   "tbox": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s0/tbox_train_pruned.json",
+   "tbox_sha256": "b63632d182cbd85c",
+   "sub_checked": 30146,
+   "disj_checked": 3302,
+   "role_checked": 9608,
+   "sub_passed": 28787,
+   "disj_passed": 3302,
+   "role_passed": 8986,
+   "sub_fidelity": 0.9549193922908512,
+   "disj_fidelity": 1.0,
+   "role_fidelity": 0.9352622814321399,
+   "overall_checked": 43056,
+   "overall_passed": 41075,
+   "overall_fidelity": 0.9539901523597176,
+   "saved_stage1_fidelity_final": 0.9539901523597176,
+   "saved_fid_detail": {
+    "sub": 0.9549193978309631,
+    "disj": 1.0,
+    "role": 0.9352622628211975,
+    "overall": 0.9539901523597176
+   },
+   "deployed": true
+  },
+  {
+   "seed": 1,
+   "geometry": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s1/geometry.pt",
+   "tbox": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s1/tbox_train_pruned.json",
+   "tbox_sha256": "488c36fd846c8847",
+   "sub_checked": 30159,
+   "disj_checked": 3299,
+   "role_checked": 9608,
+   "sub_passed": 28859,
+   "disj_passed": 3299,
+   "role_passed": 9166,
+   "sub_fidelity": 0.9568951225173249,
+   "disj_fidelity": 1.0,
+   "role_fidelity": 0.9539966694421316,
+   "overall_checked": 43066,
+   "overall_passed": 41324,
+   "overall_fidelity": 0.9595504574374216,
+   "saved_stage1_fidelity_final": 0.9595504574374216,
+   "saved_fid_detail": {
+    "sub": 0.956895112991333,
+    "disj": 1.0,
+    "role": 0.9539966583251953,
+    "overall": 0.9595504574374216
+   },
+   "deployed": false
+  },
+  {
+   "seed": 2,
+   "geometry": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s2/geometry.pt",
+   "tbox": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s2/tbox_train_pruned.json",
+   "tbox_sha256": "ce59ac260a9e9269",
+   "sub_checked": 30152,
+   "disj_checked": 3297,
+   "role_checked": 9608,
+   "sub_passed": 28798,
+   "disj_passed": 3297,
+   "role_passed": 9071,
+   "sub_fidelity": 0.9550941894401698,
+   "disj_fidelity": 1.0,
+   "role_fidelity": 0.9441090757701915,
+   "overall_checked": 43057,
+   "overall_passed": 41166,
+   "overall_fidelity": 0.9560814733957312,
+   "saved_stage1_fidelity_final": 0.9560814733957312,
+   "saved_fid_detail": {
+    "sub": 0.9550941586494446,
+    "disj": 1.0,
+    "role": 0.9441090822219849,
+    "overall": 0.9560814733957312
+   },
+   "deployed": false
+  },
+  {
+   "seed": 3,
+   "geometry": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s3/geometry.pt",
+   "tbox": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s3/tbox_train_pruned.json",
+   "tbox_sha256": "9b37a11bb417597e",
+   "sub_checked": 30152,
+   "disj_checked": 3297,
+   "role_checked": 9608,
+   "sub_passed": 28820,
+   "disj_passed": 3297,
+   "role_passed": 9145,
+   "sub_fidelity": 0.9558238259485274,
+   "disj_fidelity": 1.0,
+   "role_fidelity": 0.9518109908409659,
+   "overall_checked": 43057,
+   "overall_passed": 41262,
+   "overall_fidelity": 0.9583110760155144,
+   "saved_stage1_fidelity_final": 0.9583110760155144,
+   "saved_fid_detail": {
+    "sub": 0.9558238387107849,
+    "disj": 1.0,
+    "role": 0.9518109560012817,
+    "overall": 0.9583110760155144
+   },
+   "deployed": false
+  },
+  {
+   "seed": 4,
+   "geometry": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s4/geometry.pt",
+   "tbox": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s4/tbox_train_pruned.json",
+   "tbox_sha256": "58c7473f8aec5fd5",
+   "sub_checked": 30157,
+   "disj_checked": 3298,
+   "role_checked": 9608,
+   "sub_passed": 28796,
+   "disj_passed": 3298,
+   "role_passed": 9157,
+   "sub_fidelity": 0.9548695161985609,
+   "disj_fidelity": 1.0,
+   "role_fidelity": 0.953059950041632,
+   "overall_checked": 43063,
+   "overall_passed": 41251,
+   "overall_fidelity": 0.9579221141118825,
+   "saved_stage1_fidelity_final": 0.9579221141118825,
+   "saved_fid_detail": {
+    "sub": 0.9548695683479309,
+    "disj": 1.0,
+    "role": 0.95305997133255,
+    "overall": 0.9579221141118825
+   },
+   "deployed": false
+  }
+ ],
+ "deployed_seed0_overall": 0.9539901523597176,
+ "mean_over_5_stage1_fits": 0.9571710546640535,
+ "explains_manuscript_0.957": "0.957 = mean over the five independent Stage-I fits (0.9572); the deployed seed-0 geometry = 0.9540",
+ "cone_diagnostics_separate": {
+  "source": "/ceph_data/tahirahmad/GROUND_v2/results/E46/E46_geometry_diagnostics_s0/metrics.json",
+  "cones": {
+   "init": {
+    "cone_inside_frac": 0.0,
+    "psi_ge_89deg_frac": 0.022623233497142792,
+    "psi_median_deg": 60.62100929917884,
+    "u_norm_mean": 0.11287913471460342,
+    "curvature_min": 1.0,
+    "curvature_median": 1.0,
+    "curvature_max": 1.0
+   },
+   "trained": {
+    "cone_inside_frac": 1.0,
+    "psi_ge_89deg_frac": 0.9447024464607239,
+    "psi_median_deg": 89.97202604963779,
+    "u_norm_mean": 0.6304856538772583,
+    "curvature_min": 0.025516215711832047,
+    "curvature_median": 0.4122883379459381,
+    "curvature_max": 0.9451165795326233
+   }
+  },
+  "cone_k": 0.1
+ },
+ "wall_s": 2.663147211074829
+}

@@ -1,0 +1,14 @@
+{
+ "dev_grounding_images(train2014)": 5000,
+ "dev_presence_images": 5000,
+ "test_chair_images(val2014)": 500,
+ "test_pope_images": 1000,
+ "test_certify_images": 200,
+ "e3_dev_images": 315,
+ "overlap_dev_vs_chair": 0,
+ "overlap_dev_vs_pope": 0,
+ "overlap_dev_vs_certify": 0,
+ "overlap_e3_vs_chair": 0,
+ "overlap_e3_vs_pope": 0,
+ "note": "COCO train2014 (DEV) and val2014 (test) image ids are disjoint sets by construction of COCO; numeric-id overlap is reported as the exact check. Stage-II mixture vs benchmark image overlap (incl. perceptual hashes) is in E40/E40b (reports/stats, Table XXIII) and is not re-run here; backbone pre-training exposure is unknowable. (A first pass reported 5 POPE overlaps; they came from a parser fallback matching 'pope/<idx>' indices, not image ids; the exact image_source check gives 0.)"
+}

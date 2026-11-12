@@ -1,0 +1,18 @@
+{
+ "source": "E49_ground_gx23c_scrd_trace_n60_s0 (existing trace, gamma_o=1 not deployed 8; reused per \u00a75 'reuse saved traces first')",
+ "n_images": 60,
+ "counts": {
+  "ev": 77695,
+  "scene_level(no entity)": 57,
+  "absence_only": 35347,
+  "partial_prefix_token": 60152,
+  "repeat_same_concept_2steps": 17735,
+  "highp": 5540,
+  "checkable": 1138,
+  "on_SUPPORTED": 710,
+  "conflict": 42348,
+  "highp_checkable": 134,
+  "highp_SUPPORTED": 110
+ },
+ "events_per_caption": 1294.9166666666667
+}

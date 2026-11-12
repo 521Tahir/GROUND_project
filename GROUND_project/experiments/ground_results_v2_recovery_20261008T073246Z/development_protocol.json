@@ -1,0 +1,174 @@
+{
+ "saved_utc": "2026-10-08T07:58:35Z",
+ "before_any_search": true,
+ "data": {
+  "development_pool": "2,704 COCO-train DEV images already exposed to earlier selection (dev_image_usage.json); all selection, calibration and sweeps happen here",
+  "confirmation_pool": "2,296 COCO-train DEV images never present in any prior DEV/E3/pilot prediction file; labels not inspected until the locked confirmation; grouped by image (all questions/captions of an image together); disjoint from val2014 by COCO construction",
+  "exposed_benchmarks": "POPE/CHAIR/AMBER val2014 scores were used in the redesign -> labelled HISTORICAL/EXPLORATORY; final re-evaluation on them is reported as reuse of an exposed benchmark, not as untouched confirmation"
+ },
+ "primary_metrics": {
+  "captions": [
+   "CHAIR_i (primary)",
+   "CHAIR_s",
+   "object_recall",
+   "object_F1",
+   "supported objects/caption",
+   "words/caption",
+   "refusal rate"
+  ],
+  "binary": [
+   "POPE accuracy",
+   "POPE-adv F1",
+   "precision",
+   "recall",
+   "yes-rate"
+  ],
+  "AMBER-d F1": "non-inferiority",
+  "cost": [
+   "ms/token decode",
+   "prefill ms",
+   "peak GB",
+   "trainable params"
+  ]
+ },
+ "non_inferiority_margins_fixed_before_results": {
+  "object_recall_vs_backbone": "-2.0 pp absolute (paired image-cluster bootstrap 95% CI upper bound must exceed -2.0)",
+  "object_F1_vs_backbone": "-1.0 pp",
+  "POPE_acc_vs_original_GROUND": "-0.5 pp",
+  "POPE_adv_F1_vs_original": "-1.0 pp",
+  "AMBER_d_F1_vs_backbone": "-0.5 pp",
+  "justification": "half of the backbone->deployed S-CRD recall loss (7.7 pp) is not acceptable; 2 pp is the seed-level SD of recall across checkpoints; POPE margins equal one seed SD"
+ },
+ "success_criteria": {
+  "captions": "CHAIR_i lower than deployed GROUND (32.8/17.8 historical) AND non-inferior recall/F1 vs backbone per margins; report deltas+CI regardless",
+  "binary": "POPE non-inferior to original; no precision collapse (precision >= backbone - 3 pp)",
+  "mechanism": "selective effect: relevant-axiom removal changes target-claim fused log-odds in the predicted direction with image-clustered CI excluding 0 AND irrelevant-removal effect CI containing 0 AND restoration identical within the measured floor"
+ },
+ "software_correctness_gates": [
+  "restoration identity (byte) for deterministic paths within P1 floor",
+  "fixtures tests/naacl + tests/recovery green",
+  "no NaN/out-of-range evidence",
+  "variant abstains (penalty exactly 0) on uncertain links as logged"
+ ],
+ "budget": {
+  "rounds_max": 3,
+  "pilots_per_round_max": 8,
+  "finalists_per_round_max": 2,
+  "pilot": "120 DEV captions + presence_dev n=600 (dev pool) per candidate",
+  "full_dev": "300 DEV captions + presence n=1500 + adv n=1500",
+  "extension_rule": "any extension must be appended here with reason BEFORE running; never referencing confirmation outcomes"
+ },
+ "hyperparameter_ranges": {
+  "A_link_conf_threshold q_min": [
+   0.5,
+   0.7,
+   0.85
+  ],
+  "A_require_entity_resolved": [
+   true
+  ],
+  "B_penalty_cap U_max": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "B_prefix_policy": [
+   "penalise only when the candidate token is unique to one concept or the best-supported concept has q>=q_min"
+  ],
+  "B_gamma_v (visual absence)": [
+   0,
+   1,
+   2
+  ],
+  "B_gamma_o": [
+   2,
+   4,
+   8
+  ],
+  "C_residual_scale": "only if P3/P4 implicate evidence calibration or AGCA"
+ },
+ "seed_policy": "inference variants: 3 train seeds (gx23_s0-2) at finalist stage, 5 at confirmation; pilots on seed 0; eval sampling seed 0; bootstrap 2000 resamples image-clustered; F1 recomputed within resamples",
+ "selection_rule": "rank candidates by CHAIR_i on DEV among those meeting the recall/F1 and POPE margins on DEV; ties -> fewer interventions (lower intervention rate); never by confirmation labels; no best-seed selection",
+ "task_interfaces": {
+  "general_generation": "fixed caption prompt 'Please describe this image in detail.' max_new_tokens 256 greedy, all methods",
+  "binary": "'Is there a <C> in the image? Answer the question using a single word or phrase.' greedy max 4 tokens; fusion coefficients re-fitted on the dev pool with the identical 2-fold procedure for every control that has a fusion"
+ },
+ "extensions": [
+  {
+   "utc": "2026-10-08T08:30:31Z",
+   "type": "round_1_launch_record",
+   "candidates": [
+    "orig_reset1",
+    "A1(qmin=0.5,absence gated,prefix min,both)",
+    "B1(umax=1,cmax=2,dedupe)",
+    "AB1",
+    "confonly(AB1 + gamma_v=0)"
+   ],
+   "deferred": [
+    "A2",
+    "B2",
+    "AB2 (launched only if round-1 direction is supported)"
+   ],
+   "demonstrated_failure_modes_targeted": "preliminary from the existing E49 trace (gamma_o=1) pending P3 confirmation: 45.5% of penalty events are absence-only (missing evidence treated as falsity); 77% hit partial-prefix tokens; 22.8% repeat the same concept within 2 steps; 82% of high-probability (p>0.3) checkable penalised candidates are SUPPORTED objects; E5b: supported vs unsupported events have the same mean drop (non-selective)",
+   "note": "launched before P3 deployed-trace completion to use free slots; P3 (deployed gamma_o=8) will be used for the final failure-mode table; no confirmation labels involved"
+  },
+  {
+   "utc": "2026-10-08T10:31:58Z",
+   "type": "budget_amendment_before_finalist_runs",
+   "change": "full development evaluation = 200 DEV images (dev_captions_200, superset of the 120-image pilot) x train seeds 0,1,2 per finalist instead of 300 images; confirmation captions = 200 CONF-pool images (conf_captions_200) x seeds 0-2 plus val2014 CHAIR n=500 seeds 0-2 first (3-4 added if time permits), presence CONF n=600 for binary; S-CRD trace disabled for these runs (diagnostic only).",
+   "reason": "measured S-CRD-on throughput under card sharing is 50-80 s/image (eta_status.json); 300 x 3 x 4 methods would exceed 10 h wall; decision made before any finalist or confirmation result exists and does not reference confirmation labels"
+  },
+  {
+   "utc": "2026-10-08T11:21:54Z",
+   "type": "round_1_remaining_3_configs",
+   "candidates": [
+    "confonly_nogate (deployed SpanCRD with gamma_v=0: isolates absence penalty removal from gating/bounds)",
+    "confonly_go4 (AB1 gates/bounds, gamma_v=0, gamma_o=4)",
+    "confonly_go16 (AB1 gates, gamma_v=0, gamma_o=16, umax=2, cmax=4)"
+   ],
+   "mechanism_tested": "visual-absence penalty (missing evidence as falsity; 42% of deployed events) is the source of supported-object suppression; conflict-only penalties carry the hallucination reduction. Based on DEV pilot results of A1 and confonly vs deployed/backbone (development data only).",
+   "round_1_total_configs": 8
+  },
+  {
+   "utc": "2026-10-08T13:03:11Z",
+   "type": "finalist_1_declared",
+   "finalist": "confonly = SpanCRDv2(qmin=0.5,absence=gated,prefix=min,both=1,umax=1.0,cmax=2.0,dedupe=1) with gamma_v=0, gamma_o=8, CRD reset",
+   "basis": "only pilot meeting the predeclared recall/F1 gates (DEV 120: recall +0.5 vs backbone, F1 +0.9, CHAIR_i -1.5); A1/B1/AB1 fail the recall gate (-1.7/-2.6/-2.6 pp)",
+   "second_finalist": "decided after confonly_nogate / go4 / go16 pilots"
+  },
+  {
+   "utc": "2026-10-08T13:47:29Z",
+   "type": "round_1_closed_finalist_2_declared",
+   "finalist_2": "confgo16 = SpanCRDv2(qmin=0.5,absence=gated,prefix=min,both=1,umax=2.0,cmax=4.0,dedupe=1), gamma_v=0, gamma_o=16, CRD reset",
+   "basis": "second candidate meeting the recall/F1 gates (recall -0.7, F1 0.0 vs backbone); ranked by DEV CHAIR_i (17.5) after confonly (17.0)",
+   "round_1_configs_used": 8,
+   "mechanism_isolation": "absence penalty off alone (nogate): recall 63.7; gates/bounds alone (AB1): 67.7; both: 70.8 -> both components necessary",
+   "rounds_remaining": 2
+  },
+  {
+   "utc": "2026-10-08T15:27:29Z",
+   "type": "round_2_registered_before_running",
+   "finding_motivating": "full-dev (200 DEV x 3 seeds): confonly == backbone == noscrd on every metric (all CIs contain 0); deployed penalties: CHAIR_s -6.0 pp but recall -6.7 pp [-9.5,-3.6] (object suppression). Declared criterion (CHAIR_i < deployed AND recall non-inferior) NOT met by finalist 1.",
+   "mechanism_tested": "a MODERATE, entity-gated, bounded visual-absence term (gamma_v 0.5 / 1.0 instead of 2 or 0) trades recall for CHAIR_s along the Pareto front; 2 pilot configs (120 DEV images, seed 0)",
+   "candidates": [
+    "R2_gv05 = AB1 gates/bounds, gamma_v=0.5, gamma_o=8",
+    "R2_gv10 = AB1 gates/bounds, gamma_v=1.0, gamma_o=8"
+   ],
+   "budget_used": "round 1: 8/8; round 2: 2/8",
+   "selection": "unchanged rule; if neither beats confonly on CHAIR_i with gates satisfied, confonly is locked and the null is reported"
+  },
+  {
+   "utc": "2026-10-08T15:32:57Z",
+   "type": "finalist_comparison_result",
+   "confonly_vs_confgo16": "all metrics tie (3 seeds x 200); confonly ranked first by DEV CHAIR_i (16.8 vs 17.4)",
+   "lock": "provisional on confonly pending Round-2 pilots"
+  },
+  {
+   "utc": "2026-10-08T18:36:53Z",
+   "type": "LOCK",
+   "variant": "confonly",
+   "round2_result": "both configs tie or lose (recall) vs confonly; budget used 10/24 configs",
+   "confirmation": "CONF-pool captions 200 x s0-2 (+ refs already queued), CONF presence n=600 (config A, backbone, evidence-only), val2014 CHAIR n=500 x s0-2 (exposed), POPE identity check s0, LLaVA fixed-port rows (captions variant + fix-only control s0-2, POPE s0-2, AMBER-d s0-2)"
+  }
+ ]
+}

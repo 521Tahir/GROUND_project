@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ground-mllm"
+version = "0.1.0"
+description = "GROUND: ontology-grounded multimodal LLM research codebase"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+# v3.7: the executable package is the top-level ground/; the v1 package that
+# lived in src/ground is retired to legacy_src/ (not importable)
+where = ["."]
+include = ["ground*"]

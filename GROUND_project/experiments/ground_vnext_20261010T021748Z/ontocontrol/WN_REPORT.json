@@ -1,0 +1,91 @@
+{
+ "n_categories": 67,
+ "n_edited": 15,
+ "coco_without_synset": [
+  "hot dog",
+  "stop sign"
+ ],
+ "example_categories": {
+  "animal": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "appliance": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "article": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ],
+  "baked goods": [
+   "cake",
+   "donut"
+  ],
+  "baseball equipment": [
+   "baseball bat",
+   "baseball glove"
+  ],
+  "board": [
+   "skateboard",
+   "snowboard",
+   "surfboard"
+  ],
+  "bovid": [
+   "cow",
+   "sheep"
+  ],
+  "carnivore": [
+   "bear",
+   "cat",
+   "dog"
+  ]
+ },
+ "dev_user": {
+  "n_q": 1705,
+  "yes": 835,
+  "conflict": 223,
+  "by_family": {
+   "WNedit": 517,
+   "WN": 1188
+  }
+ },
+ "dev_control": {
+  "n_q": 1588,
+  "yes": 794,
+  "conflict": 0,
+  "by_family": {
+   "WN": 1588
+  }
+ },
+ "test_user": {
+  "n_q": 3121,
+  "yes": 1518,
+  "conflict": 447,
+  "by_family": {
+   "WNedit": 933,
+   "WN": 2188
+  }
+ },
+ "test_control": {
+  "n_q": 2878,
+  "yes": 1439,
+  "conflict": 0,
+  "by_family": {
+   "WN": 2878
+  }
+ }
+}

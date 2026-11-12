@@ -1,0 +1,30 @@
+experiment_id,name,section,depends_on,resource,priority,status,notes
+AUDIT_EVIDENCE_MAP,Evidence map manuscript cells -> runs,3.1,,CPU,P0,COMPLETE,paper Tables 2-14 vs results JSON
+T01,Table 1 ontology-candidate ledger (instrumented rebuild),4,,CPU ~20min,P0,COMPLETE (HUMAN_REVIEW_REQUIRED for semantic audit),build_ledger.py; HUMAN_REVIEW_REQUIRED for semantic audit
+T06,Table 6 verification coverage recompute,4,E57 runs exist,CPU,P0,COMPLETE,check linking semantics (C_link vacuity)
+T07,Table 7 activated constraints recompute (both conventions),4,E36 runs exist,CPU,P0,COMPLETE,+ deployed v4.2.7 captions (gx23c8) heldact rescoring
+T11,Table 11 per-type fidelity with counts,4,geometry_v23_s0-4,CPU,P0,COMPLETE,explain 0.957 vs 0.954
+T12,Table 12 DEV sweep provenance (beta=4 row copy error),4,E10 runs,CPU,P0,COMPLETE,
+T02_T03_T05_T08_T09_T10_T13_T14,Regenerate remaining tables from JSON with v4.2.7 identities,4,E54/E55/E56,CPU,P0,COMPLETE,
+E1,Ontology/extraction/checker validation (reasoner HermiT via owlready2+JDK21; fixture suite; blinded packets),5,T01,CPU,P0,PARTIAL (reasoner + fixtures + ledger COMPLETE; HUMAN_REVIEW_REQUIRED for 3 packets),
+E2,Matched visual-calibration/adaptation controls under v4.2.7,6,protocol_lock,GPU light eval x seeds,P0,COMPLETE,frozen; evidence-only fusion (no closure/conflict); LoRA-only; write-back; deployed
+E3,Targeted axiom intervention (grouped; fixed geometry symbolic channel; recompilation control),6,protocol_lock,GPU light,P0,"COMPLETE (claims s0-1, captions s0, recompilation arms)",extends scripts/diag/ais.py
+E4,POES train x infer factorial,6,protocol_lock,GPU heavy (2 retraining arms x seeds),P1,COMPLETE (3 train-off retrainings; DEV sweep 15; 24 test evals + 3 movement analyses),train-off arms need stage-2 retraining
+E5,Hallucination vs information coverage,6,E42 exists,CPU (+GPU for v4.2.7 controls),P0,COMPLETE (automated metrics; human audit pending),
+E6,Router/oracle/entity/abstention diagnosis,6,E37/E52/E15 exist,GPU light,P1,COMPLETE (POPE + caption oracles + abstention audit),oracle decomposition
+E7,Matched geometry + coupling test,6,E08 exists,CPU/GPU light,P1,COMPLETE (identical fits per seed; coupling test 3/3),gradient-coupling unit test
+E8,Activated genuinely unseen axioms T_new with reasoner,6,E1,CPU,P1,COMPLETE (HermiT = closure: T_new 875/828/2423),
+E9,Second backbone (LLaVA-1.5) under v4.2.7,6,E2,GPU light x seeds,P1,"COMPLETE (POPE, AMBER-d, captions, cost; GQA/MMMU reused)",refit fusion on DEV
+FIG,Regenerate figures 1-6 from numeric data,7,tables,CPU,P1,COMPLETE (figures/),
+THEORY,Propositions/proofs/assumptions,8,,CPU,P1,COMPLETE (draft tex + scope doc),
+MANUSCRIPT,Replacement patches (no LaTeX source on disk),9,all,CPU,P0,"COMPLETE as patches (no LaTeX source): REPLACEMENT_PATCHES.md Parts A-C, RESULTS_TEXT_DRAFT.md, CHANGELOG.md, WORKED_EXAMPLES.md",
+RELEASE,Anonymized local release package,9,all,CPU,P2,"COMPLETE (release/ground_release.tar.gz, anonymised, local only)",
+E3b,Controlled recompilation intervention (Stage-I refit on edited T-Box + same-ontology seed-7 control; signatures refit; fixed trained modules),6 (E3),S1e3rel/S1e3ctl refits,GPU ~1h + 2x1h,P0,COMPLETE (null; control nil),experiments/E3b_recompilation
+E6b,Caption-path oracles (concept support / ABox / both; config B; seeds 0-2) + router abstention/calibration audit,6 (E6),,GPU 9x90min + 1h,P0,COMPLETE,tables/tableE5 rows; figures/fig2b_abstention
+E9b,LLaVA captions (config B) x5 + LLaVA cost runs x6,6 (E9) / 7 (Fig 5),,GPU ~8h+1h,P1,COMPLETE,"e9_table, t_runtime"
+FW,Fixed-weight ontology perturbations (5 T-Boxes x 3 seeds x POPE/GQA) for Figure 4 repeats,7 (Fig 4),,GPU 30 light jobs,P1,COMPLETE (no inference-time dependence),experiments/FW_perturbation_fixed_weights
+T04b,Medical GROUND under v4.2.7 claim rule (VQA-RAD/SLAKE x5),4 (Table 4),,GPU 10 light jobs,P1,COMPLETE,experiments/T04_medical
+E12b,AGCA scaling benchmark at deployed d=128,7 (Fig 6),,GPU 10 min,P2,COMPLETE (shared card),fig_scaling
+T14b,LoRA-only MuSLR by depth (3 seeds),4 (Table 14),,GPU 3 light jobs,P2,COMPLETE,tables/table14
+AUDIT_OVERLAP,DEV vs test image-id overlap (exact ids),3.2,,CPU,P1,COMPLETE (0 overlap; E40 reused for mixture),audit/dev_test_overlap.json
+ARR_CHECK,ARR CFP requirements check,9,,web,P1,COMPLETE,manuscript/ARR_FORMAT_CHECK.md

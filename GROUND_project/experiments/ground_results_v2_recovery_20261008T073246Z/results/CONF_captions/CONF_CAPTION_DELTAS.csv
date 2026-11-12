@@ -1,0 +1,36 @@
+family,metric,target,baseline,matching,baseline_mean,target_mean,delta_pp,ci95_pp,n_seed_pairs,n_images,outcome,effect_size_d
+captions,chair_s,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,32.5,31.67,-0.83,"[-9.00,+7.00]",3,200,TIE,-0.2
+captions,chair_i,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,16.7,16.37,-0.33,"[-4.66,+3.77]",3,200,TIE,-0.154
+captions,object_precision,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,83.3,83.63,0.33,"[-3.81,+4.60]",3,200,TIE,0.154
+captions,object_recall,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,70.81,65.12,-5.69,"[-9.45,-1.68]",3,200,LOSS,-2.824
+captions,object_f1,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,76.55,73.22,-3.33,"[-6.53,-0.42]",3,200,LOSS,-2.09
+captions,objects_per_caption,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,266.5,244.17,-22.33,"[-39.50,-3.50]",3,200,LOSS,-2.404
+captions,words,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,same 200 untouched images; single deterministic run paired with each seed,15198.0,15175.67,-22.33,"[-489.00,+455.00]",3,200,TIE,-0.093
+captions,chair_s,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",34.67,31.67,-3.0,"[-12.00,+5.50]",3,200,TIE,-0.671
+captions,chair_i,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",17.28,16.37,-0.91,"[-5.43,+3.36]",3,200,TIE,-0.413
+captions,object_precision,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",82.72,83.63,0.91,"[-3.38,+5.43]",3,200,TIE,0.413
+captions,object_recall,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",71.5,65.12,-6.38,"[-10.44,-2.34]",3,200,LOSS,-2.946
+captions,object_f1,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",76.7,73.22,-3.49,"[-6.98,-0.42]",3,200,LOSS,-2.042
+captions,objects_per_caption,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",271.0,244.17,-26.83,"[-44.00,-7.00]",3,200,LOSS,-2.745
+captions,words,"released penalties + reset (orig_reset1), CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",15317.83,15175.67,-142.17,"[-595.00,+313.50]",3,200,TIE,-0.592
+captions,chair_s,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",31.67,35.33,3.67,"[-5.50,+13.00]",3,200,TIE,0.756
+captions,chair_i,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",16.37,17.46,1.1,"[-3.16,+5.65]",3,200,TIE,0.486
+captions,object_precision,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",83.63,82.54,-1.1,"[-5.65,+3.16]",3,200,TIE,-0.486
+captions,object_recall,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",65.12,72.36,7.23,"[+3.14,+11.44]",3,200,WIN,3.255
+captions,object_f1,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",73.22,77.11,3.89,"[+0.83,+7.28]",3,200,WIN,2.306
+captions,objects_per_caption,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",244.17,274.83,30.67,"[+10.00,+49.00]",3,200,WIN,2.926
+captions,words,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",released penalties + reset (orig_reset1),"seed-paired, same images",15175.67,15371.5,195.83,"[-289.50,+680.50]",3,200,TIE,0.776
+captions,chair_s,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",34.67,35.33,0.67,"[-3.00,+4.00]",3,200,TIE,0.37
+captions,chair_i,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",17.28,17.46,0.18,"[-1.35,+1.75]",3,200,TIE,0.228
+captions,object_precision,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",82.72,82.54,-0.18,"[-1.75,+1.35]",3,200,TIE,-0.228
+captions,object_recall,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",71.5,72.36,0.85,"[-0.29,+2.07]",3,200,TIE,1.469
+captions,object_f1,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",76.7,77.11,0.41,"[-0.59,+1.36]",3,200,TIE,0.809
+captions,objects_per_caption,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",271.0,274.83,3.83,"[-2.00,+10.50]",3,200,TIE,1.179
+captions,words,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",same checkpoints without S-CRD,"seed-paired, same images",15317.83,15371.5,53.67,"[-136.00,+258.50]",3,200,TIE,0.534
+captions,chair_s,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,32.5,35.33,2.83,"[-2.50,+8.00]",3,200,TIE,1.027
+captions,chair_i,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,16.7,17.46,0.76,"[-1.33,+3.01]",3,200,TIE,0.69
+captions,object_precision,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,83.3,82.54,-0.76,"[-3.01,+1.33]",3,200,TIE,-0.69
+captions,object_recall,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,70.81,72.36,1.54,"[-0.17,+3.46]",3,200,TIE,1.637
+captions,object_f1,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,76.55,77.11,0.56,"[-0.96,+2.00]",3,200,TIE,0.752
+captions,objects_per_caption,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,266.5,274.83,8.33,"[-0.50,+18.50]",3,200,TIE,1.679
+captions,words,"LOCKED v4.2.8-rc1 confonly, CONF pool 200 x 3 seeds",Qwen2.5-VL-7B backbone,single deterministic run paired with each seed,15198.0,15371.5,173.5,"[-91.00,+449.50]",3,200,TIE,1.239

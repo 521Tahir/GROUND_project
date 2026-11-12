@@ -1,0 +1,14 @@
+experiment,type,metric,value,status
+E8_reasoner,sub,n,909,COMPLETE
+E8_reasoner,sub,entailed_hermit,34,COMPLETE
+E8_reasoner,sub,entailed_closure_E34,34,COMPLETE
+E8_reasoner,sub,T_new,875,COMPLETE
+E8_reasoner,disj,n,829,COMPLETE
+E8_reasoner,disj,entailed_hermit,1,COMPLETE
+E8_reasoner,disj,entailed_closure_E34,1,COMPLETE
+E8_reasoner,disj,T_new,828,COMPLETE
+E8_reasoner,role,n,2526,COMPLETE
+E8_reasoner,role,entailed_hermit,103,COMPLETE
+E8_reasoner,role,entailed_closure_E34,103,COMPLETE
+E8_reasoner,role,T_new,2423,COMPLETE
+E8_reasoner,all,unsatisfiable_named_concepts,0,COMPLETE

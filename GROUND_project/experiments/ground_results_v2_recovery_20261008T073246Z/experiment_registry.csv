@@ -1,0 +1,16 @@
+id,experiment,scope,kind,status,checkpoints,split,budget,queue_run_ids,est_compute
+P1,determinism_restoration_floor,config B gx23_s0; 24 DEV images x 4 passes; GROUND_CRD_RESET 0/1,correctness,RUNNING,gx23_s0,dev_pool,-,R2P1reset0/1,0.4 GPU-h
+P3,suppression_diagnosis,deployed trace / noscrd / backbone on pilot_captions_120 (DEV),diagnosis,RUNNING,gx23_s0,dev_pool pilot_captions_120,-,R2P3dep/noscrd/bb,1.5 GPU-h
+P4,geometry_dependency,inference-time hyperbolic ablations none/hyp_zero/hyp_shuffle/curv_const; presence n=300 + 60 captions (DEV),audit 4B,QUEUED,gx23_s0,dev_pool,-,R2P4*,2 GPU-h
+T06,verification_audit,"per-run numerators, construction audit, semantic fixtures",audit,COMPLETE (CPU),gx23_s0-4,val2014 certify n=200 (existing),-,-,0
+E3-fix,claim_restoration_suite,tiny suite: repeat / reload / redundant / nonredundant / irrelevant / restore; CRD-swap fix; full-precision fused log-odds,correctness+mechanism,PLANNED,gx23_s0,dev_pool 40 images,-,-,1 GPU-h
+E3-rerun,axiom_intervention_v2,"claims s0,s1 + captions s0 with fixed swap + state reset",mechanism,PLANNED (after P1/E3-fix),"gx23_s0,s1",dev_pool,-,-,6 GPU-h
+R1,dev_round_1,original / A / B / A+B common pilot (120 DEV captions + presence n=600 dev),development,PLANNED (after P3),gx23_s0,dev_pool,<=8 configs,-,6 GPU-h
+R2,dev_round_2,evidence-driven follow-up or C (AGCA) only if justified,development,CONDITIONAL,gx23_s0-2,dev_pool,<=8,-,8 GPU-h
+R3,dev_round_3,finalists full DEV (<=2),development,CONDITIONAL,gx23_s0-2,dev_pool full,<=8,-,8 GPU-h
+E2v2,matched_controls_selected,selected variant vs original/backbone/evidence-only/write-back/no-fusion; POPE subsets + AMBER-d,confirmation,PLANNED,gx23_s0-4,CONF pool + val2014 (exposed),-,-,6 GPU-h
+E5v2,hallucination_vs_coverage,strength/budget sweep incl. zero on DEV; final on CONF + val2014,confirmation,PLANNED,gx23_s0-4,dev_pool / conf / val2014,-,-,8 GPU-h
+E6v2,oracle_abstention,learned/oracle/random-support with the same runtime (DEV),diagnosis,PLANNED,gx23_s0-2,dev_pool,-,-,3 GPU-h
+E9v2,llava_transfer,direct transfer of selected variant to llava_gx23 (POPE/AMBER/CHAIR/runtime),confirmation,PLANNED,llava_gx23_s0-4,val2014 (exposed) ,-,-,4 GPU-h
+E8v2,unseen_axiom_activation,per-type activation/opportunity export; role = scope incomplete,audit,PLANNED (CPU),-,existing captions,-,-,0
+RT,runtime_final,idle-card timing of final variant vs backbone/original (same protocol),confirmation,PLANNED,gx23_s0,20 images,-,-,0.5 GPU-h

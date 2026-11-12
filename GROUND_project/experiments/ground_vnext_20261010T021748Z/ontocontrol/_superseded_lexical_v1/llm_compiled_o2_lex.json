@@ -1,0 +1,919 @@
+{
+ "user:sink": {
+  "raw": "train, microwave",
+  "members": [
+   "microwave",
+   "train"
+  ],
+  "reasoner_members": [
+   "microwave",
+   "train"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:suitcase": {
+  "raw": "handbag, truck, giraffe",
+  "members": [
+   "giraffe",
+   "handbag",
+   "truck"
+  ],
+  "reasoner_members": [
+   "giraffe",
+   "handbag",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:wine glass": {
+  "raw": "bottle, bus, suitcase",
+  "members": [
+   "bottle",
+   "bus",
+   "suitcase"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "bus",
+   "cup",
+   "keyboard",
+   "suitcase"
+  ],
+  "exact": false,
+  "missing": [
+   "cup",
+   "keyboard"
+  ],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:sports ball": {
+  "raw": "baseball bat, baseball glove, bicycle, tennis racket",
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "bicycle",
+   "car",
+   "motorcycle",
+   "remote",
+   "tennis racket",
+   "train",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "car",
+   "motorcycle",
+   "remote",
+   "train",
+   "tv"
+  ],
+  "extra": [
+   "baseball glove"
+  ],
+  "family": "F1"
+ },
+ "user:tv": {
+  "raw": "hair drier, toaster",
+  "members": [
+   "hair drier",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "hair drier",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:bowl": {
+  "raw": "stop sign",
+  "members": [
+   "stop sign"
+  ],
+  "reasoner_members": [
+   "book",
+   "stop sign",
+   "toilet"
+  ],
+  "exact": false,
+  "missing": [
+   "book",
+   "toilet"
+  ],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:traffic light": {
+  "raw": "apple, cell phone, fork, microwave, sink, train",
+  "members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "microwave",
+   "sink",
+   "train"
+  ],
+  "reasoner_members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "sheep",
+   "sink"
+  ],
+  "exact": false,
+  "missing": [
+   "sheep"
+  ],
+  "extra": [
+   "microwave",
+   "train"
+  ],
+  "family": "F1"
+ },
+ "user:clock": {
+  "raw": "dining table, traffic light, chair, spoon, bench",
+  "members": [
+   "bench",
+   "chair",
+   "dining table",
+   "spoon",
+   "traffic light"
+  ],
+  "reasoner_members": [
+   "bench",
+   "boat",
+   "chair",
+   "dining table",
+   "parking meter",
+   "person",
+   "spoon",
+   "traffic light"
+  ],
+  "exact": false,
+  "missing": [
+   "boat",
+   "parking meter",
+   "person"
+  ],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:tennis racket": {
+  "raw": "pizza, tie",
+  "members": [
+   "pizza",
+   "tie"
+  ],
+  "reasoner_members": [
+   "pizza",
+   "tie"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:frisbee": {
+  "raw": "frisbee, keyboard, kite",
+  "members": [
+   "frisbee",
+   "keyboard",
+   "kite"
+  ],
+  "reasoner_members": [
+   "keyboard",
+   "kite",
+   "toothbrush"
+  ],
+  "exact": false,
+  "missing": [
+   "toothbrush"
+  ],
+  "extra": [
+   "frisbee"
+  ],
+  "family": "F1"
+ },
+ "user:bed": {
+  "raw": "couch, chair",
+  "members": [
+   "chair",
+   "couch"
+  ],
+  "reasoner_members": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "toilet"
+  ],
+  "exact": false,
+  "missing": [
+   "book",
+   "broccoli",
+   "toilet"
+  ],
+  "extra": [],
+  "family": "F1"
+ },
+ "user:cup": {
+  "raw": "cup, bottle, wine glass",
+  "members": [
+   "bottle",
+   "cup",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "truck",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "truck",
+   "tv"
+  ],
+  "extra": [
+   "bottle",
+   "cup",
+   "wine glass"
+  ],
+  "family": "F1"
+ },
+ "user:snowboard": {
+  "raw": "snowboard",
+  "members": [
+   "snowboard"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "stop sign",
+   "suitcase",
+   "truck"
+  ],
+  "exact": false,
+  "missing": [
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "stop sign",
+   "suitcase",
+   "truck"
+  ],
+  "extra": [
+   "snowboard"
+  ],
+  "family": "F2"
+ },
+ "user:bear": {
+  "raw": "bear, apple, cell phone, fork, sink, handbag, truck, giraffe",
+  "members": [
+   "apple",
+   "bear",
+   "cell phone",
+   "fork",
+   "giraffe",
+   "handbag",
+   "sink",
+   "truck"
+  ],
+  "reasoner_members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "giraffe",
+   "handbag",
+   "sheep",
+   "sink",
+   "stop sign",
+   "truck"
+  ],
+  "exact": false,
+  "missing": [
+   "sheep",
+   "stop sign"
+  ],
+  "extra": [
+   "bear"
+  ],
+  "family": "F2"
+ },
+ "user:surfboard": {
+  "raw": "surfboard",
+  "members": [
+   "surfboard"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "potted plant",
+   "sheep",
+   "sink",
+   "snowboard",
+   "truck",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "potted plant",
+   "sheep",
+   "sink",
+   "snowboard",
+   "truck",
+   "tv"
+  ],
+  "extra": [
+   "surfboard"
+  ],
+  "family": "F2"
+ },
+ "user:cake": {
+  "raw": "clock, spoon, traffic light, sink, spoon, bowl, book, snowboard, wine glass, cup, frisbee, suitcase, bed, chair, clock, dining table, spoon, bench, clock, spoon, traffic light, sink, spoon, spoon, bowl, book, snowboard, wine glass, cup, frisbee, suitcase, bed, chair, clock, dining table, spoon, bench, clock, spoon, traffic light, sink, spoon, spoon, bowl, book, snowboard, wine glass, cup, frisbee, suitcase, bed, chair, clock, dining table, spoon, bench, clock, spoon, traffic light, sink, spoon, spoon, bowl, book, snowboard, wine glass, cup, frisbee, suitcase",
+  "members": [
+   "bed",
+   "bench",
+   "book",
+   "bowl",
+   "chair",
+   "clock",
+   "cup",
+   "dining table",
+   "frisbee",
+   "sink",
+   "snowboard",
+   "spoon",
+   "suitcase",
+   "traffic light",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "bench",
+   "boat",
+   "book",
+   "chair",
+   "dining table",
+   "parking meter",
+   "person",
+   "spoon",
+   "stop sign",
+   "toilet",
+   "traffic light",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "boat",
+   "parking meter",
+   "person",
+   "stop sign",
+   "toilet",
+   "tv"
+  ],
+  "extra": [
+   "bed",
+   "bowl",
+   "clock",
+   "cup",
+   "frisbee",
+   "sink",
+   "snowboard",
+   "suitcase",
+   "wine glass"
+  ],
+  "family": "F2"
+ },
+ "user:motorcycle": {
+  "raw": "motorcycle",
+  "members": [
+   "motorcycle"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "toilet",
+   "truck",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "toilet",
+   "truck",
+   "tv"
+  ],
+  "extra": [
+   "motorcycle"
+  ],
+  "family": "F2"
+ },
+ "user:spoon": {
+  "raw": "spoon",
+  "members": [
+   "spoon"
+  ],
+  "reasoner_members": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "stop sign",
+   "toaster",
+   "toilet"
+  ],
+  "exact": false,
+  "missing": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "stop sign",
+   "toaster",
+   "toilet"
+  ],
+  "extra": [
+   "spoon"
+  ],
+  "family": "F2"
+ },
+ "user:horse": {
+  "raw": "airplane, apple, book, broccoli, bus, couch, frisbee, giraffe, motorcycle, toilet, tennis racket",
+  "members": [
+   "airplane",
+   "apple",
+   "book",
+   "broccoli",
+   "bus",
+   "couch",
+   "frisbee",
+   "giraffe",
+   "motorcycle",
+   "tennis racket",
+   "toilet"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "frisbee",
+   "giraffe",
+   "pizza",
+   "snowboard",
+   "tie",
+   "toilet",
+   "truck",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball bat",
+   "chair",
+   "pizza",
+   "snowboard",
+   "tie",
+   "truck",
+   "tv"
+  ],
+  "extra": [
+   "bus",
+   "motorcycle",
+   "tennis racket"
+  ],
+  "family": "F3"
+ },
+ "user:book": {
+  "raw": "book",
+  "members": [
+   "book"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "kite",
+   "stop sign",
+   "suitcase",
+   "toothbrush",
+   "truck"
+  ],
+  "exact": false,
+  "missing": [
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "kite",
+   "stop sign",
+   "suitcase",
+   "toothbrush",
+   "truck"
+  ],
+  "extra": [
+   "book"
+  ],
+  "family": "F3"
+ },
+ "user:skateboard": {
+  "raw": "skateboard",
+  "members": [
+   "skateboard"
+  ],
+  "reasoner_members": [
+   "book",
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "stop sign",
+   "suitcase",
+   "toilet",
+   "truck"
+  ],
+  "exact": false,
+  "missing": [
+   "book",
+   "bottle",
+   "bus",
+   "cup",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "stop sign",
+   "suitcase",
+   "toilet",
+   "truck"
+  ],
+  "extra": [
+   "skateboard"
+  ],
+  "family": "F3"
+ },
+ "user:orange": {
+  "raw": "airplane, apple, baseball bat, cell phone, cup, frisbee, giraffe, microwave, potted plant, sink, surfboard, traffic light, truck, tv, wine glass, snowboard, suitcase, keyboard, frisbee, toothbrush, kite, keyboard, frisbee, keyboard",
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "cup",
+   "frisbee",
+   "giraffe",
+   "keyboard",
+   "kite",
+   "microwave",
+   "potted plant",
+   "sink",
+   "snowboard",
+   "suitcase",
+   "surfboard",
+   "toothbrush",
+   "traffic light",
+   "truck",
+   "tv",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "keyboard",
+   "kite",
+   "potted plant",
+   "sheep",
+   "sink",
+   "snowboard",
+   "toothbrush",
+   "truck",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "fork",
+   "sheep"
+  ],
+  "extra": [
+   "cup",
+   "microwave",
+   "suitcase",
+   "surfboard",
+   "traffic light",
+   "wine glass"
+  ],
+  "family": "F3"
+ },
+ "user:animal": {
+  "raw": "bear, bird, cat, cow, dog, elephant, giraffe, horse, sheep, zebra",
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "bear",
+   "bird",
+   "cat",
+   "chair",
+   "cow",
+   "dog",
+   "elephant",
+   "horse",
+   "motorcycle",
+   "zebra"
+  ],
+  "exact": false,
+  "missing": [
+   "chair",
+   "motorcycle"
+  ],
+  "extra": [
+   "giraffe",
+   "sheep"
+  ],
+  "family": "F4"
+ },
+ "user:vehicle": {
+  "raw": "airplane, bicycle, boat, bus, car, motorcycle, train, truck, backpack, sheep",
+  "members": [
+   "airplane",
+   "backpack",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "sheep",
+   "train",
+   "truck"
+  ],
+  "reasoner_members": [
+   "airplane",
+   "backpack",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "sheep",
+   "train"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "motorcycle",
+   "truck"
+  ],
+  "family": "F4"
+ },
+ "user:food": {
+  "raw": "apple, banana, broccoli, cake, donut, hot dog, pizza, sandwich",
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "dog",
+   "donut",
+   "hot dog",
+   "pizza",
+   "sandwich"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "donut",
+   "hot dog",
+   "pizza",
+   "sandwich",
+   "scissors",
+   "umbrella"
+  ],
+  "exact": false,
+  "missing": [
+   "scissors",
+   "umbrella"
+  ],
+  "extra": [
+   "dog"
+  ],
+  "family": "F4"
+ },
+ "user:furniture": {
+  "raw": "chair, couch, dining table, potted plant, cell phone, car, bed, book, suitcase, bus, frisbee, snowboard, wine glass, cup, tv, frisbee, snowboard, suitcase, bus, car, chair, couch, dining table, potted plant, cell phone, bed, book, suitcase, bus, frisbee, snowboard, wine glass, cup, tv, frisbee, snowboard, suitcase, bus, car, chair, couch, dining table, potted plant, cell phone, bed, book, suitcase, bus, frisbee, snowboard, wine glass, cup, tv, frisbee, snowboard, suitcase, bus, car, chair, couch, dining table, potted plant,",
+  "members": [
+   "bed",
+   "book",
+   "bus",
+   "car",
+   "cell phone",
+   "chair",
+   "couch",
+   "cup",
+   "dining table",
+   "frisbee",
+   "potted plant",
+   "snowboard",
+   "suitcase",
+   "tv",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "bed",
+   "car",
+   "cell phone",
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "book",
+   "bus",
+   "cup",
+   "dining table",
+   "frisbee",
+   "snowboard",
+   "suitcase",
+   "tv",
+   "wine glass"
+  ],
+  "family": "F4"
+ },
+ "user:electronic": {
+  "raw": "keyboard, mouse, remote, hair drier, laptop, microwave, toaster, tv",
+  "members": [
+   "hair drier",
+   "keyboard",
+   "laptop",
+   "microwave",
+   "mouse",
+   "remote",
+   "toaster",
+   "tv"
+  ],
+  "reasoner_members": [
+   "hair drier",
+   "horse",
+   "keyboard",
+   "mouse",
+   "remote",
+   "tv"
+  ],
+  "exact": false,
+  "missing": [
+   "horse"
+  ],
+  "extra": [
+   "laptop",
+   "microwave",
+   "toaster"
+  ],
+  "family": "F4"
+ },
+ "user:kitchenware": {
+  "raw": "bottle, bowl, knife, spoon, wine glass, chair, vase",
+  "members": [
+   "bottle",
+   "bowl",
+   "chair",
+   "knife",
+   "spoon",
+   "vase",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "bottle",
+   "bowl",
+   "chair",
+   "knife",
+   "spoon",
+   "vase",
+   "wine glass"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "F4"
+ },
+ "user:sports equipment": {
+  "raw": "baseball bat, baseball glove, frisbee, kite, skateboard, skis, snowboard, sports ball, surfboard, tennis racket",
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "frisbee",
+   "kite",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "baseball glove",
+   "bottle",
+   "clock",
+   "frisbee",
+   "kite",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "exact": false,
+  "missing": [
+   "bottle",
+   "clock"
+  ],
+  "extra": [
+   "sports ball",
+   "tennis racket"
+  ],
+  "family": "F4"
+ }
+}

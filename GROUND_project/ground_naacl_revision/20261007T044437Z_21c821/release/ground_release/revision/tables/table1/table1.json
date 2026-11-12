@@ -1,0 +1,75 @@
+{
+ "rows": [
+  {
+   "type": "Subsumption C \u2291 D",
+   "proposed": 35648,
+   "accepted": 31130,
+   "rejected_semantic": 4518,
+   "rejected_coherence": 0,
+   "unresolved": 0,
+   "identity": true,
+   "generators": {
+    "proposed_wordnet_hypernym": 35648
+   },
+   "rejection_reasons": {
+    "rej_sense_mismatch": 4522
+   }
+  },
+  {
+   "type": "Disjointness C \u2293 D \u2291 \u22a5",
+   "proposed": 165842,
+   "accepted": 4147,
+   "rejected_semantic": 161675,
+   "rejected_coherence": 20,
+   "unresolved": 0,
+   "identity": true,
+   "generators": {
+    "proposed_conceptnet_distinct_w<2": 1733,
+    "proposed_sortal_root_pair": 37,
+    "proposed_sibling_pair": 164220,
+    "proposed_conceptnet_distinct_w>=2": 67
+   },
+   "rejection_reasons": {
+    "rej_conceptnet_weight<2": 1733,
+    "rej_curated_non_disjoint_roots": 10,
+    "rej_vg_min_count<5": 105618,
+    "rej_vg_cooccurrence>theta": 1063,
+    "rej_person_role_sibling": 53399,
+    "rej_wordnet_related": 65
+   }
+  },
+  {
+   "type": "Existential C \u2291 \u2203r.D",
+   "proposed": 18594,
+   "accepted": 12639,
+   "rejected_semantic": 5955,
+   "rejected_coherence": 0,
+   "unresolved": 0,
+   "identity": true,
+   "generators": {
+    "proposed_wordnet_meronym": 4826,
+    "proposed_conceptnet_w>=2": 7978,
+    "proposed_conceptnet_w<2": 6236
+   },
+   "rejection_reasons": {
+    "rej_conceptnet_weight<2": 6236
+   }
+  }
+ ],
+ "total": {
+  "proposed": 220084,
+  "accepted": 47916,
+  "rejected_semantic": 172148,
+  "rejected_coherence": 20,
+  "unresolved": 0
+ },
+ "notes": [
+  "All 'semantic' decisions are AUTOMATED admission filters (sense-mapping, WordNet relatedness, person-role exclusion, VG min-count >= 5, VG within-image co-occurrence <= theta_dj=0.02, ConceptNet weight >= 2, curated NON_DISJOINT root list). NO human semantic review was performed: HUMAN_REVIEW_REQUIRED (blinded packets prepared under annotations/).",
+  "Coherence rejections = TBox.validate(): 1 declared pair inconsistent with the hierarchy + 19 pairs that made a retained concept unsatisfiable; the validator is the project's own EL\u22a5 closure checker, not an external reasoner (E1 re-checks with HermiT via owlready2).",
+  "Candidates 'proposed' = unique unordered pairs/triples emitted by any generator BEFORE filtering; sibling pairs under parents with > 60 children (54 parents, 726,800 pairs) were never proposed by the generator (scope exclusion, not a rejection).",
+  "Frozen artifact check: concepts, subsumption and role axioms are reproduced exactly by the instrumented rebuild; disjointness reproduced exactly as an unordered set (frozen file stores 4,148 entries = 4,147 unique pairs; (animal, plant) appears in both orientations). The curvature-subtree label assignment (subtree_of) of the frozen file is NOT reproduced by the current builder (different partition) \u2014 provenance of that field is UNVERIFIED; it affects only which concepts share a learned curvature, not the axioms.",
+  "Unresolved = 0 because the pipeline has no pending-review state; this is a statement about the automated pipeline, not evidence of exhaustive validation."
+ ],
+ "ledger_source": "/home/<USER>/GROUND_project/ground_naacl_revision/20261007T044437Z_21c821/experiments/E1_ontology_ledger/table1_ledger.json",
+ "generated_utc": "2026-10-07T05:03:31Z"
+}

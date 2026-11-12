@@ -1,0 +1,122 @@
+{
+ "AGCA lambda=0.0": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_lam0.0",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.0_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.0_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.0_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "AGCA lambda=0.25": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_lam0.25",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.25_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.25_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.25_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "AGCA lambda=0.5 *": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_lam0.5",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.5_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.5_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam0.5_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "AGCA lambda=1.0": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_lam1.0",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam1.0_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam1.0_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam1.0_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "AGCA lambda=2.0": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_lam2.0",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam2.0_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam2.0_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_lam2.0_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "router k=1": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_k1",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k1_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k1_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k1_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "router k=4": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_k4",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k4_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k4_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k4_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "router k=8 *": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_k8",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k8_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k8_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k8_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "router k=16": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_k16",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k16_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k16_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k16_gqa_dev_n500_s2"
+   ]
+  }
+ },
+ "router k=32": {
+  "GQA-dev acc": {
+   "method": "ground_gx23_k32",
+   "bench": "gqa_dev",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k32_gqa_dev_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k32_gqa_dev_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_k32_gqa_dev_n500_s2"
+   ]
+  }
+ }
+}

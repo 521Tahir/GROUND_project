@@ -1,0 +1,45 @@
+{
+ "manifest": {
+  "exp": "P4_geometry_dependency",
+  "variant": "gx23_s0_hyp_shuffle_captions",
+  "code_sha": "79daac981cd742272337f77e05849e00ee0b4f9e",
+  "code_root": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/code/GROUND_project",
+  "env": {
+   "GROUND_ABOX": "/ceph_data/tahirahmad/GROUND_v2/checkpoints/region_router_v23/region_router.pt",
+   "GROUND_CKPT": "/ceph_data/tahirahmad/GROUND_v2/checkpoints",
+   "GROUND_LOGS": "/ceph_data/tahirahmad/GROUND_v2/logs",
+   "CUDA_VISIBLE_DEVICES": "7",
+   "GROUND_CRD_RESET": "0",
+   "GROUND_QUEUE": "/ceph_data/tahirahmad/GROUND_v2/queue",
+   "GROUND_POES_ETA": "0",
+   "GROUND_GPUS": "9,6,5,7,8",
+   "GROUND_CLAIM": "0,1,0.5",
+   "GROUND_DATA": "/ceph_data/tahirahmad/GROUND_v2/data",
+   "GROUND_ROOT": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/code/GROUND_project",
+   "GROUND_RUN_ID": "R2P4chyp_shuffle_b83203f4b5_s0",
+   "GROUND_CEPH": "/ceph_data/tahirahmad/GROUND_v2",
+   "GROUND_RESULTS": "/ceph_data/tahirahmad/GROUND_v2/results",
+   "GROUND_GEOM_ABLATE": "hyp_shuffle",
+   "GROUND_GROUNDING_DIR": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/splits/grounding_dev",
+   "GROUND_AGCA_CAPTURE": "1",
+   "GROUND_SCRD": "0.3,2,8",
+   "GROUND_FUSION": "0.535,0.875,0.077"
+  },
+  "finished_utc": "2026-10-08T13:48:43Z",
+  "ckpt": "gx23_s0"
+ },
+ "metrics": {
+  "ablate": "hyp_shuffle",
+  "part": "captions",
+  "presence_n": 0,
+  "presence_acc_DEV": null,
+  "agca_bias_first_pass": {
+   "mean_abs": null,
+   "max_abs": null,
+   "n_with_bias": 0
+  },
+  "caption_n": 60,
+  "wall_s": 573.8502261638641,
+  "DEV_ONLY": true
+ }
+}

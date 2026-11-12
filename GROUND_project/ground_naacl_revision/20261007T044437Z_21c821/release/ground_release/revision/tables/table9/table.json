@@ -1,0 +1,167 @@
+{
+ "title": "Routing comparisons on matched seeds 0-2 (inference-time GROUND_ROUTER_MODE on the deployed checkpoints; v4.2.5 runtime).",
+ "columns": [
+  "POPE-A F1\u2191",
+  "GQA\u2191",
+  "CHAIR_s\u2193"
+ ],
+ "rows": [
+  {
+   "row": "learned router (deployed checkpoints, seeds 0-2, v4.2.5 runtime)",
+   "POPE-A F1\u2191": {
+    "text": "86.9\u00b12.8 (3)",
+    "mean": 86.88126395028229,
+    "sd": 2.8048955809306433,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "59.8\u00b11.5 (3)",
+    "mean": 59.83333333333333,
+    "sd": 1.517673658377628,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.7\u00b12.5 (3)",
+    "mean": 32.733333333333334,
+    "sd": 2.532455988429678,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "oracle concepts (gold concepts fed to the router)",
+   "POPE-A F1\u2191": {
+    "text": "86.9\u00b12.8 (3)",
+    "mean": 86.88126395028229,
+    "sd": 2.8048955809306433,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "59.8\u00b11.6 (3)",
+    "mean": 59.766666666666666,
+    "sd": 1.5947831618540955,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_gqa_n1000_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_gqa_n1000_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.7\u00b12.5 (3)",
+    "mean": 32.733333333333334,
+    "sd": 2.532455988429678,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "random concepts",
+   "POPE-A F1\u2191": {
+    "text": "87.1\u00b12.7 (3)",
+    "mean": 87.0780833488022,
+    "sd": 2.6901349796664182,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "59.7\u00b11.7 (3)",
+    "mean": 59.699999999999996,
+    "sd": 1.6822603841260733,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_gqa_n1000_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_gqa_n1000_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.5\u00b11.3 (3)",
+    "mean": 32.53333333333333,
+    "sd": 1.285820101465727,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_captions_n500_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_captions_n500_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "notes": [
+  "The oracle row is identical to the learned row on all three metrics: the oracle substitution changes concept support only where the deployed router already routes correctly at the emitting position; see E6."
+ ],
+ "generated_utc": "2026-10-08T07:15:04Z"
+}

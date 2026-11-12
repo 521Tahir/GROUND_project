@@ -1,0 +1,4 @@
+experiment,run,benchmark,n,wall_s,gpu
+PILOT,PILOT_qwen2_5_vl_7b_dev_presence_dev_n200_s0,presence_dev,200,215.0,5
+PILOT,PILOT_ground_gx23s_dev_presence_dev_n200_s0,presence_dev,200,226.7,9
+PILOT,PILOT_ground_gx23c8_dev_captions_n50_s0,captions,50,605.7,6

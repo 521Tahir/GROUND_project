@@ -1,0 +1,348 @@
+{
+ "run": "/ceph_data/tahirahmad/GROUND_v2/results/R2E3/R2E3_ground_gx23s_v2fix_axiom_intervention_claims_n315_s0",
+ "n_images": 315,
+ "n_rows": 7540,
+ "restoration_identical": true,
+ "effects_fused_logodds": {
+  "T_rel|dep": {
+   "n": 315,
+   "flips": 1,
+   "nonzero": 132,
+   "mean_d_fused_logodds": -0.145,
+   "ci95": [
+    -0.173,
+    -0.1182
+   ],
+   "min": -0.809,
+   "max": 0.0,
+   "conflict_active_T0": 20,
+   "conflict_active_cond": 12,
+   "acc_T0": 0.9683,
+   "acc_cond": 0.9651
+  },
+  "T_rel|self": {
+   "n": 320,
+   "flips": 0,
+   "nonzero": 77,
+   "mean_d_fused_logodds": 0.049,
+   "ci95": [
+    0.0371,
+    0.0621
+   ],
+   "min": 0.0,
+   "max": 0.777,
+   "conflict_active_T0": 22,
+   "conflict_active_cond": 3,
+   "acc_T0": 0.9625,
+   "acc_cond": 0.9625
+  },
+  "T_rel|coexist": {
+   "n": 10,
+   "flips": 0,
+   "nonzero": 4,
+   "mean_d_fused_logodds": 0.1109,
+   "ci95": [
+    0.0209,
+    0.2292
+   ],
+   "min": 0.0,
+   "max": 0.54,
+   "conflict_active_T0": 7,
+   "conflict_active_cond": 5,
+   "acc_T0": 0.9,
+   "acc_cond": 0.9
+  },
+  "T_rel|unrel": {
+   "n": 1215,
+   "flips": 0,
+   "nonzero": 0,
+   "mean_d_fused_logodds": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0,
+   "conflict_active_T0": 3,
+   "conflict_active_cond": 3,
+   "acc_T0": 0.9819,
+   "acc_cond": 0.9819
+  },
+  "T_irr|dep": {
+   "n": 315,
+   "flips": 0,
+   "nonzero": 0,
+   "mean_d_fused_logodds": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0,
+   "conflict_active_T0": 20,
+   "conflict_active_cond": 20,
+   "acc_T0": 0.9683,
+   "acc_cond": 0.9683
+  },
+  "T_irr|self": {
+   "n": 320,
+   "flips": 0,
+   "nonzero": 1,
+   "mean_d_fused_logodds": 0.0005,
+   "ci95": [
+    0.0,
+    0.0017
+   ],
+   "min": 0.0,
+   "max": 0.175,
+   "conflict_active_T0": 22,
+   "conflict_active_cond": 23,
+   "acc_T0": 0.9625,
+   "acc_cond": 0.9625
+  },
+  "T_irr|coexist": {
+   "n": 10,
+   "flips": 0,
+   "nonzero": 2,
+   "mean_d_fused_logodds": 0.0774,
+   "ci95": [
+    0.0,
+    0.1932
+   ],
+   "min": 0.0,
+   "max": 0.483,
+   "conflict_active_T0": 7,
+   "conflict_active_cond": 5,
+   "acc_T0": 0.9,
+   "acc_cond": 0.9
+  },
+  "T_irr|unrel": {
+   "n": 1215,
+   "flips": 0,
+   "nonzero": 3,
+   "mean_d_fused_logodds": 0.0002,
+   "ci95": [
+    0.0,
+    0.0007
+   ],
+   "min": 0.0,
+   "max": 0.213,
+   "conflict_active_T0": 3,
+   "conflict_active_cond": 2,
+   "acc_T0": 0.9819,
+   "acc_cond": 0.9819
+  },
+  "T_rest|dep": {
+   "n": 315,
+   "flips": 0,
+   "nonzero": 0,
+   "mean_d_fused_logodds": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0,
+   "conflict_active_T0": 20,
+   "conflict_active_cond": 20,
+   "acc_T0": 0.9683,
+   "acc_cond": 0.9683
+  },
+  "T_rest|self": {
+   "n": 320,
+   "flips": 0,
+   "nonzero": 0,
+   "mean_d_fused_logodds": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0,
+   "conflict_active_T0": 22,
+   "conflict_active_cond": 22,
+   "acc_T0": 0.9625,
+   "acc_cond": 0.9625
+  },
+  "T_rest|coexist": {
+   "n": 10,
+   "flips": 0,
+   "nonzero": 0,
+   "mean_d_fused_logodds": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0,
+   "conflict_active_T0": 7,
+   "conflict_active_cond": 7,
+   "acc_T0": 0.9,
+   "acc_cond": 0.9
+  },
+  "T_rest|unrel": {
+   "n": 1215,
+   "flips": 0,
+   "nonzero": 0,
+   "mean_d_fused_logodds": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0,
+   "conflict_active_T0": 3,
+   "conflict_active_cond": 3,
+   "acc_T0": 0.9819,
+   "acc_cond": 0.9819
+  }
+ },
+ "closure_verification": {
+  "zebra": {
+   "C": 121,
+   "D": "animal",
+   "n_images": 40,
+   "anc_C_T0": 11,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "ground",
+   "desc_C": 0,
+   "desc_U_star": 0,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "odd-toed ungulate"
+   ]
+  },
+  "giraffe": {
+   "C": 108,
+   "D": "animal",
+   "n_images": 40,
+   "anc_C_T0": 11,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "ground",
+   "desc_C": 0,
+   "desc_U_star": 0,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "even-toed ungulate"
+   ]
+  },
+  "dog": {
+   "C": 105,
+   "D": "animal",
+   "n_images": 40,
+   "anc_C_T0": 12,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "fruit",
+   "desc_C": 166,
+   "desc_U_star": 166,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "canine",
+    "domestic animal"
+   ]
+  },
+  "cat": {
+   "C": 130,
+   "D": "animal",
+   "n_images": 40,
+   "anc_C_T0": 11,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "dress",
+   "desc_C": 15,
+   "desc_U_star": 15,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "feline"
+   ]
+  },
+  "bus": {
+   "C": 83,
+   "D": "conveyance",
+   "n_images": 40,
+   "anc_C_T0": 6,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "bowl",
+   "desc_C": 3,
+   "desc_U_star": 3,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "public transport"
+   ]
+  },
+  "pizza": {
+   "C": 136,
+   "D": "food",
+   "n_images": 40,
+   "anc_C_T0": 4,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "floor",
+   "desc_C": 5,
+   "desc_U_star": 5,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "dish"
+   ]
+  },
+  "elephant": {
+   "C": 100,
+   "D": "animal",
+   "n_images": 40,
+   "anc_C_T0": 11,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "snow",
+   "desc_C": 2,
+   "desc_U_star": 2,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "pachyderm",
+    "proboscidean"
+   ]
+  },
+  "boat": {
+   "C": 65,
+   "D": "vehicle",
+   "n_images": 40,
+   "anc_C_T0": 8,
+   "anc_C_T_rel": 0,
+   "D_entailed_T0": true,
+   "D_entailed_T_rel": false,
+   "closure_changed_rel": true,
+   "U_star": "speaker",
+   "desc_C": 46,
+   "desc_U_star": 46,
+   "closure_C_unchanged_irr": true,
+   "noop_edge": null,
+   "removed_parent_edges_rel": [
+    "vessel"
+   ]
+  }
+ }
+}

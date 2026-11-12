@@ -1,0 +1,1925 @@
+{
+ "animal": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "animal.n.01"
+ },
+ "appliance": {
+  "family": "WNedit",
+  "synset": "appliance.n.02",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "hair drier",
+     "refrigerator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "hot dog",
+   "microwave",
+   "oven",
+   "toaster"
+  ],
+  "removed": [
+   "hair drier",
+   "refrigerator"
+  ],
+  "added": [
+   "hot dog"
+  ],
+  "standard": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ]
+ },
+ "article": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ],
+  "synset": "article.n.02"
+ },
+ "baked goods": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cake",
+     "donut"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cake",
+   "donut"
+  ],
+  "synset": "baked_goods.n.01"
+ },
+ "baseball equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove"
+  ],
+  "synset": "baseball_equipment.n.01"
+ },
+ "board": {
+  "family": "WNedit",
+  "synset": "board.n.03",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skateboard",
+     "snowboard",
+     "surfboard"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "surfboard",
+     "skateboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "traffic light",
+     "sink"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "snowboard",
+   "traffic light"
+  ],
+  "removed": [
+   "surfboard",
+   "skateboard"
+  ],
+  "added": [
+   "traffic light",
+   "sink"
+  ],
+  "standard": [
+   "skateboard",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "bovid": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "sheep"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cow",
+   "sheep"
+  ],
+  "synset": "bovid.n.01"
+ },
+ "carnivore": {
+  "family": "WNedit",
+  "synset": "carnivore.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "dog"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "bear",
+     "cat"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "fork"
+    ]
+   }
+  ],
+  "members": [
+   "dog",
+   "fork"
+  ],
+  "removed": [
+   "bear",
+   "cat"
+  ],
+  "added": [
+   "fork"
+  ],
+  "standard": [
+   "bear",
+   "cat",
+   "dog"
+  ]
+ },
+ "chordate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "chordate.n.01"
+ },
+ "commodity": {
+  "family": "WNedit",
+  "synset": "commodity.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "tie",
+     "toaster"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toaster",
+     "refrigerator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "bottle"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "hair drier",
+   "microwave",
+   "oven",
+   "tie"
+  ],
+  "removed": [
+   "toaster",
+   "refrigerator"
+  ],
+  "added": [
+   "bottle"
+  ],
+  "standard": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie",
+   "toaster"
+  ]
+ },
+ "consumer goods": {
+  "family": "WNedit",
+  "synset": "consumer_goods.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "tie",
+     "toaster"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toaster",
+     "hair drier"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "hot dog",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie"
+  ],
+  "removed": [
+   "toaster",
+   "hair drier"
+  ],
+  "added": [
+   "hot dog"
+  ],
+  "standard": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie",
+   "toaster"
+  ]
+ },
+ "container": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "bicycle",
+     "bottle",
+     "bowl",
+     "car",
+     "cup",
+     "handbag",
+     "motorcycle",
+     "potted plant",
+     "skateboard",
+     "spoon",
+     "suitcase",
+     "truck",
+     "vase",
+     "wine glass"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "backpack",
+   "bicycle",
+   "bottle",
+   "bowl",
+   "car",
+   "cup",
+   "handbag",
+   "motorcycle",
+   "potted plant",
+   "skateboard",
+   "spoon",
+   "suitcase",
+   "truck",
+   "vase",
+   "wine glass"
+  ],
+  "synset": "container.n.01"
+ },
+ "conveyance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "train",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "train",
+   "truck"
+  ],
+  "synset": "conveyance.n.03"
+ },
+ "covering": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tie",
+     "umbrella"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "tie",
+   "umbrella"
+  ],
+  "synset": "covering.n.02"
+ },
+ "craft": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "boat"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "airplane",
+   "boat"
+  ],
+  "synset": "craft.n.02"
+ },
+ "crockery": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup"
+  ],
+  "synset": "crockery.n.01"
+ },
+ "cutlery": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "spoon"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "fork",
+   "spoon"
+  ],
+  "synset": "cutlery.n.02"
+ },
+ "cutter": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "cutter.n.06"
+ },
+ "cutting implement": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "cutting_implement.n.01"
+ },
+ "device": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "frisbee",
+     "hair drier",
+     "keyboard",
+     "laptop",
+     "mouse",
+     "parking meter",
+     "remote",
+     "skis"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "frisbee",
+   "hair drier",
+   "keyboard",
+   "laptop",
+   "mouse",
+   "parking meter",
+   "remote",
+   "skis"
+  ],
+  "synset": "device.n.01"
+ },
+ "dish": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ],
+  "synset": "dish.n.02"
+ },
+ "durables": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "synset": "durables.n.01"
+ },
+ "edge tool": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "edge_tool.n.01"
+ },
+ "edible fruit": {
+  "family": "WNedit",
+  "synset": "edible_fruit.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "apple",
+     "orange"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "cow"
+    ]
+   }
+  ],
+  "members": [
+   "banana",
+   "cow"
+  ],
+  "removed": [
+   "apple",
+   "orange"
+  ],
+  "added": [
+   "cow"
+  ],
+  "standard": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "electronic equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "tv"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "tv"
+  ],
+  "synset": "electronic_equipment.n.01"
+ },
+ "equine": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "horse",
+   "zebra"
+  ],
+  "synset": "equine.n.01"
+ },
+ "equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "cell phone",
+     "keyboard",
+     "tv"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "cell phone",
+   "keyboard",
+   "tv"
+  ],
+  "synset": "equipment.n.01"
+ },
+ "even-toed ungulate": {
+  "family": "WNedit",
+  "synset": "even-toed_ungulate.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "sheep"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "banana",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "banana",
+   "giraffe",
+   "scissors"
+  ],
+  "removed": [
+   "cow",
+   "sheep"
+  ],
+  "added": [
+   "banana",
+   "scissors"
+  ],
+  "standard": [
+   "cow",
+   "giraffe",
+   "sheep"
+  ]
+ },
+ "fixture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "synset": "fixture.n.01"
+ },
+ "food": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ],
+  "synset": "food.n.01"
+ },
+ "fruit": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "synset": "fruit.n.01"
+ },
+ "furnishing": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "bench",
+     "chair",
+     "couch",
+     "dining table"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "synset": "furnishing.n.02"
+ },
+ "furniture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "bench",
+     "chair",
+     "couch",
+     "dining table"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "synset": "furniture.n.01"
+ },
+ "home appliance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "synset": "home_appliance.n.01"
+ },
+ "implement": {
+  "family": "WNedit",
+  "synset": "implement.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "knife",
+     "scissors",
+     "tennis racket",
+     "toothbrush"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toothbrush",
+     "tennis racket"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "skateboard",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "knife",
+   "scissors",
+   "skateboard",
+   "spoon"
+  ],
+  "removed": [
+   "toothbrush",
+   "tennis racket"
+  ],
+  "added": [
+   "skateboard",
+   "spoon"
+  ],
+  "standard": [
+   "baseball bat",
+   "knife",
+   "scissors",
+   "tennis racket",
+   "toothbrush"
+  ]
+ },
+ "instrument": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ],
+  "synset": "instrument.n.01"
+ },
+ "kitchen appliance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "toaster"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "toaster"
+  ],
+  "synset": "kitchen_appliance.n.01"
+ },
+ "living thing": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "broccoli",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "person",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "person",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "living_thing.n.01"
+ },
+ "mammal": {
+  "family": "WNedit",
+  "synset": "mammal.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "wine glass"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "wine glass",
+   "zebra"
+  ],
+  "removed": [
+   "cow",
+   "sheep"
+  ],
+  "added": [
+   "wine glass"
+  ],
+  "standard": [
+   "bear",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "measuring instrument": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ],
+  "synset": "measuring_instrument.n.01"
+ },
+ "motor vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "car",
+     "motorcycle",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "synset": "motor_vehicle.n.01"
+ },
+ "natural object": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ],
+  "synset": "natural_object.n.01"
+ },
+ "nutriment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ],
+  "synset": "nutriment.n.01"
+ },
+ "odd-toed ungulate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "horse",
+   "zebra"
+  ],
+  "synset": "odd-toed_ungulate.n.01"
+ },
+ "organism": {
+  "family": "WNedit",
+  "synset": "organism.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "broccoli",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "person",
+     "sheep",
+     "zebra"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "person",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "tie"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "tie",
+   "zebra"
+  ],
+  "removed": [
+   "person",
+   "sheep"
+  ],
+  "added": [
+   "tie"
+  ],
+  "standard": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "person",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "placental": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "placental.n.01"
+ },
+ "plant organ": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ],
+  "synset": "plant_organ.n.01"
+ },
+ "plant part": {
+  "family": "WNedit",
+  "synset": "plant_part.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "banana",
+     "apple"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "teddy bear",
+     "chair"
+    ]
+   }
+  ],
+  "members": [
+   "carrot",
+   "chair",
+   "orange",
+   "teddy bear"
+  ],
+  "removed": [
+   "banana",
+   "apple"
+  ],
+  "added": [
+   "teddy bear",
+   "chair"
+  ],
+  "standard": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ]
+ },
+ "plaything": {
+  "family": "WNedit",
+  "synset": "plaything.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frisbee",
+     "kite",
+     "sports ball",
+     "teddy bear"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "teddy bear",
+     "frisbee"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "apple",
+     "car"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "car",
+   "kite",
+   "sports ball"
+  ],
+  "removed": [
+   "teddy bear",
+   "frisbee"
+  ],
+  "added": [
+   "apple",
+   "car"
+  ],
+  "standard": [
+   "frisbee",
+   "kite",
+   "sports ball",
+   "teddy bear"
+  ]
+ },
+ "plumbing fixture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "synset": "plumbing_fixture.n.01"
+ },
+ "produce": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "synset": "produce.n.01"
+ },
+ "public transport": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bus",
+     "train"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bus",
+   "train"
+  ],
+  "synset": "public_transport.n.01"
+ },
+ "reproductive structure": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "synset": "reproductive_structure.n.01"
+ },
+ "ruminant": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "sheep"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cow",
+   "giraffe",
+   "sheep"
+  ],
+  "synset": "ruminant.n.01"
+ },
+ "seat": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bench",
+     "chair",
+     "couch"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "synset": "seat.n.03"
+ },
+ "self-propelled vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "car",
+     "motorcycle",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "synset": "self-propelled_vehicle.n.01"
+ },
+ "sheet": {
+  "family": "WNedit",
+  "synset": "sheet.n.06",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frisbee",
+     "skateboard",
+     "snowboard",
+     "surfboard"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "snowboard",
+     "skateboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "motorcycle",
+     "stop sign"
+    ]
+   }
+  ],
+  "members": [
+   "frisbee",
+   "motorcycle",
+   "stop sign",
+   "surfboard"
+  ],
+  "removed": [
+   "snowboard",
+   "skateboard"
+  ],
+  "added": [
+   "motorcycle",
+   "stop sign"
+  ],
+  "standard": [
+   "frisbee",
+   "skateboard",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "sports equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove"
+  ],
+  "synset": "sports_equipment.n.01"
+ },
+ "tableware": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ],
+  "synset": "tableware.n.01"
+ },
+ "timepiece": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ],
+  "synset": "timepiece.n.01"
+ },
+ "tool": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ],
+  "synset": "tool.n.01"
+ },
+ "ungulate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "cow",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "ungulate.n.01"
+ },
+ "vehicle": {
+  "family": "WNedit",
+  "synset": "vehicle.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "truck"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "motorcycle",
+     "truck"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hair drier"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "car",
+   "hair drier",
+   "skateboard"
+  ],
+  "removed": [
+   "motorcycle",
+   "truck"
+  ],
+  "added": [
+   "hair drier"
+  ],
+  "standard": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "truck"
+  ]
+ },
+ "vertebrate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ],
+  "synset": "vertebrate.n.01"
+ },
+ "vessel": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "vase"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bottle",
+   "vase"
+  ],
+  "synset": "vessel.n.03"
+ },
+ "ware": {
+  "family": "WNedit",
+  "synset": "ware.n.01",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "fork",
+     "cup"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "boat"
+    ]
+   }
+  ],
+  "members": [
+   "boat",
+   "bowl",
+   "spoon"
+  ],
+  "removed": [
+   "fork",
+   "cup"
+  ],
+  "added": [
+   "boat"
+  ],
+  "standard": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ]
+ },
+ "wheeled vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bicycle",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "truck"
+    ],
+    "note": "WordNet members"
+   }
+  ],
+  "members": [
+   "bicycle",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "truck"
+  ],
+  "synset": "wheeled_vehicle.n.01"
+ }
+}

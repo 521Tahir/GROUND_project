@@ -1,0 +1,130 @@
+I read the entire current 26-page version, including the methodology, architecture figure, experimental protocols, all ten results tables, discussion, limitations, and references.
+My assessment: the central idea has publication potential, but this version is not ready for a top-tier conference. If I were reviewing it now, I would recommend rejection pending substantial revision. The main reasons are inconsistent experimental results, gaps between the mathematical formulation and the claimed logical guarantees, and insufficient evidence that ontology structure causes the improvement.
+The strongest potential contribution is using explicit ontology constraints to determine interventions inside a frozen MLLM. The revision should make that contribution technically precise and experimentally convincing.
+1. Resolve the experimental inconsistencies before adding more results.
+These are submission blockers because reviewers cannot reliably interpret the existing evidence.
+Location	Problem in the current paper	Required correction
+Tables 1 and 5	Full-model CHAIRs is 24.4 ± 2.8 in Table 1 but 36.4 ± 2.8 in Table 5.	Recompute from saved predictions. If the protocols differ, identify the datasets, prompts, decoding settings, and sample counts explicitly.
+Tables 2 and 5	Full-model GQA is 61.4 ± 0.8 versus 62.4 ± 0.8.	Establish one canonical configuration and explain any distinct ablation protocol.
+Table 3 versus Table 4 and surrounding text	Backbone OCRheld is 99.3 ± 0.3 versus 99.0 ± 0.3.	Reconcile the evaluation records and regenerate the affected tables and prose.
+Table 9	Displayed GQA scores give 60.06 − 59.22 = 0.84, whereas the reported difference is 0.86. MMMU gives 52.99 − 52.66 = 0.33, whereas the reported difference is 0.30.	Explain a different aggregation procedure if one was used; otherwise correct the calculations.
+Table 9 versus main tables	POPE scores in the significance analysis do not match the main POPE results.	Specify whether this is accuracy, F1, a particular partition, pooled predictions, or a separate run.
+Table 5	Removing every major module improves CHAIRs relative to the ablation full model.	Investigate this result. If verified, report the trade-off rather than claiming uniformly beneficial components.
+Sections IV-A and Table 1	The post-hoc verifier is described as leaving generation unchanged, but its CHAIR results improve.	State whether it filters, revises, rejects, or merely audits outputs, and how rejected outputs affect scoring.
+Stage-I gate and Table 6	Stage II supposedly requires fidelity ≥ 0.95, but several geometry ablations proceed with substantially lower fidelity.	Explain the ablation exception and ensure comparable optimization budgets and fidelity definitions.
+
+
+Do not repair these discrepancies by changing numbers to make them agree. Trace every value to its checkpoint, prediction file, evaluator, seed, and dataset manifest.
+The draft’s admissions that results “require recomputation” are transparent, but they do not resolve the underlying problems.
+2. The logical certification claim needs a narrower and more rigorous formulation.
+The paper correctly distinguishes ontology consistency from factual correctness. However, the certificate still has a substantial limitation that is not fully addressed.
+Suppose:
+\[
+\mathrm{Dog}\sqcap\mathrm{Vehicle}\sqsubseteq\bot.
+\]
+For the same entity \(e\), the model generates both \(\mathrm{Dog}(e)\) and \(\mathrm{Vehicle}(e)\). The first assertion’s hidden-state projection can lie inside the Dog box and outside Vehicle; the second assertion’s separate projection can lie inside Vehicle and outside Dog. Both assertions can individually pass Equation (52), while their conjunction is logically inconsistent.
+Therefore, “every assertion passes the local certificate” does not establish generation-level consistency.
+Required changes:
+- State precisely what an individual certificate proves: a local geometric condition for a particular projected assertion.
+- For generation-level certification, check the accumulated assertions for each entity against the symbolic T-Box, or introduce a justified shared entity representation.
+- Explain whether role restrictions are included in certification; Equation (52) currently checks unary membership, ancestors, and disjointness.
+- Provide a proof with explicit assumptions, including entity identity and the relationship between projected states and symbolic assertions.
+- Report certification coverage and separately report factual accuracy among certified assertions.
+A visually absent object can also satisfy these geometric checks. Thus, geometric certification must remain separate from certification of visual support.
+3. Several methodology equations need correction or missing implementation assumptions.
+The existence score mixes evidence from different entities. Equation (47) combines image-level maximum evidence with the minimum conflict across all entities:
+\[
+s_{\exists}(C)=\hat e(C)-\lambda_c\min_k\mathrm{conflict}(C,e_k).
+\]
+The entity supporting \(C\) can have a strong conflict, while an unrelated entity supplies a zero conflict penalty. This defeats the intended entity-local reasoning.
+A more coherent formulation to investigate is:
+\[
+s_{\exists}(C)=
+\max_k\left[q(C\mid e_k)-\lambda_c\mathrm{conflict}(C,e_k)\right].
+\]
+If the top-eight-cell fallback is retained, define how it forms a compatible evidence candidate instead of silently combining it with an unrelated entity.
+Role axioms are absent from the explicit POES energy. Section III-F defines \(e_\alpha\) for subsumption and disjointness, but not for \(C\sqsubseteq\exists r.D\). The image ABox also contains concept assertions without explicit role assertions.
+Consequently, the current equations do not establish the claimed direct role-driven steering or instance-level relational reasoning. Either implement and evaluate those paths or narrow the claims to the relations actually used.
+The role translation has a restrictive expressivity assumption. Consider:
+\[
+C\sqsubseteq\exists r.D,\qquad
+C\sqsubseteq\exists r.E,\qquad
+D\sqcap E\sqsubseteq\bot.
+\]
+This ontology can be satisfied using two different \(r\)-successors. A single translation of a nonempty \(C\) box into both disjoint target boxes cannot realize it.
+This does not automatically invalidate the entire method, but it requires a precise statement of the represented fragment and relational interpretation. Box²EL and TransBox explicitly address relational expressivity; their guarantees cannot be transferred to GROUND’s simpler translation formulation without a separate argument. arxiv.org
+The pullback gradient requires a routing assumption. The energy depends on \(r_t\), which itself depends on \(h_t\). If routing weights are differentiated, the gradient includes terms involving \(\nabla_{h_t}r_t\), beyond the displayed projection pullback.
+State whether routing weights and active-axiom selection are held fixed during steering. Also explain whether Stage-II training differentiates through the steering gradient or uses an approximation.
+The satisfiability test is not a general EL⊥ decision procedure. Equation (14) checks ancestor disjointness. In a logic containing existential restrictions, unsatisfiability can also propagate through an unsatisfiable role filler. Either justify a restricted, prevalidated coherent ontology or use an appropriate symbolic reasoner.
+Ontology compatibility is not equivalent to symbolic entailment. Weighted concept scores, maximum aggregation, and logistic fusion form an evidence-based decision mechanism. The paper needs to specify which operations are actual symbolic entailment, which are fuzzy evidence aggregation, and how unknown information differs from false information.
+4. Establish that the improvement comes from ontology semantics.
+The existing comparisons do not yet isolate the central contribution.
+GROUND receives additional supervised training. Several competing methods operate without that training. Keeping the backbone frozen does not eliminate this difference.
+The +LoRA row is also insufficient: adding LoRA to GROUND and observing deterioration does not demonstrate that generic adaptation cannot explain the improvement.
+Add matched controls using the same backbone, training examples, evaluation instances, and tuning budget:
+Control	Question it answers
+Same-data LoRA-only or adapter-only model	Does additional supervised adaptation explain the gain?
+Generic learned hidden-state correction with comparable parameters	Does formal ontology energy improve over a flexible correction module?
+Visual-lens evidence plus yes/no fusion, without T-Box reasoning	Does POPE improve primarily because of an extra calibrated object-presence classifier?
+ABox evidence and visual penalties, without ontology constraints	How much comes from visual grounding alone?
+Direct symbolic constraints or reranking using the same ontology	Is learned geometry necessary?
+Same-ontology RAG and post-hoc correction	Does intervening inside generation outperform alternative uses of the same knowledge?
+Full model with POES inference scale set to zero	Is gradient steering actually necessary in the deployed configuration?
+
+
+The visual-lens-only control is especially important. Otherwise, strong POPE results could largely reflect the calibrated existence-answer pathway rather than POES.
+5. The held-out ontology experiment currently does not demonstrate meaningful generalization.
+OCRheld is approximately 99% for almost every model, including the ungrounded backbones. The manuscript itself identifies the likely problem: most outputs may never activate the held-out constraints.
+Replace the headline evaluation with cases where a relevant axiom is deliberately exercised. Report:
+- The number of eligible examples and activated axioms.
+- Results separately for subsumption, disjointness, and roles.
+- Correct valid assertions as well as rejected invalid assertions.
+- Assertion coverage and output informativeness.
+- Consistency conditional on the relevant concepts and entities being present.
+Also make the holdout boundary explicit. If Theld is consulted during inference through closure, disjointness queries, ABox propagation, or attention compatibility, the experiment does not measure behavior without access to those axioms.
+Protecting ancestor chains and holding out structural groups does not by itself prove non-entailment. Verify whether each held-out axiom follows from Ttrain using a reasoner.
+6. Evaluate the router and image ABox directly.
+They are foundational components, but the current paper evaluates them mainly through downstream scores.
+The visual-token lens comes from the same MLLM whose hallucinations are being corrected. Its errors can therefore reinforce the original mistakes and propagate through ancestor lifting.
+On an independently annotated subset, report:
+- Router concept precision, recall, top-k accuracy, and abstention behavior.
+- Visual concept calibration and detection precision/recall.
+- Entity splitting, merging, and mention-to-image-entity alignment errors.
+- Performance on synonyms, ambiguous names, multi-token concepts, and negation.
+Add oracle-router and oracle-ABox experiments. These show whether failures arise from grounding or from the ontology intervention itself.
+The manuscript also needs an operational definition of how a generated mention becomes associated with \(e_t\). Resetting a mention boundary does not fully specify entity linking or coreference.
+7. Compare against the closest current approaches.
+ASD, SHARP, and VLI are discussed in related work but absent from the main comparisons. These are directly relevant: ASD intervenes in intermediate activations, SHARP performs representation-level hallucination steering, and VLI performs adaptive internal steering. At least two suitable implementations should be compared under a shared backbone and protocol. ACL Anthology
+For MuSLR, add its task-specific LogiCAM baseline if compatible with your setting. The official benchmark includes distinct truth-evaluation and multiple-choice tasks, so the selected task and answer protocol must be explicit. Because Stage II also uses MuSLR, document the exact training/evaluation partition and whether that partition is author-created. GitHub
+The strongest novelty claim should be:
+Explicit ontology constraints provide a useful, selective control signal for internal multimodal generation.
+
+The chain-rule pullback, attention-logit bias, and probability reweighting are not individually sufficient novelty claims. Their value must be established through the semantic controls above.
+8. These are the experiments I would prioritize.
+Priority	Experiment	Minimum useful design and reporting
+Essential	Canonical result reproduction	Regenerate main results, ablations, and statistics from identified checkpoints and saved predictions.
+Essential	Matched training and evidence-only controls	Compare full GROUND against same-data adaptation, generic correction, and visual-lens/ABox-only variants.
+Essential	Targeted axiom intervention	Edit a relevant axiom while holding image, prompt, and model fixed; measure directional changes on dependent claims and stability on unrelated claims.
+Essential	Activated held-out constraints	Evaluate examples that exercise held-out relations; report coverage, correct decisions, and violations by axiom type.
+Essential if certification remains a contribution	Certification evaluation	Report local certificate coverage, accumulated entity-level consistency, and factual accuracy independently. Include the contradictory-assertion case described above.
+Essential	Grounding audit and oracle analysis	Measure router/ABox errors and compare predicted versus oracle grounding.
+Essential	Reliable component ablations	Repeat the core comparisons under one protocol; include POES zero-scale and distinguish retraining ablations from inference-time disabling.
+Strongly recommended	Second backbone family	Integrate the full method into an architecturally different MLLM, rather than only comparing against its unmodified scores.
+Strongly recommended	Accuracy–hallucination–informativeness trade-off	Report precision, recall, answer length, object mentions, correct content, and abstention alongside hallucination metrics.
+Essential for the practical claim	Measured efficiency	Report prefill latency, decoding throughput, peak memory, trainable parameters, training cost, and overhead of each module.
+
+
+The axiom-intervention experiment is potentially your most persuasive new result. Measure whether the edit changes the intended predictions in the expected direction, not merely whether any output changes. If geometry or compatibility signatures need recompilation after an edit, document that process.
+For efficiency, the local-energy complexity expression omits substantial costs from dense routing, hidden-state projection, visual concept scoring, and gradient computation. Analytical complexity should be accompanied by measured overhead.
+9. Strengthen the statistical and benchmark protocols.
+The present significance analysis is not reproducible enough.
+Specify what each seed changes: module initialization, training order, decoding randomness, evaluation subset, or several of these. Frozen deterministic baselines evaluated with greedy decoding on fixed examples should not acquire seed variability without another source of randomness.
+Use paired resampling at the appropriate unit. For multiple questions about the same image, account for image clustering. Explain how training-seed uncertainty is combined with example-level uncertainty.
+Report the bootstrap count, test construction, full Holm correction family, and effect-size definition. Test the closest strong baselines as well as the unmodified backbone.
+For claims that general reasoning is preserved, either report an appropriately justified non-inferiority analysis or use the narrower statement that the evaluated tasks show no clear degradation. Small positive means alone do not establish preservation.
+The evaluation appendix should specify benchmark versions, instance counts, prompts, image resolution, decoding settings, answer extraction, and evaluator versions. Identify the AMBER task/category behind the reported F1; its official evaluation distinguishes generative and discriminative settings. GitHub
+Provide image-level overlap checks across the instruction mixture and evaluation benchmarks, including shared source images. A question-level split is insufficient when different questions reuse an image.
+10. Audit the ontology itself.
+Rare co-occurrence is evidence for a candidate exclusion, not proof of logical disjointness. Likewise, a typical ConceptNet relation does not automatically justify an existential restriction applying to every instance of a concept.
+Report axiom counts by type, construction rules, thresholds, provenance, and a stratified human audit. Distinguish strict logical constraints from uncertain or typical associations. Evaluate incorrect constraints against a fixed clean reference, rather than measuring fidelity only against the corrupted ontology.
+This matters because an incorrect axiom can actively steer a correct model toward an incorrect answer.

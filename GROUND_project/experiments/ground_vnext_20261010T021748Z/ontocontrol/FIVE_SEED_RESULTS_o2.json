@@ -1,0 +1,1003 @@
+[
+ {
+  "ontology": "user",
+  "method": "B0 no definitions",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 61.8,
+  "acc_sd": 0.0,
+  "acc_values": [
+   61.8,
+   61.8,
+   61.8,
+   61.8,
+   61.8
+  ],
+  "f1": 24.7,
+  "f1_sd": 0.0,
+  "f1_values": [
+   24.7,
+   24.7,
+   24.7,
+   24.7,
+   24.7
+  ],
+  "acc_F1": 67.2,
+  "acc_F1_sd": 0.0,
+  "acc_F1_values": [
+   67.2,
+   67.2,
+   67.2,
+   67.2,
+   67.2
+  ],
+  "acc_F2": 45.2,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   45.2,
+   45.2,
+   45.2,
+   45.2,
+   45.2
+  ],
+  "acc_F3": 49.5,
+  "acc_F3_sd": 0.0,
+  "acc_F3_values": [
+   49.5,
+   49.5,
+   49.5,
+   49.5,
+   49.5
+  ],
+  "acc_F4": 72.6,
+  "acc_F4_sd": 0.0,
+  "acc_F4_values": [
+   72.6,
+   72.6,
+   72.6,
+   72.6,
+   72.6
+  ],
+  "acc_conflict": 13.8,
+  "acc_conflict_sd": 0.0,
+  "acc_conflict_values": [
+   13.8,
+   13.8,
+   13.8,
+   13.8,
+   13.8
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 83.0,
+  "acc_sd": 0.0,
+  "acc_values": [
+   83.0,
+   83.0,
+   83.0,
+   83.0,
+   83.0
+  ],
+  "f1": 80.0,
+  "f1_sd": 0.0,
+  "f1_values": [
+   80.0,
+   80.0,
+   80.0,
+   80.0,
+   80.0
+  ],
+  "acc_F1": 90.5,
+  "acc_F1_sd": 0.0,
+  "acc_F1_values": [
+   90.5,
+   90.5,
+   90.5,
+   90.5,
+   90.5
+  ],
+  "acc_F2": 83.8,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   83.8,
+   83.8,
+   83.8,
+   83.8,
+   83.8
+  ],
+  "acc_F3": 81.4,
+  "acc_F3_sd": 0.0,
+  "acc_F3_values": [
+   81.4,
+   81.4,
+   81.4,
+   81.4,
+   81.4
+  ],
+  "acc_F4": 73.2,
+  "acc_F4_sd": 0.0,
+  "acc_F4_values": [
+   73.2,
+   73.2,
+   73.2,
+   73.2,
+   73.2
+  ],
+  "acc_conflict": 32.3,
+  "acc_conflict_sd": 0.0,
+  "acc_conflict_values": [
+   32.3,
+   32.3,
+   32.3,
+   32.3,
+   32.3
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "B1 compiled member list in context (ablation)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 85.5,
+  "acc_sd": 0.0,
+  "acc_values": [
+   85.5,
+   85.5,
+   85.5,
+   85.5,
+   85.5
+  ],
+  "f1": 82.5,
+  "f1_sd": 0.0,
+  "f1_values": [
+   82.5,
+   82.5,
+   82.5,
+   82.5,
+   82.5
+  ],
+  "acc_F1": 92.0,
+  "acc_F1_sd": 0.0,
+  "acc_F1_values": [
+   92.0,
+   92.0,
+   92.0,
+   92.0,
+   92.0
+  ],
+  "acc_F2": 89.6,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   89.6,
+   89.6,
+   89.6,
+   89.6,
+   89.6
+  ],
+  "acc_F3": 88.7,
+  "acc_F3_sd": 0.0,
+  "acc_F3_values": [
+   88.7,
+   88.7,
+   88.7,
+   88.7,
+   88.7
+  ],
+  "acc_F4": 72.4,
+  "acc_F4_sd": 0.0,
+  "acc_F4_values": [
+   72.4,
+   72.4,
+   72.4,
+   72.4,
+   72.4
+  ],
+  "acc_conflict": 19.4,
+  "acc_conflict_sd": 0.0,
+  "acc_conflict_values": [
+   19.4,
+   19.4,
+   19.4,
+   19.4,
+   19.4
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "B2 LLM-compiled members + same grounded evidence (VisProg-style)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 84.9,
+  "acc_sd": 0.0,
+  "acc_values": [
+   84.9,
+   84.9,
+   84.8,
+   84.9,
+   84.9
+  ],
+  "f1": 81.8,
+  "f1_sd": 0.0,
+  "f1_values": [
+   81.8,
+   81.8,
+   81.8,
+   81.8,
+   81.8
+  ],
+  "acc_F1": 88.1,
+  "acc_F1_sd": 0.1,
+  "acc_F1_values": [
+   88.1,
+   88.1,
+   88.0,
+   88.0,
+   88.1
+  ],
+  "acc_F2": 89.4,
+  "acc_F2_sd": 0.1,
+  "acc_F2_values": [
+   89.5,
+   89.5,
+   89.3,
+   89.5,
+   89.3
+  ],
+  "acc_F3": 85.8,
+  "acc_F3_sd": 0.0,
+  "acc_F3_values": [
+   85.8,
+   85.8,
+   85.8,
+   85.8,
+   85.8
+  ],
+  "acc_F4": 76.8,
+  "acc_F4_sd": 0.0,
+  "acc_F4_values": [
+   76.8,
+   76.8,
+   76.8,
+   76.8,
+   76.8
+  ],
+  "acc_conflict": 28.7,
+  "acc_conflict_sd": 0.2,
+  "acc_conflict_values": [
+   28.6,
+   29.0,
+   28.6,
+   28.6,
+   28.6
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "GROUND-ONTO (verify)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 92.7,
+  "acc_sd": 0.0,
+  "acc_values": [
+   92.7,
+   92.6,
+   92.7,
+   92.7,
+   92.7
+  ],
+  "f1": 91.2,
+  "f1_sd": 0.1,
+  "f1_values": [
+   91.2,
+   91.2,
+   91.2,
+   91.2,
+   91.4
+  ],
+  "acc_F1": 95.1,
+  "acc_F1_sd": 0.1,
+  "acc_F1_values": [
+   95.1,
+   95.0,
+   95.1,
+   95.1,
+   95.0
+  ],
+  "acc_F2": 92.0,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   92.0,
+   91.9,
+   92.0,
+   92.0,
+   92.0
+  ],
+  "acc_F3": 90.3,
+  "acc_F3_sd": 0.1,
+  "acc_F3_values": [
+   90.2,
+   90.5,
+   90.2,
+   90.2,
+   90.2
+  ],
+  "acc_F4": 91.0,
+  "acc_F4_sd": 0.2,
+  "acc_F4_values": [
+   90.9,
+   90.9,
+   90.9,
+   90.9,
+   91.3
+  ],
+  "acc_conflict": 78.6,
+  "acc_conflict_sd": 0.6,
+  "acc_conflict_values": [
+   78.3,
+   78.3,
+   78.3,
+   78.3,
+   79.7
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "GROUND-ONTO (verify) SHUFFLED ontology",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 60.8,
+  "acc_sd": 0.1,
+  "acc_values": [
+   60.8,
+   60.8,
+   60.9,
+   60.7,
+   60.8
+  ],
+  "f1": 43.6,
+  "f1_sd": 0.1,
+  "f1_values": [
+   43.7,
+   43.7,
+   43.6,
+   43.5,
+   43.7
+  ],
+  "acc_F1": 65.3,
+  "acc_F1_sd": 0.1,
+  "acc_F1_values": [
+   65.2,
+   65.2,
+   65.3,
+   65.3,
+   65.3
+  ],
+  "acc_F2": 60.4,
+  "acc_F2_sd": 0.2,
+  "acc_F2_values": [
+   60.2,
+   60.2,
+   60.7,
+   60.4,
+   60.4
+  ],
+  "acc_F3": 58.6,
+  "acc_F3_sd": 0.1,
+  "acc_F3_values": [
+   58.5,
+   58.5,
+   58.8,
+   58.5,
+   58.5
+  ],
+  "acc_F4": 56.3,
+  "acc_F4_sd": 0.2,
+  "acc_F4_values": [
+   56.5,
+   56.4,
+   56.2,
+   55.9,
+   56.3
+  ],
+  "acc_conflict": 50.5,
+  "acc_conflict_sd": 0.3,
+  "acc_conflict_values": [
+   50.7,
+   50.7,
+   50.2,
+   50.2,
+   50.7
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "GROUND-ONTO (lens)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 80.3,
+  "acc_sd": 0.0,
+  "acc_values": [
+   80.3,
+   80.3,
+   80.3,
+   80.3,
+   80.3
+  ],
+  "f1": 79.3,
+  "f1_sd": 0.0,
+  "f1_values": [
+   79.3,
+   79.3,
+   79.3,
+   79.3,
+   79.3
+  ],
+  "acc_F1": 85.5,
+  "acc_F1_sd": 0.0,
+  "acc_F1_values": [
+   85.5,
+   85.5,
+   85.5,
+   85.5,
+   85.5
+  ],
+  "acc_F2": 76.3,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   76.3,
+   76.3,
+   76.3,
+   76.3,
+   76.3
+  ],
+  "acc_F3": 69.8,
+  "acc_F3_sd": 0.0,
+  "acc_F3_values": [
+   69.8,
+   69.8,
+   69.8,
+   69.8,
+   69.8
+  ],
+  "acc_F4": 81.0,
+  "acc_F4_sd": 0.0,
+  "acc_F4_values": [
+   81.0,
+   81.0,
+   81.0,
+   81.0,
+   81.0
+  ],
+  "acc_conflict": 77.0,
+  "acc_conflict_sd": 0.0,
+  "acc_conflict_values": [
+   77.0,
+   77.0,
+   77.0,
+   77.0,
+   77.0
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "GROUND-ONTO (lens) SHUFFLED ontology",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 57.8,
+  "acc_sd": 0.0,
+  "acc_values": [
+   57.8,
+   57.8,
+   57.8,
+   57.8,
+   57.8
+  ],
+  "f1": 1.8,
+  "f1_sd": 0.0,
+  "f1_values": [
+   1.8,
+   1.8,
+   1.8,
+   1.8,
+   1.8
+  ],
+  "acc_F1": 67.9,
+  "acc_F1_sd": 0.0,
+  "acc_F1_values": [
+   67.9,
+   67.9,
+   67.9,
+   67.9,
+   67.9
+  ],
+  "acc_F2": 45.3,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   45.3,
+   45.3,
+   45.3,
+   45.3,
+   45.3
+  ],
+  "acc_F3": 49.5,
+  "acc_F3_sd": 0.0,
+  "acc_F3_values": [
+   49.5,
+   49.5,
+   49.5,
+   49.5,
+   49.5
+  ],
+  "acc_F4": 57.5,
+  "acc_F4_sd": 0.0,
+  "acc_F4_values": [
+   57.5,
+   57.5,
+   57.5,
+   57.5,
+   57.5
+  ],
+  "acc_conflict": 30.4,
+  "acc_conflict_sd": 0.0,
+  "acc_conflict_values": [
+   30.4,
+   30.4,
+   30.4,
+   30.4,
+   30.4
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "GROUND-ONTO (fused)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 92.6,
+  "acc_sd": 0.2,
+  "acc_values": [
+   92.6,
+   92.4,
+   92.4,
+   92.6,
+   92.8
+  ],
+  "f1": 91.1,
+  "f1_sd": 0.1,
+  "f1_values": [
+   91.2,
+   91.0,
+   91.0,
+   91.2,
+   91.3
+  ],
+  "acc_F1": 95.1,
+  "acc_F1_sd": 0.2,
+  "acc_F1_values": [
+   95.0,
+   95.0,
+   95.0,
+   95.0,
+   95.5
+  ],
+  "acc_F2": 91.6,
+  "acc_F2_sd": 0.0,
+  "acc_F2_values": [
+   91.6,
+   91.6,
+   91.6,
+   91.6,
+   91.7
+  ],
+  "acc_F3": 90.3,
+  "acc_F3_sd": 0.2,
+  "acc_F3_values": [
+   90.5,
+   90.2,
+   90.2,
+   90.5,
+   90.2
+  ],
+  "acc_F4": 91.0,
+  "acc_F4_sd": 0.3,
+  "acc_F4_values": [
+   91.1,
+   90.7,
+   90.7,
+   91.1,
+   91.3
+  ],
+  "acc_conflict": 79.6,
+  "acc_conflict_sd": 0.6,
+  "acc_conflict_values": [
+   80.2,
+   79.3,
+   79.3,
+   80.2,
+   78.8
+  ]
+ },
+ {
+  "ontology": "user",
+  "method": "GROUND-ONTO (fused) SHUFFLED ontology",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 59.0,
+  "acc_sd": 0.0,
+  "acc_values": [
+   59.0,
+   59.0,
+   59.0,
+   59.0,
+   58.9
+  ],
+  "f1": 53.8,
+  "f1_sd": 0.1,
+  "f1_values": [
+   53.8,
+   53.7,
+   53.8,
+   53.7,
+   53.8
+  ],
+  "acc_F1": 62.9,
+  "acc_F1_sd": 0.1,
+  "acc_F1_values": [
+   62.7,
+   63.0,
+   62.8,
+   63.0,
+   62.8
+  ],
+  "acc_F2": 63.1,
+  "acc_F2_sd": 0.2,
+  "acc_F2_values": [
+   63.2,
+   62.9,
+   63.2,
+   63.1,
+   62.9
+  ],
+  "acc_F3": 56.0,
+  "acc_F3_sd": 0.1,
+  "acc_F3_values": [
+   55.9,
+   55.9,
+   55.9,
+   56.2,
+   55.9
+  ],
+  "acc_F4": 52.0,
+  "acc_F4_sd": 0.1,
+  "acc_F4_values": [
+   52.1,
+   52.0,
+   52.1,
+   51.9,
+   52.0
+  ],
+  "acc_conflict": 54.7,
+  "acc_conflict_sd": 0.2,
+  "acc_conflict_values": [
+   54.8,
+   54.4,
+   54.8,
+   54.8,
+   54.8
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "B0 no definitions",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 91.1,
+  "acc_sd": 0.0,
+  "acc_values": [
+   91.1,
+   91.1,
+   91.1,
+   91.1,
+   91.1
+  ],
+  "f1": 84.6,
+  "f1_sd": 0.0,
+  "f1_values": [
+   84.6,
+   84.6,
+   84.6,
+   84.6,
+   84.6
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "B1 rules in context (KG/Ontology-RAG, oracle retrieval)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 94.0,
+  "acc_sd": 0.0,
+  "acc_values": [
+   94.0,
+   94.0,
+   94.0,
+   94.0,
+   94.0
+  ],
+  "f1": 89.5,
+  "f1_sd": 0.0,
+  "f1_values": [
+   89.5,
+   89.5,
+   89.5,
+   89.5,
+   89.5
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "B2 LLM-compiled members + same grounded evidence (VisProg-style)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 95.3,
+  "acc_sd": 0.1,
+  "acc_values": [
+   95.4,
+   95.3,
+   95.3,
+   95.4,
+   95.3
+  ],
+  "f1": 92.1,
+  "f1_sd": 0.1,
+  "f1_values": [
+   92.2,
+   92.1,
+   92.1,
+   92.2,
+   92.1
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "GROUND-ONTO (verify)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 95.2,
+  "acc_sd": 0.1,
+  "acc_values": [
+   95.3,
+   95.2,
+   95.1,
+   95.1,
+   95.1
+  ],
+  "f1": 92.0,
+  "f1_sd": 0.1,
+  "f1_values": [
+   92.1,
+   92.0,
+   91.9,
+   91.9,
+   91.9
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "GROUND-ONTO (verify) SHUFFLED ontology",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 70.2,
+  "acc_sd": 0.3,
+  "acc_values": [
+   69.9,
+   70.5,
+   70.1,
+   70.5,
+   70.1
+  ],
+  "f1": 1.0,
+  "f1_sd": 0.0,
+  "f1_values": [
+   1.0,
+   1.0,
+   1.0,
+   1.1,
+   1.0
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "GROUND-ONTO (lens)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 79.4,
+  "acc_sd": 0.0,
+  "acc_values": [
+   79.4,
+   79.4,
+   79.4,
+   79.4,
+   79.4
+  ],
+  "f1": 71.6,
+  "f1_sd": 0.0,
+  "f1_values": [
+   71.6,
+   71.6,
+   71.6,
+   71.6,
+   71.6
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "GROUND-ONTO (lens) SHUFFLED ontology",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 68.2,
+  "acc_sd": 0.0,
+  "acc_values": [
+   68.2,
+   68.2,
+   68.2,
+   68.2,
+   68.2
+  ],
+  "f1": 9.0,
+  "f1_sd": 0.0,
+  "f1_values": [
+   9.0,
+   9.0,
+   9.0,
+   9.0,
+   9.0
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "GROUND-ONTO (fused)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 95.3,
+  "acc_sd": 0.1,
+  "acc_values": [
+   95.4,
+   95.3,
+   95.3,
+   95.4,
+   95.3
+  ],
+  "f1": 92.1,
+  "f1_sd": 0.1,
+  "f1_values": [
+   92.2,
+   92.1,
+   92.1,
+   92.2,
+   92.1
+  ]
+ },
+ {
+  "ontology": "control",
+  "method": "GROUND-ONTO (fused) SHUFFLED ontology",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "acc": 70.1,
+  "acc_sd": 0.1,
+  "acc_values": [
+   70.0,
+   70.1,
+   70.2,
+   70.2,
+   70.2
+  ],
+  "f1": 1.0,
+  "f1_sd": 0.0,
+  "f1_values": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+]

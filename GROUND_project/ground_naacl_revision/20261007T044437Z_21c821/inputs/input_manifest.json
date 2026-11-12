@@ -1,0 +1,120 @@
+{
+ "created_utc": "2026-10-07T04:48:37Z",
+ "files": {
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_v23c/tbox_full.json": {
+   "sha256": "c5f2d1994d56f44b2181cc3bd338d3ba8a883095e5a2419cb416912c228a4963",
+   "bytes": 1262106
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_v23c/tbox_train.json": {
+   "sha256": "7659577cd7792f96c6dcec6336e6691f053c8568d5fe4088a47734b240612641",
+   "bytes": 1194454
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_v23c/tbox_held.json": {
+   "sha256": "c3edd031baf888846c19a6e04a9222b30ebc1191466d4520f6e293270f44f1a0",
+   "bytes": 606178
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_v23c/disjointness_audit_sample.json": {
+   "sha256": "7c44434051d5a6ae9227cb87b5a708ea5ce50b562a15c782f1ea1aa1ac8c3039",
+   "bytes": 16360
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_v23c/table1_stats.json": {
+   "sha256": "ae8b0fcc15e6000cf9b4444e492c30ef94b51ade62e470289e37a3e281baa463",
+   "bytes": 316
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s0/tbox_train_pruned.json": {
+   "sha256": "b63632d182cbd85c043abb3628fd0da5b3c53142972992657bc8e92c57432c72",
+   "bytes": 1185385
+  },
+  "/home/tahirahmad/GROUND_project/GROUND_Tahir (6).pdf": {
+   "sha256": "7e8005edb00ea0bc43d1df0da1879447055b51523a6cfc0c353cb21b55ca94c9",
+   "bytes": 1150115
+  },
+  "/home/tahirahmad/GROUND_project/data/coco_wordnet_map.json": {
+   "sha256": "edf33efe08fd02db0069d44374159f1ac841a61cfd74ec71e13f2f6ae959f6da",
+   "bytes": 3722
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23c_frozen_config_B.env": {
+   "sha256": "f761367f079a707a21fdcf4e9f08f0c7f33816cfbebbcb86e61557b790240940",
+   "bytes": 217
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23s_frozen_config_B.env": {
+   "sha256": "f761367f079a707a21fdcf4e9f08f0c7f33816cfbebbcb86e61557b790240940",
+   "bytes": 217
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23s_frozen_config_A.env": {
+   "sha256": "202534f4903ad0194760bbadd5a4fb54bdf25d24ce4356f16accd4a750275ee6",
+   "bytes": 232
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_frozen_config_B.env": {
+   "sha256": "31e557a10178f94779abd04e4a1e48555c15e168c4b09f63fa154272b17349f9",
+   "bytes": 217
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gxmed_frozen_config_A.env": {
+   "sha256": "88f8b676fca328fa66a9001408fab5eb777eaf933729c069433d1e2158dd7340",
+   "bytes": 202
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_frozen_config_A.env": {
+   "sha256": "579c96e693772edf35c51d411863c307d0fb30886371110f7ffef9551f0e1c41",
+   "bytes": 197
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23c_frozen_config_A.env": {
+   "sha256": "579c96e693772edf35c51d411863c307d0fb30886371110f7ffef9551f0e1c41",
+   "bytes": 197
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_sources/download.log": {
+   "sha256": "45d9dd351e9293eb60f54826b38ba05d1557f11b1adb8a2de877b5e86e422f2c",
+   "bytes": 49
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_sources/attributes.json.zip": {
+   "sha256": "7f71c80fb5396c67a3022e0748de16a3253b7fe5759e151215e0f1a3de3f38c7",
+   "bytes": 83280561
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_sources/objects.json.zip": {
+   "sha256": "efa456069aedb420b7dabf54f4608c89c78a00de550f1433066e9b6f84fb629c",
+   "bytes": 55323929
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_sources/conceptnet-assertions-5.7.0.csv.gz": {
+   "sha256": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e",
+   "bytes": 497963447
+  },
+  "/ceph_data/tahirahmad/GROUND_v2/data/ontology_sources/relationships.json.zip": {
+   "sha256": "e648867b8087e4aeb10019a959f914e2580909f1c3e50a21b25de8741679182f",
+   "bytes": 77904473
+  }
+ },
+ "checkpoint_dirs": {
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/e35_lora_only_s0": 807848715,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/e35_lora_only_s1": 807848715,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/e35_lora_only_s2": 807848715,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/e35_writeback_s0": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/e35_writeback_s1": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/e35_writeback_s2": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_d256_s0": 93715291,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_d64_s0": 24589678,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s0": 47630553,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s1": 47630901,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s2": 47630608,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s3": 47630734,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/geometry_v23_s4": 47630689,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_d256_s0": 192642458,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_d64_s0": 112505434,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_s0": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_s1": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_s2": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_s3": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_s4": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_shuffled_s0": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_shuffled_s1": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_shuffled_s2": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_shuffled_s3": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/gx23_shuffled_s4": 139217754,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/llava_gx23_s0": 155303834,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/llava_gx23_s1": 155303834,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/llava_gx23_s2": 155303834,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/llava_gx23_s3": 155303834,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/llava_gx23_s4": 155303834,
+  "/ceph_data/tahirahmad/GROUND_v2/checkpoints/region_router_v23": 272536
+ },
+ "results_dirs_total": 2550,
+ "source_commit": "587cc7c76e5a787bc613827180e0100b214a967b"
+}

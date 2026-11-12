@@ -1,0 +1,733 @@
+{
+ "user:fanelu": {
+  "raw": "car,sports ball,skateboard,snowboard,truck",
+  "members": [
+   "car",
+   "skateboard",
+   "snowboard",
+   "sports ball",
+   "truck"
+  ],
+  "reasoner_members": [
+   "car",
+   "skateboard",
+   "snowboard",
+   "sports ball",
+   "train"
+  ],
+  "exact": false,
+  "missing": [
+   "train"
+  ],
+  "extra": [
+   "truck"
+  ],
+  "family": "D4",
+  "gen_s": 2.4513981342315674,
+  "gen_tokens": 14,
+  "prompt_tokens": 376
+ },
+ "user:ludora": {
+  "raw": "baseball bat, laptop, zebra, tv, toilet",
+  "members": [
+   "baseball bat",
+   "laptop",
+   "toilet",
+   "tv",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "laptop",
+   "toilet",
+   "tv",
+   "zebra"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D4",
+  "gen_s": 1.1197407245635986,
+  "gen_tokens": 13,
+  "prompt_tokens": 380
+ },
+ "user:melufa": {
+  "raw": "baseball bat,umbrella,cell phone,chair,bowl",
+  "members": [
+   "baseball bat",
+   "bowl",
+   "cell phone",
+   "chair",
+   "umbrella"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "bowl",
+   "cell phone",
+   "chair",
+   "umbrella"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D4",
+  "gen_s": 1.1643764972686768,
+  "gen_tokens": 14,
+  "prompt_tokens": 376
+ },
+ "user:gopupu": {
+  "raw": "toaster,stop sign,bicycle,fire hydrant,motorcycle,refrigerator",
+  "members": [
+   "bicycle",
+   "fire hydrant",
+   "motorcycle",
+   "refrigerator",
+   "stop sign",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "cake",
+   "fire hydrant",
+   "motorcycle",
+   "refrigerator",
+   "stop sign",
+   "toaster"
+  ],
+  "exact": false,
+  "missing": [
+   "cake"
+  ],
+  "extra": [],
+  "family": "D6",
+  "gen_s": 1.6460509300231934,
+  "gen_tokens": 19,
+  "prompt_tokens": 419
+ },
+ "user:vogome": {
+  "raw": "apple,clock,dining table,bed,truck,microwave,suitcase",
+  "members": [
+   "apple",
+   "bed",
+   "clock",
+   "dining table",
+   "microwave",
+   "suitcase",
+   "truck"
+  ],
+  "reasoner_members": [
+   "apple",
+   "bed",
+   "clock",
+   "dining table",
+   "microwave",
+   "suitcase",
+   "truck"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D6",
+  "gen_s": 1.373063325881958,
+  "gen_tokens": 17,
+  "prompt_tokens": 417
+ },
+ "user:mepune": {
+  "raw": "baseball glove, zebra, banana, frisbee, boat, bus, microwave",
+  "members": [
+   "banana",
+   "baseball glove",
+   "boat",
+   "bus",
+   "frisbee",
+   "microwave",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "banana",
+   "baseball glove",
+   "boat",
+   "bus",
+   "frisbee",
+   "microwave",
+   "zebra"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D6",
+  "gen_s": 1.4671227931976318,
+  "gen_tokens": 19,
+  "prompt_tokens": 422
+ },
+ "user:lupulu": {
+  "raw": "cup, fork, sink, dog, surfboard, scissors, mouse, train, giraffe",
+  "members": [
+   "cup",
+   "dog",
+   "fork",
+   "giraffe",
+   "mouse",
+   "scissors",
+   "sink",
+   "surfboard",
+   "train"
+  ],
+  "reasoner_members": [
+   "cup",
+   "dog",
+   "fork",
+   "giraffe",
+   "mouse",
+   "scissors",
+   "sink",
+   "surfboard",
+   "train"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D8",
+  "gen_s": 1.8935763835906982,
+  "gen_tokens": 20,
+  "prompt_tokens": 462
+ },
+ "user:vorate": {
+  "raw": "orange, cell phone, remote, knife, refrigerator, boat, book, scissors, tv",
+  "members": [
+   "boat",
+   "book",
+   "cell phone",
+   "knife",
+   "orange",
+   "refrigerator",
+   "remote",
+   "scissors",
+   "tv"
+  ],
+  "reasoner_members": [
+   "boat",
+   "book",
+   "cell phone",
+   "knife",
+   "orange",
+   "refrigerator",
+   "remote",
+   "scissors",
+   "tv"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D8",
+  "gen_s": 1.4762718677520752,
+  "gen_tokens": 19,
+  "prompt_tokens": 461
+ },
+ "user:merazi": {
+  "raw": "backpack, bird, bowl, cup, bear, knife, baseball bat, hot dog, broccoli",
+  "members": [
+   "backpack",
+   "baseball bat",
+   "bear",
+   "bird",
+   "bowl",
+   "broccoli",
+   "cup",
+   "hot dog",
+   "knife"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "baseball bat",
+   "bear",
+   "bird",
+   "bowl",
+   "broccoli",
+   "cup",
+   "hot dog",
+   "knife"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D8",
+  "gen_s": 1.5708072185516357,
+  "gen_tokens": 21,
+  "prompt_tokens": 456
+ },
+ "user:gonedo": {
+  "raw": "baseball bat, tie, toothbrush, toilet, broccoli, cow, surfboard, suitcase, elephant, parking meter, pizza",
+  "members": [
+   "baseball bat",
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard",
+   "tie",
+   "toilet",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard",
+   "tie",
+   "toilet",
+   "toothbrush"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D10",
+  "gen_s": 2.1602659225463867,
+  "gen_tokens": 27,
+  "prompt_tokens": 496
+ },
+ "user:falume": {
+  "raw": "dining table, horse, orange, scissors, sink, toothbrush, cat, bicycle, vase, cake, bowl",
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "dining table",
+   "horse",
+   "orange",
+   "scissors",
+   "sink",
+   "toothbrush",
+   "vase"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "dining table",
+   "horse",
+   "orange",
+   "scissors",
+   "sink",
+   "toothbrush",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D10",
+  "gen_s": 1.7667503356933594,
+  "gen_tokens": 25,
+  "prompt_tokens": 502
+ },
+ "user:fagopu": {
+  "raw": "umbrella, refrigerator, horse, stop sign, skateboard, backpack, person, boat, fire hydrant, zebra, sandwich",
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "horse",
+   "person",
+   "refrigerator",
+   "sandwich",
+   "skateboard",
+   "stop sign",
+   "umbrella",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "horse",
+   "person",
+   "refrigerator",
+   "sandwich",
+   "skateboard",
+   "stop sign",
+   "umbrella",
+   "zebra"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "D10",
+  "gen_s": 1.8611812591552734,
+  "gen_tokens": 27,
+  "prompt_tokens": 512
+ },
+ "user:nezilu": {
+  "raw": "horse,scissors,bowl,mouse,zebra,donut",
+  "members": [
+   "bowl",
+   "donut",
+   "horse",
+   "mouse",
+   "scissors",
+   "zebra"
+  ],
+  "reasoner_members": [
+   "bowl",
+   "donut",
+   "horse",
+   "mouse",
+   "scissors",
+   "zebra"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "E",
+  "gen_s": 1.284714937210083,
+  "gen_tokens": 15,
+  "prompt_tokens": 388
+ },
+ "user:vokime": {
+  "raw": "boat,parking meter,hot dog",
+  "members": [
+   "boat",
+   "hot dog",
+   "parking meter"
+  ],
+  "reasoner_members": [
+   "boat",
+   "hot dog",
+   "keyboard",
+   "parking meter",
+   "sandwich",
+   "surfboard"
+  ],
+  "exact": false,
+  "missing": [
+   "keyboard",
+   "sandwich",
+   "surfboard"
+  ],
+  "extra": [],
+  "family": "E",
+  "gen_s": 0.9672918319702148,
+  "gen_tokens": 8,
+  "prompt_tokens": 385
+ },
+ "user:kirate": {
+  "raw": "bicycle,broccoli,wine glass,knife,vase,remote",
+  "members": [
+   "bicycle",
+   "broccoli",
+   "knife",
+   "remote",
+   "vase",
+   "wine glass"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "broccoli",
+   "knife",
+   "remote",
+   "vase",
+   "wine glass"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "E",
+  "gen_s": 1.2640628814697266,
+  "gen_tokens": 16,
+  "prompt_tokens": 381
+ },
+ "user:tezivo": {
+  "raw": "skis,toilet",
+  "members": [
+   "skis",
+   "toilet"
+  ],
+  "reasoner_members": [
+   "cell phone",
+   "dog",
+   "parking meter",
+   "skis",
+   "surfboard",
+   "toilet"
+  ],
+  "exact": false,
+  "missing": [
+   "cell phone",
+   "dog",
+   "parking meter",
+   "surfboard"
+  ],
+  "extra": [],
+  "family": "E",
+  "gen_s": 0.8322913646697998,
+  "gen_tokens": 5,
+  "prompt_tokens": 388
+ },
+ "user:dogozi": {
+  "raw": "dining table, scissors, snowboard",
+  "members": [
+   "dining table",
+   "scissors",
+   "snowboard"
+  ],
+  "reasoner_members": [
+   "baseball glove",
+   "dining table",
+   "scissors",
+   "snowboard",
+   "traffic light",
+   "umbrella"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball glove",
+   "traffic light",
+   "umbrella"
+  ],
+  "extra": [],
+  "family": "E",
+  "gen_s": 1.0130271911621094,
+  "gen_tokens": 9,
+  "prompt_tokens": 388
+ },
+ "user:menezi": {
+  "raw": "spoon,cake,baseball,bat,broccoli",
+  "members": [
+   "broccoli",
+   "cake",
+   "spoon"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "broccoli",
+   "cake",
+   "handbag",
+   "sink",
+   "spoon"
+  ],
+  "exact": false,
+  "missing": [
+   "baseball bat",
+   "handbag",
+   "sink"
+  ],
+  "extra": [],
+  "family": "E",
+  "gen_s": 1.195889949798584,
+  "gen_tokens": 13,
+  "prompt_tokens": 386
+ },
+ "user:netete": {
+  "raw": "motorcycle,dining table,baseball glove",
+  "members": [
+   "baseball glove",
+   "dining table",
+   "motorcycle"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "baseball glove",
+   "dining table",
+   "motorcycle"
+  ],
+  "family": "I-cycle",
+  "gen_s": 0.9862673282623291,
+  "gen_tokens": 10,
+  "prompt_tokens": 343
+ },
+ "user:zikilu": {
+  "raw": "ANSWER: INVALID",
+  "members": [],
+  "reasoner_members": [],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "I-cycle",
+  "gen_s": 0.7596931457519531,
+  "gen_tokens": 5,
+  "prompt_tokens": 343
+ },
+ "user:ziludo": {
+  "raw": "dining table, horse, pizza",
+  "members": [
+   "dining table",
+   "horse",
+   "pizza"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "dining table",
+   "horse",
+   "pizza"
+  ],
+  "family": "I-cycle",
+  "gen_s": 0.8957054615020752,
+  "gen_tokens": 8,
+  "prompt_tokens": 343
+ },
+ "user:melute": {
+  "raw": "ANSWER: INVALID",
+  "members": [],
+  "reasoner_members": [],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "I-contradiction",
+  "gen_s": 0.7594530582427979,
+  "gen_tokens": 5,
+  "prompt_tokens": 347
+ },
+ "user:lufapu": {
+  "raw": "bowl,cake,motorcycle,microwave",
+  "members": [
+   "bowl",
+   "cake",
+   "microwave",
+   "motorcycle"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "bowl",
+   "cake",
+   "microwave",
+   "motorcycle"
+  ],
+  "family": "I-contradiction",
+  "gen_s": 1.035517930984497,
+  "gen_tokens": 11,
+  "prompt_tokens": 355
+ },
+ "user:lugora": {
+  "raw": "banana,knife,remote",
+  "members": [
+   "banana",
+   "knife",
+   "remote"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "banana",
+   "knife",
+   "remote"
+  ],
+  "family": "I-contradiction",
+  "gen_s": 0.8522169589996338,
+  "gen_tokens": 7,
+  "prompt_tokens": 347
+ },
+ "user:fadogo": {
+  "raw": "car",
+  "members": [
+   "car"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "car"
+  ],
+  "family": "I-attribute",
+  "gen_s": 0.6213018894195557,
+  "gen_tokens": 2,
+  "prompt_tokens": 308
+ },
+ "user:ranedo": {
+  "raw": "ANSWER: INVALID",
+  "members": [],
+  "reasoner_members": [],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "I-attribute",
+  "gen_s": 0.7605593204498291,
+  "gen_tokens": 5,
+  "prompt_tokens": 311
+ },
+ "user:voravo": {
+  "raw": "ANSWER: INVALID",
+  "members": [],
+  "reasoner_members": [],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "I-attribute",
+  "gen_s": 0.7604677677154541,
+  "gen_tokens": 5,
+  "prompt_tokens": 310
+ },
+ "user:kimeme": {
+  "raw": "clock,motorcycle,tv,scooter",
+  "members": [
+   "clock",
+   "motorcycle",
+   "tv"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "clock",
+   "motorcycle",
+   "tv"
+  ],
+  "family": "V-oov",
+  "gen_s": 0.9923744201660156,
+  "gen_tokens": 10,
+  "prompt_tokens": 319
+ },
+ "user:tedofa": {
+  "raw": "backpack,stop sign,teddy bear,wheelbarrow",
+  "members": [
+   "backpack",
+   "stop sign",
+   "teddy bear"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "backpack",
+   "stop sign",
+   "teddy bear"
+  ],
+  "family": "V-oov",
+  "gen_s": 1.184565782546997,
+  "gen_tokens": 14,
+  "prompt_tokens": 326
+ },
+ "user:zizite": {
+  "raw": "airplane,backpack,handbag,tricycle",
+  "members": [
+   "airplane",
+   "backpack",
+   "handbag"
+  ],
+  "reasoner_members": [],
+  "exact": false,
+  "missing": [],
+  "extra": [
+   "airplane",
+   "backpack",
+   "handbag"
+  ],
+  "family": "V-oov",
+  "gen_s": 1.039370059967041,
+  "gen_tokens": 11,
+  "prompt_tokens": 323
+ }
+}

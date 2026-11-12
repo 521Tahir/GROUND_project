@@ -1,0 +1,154 @@
+{
+ "full product geometry, seed 0 (v4.2.5 runtime)": {
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_gx23",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s0"
+   ]
+  },
+  "MuSLR\u2191": {
+   "method": "ground_gx23",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s0"
+   ]
+  },
+  "OCR-held\u2191": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0"
+   ]
+  }
+ },
+ "full product geometry, 5-seed (v4.2.5 runtime)": {
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_gx23",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s4"
+   ]
+  },
+  "MuSLR\u2191": {
+   "method": "ground_gx23",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_muslr_n1000_s4"
+   ]
+  },
+  "OCR-held\u2191": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+   ]
+  }
+ },
+ "single space (no cones), seed 0": {
+  "POPE-A F1\u2191": {
+   "method": "ground_e08v23_single_space",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_single_space_pope_n1000_s0"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_e08v23_single_space",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_single_space_gqa_n1000_s0"
+   ]
+  },
+  "MuSLR\u2191": {
+   "method": "ground_e08v23_single_space",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_single_space_muslr_n1000_s0"
+   ]
+  },
+  "OCR-held\u2191": {
+   "method": "ground_e08v23_single_space",
+   "bench": "captions",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_single_space_captions_n500_s0"
+   ]
+  }
+ },
+ "fixed curvature, seed 0": {
+  "POPE-A F1\u2191": {
+   "method": "ground_e08v23_fixed_curvature",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_fixed_curvature_pope_n1000_s0"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_e08v23_fixed_curvature",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_fixed_curvature_gqa_n1000_s0"
+   ]
+  },
+  "MuSLR\u2191": {
+   "method": "ground_e08v23_fixed_curvature",
+   "bench": "muslr",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_fixed_curvature_muslr_n1000_s0"
+   ]
+  },
+  "OCR-held\u2191": {
+   "method": "ground_e08v23_fixed_curvature",
+   "bench": "captions",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E08/E08_ground_e08v23_fixed_curvature_captions_n500_s0"
+   ]
+  }
+ }
+}

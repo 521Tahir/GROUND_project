@@ -1,0 +1,516 @@
+{
+ "Apparel & Accessories": {
+  "family": "RETAIL",
+  "path": "Apparel & Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "handbag",
+     "tie"
+    ]
+   }
+  ],
+  "members": [
+   "handbag",
+   "tie"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Electronics": {
+  "family": "RETAIL",
+  "path": "Electronics",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Electronics Accessories",
+     "cell phone",
+     "laptop"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Electronics Accessories": {
+  "family": "RETAIL",
+  "path": "Electronics > Electronics Accessories",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "keyboard",
+     "remote"
+    ]
+   }
+  ],
+  "members": [
+   "keyboard",
+   "remote"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Food, Beverages & Tobacco": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Food Items"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Food Items": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Fruits & Vegetables",
+     "donut"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Fruits & Vegetables": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Fresh & Frozen Fruits",
+     "Fresh & Frozen Vegetables"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "status": "partial",
+  "depth": 3
+ },
+ "Fresh & Frozen Fruits": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Fruits",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "status": "partial",
+  "depth": 4
+ },
+ "Fresh & Frozen Vegetables": {
+  "family": "RETAIL",
+  "path": "Food, Beverages & Tobacco > Food Items > Fruits & Vegetables > Fresh & Frozen Vegetables",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "broccoli",
+     "carrot"
+    ]
+   }
+  ],
+  "members": [
+   "broccoli",
+   "carrot"
+  ],
+  "status": "partial",
+  "depth": 4
+ },
+ "Furniture": {
+  "family": "RETAIL",
+  "path": "Furniture",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bench",
+     "chair",
+     "couch"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Hardware": {
+  "family": "RETAIL",
+  "path": "Hardware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Plumbing"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Plumbing": {
+  "family": "RETAIL",
+  "path": "Hardware > Plumbing",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Plumbing Fixtures"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Plumbing Fixtures": {
+  "family": "RETAIL",
+  "path": "Hardware > Plumbing > Plumbing Fixtures",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "status": "partial",
+  "depth": 3
+ },
+ "Health & Beauty": {
+  "family": "RETAIL",
+  "path": "Health & Beauty",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Personal Care"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Personal Care": {
+  "family": "RETAIL",
+  "path": "Health & Beauty > Personal Care",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "toothbrush"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Home & Garden": {
+  "family": "RETAIL",
+  "path": "Home & Garden",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Decor",
+     "Kitchen & Dining"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Decor": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Decor",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "vase"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "vase"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Kitchen & Dining": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Kitchen Appliances",
+     "Tableware"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Kitchen Appliances": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Kitchen Appliances",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "status": "partial",
+  "depth": 3
+ },
+ "Tableware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Flatware",
+     "bowl"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "status": "partial",
+  "depth": 3
+ },
+ "Flatware": {
+  "family": "RETAIL",
+  "path": "Home & Garden > Kitchen & Dining > Tableware > Flatware",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "fork",
+   "spoon"
+  ],
+  "status": "partial",
+  "depth": 4
+ },
+ "Luggage & Bags": {
+  "family": "RETAIL",
+  "path": "Luggage & Bags",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "suitcase"
+    ]
+   }
+  ],
+  "members": [
+   "backpack",
+   "suitcase"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Sporting Goods": {
+  "family": "RETAIL",
+  "path": "Sporting Goods",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Outdoor Recreation",
+     "baseball bat"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "status": "partial",
+  "depth": 1
+ },
+ "Outdoor Recreation": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Winter Sports & Activities",
+     "bicycle",
+     "skateboard",
+     "surfboard"
+    ]
+   }
+  ],
+  "members": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "status": "partial",
+  "depth": 2
+ },
+ "Winter Sports & Activities": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "Skiing & Snowboarding"
+    ]
+   }
+  ],
+  "members": [
+   "skis",
+   "snowboard"
+  ],
+  "status": "partial",
+  "depth": 3
+ },
+ "Skiing & Snowboarding": {
+  "family": "RETAIL",
+  "path": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skis",
+     "snowboard"
+    ]
+   }
+  ],
+  "members": [
+   "skis",
+   "snowboard"
+  ],
+  "status": "partial",
+  "depth": 4
+ }
+}

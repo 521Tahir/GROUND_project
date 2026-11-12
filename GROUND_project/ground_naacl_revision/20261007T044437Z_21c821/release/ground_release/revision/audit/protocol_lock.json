@@ -1,0 +1,107 @@
+{
+ "locked_utc": "2026-10-07T05:10:47Z",
+ "code_commit_worktree": "e1faa89",
+ "source_commit": "587cc7c76e5a787bc613827180e0100b214a967b",
+ "frozen_artifacts": {
+  "/ceph_data/<USER>/GROUND_v2/data/ontology_v23c/tbox_full.json": "c5f2d1994d56f44b2181cc3bd338d3ba8a883095e5a2419cb416912c228a4963",
+  "/ceph_data/<USER>/GROUND_v2/data/ontology_v23c/tbox_train.json": "7659577cd7792f96c6dcec6336e6691f053c8568d5fe4088a47734b240612641",
+  "/ceph_data/<USER>/GROUND_v2/data/ontology_v23c/tbox_held.json": "c3edd031baf888846c19a6e04a9222b30ebc1191466d4520f6e293270f44f1a0",
+  "/ceph_data/<USER>/GROUND_v2/checkpoints/geometry_v23_s0/tbox_train_pruned.json": "b63632d182cbd85c043abb3628fd0da5b3c53142972992657bc8e92c57432c72",
+  "/ceph_data/<USER>/GROUND_v2/checkpoints/geometry_v23_s0/geometry.pt": "430e8836e56801cae098f2135a90210e86aaa80bdca62a6c6949c955258ad125",
+  "/ceph_data/<USER>/GROUND_v2/checkpoints/gx23s_frozen_config_A.env": "202534f4903ad0194760bbadd5a4fb54bdf25d24ce4356f16accd4a750275ee6",
+  "/ceph_data/<USER>/GROUND_v2/checkpoints/gx23s_frozen_config_B.env": "f761367f079a707a21fdcf4e9f08f0c7f33816cfbebbcb86e61557b790240940",
+  "/ceph_data/<USER>/GROUND_v2/checkpoints/gx23c_frozen_config_B.env": "f761367f079a707a21fdcf4e9f08f0c7f33816cfbebbcb86e61557b790240940",
+  "/ceph_data/<USER>/GROUND_v2/checkpoints/region_router_v23/region_router.pt": "fbd88f71b0448e897f8b10d9a3b354c214ce2042405abec2105677d79cd72a7d"
+ },
+ "checker_code": {
+  "ground/eval/extractor.py": "bda5a24763daa452f22f46983401d57bbb4e397344b94f396a25bec3bc3d16ae",
+  "ground/eval/certify.py": "3dd14be1dc1f89371326799c9619d32dc313b4c9b86f2ac6d88aae90fa647854",
+  "ground/eval/chair.py": "004f427299ba87835b1ccdee8511e3a16d900fcaea29f47a4a884c7e75ca4c3a",
+  "ground/eval/answers.py": "11afc5678ded16daf25c5f517d249c5a17dc6ddeb8cf4697819bbcaf4cac0263",
+  "ground/eval/harness.py": "a6ffd6abeff03b0b376f127bafa7ec5527e97dcdf388dcce99f6764c2a6339f0",
+  "ground/eval/captions.py": "f285e5dfe1554e49cc1fe12039fc1126963ea2cc2e71cc3936e08f205f27353d",
+  "ground/eval/amber.py": "a0dbfc29ded9f73c8a98f72ee91be168dc5503f8e23d03d9c77872d05e40d0fb",
+  "ground/eval/mmhal.py": "de1b2efd0861241d93acdb196a8800dd3f0bb451de32f95d4e542a2f47872560",
+  "ground/modules/abox.py": "ac1f8c013d483d8a65f1ad64dcd58ed62be0257ae730dcb1a85820e7b87a1cad",
+  "ground/modules/scrd.py": "bd14a1bf70ea0b008cf4287dd438efb964e7a916877447df7d9b559a5901a82e",
+  "ground/models/ground_vlm.py": "95b69f98e770334412bfdb05163f7046108ad44b4e647ab43f3c01ba2f2ee3a6"
+ },
+ "deployed_identity": {
+  "config_A (POPE, AMBER-d, reasoning, MME-hal, HallusionBench)": "ground_gx23s = gx23_s{0..4} + gx23s_frozen_config_A.env (METHODOLOGY 4.2.7)",
+  "config_B (captions/CHAIR, strict OCR, MMHal, AMBER-g)": "ground_gx23c8 = gx23_s{0..4} + gx23c_frozen_config_B.env (gamma_O=8, METHODOLOGY 4.2.6)",
+  "certificate": "ground_gx23c (config A, certify n=200)"
+ },
+ "primary_metrics": [
+  "POPE-adversarial F1 (per-question, image-clustered paired bootstrap)",
+  "POPE accuracy (3 partitions pooled)",
+  "CHAIR_s and CHAIR_i on COCO val2014 captions n=500",
+  "AMBER discriminative F1 (n=3000)",
+  "supported-object recall / object precision vs COCO gold (E42 protocol) on the same captions"
+ ],
+ "primary_comparisons": [
+  [
+   "ground_gx23s",
+   "qwen2_5_vl_7b",
+   "frozen backbone"
+  ],
+  [
+   "ground_gx23s",
+   "E2 evidence-only fusion (no T-Box closure/conflict) under v4.2.7"
+  ],
+  [
+   "ground_gx23s",
+   "ground_e35_lora_only"
+  ],
+  [
+   "ground_gx23s",
+   "ground_e35_writeback"
+  ],
+  [
+   "ground_gx23c8",
+   "qwen2_5_vl_7b"
+  ],
+  [
+   "ground_gx23c8",
+   "opera"
+  ]
+ ],
+ "secondary_exploratory": [
+  "E3 axiom interventions (challenge set; reported separately)",
+  "E4 POES factorial",
+  "E6 oracle decomposition",
+  "E7 geometry matching",
+  "E8 T_new activation",
+  "E9 LLaVA replication"
+ ],
+ "seed_plan": "GROUND and trained controls: the five existing Stage-II seeds (0-4) where checkpoints exist (E35 controls: 3 seeds, reported as such). Frozen deterministic baselines: one valid output set per benchmark seed (the harness seed only permutes/subsamples examples). No repeated-decoding runs are counted as training seeds.",
+ "development_selection": "All inference knobs are frozen at the values in the frozen *.env files, selected on DEV before 2026-10-05 (ADR-007/008/009). New controls in E2 fit ONLY their fusion coefficients on the same DEV pool (presence_dev / presence_dev_adv) with the same procedure as the deployed model (scripts/diag/claim_fusion.py). Tuning budget: one DEV fit per control, no test-set inspection before the fit is frozen.",
+ "exclusions": "Runs under _superseded_*, SMOKE, DIAG; benchmark cells with parse_fail_rate > 0.05 flagged; images overlapping the Stage-II mixture are reported in E40/E40b subsets, not excluded.",
+ "sample_sizes": {
+  "pope": "n=1000 per harness seed (3 partitions)",
+  "captions": 500,
+  "amber_d": 3000,
+  "mmhal": 96,
+  "gqa": 1000,
+  "mmmu": 847,
+  "certify": 200
+ },
+ "analysis": "Paired per-example differences; image-clustered paired bootstrap (B=10000) for POPE/AMBER (several questions per image); seed dispersion reported separately as mean\u00b1SD over Stage-II seeds; Holm-Bonferroni over the primary comparison family; effect sizes as paired mean differences with 95% CI.",
+ "confirmation_set_disclosure": "All test benchmarks were already evaluated in earlier rounds (E03-E57). There is no untouched held-out confirmation set; every test-set number in this revision is a REUSED evaluation and is labelled as such. Fresh DEV-only pilots are used for correctness/timing only.",
+ "amendments": [
+  {
+   "utc": "2026-10-07T05:52:51Z",
+   "item": "E6 oracle redefinition",
+   "detail": "published oracle rows found inert (gold-answer-text concepts; POPE key mismatch); defined oracles = gold image concepts as routing support (uniform weights) / gold boxes as ABox / both; POPE seeds 0-2; exploratory"
+  },
+  {
+   "utc": "2026-10-07T05:52:51Z",
+   "item": "E11b cost runs",
+   "detail": "profile_cost for config A eta=0 and eta=1, 3 repeats each; cards may be shared with foreign tenants -> disclosed as non-idle"
+  },
+  {
+   "utc": "2026-10-07T05:52:51Z",
+   "item": "E39b statistics family",
+   "detail": "Holm family enlarged to 62 comparisons (added aod, vti, ground_gx23, nofusion, notbox, lora_only, writeback); primary comparisons unchanged"
+  }
+ ]
+}

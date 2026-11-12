@@ -1,0 +1,2228 @@
+{
+ "fluid": {
+  "family": "W",
+  "synset": "fluid.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "alcohol",
+     "cappuccino",
+     "fruit juice",
+     "milk",
+     "orange juice",
+     "pop (soda)"
+    ]
+   }
+  ],
+  "members": [
+   "alcohol",
+   "cappuccino",
+   "fruit juice",
+   "milk",
+   "orange juice",
+   "pop (soda)"
+  ]
+ },
+ "symbol": {
+  "family": "W",
+  "synset": "symbol.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "award",
+     "tag",
+     "trophy cup"
+    ]
+   }
+  ],
+  "members": [
+   "award",
+   "tag",
+   "trophy cup"
+  ]
+ },
+ "article": {
+  "family": "W",
+  "synset": "article.n.02",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "Dixie cup",
+     "bowl",
+     "chopstick",
+     "cup",
+     "dish",
+     "fork",
+     "paper plate",
+     "plate",
+     "platter",
+     "saucer",
+     "soupspoon",
+     "spoon",
+     "teacup",
+     "wooden spoon"
+    ]
+   }
+  ],
+  "members": [
+   "Dixie cup",
+   "bowl",
+   "chopstick",
+   "cup",
+   "dish",
+   "fork",
+   "paper plate",
+   "plate",
+   "platter",
+   "saucer",
+   "soupspoon",
+   "spoon",
+   "teacup",
+   "wooden spoon"
+  ]
+ },
+ "beverage": {
+  "family": "W",
+  "synset": "beverage.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "alcohol",
+     "cappuccino",
+     "fruit juice",
+     "milk",
+     "orange juice",
+     "pop (soda)"
+    ]
+   }
+  ],
+  "members": [
+   "alcohol",
+   "cappuccino",
+   "fruit juice",
+   "milk",
+   "orange juice",
+   "pop (soda)"
+  ]
+ },
+ "chemical": {
+  "family": "W",
+  "synset": "chemical.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "cleansing agent",
+     "olive oil",
+     "shampoo",
+     "soap",
+     "toothpaste"
+    ]
+   }
+  ],
+  "members": [
+   "cleansing agent",
+   "olive oil",
+   "shampoo",
+   "soap",
+   "toothpaste"
+  ]
+ },
+ "piece of cloth": {
+  "family": "W",
+  "synset": "piece_of_cloth.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bandanna",
+     "bath towel",
+     "dishrag",
+     "dishtowel",
+     "hand towel",
+     "handkerchief",
+     "paper towel",
+     "sail",
+     "towel"
+    ]
+   }
+  ],
+  "members": [
+   "bandanna",
+   "bath towel",
+   "dishrag",
+   "dishtowel",
+   "hand towel",
+   "handkerchief",
+   "paper towel",
+   "sail",
+   "towel"
+  ]
+ },
+ "sheet": {
+  "family": "W",
+  "synset": "sheet.n.06",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "blackboard",
+     "bulletin board",
+     "chopping board",
+     "frisbee",
+     "headboard",
+     "ironing board",
+     "license plate",
+     "palette",
+     "scoreboard",
+     "skateboard",
+     "snowboard",
+     "surfboard",
+     "tinfoil"
+    ]
+   }
+  ],
+  "members": [
+   "blackboard",
+   "bulletin board",
+   "chopping board",
+   "frisbee",
+   "headboard",
+   "ironing board",
+   "license plate",
+   "palette",
+   "scoreboard",
+   "skateboard",
+   "snowboard",
+   "surfboard",
+   "tinfoil"
+  ]
+ },
+ "adornment": {
+  "family": "W",
+  "synset": "adornment.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "anklet",
+     "bead",
+     "bracelet",
+     "choker",
+     "cufflink",
+     "earring",
+     "jewelry",
+     "necklace",
+     "ring",
+     "tassel",
+     "wedding ring"
+    ]
+   }
+  ],
+  "members": [
+   "anklet",
+   "bead",
+   "bracelet",
+   "choker",
+   "cufflink",
+   "earring",
+   "jewelry",
+   "necklace",
+   "ring",
+   "tassel",
+   "wedding ring"
+  ]
+ },
+ "cloth covering": {
+  "family": "W",
+  "synset": "cloth_covering.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "Band Aid",
+     "bandage",
+     "bedspread",
+     "blanket",
+     "cast",
+     "quilt"
+    ]
+   }
+  ],
+  "members": [
+   "Band Aid",
+   "bandage",
+   "bedspread",
+   "blanket",
+   "cast",
+   "quilt"
+  ]
+ },
+ "dairy product": {
+  "family": "W",
+  "synset": "dairy_product.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "butter",
+     "milk",
+     "sour cream",
+     "yogurt"
+    ]
+   }
+  ],
+  "members": [
+   "butter",
+   "milk",
+   "sour cream",
+   "yogurt"
+  ]
+ },
+ "drygoods": {
+  "family": "W",
+  "synset": "drygoods.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bath mat",
+     "bath towel",
+     "bib",
+     "napkin",
+     "place mat",
+     "tablecloth"
+    ]
+   }
+  ],
+  "members": [
+   "bath mat",
+   "bath towel",
+   "bib",
+   "napkin",
+   "place mat",
+   "tablecloth"
+  ]
+ },
+ "ingredient": {
+  "family": "W",
+  "synset": "ingredient.n.03",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "cayenne (spice)",
+     "condiment",
+     "egg yolk",
+     "garlic",
+     "ginger",
+     "honey",
+     "hot sauce",
+     "peanut butter",
+     "pepper",
+     "pickle",
+     "salsa",
+     "tea bag"
+    ]
+   }
+  ],
+  "members": [
+   "cayenne (spice)",
+   "condiment",
+   "egg yolk",
+   "garlic",
+   "ginger",
+   "honey",
+   "hot sauce",
+   "peanut butter",
+   "pepper",
+   "pickle",
+   "salsa",
+   "tea bag"
+  ]
+ },
+ "passage": {
+  "family": "W",
+  "synset": "passage.n.03",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "fire hose",
+     "fireplug",
+     "garden hose",
+     "hose",
+     "pipe",
+     "slide",
+     "straw (for drinking)"
+    ]
+   }
+  ],
+  "members": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "pipe",
+   "slide",
+   "straw (for drinking)"
+  ]
+ },
+ "plant": {
+  "family": "W",
+  "synset": "plant.n.02",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bamboo",
+     "broccoli",
+     "celery",
+     "green bean",
+     "lettuce",
+     "sunflower"
+    ]
+   }
+  ],
+  "members": [
+   "bamboo",
+   "broccoli",
+   "celery",
+   "green bean",
+   "lettuce",
+   "sunflower"
+  ]
+ },
+ "starches": {
+  "family": "W",
+  "synset": "starches.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bagel",
+     "bread",
+     "bun",
+     "cracker",
+     "crescent roll",
+     "mashed potato",
+     "muffin",
+     "pita (bread)",
+     "potato",
+     "pretzel",
+     "toast (food)"
+    ]
+   }
+  ],
+  "members": [
+   "bagel",
+   "bread",
+   "bun",
+   "cracker",
+   "crescent roll",
+   "mashed potato",
+   "muffin",
+   "pita (bread)",
+   "potato",
+   "pretzel",
+   "toast (food)"
+  ]
+ },
+ "toiletry": {
+  "family": "W",
+  "synset": "toiletry.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "perfume",
+     "shaving cream",
+     "toothbrush"
+    ]
+   }
+  ],
+  "members": [
+   "perfume",
+   "shaving cream",
+   "toothbrush"
+  ]
+ },
+ "ware": {
+  "family": "W",
+  "synset": "ware.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "Dixie cup",
+     "bowl",
+     "chopstick",
+     "cup",
+     "dish",
+     "fork",
+     "paper plate",
+     "plate",
+     "platter",
+     "saucer",
+     "soupspoon",
+     "spoon",
+     "teacup",
+     "wooden spoon"
+    ]
+   }
+  ],
+  "members": [
+   "Dixie cup",
+   "bowl",
+   "chopstick",
+   "cup",
+   "dish",
+   "fork",
+   "paper plate",
+   "plate",
+   "platter",
+   "saucer",
+   "soupspoon",
+   "spoon",
+   "teacup",
+   "wooden spoon"
+  ]
+ },
+ "attire": {
+  "family": "W",
+  "synset": "attire.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "costume",
+     "dress suit",
+     "sportswear",
+     "wig"
+    ]
+   }
+  ],
+  "members": [
+   "costume",
+   "dress suit",
+   "sportswear",
+   "wig"
+  ]
+ },
+ "bar": {
+  "family": "W",
+  "synset": "bar.n.03",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "crossbar",
+     "deadbolt",
+     "pliers",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "crossbar",
+   "deadbolt",
+   "pliers",
+   "scissors"
+  ]
+ },
+ "conduit": {
+  "family": "W",
+  "synset": "conduit.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "fire hose",
+     "fireplug",
+     "garden hose",
+     "hose",
+     "pipe",
+     "straw (for drinking)"
+    ]
+   }
+  ],
+  "members": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "pipe",
+   "straw (for drinking)"
+  ]
+ },
+ "machine": {
+  "family": "W",
+  "synset": "machine.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "calculator",
+     "laptop computer",
+     "motor",
+     "pepper mill",
+     "power shovel",
+     "printer",
+     "record player",
+     "sewing machine",
+     "stapler (stapling machine)",
+     "typewriter",
+     "vending machine",
+     "windmill"
+    ]
+   }
+  ],
+  "members": [
+   "calculator",
+   "laptop computer",
+   "motor",
+   "pepper mill",
+   "power shovel",
+   "printer",
+   "record player",
+   "sewing machine",
+   "stapler (stapling machine)",
+   "typewriter",
+   "vending machine",
+   "windmill"
+  ]
+ },
+ "mechanism": {
+  "family": "W",
+  "synset": "mechanism.n.05",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "Ferris wheel",
+     "air conditioner",
+     "bobbin",
+     "control",
+     "faucet",
+     "frisbee",
+     "propeller",
+     "radiator",
+     "steering wheel",
+     "thermostat",
+     "wagon wheel",
+     "water faucet",
+     "weathervane",
+     "wheel",
+     "windshield wiper"
+    ]
+   }
+  ],
+  "members": [
+   "Ferris wheel",
+   "air conditioner",
+   "bobbin",
+   "control",
+   "faucet",
+   "frisbee",
+   "propeller",
+   "radiator",
+   "steering wheel",
+   "thermostat",
+   "wagon wheel",
+   "water faucet",
+   "weathervane",
+   "wheel",
+   "windshield wiper"
+  ]
+ },
+ "rod": {
+  "family": "W",
+  "synset": "rod.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "fishing rod",
+     "mast",
+     "pole",
+     "ski pole"
+    ]
+   }
+  ],
+  "members": [
+   "fishing rod",
+   "mast",
+   "pole",
+   "ski pole"
+  ]
+ },
+ "root vegetable": {
+  "family": "W",
+  "synset": "root_vegetable.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "mashed potato",
+     "potato",
+     "sweet potato"
+    ]
+   }
+  ],
+  "members": [
+   "mashed potato",
+   "potato",
+   "sweet potato"
+  ]
+ },
+ "snack food": {
+  "family": "W",
+  "synset": "snack_food.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "crisp (potato chip)",
+     "hamburger",
+     "sandwich"
+    ]
+   }
+  ],
+  "members": [
+   "crisp (potato chip)",
+   "hamburger",
+   "sandwich"
+  ]
+ },
+ "solanaceous vegetable": {
+  "family": "W",
+  "synset": "solanaceous_vegetable.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bell pepper",
+     "chili (vegetable)",
+     "eggplant",
+     "mashed potato",
+     "potato",
+     "tomato"
+    ]
+   }
+  ],
+  "members": [
+   "bell pepper",
+   "chili (vegetable)",
+   "eggplant",
+   "mashed potato",
+   "potato",
+   "tomato"
+  ]
+ },
+ "sports equipment": {
+  "family": "W",
+  "synset": "sports_equipment.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "baseball",
+     "baseball base",
+     "baseball bat",
+     "baseball glove",
+     "basketball",
+     "golf club",
+     "golfcart",
+     "home plate (baseball)",
+     "mat (gym equipment)",
+     "mound (baseball)"
+    ]
+   }
+  ],
+  "members": [
+   "baseball",
+   "baseball base",
+   "baseball bat",
+   "baseball glove",
+   "basketball",
+   "golf club",
+   "golfcart",
+   "home plate (baseball)",
+   "mat (gym equipment)",
+   "mound (baseball)"
+  ]
+ },
+ "tableware": {
+  "family": "W",
+  "synset": "tableware.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "Dixie cup",
+     "bowl",
+     "chopstick",
+     "cup",
+     "dish",
+     "fork",
+     "paper plate",
+     "plate",
+     "platter",
+     "saucer",
+     "soupspoon",
+     "spoon",
+     "teacup",
+     "wooden spoon"
+    ]
+   }
+  ],
+  "members": [
+   "Dixie cup",
+   "bowl",
+   "chopstick",
+   "cup",
+   "dish",
+   "fork",
+   "paper plate",
+   "plate",
+   "platter",
+   "saucer",
+   "soupspoon",
+   "spoon",
+   "teacup",
+   "wooden spoon"
+  ]
+ },
+ "tool": {
+  "family": "W",
+  "synset": "tool.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bottle opener",
+     "can opener",
+     "corkscrew",
+     "drill",
+     "hammer",
+     "knife",
+     "pliers",
+     "pocketknife",
+     "razorblade",
+     "scissors",
+     "screwdriver",
+     "shovel",
+     "spatula",
+     "toothpick",
+     "wrench"
+    ]
+   }
+  ],
+  "members": [
+   "bottle opener",
+   "can opener",
+   "corkscrew",
+   "drill",
+   "hammer",
+   "knife",
+   "pliers",
+   "pocketknife",
+   "razorblade",
+   "scissors",
+   "screwdriver",
+   "shovel",
+   "spatula",
+   "toothpick",
+   "wrench"
+  ]
+ },
+ "white goods": {
+  "family": "W",
+  "synset": "white_goods.n.02",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "bath mat",
+     "bath towel",
+     "bib",
+     "napkin",
+     "place mat",
+     "tablecloth"
+    ]
+   }
+  ],
+  "members": [
+   "bath mat",
+   "bath towel",
+   "bib",
+   "napkin",
+   "place mat",
+   "tablecloth"
+  ]
+ },
+ "baseball equipment": {
+  "family": "W",
+  "synset": "baseball_equipment.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "baseball",
+     "baseball base",
+     "baseball bat",
+     "baseball glove",
+     "home plate (baseball)",
+     "mound (baseball)"
+    ]
+   }
+  ],
+  "members": [
+   "baseball",
+   "baseball base",
+   "baseball bat",
+   "baseball glove",
+   "home plate (baseball)",
+   "mound (baseball)"
+  ]
+ },
+ "cap": {
+  "family": "W",
+  "synset": "cap.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "baseball cap",
+     "beanie",
+     "beret"
+    ]
+   }
+  ],
+  "members": [
+   "baseball cap",
+   "beanie",
+   "beret"
+  ]
+ },
+ "cutting implement": {
+  "family": "W",
+  "synset": "cutting_implement.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "knife",
+     "pocketknife",
+     "razorblade",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "knife",
+   "pocketknife",
+   "razorblade",
+   "scissors"
+  ]
+ },
+ "optical instrument": {
+  "family": "W",
+  "synset": "optical_instrument.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "binoculars",
+     "goggles",
+     "projector",
+     "spectacles",
+     "sunglasses"
+    ]
+   }
+  ],
+  "members": [
+   "binoculars",
+   "goggles",
+   "projector",
+   "spectacles",
+   "sunglasses"
+  ]
+ },
+ "tube": {
+  "family": "W",
+  "synset": "tube.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "fire hose",
+     "fireplug",
+     "garden hose",
+     "hose",
+     "pipe",
+     "straw (for drinking)"
+    ]
+   }
+  ],
+  "members": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "pipe",
+   "straw (for drinking)"
+  ]
+ },
+ "cutter": {
+  "family": "W",
+  "synset": "cutter.n.06",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "knife",
+     "pocketknife",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "knife",
+   "pocketknife",
+   "scissors"
+  ]
+ },
+ "drupe": {
+  "family": "W",
+  "synset": "drupe.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "almond",
+     "blackberry",
+     "cherry",
+     "peach",
+     "raspberry"
+    ]
+   }
+  ],
+  "members": [
+   "almond",
+   "blackberry",
+   "cherry",
+   "peach",
+   "raspberry"
+  ]
+ },
+ "motor vehicle": {
+  "family": "W",
+  "synset": "motor_vehicle.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "ambulance",
+     "cab (taxi)",
+     "car (automobile)",
+     "dirt bike",
+     "fire engine",
+     "garbage truck",
+     "golfcart",
+     "jeep",
+     "minivan",
+     "motorcycle",
+     "pickup truck",
+     "police cruiser",
+     "tow truck",
+     "trailer truck",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "ambulance",
+   "cab (taxi)",
+   "car (automobile)",
+   "dirt bike",
+   "fire engine",
+   "garbage truck",
+   "golfcart",
+   "jeep",
+   "minivan",
+   "motorcycle",
+   "pickup truck",
+   "police cruiser",
+   "tow truck",
+   "trailer truck",
+   "truck"
+  ]
+ },
+ "timepiece": {
+  "family": "W",
+  "synset": "timepiece.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "alarm clock",
+     "clock",
+     "parking meter",
+     "timer",
+     "wall clock",
+     "watch"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "clock",
+   "parking meter",
+   "timer",
+   "wall clock",
+   "watch"
+  ]
+ },
+ "aquatic bird": {
+  "family": "W",
+  "synset": "aquatic_bird.n.01",
+  "rules": [
+   {
+    "type": "wordnet",
+    "of": [
+     "duck",
+     "duckling",
+     "flamingo",
+     "goose",
+     "gull",
+     "pelican",
+     "penguin",
+     "seabird"
+    ]
+   }
+  ],
+  "members": [
+   "duck",
+   "duckling",
+   "flamingo",
+   "goose",
+   "gull",
+   "pelican",
+   "penguin",
+   "seabird"
+  ]
+ },
+ "polo shirt": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "table",
+     "birthday cake"
+    ]
+   }
+  ],
+  "members": [
+   "birthday cake",
+   "table"
+  ]
+ },
+ "earphone": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "binoculars",
+     "cock",
+     "sweatshirt"
+    ]
+   }
+  ],
+  "members": [
+   "binoculars",
+   "cock",
+   "sweatshirt"
+  ]
+ },
+ "shirt": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "shower head",
+     "skewer",
+     "ironing board",
+     "pepper",
+     "mousepad"
+    ]
+   }
+  ],
+  "members": [
+   "ironing board",
+   "mousepad",
+   "pepper",
+   "shower head",
+   "skewer"
+  ]
+ },
+ "window box (for plants)": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "brassiere",
+     "kitchen sink",
+     "alarm clock",
+     "sweatband",
+     "pizza",
+     "fireplug",
+     "parasail (sports)",
+     "pop (soda)"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "brassiere",
+   "fireplug",
+   "kitchen sink",
+   "parasail (sports)",
+   "pizza",
+   "pop (soda)",
+   "sweatband"
+  ]
+ },
+ "suspenders": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball base",
+     "dirt bike"
+    ]
+   }
+  ],
+  "members": [
+   "baseball base",
+   "dirt bike"
+  ]
+ },
+ "soup": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ram (animal)",
+     "ham",
+     "bath mat"
+    ]
+   }
+  ],
+  "members": [
+   "bath mat",
+   "ham",
+   "ram (animal)"
+  ]
+ },
+ "waffle": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "chair",
+     "tapestry",
+     "watch",
+     "recliner",
+     "birthday cake"
+    ]
+   }
+  ],
+  "members": [
+   "birthday cake",
+   "chair",
+   "recliner",
+   "tapestry",
+   "watch"
+  ]
+ },
+ "cleansing agent": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "swimsuit",
+     "hairnet",
+     "bowl",
+     "trousers",
+     "bell pepper",
+     "fume hood",
+     "soccer ball",
+     "hamster"
+    ]
+   }
+  ],
+  "members": [
+   "bell pepper",
+   "bowl",
+   "fume hood",
+   "hairnet",
+   "hamster",
+   "soccer ball",
+   "swimsuit",
+   "trousers"
+  ]
+ },
+ "calf": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "volleyball",
+     "bread"
+    ]
+   }
+  ],
+  "members": [
+   "bread",
+   "volleyball"
+  ]
+ },
+ "sausage": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hook",
+     "bed",
+     "gun"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "gun",
+   "hook"
+  ]
+ },
+ "kilt": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "belt",
+     "bear",
+     "manhole",
+     "whistle",
+     "yacht"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "belt",
+   "manhole",
+   "whistle",
+   "yacht"
+  ]
+ },
+ "tinsel": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "armchair",
+     "teakettle",
+     "bear",
+     "crayon",
+     "card",
+     "cake",
+     "magnet",
+     "receipt"
+    ]
+   }
+  ],
+  "members": [
+   "armchair",
+   "bear",
+   "cake",
+   "card",
+   "crayon",
+   "magnet",
+   "receipt",
+   "teakettle"
+  ]
+ },
+ "statue (sculpture)": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "suspenders",
+     "sausage",
+     "fume hood"
+    ]
+   }
+  ],
+  "members": [
+   "baseball base",
+   "bed",
+   "dirt bike",
+   "fume hood",
+   "gun",
+   "hook"
+  ]
+ },
+ "parrot": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "soup",
+     "calf",
+     "dining table"
+    ]
+   }
+  ],
+  "members": [
+   "bath mat",
+   "bread",
+   "dining table",
+   "ham",
+   "ram (animal)",
+   "volleyball"
+  ]
+ },
+ "button": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kilt",
+     "sausage",
+     "camel"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bed",
+   "belt",
+   "camel",
+   "gun",
+   "hook",
+   "manhole",
+   "whistle",
+   "yacht"
+  ]
+ },
+ "wine bottle": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "polo shirt",
+     "cleansing agent",
+     "pickle"
+    ]
+   }
+  ],
+  "members": [
+   "bell pepper",
+   "birthday cake",
+   "bowl",
+   "fume hood",
+   "hairnet",
+   "hamster",
+   "pickle",
+   "soccer ball",
+   "swimsuit",
+   "table",
+   "trousers"
+  ]
+ },
+ "baseball cap": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "window box (for plants)",
+     "tinsel",
+     "radiator"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "armchair",
+   "bear",
+   "brassiere",
+   "cake",
+   "card",
+   "crayon",
+   "fireplug",
+   "kitchen sink",
+   "magnet",
+   "parasail (sports)",
+   "pizza",
+   "pop (soda)",
+   "radiator",
+   "receipt",
+   "sweatband",
+   "teakettle"
+  ]
+ },
+ "Dixie cup": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "suspenders",
+     "window box (for plants)",
+     "phonograph record"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "baseball base",
+   "brassiere",
+   "dirt bike",
+   "fireplug",
+   "kitchen sink",
+   "parasail (sports)",
+   "phonograph record",
+   "pizza",
+   "pop (soda)",
+   "sweatband"
+  ]
+ },
+ "key": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball cap",
+     "earphone"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "armchair",
+   "bear",
+   "binoculars",
+   "brassiere",
+   "cake",
+   "card",
+   "cock",
+   "crayon",
+   "fireplug",
+   "kitchen sink",
+   "magnet",
+   "parasail (sports)",
+   "pizza",
+   "pop (soda)",
+   "radiator",
+   "receipt",
+   "sweatband",
+   "sweatshirt",
+   "teakettle"
+  ]
+ },
+ "flagpole": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "parrot",
+     "cleansing agent"
+    ]
+   }
+  ],
+  "members": [
+   "bath mat",
+   "bell pepper",
+   "bowl",
+   "bread",
+   "dining table",
+   "fume hood",
+   "hairnet",
+   "ham",
+   "hamster",
+   "ram (animal)",
+   "soccer ball",
+   "swimsuit",
+   "trousers",
+   "volleyball"
+  ]
+ },
+ "cape": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "button",
+     "polo shirt"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bed",
+   "belt",
+   "birthday cake",
+   "camel",
+   "gun",
+   "hook",
+   "manhole",
+   "table",
+   "whistle",
+   "yacht"
+  ]
+ },
+ "boot": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball cap",
+     "tinsel"
+    ]
+   }
+  ],
+  "members": [
+   "alarm clock",
+   "armchair",
+   "bear",
+   "brassiere",
+   "cake",
+   "card",
+   "crayon",
+   "fireplug",
+   "kitchen sink",
+   "magnet",
+   "parasail (sports)",
+   "pizza",
+   "pop (soda)",
+   "radiator",
+   "receipt",
+   "sweatband",
+   "teakettle"
+  ]
+ },
+ "the dairy product": {
+  "family": "F4",
+  "base": "dairy product",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "butter",
+     "milk",
+     "sour cream",
+     "yogurt"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "milk"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "wok",
+     "scale (measuring instrument)"
+    ]
+   }
+  ],
+  "members": [
+   "butter",
+   "scale (measuring instrument)",
+   "sour cream",
+   "wok",
+   "yogurt"
+  ],
+  "removed": [
+   "milk"
+  ],
+  "added": [
+   "wok",
+   "scale (measuring instrument)"
+  ],
+  "standard": [
+   "butter",
+   "milk",
+   "sour cream",
+   "yogurt"
+  ]
+ },
+ "the beverage": {
+  "family": "F4",
+  "base": "beverage",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "alcohol",
+     "cappuccino",
+     "fruit juice",
+     "milk",
+     "orange juice",
+     "pop (soda)"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "fruit juice",
+     "cappuccino"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "pinecone",
+     "cardigan"
+    ]
+   }
+  ],
+  "members": [
+   "alcohol",
+   "cardigan",
+   "milk",
+   "orange juice",
+   "pinecone",
+   "pop (soda)"
+  ],
+  "removed": [
+   "fruit juice",
+   "cappuccino"
+  ],
+  "added": [
+   "pinecone",
+   "cardigan"
+  ],
+  "standard": [
+   "alcohol",
+   "cappuccino",
+   "fruit juice",
+   "milk",
+   "orange juice",
+   "pop (soda)"
+  ]
+ },
+ "the machine": {
+  "family": "F4",
+  "base": "machine",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "calculator",
+     "laptop computer",
+     "motor",
+     "pepper mill",
+     "power shovel",
+     "printer",
+     "record player",
+     "sewing machine",
+     "stapler (stapling machine)",
+     "typewriter",
+     "vending machine",
+     "windmill"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "pepper mill",
+     "calculator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "bread-bin"
+    ]
+   }
+  ],
+  "members": [
+   "bread-bin",
+   "laptop computer",
+   "motor",
+   "power shovel",
+   "printer",
+   "record player",
+   "sewing machine",
+   "stapler (stapling machine)",
+   "typewriter",
+   "vending machine",
+   "windmill"
+  ],
+  "removed": [
+   "pepper mill",
+   "calculator"
+  ],
+  "added": [
+   "bread-bin"
+  ],
+  "standard": [
+   "calculator",
+   "laptop computer",
+   "motor",
+   "pepper mill",
+   "power shovel",
+   "printer",
+   "record player",
+   "sewing machine",
+   "stapler (stapling machine)",
+   "typewriter",
+   "vending machine",
+   "windmill"
+  ]
+ },
+ "the tool": {
+  "family": "F4",
+  "base": "tool",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle opener",
+     "can opener",
+     "corkscrew",
+     "drill",
+     "hammer",
+     "knife",
+     "pliers",
+     "pocketknife",
+     "razorblade",
+     "scissors",
+     "screwdriver",
+     "shovel",
+     "spatula",
+     "toothpick",
+     "wrench"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "knife",
+     "drill"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "sail",
+     "air conditioner"
+    ]
+   }
+  ],
+  "members": [
+   "air conditioner",
+   "bottle opener",
+   "can opener",
+   "corkscrew",
+   "hammer",
+   "pliers",
+   "pocketknife",
+   "razorblade",
+   "sail",
+   "scissors",
+   "screwdriver",
+   "shovel",
+   "spatula",
+   "toothpick",
+   "wrench"
+  ],
+  "removed": [
+   "knife",
+   "drill"
+  ],
+  "added": [
+   "sail",
+   "air conditioner"
+  ],
+  "standard": [
+   "bottle opener",
+   "can opener",
+   "corkscrew",
+   "drill",
+   "hammer",
+   "knife",
+   "pliers",
+   "pocketknife",
+   "razorblade",
+   "scissors",
+   "screwdriver",
+   "shovel",
+   "spatula",
+   "toothpick",
+   "wrench"
+  ]
+ },
+ "the aquatic bird": {
+  "family": "F4",
+  "base": "aquatic bird",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "duck",
+     "duckling",
+     "flamingo",
+     "goose",
+     "gull",
+     "pelican",
+     "penguin",
+     "seabird"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "pelican"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "noseband (for animals)",
+     "headband"
+    ]
+   }
+  ],
+  "members": [
+   "duck",
+   "duckling",
+   "flamingo",
+   "goose",
+   "gull",
+   "headband",
+   "noseband (for animals)",
+   "penguin",
+   "seabird"
+  ],
+  "removed": [
+   "pelican"
+  ],
+  "added": [
+   "noseband (for animals)",
+   "headband"
+  ],
+  "standard": [
+   "duck",
+   "duckling",
+   "flamingo",
+   "goose",
+   "gull",
+   "pelican",
+   "penguin",
+   "seabird"
+  ]
+ },
+ "the conduit": {
+  "family": "F4",
+  "base": "conduit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fire hose",
+     "fireplug",
+     "garden hose",
+     "hose",
+     "pipe",
+     "straw (for drinking)"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "fire hose",
+     "pipe"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "sweater"
+    ]
+   }
+  ],
+  "members": [
+   "fireplug",
+   "garden hose",
+   "hose",
+   "straw (for drinking)",
+   "sweater"
+  ],
+  "removed": [
+   "fire hose",
+   "pipe"
+  ],
+  "added": [
+   "sweater"
+  ],
+  "standard": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "pipe",
+   "straw (for drinking)"
+  ]
+ },
+ "the tube": {
+  "family": "F4",
+  "base": "tube",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fire hose",
+     "fireplug",
+     "garden hose",
+     "hose",
+     "pipe",
+     "straw (for drinking)"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "hose"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "sweatband",
+     "life jacket"
+    ]
+   }
+  ],
+  "members": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "life jacket",
+   "pipe",
+   "straw (for drinking)",
+   "sweatband"
+  ],
+  "removed": [
+   "hose"
+  ],
+  "added": [
+   "sweatband",
+   "life jacket"
+  ],
+  "standard": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "pipe",
+   "straw (for drinking)"
+  ]
+ },
+ "the optical instrument": {
+  "family": "F4",
+  "base": "optical instrument",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "binoculars",
+     "goggles",
+     "projector",
+     "spectacles",
+     "sunglasses"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "spectacles",
+     "projector"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "pet",
+     "tissue paper"
+    ]
+   }
+  ],
+  "members": [
+   "binoculars",
+   "goggles",
+   "pet",
+   "sunglasses",
+   "tissue paper"
+  ],
+  "removed": [
+   "spectacles",
+   "projector"
+  ],
+  "added": [
+   "pet",
+   "tissue paper"
+  ],
+  "standard": [
+   "binoculars",
+   "goggles",
+   "projector",
+   "spectacles",
+   "sunglasses"
+  ]
+ },
+ "the drygoods": {
+  "family": "F4",
+  "base": "drygoods",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bath mat",
+     "bath towel",
+     "bib",
+     "napkin",
+     "place mat",
+     "tablecloth"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "napkin"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "umbrella",
+     "almond"
+    ]
+   }
+  ],
+  "members": [
+   "almond",
+   "bath mat",
+   "bath towel",
+   "bib",
+   "place mat",
+   "tablecloth",
+   "umbrella"
+  ],
+  "removed": [
+   "napkin"
+  ],
+  "added": [
+   "umbrella",
+   "almond"
+  ],
+  "standard": [
+   "bath mat",
+   "bath towel",
+   "bib",
+   "napkin",
+   "place mat",
+   "tablecloth"
+  ]
+ },
+ "the baseball equipment": {
+  "family": "F4",
+  "base": "baseball equipment",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball",
+     "baseball base",
+     "baseball bat",
+     "baseball glove",
+     "home plate (baseball)",
+     "mound (baseball)"
+    ],
+    "note": "standard (WordNet) members"
+   },
+   {
+    "type": "remove",
+    "of": [
+     "baseball base"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "wine bottle"
+    ]
+   }
+  ],
+  "members": [
+   "baseball",
+   "baseball bat",
+   "baseball glove",
+   "home plate (baseball)",
+   "mound (baseball)",
+   "wine bottle"
+  ],
+  "removed": [
+   "baseball base"
+  ],
+  "added": [
+   "wine bottle"
+  ],
+  "standard": [
+   "baseball",
+   "baseball base",
+   "baseball bat",
+   "baseball glove",
+   "home plate (baseball)",
+   "mound (baseball)"
+  ]
+ }
+}

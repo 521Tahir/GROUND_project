@@ -1,0 +1,2555 @@
+{
+ "goneki": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sports ball",
+     "skateboard"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "skateboard",
+   "sports ball"
+  ]
+ },
+ "fazine": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "goneki",
+     "train"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "skateboard",
+   "sports ball",
+   "train"
+  ]
+ },
+ "fagogo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fazine",
+     "car"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "car",
+   "skateboard",
+   "sports ball",
+   "train"
+  ]
+ },
+ "fanelu": {
+  "family": "D4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fagogo",
+     "snowboard"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "car",
+    "skateboard",
+    "snowboard",
+    "sports ball",
+    "train"
+   ]
+  },
+  "members": [
+   "car",
+   "skateboard",
+   "snowboard",
+   "sports ball",
+   "train"
+  ]
+ },
+ "nepuvo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tv",
+     "toilet"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "toilet",
+   "tv"
+  ]
+ },
+ "menepu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "nepuvo",
+     "zebra"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "toilet",
+   "tv",
+   "zebra"
+  ]
+ },
+ "netezi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "menepu",
+     "laptop"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "laptop",
+   "toilet",
+   "tv",
+   "zebra"
+  ]
+ },
+ "ludora": {
+  "family": "D4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "netezi",
+     "baseball bat"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "laptop",
+    "toilet",
+    "tv",
+    "zebra"
+   ]
+  },
+  "members": [
+   "baseball bat",
+   "laptop",
+   "toilet",
+   "tv",
+   "zebra"
+  ]
+ },
+ "nezigo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "umbrella"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "umbrella"
+  ]
+ },
+ "gomego": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "nezigo",
+     "bowl"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "bowl",
+   "umbrella"
+  ]
+ },
+ "nezizi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gomego",
+     "cell phone"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "bowl",
+   "cell phone",
+   "umbrella"
+  ]
+ },
+ "melufa": {
+  "family": "D4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "nezizi",
+     "chair"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "bowl",
+    "cell phone",
+    "chair",
+    "umbrella"
+   ]
+  },
+  "members": [
+   "baseball bat",
+   "bowl",
+   "cell phone",
+   "chair",
+   "umbrella"
+  ]
+ },
+ "terazi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cake",
+     "motorcycle"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "cake",
+   "motorcycle"
+  ]
+ },
+ "tevodo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "terazi",
+     "fire hydrant"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "cake",
+   "fire hydrant",
+   "motorcycle"
+  ]
+ },
+ "gogopu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tevodo",
+     "bicycle"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "cake",
+   "fire hydrant",
+   "motorcycle"
+  ]
+ },
+ "teteme": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gogopu",
+     "refrigerator"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "cake",
+   "fire hydrant",
+   "motorcycle",
+   "refrigerator"
+  ]
+ },
+ "mekigo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "teteme",
+     "stop sign"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "cake",
+   "fire hydrant",
+   "motorcycle",
+   "refrigerator",
+   "stop sign"
+  ]
+ },
+ "gopupu": {
+  "family": "D6",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mekigo",
+     "toaster"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "bicycle",
+    "cake",
+    "fire hydrant",
+    "motorcycle",
+    "refrigerator",
+    "stop sign",
+    "toaster"
+   ]
+  },
+  "members": [
+   "bicycle",
+   "cake",
+   "fire hydrant",
+   "motorcycle",
+   "refrigerator",
+   "stop sign",
+   "toaster"
+  ]
+ },
+ "kivolu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dining table",
+     "bed"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bed",
+   "dining table"
+  ]
+ },
+ "fakite": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kivolu",
+     "truck"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bed",
+   "dining table",
+   "truck"
+  ]
+ },
+ "dorame": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fakite",
+     "microwave"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bed",
+   "dining table",
+   "microwave",
+   "truck"
+  ]
+ },
+ "meraki": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dorame",
+     "suitcase"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bed",
+   "dining table",
+   "microwave",
+   "suitcase",
+   "truck"
+  ]
+ },
+ "vorazi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "meraki",
+     "apple"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "apple",
+   "bed",
+   "dining table",
+   "microwave",
+   "suitcase",
+   "truck"
+  ]
+ },
+ "vogome": {
+  "family": "D6",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vorazi",
+     "clock"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "apple",
+    "bed",
+    "clock",
+    "dining table",
+    "microwave",
+    "suitcase",
+    "truck"
+   ]
+  },
+  "members": [
+   "apple",
+   "bed",
+   "clock",
+   "dining table",
+   "microwave",
+   "suitcase",
+   "truck"
+  ]
+ },
+ "putego": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bus",
+     "microwave"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bus",
+   "microwave"
+  ]
+ },
+ "zifate": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "putego",
+     "boat"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "bus",
+   "microwave"
+  ]
+ },
+ "vonezi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zifate",
+     "frisbee"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "bus",
+   "frisbee",
+   "microwave"
+  ]
+ },
+ "domeme": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vonezi",
+     "banana"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "banana",
+   "boat",
+   "bus",
+   "frisbee",
+   "microwave"
+  ]
+ },
+ "tevopu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "domeme",
+     "zebra"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "banana",
+   "boat",
+   "bus",
+   "frisbee",
+   "microwave",
+   "zebra"
+  ]
+ },
+ "mepune": {
+  "family": "D6",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tevopu",
+     "baseball glove"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "banana",
+    "baseball glove",
+    "boat",
+    "bus",
+    "frisbee",
+    "microwave",
+    "zebra"
+   ]
+  },
+  "members": [
+   "banana",
+   "baseball glove",
+   "boat",
+   "bus",
+   "frisbee",
+   "microwave",
+   "zebra"
+  ]
+ },
+ "lukivo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "train",
+     "giraffe"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "giraffe",
+   "train"
+  ]
+ },
+ "gomefa": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "lukivo",
+     "mouse"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "giraffe",
+   "mouse",
+   "train"
+  ]
+ },
+ "mezido": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gomefa",
+     "scissors"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "giraffe",
+   "mouse",
+   "scissors",
+   "train"
+  ]
+ },
+ "negome": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mezido",
+     "surfboard"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "giraffe",
+   "mouse",
+   "scissors",
+   "surfboard",
+   "train"
+  ]
+ },
+ "mekipu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "negome",
+     "dog"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "dog",
+   "giraffe",
+   "mouse",
+   "scissors",
+   "surfboard",
+   "train"
+  ]
+ },
+ "gofalu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mekipu",
+     "sink"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "dog",
+   "giraffe",
+   "mouse",
+   "scissors",
+   "sink",
+   "surfboard",
+   "train"
+  ]
+ },
+ "luvofa": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gofalu",
+     "fork"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "dog",
+   "fork",
+   "giraffe",
+   "mouse",
+   "scissors",
+   "sink",
+   "surfboard",
+   "train"
+  ]
+ },
+ "lupulu": {
+  "family": "D8",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "luvofa",
+     "cup"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "cup",
+    "dog",
+    "fork",
+    "giraffe",
+    "mouse",
+    "scissors",
+    "sink",
+    "surfboard",
+    "train"
+   ]
+  },
+  "members": [
+   "cup",
+   "dog",
+   "fork",
+   "giraffe",
+   "mouse",
+   "scissors",
+   "sink",
+   "surfboard",
+   "train"
+  ]
+ },
+ "tegora": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "scissors",
+     "tv"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "scissors",
+   "tv"
+  ]
+ },
+ "rakizi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tegora",
+     "book"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "book",
+   "scissors",
+   "tv"
+  ]
+ },
+ "kifate": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "rakizi",
+     "boat"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "book",
+   "scissors",
+   "tv"
+  ]
+ },
+ "lulufa": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kifate",
+     "refrigerator"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "book",
+   "refrigerator",
+   "scissors",
+   "tv"
+  ]
+ },
+ "kizime": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "lulufa",
+     "knife"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "book",
+   "knife",
+   "refrigerator",
+   "scissors",
+   "tv"
+  ]
+ },
+ "gonezi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kizime",
+     "remote"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "book",
+   "knife",
+   "refrigerator",
+   "remote",
+   "scissors",
+   "tv"
+  ]
+ },
+ "mevogo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gonezi",
+     "cell phone"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "book",
+   "cell phone",
+   "knife",
+   "refrigerator",
+   "remote",
+   "scissors",
+   "tv"
+  ]
+ },
+ "vorate": {
+  "family": "D8",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mevogo",
+     "orange"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "boat",
+    "book",
+    "cell phone",
+    "knife",
+    "orange",
+    "refrigerator",
+    "remote",
+    "scissors",
+    "tv"
+   ]
+  },
+  "members": [
+   "boat",
+   "book",
+   "cell phone",
+   "knife",
+   "orange",
+   "refrigerator",
+   "remote",
+   "scissors",
+   "tv"
+  ]
+ },
+ "pumevo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hot dog",
+     "broccoli"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "broccoli",
+   "hot dog"
+  ]
+ },
+ "rafavo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pumevo",
+     "baseball bat"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "broccoli",
+   "hot dog"
+  ]
+ },
+ "votego": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "rafavo",
+     "knife"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "broccoli",
+   "hot dog",
+   "knife"
+  ]
+ },
+ "gonepu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "votego",
+     "bear"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "bear",
+   "broccoli",
+   "hot dog",
+   "knife"
+  ]
+ },
+ "gotevo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gonepu",
+     "cup"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "bear",
+   "broccoli",
+   "cup",
+   "hot dog",
+   "knife"
+  ]
+ },
+ "dokira": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gotevo",
+     "bowl"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "bear",
+   "bowl",
+   "broccoli",
+   "cup",
+   "hot dog",
+   "knife"
+  ]
+ },
+ "teteki": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dokira",
+     "bird"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "bear",
+   "bird",
+   "bowl",
+   "broccoli",
+   "cup",
+   "hot dog",
+   "knife"
+  ]
+ },
+ "merazi": {
+  "family": "D8",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "teteki",
+     "backpack"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "backpack",
+    "baseball bat",
+    "bear",
+    "bird",
+    "bowl",
+    "broccoli",
+    "cup",
+    "hot dog",
+    "knife"
+   ]
+  },
+  "members": [
+   "backpack",
+   "baseball bat",
+   "bear",
+   "bird",
+   "bowl",
+   "broccoli",
+   "cup",
+   "hot dog",
+   "knife"
+  ]
+ },
+ "donezi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "parking meter",
+     "pizza"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "parking meter",
+   "pizza"
+  ]
+ },
+ "gozine": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "donezi",
+     "elephant"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "elephant",
+   "parking meter",
+   "pizza"
+  ]
+ },
+ "zivoki": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gozine",
+     "suitcase"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase"
+  ]
+ },
+ "purado": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zivoki",
+     "surfboard"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard"
+  ]
+ },
+ "zigone": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "purado",
+     "cow"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard"
+  ]
+ },
+ "melupu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zigone",
+     "broccoli"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard"
+  ]
+ },
+ "rafafa": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "melupu",
+     "toilet"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard",
+   "toilet"
+  ]
+ },
+ "ziluvo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "rafafa",
+     "toothbrush"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard",
+   "toilet",
+   "toothbrush"
+  ]
+ },
+ "ragora": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ziluvo",
+     "tie"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard",
+   "tie",
+   "toilet",
+   "toothbrush"
+  ]
+ },
+ "gonedo": {
+  "family": "D10",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ragora",
+     "baseball bat"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "broccoli",
+    "cow",
+    "elephant",
+    "parking meter",
+    "pizza",
+    "suitcase",
+    "surfboard",
+    "tie",
+    "toilet",
+    "toothbrush"
+   ]
+  },
+  "members": [
+   "baseball bat",
+   "broccoli",
+   "cow",
+   "elephant",
+   "parking meter",
+   "pizza",
+   "suitcase",
+   "surfboard",
+   "tie",
+   "toilet",
+   "toothbrush"
+  ]
+ },
+ "nenedo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cake",
+     "bowl"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bowl",
+   "cake"
+  ]
+ },
+ "nefaki": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "nenedo",
+     "vase"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bowl",
+   "cake",
+   "vase"
+  ]
+ },
+ "ludote": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "nefaki",
+     "bicycle"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "vase"
+  ]
+ },
+ "mekime": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ludote",
+     "cat"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "vase"
+  ]
+ },
+ "putepu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mekime",
+     "toothbrush"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "toothbrush",
+   "vase"
+  ]
+ },
+ "puzipu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "putepu",
+     "sink"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "sink",
+   "toothbrush",
+   "vase"
+  ]
+ },
+ "volugo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "puzipu",
+     "scissors"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "scissors",
+   "sink",
+   "toothbrush",
+   "vase"
+  ]
+ },
+ "pumeki": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "volugo",
+     "orange"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "orange",
+   "scissors",
+   "sink",
+   "toothbrush",
+   "vase"
+  ]
+ },
+ "tezizi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pumeki",
+     "horse"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "horse",
+   "orange",
+   "scissors",
+   "sink",
+   "toothbrush",
+   "vase"
+  ]
+ },
+ "falume": {
+  "family": "D10",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tezizi",
+     "dining table"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "bicycle",
+    "bowl",
+    "cake",
+    "cat",
+    "dining table",
+    "horse",
+    "orange",
+    "scissors",
+    "sink",
+    "toothbrush",
+    "vase"
+   ]
+  },
+  "members": [
+   "bicycle",
+   "bowl",
+   "cake",
+   "cat",
+   "dining table",
+   "horse",
+   "orange",
+   "scissors",
+   "sink",
+   "toothbrush",
+   "vase"
+  ]
+ },
+ "tepuvo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zebra",
+     "sandwich"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "sandwich",
+   "zebra"
+  ]
+ },
+ "pufara": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tepuvo",
+     "fire hydrant"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "fire hydrant",
+   "sandwich",
+   "zebra"
+  ]
+ },
+ "dokigo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pufara",
+     "boat"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "fire hydrant",
+   "sandwich",
+   "zebra"
+  ]
+ },
+ "dododo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dokigo",
+     "person"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "boat",
+   "fire hydrant",
+   "person",
+   "sandwich",
+   "zebra"
+  ]
+ },
+ "zitevo": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dododo",
+     "backpack"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "person",
+   "sandwich",
+   "zebra"
+  ]
+ },
+ "kitefa": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zitevo",
+     "skateboard"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "person",
+   "sandwich",
+   "skateboard",
+   "zebra"
+  ]
+ },
+ "zidopu": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kitefa",
+     "stop sign"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "person",
+   "sandwich",
+   "skateboard",
+   "stop sign",
+   "zebra"
+  ]
+ },
+ "godozi": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zidopu",
+     "horse"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "horse",
+   "person",
+   "sandwich",
+   "skateboard",
+   "stop sign",
+   "zebra"
+  ]
+ },
+ "nefane": {
+  "family": "D-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "godozi",
+     "refrigerator"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "horse",
+   "person",
+   "refrigerator",
+   "sandwich",
+   "skateboard",
+   "stop sign",
+   "zebra"
+  ]
+ },
+ "fagopu": {
+  "family": "D10",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "nefane",
+     "umbrella"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "backpack",
+    "boat",
+    "fire hydrant",
+    "horse",
+    "person",
+    "refrigerator",
+    "sandwich",
+    "skateboard",
+    "stop sign",
+    "umbrella",
+    "zebra"
+   ]
+  },
+  "members": [
+   "backpack",
+   "boat",
+   "fire hydrant",
+   "horse",
+   "person",
+   "refrigerator",
+   "sandwich",
+   "skateboard",
+   "stop sign",
+   "umbrella",
+   "zebra"
+  ]
+ },
+ "zipuki": {
+  "family": "E-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "toothbrush",
+     "zebra",
+     "mouse"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bowl",
+   "mouse",
+   "toothbrush",
+   "zebra"
+  ]
+ },
+ "nezilu": {
+  "family": "E",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zipuki",
+     "hair drier",
+     "donut"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toothbrush",
+     "hair drier"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "horse",
+     "scissors"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "bowl",
+    "donut",
+    "horse",
+    "mouse",
+    "scissors",
+    "zebra"
+   ]
+  },
+  "members": [
+   "bowl",
+   "donut",
+   "horse",
+   "mouse",
+   "scissors",
+   "zebra"
+  ]
+ },
+ "fatera": {
+  "family": "E-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "keyboard",
+     "bench",
+     "sandwich",
+     "surfboard"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "bench",
+   "keyboard",
+   "sandwich",
+   "surfboard"
+  ]
+ },
+ "vokime": {
+  "family": "E",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fatera",
+     "knife",
+     "boat"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "bench",
+     "knife"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "parking meter",
+     "hot dog"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "boat",
+    "hot dog",
+    "keyboard",
+    "parking meter",
+    "sandwich",
+    "surfboard"
+   ]
+  },
+  "members": [
+   "boat",
+   "hot dog",
+   "keyboard",
+   "parking meter",
+   "sandwich",
+   "surfboard"
+  ]
+ },
+ "kivogo": {
+  "family": "E-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "remote",
+     "traffic light",
+     "knife",
+     "vase"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "knife",
+   "remote",
+   "traffic light",
+   "vase"
+  ]
+ },
+ "kirate": {
+  "family": "E",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "kivogo",
+     "dog",
+     "bicycle"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "traffic light",
+     "dog"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "broccoli",
+     "wine glass"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "bicycle",
+    "broccoli",
+    "knife",
+    "remote",
+    "vase",
+    "wine glass"
+   ]
+  },
+  "members": [
+   "bicycle",
+   "broccoli",
+   "knife",
+   "remote",
+   "vase",
+   "wine glass"
+  ]
+ },
+ "falugo": {
+  "family": "E-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "surfboard",
+     "train",
+     "parking meter",
+     "cell phone"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "cell phone",
+   "parking meter",
+   "surfboard",
+   "train"
+  ]
+ },
+ "tezivo": {
+  "family": "E",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "falugo",
+     "frisbee",
+     "dog"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "train",
+     "frisbee"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "skis",
+     "toilet"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "cell phone",
+    "dog",
+    "parking meter",
+    "skis",
+    "surfboard",
+    "toilet"
+   ]
+  },
+  "members": [
+   "cell phone",
+   "dog",
+   "parking meter",
+   "skis",
+   "surfboard",
+   "toilet"
+  ]
+ },
+ "zirapu": {
+  "family": "E-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "traffic light",
+     "cake",
+     "baseball glove",
+     "umbrella"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball glove",
+   "cake",
+   "traffic light",
+   "umbrella"
+  ]
+ },
+ "dogozi": {
+  "family": "E",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zirapu",
+     "airplane",
+     "snowboard"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cake",
+     "airplane"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "scissors",
+     "dining table"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "baseball glove",
+    "dining table",
+    "scissors",
+    "snowboard",
+    "traffic light",
+    "umbrella"
+   ]
+  },
+  "members": [
+   "baseball glove",
+   "dining table",
+   "scissors",
+   "snowboard",
+   "traffic light",
+   "umbrella"
+  ]
+ },
+ "vozite": {
+  "family": "E-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "traffic light",
+     "broccoli",
+     "baseball bat"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": [
+   "baseball bat",
+   "broccoli",
+   "sink",
+   "traffic light"
+  ]
+ },
+ "menezi": {
+  "family": "E",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vozite",
+     "cow",
+     "handbag"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "traffic light",
+     "cow"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "spoon",
+     "cake"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "ok",
+   "members": [
+    "baseball bat",
+    "broccoli",
+    "cake",
+    "handbag",
+    "sink",
+    "spoon"
+   ]
+  },
+  "members": [
+   "baseball bat",
+   "broccoli",
+   "cake",
+   "handbag",
+   "sink",
+   "spoon"
+  ]
+ },
+ "netete": {
+  "family": "I-cycle",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vokipu",
+     "motorcycle"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "vokipu": {
+  "family": "I-cycle-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "netete",
+     "dining table",
+     "baseball glove"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": []
+ },
+ "zikilu": {
+  "family": "I-cycle",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "famezi",
+     "knife"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "famezi": {
+  "family": "I-cycle-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "zikilu",
+     "snowboard",
+     "bowl"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": []
+ },
+ "ziludo": {
+  "family": "I-cycle",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "gofazi",
+     "dining table"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "gofazi": {
+  "family": "I-cycle-helper",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "ziludo",
+     "horse",
+     "pizza"
+    ]
+   }
+  ],
+  "expect": null,
+  "members": []
+ },
+ "melute": {
+  "family": "I-contradiction",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "bicycle",
+     "cup"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "couch"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "couch"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "lufapu": {
+  "family": "I-contradiction",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "motorcycle",
+     "cake"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "microwave"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "microwave"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "lugora": {
+  "family": "I-contradiction",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vase",
+     "banana",
+     "knife"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "remote"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "remote"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "fadogo": {
+  "family": "I-attribute",
+  "rules": [
+   {
+    "type": "attribute",
+    "of": [
+     "car"
+    ],
+    "attr": "red"
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "ranedo": {
+  "family": "I-attribute",
+  "rules": [
+   {
+    "type": "attribute",
+    "of": [
+     "dog"
+    ],
+    "attr": "sitting on a couch"
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "voravo": {
+  "family": "I-attribute",
+  "rules": [
+   {
+    "type": "attribute",
+    "of": [
+     "cup"
+    ],
+    "attr": "made of glass"
+   }
+  ],
+  "expect": {
+   "status": "invalid"
+  },
+  "members": []
+ },
+ "kimeme": {
+  "family": "V-oov",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "tv",
+     "motorcycle",
+     "scooter"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "partial",
+   "members": [
+    "clock",
+    "motorcycle",
+    "tv"
+   ]
+  },
+  "members": []
+ },
+ "tedofa": {
+  "family": "V-oov",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "stop sign",
+     "teddy bear",
+     "wheelbarrow"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "partial",
+   "members": [
+    "backpack",
+    "stop sign",
+    "teddy bear"
+   ]
+  },
+  "members": []
+ },
+ "zizite": {
+  "family": "V-oov",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "backpack",
+     "handbag",
+     "tricycle"
+    ]
+   }
+  ],
+  "expect": {
+   "status": "partial",
+   "members": [
+    "airplane",
+    "backpack",
+    "handbag"
+   ]
+  },
+  "members": []
+ }
+}

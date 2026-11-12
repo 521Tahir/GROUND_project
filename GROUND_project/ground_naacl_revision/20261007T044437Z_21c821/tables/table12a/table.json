@@ -1,0 +1,202 @@
+{
+ "title": "DEV sweeps (GQA-dev n=500; GROUND-X v2.3 checkpoints seeds 0-2). Asterisk = deployed.",
+ "columns": [
+  "GQA-dev acc"
+ ],
+ "rows": [
+  {
+   "row": "AGCA lambda=0.0",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.2 (3)",
+    "mean": 76.06666666666666,
+    "sd": 1.1718930554164664,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.0_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.0_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.0_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "AGCA lambda=0.25",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.0 (3)",
+    "mean": 76.06666666666666,
+    "sd": 0.9865765724632505,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.25_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.25_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.25_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "AGCA lambda=0.5 *",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.4 (3)",
+    "mean": 76.13333333333334,
+    "sd": 1.446835627614043,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.5_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.5_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam0.5_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "AGCA lambda=1.0",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.3 (3)",
+    "mean": 76.06666666666668,
+    "sd": 1.3316656236958813,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam1.0_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam1.0_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam1.0_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "AGCA lambda=2.0",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.1 (3)",
+    "mean": 76.13333333333334,
+    "sd": 1.1015141094572232,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam2.0_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam2.0_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_lam2.0_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "router k=1",
+   "GQA-dev acc": {
+    "text": "76.3\u00b11.2 (3)",
+    "mean": 76.26666666666667,
+    "sd": 1.1718930554164664,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k1_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k1_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k1_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "router k=4",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.4 (3)",
+    "mean": 76.13333333333334,
+    "sd": 1.446835627614043,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k4_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k4_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k4_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "router k=8 *",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.4 (3)",
+    "mean": 76.13333333333334,
+    "sd": 1.446835627614043,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k8_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k8_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k8_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "router k=16",
+   "GQA-dev acc": {
+    "text": "76.0\u00b11.4 (3)",
+    "mean": 76.0,
+    "sd": 1.4422205101856025,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k16_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k16_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k16_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "router k=32",
+   "GQA-dev acc": {
+    "text": "76.1\u00b11.2 (3)",
+    "mean": 76.06666666666666,
+    "sd": 1.1718930554164664,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k32_gqa_dev_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k32_gqa_dev_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E10/E10_ground_gx23_k32_gqa_dev_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "notes": [
+  "Flat within seed noise: the deployed values are operating choices, not unique optima."
+ ],
+ "generated_utc": "2026-10-08T07:15:08Z"
+}

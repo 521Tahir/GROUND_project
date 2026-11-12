@@ -1,0 +1,179 @@
+{
+ "source": "Open Images V4 bbox_labels_600_hierarchy.json (CC BY 4.0)",
+ "coco_mapped": 78,
+ "coco_unmapped": [
+  "cow",
+  "frisbee"
+ ],
+ "n_categories": 21,
+ "categories": {
+  "animal": [
+   "bear",
+   "bird",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ],
+  "carnivore": [
+   "bear",
+   "cat",
+   "dog",
+   "teddy bear"
+  ],
+  "clothing": [
+   "backpack",
+   "baseball glove",
+   "handbag",
+   "suitcase",
+   "tie",
+   "umbrella"
+  ],
+  "fashion accessory": [
+   "baseball glove",
+   "handbag",
+   "tie",
+   "umbrella"
+  ],
+  "food": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "carrot",
+   "donut",
+   "hot dog",
+   "orange",
+   "pizza",
+   "sandwich"
+  ],
+  "fruit": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "furniture": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "home appliance": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "kitchen appliance": [
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "kitchen utensil": [
+   "fork",
+   "knife",
+   "spoon"
+  ],
+  "kitchenware": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "knife",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "wine glass"
+  ],
+  "land vehicle": [
+   "bicycle",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ],
+  "luggage and bags": [
+   "backpack",
+   "handbag",
+   "suitcase"
+  ],
+  "mammal": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "teddy bear",
+   "zebra"
+  ],
+  "plumbing fixture": [
+   "sink",
+   "toilet"
+  ],
+  "sports equipment": [
+   "baseball bat",
+   "baseball glove",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ],
+  "tableware": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "spoon",
+   "wine glass"
+  ],
+  "tool": [
+   "bottle",
+   "fork",
+   "knife",
+   "scissors",
+   "spoon",
+   "toothbrush"
+  ],
+  "toy": [
+   "kite",
+   "teddy bear"
+  ],
+  "vegetable": [
+   "broccoli",
+   "carrot"
+  ],
+  "vehicle": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ]
+ },
+ "dev": {
+  "n_q": 884,
+  "yes": 442,
+  "images": 140
+ },
+ "test": {
+  "n_q": 1538,
+  "yes": 769,
+  "images": 274
+ }
+}

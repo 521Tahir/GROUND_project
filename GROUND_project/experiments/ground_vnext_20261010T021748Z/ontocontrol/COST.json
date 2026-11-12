@@ -1,0 +1,10 @@
+{
+ "leaf_evidence_80_leaves_per_image_s": {
+  "1": 9.67,
+  "2": 9.39,
+  "3": 14.05,
+  "4": 6.28
+ },
+ "baselines_job_s_total": 1363.3463668823242,
+ "note": "shared A6000 cards (other jobs running) -> upper bounds; leaf evidence is computed once per image and reused by every ontology and question; lens variant needs one prefill per image and no per-question pass"
+}

@@ -1,0 +1,54 @@
+{
+ "n_images": 315,
+ "stats": {
+  "T_rel": {
+   "changed_frac": 0.6158730158730159,
+   "median_first_divergence_word": 4,
+   "dep_mention_T0": 0.2698412698412698,
+   "dep_mention_cond": 0.22857142857142856,
+   "C_mention_T0": 0.8095238095238095,
+   "C_mention_cond": 0.8412698412698413,
+   "dep_mention_delta_ci95": [
+    -0.0761904761904762,
+    -0.006349206349206349
+   ],
+   "C_mention_delta_ci95": [
+    0.0031746031746031746,
+    0.06031746031746032
+   ]
+  },
+  "T_irr": {
+   "changed_frac": 0.23174603174603176,
+   "median_first_divergence_word": 4,
+   "dep_mention_T0": 0.2698412698412698,
+   "dep_mention_cond": 0.25396825396825395,
+   "C_mention_T0": 0.8095238095238095,
+   "C_mention_cond": 0.8095238095238095,
+   "dep_mention_delta_ci95": [
+    -0.044444444444444446,
+    0.012698412698412698
+   ],
+   "C_mention_delta_ci95": [
+    -0.015873015873015872,
+    0.015873015873015872
+   ]
+  },
+  "T_rest": {
+   "changed_frac": 0.1365079365079365,
+   "median_first_divergence_word": 3,
+   "dep_mention_T0": 0.2698412698412698,
+   "dep_mention_cond": 0.26031746031746034,
+   "C_mention_T0": 0.8095238095238095,
+   "C_mention_cond": 0.819047619047619,
+   "dep_mention_delta_ci95": [
+    -0.02857142857142857,
+    0.009523809523809525
+   ],
+   "C_mention_delta_ci95": [
+    -0.0031746031746031746,
+    0.025396825396825397
+   ]
+  }
+ },
+ "note": "T_rest vs T0 = run-to-run nondeterminism floor of the config-B caption path (bf16 kernels + S-CRD state); effects must exceed it"
+}

@@ -1,0 +1,21 @@
+{
+ "n_images": 20,
+ "mean": {
+  "prefill_s": 2.6098085468518546,
+  "leaf_s_mean": 0.13992245390724053,
+  "leaves": 45.05,
+  "b1_s_mean": 0.14860296301281736,
+  "questions": 10.9
+ },
+ "onto_evidence_per_image_s": 8.91331509537304,
+ "onto_per_question_s": 0.8177353298507376,
+ "b1_per_question_s_no_reuse": 2.758411509864672,
+ "b1_per_question_s_prefix_shared": 0.38803493978821685,
+ "onto_per_question_N_ontologies": {
+  "1": 0.8177353298507376,
+  "2": 0.4088676649253688,
+  "5": 0.1635470659701475,
+  "10": 0.08177353298507375
+ },
+ "gpu_memory_used_mb_at_end": "36999"
+}

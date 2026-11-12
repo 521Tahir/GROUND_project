@@ -1,0 +1,526 @@
+{
+ "user:Apparel & Accessories": {
+  "raw": " handbag, tie",
+  "members": [
+   "handbag",
+   "tie"
+  ],
+  "reasoner_members": [
+   "handbag",
+   "tie"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 6.110653400421143,
+  "gen_tokens": 88,
+  "prompt_tokens": 331
+ },
+ "user:Electronics": {
+  "raw": " cell phone, laptop, keyboard, remote",
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "reasoner_members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 5.586956977844238,
+  "gen_tokens": 109,
+  "prompt_tokens": 351
+ },
+ "user:Electronics Accessories": {
+  "raw": " keyboard, remote",
+  "members": [
+   "keyboard",
+   "remote"
+  ],
+  "reasoner_members": [
+   "keyboard",
+   "remote"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 7.9127466678619385,
+  "gen_tokens": 161,
+  "prompt_tokens": 328
+ },
+ "user:Food, Beverages & Tobacco": {
+  "raw": " apple, banana, orange, broccoli, carrot, donut",
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 13.480005264282227,
+  "gen_tokens": 244,
+  "prompt_tokens": 429
+ },
+ "user:Food Items": {
+  "raw": " apple, banana, orange, broccoli, carrot, donut",
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 16.30462098121643,
+  "gen_tokens": 340,
+  "prompt_tokens": 405
+ },
+ "user:Fruits & Vegetables": {
+  "raw": " apple, banana, orange, broccoli, carrot",
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 9.476850032806396,
+  "gen_tokens": 192,
+  "prompt_tokens": 385
+ },
+ "user:Fresh & Frozen Fruits": {
+  "raw": " apple, banana, orange",
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "reasoner_members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 4.498913764953613,
+  "gen_tokens": 86,
+  "prompt_tokens": 335
+ },
+ "user:Fresh & Frozen Vegetables": {
+  "raw": " broccoli, carrot",
+  "members": [
+   "broccoli",
+   "carrot"
+  ],
+  "reasoner_members": [
+   "broccoli",
+   "carrot"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 1.9808342456817627,
+  "gen_tokens": 31,
+  "prompt_tokens": 332
+ },
+ "user:Furniture": {
+  "raw": " bench, chair, couch",
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "reasoner_members": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 5.084528923034668,
+  "gen_tokens": 98,
+  "prompt_tokens": 329
+ },
+ "user:Hardware": {
+  "raw": " sink, toilet",
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "reasoner_members": [
+   "sink",
+   "toilet"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 4.52657675743103,
+  "gen_tokens": 86,
+  "prompt_tokens": 360
+ },
+ "user:Plumbing": {
+  "raw": " sink, toilet",
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "reasoner_members": [
+   "sink",
+   "toilet"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 3.595290184020996,
+  "gen_tokens": 66,
+  "prompt_tokens": 346
+ },
+ "user:Plumbing Fixtures": {
+  "raw": " sink, toilet",
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "reasoner_members": [
+   "sink",
+   "toilet"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 4.119892835617065,
+  "gen_tokens": 77,
+  "prompt_tokens": 330
+ },
+ "user:Health & Beauty": {
+  "raw": " hair drier, toothbrush",
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 5.974860906600952,
+  "gen_tokens": 117,
+  "prompt_tokens": 347
+ },
+ "user:Personal Care": {
+  "raw": " hair drier, toothbrush",
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "reasoner_members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 4.866577386856079,
+  "gen_tokens": 93,
+  "prompt_tokens": 329
+ },
+ "user:Home & Garden": {
+  "raw": " clock, vase, microwave, oven, refrigerator, toaster, bowl, fork, spoon**",
+  "members": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "reasoner_members": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 14.357767105102539,
+  "gen_tokens": 294,
+  "prompt_tokens": 429
+ },
+ "user:Decor": {
+  "raw": " clock, vase",
+  "members": [
+   "clock",
+   "vase"
+  ],
+  "reasoner_members": [
+   "clock",
+   "vase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 5.714946985244751,
+  "gen_tokens": 111,
+  "prompt_tokens": 324
+ },
+ "user:Kitchen & Dining": {
+  "raw": " microwave, oven, refrigerator, toaster, bowl, fork, spoon.",
+  "members": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 8.55040192604065,
+  "gen_tokens": 170,
+  "prompt_tokens": 391
+ },
+ "user:Kitchen Appliances": {
+  "raw": " microwave, oven, refrigerator, toaster",
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "reasoner_members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 18.20492672920227,
+  "gen_tokens": 372,
+  "prompt_tokens": 332
+ },
+ "user:Tableware": {
+  "raw": " bowl, fork, spoon",
+  "members": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "reasoner_members": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 6.136958360671997,
+  "gen_tokens": 97,
+  "prompt_tokens": 345
+ },
+ "user:Flatware": {
+  "raw": " fork, spoon",
+  "members": [
+   "fork",
+   "spoon"
+  ],
+  "reasoner_members": [
+   "fork",
+   "spoon"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 6.617629528045654,
+  "gen_tokens": 123,
+  "prompt_tokens": 326
+ },
+ "user:Luggage & Bags": {
+  "raw": " backpack, suitcase",
+  "members": [
+   "backpack",
+   "suitcase"
+  ],
+  "reasoner_members": [
+   "backpack",
+   "suitcase"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 4.3784873485565186,
+  "gen_tokens": 81,
+  "prompt_tokens": 330
+ },
+ "user:Sporting Goods": {
+  "raw": " baseball bat, bicycle, skateboard, surfboard, skis, snowboard",
+  "members": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "reasoner_members": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 14.968000888824463,
+  "gen_tokens": 305,
+  "prompt_tokens": 404
+ },
+ "user:Outdoor Recreation": {
+  "raw": " bicycle, skateboard, surfboard, skis, snowboard",
+  "members": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "reasoner_members": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 10.883854627609253,
+  "gen_tokens": 220,
+  "prompt_tokens": 382
+ },
+ "user:Winter Sports & Activities": {
+  "raw": " skis, snowboard",
+  "members": [
+   "skis",
+   "snowboard"
+  ],
+  "reasoner_members": [
+   "skis",
+   "snowboard"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 4.158879280090332,
+  "gen_tokens": 77,
+  "prompt_tokens": 356
+ },
+ "user:Skiing & Snowboarding": {
+  "raw": " skis, snowboard",
+  "members": [
+   "skis",
+   "snowboard"
+  ],
+  "reasoner_members": [
+   "skis",
+   "snowboard"
+  ],
+  "exact": true,
+  "missing": [],
+  "extra": [],
+  "family": "RETAIL",
+  "gen_s": 5.842801809310913,
+  "gen_tokens": 113,
+  "prompt_tokens": 336
+ }
+}

@@ -1,0 +1,6 @@
+{"bench": "partialmix", "split": "dev", "image_id": 2613, "category": "PM-P3-1", "m_bin": -7.121910095214844, "tri": {"yes": 21.401493072509766, "no": 25.13930320739746, "unknown": 28.252094268798828}, "seconds": 0.8140051364898682}
+{"bench": "partialmix", "split": "dev", "image_id": 2613, "category": "Personal Care", "m_bin": -5.7482147216796875, "tri": {"yes": 21.908891677856445, "no": 24.76617431640625, "unknown": 27.60059356689453}, "seconds": 0.27649784088134766}
+{"bench": "partialmix", "split": "dev", "image_id": 2613, "category": "Apparel & Accessories", "m_bin": -4.123041152954102, "tri": {"yes": 22.543180465698242, "no": 24.523414611816406, "unknown": 26.72563934326172}, "seconds": 0.3096427917480469}
+{"bench": "boolv3", "split": "test", "image_id": 581560, "category": "dazezek", "m_bin": -6.497722625732422, "seconds": 0.22942471504211426}
+{"bench": "boolv3", "split": "test", "image_id": 581560, "category": "mikepuk", "m_bin": -3.8724842071533203, "seconds": 0.09294319152832031}
+{"bench": "boolv3", "split": "test", "image_id": 581560, "category": "rapuzesh", "m_bin": -4.623836517333984, "seconds": 0.24510908126831055}

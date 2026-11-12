@@ -1,0 +1,53 @@
+% GROUND — propositions with proofs, each tied to the implementation it describes (see ASSUMPTIONS_AND_SCOPE.md).
+\section{Formal statements}
+
+\paragraph{Notation.} $\mathcal T$ is the EL$^\bot$ T-Box available to the generator ($\mathcal T_{\mathrm{train}}$);
+$\mathrm{anc}(C)=\{D\neq C:\mathcal T\models C\sqsubseteq D\}$; $\mathrm{Disj}(C,D)=\mathbf 1[\mathcal T\models C\sqcap D\sqsubseteq\bot]$;
+for an entity $e$ the cached evidence is $q(\cdot\mid e)\in[0,1]^{N_C}$ and $S_t(e)$ its set of completed positive assertions before step $t$.
+
+\begin{proposition}[Entity locality of the conflict score]
+Fix $\mathcal T$, an entity $e$, its evidence $q(\cdot\mid e)$ and history $S_t(e)$. For every $C$,
+$\mathrm{conflict}_t(C,e)=\max_{D:\mathrm{Disj}(C,D)=1}\max\{q(D\mid e)\,\mathbf 1[q(D\mid e)\ge\tau_{dj}],\ \mathbf 1[D(e)\in S_t(e)]\}$
+is unchanged by any modification of the evidence or assertion history of a different entity $e'\neq e$.
+\end{proposition}
+\begin{proof}
+The expression is a composition of maxima over a set determined by $\mathcal T$ alone, of functions of $q(D\mid e)$ and $S_t(e)$ only.
+No term depends on $e'$. (Implementation: \texttt{abox.entity\_conflict\_detail(ab, cid, k, disj, asserted)} reads \texttt{ab.evidence[k]} and \texttt{asserted[k]} for the single entity $k$.)
+\end{proof}
+\noindent\emph{Scope.} The statement is module-level. Attention normalisation over all keys, the routing of later tokens and the fused margin $m_t$ depend on the whole prefix, so whole-generation invariance does not follow (E3 measures the residual on \emph{coexist} claims).
+
+\begin{proposition}[Relative odds under consistency-regularised decoding]
+Let $\bar\pi_t=\mathrm{softmax}(l_t)$ and $\pi_t(w)=\exp(l_t(w)-U_t(w))/\sum_u\exp(l_t(u)-U_t(u))$ with $U_t\ge 0$ and $U_t(w)=0$ for $w$ outside the top-$K$ candidate set. Then for all $w_1,w_2$,
+$\pi_t(w_1)/\pi_t(w_2)=\big[\bar\pi_t(w_1)/\bar\pi_t(w_2)\big]\exp\!\big(-(U_t(w_1)-U_t(w_2))\big).$
+\end{proposition}
+\begin{proof}
+$\pi_t(w)=\exp(l_t(w))\exp(-U_t(w))/Z'$ and $\bar\pi_t(w)=\exp(l_t(w))/Z$ with $Z,Z'$ independent of $w$; the ratio cancels $Z'$ and $Z$.
+\end{proof}
+\noindent\emph{Consequences and limits.} (i) Only odds \emph{ratios} are controlled; a penalised token can gain absolute probability when competing tokens are penalised more. (ii) With $U_t(w)=\min_{C\in\Gamma_t(w)}d_t(C,e_t)$, a token prefix shared by an unpenalised completion receives no penalty; penalties act on the \emph{completion}, not on truth. (iii) Nothing is claimed about tokens outside the top-$K$ set ($U_t=0$ there).
+
+\begin{proposition}[Soundness of joint verification]
+Let $R$ be a sound reasoner for the fragment of $\mathcal T$ (E8: HermiT agrees with the EL$^\bot$ closure on $\mathcal T_{\mathrm{train}}$), and let $S_Y$ be the set of extracted, entity-linked positive assertions of response $Y$, with $c_Y=1$ (non-empty and fully linked). If $J(Y)=1$, i.e.\ $R$ reports $\mathcal T\cup S_Y$ satisfiable and every $a\in S_Y$ passes the local check $L(a)$, then $S_Y$ is consistent with $\mathcal T$.
+\end{proposition}
+\begin{proof}
+$J(Y)=1$ implies $R$ returned ``satisfiable'' on $\mathcal T\cup S_Y$; soundness of $R$ gives satisfiability, i.e.\ consistency of $S_Y$ with $\mathcal T$. The local checks are additional conjuncts and cannot invalidate this conclusion.
+\end{proof}
+\noindent\emph{Scope.} Nothing is certified about unextracted claims, about perception, or about truth; and the implemented linker never abstains (Table~6: $C_{\mathrm{link}}=C_{\mathrm{elig}}=100\%$ by construction), so eligibility is not evidence of linking precision. In every deployed run $P_{\mathrm{joint,all}}=0$.
+
+\begin{proposition}[Conditional energy decrease of a normalised step]
+Let $f(h)=E(P(h))$ for fixed routing support and active axioms, $g=\nabla f(h)\neq 0$, and $h'=h-\alpha g$ with $\alpha=\eta_t\|h\|/(\|g\|+\epsilon)$. If $\nabla f$ is $L$-Lipschitz on the segment $[h,h']$, then
+$f(h')\le f(h)-\alpha\,(1-L\alpha/2)\,\|g\|^2,$ which is a strict decrease whenever $0<\alpha<2/L$.
+\end{proposition}
+\begin{proof}
+Descent lemma: $f(h')\le f(h)+\langle g,h'-h\rangle+\tfrac L2\|h'-h\|^2=f(h)-\alpha\|g\|^2+\tfrac L2\alpha^2\|g\|^2$.
+\end{proof}
+\noindent\emph{Scope.} $E$ contains $[\cdot]_+$ hinges and $|\cdot|$ terms and the support $K_t$ is discrete, so $L$-smoothness holds only on regions where the active hinge set and $K_t$ are constant; the condition on $\alpha$ is checked, not assumed. The deployed configuration uses $\eta=0$ (no step): the proposition does not describe the deployed numbers. Energy decrease is not factual improvement (E21/E50).
+
+\begin{proposition}[Truncation error of the raw attention bias]
+Let $b_{tj}=\sum_C r_t(C)\sum_D q_j(D)\hat\kappa(C,D)$ with $\sum_C r_t(C)=1$, $q_j(D)\ge0$, $|\hat\kappa|\le1$, and let $\tilde b_{tj}$ drop the terms with $D\notin S_j$ without renormalisation. Then $|b_{tj}-\tilde b_{tj}|\le\sum_{D\notin S_j}q_j(D)$.
+\end{proposition}
+\begin{proof}
+$b_{tj}-\tilde b_{tj}=\sum_C r_t(C)\sum_{D\notin S_j}q_j(D)\hat\kappa(C,D)$; bound $|\hat\kappa|\le1$ and $\sum_C r_t(C)=1$.
+\end{proof}
+\noindent\emph{What the implementation actually computes.} (a) $S_j$ = top-$4$ concepts of the entity's lifted posterior with raw values (no renormalisation) --- the bound applies as stated to this step. (b) The implemented bias is not $\sum_C\sum_D r\,q\,\hat\kappa(C,D)$ but the rank-64 signed model applied to the \emph{weighted signature sums}: $\tanh(\langle\sum_C w_C\phi_C,\sum_D q_D\phi_D\rangle-\langle\sum_C w_C\psi_C,\sum_D q_D\psi_D\rangle+\dots)$; because $\tanh$ is nonlinear this is not a weighted sum of pairwise $\hat\kappa$ (no exact linear low-rank aggregation exists for the tanh pair model), and the pre-$\tanh$ truncation error is bounded by the dropped mass times the signature norms, not by the mass alone. (c) The bias is then standardised over visual keys per text row and scaled by $\lambda$; standardisation divides by the row standard deviation, so the post-standardisation error is not bounded by $\sum_{D\notin S_j}q_j(D)$ and has to be measured (E6/E12 report measured approximation error). (d) The abstention gate $p_t$ is multiplied into the routing weights \emph{before} the compatibility model, so a per-row scalar is largely cancelled by the standardisation (ISSUE I27); the manuscript's Eq.~12 must be corrected to the implemented form.
+
+\paragraph{Complexity (as implemented).} Rank mode: $O(T_v\,m\,r+T_t\,k\,r+T_tT_vr)$ per layer for $m=4$, $k=8$, $r=64$; no $N\times N$ or $T_v\times k\times N$ tensor is formed. Exact-sparse mode: $O(T_tT_v k m)$ pairwise $\hat\kappa$ evaluations. Dense pairwise $\kappa$ is $O(N^2)$ memory and fails at $N=10^4$ on a 48\,GB card in the tested implementation (Table~12); this is a statement about that implementation, not a universal impossibility.

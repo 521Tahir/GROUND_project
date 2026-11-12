@@ -1,0 +1,6 @@
+# Files present in the working tree on 2026-11-12 but excluded from the GitHub snapshot (GitHub hard limit is 100 MB/file; 50 MB warns).
+# They are preserved in the off-server backup set (HOME_BACKUP_2026-11-11/T1_01) and on the server. Columns: bytes  sha256  path
+121711204  c556b4192e7398f05e6d9aa3beb9b1bda78770ad093cd37cecf3b10d384aa1bc  experiments/ground_results_v2_recovery_20261008T073246Z/results/P3_scrd_trace/deployed_configB_s0/trace.jsonl
+117807787  f8c46b047127d99fa05178f9c9667a682699d2195a815c5a0385720cce0e3fc0  experiments/ground_results_v2_recovery_20261008T073246Z/results/R1_pilot/R1_orig_reset1_s0/trace.jsonl
+77593208  ac1855ce3c65e02b9d849f03f8796be13a0e023dee8b5f6ad3ebc905fc9c25ff  experiments/ground_results_v2_recovery_20261008T073246Z/results/R1_pilot/R1_B1_s0/trace.jsonl
+67423905  f8396ee8ec9f18a0f41b548f4ecf6e2ce707990e6e63cd5b05b9ce458b26b66c  experiments/ground_results_v2_recovery_20261008T073246Z/results/R1_pilot/R1_confonly_nogate_s0/trace.jsonl

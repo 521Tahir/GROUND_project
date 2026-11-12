@@ -1,0 +1,15 @@
+{
+ "frozen_utc": "2026-10-10T09:38:16Z",
+ "method": "GROUND-ONTO (fused)",
+ "checkpoints": "gx23_s0-4",
+ "lens": "region_router_v23",
+ "fusion": [
+  0.7005,
+  0.8221,
+  1.1399
+ ],
+ "aggregation": "max over T_u-compiled COCO leaves",
+ "threshold": "fitted on DEV per seed (see RESULTS_TABLE*.csv)",
+ "benchmark": "ontocontrol/ (generator scripts/vnext/build_ontocontrol.py, seeds 20261010 and 777)",
+ "code_commit": "1f7c326c651241a49f1848031d7cbf3931e5cff4"
+}

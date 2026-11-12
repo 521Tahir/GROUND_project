@@ -1,0 +1,5 @@
+exp: eval_wave1
+method: ground
+benchmark: captions
+seed: 4
+cmd: python -m ground.eval.captions --model 'ground:/ceph_data/tahirahmad/GROUND_v2/checkpoints/ground_qwen_s4' --method-name ground --n 500 --seed 4 --exp E03

@@ -1,0 +1,200 @@
+{
+ "animal": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "vehicle": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "train",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "train",
+   "truck"
+  ]
+ },
+ "food": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "cake",
+     "carrot",
+     "donut",
+     "hot dog",
+     "orange",
+     "pizza",
+     "sandwich"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "carrot",
+   "donut",
+   "hot dog",
+   "orange",
+   "pizza",
+   "sandwich"
+  ]
+ },
+ "furniture": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "chair",
+     "couch",
+     "dining table",
+     "potted plant",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "toilet"
+  ]
+ },
+ "electronic": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "laptop",
+     "mouse",
+     "remote",
+     "tv"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "mouse",
+   "remote",
+   "tv"
+  ]
+ },
+ "kitchenware": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "bowl",
+     "cup",
+     "fork",
+     "knife",
+     "spoon",
+     "wine glass"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "bowl",
+   "cup",
+   "fork",
+   "knife",
+   "spoon",
+   "wine glass"
+  ]
+ },
+ "sports equipment": {
+  "family": "F5",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "frisbee",
+     "kite",
+     "skateboard",
+     "skis",
+     "snowboard",
+     "sports ball",
+     "surfboard",
+     "tennis racket"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "frisbee",
+   "kite",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "surfboard",
+   "tennis racket"
+  ]
+ }
+}

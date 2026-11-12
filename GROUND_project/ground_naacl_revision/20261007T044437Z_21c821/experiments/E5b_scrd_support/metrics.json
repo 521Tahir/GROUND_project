@@ -1,0 +1,24 @@
+{
+ "source": "/ceph_data/tahirahmad/GROUND_v2/results/E49/E49_ground_gx23c_scrd_trace_n60_s0",
+ "stats": {
+  "supported": {
+   "n": 227,
+   "mean_drop": 0.09127746080561225,
+   "median_drop": 0.07137997820973396,
+   "mean_rel_drop": 0.35011874261852804,
+   "suppression_rate": 0.2511013215859031,
+   "emitted_rate": 0.788546255506608,
+   "conflict_term_rate": 0.5242290748898678
+  },
+  "unsupported": {
+   "n": 66,
+   "mean_drop": 0.07702996624125676,
+   "median_drop": 0.05156675819307566,
+   "mean_rel_drop": 0.3802108492450263,
+   "suppression_rate": 0.2878787878787879,
+   "emitted_rate": 0.5151515151515151,
+   "conflict_term_rate": 0.48484848484848486
+  }
+ },
+ "note": "Figure 3 (revision) \u2014 S-CRD effect split by COCO-gold support: for every contested penalty event (p_before >= 0.05) whose\nconcept maps to a COCO category, we label it SUPPORTED (gold object present in the image) or UNSUPPORTED (absent) and report\n(a) mean/median probability drop, (b) suppression rate (p_after < p_before/2), (c) emission: whether the concept name appears\nin the final caption (retention of supported content / correction of unsupported content). Data: E49 trace (seed 0, 60 DEV\ncaptions, config B). COCO gold is incomplete: 'unsupported' = not annotated, not necessarily false."
+}

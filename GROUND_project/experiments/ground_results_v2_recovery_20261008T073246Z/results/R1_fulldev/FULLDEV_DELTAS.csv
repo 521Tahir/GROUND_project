@@ -1,0 +1,50 @@
+family,metric,target,baseline,matching,baseline_mean,target_mean,delta_pp,ci95_pp,n_seed_pairs,n_images,outcome,effect_size_d
+captions,chair_s,confonly,orig_reset1,"same checkpoints (seed-paired), same images",33.33,39.33,6.0,"[-1.50,+13.00]",3,200,TIE,1.623
+captions,chair_i,confonly,orig_reset1,"same checkpoints (seed-paired), same images",16.72,16.83,0.11,"[-6.22,+3.98]",3,200,TIE,0.042
+captions,object_precision,confonly,orig_reset1,"same checkpoints (seed-paired), same images",83.28,83.17,-0.11,"[-4.00,+6.19]",3,200,TIE,-0.042
+captions,object_recall,confonly,orig_reset1,"same checkpoints (seed-paired), same images",62.83,69.51,6.68,"[+3.63,+9.52]",3,200,WIN,4.412
+captions,object_f1,confonly,orig_reset1,"same checkpoints (seed-paired), same images",71.62,75.73,4.11,"[+1.37,+6.86]",3,200,WIN,2.933
+captions,objects_per_caption,confonly,orig_reset1,"same checkpoints (seed-paired), same images",265.67,294.17,28.5,"[+3.00,+44.50]",3,200,WIN,2.742
+captions,words,confonly,orig_reset1,"same checkpoints (seed-paired), same images",15406.33,15213.5,-192.83,"[-592.00,+185.50]",3,200,TIE,-0.977
+captions,chair_s,confonly,noscrd,"same checkpoints (seed-paired), same images",39.0,39.33,0.33,"[-2.50,+3.50]",3,200,TIE,0.211
+captions,chair_i,confonly,noscrd,"same checkpoints (seed-paired), same images",17.28,16.83,-0.45,"[-1.89,+0.77]",3,200,TIE,-0.657
+captions,object_precision,confonly,noscrd,"same checkpoints (seed-paired), same images",82.72,83.17,0.45,"[-0.77,+1.89]",3,200,TIE,0.657
+captions,object_recall,confonly,noscrd,"same checkpoints (seed-paired), same images",69.13,69.51,0.38,"[-0.98,+1.56]",3,200,TIE,0.586
+captions,object_f1,confonly,noscrd,"same checkpoints (seed-paired), same images",75.31,75.73,0.41,"[-0.51,+1.41]",3,200,TIE,0.844
+captions,objects_per_caption,confonly,noscrd,"same checkpoints (seed-paired), same images",294.17,294.17,-0.0,"[-8.00,+6.50]",3,200,TIE,-0.0
+captions,words,confonly,noscrd,"same checkpoints (seed-paired), same images",15260.0,15213.5,-46.5,"[-258.00,+120.00]",3,200,TIE,-0.485
+captions,chair_s,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,37.5,39.33,1.83,"[-3.00,+7.00]",3,200,TIE,0.715
+captions,chair_i,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,16.67,16.83,0.16,"[-1.77,+2.13]",3,200,TIE,0.163
+captions,object_precision,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,83.33,83.17,-0.16,"[-2.15,+1.76]",3,200,TIE,-0.163
+captions,object_recall,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,69.6,69.51,-0.09,"[-2.35,+1.88]",3,200,TIE,-0.082
+captions,object_f1,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,75.85,75.73,-0.12,"[-1.84,+1.44]",3,200,TIE,-0.148
+captions,objects_per_caption,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,294.0,294.17,0.17,"[-10.50,+11.50]",3,200,TIE,0.03
+captions,words,confonly,backbone_qwen,frozen backbone; single deterministic run paired with each seed,15249.0,15213.5,-35.5,"[-312.50,+237.00]",3,200,TIE,-0.256
+captions,chair_s,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",33.33,38.67,5.33,"[-2.00,+12.50]",3,200,TIE,1.437
+captions,chair_i,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",16.72,17.37,0.65,"[-5.76,+4.58]",3,200,TIE,0.247
+captions,object_precision,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",83.28,82.63,-0.65,"[-4.58,+5.71]",3,200,TIE,-0.247
+captions,object_recall,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",62.83,69.13,6.3,"[+3.27,+9.10]",3,200,WIN,4.172
+captions,object_f1,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",71.62,75.28,3.66,"[+0.87,+6.37]",3,200,WIN,2.594
+captions,objects_per_caption,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",265.67,294.5,28.83,"[+2.50,+46.00]",3,200,WIN,2.641
+captions,words,confgo16,orig_reset1,"same checkpoints (seed-paired), same images",15406.33,15244.83,-161.5,"[-585.50,+226.50]",3,200,TIE,-0.796
+captions,chair_s,confgo16,noscrd,"same checkpoints (seed-paired), same images",39.0,38.67,-0.33,"[-3.50,+3.00]",3,200,TIE,-0.194
+captions,chair_i,confgo16,noscrd,"same checkpoints (seed-paired), same images",17.28,17.37,0.09,"[-1.52,+1.84]",3,200,TIE,0.105
+captions,object_precision,confgo16,noscrd,"same checkpoints (seed-paired), same images",82.72,82.63,-0.09,"[-1.85,+1.52]",3,200,TIE,-0.105
+captions,object_recall,confgo16,noscrd,"same checkpoints (seed-paired), same images",69.13,69.13,-0.0,"[-1.37,+1.26]",3,200,TIE,-0.0
+captions,object_f1,confgo16,noscrd,"same checkpoints (seed-paired), same images",75.31,75.28,-0.04,"[-1.09,+1.01]",3,200,TIE,-0.07
+captions,objects_per_caption,confgo16,noscrd,"same checkpoints (seed-paired), same images",294.17,294.5,0.33,"[-8.50,+8.50]",3,200,TIE,0.081
+captions,words,confgo16,noscrd,"same checkpoints (seed-paired), same images",15260.0,15244.83,-15.17,"[-257.50,+194.00]",3,200,TIE,-0.131
+captions,chair_s,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,37.5,38.67,1.17,"[-4.00,+6.50]",3,200,TIE,0.435
+captions,chair_i,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,16.67,17.37,0.71,"[-1.36,+2.64]",3,200,TIE,0.685
+captions,object_precision,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,83.33,82.63,-0.71,"[-2.65,+1.34]",3,200,TIE,-0.685
+captions,object_recall,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,69.6,69.13,-0.47,"[-2.81,+1.47]",3,200,TIE,-0.433
+captions,object_f1,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,75.85,75.28,-0.58,"[-2.22,+0.95]",3,200,TIE,-0.7
+captions,objects_per_caption,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,294.0,294.5,0.5,"[-10.50,+11.50]",3,200,TIE,0.09
+captions,words,confgo16,backbone_qwen,frozen backbone; single deterministic run paired with each seed,15249.0,15244.83,-4.17,"[-288.00,+287.00]",3,200,TIE,-0.028
+captions,chair_s,confgo16,confonly,finalist 1 (seed-paired),39.33,38.67,-0.67,"[-3.00,+1.00]",3,200,TIE,-0.632
+captions,chair_i,confgo16,confonly,finalist 1 (seed-paired),16.83,17.37,0.55,"[-0.60,+1.71]",3,200,TIE,0.921
+captions,object_precision,confgo16,confonly,finalist 1 (seed-paired),83.17,82.63,-0.55,"[-1.72,+0.59]",3,200,TIE,-0.921
+captions,object_recall,confgo16,confonly,finalist 1 (seed-paired),69.51,69.13,-0.38,"[-1.40,+0.58]",3,200,TIE,-0.74
+captions,object_f1,confgo16,confonly,finalist 1 (seed-paired),75.73,75.28,-0.45,"[-1.35,+0.39]",3,200,TIE,-1.014
+captions,objects_per_caption,confgo16,confonly,finalist 1 (seed-paired),294.17,294.5,0.33,"[-4.50,+5.50]",3,200,TIE,0.131
+captions,words,confgo16,confonly,finalist 1 (seed-paired),15213.5,15244.83,31.33,"[-107.50,+182.50]",3,200,TIE,0.423

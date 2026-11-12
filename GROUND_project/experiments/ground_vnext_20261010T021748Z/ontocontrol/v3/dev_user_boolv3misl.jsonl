@@ -1,0 +1,1040 @@
+{"image_id": 8647, "file": "COCO_val2014_000000008647.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 8647, "file": "COCO_val2014_000000008647.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 9941, "file": "COCO_val2014_000000009941.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 10615, "file": "COCO_val2014_000000010615.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 15687, "file": "COCO_val2014_000000015687.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 17449, "file": "COCO_val2014_000000017449.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 21711, "file": "COCO_val2014_000000021711.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 22671, "file": "COCO_val2014_000000022671.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 22874, "file": "COCO_val2014_000000022874.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 25096, "file": "COCO_val2014_000000025096.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 26573, "file": "COCO_val2014_000000026573.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 26573, "file": "COCO_val2014_000000026573.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 30383, "file": "COCO_val2014_000000030383.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 33924, "file": "COCO_val2014_000000033924.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 33924, "file": "COCO_val2014_000000033924.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 33924, "file": "COCO_val2014_000000033924.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 33924, "file": "COCO_val2014_000000033924.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 33924, "file": "COCO_val2014_000000033924.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 33924, "file": "COCO_val2014_000000033924.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 38296, "file": "COCO_val2014_000000038296.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 38829, "file": "COCO_val2014_000000038829.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 38829, "file": "COCO_val2014_000000038829.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 38829, "file": "COCO_val2014_000000038829.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 38829, "file": "COCO_val2014_000000038829.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 38829, "file": "COCO_val2014_000000038829.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 38829, "file": "COCO_val2014_000000038829.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 41998, "file": "COCO_val2014_000000041998.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 41998, "file": "COCO_val2014_000000041998.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 48905, "file": "COCO_val2014_000000048905.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 48905, "file": "COCO_val2014_000000048905.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 48905, "file": "COCO_val2014_000000048905.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 48905, "file": "COCO_val2014_000000048905.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 48905, "file": "COCO_val2014_000000048905.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 48905, "file": "COCO_val2014_000000048905.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 52853, "file": "COCO_val2014_000000052853.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 52853, "file": "COCO_val2014_000000052853.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 52853, "file": "COCO_val2014_000000052853.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 52853, "file": "COCO_val2014_000000052853.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 56872, "file": "COCO_val2014_000000056872.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 56872, "file": "COCO_val2014_000000056872.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 56872, "file": "COCO_val2014_000000056872.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 56872, "file": "COCO_val2014_000000056872.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 56872, "file": "COCO_val2014_000000056872.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 56872, "file": "COCO_val2014_000000056872.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 62510, "file": "COCO_val2014_000000062510.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 65383, "file": "COCO_val2014_000000065383.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 75552, "file": "COCO_val2014_000000075552.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 78170, "file": "COCO_val2014_000000078170.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 89359, "file": "COCO_val2014_000000089359.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 89362, "file": "COCO_val2014_000000089362.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 89557, "file": "COCO_val2014_000000089557.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 89557, "file": "COCO_val2014_000000089557.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 89557, "file": "COCO_val2014_000000089557.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 89557, "file": "COCO_val2014_000000089557.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 89557, "file": "COCO_val2014_000000089557.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 89557, "file": "COCO_val2014_000000089557.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 91994, "file": "COCO_val2014_000000091994.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 92815, "file": "COCO_val2014_000000092815.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 93964, "file": "COCO_val2014_000000093964.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 94046, "file": "COCO_val2014_000000094046.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 95063, "file": "COCO_val2014_000000095063.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 100283, "file": "COCO_val2014_000000100283.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 105689, "file": "COCO_val2014_000000105689.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 110501, "file": "COCO_val2014_000000110501.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 123053, "file": "COCO_val2014_000000123053.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 123053, "file": "COCO_val2014_000000123053.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 123053, "file": "COCO_val2014_000000123053.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 123053, "file": "COCO_val2014_000000123053.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 132342, "file": "COCO_val2014_000000132342.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 140661, "file": "COCO_val2014_000000140661.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 140826, "file": "COCO_val2014_000000140826.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 140826, "file": "COCO_val2014_000000140826.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 140826, "file": "COCO_val2014_000000140826.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 140826, "file": "COCO_val2014_000000140826.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 140826, "file": "COCO_val2014_000000140826.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 140826, "file": "COCO_val2014_000000140826.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 141158, "file": "COCO_val2014_000000141158.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 141158, "file": "COCO_val2014_000000141158.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 143516, "file": "COCO_val2014_000000143516.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 144003, "file": "COCO_val2014_000000144003.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 152946, "file": "COCO_val2014_000000152946.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 154584, "file": "COCO_val2014_000000154584.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 163348, "file": "COCO_val2014_000000163348.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 174690, "file": "COCO_val2014_000000174690.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 174690, "file": "COCO_val2014_000000174690.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 180869, "file": "COCO_val2014_000000180869.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 181655, "file": "COCO_val2014_000000181655.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 182895, "file": "COCO_val2014_000000182895.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 183166, "file": "COCO_val2014_000000183166.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 188946, "file": "COCO_val2014_000000188946.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 188946, "file": "COCO_val2014_000000188946.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 197915, "file": "COCO_val2014_000000197915.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 200541, "file": "COCO_val2014_000000200541.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 200563, "file": "COCO_val2014_000000200563.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 204502, "file": "COCO_val2014_000000204502.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 204502, "file": "COCO_val2014_000000204502.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 204502, "file": "COCO_val2014_000000204502.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 204502, "file": "COCO_val2014_000000204502.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 204502, "file": "COCO_val2014_000000204502.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 204502, "file": "COCO_val2014_000000204502.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 205504, "file": "COCO_val2014_000000205504.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 206859, "file": "COCO_val2014_000000206859.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 206933, "file": "COCO_val2014_000000206933.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 207670, "file": "COCO_val2014_000000207670.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 207670, "file": "COCO_val2014_000000207670.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 209989, "file": "COCO_val2014_000000209989.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 213728, "file": "COCO_val2014_000000213728.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 221094, "file": "COCO_val2014_000000221094.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 221303, "file": "COCO_val2014_000000221303.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 221776, "file": "COCO_val2014_000000221776.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 223738, "file": "COCO_val2014_000000223738.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 227044, "file": "COCO_val2014_000000227044.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 231460, "file": "COCO_val2014_000000231460.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 241832, "file": "COCO_val2014_000000241832.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 241832, "file": "COCO_val2014_000000241832.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 241832, "file": "COCO_val2014_000000241832.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 241832, "file": "COCO_val2014_000000241832.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 241832, "file": "COCO_val2014_000000241832.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 241832, "file": "COCO_val2014_000000241832.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 244633, "file": "COCO_val2014_000000244633.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 246001, "file": "COCO_val2014_000000246001.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 253749, "file": "COCO_val2014_000000253749.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 253749, "file": "COCO_val2014_000000253749.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 253749, "file": "COCO_val2014_000000253749.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 253749, "file": "COCO_val2014_000000253749.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 253749, "file": "COCO_val2014_000000253749.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 253749, "file": "COCO_val2014_000000253749.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 256672, "file": "COCO_val2014_000000256672.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 263355, "file": "COCO_val2014_000000263355.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 263355, "file": "COCO_val2014_000000263355.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 263412, "file": "COCO_val2014_000000263412.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 265153, "file": "COCO_val2014_000000265153.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 265153, "file": "COCO_val2014_000000265153.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 265153, "file": "COCO_val2014_000000265153.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 265153, "file": "COCO_val2014_000000265153.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 269306, "file": "COCO_val2014_000000269306.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 269306, "file": "COCO_val2014_000000269306.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 269306, "file": "COCO_val2014_000000269306.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 269306, "file": "COCO_val2014_000000269306.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 269867, "file": "COCO_val2014_000000269867.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 269867, "file": "COCO_val2014_000000269867.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 269867, "file": "COCO_val2014_000000269867.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 269867, "file": "COCO_val2014_000000269867.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 273582, "file": "COCO_val2014_000000273582.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 274491, "file": "COCO_val2014_000000274491.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 274491, "file": "COCO_val2014_000000274491.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 276381, "file": "COCO_val2014_000000276381.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 276381, "file": "COCO_val2014_000000276381.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 277239, "file": "COCO_val2014_000000277239.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 292990, "file": "COCO_val2014_000000292990.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 300375, "file": "COCO_val2014_000000300375.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 301257, "file": "COCO_val2014_000000301257.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 301257, "file": "COCO_val2014_000000301257.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 302206, "file": "COCO_val2014_000000302206.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 318193, "file": "COCO_val2014_000000318193.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 320743, "file": "COCO_val2014_000000320743.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 320743, "file": "COCO_val2014_000000320743.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 320743, "file": "COCO_val2014_000000320743.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 320743, "file": "COCO_val2014_000000320743.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 326510, "file": "COCO_val2014_000000326510.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 330369, "file": "COCO_val2014_000000330369.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 330369, "file": "COCO_val2014_000000330369.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 337453, "file": "COCO_val2014_000000337453.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 337453, "file": "COCO_val2014_000000337453.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 337561, "file": "COCO_val2014_000000337561.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 348087, "file": "COCO_val2014_000000348087.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 359356, "file": "COCO_val2014_000000359356.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 362023, "file": "COCO_val2014_000000362023.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 365207, "file": "COCO_val2014_000000365207.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 366931, "file": "COCO_val2014_000000366931.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 376322, "file": "COCO_val2014_000000376322.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 378962, "file": "COCO_val2014_000000378962.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 383777, "file": "COCO_val2014_000000383777.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 385181, "file": "COCO_val2014_000000385181.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 389480, "file": "COCO_val2014_000000389480.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 391285, "file": "COCO_val2014_000000391285.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 396541, "file": "COCO_val2014_000000396541.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 396556, "file": "COCO_val2014_000000396556.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 398726, "file": "COCO_val2014_000000398726.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 398726, "file": "COCO_val2014_000000398726.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 398726, "file": "COCO_val2014_000000398726.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 398726, "file": "COCO_val2014_000000398726.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 409439, "file": "COCO_val2014_000000409439.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 409763, "file": "COCO_val2014_000000409763.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 417779, "file": "COCO_val2014_000000417779.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 424422, "file": "COCO_val2014_000000424422.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 425608, "file": "COCO_val2014_000000425608.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 428280, "file": "COCO_val2014_000000428280.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 428769, "file": "COCO_val2014_000000428769.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 430420, "file": "COCO_val2014_000000430420.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 432519, "file": "COCO_val2014_000000432519.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 434230, "file": "COCO_val2014_000000434230.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 434230, "file": "COCO_val2014_000000434230.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 434230, "file": "COCO_val2014_000000434230.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 434230, "file": "COCO_val2014_000000434230.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 434230, "file": "COCO_val2014_000000434230.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 434230, "file": "COCO_val2014_000000434230.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 435519, "file": "COCO_val2014_000000435519.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 435519, "file": "COCO_val2014_000000435519.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 435519, "file": "COCO_val2014_000000435519.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 435519, "file": "COCO_val2014_000000435519.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 439215, "file": "COCO_val2014_000000439215.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 439215, "file": "COCO_val2014_000000439215.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 439215, "file": "COCO_val2014_000000439215.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 439215, "file": "COCO_val2014_000000439215.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 439215, "file": "COCO_val2014_000000439215.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 439215, "file": "COCO_val2014_000000439215.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 439630, "file": "COCO_val2014_000000439630.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 439630, "file": "COCO_val2014_000000439630.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 439630, "file": "COCO_val2014_000000439630.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 439630, "file": "COCO_val2014_000000439630.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 439630, "file": "COCO_val2014_000000439630.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 439630, "file": "COCO_val2014_000000439630.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 449412, "file": "COCO_val2014_000000449412.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 449412, "file": "COCO_val2014_000000449412.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 462304, "file": "COCO_val2014_000000462304.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 462304, "file": "COCO_val2014_000000462304.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 462304, "file": "COCO_val2014_000000462304.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 462304, "file": "COCO_val2014_000000462304.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 463325, "file": "COCO_val2014_000000463325.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 463325, "file": "COCO_val2014_000000463325.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 463325, "file": "COCO_val2014_000000463325.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 463325, "file": "COCO_val2014_000000463325.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 463555, "file": "COCO_val2014_000000463555.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 463555, "file": "COCO_val2014_000000463555.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 464092, "file": "COCO_val2014_000000464092.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 465862, "file": "COCO_val2014_000000465862.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 472445, "file": "COCO_val2014_000000472445.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 472643, "file": "COCO_val2014_000000472643.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 472643, "file": "COCO_val2014_000000472643.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 472643, "file": "COCO_val2014_000000472643.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 472643, "file": "COCO_val2014_000000472643.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 480379, "file": "COCO_val2014_000000480379.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": true}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 485139, "file": "COCO_val2014_000000485139.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 486008, "file": "COCO_val2014_000000486008.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 492885, "file": "COCO_val2014_000000492885.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 492885, "file": "COCO_val2014_000000492885.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 492885, "file": "COCO_val2014_000000492885.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 492885, "file": "COCO_val2014_000000492885.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 492885, "file": "COCO_val2014_000000492885.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 492885, "file": "COCO_val2014_000000492885.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": false}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 494869, "file": "COCO_val2014_000000494869.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 504977, "file": "COCO_val2014_000000504977.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 504977, "file": "COCO_val2014_000000504977.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 507301, "file": "COCO_val2014_000000507301.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 507384, "file": "COCO_val2014_000000507384.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 507384, "file": "COCO_val2014_000000507384.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 507384, "file": "COCO_val2014_000000507384.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 507384, "file": "COCO_val2014_000000507384.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 507384, "file": "COCO_val2014_000000507384.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 507384, "file": "COCO_val2014_000000507384.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": false}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": true}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": false}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 508481, "file": "COCO_val2014_000000508481.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 511654, "file": "COCO_val2014_000000511654.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 513041, "file": "COCO_val2014_000000513041.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 513283, "file": "COCO_val2014_000000513283.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 513283, "file": "COCO_val2014_000000513283.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 513283, "file": "COCO_val2014_000000513283.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 513283, "file": "COCO_val2014_000000513283.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 520009, "file": "COCO_val2014_000000520009.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 526800, "file": "COCO_val2014_000000526800.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": true}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": true}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": false}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 526804, "file": "COCO_val2014_000000526804.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 533589, "file": "COCO_val2014_000000533589.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 535950, "file": "COCO_val2014_000000535950.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 545390, "file": "COCO_val2014_000000545390.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": false}
+{"image_id": 547886, "file": "COCO_val2014_000000547886.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 547886, "file": "COCO_val2014_000000547886.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": true}
+{"image_id": 547886, "file": "COCO_val2014_000000547886.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": false}
+{"image_id": 547886, "file": "COCO_val2014_000000547886.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": false}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": true}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": true}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "office setting", "family": "T1", "gold": true}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": false}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": false}
+{"image_id": 556608, "file": "COCO_val2014_000000556608.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 558064, "file": "COCO_val2014_000000558064.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 558064, "file": "COCO_val2014_000000558064.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 558064, "file": "COCO_val2014_000000558064.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 558064, "file": "COCO_val2014_000000558064.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "playground scene", "family": "T2", "gold": false}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 559838, "file": "COCO_val2014_000000559838.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": true}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "classroom setting", "family": "T2", "gold": true}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "hospital ward setting", "family": "T1", "gold": false}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 563337, "file": "COCO_val2014_000000563337.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": false}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 575243, "file": "COCO_val2014_000000575243.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "beach view", "family": "T3", "gold": true}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": false}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "forest trail setting", "family": "T3", "gold": false}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 575293, "file": "COCO_val2014_000000575293.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": false}
+{"image_id": 577857, "file": "COCO_val2014_000000577857.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": true}
+{"image_id": 577857, "file": "COCO_val2014_000000577857.jpg", "zip": "val2014", "category": "library setting", "family": "T3", "gold": true}
+{"image_id": 577857, "file": "COCO_val2014_000000577857.jpg", "zip": "val2014", "category": "workshop scene", "family": "T1", "gold": false}
+{"image_id": 577857, "file": "COCO_val2014_000000577857.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": false}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "riverbank setting", "family": "T1", "gold": true}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "market setting", "family": "T2", "gold": true}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": true}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "rooftop scene", "family": "T1", "gold": false}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 578703, "file": "COCO_val2014_000000578703.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "harbor setting", "family": "T3", "gold": true}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "parking lot scene", "family": "T2", "gold": true}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "bakery setting", "family": "T1", "gold": true}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "workshop view", "family": "T2", "gold": true}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": false}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 578807, "file": "COCO_val2014_000000578807.jpg", "zip": "val2014", "category": "garden scene", "family": "T2", "gold": false}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "living room scene", "family": "T3", "gold": true}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "kitchen view", "family": "T2", "gold": true}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "forest trail view", "family": "T1", "gold": true}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "garage setting", "family": "T2", "gold": true}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "harbor view", "family": "T3", "gold": false}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "restaurant scene", "family": "T1", "gold": false}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "hospital ward scene", "family": "T3", "gold": false}
+{"image_id": 579602, "file": "COCO_val2014_000000579602.jpg", "zip": "val2014", "category": "train station setting", "family": "T3", "gold": false}

@@ -1,0 +1,100 @@
+experiment,arm,method,seed,benchmark,metric,value,source
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,0,pope,accuracy,0.897,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,2,pope,accuracy,0.907,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,1,pope,accuracy,0.893,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,4,pope,accuracy,0.907,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,3,pope,accuracy,0.894,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,0,pope,f1_adversarial,0.8684210526315789,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,2,pope,f1_adversarial,0.9079754601226994,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,1,pope,f1_adversarial,0.8543046357615894,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,4,pope,f1_adversarial,0.8988764044943819,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23s,3,pope,f1_adversarial,0.8833333333333333,/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,3,captions,chair_s,0.328,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,1,captions,chair_s,0.336,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,2,captions,chair_s,0.346,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,4,captions,chair_s,0.328,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,0,captions,chair_s,0.3,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,3,captions,chair_i,0.1746166950596252,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,1,captions,chair_i,0.19148936170212766,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,2,captions,chair_i,0.18384879725085912,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,4,captions,chair_i,0.17366720516962844,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,0,captions,chair_i,0.16849199663016007,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,3,captions,ocr_in,0.492,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,1,captions,ocr_in,0.458,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,2,captions,ocr_in,0.48,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,4,captions,ocr_in,0.442,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c8,0,captions,ocr_in,0.45,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c,1,certify,ccr_assertion,0.021148036253776436,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c_certify_n200_s1/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c,3,certify,ccr_assertion,0.026617826617826617,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c_certify_n200_s3/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c,2,certify,ccr_assertion,0.010739565535757872,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c_certify_n200_s2/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c,4,certify,ccr_assertion,0.015918270373010215,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c_certify_n200_s4/metrics.json
+E4,"train-ON / infer-OFF (deployed, eta=0)",ground_gx23c,0,certify,ccr_assertion,0.01918819188191882,/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c_certify_n200_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23s_poeson,0,pope,accuracy,0.898,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23s_poeson_pope_n1000_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23s_poeson,2,pope,accuracy,0.907,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23s_poeson_pope_n1000_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23s_poeson,1,pope,accuracy,0.892,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23s_poeson_pope_n1000_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23s_poeson,0,pope,f1_adversarial,0.869281045751634,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23s_poeson_pope_n1000_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23s_poeson,2,pope,f1_adversarial,0.9040247678018576,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23s_poeson_pope_n1000_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23s_poeson,1,pope,f1_adversarial,0.8533333333333334,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23s_poeson_pope_n1000_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,0,captions,chair_s,0.3,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,2,captions,chair_s,0.338,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,1,captions,chair_s,0.336,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,0,captions,chair_i,0.16568544995794784,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,2,captions,chair_i,0.18521665250637212,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,1,captions,chair_i,0.19423240033927056,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,0,captions,ocr_in,0.46,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,2,captions,ocr_in,0.506,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, v4.2.7)",ground_gx23c8_poeson,1,captions,ocr_in,0.48,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_gx23c8_poeson_captions_n500_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,1,pope,accuracy,0.885,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,0,pope,accuracy,0.895,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,2,pope,accuracy,0.898,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,1,pope,f1_adversarial,0.8601398601398601,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,0,pope,f1_adversarial,0.8754208754208754,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,2,pope,f1_adversarial,0.9044585987261147,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,1,captions,chair_s,0.32,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,0,captions,chair_s,0.354,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,2,captions,chair_s,0.354,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,1,captions,chair_i,0.17636986301369864,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,0,captions,chair_i,0.1697211155378486,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,2,captions,chair_i,0.18004866180048662,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,1,captions,ocr_in,0.448,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,0,captions,ocr_in,0.416,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,2,captions,ocr_in,0.416,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s2/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,0,certify,ccr_assertion,0.025945550886168463,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_certify_n200_s0/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,1,certify,ccr_assertion,0.02999810138598823,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_certify_n200_s1/metrics.json
+E4,"train-ON / infer-ON (eta x1, legacy v4.2.5, E21)",ground_gx23_poeson,2,certify,ccr_assertion,0.019400658236618743,/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_certify_n200_s2/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,2,pope,accuracy,0.91,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_pope_n1000_s2/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,0,pope,accuracy,0.896,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_pope_n1000_s0/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,1,pope,accuracy,0.894,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_pope_n1000_s1/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,2,pope,f1_adversarial,0.9141104294478528,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_pope_n1000_s2/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,0,pope,f1_adversarial,0.8655737704918034,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_pope_n1000_s0/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,1,pope,f1_adversarial,0.858085808580858,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_pope_n1000_s1/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,1,captions,chair_s,0.32,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s1/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,2,captions,chair_s,0.334,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s2/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,0,captions,chair_s,0.332,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s0/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,1,captions,chair_i,0.1869328493647913,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s1/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,2,captions,chair_i,0.17955112219451372,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s2/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,0,captions,chair_i,0.1691542288557214,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s0/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,1,captions,ocr_in,0.462,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s1/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,2,captions,ocr_in,0.454,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s2/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,0,captions,ocr_in,0.484,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_captions_n500_s0/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,1,certify,ccr_assertion,0.025019700551615447,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_certify_n200_s1/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,0,certify,ccr_assertion,0.02073820395738204,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_certify_n200_s0/metrics.json
+E4,train-OFF / infer-OFF,ground_e4_poesoff_inferoff,2,certify,ccr_assertion,0.013639760837070254,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferoff_certify_n200_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,0,pope,accuracy,0.895,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_pope_n1000_s0/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,1,pope,accuracy,0.889,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_pope_n1000_s1/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,2,pope,accuracy,0.91,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_pope_n1000_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,0,pope,f1_adversarial,0.8646864686468647,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_pope_n1000_s0/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,1,pope,f1_adversarial,0.8543046357615894,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_pope_n1000_s1/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,2,pope,f1_adversarial,0.9107692307692308,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_pope_n1000_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,1,captions,chair_s,0.306,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s1/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,0,captions,chair_s,0.336,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s0/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,2,captions,chair_s,0.308,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,1,captions,chair_i,0.1866783523225241,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s1/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,0,captions,chair_i,0.185,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s0/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,2,captions,chair_i,0.17048346055979643,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,1,captions,ocr_in,0.46,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s1/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,0,captions,ocr_in,0.456,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s0/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,2,captions,ocr_in,0.436,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_captions_n500_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,1,certify,ccr_assertion,0.023007856341189674,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_certify_n200_s1/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,2,certify,ccr_assertion,0.024265644955300127,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_certify_n200_s2/metrics.json
+E4,train-OFF / infer-ON (DEV-selected eta multiplier),ground_e4_poesoff_inferon,0,certify,ccr_assertion,0.019518423932871214,/ceph_data/tahirahmad/GROUND_v2/results/E4/E4_ground_e4_poesoff_inferon_certify_n200_s0/metrics.json

@@ -1,0 +1,1406 @@
+{
+ "title": "Component ablations and matched controls. Rows marked v4.2.5 were evaluated under the legacy conflict/claim runtime and are comparable to the legacy GROUND-X row, not to the deployed v4.2.7 row; E2 re-runs the matched controls under v4.2.7.",
+ "columns": [
+  "POPE acc\u2191",
+  "POPE-A F1\u2191",
+  "AMBER-d F1\u2191",
+  "CHAIR_s\u2193",
+  "GQA\u2191",
+  "MMMU\u2191"
+ ],
+ "rows": [
+  {
+   "row": "GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",
+   "POPE acc\u2191": {
+    "text": "90.0\u00b10.7 (5)",
+    "mean": 89.96000000000001,
+    "sd": 0.6913754406977449,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "88.3\u00b12.2 (5)",
+    "mean": 88.25821772687166,
+    "sd": 2.185773144160463,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.1\u00b10.6 (5)",
+    "mean": 87.12,
+    "sd": 0.6457553716385165,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.8\u00b11.7 (5)",
+    "mean": 32.76,
+    "sd": 1.7111399708965938,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.1\u00b11.1 (5)",
+    "mean": 60.08,
+    "sd": 1.1300442469213325,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "53.0\u00b10.3 (5)",
+    "mean": 52.98701298701299,
+    "sd": 0.2818733503261692,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "  w/o claim fusion, v4.2.7 (inference-only; captions identical)",
+   "POPE acc\u2191": {
+    "text": "87.5\u00b11.2 (3)",
+    "mean": 87.53333333333333,
+    "sd": 1.1676186592091318,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "85.7\u00b13.5 (3)",
+    "mean": 85.70317205095603,
+    "sd": 3.545241631917849,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.2\u00b10.5 (3)",
+    "mean": 87.2,
+    "sd": 0.45825756949558744,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.8\u00b11.7 (5)",
+    "mean": 32.76,
+    "sd": 1.7111399708965938,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "GQA\u2191": {
+    "text": "59.8\u00b11.5 (3)",
+    "mean": 59.83333333333333,
+    "sd": 1.517673658377628,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "52.9\u00b10.4 (3)",
+    "mean": 52.93191656828021,
+    "sd": 0.37952187174312996,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E56/E56_ground_gx23s_nofusion_mmmu_n847_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "  evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",
+   "POPE acc\u2191": {
+    "text": "89.8\u00b10.9 (5)",
+    "mean": 89.82000000000001,
+    "sd": 0.9203260291874862,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "88.2\u00b12.2 (5)",
+    "mean": 88.20327297856147,
+    "sd": 2.1957092980864688,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.2\u00b10.7 (5)",
+    "mean": 87.2,
+    "sd": 0.7314369419163909,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_amber_d_n3000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_amber_d_n3000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_gx23s_notbox_amber_d_n3000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "GQA\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "MMMU\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   }
+  },
+  {
+   "row": "  generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",
+   "POPE acc\u2191": {
+    "text": "89.9\u00b10.6 (3)",
+    "mean": 89.9,
+    "sd": 0.6000000000000014,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "88.0\u00b13.4 (3)",
+    "mean": 88.0271841609051,
+    "sd": 3.4083840453618452,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.2\u00b11.2 (3)",
+    "mean": 87.16666666666667,
+    "sd": 1.2013880860626764,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E2/E2_ground_e35_writeback_v427_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "GQA\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "MMMU\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   }
+  },
+  {
+   "row": "GROUND-X v2.3 legacy runtime (v4.2.5) [5]",
+   "POPE acc\u2191": {
+    "text": "89.1\u00b10.6 (5)",
+    "mean": 89.12,
+    "sd": 0.5540758070878036,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "87.7\u00b12.3 (5)",
+    "mean": 87.69701170747766,
+    "sd": 2.279078785307439,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.4\u00b10.7 (5)",
+    "mean": 87.42,
+    "sd": 0.7155417527999314,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_amber_d_n3000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.4\u00b12.6 (5)",
+    "mean": 32.36,
+    "sd": 2.6168683574073803,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.1\u00b11.1 (5)",
+    "mean": 60.08,
+    "sd": 1.1300442469213325,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "53.0\u00b10.3 (5)",
+    "mean": 52.98701298701299,
+    "sd": 0.2818733503261692,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_mmmu_n847_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "  POES steering on (eta\u00d71), v4.2.5 inference-only [3]",
+   "POPE acc\u2191": {
+    "text": "89.3\u00b10.7 (3)",
+    "mean": 89.26666666666667,
+    "sd": 0.6806859285554034,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "88.0\u00b12.3 (3)",
+    "mean": 88.00064447622835,
+    "sd": 2.2512401740103978,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.7\u00b10.4 (3)",
+    "mean": 87.73333333333333,
+    "sd": 0.4041451884327367,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "34.3\u00b12.0 (3)",
+    "mean": 34.266666666666666,
+    "sd": 1.9629909152447267,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.0\u00b11.2 (3)",
+    "mean": 59.96666666666666,
+    "sd": 1.1590225767142475,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "51.6\u00b10.7 (3)",
+    "mean": 51.633215269578905,
+    "sd": 0.6502444565863187,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_poeson_mmmu_n847_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "  AGCA off (lambda=0), v4.2.5 inference-only [3]",
+   "POPE acc\u2191": {
+    "text": "89.1\u00b10.7 (3)",
+    "mean": 89.1,
+    "sd": 0.6557438524301985,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "87.0\u00b12.7 (3)",
+    "mean": 86.97933547188154,
+    "sd": 2.7430208125809292,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.3\u00b10.7 (3)",
+    "mean": 87.3,
+    "sd": 0.7000000000000028,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "31.3\u00b10.6 (3)",
+    "mean": 31.266666666666666,
+    "sd": 0.6429100507328634,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "59.7\u00b11.6 (3)",
+    "mean": 59.699999999999996,
+    "sd": 1.6370705543744908,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "52.8\u00b10.1 (3)",
+    "mean": 52.81385281385282,
+    "sd": 0.13632828080038212,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_agcaoff_mmmu_n847_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "  w/o S-CRD, v4.2.5 inference-only [3]",
+   "POPE acc\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "POPE-A F1\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "AMBER-d F1\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "CHAIR_s\u2193": {
+    "text": "33.9\u00b10.4 (3)",
+    "mean": 33.93333333333334,
+    "sd": 0.4163331998932245,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_noscrd_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_noscrd_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E21/E21_ground_gx23_noscrd_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "MMMU\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   }
+  },
+  {
+   "row": "  shuffled ontology (consistent), RETRAINED [5]",
+   "POPE acc\u2191": {
+    "text": "87.5\u00b11.1 (5)",
+    "mean": 87.54,
+    "sd": 1.1371015785759846,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "86.1\u00b13.3 (5)",
+    "mean": 86.0589432499752,
+    "sd": 3.2869628601147496,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.2\u00b10.8 (5)",
+    "mean": 87.16,
+    "sd": 0.8264381404557771,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_amber_d_n3000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_amber_d_n3000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_amber_d_n3000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "33.3\u00b12.3 (5)",
+    "mean": 33.28,
+    "sd": 2.25211012164148,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_captions_n500_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_captions_n500_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.2\u00b11.2 (5)",
+    "mean": 60.18,
+    "sd": 1.2437845472588915,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_gqa_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_gqa_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_gqa_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "52.7\u00b10.2 (5)",
+    "mean": 52.72727272727273,
+    "sd": 0.24482221196372794,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_mmmu_n847_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_mmmu_n847_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_shuffled_mmmu_n847_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "  random geometry (logic kept), RETRAINED [5]",
+   "POPE acc\u2191": {
+    "text": "89.1\u00b10.6 (5)",
+    "mean": 89.12,
+    "sd": 0.5540758070878036,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "87.7\u00b12.3 (5)",
+    "mean": 87.69701170747766,
+    "sd": 2.279078785307439,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.7\u00b10.5 (5)",
+    "mean": 87.68,
+    "sd": 0.5357238094391515,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_amber_d_n3000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_amber_d_n3000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_amber_d_n3000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "32.4\u00b12.6 (5)",
+    "mean": 32.36,
+    "sd": 2.6168683574073803,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_captions_n500_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_captions_n500_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_captions_n500_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.1\u00b11.1 (5)",
+    "mean": 60.08,
+    "sd": 1.0779610382569491,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_gqa_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_gqa_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_gqa_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "53.0\u00b10.3 (5)",
+    "mean": 52.98701298701299,
+    "sd": 0.2818733503261692,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_mmmu_n847_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_mmmu_n847_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E07/E07_ground_gx23_random_mmmu_n847_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "  no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",
+   "POPE acc\u2191": {
+    "text": "89.2\u00b10.6 (5)",
+    "mean": 89.16,
+    "sd": 0.5639148871948663,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "88.0\u00b12.1 (5)",
+    "mean": 87.9559027155735,
+    "sd": 2.1461992709641313,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_pope_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.4\u00b10.6 (3)",
+    "mean": 87.43333333333334,
+    "sd": 0.6110100926607734,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "33.3\u00b10.8 (3)",
+    "mean": 33.266666666666666,
+    "sd": 0.8326663997864541,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.1\u00b11.1 (5)",
+    "mean": 60.08,
+    "sd": 1.1300442469213325,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_gqa_n1000_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_gqa_n1000_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_gqa_n1000_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "53.0\u00b10.3 (5)",
+    "mean": 52.98701298701299,
+    "sd": 0.2818733503261692,
+    "n": 5,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_mmmu_n847_s2",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_mmmu_n847_s3",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E29/E29_ground_gx23_notbox_mmmu_n847_s4"
+    ],
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "row": "  LoRA-only, same data/budget, RETRAINED [3]",
+   "POPE acc\u2191": {
+    "text": "87.9\u00b10.8 (3)",
+    "mean": 87.93333333333334,
+    "sd": 0.8082903768654793,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "84.4\u00b12.6 (3)",
+    "mean": 84.37250517658761,
+    "sd": 2.584952415005697,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "85.8\u00b10.9 (3)",
+    "mean": 85.76666666666667,
+    "sd": 0.907377172587746,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "34.7\u00b11.1 (3)",
+    "mean": 34.666666666666664,
+    "sd": 1.1372481406154669,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "63.8\u00b11.1 (3)",
+    "mean": 63.83333333333333,
+    "sd": 1.1239810200058218,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "53.9\u00b10.4 (3)",
+    "mean": 53.91578118850846,
+    "sd": 0.41462627913627265,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_lora_only_mmmu_n847_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "  generic write-back correction, RETRAINED, v4.2.5 claim path [3]",
+   "POPE acc\u2191": {
+    "text": "89.4\u00b11.2 (3)",
+    "mean": 89.4,
+    "sd": 1.2000000000000028,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "87.6\u00b13.5 (3)",
+    "mean": 87.63822610417063,
+    "sd": 3.536232958299684,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "87.2\u00b10.9 (3)",
+    "mean": 87.2,
+    "sd": 0.9165151389911671,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_amber_d_n3000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_amber_d_n3000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_amber_d_n3000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s\u2193": {
+    "text": "33.8\u00b13.7 (3)",
+    "mean": 33.8,
+    "sd": 3.666060555964673,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "60.8\u00b11.2 (3)",
+    "mean": 60.833333333333336,
+    "sd": 1.1930353445448876,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_gqa_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_gqa_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_gqa_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "MMMU\u2191": {
+    "text": "52.5\u00b10.3 (3)",
+    "mean": 52.499016135379776,
+    "sd": 0.27265656160076834,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_mmmu_n847_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_mmmu_n847_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E35/E35_ground_e35_writeback_mmmu_n847_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "  oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",
+   "POPE acc\u2191": {
+    "text": "89.0\u00b10.9 (3)",
+    "mean": 89.0,
+    "sd": 0.9165151389911671,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "POPE-A F1\u2191": {
+    "text": "87.7\u00b12.6 (3)",
+    "mean": 87.66879429903491,
+    "sd": 2.550369970263269,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_pope_n1000_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "AMBER-d F1\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "CHAIR_s\u2193": {
+    "text": "31.1\u00b12.1 (3)",
+    "mean": 31.133333333333333,
+    "sd": 2.052640575778754,
+    "n": 3,
+    "sources": [
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_captions_n500_s0",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_captions_n500_s1",
+     "/ceph_data/tahirahmad/GROUND_v2/results/E37/E37_ground_gx23_oracle_abox_captions_n500_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "GQA\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   },
+   "MMMU\u2191": {
+    "text": "n/a (no run)",
+    "mean": null,
+    "sd": null,
+    "n": 0,
+    "sources": []
+   }
+  }
+ ],
+ "notes": [
+  "'inference-only' = same checkpoints; 'RETRAINED' = different trained parameters.",
+  "The claim-fusion branch bypasses caption prompts (byte-identical captions, G08)."
+ ],
+ "generated_utc": "2026-10-08T07:15:03Z"
+}

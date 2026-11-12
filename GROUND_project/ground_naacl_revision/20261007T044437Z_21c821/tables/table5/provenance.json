@@ -1,0 +1,684 @@
+{
+ "Qwen2.5-VL-7B (frozen backbone)": {
+  "OCR-in strict\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_qwen2_5_vl_7b_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "qwen2_5_vl_7b",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4"
+   ]
+  }
+ },
+ "VCD": {
+  "OCR-in strict\u2191": {
+   "method": "vcd",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "vcd",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "vcd",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vcd_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "vcd",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "vcd",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_vcd_captions_n500_s4"
+   ]
+  }
+ },
+ "OPERA": {
+  "OCR-in strict\u2191": {
+   "method": "opera",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "opera",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "opera",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_opera_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "opera",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "opera",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_opera_captions_n500_s4"
+   ]
+  }
+ },
+ "SPIN": {
+  "OCR-in strict\u2191": {
+   "method": "spin",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "spin",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "spin",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_spin_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "spin",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "spin",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_spin_captions_n500_s4"
+   ]
+  }
+ },
+ "MR-MKG": {
+  "OCR-in strict\u2191": {
+   "method": "mrmkg",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "mrmkg",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "mrmkg",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_mrmkg_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "mrmkg",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "mrmkg",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_mrmkg_captions_n500_s4"
+   ]
+  }
+ },
+ "KG/Ontology-RAG": {
+  "OCR-in strict\u2191": {
+   "method": "kg_rag",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "kg_rag",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "kg_rag",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_kg_rag_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "kg_rag",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "kg_rag",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_kg_rag_captions_n500_s4"
+   ]
+  }
+ },
+ "Post-hoc DL verifier": {
+  "OCR-in strict\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "posthoc_verifier",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_posthoc_verifier_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "posthoc_verifier",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "posthoc_verifier",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_posthoc_verifier_captions_n500_s4"
+   ]
+  }
+ },
+ "ASD/AOD (DEV direction)": {
+  "OCR-in strict\u2191": {
+   "method": "aod",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "aod",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "aod",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_aod_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "aod",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "aod",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_aod_captions_n500_s4"
+   ]
+  }
+ },
+ "VTI (port, DEV directions)": {
+  "OCR-in strict\u2191": {
+   "method": "vti",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "vti",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "vti",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_vti_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "vti",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "vti",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E38/E38_vti_captions_n500_s4"
+   ]
+  }
+ },
+ "GROUND (deployed v4.2.7 config B, ground_gx23c8)": {
+  "OCR-in strict\u2191": {
+   "method": "ground_gx23c8",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "ground_gx23c8",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "ground_gx23c8",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23c8_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "ground_gx23c8",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "ground_gx23c8",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E54/E54_ground_gx23c8_captions_n500_s4"
+   ]
+  }
+ },
+ "GROUND-X v2.3 legacy runtime (ground_gx23)": {
+  "OCR-in strict\u2191": {
+   "method": "ground_gx23",
+   "bench": "ocr2",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s4"
+   ]
+  },
+  "OVC strict\u2193": {
+   "method": "ground_gx23",
+   "bench": "ocr2",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s4"
+   ]
+  },
+  "OCR-held strict\u2191": {
+   "method": "ground_gx23",
+   "bench": "ocr2",
+   "key": "ocr_held",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E44/E44_ground_gx23_ocr2_n500_s4"
+   ]
+  },
+  "OCR-in legacy\u2191": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "ocr_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+   ]
+  },
+  "OVC legacy\u2193": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "ovc_in",
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s3",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s4"
+   ]
+  }
+ }
+}

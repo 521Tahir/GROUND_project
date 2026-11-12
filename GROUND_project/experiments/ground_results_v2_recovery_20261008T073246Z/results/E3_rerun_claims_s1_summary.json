@@ -1,0 +1,86 @@
+{
+ "run": "/ceph_data/tahirahmad/GROUND_v2/results/R2E3/R2E3_ground_gx23s_v2fix_axiom_intervention_claims_n318_s1",
+ "effects_fused_logodds": {
+  "T_rel|dep": {
+   "n": 318,
+   "flips": 0,
+   "nonzero": 146,
+   "mean": -0.1774,
+   "ci95": [
+    -0.2067,
+    -0.147
+   ]
+  },
+  "T_rel|self": {
+   "n": 320,
+   "flips": 0,
+   "nonzero": 93,
+   "mean": 0.0575,
+   "ci95": [
+    0.0451,
+    0.0701
+   ]
+  },
+  "T_rel|coexist": {
+   "n": 10,
+   "flips": 0,
+   "nonzero": 3,
+   "mean": 0.0295,
+   "ci95": [
+    0.0,
+    0.0603
+   ]
+  },
+  "T_rel|unrel": {
+   "n": 1227,
+   "flips": 0,
+   "nonzero": 0,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "T_irr|dep": {
+   "n": 318,
+   "flips": 0,
+   "nonzero": 0,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "T_irr|self": {
+   "n": 320,
+   "flips": 0,
+   "nonzero": 0,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "T_irr|coexist": {
+   "n": 10,
+   "flips": 0,
+   "nonzero": 0,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "T_irr|unrel": {
+   "n": 1227,
+   "flips": 0,
+   "nonzero": 0,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "restoration_identical": true
+}

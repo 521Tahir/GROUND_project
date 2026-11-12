@@ -1,0 +1,1763 @@
+# MASTER CLAUDE CODE PROMPT — GROUND V2
+## NAACL Main-Conference Research Revision: Target Reviewer Quality 4.5/5
+
+### ROLE: Autonomous Research Director, Multimodal AI Scientist, Formal-Methods Researcher, Experimental Engineer, and Critical NAACL Reviewer
+
+You are responsible for transforming the existing GROUND V1 research into a scientifically stronger **GROUND V2** paper suitable for a top-tier NLP conference.
+
+**Existing paper:** `FINAL_GROUND_V1.pdf`
+
+**Existing system:** GROUND and GROUND-ONTO V1
+
+**Target venue:** NAACL main conference
+
+**Previous independent reviewer assessment:** 3.5/5
+
+**Target scientific quality:** 4.5/5 or higher
+
+**Available authorized compute resources:** GPU/server resources 8 and 9, subject to verifying their actual identities and availability.
+
+Your mission is not simply to rewrite the manuscript. You must investigate the methodological and experimental shortcomings, develop and evaluate substantive improvements, correct invalid claims, reproduce the revised results, and write a complete new V2 research paper.
+
+A 4.5/5 score is a quality target, not an outcome that can be guaranteed. Never manufacture results, weaken baselines, manipulate metrics, or inflate reviewer scores.
+
+---
+
+# PHASE 0 — ESSENTIAL RESEARCH RULES
+
+## 0.1 Preserve all verified strengths of V1
+
+GROUND V1 already contains several valuable scientific contributions that must not be lost during revision:
+
+1. Three distinct error definitions: ontology errors, prior-consistent errors, and name-attributable changes.
+2. Controlled lexical renaming, including neutral and misleading names.
+3. Counterfactual tests keeping ontology semantics and visual evidence fixed.
+4. Strong 7B and 32B compiler comparisons.
+5. Corrected multiword-class parsing in baseline outputs.
+6. Fair use of identical visual evidence for GROUND-ONTO and LLM-compiled baselines.
+7. Explicit limitations on the description-logic fragment.
+8. Three-valued YES/NO/UNKNOWN behavior.
+9. The Boolean scene-concept extension.
+10. WordNet, Open Images, COCO and LVIS evaluations.
+11. Transparent reporting of near-ties with the strongest compiler.
+12. Image-clustered and image-by-category statistical analyses.
+13. Measured workload-dependent inference costs.
+14. Evidence that in-context MLLMs are affected by semantically misleading category names.
+15. Separation of the trained GROUND MLLM from the training-free GROUND-ONTO interface.
+16. Leakage and benchmark-contamination sensitivity analysis.
+17. Honest reporting of negative results.
+
+Treat these as existing results to verify and preserve, not automatically as guarantees that every previous issue is completely resolved.
+
+## 0.2 Strict scientific integrity
+
+You must obey the following:
+
+- Never fabricate results.
+- Never replace measured values with desired values.
+- Never manipulate baseline conditions to force GROUND to win.
+- Never remove an unfavorable result merely because GROUND performs worse.
+- Never use TEST data for architecture selection, threshold tuning, prompt optimization, or model selection.
+- Never describe an incomplete experiment as completed.
+- Never invent citations, human annotations, proofs, checkpoint files, or code availability links.
+- Never report experimental improvements without actual execution and verifiable outputs.
+- Never claim statistically significant superiority when the appropriate confidence interval or corrected test does not support it.
+- Never claim a mathematical guarantee beyond its assumptions.
+- Never confuse an empirical improvement with a formal guarantee.
+- Never equate high accuracy on synthetic data with established real-world generalization.
+
+**Our goal is to make GROUND genuinely stronger—not merely make its reported numbers appear stronger.**
+
+## 0.3 Preserve the original work
+
+Do not destructively modify the original paper, V1 experiments, checkpoints, or stored predictions.
+
+Create a separate V2 workspace and save all new artifacts there.
+
+Every change must be traceable to an original code version and a new V2 commit.
+
+---
+
+# PHASE 1 — RESEARCH AUDIT AND AGENT ORGANIZATION
+
+## 1.1 Read and understand the full existing paper
+
+First, locate and read:
+
+`FINAL_GROUND_V1.pdf`
+
+Read all 30 pages, 30 tables, and 11 figures, including the complete methodology, equations, propositions, experimental procedures, negative results, statistics and limitations.
+
+Also inspect the original LaTeX, V1 code, experiment manifests, saved predictions, checkpoints and results.
+
+If a file cannot be found, search the actual repository before asking me to provide it.
+
+Create:
+
+`GROUND_V2/analysis/V1_FULL_AUDIT.md`
+
+For every reported result, identify:
+
+- Experiment name and research question
+- Original table and row
+- Exact model and checkpoint
+- Dataset and split
+- Prompt and inference configuration
+- Metric computation script
+- Original prediction artifact
+- Confidence interval and statistical test
+- Whether the result is independently reproducible
+- Whether the comparison is fair
+- Whether the result remains appropriate for V2
+
+Investigate inconsistencies instead of guessing their causes.
+
+## 1.2 Create or reuse a research-agent team
+
+Use the Claude Code subagent system supported by the installed version.
+
+Reuse existing V1 agents when their definitions are valid; update their responsibilities rather than creating redundant agents.
+
+The team must include:
+
+**Agent A — Research Director:** Controls priorities, dependencies, scientific scope, experiment approval, and the final V2 plan.
+
+**Agent B — Formal Methods Specialist:** Audits all propositions, ontology semantics, Boolean reasoning, UNKNOWN behavior and mathematical proofs.
+
+**Agent C — Novelty Researcher:** Investigates closest related work and develops genuinely new, testable scientific contributions.
+
+**Agent D — GROUND Model Engineer:** Diagnoses and improves the trained GROUND MLLM, particularly on benchmarks where it performs worse than competing methods.
+
+**Agent E — GROUND-ONTO Engineer:** Improves semantic verification, evidence aggregation, incomplete-information behavior, ontology updates, and computational efficiency.
+
+**Agent F — Benchmark and Baseline Scientist:** Audits fairness, completes unfinished baselines, builds independent ontology evaluations and checks data validity.
+
+**Agent G — Experimental Statistician:** Performs paired comparisons, clustered inference, calibration analyses, risk–coverage analysis and independent results verification.
+
+**Agent H — LaTeX and Scientific Writing Specialist:** Rebuilds the V2 manuscript with detailed, accurate methodological explanations and evidence-grounded results.
+
+**Agent I — Independent NAACL Reviewer:** Critically evaluates the complete manuscript without assuming that previously identified weaknesses have been resolved.
+
+Create:
+
+`GROUND_V2/analysis/AGENT_TASK_BOARD.md`
+
+Every task must have an owner, concrete deliverables, dependencies, evidence requirements and a status.
+
+Agents must not overwrite each other's work.
+
+## 1.3 Hardware allocation
+
+Use only authorized GPU/server resources 8 and 9.
+
+Verify whether these identifiers refer to remote servers, physical GPU devices, or both.
+
+Inspect the real CUDA device mapping, free memory and active processes.
+
+Preferred workload separation:
+
+- **Resource 8:** Baseline completion, direct-CoT 32B experiments, evaluation and diagnostics.
+- **Resource 9:** Method development, controlled retraining, ablations and V2 robustness experiments.
+
+Use resumable jobs, checkpoints, unique experiment IDs and persistent logs.
+
+Do not kill unrelated processes or interfere with other users.
+
+Never assume a GPU is available merely because it has a certain numeric identifier.
+
+---
+
+# PHASE 2 — RESOLVE THE FORMAL METHODOLOGY ISSUES
+
+## 2.1 M2: Correct every mathematical proposition
+
+**Priority: CRITICAL**
+
+The V1 review identified problems with Proposition 4, Proposition 5 and claims about calibration.
+
+Inspect all eight propositions individually, including their mathematical statements, actual implementation, assumptions and proofs.
+
+### Proposition 1 — Exact compilation
+
+Verify:
+
+- The exact syntax of supported ontology definitions
+- Union semantics
+- Add/remove edits
+- Nested concept expansion
+- Multiple axioms defining one concept
+- Leaf-disjointness assumptions
+- Cycle detection
+- Unsupported operators
+- Incomplete vocabulary mappings
+
+Determine whether the current proof is correct for all inputs accepted by the actual compiler.
+
+Distinguish rules rejected by the implementation from ontologies that are logically inconsistent. A syntactically unsupported or cyclic definition is not necessarily a contradiction in general description logic.
+
+Rewrite the theorem and proof wherever necessary.
+
+### Proposition 2 — Conditional conformance
+
+Define exactly when correctness of leaf decisions transfers to correctness of the final ontology-conditioned answer.
+
+Separate:
+
+- True visual presence
+- Model-predicted visual presence
+- Available evidence
+- Unknown evidence
+- Ontology validity
+
+Do not imply that correct compilation guarantees accurate visual recognition.
+
+### Proposition 3 — Renaming invariance
+
+Preserve the existing invariance result.
+
+Verify that it holds under:
+
+- Nested definitions
+- Membership edits
+- Overlapping leaf sets
+- Boolean scene concepts
+- Ontology updates
+- Missing evidence
+
+Explicitly state whether leaf names are fixed and whether only user-defined concept names may be renamed.
+
+Test the implementation with property-based and randomized tests.
+
+### Proposition 4 — Monotonicity
+
+The current statement is incorrect for the full three-valued system.
+
+A complete negative query may become UNKNOWN when a new member is added without evidence.
+
+Replace the unconditional claim with a mathematically valid formulation.
+
+Distinguish:
+
+1. Monotonicity of binary maximum aggregation under complete evidence.
+2. Information refinement when UNKNOWN leaf values become known.
+3. Changes in answer semantics when an ontology itself is edited.
+
+Consider a formal information ordering:
+
+UNKNOWN is less informative than YES or NO.
+
+Do not treat YES and NO as interchangeable confidence levels.
+
+Prove only the monotonicity properties that actually hold for the selected semantics.
+
+### Proposition 5 — Sequential evaluation
+
+Specify when sequential evaluation is guaranteed to match exhaustive evaluation.
+
+Address:
+
+- Complete evidence
+- Missing evidence
+- An early positive witness
+- All observed leaves being negative
+- Unknown leaves
+- Partial ontologies
+- Boolean short-circuiting
+
+If a query cannot be determined, sequential evaluation must return UNKNOWN rather than silently return NO.
+
+Create randomized oracle tests comparing exhaustive and sequential evaluation over the same input assignments.
+
+### Proposition 6 — Large-union false-positive behavior
+
+Preserve valid probability bounds, but remove any implication that calibration must reduce false-positive rates.
+
+Prove only statements supported by probability theory.
+
+Measure whether the selected calibrator actually reduces false positives at fixed operating points.
+
+Report results by union size and positive prevalence.
+
+### Proposition 7 — UNKNOWN semantics
+
+Define precisely when missing information makes YES or NO unjustified.
+
+Test cases including:
+
+- Missing leaf with an observed positive witness
+- Missing leaf with all observed leaves negative
+- Completely unobserved query
+- Partial ontology with known positive evidence
+- Partial ontology with no positive evidence
+- Invalid ontology
+- Boolean formulas whose truth can already be determined despite unknown operands
+
+Distinguish the inability to prove a negative from actual visual absence.
+
+### Proposition 8 — Boolean semantics
+
+Validate separately:
+
+- Exact symbolic formula compilation
+- Correct Boolean evaluation
+- Evaluation using uncertain visual scores
+- Strong Kleene three-valued evaluation
+- Short-circuit evaluation
+- Conditional conformance
+- Behavior with negation
+- Behavior under incomplete evidence
+
+Do not use a proof for one decision rule to justify another.
+
+### Additional complexity analysis
+
+Reconsider the claim that compilation requires only linear time in ontology size.
+
+Account for:
+
+- Output leaf-set materialization
+- Number of concepts
+- Size of compiled extensions
+- Dependency-graph updates
+- Cache invalidation
+- Recompilation after edits
+
+Provide complexity bounds for the actual representation, including relevant output-size terms.
+
+### Acceptance gate
+
+M2 is resolved only after:
+
+- All mathematical statements match the implementation.
+- Every proof's assumptions are explicit.
+- Counterexamples to the old statements are covered by tests.
+- Unsupported claims are corrected.
+- The final methodology contains no unconditional property that fails under supported input conditions.
+
+---
+
+## 2.2 M3: Unify Boolean and three-valued reasoning
+
+**Priority: CRITICAL**
+
+The V1 Boolean extension uses fuzzy min/max scoring but its incomplete-evidence analysis uses crisp Kleene logic.
+
+These semantics are not generally equivalent.
+
+### Required research work
+
+Create a precise semantic specification that separates:
+
+**Layer 1 — Visual evidence**
+
+Leaf scores or probability estimates derived from the MLLM and optional detector.
+
+**Layer 2 — Leaf decisions**
+
+A validated decision policy converting visual evidence into TRUE, FALSE or UNKNOWN.
+
+**Layer 3 — Ontology interpretation**
+
+Exact compilation of supported object categories and Boolean scene formulas.
+
+**Layer 4 — Logical evaluation**
+
+A single, explicitly specified logical evaluation procedure.
+
+Evaluate whether a crisp, thresholded three-valued implementation should be the primary V2 inference rule.
+
+For example:
+
+- TRUE AND UNKNOWN = UNKNOWN
+- FALSE AND UNKNOWN = FALSE
+- TRUE OR UNKNOWN = TRUE
+- FALSE OR UNKNOWN = UNKNOWN
+- NOT UNKNOWN = UNKNOWN
+
+These must be implemented as a complete truth-table specification.
+
+Probability scores may still be used to rank evidence requests and estimate uncertainty, but do not automatically equate fuzzy confidence with Boolean truth.
+
+### Required experiments
+
+On DEV and the frozen held-out evaluation:
+
+- Compare fuzzy min/max against crisp thresholded Boolean evaluation.
+- Count every disagreement between the two procedures.
+- Examine the effect of thresholds other than 0.5.
+- Compare positive and negative error rates.
+- Evaluate conjunction, conjunction with negation and nested formulas separately.
+- Evaluate missing evidence under the same inference semantics used for primary accuracy.
+- Test Boolean short-circuiting for exact equivalence with exhaustive evaluation.
+- Evaluate false positives introduced through negation.
+
+### Required theoretical output
+
+Write a formal theorem establishing exact logical evaluation conditional on the correctness and completeness of the leaf predicates.
+
+Do not claim distribution-free visual correctness from logical compilation.
+
+### Acceptance gate
+
+M3 is fully resolved only when primary accuracy, missing-evidence experiments, pseudocode and mathematical proofs all refer to the same clearly identified decision semantics.
+
+---
+
+# PHASE 3 — DEVELOP A MORE DISTINCTIVE V2 METHODOLOGY
+
+## 3.1 M1: Strengthen technical novelty
+
+**Priority: CRITICAL FOR NAACL MAIN-CONFERENCE ACCEPTANCE**
+
+The main remaining novelty criticism is that GROUND-ONTO combines established methods:
+
+- Symbolic compilation
+- Per-concept visual verification
+- Maximum aggregation
+- Logistic calibration
+- Three-valued logic
+- Sequential short-circuiting
+
+You must not respond simply by adding more components or mathematical notation.
+
+Instead, investigate whether GROUND V2 can contribute a new, practically meaningful method for **semantics-preserving multimodal grounding under incomplete and changing user ontologies**.
+
+This is a proposed research direction, not a novelty claim already established.
+
+## 3.2 Literature comparison
+
+Conduct a documented comparison against relevant work, including:
+
+- NS-VQA
+- VisProg
+- ViperGPT
+- Logic-LM
+- CHiLS
+- Description-based visual classification
+- Ontology-RAG and graph-RAG
+- Neuro-symbolic visual reasoning
+- Selective prediction
+- Evidence calibration
+- Ontology verification and incremental reasoning
+
+Verify the actual capabilities of every prior method.
+
+Create:
+
+`GROUND_V2/methodology/NOVELTY_AUDIT.md`
+
+Explain what each prior method already does, what GROUND V1 already does, and which proposed V2 contribution is genuinely different.
+
+Do not claim that deterministic reasoning, Boolean logic, calibration or subclass aggregation is new.
+
+## 3.3 Candidate contribution A — Proof-carrying ontology-grounded decisions
+
+Investigate an auditable decision interface that returns not only a prediction but also an explanation certificate.
+
+For a positive existential query, the certificate might contain:
+
+- Ontology and version identifier
+- Compiled category membership
+- A qualifying witness leaf
+- Visual evidence provenance
+- Evidence source
+- Decision threshold
+- Coverage status
+
+For a negative answer, require evidence for all logically relevant leaves, or a valid logical argument showing that an unobserved leaf cannot affect the result.
+
+For UNKNOWN, return the missing predicates or incomplete definitions preventing determination.
+
+A certificate is only an evidence trace unless its verification semantics are precisely defined. Do not call fallible visual evidence a proof of ground-truth image content.
+
+**Experiments:** Evaluate certificate correctness, detection of incomplete evidence, ability to detect invalid definitions, explanation completeness and verification cost.
+
+Compare with strong compiler baselines equipped with the same certificate requirements.
+
+## 3.4 Candidate contribution B — Risk-aware ontology-conditioned verification
+
+Investigate whether evidence-level false positives compound when a category contains many leaves.
+
+Develop a calibrated decision strategy that takes concept-set size and empirical dependence into account.
+
+Evaluate alternatives such as:
+
+- Per-leaf calibration
+- Query-level threshold calibration
+- Category-size-aware thresholds
+- Empirical risk control
+- Selective prediction
+- Multiple-evidence-source verification
+
+If using conformal or other formal risk-control techniques, establish the exact sampling and exchangeability assumptions, calibration population and target error event.
+
+Do not claim finite-sample guarantees unless the proof genuinely supports them.
+
+Evaluate false-positive risk across union sizes, including class-balanced comparisons.
+
+## 3.5 Candidate contribution C — Incremental ontology changes with evidence reuse
+
+The strongest compiler matches GROUND-ONTO's accuracy on most flat definitions.
+
+A potentially more distinctive use case involves frequent ontology changes.
+
+Investigate:
+
+- Incremental compilation
+- Dependency tracking
+- Edit impact analysis
+- Cache invalidation
+- Reuse of visual evidence
+- Newly introduced leaf concepts
+- Unsupported vocabulary changes
+- Changed Boolean formulas
+- Repeated queries under ontology versions
+
+Develop an efficient, correctness-preserving update procedure.
+
+Compare:
+
+1. Rebuilding the complete ontology compilation.
+2. Incrementally updating affected compiled concepts.
+3. Recompiling the ontology with the 32B-CoT model.
+4. Reusing previous compiler outputs where a fair reuse strategy is possible.
+
+Do not compare an optimized incremental symbolic system against an intentionally unoptimized LLM baseline.
+
+### Required research questions
+
+- How many compiled concepts change per ontology edit?
+- How much evidence can actually be reused?
+- What happens when new leaves are introduced?
+- Can affected decisions be updated without evaluating the entire image vocabulary?
+- When does the incremental strategy provide meaningful computational savings?
+- Does the procedure preserve semantic correctness?
+
+## 3.6 Candidate contribution D — Adaptive visual evidence acquisition
+
+Study whether the verifier can acquire evidence only when necessary.
+
+Consider:
+
+- Cached positive witnesses
+- Query-dependent leaf order
+- Evidence cost differences
+- Information gain
+- Early logical termination
+- Missing coverage
+- Adaptive use of a second visual evidence source
+- Risk of incorrect early stopping
+
+Evaluate sequential and exhaustive versions under the same decision semantics.
+
+Report accuracy, risk, evidence cost, latency and coverage.
+
+## 3.7 Select the actual V2 contribution scientifically
+
+Implement candidate extensions as separate experimental variants.
+
+Use DEV data, theoretical validity and held-out confirmation to identify which innovations provide genuine value.
+
+Keep a feature only if it demonstrates a meaningful advantage in reliability, correct semantics, generalization, efficiency or another explicitly defined objective.
+
+If a proposed extension fails, document that result and do not claim the component as V2's main novelty.
+
+The final research contribution should be supported by clear equations, implementation, ablations and strong comparisons.
+
+**Do not automatically rename the method or introduce a complex architecture merely to make the manuscript sound more novel.**
+
+---
+
+# PHASE 4 — COMPLETE ALL UNFINISHED STRONG BASELINES
+
+## 4.1 M4: Complete Qwen2.5-VL-32B direct reasoning
+
+**Priority: CRITICAL**
+
+The existing Table 8 contains unfinished results.
+
+Specifically:
+
+- Direct CoT with Qwen2.5-VL-32B was affected by output truncation.
+- Some Open Images 32B results are marked TBD.
+- The reported incomplete CoT values cannot support a conclusive performance comparison.
+
+Finish the relevant experiments.
+
+### Required procedure
+
+1. Retrieve the original prompts, image IDs, saved outputs and evaluation configuration.
+2. Inspect why generation was truncated.
+3. Distinguish token-limit truncation, parser failure, memory failure and execution interruption.
+4. Apply a documented sufficient token budget to all comparable cases.
+5. Use a consistent stopping and answer-extraction protocol.
+6. Complete the original fixed question subsets.
+7. Report unparseable output rates separately.
+8. Report actual generated-token counts and latency.
+9. Evaluate accuracy using the same ground truth.
+10. Recompute paired outcomes against GROUND-ONTO V1 and V2.
+
+If a 32B experiment cannot run because of resource constraints, record that limitation. Do not substitute a truncated output as a completed result.
+
+## 4.2 Add the closest relevant non-LLM baseline
+
+The reviewer identified CHiLS and related hierarchical visual classification as particularly relevant.
+
+Investigate a fair adaptation of hierarchical label-set scoring to the same user-ontology task.
+
+Use identical visual evidence where technically appropriate.
+
+Explicitly test whether the main advantage of GROUND-ONTO comes from ontology interpretation rather than a standard leaf-set aggregation mechanism.
+
+Also assess faithful and feasible programmatic visual-reasoning baselines.
+
+Do not mislabel a custom approximation as the original published method.
+
+## 4.3 Baseline fairness requirements
+
+Every baseline must have:
+
+- Original source or verified implementation
+- Correct model family and checkpoint
+- Documented prompt
+- Identical test questions where comparison requires them
+- Fair output parsing
+- Adequate generation budget
+- Appropriate DEV-based calibration
+- Measured inference cost
+- Correct paired uncertainty analysis
+
+Distinguish a direct vision-language model from a text-only model that compiles rules for a separate visual verifier.
+
+Never treat them as equivalent experimental conditions.
+
+---
+
+# PHASE 5 — REALISTIC ONTOLOGY GENERALIZATION
+
+## 5.1 M5: Go beyond synthetic and mapped hierarchies
+
+**Priority: CRITICAL**
+
+Open Images is an external hierarchy, but it is not an independently authored user-task ontology.
+
+GROUND V2 needs stronger external validity.
+
+### Required work
+
+Find suitable public, independently developed taxonomies or ontology specifications from realistic applications.
+
+Possible domains include:
+
+- Retail product classification
+- Warehouse inventory
+- Transportation regulations
+- Industrial safety
+- Manufacturing objects
+- Household object categorization
+- Visual annotation guidelines
+
+Choose sources based on genuine semantic and visual suitability, not simply availability.
+
+Record ontology origin, author, license, supported concepts, hierarchy structure and any membership rules.
+
+### Build an independent evaluation
+
+At least one evaluation should involve externally developed definitions whose structure differs meaningfully from the original ontology generator.
+
+Prefer definitions with independently verifiable visual labels.
+
+If human-authored task definitions are required but unavailable, create an annotation protocol and flag the experiment as blocked until legitimate annotations can be collected.
+
+Never generate definitions with an LLM and label them as human-authored.
+
+### Evaluate
+
+- Realistic category naming
+- Definition ambiguity
+- Add/remove rules
+- Incomplete mapping
+- Nested definitions
+- Negation where supported
+- Changes over time
+- Unseen ontology structure
+- Different image sources
+- Abstention and unsupported concepts
+
+Use independent semantic validation.
+
+### Preserve statistical independence
+
+Multiple rewrites of the same category do not count as independent ontologies.
+
+The final analysis must distinguish:
+
+- Images
+- Questions
+- Distinct categories
+- Independently developed ontologies
+- Renaming variants
+- Wording variants
+
+Use ontology-level uncertainty estimates where justified.
+
+---
+
+# PHASE 6 — INCREASE INDEPENDENT BOOLEAN AND STRUCTURAL GENERALIZATION
+
+## 6.1 M9: Expand ontology-level diversity
+
+**Priority: HIGH**
+
+The current Boolean evaluation uses 27 concepts derived from o1.
+
+Design additional valid ontology-structure evaluations.
+
+Potential conditions:
+
+- Independent Boolean formula templates
+- New operand combinations
+- Larger formulas
+- Different nesting depths
+- Multiple negations
+- Formula reuse and dependencies
+- Different prevalence distributions
+- Repeated and overlapping operands
+- Previously unseen combinations
+
+Do not simply duplicate the original 27 concepts with different surface names.
+
+Create separate development and held-out formula populations.
+
+The evaluation must not rely only on questions correlated through the same few categories.
+
+### Required output
+
+Report:
+
+- Exact compilation accuracy
+- Final answer accuracy
+- Formula family accuracy
+- Logical errors
+- Visual grounding errors
+- Per-category variation
+- Confidence intervals under category and image resampling
+- Latency and evidence cost
+- UNKNOWN behavior where appropriate
+
+Include cases on which GROUND V2 loses, and analyze them.
+
+---
+
+# PHASE 7 — INVESTIGATE AND IMPROVE GROUND WHERE BASELINES ARE STRONGER
+
+## 7.1 M10: Diagnose underperforming trained GROUND results
+
+**Priority: HIGH**
+
+The reviewer highlighted that GROUND is not strongest on several standard metrics.
+
+From V1, important examples include:
+
+| Benchmark | GROUND | Stronger reported alternative |
+|---|---:|---:|
+| CHAIRs (lower better) | 32.8 | OPERA: 17.6 |
+| AMBER-d F1 | 87.1 | VTI: 88.5 |
+| GQA | 60.1 | MR-MKG / GROUND-TL: 63.5 |
+| MuSLR | 58.8 | GROUND-TL: 67.0 |
+
+Also inspect CHAIRi, MMHal-Bench, caption consistency, efficiency and all other metrics where GROUND trails.
+
+Do not automatically assume the original reported numbers are directly comparable. Verify all protocols and raw outputs first.
+
+### Step 1 — Diagnose each gap
+
+For each benchmark where GROUND underperforms:
+
+- Reproduce both results where possible.
+- Verify whether the model uses the intended trained checkpoint.
+- Verify prompting and decoding.
+- Inspect visual preprocessing.
+- Inspect the dataset and label mapping.
+- Inspect answer parsing and scoring.
+- Compare computational budgets.
+- Identify the dominant error categories.
+- Measure changes in precision, recall and response length.
+- Check whether training or inference introduces a regression.
+- Determine whether the gap is caused by the region lens, fusion, ontology reasoning, steering, decoding, or the underlying backbone.
+
+Do not proceed directly to blind retraining.
+
+### Step 2 — Caption hallucination investigation
+
+For CHAIR, investigate:
+
+- Unsupported object mentions
+- False-positive object claims
+- Repeated hallucinated nouns
+- Small-object confusion
+- Generated sentence length
+- Grounded versus unsupported spans
+- Region-lens errors
+- Visual evidence thresholds
+- Claim fusion failures
+- Caption-generation trade-offs
+
+Potential research directions include:
+
+- Better claim-level visual verification
+- Selective suppression of unsupported object claims
+- Improved region evidence
+- Confidence-aware object mention decisions
+- Stronger training objectives for visual factuality
+
+Any hallucination reduction must also measure preservation of useful caption content, including coverage, recall and appropriate caption-quality metrics.
+
+Do not obtain lower CHAIR merely by generating empty or uninformative captions.
+
+### Step 3 — AMBER and multimodal reasoning
+
+Investigate why GROUND underperforms relevant competitors.
+
+Evaluate whether errors are due to:
+
+- Incorrect object grounding
+- Overconfident claims
+- Semantic misalignment
+- Visual feature quality
+- Question understanding
+- Training data
+- Output decoding
+- Calibration
+
+Only implement training or inference changes with an explicit hypothesis.
+
+### Step 4 — GQA and MuSLR
+
+The current GROUND-TL variant performs better than standard GROUND on some reasoning tasks.
+
+Determine whether its gains come from task-specific training rather than ontology reasoning.
+
+Compare:
+
+- Frozen backbone
+- Original GROUND
+- GROUND-TL
+- Task-matched LoRA-only baseline
+- Any legitimate improved GROUND variant
+
+Keep task-specific and zero-shot results separate.
+
+Do not claim a task-adapted model beats zero-shot baselines as proof of architectural superiority without matched adaptation controls.
+
+### Step 5 — Controlled improvements
+
+For each proposed change:
+
+1. Define its hypothesis.
+2. Select development data.
+3. Implement the change.
+4. Run ablations.
+5. Test against the strongest relevant baseline.
+6. Measure regressions on other benchmarks.
+7. Verify inference cost.
+8. Preserve results from every candidate.
+9. Select the final configuration only using permitted development evidence.
+
+### Step 6 — Final decision
+
+Retain a change only if it produces a credible improvement without unacceptable regressions or deceptive evaluation trade-offs.
+
+It is desirable for GROUND V2 to lead relevant benchmarks, but that cannot be assumed.
+
+If a competing method remains superior, document the gap and its measured cause.
+
+The primary ontology-conditional contribution must not be distorted just to improve unrelated benchmark rankings.
+
+---
+
+# PHASE 8 — CALIBRATION AND CONFIDENCE RELIABILITY
+
+## 8.1 M7: Fix misleading calibration interpretation
+
+**Priority: HIGH**
+
+V1 reports:
+
+- Pooled leaf ECE: approximately 0.0043
+- Positive-leaf conditional ECE: approximately 0.23
+
+Investigate the large discrepancy.
+
+### Required experiments
+
+Evaluate calibration by:
+
+- Positive versus negative leaf instances
+- Rare versus common concepts
+- Leaf frequency
+- Object size
+- Ontology category size
+- Held-out image source
+- Different visual backbones
+- Original and shifted ontology distributions
+
+Use appropriate measures such as:
+
+- Brier score
+- Negative log-likelihood
+- Reliability diagrams
+- Expected calibration error with documented binning
+- False-positive and false-negative rates
+- Risk–coverage curves
+- Sensitivity to thresholds
+
+Compare A0, A1 and A4.
+
+Evaluate whether the detector provides useful new evidence or merely duplicates the MLLM's errors.
+
+Analyze performance where source predictions disagree.
+
+Do not optimize V2 using TEST comparisons already observed in V1.
+
+### Acceptance gate
+
+The final paper must distinguish:
+
+- Probability calibration
+- Ranking performance
+- Classification accuracy
+- Selective decision risk
+
+Do not label outputs reliably calibrated unless the relevant evidence supports that statement.
+
+---
+
+# PHASE 9 — FAIR AND REPRODUCIBLE COMPUTATIONAL ANALYSIS
+
+## 9.1 M8: Correct the cost accounting
+
+**Priority: HIGH**
+
+The V1 review identified an apparent inconsistency involving 7B and 32B image-prefill costs.
+
+Original Table 28 reports approximately:
+
+- B1-c 7B: 2,052 GPU seconds for the o1 workload.
+- B1-c VL-32B: 1,736 GPU seconds for the same workload.
+
+The 32B total appears to closely match question-level costs without the additional shared image prefill that is described as excluded.
+
+Investigate this directly.
+
+### Required work
+
+Reconstruct every cost component:
+
+- Model loading
+- Image loading
+- Image preprocessing
+- Image prefill
+- Cached prefix processing
+- Leaf verification
+- Detector inference
+- 32B ontology compilation
+- Query decision
+- Cache construction
+- Cache hits
+- Incremental edits
+
+Do not reuse the 7B prefill cost for a 32B model unless measurements justify it.
+
+### Direct measurement
+
+Measure actual end-to-end workloads, not merely their modeled totals.
+
+Evaluate:
+
+1. One image and one ontology.
+2. Multiple questions per image.
+3. Multiple ontologies per image.
+4. Multiple versions of one ontology.
+5. Cold cache.
+6. Warm cache.
+7. Partial evidence cache.
+8. Newly introduced leaves.
+9. Frequent ontology edits.
+10. Large Boolean expressions.
+
+Measure elapsed time, GPU time, memory, model-loading overhead and per-query costs.
+
+Use the same hardware or disclose hardware differences.
+
+### Correct economic interpretation
+
+GROUND-ONTO need not be the fastest method in every setting.
+
+Determine when:
+
+- In-context answering is cheaper.
+- Per-leaf verification is cheaper.
+- Symbolic compilation saves cost.
+- A 32B compiler amortizes its initial cost.
+- Caching becomes beneficial.
+- Missing or changing vocabulary negates the caching advantage.
+
+Create a transparent cost equation and an experiment table for every major workload.
+
+---
+
+# PHASE 10 — REPRODUCIBILITY AND SCIENTIFIC VALIDITY
+
+## 10.1 M11: Create a verifiable artifact package
+
+**Priority: HIGH**
+
+Build an anonymized, reproducible research release.
+
+Include:
+
+- Environment specification
+- Model and checkpoint identifiers
+- Dataset acquisition instructions
+- Dataset split manifests
+- Ontology definitions
+- Prompt templates
+- Evaluation scripts
+- Compiler parser
+- Visual evidence scoring
+- Calibration
+- All final predictions
+- Statistical scripts
+- Figure generation
+- Table generation
+- Version and commit metadata
+
+Avoid exposing user names, private repository URLs, personal filesystem paths or identifying server information in the anonymized submission.
+
+Include a genuine anonymous artifact link only when the repository or archive actually exists and is accessible.
+
+Do not insert a placeholder and claim it is a release.
+
+### Automated verification
+
+Build a reproducibility command that regenerates all final V2 numerical results from saved artifacts.
+
+Automatically compare generated numbers against the manuscript.
+
+Flag:
+
+- Missing rows
+- Inconsistent decimal rounding
+- Incorrect sample counts
+- Undefined metrics
+- Mismatched checkpoint references
+- Inconsistent statistical labels
+- Stale figure data
+- Results from incompatible runtime versions
+
+No manuscript table may be silently populated with manually entered numbers inconsistent with verified artifacts.
+
+## 10.2 Leakage and evaluation history
+
+V1 already inspected its TEST data extensively.
+
+Treat those historical evaluations as previously examined, not as a new blind confirmatory test.
+
+For substantial V2 method changes, create a genuinely independent confirmatory evaluation whenever suitable data can be obtained.
+
+Freeze the ontology definitions, category splits, images, prompts, checkpoints and evaluation rules before this final confirmation.
+
+Report historical and new confirmatory results separately.
+
+Keep the known 41-image overlap analysis and investigate additional detectable contamination.
+
+Do not claim that unobservable model pretraining overlap has been fully ruled out.
+
+---
+
+# PHASE 11 — STATISTICAL VALIDATION
+
+## 11.1 M6: Practical value against the strongest compiler
+
+**Priority: HIGH**
+
+The strongest B2-32B-CoT compiler is nearly tied with GROUND-ONTO on the main flat ontology evaluations.
+
+Do not try to produce an artificially larger accuracy difference.
+
+Instead, measure the properties where symbolic compilation may be practically advantageous.
+
+### Required comparisons
+
+- Exact compilation rate
+- Semantic validity
+- Wrong membership sets
+- Silent omissions
+- Invalid-definition refusal
+- Invariance to renaming
+- Unknown evidence handling
+- Incremental edit cost
+- Evidence reuse
+- Traceability
+- Final answer accuracy
+- Cost at matched workloads
+
+Report paired prediction differences and errors for both systems.
+
+### Statistical requirements
+
+Use appropriate:
+
+- Paired bootstrap
+- Image-clustered confidence intervals
+- Category-clustered uncertainty
+- Image-by-category resampling
+- Exact McNemar tests where applicable
+- Multiple-testing correction
+- Predefined practical equivalence margins for new confirmatory analyses
+
+Do not interpret a nonsignificant difference as proof of equivalence.
+
+If the ±1-point equivalence margin was selected after examining V1, clearly identify it as historical exploratory analysis.
+
+### Realistic application evaluation
+
+Test repeated ontology changes and incomplete definitions.
+
+Compare whether GROUND-ONTO V2 offers superior operational reliability, even where final accuracy is nearly identical.
+
+If the evidence does not establish such a benefit, narrow the claim.
+
+---
+
+# PHASE 12 — MANUSCRIPT IDENTITY AND PRESENTATION
+
+## 12.1 Make the central contribution unmistakable
+
+**Priority: HIGH**
+
+The manuscript must tell one coherent scientific story.
+
+The primary question is:
+
+**How can a multimodal system respect user-specified ontology semantics when names, definitions, visual evidence and ontology versions may conflict or be incomplete?**
+
+The distinction between systems must remain explicit:
+
+**GROUND MLLM:** Trained architecture for multimodal visual grounding and general hallucination-related tasks.
+
+**GROUND-ONTO:** Training-free, ontology-conditioned inference interface using compiled semantics and visual evidence.
+
+**GROUND-ONTO V2:** The improved, actually validated method produced by this research revision.
+
+Do not attribute GROUND-ONTO improvements to trained GROUND components that were not required.
+
+Do not present a trained GROUND-TL task adapter as a zero-shot method.
+
+## 12.2 Strengthen the introduction and contributions
+
+Rewrite the paper's motivation around a precise gap:
+
+Conventional multimodal hallucination evaluation concerns visual-world correctness, while ontology-conditioned evaluation must additionally test fidelity to a user's supplied semantics.
+
+Explain why this matters for natural-language definitions and real application policies.
+
+The central contributions must be supported by the final V2 experiments.
+
+Potential categories of contribution include:
+
+- A rigorous problem and diagnostic evaluation framework.
+- Controlled causal evidence of lexical instability.
+- A semantics-preserving, inspectable verification interface.
+- A genuinely novel validated extension for incomplete or changing ontologies.
+- New independent generalization evidence.
+- Strong matched comparisons with large reasoning models.
+
+Do not list an unvalidated candidate method as a contribution.
+
+## 12.3 Strengthen related work
+
+Explicitly compare GROUND-ONTO V2 against the closest symbolic and hierarchical alternatives.
+
+Provide a precise novelty comparison table showing actual functional differences.
+
+Avoid vague statements such as “previous methods cannot handle user ontologies” unless the relevant methods have been accurately evaluated.
+
+## 12.4 Stronger methodology writing
+
+The V2 methodology must be detailed, mathematically rigorous and implementable from the text.
+
+Explain:
+
+1. Formal task inputs and outputs.
+2. Supported ontology language.
+3. Definition compilation.
+4. Visual grounding semantics.
+5. Evidence representations.
+6. Calibration.
+7. Decision logic.
+8. Incomplete information.
+9. Conditional correctness.
+10. Safe sequential evaluation.
+11. Ontology editing and caching, if included.
+12. Any newly validated V2 algorithm.
+13. Training objectives, if trainable components are involved.
+14. Complexity.
+15. Failure cases.
+
+Every equation must correspond to actual implementation.
+
+Every theorem must have an appropriate proof.
+
+Every algorithm must specify how UNKNOWN and invalid definitions are handled.
+
+## 12.5 Explain every result scientifically
+
+Do not merely copy tables and repeat percentages.
+
+For every important experiment, explain:
+
+- Research question
+- Why the experiment is necessary
+- Benchmark and split
+- Baselines
+- What is held constant
+- Primary quantitative result
+- Statistical uncertainty
+- Failure analysis
+- Practical implication
+- Limitation of the finding
+
+Preserve the established positive results from V1 unless a verified correction requires updating them.
+
+Preserve negative results too.
+
+---
+
+# PHASE 13 — REWRITE THE COMPLETE GROUND V2 MANUSCRIPT
+
+## 13.1 Create the full-length research master
+
+Name the new paper:
+
+`FINAL_GROUND_V2.pdf`
+
+Create complete editable LaTeX source files.
+
+The V2 research master should remain comprehensive.
+
+**For the full-length V2 master:**
+
+- Do not enforce an eight-page limit.
+- Do not create an appendix.
+- Explain all important material within the main paper.
+- Include detailed methodology and mathematical proofs.
+- Include the complete central experimental analysis.
+- Retain relevant old experiments.
+- Incorporate all validated new experiments.
+- Include a detailed failure analysis and limitations.
+- Ensure no unresolved claims or unfinished experiments are presented as completed.
+
+The V2 paper should not become longer simply through repeated text. Prioritize scientific detail, coherence and readability.
+
+### Recommended structure
+
+1. Abstract
+2. Introduction
+3. Related Work
+4. Problem Formulation
+5. GROUND-ONTO V2 Methodology
+6. Formal Properties and Algorithms
+7. Benchmark Design and External Ontology Evaluation
+8. Experimental Setup
+9. Main Ontology-Conditioned Results
+10. Strong Multimodal Baseline Comparisons
+11. Lexical and Definition-Following Analysis
+12. Boolean and Incomplete-Evidence Evaluation
+13. Novel V2 Component Ablations
+14. Cross-Backbone and External Generalization
+15. Trained GROUND Model Diagnostics and Improvements
+16. Robustness and Calibration
+17. Computational Efficiency
+18. Error and Failure Analysis
+19. Discussion
+20. Conclusion
+21. Limitations
+22. Ethical Considerations
+23. References
+
+Adapt the structure if actual V2 findings justify a clearer organization.
+
+## 13.2 Create a separate NAACL-compliant submission build
+
+The existing 30-page main-text manuscript is not submission-ready.
+
+Keep the unrestricted V2 research master intact.
+
+Separately generate:
+
+`FINAL_GROUND_V2_NAACL_SUBMISSION.pdf`
+
+Before preparing that build, verify the official conference and ARR formatting rules applicable to the actual submission cycle.
+
+Do not assume the rules are unchanged.
+
+Use the required template, limits, anonymity rules and exempt-section placement.
+
+Prioritize in the permitted main paper:
+
+- The precise problem
+- Genuine novelty
+- Correct methodology
+- Strongest controlled results
+- Direct multimodal baseline
+- Main semantic guarantees
+- Independent generalization
+- Most important ablation
+- Limitations
+
+Place additional reproducibility and extended experiments in permitted supplementary material only when the official rules allow it.
+
+The full-length V2 master must not be shortened or overwritten.
+
+---
+
+# PHASE 14 — ABLATIONS AND MODEL SELECTION
+
+## 14.1 Complete component-level analysis
+
+Every new V2 component must be evaluated independently.
+
+Possible variants:
+
+- Original GROUND-ONTO A0
+- Original GROUND-ONTO V1 A4
+- V2 without new evidence calibration
+- V2 without adaptive acquisition
+- V2 without incremental compilation
+- V2 without second-source verification
+- V2 without a new semantic validation component
+- V2 with complete evidence
+- V2 with incomplete evidence
+- V2 with oracle leaf labels
+- V2 with real visual evidence
+
+Only include components actually developed and implemented.
+
+### Required analysis
+
+Determine whether the improvement comes from:
+
+- Better perception
+- Correcter semantics
+- More accurate verification
+- Additional compute
+- Better calibration
+- Selective abstention
+- Caching
+- The new V2 algorithm itself
+
+Use component replacement experiments to avoid attributing a gain to the wrong mechanism.
+
+Do not call a component novel if an existing technique implements the same operation without meaningful modification.
+
+---
+
+# PHASE 15 — EXECUTION SEQUENCE AND STOPPING RULES
+
+## 15.1 Run work in dependency order
+
+Execute the work in this sequence:
+
+**Stage A: Initial audit**
+
+Verify repository, V1 LaTeX, raw results and baselines.
+
+**Stage B: Mathematical repair**
+
+Correct all propositions and unify the semantics.
+
+**Stage C: Baseline completion**
+
+Finish the 32B direct-CoT and incomplete relevant comparison rows.
+
+**Stage D: Independent ontology evaluation**
+
+Secure an external evaluation protocol and verify its labels.
+
+**Stage E: V2 method development**
+
+Prototype and test substantive methodological extensions on DEV.
+
+**Stage F: Targeted GROUND performance improvements**
+
+Diagnose and improve underperforming standard-benchmark results when justified.
+
+**Stage G: Confirmatory evaluation**
+
+Freeze methodology and evaluate final variants on genuinely held-out data.
+
+**Stage H: Complete statistics**
+
+Regenerate all supported tables, figures and comparative analyses.
+
+**Stage I: V2 manuscript reconstruction**
+
+Write and compile the full paper.
+
+**Stage J: Independent NAACL review**
+
+Evaluate novelty, soundness, significance and reproducibility.
+
+### Stopping conditions
+
+Do not repeatedly test the same held-out data while optimizing toward a desired score.
+
+Stop or defer a candidate method when:
+
+- Its mathematical foundation is invalid.
+- Its empirical results do not support the hypothesis.
+- Its computational cost is disproportionate.
+- It causes substantial regressions.
+- Required annotations cannot be legitimately obtained.
+- Relevant hardware is unavailable.
+
+Document the outcome and move to the next justified experiment.
+
+Never allow long-running tasks to proceed without logs and resumability.
+
+---
+
+# PHASE 16 — WEAKNESS RESOLUTION TRACKER
+
+## 16.1 Track all 11 major issues
+
+Create:
+
+`GROUND_V2/analysis/REVIEWER_WEAKNESS_V2.md`
+
+Required columns:
+
+| ID | Critical issue | Evidence required for resolution |
+|---|---|---|
+| M1 | Limited technical novelty | Verified new scientific contribution and fair comparison with nearest prior methods |
+| M2 | Incorrect mathematical propositions | Correct theorems, assumptions, proofs and tests |
+| M3 | Inconsistent Boolean semantics | Unified decision semantics and empirical validation |
+| M4 | Incomplete 32B reasoning baseline | Full non-truncated evaluation and matched comparison |
+| M5 | Lack of realistic user ontologies | Independent task ontology evaluation with verified labels |
+| M6 | Near-equivalence with strongest compiler | Practical semantic and deployment benefits demonstrated |
+| M7 | Weak positive-class calibration | Appropriate calibration and reliability analysis |
+| M8 | Inconsistent cost accounting | Reconciled components and end-to-end measurements |
+| M9 | Low ontology-level independence | More independent structures and correct uncertainty |
+| M10 | Trained GROUND underperforms | Diagnosed gaps and controlled improvements or honest scope revision |
+| M11 | Unverifiable artifact release | Complete, accessible, reproducible anonymized artifacts |
+
+For each issue, provide:
+
+- Original weakness
+- Scientific root cause
+- Changes implemented
+- Exact source-code references
+- Mathematical evidence
+- Experiment IDs
+- Quantitative results
+- Statistical evidence
+- Manuscript location
+- Final status
+- Remaining risk
+
+Statuses must be:
+
+**RESOLVED**, **PARTIALLY RESOLVED**, or **BLOCKED**.
+
+Do not mark an issue resolved based only on improved writing.
+
+For M10, distinguish between fixing a methodological defect, achieving genuine improvement, and finding that a competing method remains better. The latter may justify a narrower claim but does not count as a performance win.
+
+---
+
+# PHASE 17 — FINAL INDEPENDENT NAACL REVIEW
+
+## 17.1 Blind-style evaluation of V2
+
+After the paper has been reconstructed, give the compiled V2 PDF to the independent reviewer agent.
+
+The reviewer should assess it as a new submission and should not be instructed to award an artificially favorable score.
+
+Evaluate:
+
+- Novelty
+- Technical soundness
+- Experimental rigor
+- Methodological contribution
+- Reproducibility
+- Significance
+- Generalization
+- Clarity
+- Reviewer excitement
+- Overall recommendation
+
+Target scientific quality is 4.5/5, but the reviewer must report the actual justified score.
+
+Require two independent adversarial reviewer passes if feasible.
+
+One should focus on novelty and empirical significance.
+
+The other should focus on mathematical correctness, data validity and statistical rigor.
+
+Write:
+
+`GROUND_V2/reviews/NAACL_REVIEWER_1.md`
+
+`GROUND_V2/reviews/NAACL_REVIEWER_2.md`
+
+`GROUND_V2/reviews/NAACL_META_REVIEW.md`
+
+If reviewers identify new major flaws, address them with actual research changes or record them as unresolved.
+
+Do not conduct endless superficial rewriting merely to obtain a higher predicted score.
+
+---
+
+# PHASE 18 — FINAL OUTPUT DIRECTORY
+
+Create a reproducible V2 workspace:
+
+```text
+GROUND_V2/
+│
+├── paper/
+│   ├── main.tex
+│   ├── sections/
+│   ├── figures/
+│   ├── tables/
+│   ├── references.bib
+│   ├── FINAL_GROUND_V2.pdf
+│   └── FINAL_GROUND_V2_NAACL_SUBMISSION.pdf
+│
+├── methodology/
+│   ├── METHODOLOGY_V2.md
+│   ├── FORMAL_SEMANTICS_V2.md
+│   ├── MATHEMATICAL_PROOFS_V2.md
+│   ├── NOVELTY_AUDIT.md
+│   ├── ALGORITHM_V2.md
+│   └── V1_V2_METHOD_COMPARISON.md
+│
+├── code/
+│   ├── ground/
+│   ├── ground_onto/
+│   ├── baselines/
+│   ├── compilation/
+│   ├── evaluation/
+│   └── tests/
+│
+├── experiments/
+│   ├── configs/
+│   ├── manifests/
+│   ├── logs/
+│   ├── predictions/
+│   ├── checkpoints/
+│   └── metrics/
+│
+├── results/
+│   ├── MASTER_RESULTS_V2.md
+│   ├── MASTER_RESULTS_V2.csv
+│   ├── GROUND_BASELINE_GAP_ANALYSIS.md
+│   ├── STRONG_32B_BASELINES.md
+│   ├── ONTOLOGY_GENERALIZATION.md
+│   ├── BOOLEAN_RESULTS.md
+│   ├── CALIBRATION_ANALYSIS.md
+│   ├── COST_ANALYSIS.md
+│   └── STATISTICAL_RESULTS.md
+│
+├── analysis/
+│   ├── V1_FULL_AUDIT.md
+│   ├── AGENT_TASK_BOARD.md
+│   ├── REVIEWER_WEAKNESS_V2.md
+│   ├── DATA_LEAKAGE_AUDIT.md
+│   ├── BASELINE_FAIRNESS_AUDIT.md
+│   └── REPRODUCIBILITY_AUDIT.md
+│
+├── reviews/
+│   ├── NAACL_REVIEWER_1.md
+│   ├── NAACL_REVIEWER_2.md
+│   └── NAACL_META_REVIEW.md
+│
+├── README_V2.md
+├── CHANGELOG_V2.md
+└── V2_FINAL_REPORT.md
+```
+
+Save the actual paths used when the repository layout requires adjustments.
+
+Use immutable references to large existing datasets and checkpoints instead of duplicating them unnecessarily.
+
+---
+
+# PHASE 19 — FINAL SCIENTIFIC ACCEPTANCE GATES
+
+Before reporting GROUND V2 complete, verify all of the following.
+
+### Methodology
+
+- Formal definitions are correct.
+- Boolean and incomplete-evidence semantics are consistent.
+- Every theorem has the necessary assumptions.
+- Every new method component is implemented.
+- Every new contribution has supporting theoretical or experimental evidence.
+- Closest prior methods are fairly characterized.
+
+### Experiments
+
+- Incomplete 32B baselines have been completed or explicitly documented as unavailable.
+- New ontology generalization is valid.
+- Calibration and UNKNOWN behavior are measured properly.
+- All baseline metrics are comparable.
+- Model improvements are supported by valid experiments.
+- Held-out results are not used for development.
+- Statistical results match the reported claims.
+
+### Trained GROUND
+
+- Every important underperforming metric has been investigated.
+- The dominant sources of regression have been identified where evidence permits.
+- Promising changes have been tested under controls.
+- Any claimed performance improvement is real.
+- All remaining negative comparisons are reported.
+- Improvements do not rely on degraded output usefulness or unfair baseline conditions.
+
+### Manuscript
+
+- Complete V2 LaTeX exists.
+- Full V2 PDF compiles successfully.
+- Detailed methodology is included.
+- All significant results are explained.
+- All figures match the implementation.
+- No fabricated or provisional data are presented as completed.
+- All prior verified positive findings remain properly represented.
+- A separately formatted conference-compliant submission exists.
+- Citations, links and anonymity have been verified.
+
+### Reproducibility
+
+- All numbers trace to artifacts.
+- All source scripts exist.
+- Statistical analyses are reproducible.
+- The anonymized release is verified if claimed publicly available.
+- No original V1 artifacts were overwritten.
+
+### Critical review
+
+- Independent reviewer reports exist.
+- Remaining weaknesses are documented.
+- No reviewer score was assigned merely to satisfy our target.
+
+---
+
+# PHASE 20 — FINAL REPORT TO THE RESEARCH OWNER
+
+When the execution has completed, prepare a comprehensive final report.
+
+## A. Scientific novelty
+
+Explain:
+
+- What was novel in V1.
+- What genuine contributions were added in V2.
+- How V2 differs from the closest prior work.
+- Which new experiments prove the scientific value.
+- Which novelty claims remain limited.
+
+## B. Methodology
+
+Summarize:
+
+- Final architecture
+- Mathematical foundations
+- New algorithms
+- Semantic guarantees
+- Visual verification
+- Calibration
+- Unknown-state handling
+- Computational complexity
+
+## C. Reviewer weakness resolution
+
+Show M1–M11 in a table with evidence-backed resolution status.
+
+## D. Performance comparison
+
+Provide comprehensive results comparing:
+
+- Original GROUND
+- GROUND-TL
+- GROUND-ONTO V1
+- Final GROUND-ONTO V2
+- Strongest 7B methods
+- Strongest 32B compiler
+- Direct multimodal reasoning methods
+- Other relevant vision-language baselines
+
+Report all applicable gains, ties and regressions.
+
+## E. Resource usage
+
+Report actual GPU/server usage, total completed experiments, memory, execution time and failed or interrupted jobs.
+
+## F. Reproducibility
+
+Provide artifact locations and an exact regeneration command.
+
+## G. Revised manuscript
+
+Provide links or paths to:
+
+- Full V2 LaTeX source
+- `FINAL_GROUND_V2.pdf`
+- `FINAL_GROUND_V2_NAACL_SUBMISSION.pdf`
+- Complete V2 results
+- Mathematical proofs
+- V1-versus-V2 novelty comparison
+- Weakness-resolution tracker
+- Independent NAACL reviews
+
+## H. Final reviewer-quality assessment
+
+Give the actual independent scores, explain why they differ from the V1 assessment, and identify any remaining obstacle to a strong NAACL main-conference acceptance.
+
+---
+
+# FINAL EXECUTION INSTRUCTION
+
+**Start now.**
+
+Do not stop after producing a plan or writing manuscript patches.
+
+First audit the entire V1 paper and source repository. Then repair the critical formal problems, complete unfinished comparisons, build independent generalization evidence, develop experimentally validated methodological novelty, investigate GROUND's weaker benchmark results, and generate the fully revised V2 paper.
+
+Maintain the central strengths of V1 throughout.
+
+Our desired scientific trajectory is:
+
+**V1: 3.5/5 → V2 target: 4.5/5 or higher**
+
+This trajectory must reflect genuine improvements in novelty, formal soundness, empirical quality, reproducibility and significance.
+
+Do not optimize for a superficial score or a misleading leaderboard.
+
+The scientific priority order is:
+
+**1. Correctness and integrity  
+2. Genuine technical or scientific novelty  
+3. Strong, fair experiments  
+4. Independent generalization  
+5. Reproducible competitive performance  
+6. Clear mathematical exposition  
+7. Submission-ready presentation**
+
+Produce the strongest scientifically defensible GROUND V2 that the available data and resources support.
+
+The final response must state what was actually implemented, tested and verified, what remains incomplete, and where every deliverable was saved.
+
+**Begin with the V1 repository audit and mathematical-correctness stage, then proceed through the research plan autonomously within the authorized environment.**

@@ -1,0 +1,91 @@
+{
+ "question": "Why are the full / single-space / fixed-curvature E7 fits identical, and does any deployed output depend on the hyperbolic factor?",
+ "code_level_audit": {
+  "stage1_variants (ground/train/stage1_geometry.py:92-130)": "single_space drops ONLY the cone loss term (step >= phase_a); fixed_curvature only freezes gamma (requires_grad False). Both keep the identical box losses (subsumption, disjointness, negative, role) on the identical sampled batches (same seed) -> the Euclidean parameters (cen, off_raw, role_bump) receive identical gradients; the cone loss touches only (u, gamma). Box fidelity, pruning and the box losses are functions of the Euclidean parameters only -> identical by construction (tests/naacl/test_geometry_coupling.py).",
+  "checkpoints": "e08v23_single_space_s0-2, e08v23_fixed_curvature_s0-2 exist and were loaded for E7 (not an accidental reuse of one score file: per-type fidelities differ at the 1e-7 level between full and variants = float accumulation order of the same values)",
+  "hyperbolic factor consumers at inference": {
+   "AGCA compatibility target (ground/modules/agca.py:103-110)": "exact kappa includes zeta*ang (cone-angle incompatibility); BUT the deployed AGCA reads the rank-r signatures (ConceptSignatures) fitted OFFLINE from kappa; the signature fit encodes whatever ang the training geometry had; at inference the manifold's u is NOT read by AGCA (signatures are buffers).",
+   "OMP energy (ground/modules/omp.py:148-153)": "0.1*e_cone uses u and curvature \u2014 only inside the POES step; deployed eta=0 uses forward_identity (no energy evaluated) -> inactive.",
+   "project() z (omp.py:158)": "z = expmap0(w_h(h), c1) uses the curvature of the routed concept's subtree; z_corr is returned in aux but no deployed consumer reads it (certificate uses x only; claims/S-CRD use ABox posteriors).",
+   "CRD / S-CRD / claims / certificate": "Euclidean boxes, closures and lens posteriors only."
+  },
+  "expected_conclusion": "(2) metric independence for Table 10/11 fidelity + (3) functional near-equivalence of the hyperbolic factor on the deployed inference path, except through the offline-fitted signatures. P4 measures this on fixed weights: hyp_zero / hyp_shuffle / curv_const vs none on presence (n=300 DEV) and 60 captions; a nonzero output difference beyond the P1 floor would contradict the code-level reading."
+ },
+ "status": "P4 queued (R2P4none/hyp_zero/hyp_shuffle/curv_const)",
+ "claim_consequence": "Table 10 cannot be presented as evidence for mixed-curvature superiority; if P4 shows no dependence, the paper's geometry claim must be narrowed to the Euclidean box factor (plus the signature target) and the hyperbolic factor reported as not load-bearing at deployment.",
+ "P4_results": {
+  "hyp_zero": {
+   "captions": {
+    "n": 60,
+    "identical": 60
+   },
+   "presence": {
+    "n": 300,
+    "identical_answer": 300,
+    "identical_p_yes": 300,
+    "max_abs_dP": 0.0,
+    "acc_none": 0.97,
+    "acc_ablate": 0.97,
+    "agca_bias_none": {
+     "mean_abs": 0.3096445443232854,
+     "max_abs": 9.875,
+     "n_with_bias": 300
+    },
+    "agca_bias_ablate": {
+     "mean_abs": 0.3096445443232854,
+     "max_abs": 9.875,
+     "n_with_bias": 300
+    }
+   }
+  },
+  "hyp_shuffle": {
+   "captions": {
+    "n": 60,
+    "identical": 60
+   },
+   "presence": {
+    "n": 300,
+    "identical_answer": 300,
+    "identical_p_yes": 300,
+    "max_abs_dP": 0.0,
+    "acc_none": 0.97,
+    "acc_ablate": 0.97,
+    "agca_bias_none": {
+     "mean_abs": 0.3096445443232854,
+     "max_abs": 9.875,
+     "n_with_bias": 300
+    },
+    "agca_bias_ablate": {
+     "mean_abs": 0.3096445443232854,
+     "max_abs": 9.875,
+     "n_with_bias": 300
+    }
+   }
+  },
+  "curv_const": {
+   "captions": {
+    "n": 60,
+    "identical": 60
+   },
+   "presence": {
+    "n": 300,
+    "identical_answer": 300,
+    "identical_p_yes": 300,
+    "max_abs_dP": 0.0,
+    "acc_none": 0.97,
+    "acc_ablate": 0.97,
+    "agca_bias_none": {
+     "mean_abs": 0.3096445443232854,
+     "max_abs": 9.875,
+     "n_with_bias": 300
+    },
+    "agca_bias_ablate": {
+     "mean_abs": 0.3096445443232854,
+     "max_abs": 9.875,
+     "n_with_bias": 300
+    }
+   }
+  }
+ },
+ "P4_reading": "see per-ablation identity rates; identical outputs under hyp_zero/hyp_shuffle/curv_const => the hyperbolic factor and the learnable curvature are not load-bearing on the deployed inference path (conclusion 2+3); any non-identity is attributable to the ablation (the path is deterministic per P1 reset1)."
+}

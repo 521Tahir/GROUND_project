@@ -1,0 +1,53 @@
+{
+ "figures": [
+  "fig_A_architecture",
+  "fig_B_dataset_comparison",
+  "fig_C_gap_profile",
+  "fig_D_ablation",
+  "fig_I_robustness",
+  "fig_I2_standard_coverage",
+  "fig_J_efficiency_pareto",
+  "fig_L_muslr_depth",
+  "fig_M_ontocontrol",
+  "fig_N_ontocontrol_examples",
+  "fig_E_router_confusion",
+  "fig_E2_router_abstention",
+  "fig_F_entity_examples",
+  "fig_G_causal_intervention",
+  "fig_H_geometry",
+  "fig_K_caption_examples",
+  "fig_S_scrd_mechanism",
+  "fig_S2_agca_scaling"
+ ],
+ "tables": [
+  "main_hallucination",
+  "main_reasoning",
+  "ontology_validation",
+  "domain",
+  "ontology",
+  "verification",
+  "activated_constraints",
+  "ablation",
+  "router",
+  "geometry",
+  "fidelity",
+  "sweep_dev_a",
+  "sweep_dev_b",
+  "paired_stats",
+  "muslr_depth",
+  "efficiency",
+  "ontocontrol",
+  "ontocontrol_o2",
+  "ontocontrol_generality",
+  "robustness",
+  "noise_robustness",
+  "ontocontrol_lexical",
+  "factorial",
+  "ontocontrol_wn",
+  "compiler_detector",
+  "ontocontrol_lvis"
+ ],
+ "issues": [
+  "efficiency: 9 '--' (no-run) cells"
+ ]
+}

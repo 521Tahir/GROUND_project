@@ -1,0 +1,1135 @@
+{
+ "Apparel & Accessories": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "handbag",
+     "tie",
+     "other kinds of Apparel & Accessories not listed"
+    ]
+   }
+  ],
+  "members": [
+   "handbag",
+   "tie"
+  ],
+  "status": "partial"
+ },
+ "Decor": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "vase",
+     "other kinds of Decor not listed"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "vase"
+  ],
+  "status": "partial"
+ },
+ "Electronics": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "laptop",
+     "remote"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "laptop",
+   "remote"
+  ],
+  "status": "ok"
+ },
+ "Electronics Accessories": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "keyboard",
+     "remote",
+     "other kinds of Electronics Accessories not listed"
+    ]
+   }
+  ],
+  "members": [
+   "keyboard",
+   "remote"
+  ],
+  "status": "partial"
+ },
+ "Flatware": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "spoon",
+     "other kinds of Flatware not listed"
+    ]
+   }
+  ],
+  "members": [
+   "fork",
+   "spoon"
+  ],
+  "status": "partial"
+ },
+ "Food Items": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "carrot",
+     "donut",
+     "orange",
+     "other kinds of Food Items not listed"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "status": "partial"
+ },
+ "Food, Beverages & Tobacco": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "carrot",
+     "donut",
+     "orange",
+     "other kinds of Food, Beverages & Tobacco not listed"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "donut",
+   "orange"
+  ],
+  "status": "partial"
+ },
+ "Fresh & Frozen Fruits": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ],
+  "status": "ok"
+ },
+ "Fresh & Frozen Vegetables": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "broccoli",
+     "carrot",
+     "other kinds of Fresh & Frozen Vegetables not listed"
+    ]
+   }
+  ],
+  "members": [
+   "broccoli",
+   "carrot"
+  ],
+  "status": "partial"
+ },
+ "Fruits & Vegetables": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "carrot",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "carrot",
+   "orange"
+  ],
+  "status": "ok"
+ },
+ "Furniture": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bench",
+     "chair",
+     "couch",
+     "other kinds of Furniture not listed"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ],
+  "status": "partial"
+ },
+ "Hardware": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet",
+     "other kinds of Hardware not listed"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "status": "partial"
+ },
+ "Health & Beauty": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "toothbrush",
+     "other kinds of Health & Beauty not listed"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "status": "partial"
+ },
+ "Home & Garden": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "clock",
+     "fork",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "spoon",
+     "toaster",
+     "vase",
+     "other kinds of Home & Garden not listed"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "clock",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster",
+   "vase"
+  ],
+  "status": "partial"
+ },
+ "Kitchen & Dining": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "fork",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "spoon",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "fork",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "spoon",
+   "toaster"
+  ],
+  "status": "ok"
+ },
+ "Kitchen Appliances": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ],
+  "status": "ok"
+ },
+ "Luggage & Bags": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "suitcase",
+     "other kinds of Luggage & Bags not listed"
+    ]
+   }
+  ],
+  "members": [
+   "backpack",
+   "suitcase"
+  ],
+  "status": "partial"
+ },
+ "Outdoor Recreation": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bicycle",
+     "skateboard",
+     "skis",
+     "snowboard",
+     "surfboard",
+     "other kinds of Outdoor Recreation not listed"
+    ]
+   }
+  ],
+  "members": [
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "status": "partial"
+ },
+ "Personal Care": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "toothbrush"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "toothbrush"
+  ],
+  "status": "ok"
+ },
+ "Plumbing": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet",
+     "other kinds of Plumbing not listed"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "status": "partial"
+ },
+ "Plumbing Fixtures": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet",
+     "other kinds of Plumbing Fixtures not listed"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ],
+  "status": "partial"
+ },
+ "Skiing & Snowboarding": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skis",
+     "snowboard"
+    ]
+   }
+  ],
+  "members": [
+   "skis",
+   "snowboard"
+  ],
+  "status": "ok"
+ },
+ "Sporting Goods": {
+  "family": "PM-OBJ",
+  "declared": "closed",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "bicycle",
+     "skateboard",
+     "skis",
+     "snowboard",
+     "surfboard"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "bicycle",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ],
+  "status": "ok"
+ },
+ "Tableware": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "fork",
+     "spoon",
+     "other kinds of Tableware not listed"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "fork",
+   "spoon"
+  ],
+  "status": "partial"
+ },
+ "Winter Sports & Activities": {
+  "family": "PM-OBJ",
+  "declared": "open",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skis",
+     "snowboard",
+     "other kinds of Winter Sports & Activities not listed"
+    ]
+   }
+  ],
+  "members": [
+   "skis",
+   "snowboard"
+  ],
+  "status": "partial"
+ },
+ "PM-P1-0": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Apparel & Accessories"
+    },
+    {
+     "not": {
+      "has": "Electronics"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-1": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Food, Beverages & Tobacco"
+    },
+    {
+     "not": {
+      "has": "Winter Sports & Activities"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-2": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Outdoor Recreation"
+    },
+    {
+     "not": {
+      "has": "Decor"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-3": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Kitchen Appliances"
+    },
+    {
+     "not": {
+      "has": "Fresh & Frozen Fruits"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-4": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Flatware"
+    },
+    {
+     "not": {
+      "has": "Outdoor Recreation"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-5": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Decor"
+    },
+    {
+     "not": {
+      "has": "Kitchen & Dining"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-6": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Plumbing Fixtures"
+    },
+    {
+     "not": {
+      "has": "Decor"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P1-7": {
+  "family": "P1",
+  "formula": {
+   "and": [
+    {
+     "has": "Electronics Accessories"
+    },
+    {
+     "not": {
+      "has": "Plumbing Fixtures"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-0": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Kitchen & Dining"
+    },
+    {
+     "has": "Decor"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-1": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Food, Beverages & Tobacco"
+    },
+    {
+     "has": "Kitchen Appliances"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-2": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Winter Sports & Activities"
+    },
+    {
+     "has": "Decor"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-3": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Kitchen & Dining"
+    },
+    {
+     "has": "Food, Beverages & Tobacco"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-4": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Food, Beverages & Tobacco"
+    },
+    {
+     "has": "Personal Care"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-5": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Luggage & Bags"
+    },
+    {
+     "has": "Plumbing Fixtures"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-6": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Personal Care"
+    },
+    {
+     "has": "Winter Sports & Activities"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P2-7": {
+  "family": "P2",
+  "formula": {
+   "or": [
+    {
+     "has": "Fresh & Frozen Vegetables"
+    },
+    {
+     "has": "Decor"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-0": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Flatware"
+    },
+    {
+     "has": "Luggage & Bags"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-1": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Luggage & Bags"
+    },
+    {
+     "has": "Electronics"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-2": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Decor"
+    },
+    {
+     "has": "Skiing & Snowboarding"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-3": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Outdoor Recreation"
+    },
+    {
+     "has": "Skiing & Snowboarding"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-4": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Sporting Goods"
+    },
+    {
+     "has": "Skiing & Snowboarding"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-5": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Fresh & Frozen Fruits"
+    },
+    {
+     "has": "Electronics"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-6": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Apparel & Accessories"
+    },
+    {
+     "has": "Tableware"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P3-7": {
+  "family": "P3",
+  "formula": {
+   "and": [
+    {
+     "has": "Health & Beauty"
+    },
+    {
+     "has": "Food Items"
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P4-0": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Hardware"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-1": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Home & Garden"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-2": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Plumbing Fixtures"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-3": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Outdoor Recreation"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-4": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Food Items"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-5": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Fresh & Frozen Vegetables"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-6": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Kitchen & Dining"
+   }
+  },
+  "scene": true
+ },
+ "PM-P4-7": {
+  "family": "P4",
+  "formula": {
+   "not": {
+    "has": "Furniture"
+   }
+  },
+  "scene": true
+ },
+ "PM-P5-0": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Food, Beverages & Tobacco"
+    },
+    {
+     "not": {
+      "has": "Outdoor Recreation"
+     }
+    },
+    {
+     "not": {
+      "has": "Plumbing"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-1": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Fresh & Frozen Fruits"
+    },
+    {
+     "not": {
+      "has": "Food, Beverages & Tobacco"
+     }
+    },
+    {
+     "not": {
+      "has": "Skiing & Snowboarding"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-2": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Tableware"
+    },
+    {
+     "not": {
+      "has": "Furniture"
+     }
+    },
+    {
+     "not": {
+      "has": "Plumbing"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-3": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Outdoor Recreation"
+    },
+    {
+     "not": {
+      "has": "Food, Beverages & Tobacco"
+     }
+    },
+    {
+     "not": {
+      "has": "Personal Care"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-4": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Electronics Accessories"
+    },
+    {
+     "not": {
+      "has": "Personal Care"
+     }
+    },
+    {
+     "not": {
+      "has": "Skiing & Snowboarding"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-5": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Sporting Goods"
+    },
+    {
+     "not": {
+      "has": "Electronics"
+     }
+    },
+    {
+     "not": {
+      "has": "Home & Garden"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-6": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Fresh & Frozen Vegetables"
+    },
+    {
+     "not": {
+      "has": "Electronics Accessories"
+     }
+    },
+    {
+     "not": {
+      "has": "Hardware"
+     }
+    }
+   ]
+  },
+  "scene": true
+ },
+ "PM-P5-7": {
+  "family": "P5",
+  "formula": {
+   "and": [
+    {
+     "has": "Health & Beauty"
+    },
+    {
+     "not": {
+      "has": "Food, Beverages & Tobacco"
+     }
+    },
+    {
+     "not": {
+      "has": "Home & Garden"
+     }
+    }
+   ]
+  },
+  "scene": true
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "n_images": 120,
+ "counts": {
+  "supported_suppressed(vs_noscrd)": 53,
+  "unsupported_removed(vs_noscrd)": 43,
+  "supported_added(vs_noscrd)": 20,
+  "unsupported_added(vs_noscrd)": 47,
+  "retained_correct": 241,
+  "supported_suppressed(vs_backbone)": 55,
+  "unsupported_removed(vs_backbone)": 40,
+  "words_dep": 18629,
+  "words_nos": 18380,
+  "words_bb": 18368,
+  "events": 203349,
+  "entities": 2860,
+  "entities_nonphysical_like": 199,
+  "ev_total": 203349,
+  "ev_scene_level_evidence(no_entity)": 13,
+  "ev_absence_only(missing_evidence_as_falsity)": 85031,
+  "ev_shared_or_partial_prefix": 160223,
+  "ev_conflict": 118318,
+  "ev_high_prob_candidate(p>0.3)": 18117,
+  "ev_repeated_same_concept_within_2_steps": 55694,
+  "ev_coco_checkable": 3193,
+  "ev_penalised_unsupported_object": 1129,
+  "ev_penalised_SUPPORTED_object": 2064,
+  "ev_high_prob_SUPPORTED_suppressed": 335
+ },
+ "rates": {
+  "events_per_caption": 1694.575,
+  "supported_suppressed_per_caption(vs_noscrd)": 0.44166666666666665,
+  "unsupported_removed_per_caption(vs_noscrd)": 0.35833333333333334,
+  "ratio_supported_lost_to_unsupported_removed": 1.2325581395348837,
+  "frac_events_scene_level": 6.392950051389483e-05,
+  "frac_events_absence_only": 0.4181530275536147,
+  "frac_checkable_events_on_SUPPORTED_objects": 0.6464140306921391,
+  "frac_events_shared_or_partial_prefix": 0.7879212585259824,
+  "frac_entities_nonphysical_like": 0.06958041958041958
+ },
+ "leading_failure_modes": [
+  [
+   "shared/partial_prefix_penalised",
+   0.7879212585259824
+  ],
+  [
+   "penalties_on_supported_objects",
+   0.6464140306921391
+  ],
+  [
+   "absence_only_penalties(missing evidence as falsity)",
+   0.4181530275536147
+  ],
+  [
+   "scene_level_evidence_applied_without_entity",
+   6.392950051389483e-05
+  ]
+ ]
+}

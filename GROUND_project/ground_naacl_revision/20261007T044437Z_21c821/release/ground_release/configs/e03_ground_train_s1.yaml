@@ -1,0 +1,4 @@
+exp: E03T
+method: ground_full
+seed: 1
+cmd: python -m ground.train.stage2_mllm --geometry $GROUND_CKPT/geometry_s1 --tbox $GROUND_CKPT/geometry_s1/tbox_train_pruned.json --out $GROUND_CKPT/ground_qwen_s1 --seed 1 --epochs 1

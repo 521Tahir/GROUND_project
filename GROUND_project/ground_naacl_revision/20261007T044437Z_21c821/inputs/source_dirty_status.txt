@@ -1,0 +1,172 @@
+ D GROUND_project/GROUND_CONTEXT_AND_PLAN.md
+ D GROUND_project/GROUND_v2_DESIGN.md
+ D GROUND_project/IMPLEMENTATION_PROMPTS.md
+ D GROUND_project/outputs/perdataset/aokvqa/summary.json
+ D GROUND_project/outputs/perdataset/gqa/summary.json
+ D GROUND_project/outputs/perdataset/mmmu/summary.json
+ D GROUND_project/outputs/perdataset/muslr/summary.json
+ D GROUND_project/outputs/perdataset/okvqa/summary.json
+ D GROUND_project/outputs/perdataset/pope/summary.json
+ D GROUND_project/outputs/perdataset/scienceqa_img/summary.json
+ D GROUND_project/outputs/table2/summary.json
+ D GROUND_project/outputs/table2_full/summary_test.json
+ D GROUND_project/outputs/table2_ground_v2.md
+ D GROUND_project/outputs/table2_ground_v2.tex
+ M GROUND_project/reports/stats/e31_cell_audit.json
+ M GROUND_project/reports/stats/e44/summary.txt
+?? .antigravity-server/
+?? .bash_history
+?? .bash_logout
+?? .bashrc
+?? .cache/
+?? .claude.json
+?? .claude/
+?? .codex/
+?? .conda/
+?? .condarc
+?? .config/
+?? .copilot/
+?? .cursor-server/
+?? .cursor/
+?? .dotnet/
+?? .gemini/
+?? .insightface/
+?? .kaggle/
+?? .local/
+?? .nv/
+?? .profile
+?? .python_history
+?? .ssh/
+?? .tcshrc
+?? .triton/
+?? .vscode-server/
+?? .vscode/
+?? .wget-hsts
+?? .xonshrc
+?? .zshrc
+?? AdvancedSmart/
+?? CVPR/
+?? DL-Course/
+?? FKSE_Full/
+?? GROUND_Code-Cursor/
+?? GROUND_codebase.tar.gz
+?? GROUND_dataset_autodownload_fix.tar.gz
+?? GROUND_ddp_proctitle_fix.tar.gz
+?? GROUND_project/GROUND_Claude_Code_Complete_Revision_Prompt.txt
+?? "GROUND_project/GROUND_Tahir (6).pdf"
+?? "GROUND_project/Reviwer suggestion.txt"
+?? GROUND_project/Suggestion-2.txt
+?? GROUND_project/Suggestion.txt
+?? GROUND_project/configs/diag_gqa_agca.yaml
+?? GROUND_project/configs/diag_gqa_crd.yaml
+?? GROUND_project/configs/diag_gqa_crdompagca.yaml
+?? GROUND_project/configs/diag_gqa_full.yaml
+?? GROUND_project/configs/diag_gqa_omp.yaml
+?? GROUND_project/configs/e03_ground_train_s0.yaml
+?? GROUND_project/configs/e03_ground_train_s1.yaml
+?? GROUND_project/configs/e03_ground_train_s2.yaml
+?? GROUND_project/configs/e03_ground_train_s3.yaml
+?? GROUND_project/configs/e03_ground_train_s4.yaml
+?? GROUND_project/configs/eval_ground_aokvqa_s0.yaml
+?? GROUND_project/configs/eval_ground_aokvqa_s1.yaml
+?? GROUND_project/configs/eval_ground_aokvqa_s2.yaml
+?? GROUND_project/configs/eval_ground_aokvqa_s3.yaml
+?? GROUND_project/configs/eval_ground_aokvqa_s4.yaml
+?? GROUND_project/configs/eval_ground_captions_s0.yaml
+?? GROUND_project/configs/eval_ground_captions_s1.yaml
+?? GROUND_project/configs/eval_ground_captions_s2.yaml
+?? GROUND_project/configs/eval_ground_captions_s3.yaml
+?? GROUND_project/configs/eval_ground_captions_s4.yaml
+?? GROUND_project/configs/eval_ground_gqa_s0.yaml
+?? GROUND_project/configs/eval_ground_gqa_s1.yaml
+?? GROUND_project/configs/eval_ground_gqa_s2.yaml
+?? GROUND_project/configs/eval_ground_gqa_s3.yaml
+?? GROUND_project/configs/eval_ground_gqa_s4.yaml
+?? GROUND_project/configs/eval_ground_mmmu_s0.yaml
+?? GROUND_project/configs/eval_ground_mmmu_s1.yaml
+?? GROUND_project/configs/eval_ground_mmmu_s2.yaml
+?? GROUND_project/configs/eval_ground_mmmu_s3.yaml
+?? GROUND_project/configs/eval_ground_mmmu_s4.yaml
+?? GROUND_project/configs/eval_ground_okvqa_s0.yaml
+?? GROUND_project/configs/eval_ground_okvqa_s1.yaml
+?? GROUND_project/configs/eval_ground_okvqa_s2.yaml
+?? GROUND_project/configs/eval_ground_okvqa_s3.yaml
+?? GROUND_project/configs/eval_ground_okvqa_s4.yaml
+?? GROUND_project/configs/eval_ground_pope_s0.yaml
+?? GROUND_project/configs/eval_ground_pope_s1.yaml
+?? GROUND_project/configs/eval_ground_pope_s2.yaml
+?? GROUND_project/configs/eval_ground_pope_s3.yaml
+?? GROUND_project/configs/eval_ground_pope_s4.yaml
+?? GROUND_project/configs/eval_ground_scienceqa_s0.yaml
+?? GROUND_project/configs/eval_ground_scienceqa_s1.yaml
+?? GROUND_project/configs/eval_ground_scienceqa_s2.yaml
+?? GROUND_project/configs/eval_ground_scienceqa_s3.yaml
+?? GROUND_project/configs/eval_ground_scienceqa_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_aokvqa_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_aokvqa_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_aokvqa_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_aokvqa_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_aokvqa_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_captions_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_captions_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_captions_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_captions_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_captions_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_gqa_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_gqa_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_gqa_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_gqa_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_gqa_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_mmmu_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_mmmu_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_mmmu_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_mmmu_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_mmmu_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_okvqa_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_okvqa_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_okvqa_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_okvqa_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_okvqa_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_pope_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_pope_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_pope_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_pope_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_pope_s4.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_scienceqa_s0.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_scienceqa_s1.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_scienceqa_s2.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_scienceqa_s3.yaml
+?? GROUND_project/configs/eval_qwen2_5_vl_7b_scienceqa_s4.yaml
+?? GROUND_project/ground_naacl_revision/
+?? GROUND_project/outputs
+?? GROUND_project/paper_figures/
+?? GROUND_project/requirements.txt
+?? GROUND_project_complete.txt
+?? GROUND_project_complete_code.txt
+?? IEMOCAP_Final/
+?? Ontology_Project.tar.gz
+?? Ontology_Project/
+?? Ontology_Project_Codex/
+?? Ontology_Project_JejuFull/
+?? PSORA_NTS/
+?? Project_Code/
+?? README.md
+?? bin/
+?? bootstrap_write.py
+?? ccld.py
+?? dlp.py
+?? figure2_MAD_prediction.pdf
+?? figure2_MAD_prediction.png
+?? figure3_fusion_gate_responses.pdf
+?? figure3_fusion_gate_responses.png
+?? ground/
+?? lattice_code.tar.gz
+?? lattice_full.tar.gz
+?? lattice_project/
+?? lattice_setup.sh
+?? miniconda3/
+?? nltk_data/
+?? pinn_bp_implementation/
+?? rl_pid_tuning_paper2_project/
+?? test_modules.py
+?? tools/

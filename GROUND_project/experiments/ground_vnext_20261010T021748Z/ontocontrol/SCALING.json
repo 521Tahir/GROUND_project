@@ -1,0 +1,32 @@
+{
+ "correctness": {
+  "o1": true,
+  "o2": true
+ },
+ "scaling": [
+  {
+   "n_categories": 100,
+   "compile_s": 0.0002,
+   "mean_leaves": 8.6,
+   "decision_us_per_question": 0.73
+  },
+  {
+   "n_categories": 1000,
+   "compile_s": 0.0046,
+   "mean_leaves": 43.4,
+   "decision_us_per_question": 2.45
+  },
+  {
+   "n_categories": 10000,
+   "compile_s": 0.0675,
+   "mean_leaves": 74.7,
+   "decision_us_per_question": 3.5
+  },
+  {
+   "n_categories": 100000,
+   "compile_s": 0.7873,
+   "mean_leaves": 79.1,
+   "decision_us_per_question": 3.36
+  }
+ ]
+}

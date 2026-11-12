@@ -1,0 +1,1603 @@
+{
+ "animal": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "appliance": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "hair drier",
+     "refrigerator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "hot dog",
+   "microwave",
+   "oven",
+   "toaster"
+  ]
+ },
+ "article": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ]
+ },
+ "baked goods": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cake",
+     "donut"
+    ]
+   }
+  ],
+  "members": [
+   "cake",
+   "donut"
+  ]
+ },
+ "baseball equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove"
+  ]
+ },
+ "board": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "skateboard",
+     "snowboard",
+     "surfboard"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "surfboard",
+     "skateboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "traffic light",
+     "sink"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "snowboard",
+   "traffic light"
+  ]
+ },
+ "bovid": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   }
+  ],
+  "members": [
+   "cow",
+   "sheep"
+  ]
+ },
+ "carnivore": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "dog"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "bear",
+     "cat"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "fork"
+    ]
+   }
+  ],
+  "members": [
+   "dog",
+   "fork"
+  ]
+ },
+ "chordate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "commodity": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "tie",
+     "toaster"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toaster",
+     "refrigerator"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "bottle"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "hair drier",
+   "microwave",
+   "oven",
+   "tie"
+  ]
+ },
+ "consumer goods": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "tie",
+     "toaster"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toaster",
+     "hair drier"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "hot dog",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tie"
+  ]
+ },
+ "container": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "backpack",
+     "bicycle",
+     "bottle",
+     "bowl",
+     "car",
+     "cup",
+     "handbag",
+     "motorcycle",
+     "potted plant",
+     "skateboard",
+     "spoon",
+     "suitcase",
+     "truck",
+     "vase",
+     "wine glass"
+    ]
+   }
+  ],
+  "members": [
+   "backpack",
+   "bicycle",
+   "bottle",
+   "bowl",
+   "car",
+   "cup",
+   "handbag",
+   "motorcycle",
+   "potted plant",
+   "skateboard",
+   "spoon",
+   "suitcase",
+   "truck",
+   "vase",
+   "wine glass"
+  ]
+ },
+ "conveyance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "train",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "train",
+   "truck"
+  ]
+ },
+ "covering": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tie",
+     "umbrella"
+    ]
+   }
+  ],
+  "members": [
+   "tie",
+   "umbrella"
+  ]
+ },
+ "craft": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "boat"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "boat"
+  ]
+ },
+ "crockery": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup"
+  ]
+ },
+ "cutlery": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "fork",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "fork",
+   "spoon"
+  ]
+ },
+ "cutter": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ]
+ },
+ "cutting implement": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ]
+ },
+ "device": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "frisbee",
+     "hair drier",
+     "keyboard",
+     "laptop",
+     "mouse",
+     "parking meter",
+     "remote",
+     "skis"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "frisbee",
+   "hair drier",
+   "keyboard",
+   "laptop",
+   "mouse",
+   "parking meter",
+   "remote",
+   "skis"
+  ]
+ },
+ "dish": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "airplane"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "pizza"
+  ]
+ },
+ "durables": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "hair drier",
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ]
+ },
+ "edge tool": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "knife",
+     "scissors"
+    ]
+   }
+  ],
+  "members": [
+   "knife",
+   "scissors"
+  ]
+ },
+ "edible fruit": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "apple",
+     "orange"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "cow"
+    ]
+   }
+  ],
+  "members": [
+   "banana",
+   "cow"
+  ]
+ },
+ "electronic equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "tv"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "tv"
+  ]
+ },
+ "equine": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "horse",
+   "zebra"
+  ]
+ },
+ "equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "cell phone",
+     "keyboard",
+     "tv"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "cell phone",
+   "keyboard",
+   "tv"
+  ]
+ },
+ "even-toed ungulate": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "sheep"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "banana",
+     "scissors"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "toothbrush"
+    ]
+   }
+  ],
+  "members": [
+   "banana",
+   "giraffe",
+   "scissors",
+   "toothbrush"
+  ]
+ },
+ "fixture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ]
+ },
+ "food": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ]
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ]
+ },
+ "fruit": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "furnishing": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "bench",
+     "chair",
+     "couch",
+     "dining table"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "bench",
+   "chair",
+   "couch",
+   "dining table"
+  ]
+ },
+ "furniture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "bench",
+     "chair",
+     "couch",
+     "dining table"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "chair"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "bench",
+   "couch",
+   "dining table"
+  ]
+ },
+ "home appliance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "refrigerator",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "refrigerator",
+   "toaster"
+  ]
+ },
+ "implement": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "knife",
+     "scissors",
+     "tennis racket",
+     "toothbrush"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toothbrush",
+     "tennis racket"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "skateboard",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "knife",
+   "scissors",
+   "skateboard",
+   "spoon"
+  ]
+ },
+ "instrument": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ]
+ },
+ "kitchen appliance": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "microwave",
+     "oven",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "oven",
+   "toaster"
+  ]
+ },
+ "living thing": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "broccoli",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "person",
+     "sheep",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "person",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "mammal": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cow",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "wine glass"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "wine glass",
+   "zebra"
+  ]
+ },
+ "measuring instrument": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ]
+ },
+ "motor vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "car",
+     "motorcycle",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "car",
+   "motorcycle",
+   "truck"
+  ]
+ },
+ "natural object": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ]
+ },
+ "nutriment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "pizza",
+     "sandwich"
+    ]
+   }
+  ],
+  "members": [
+   "pizza",
+   "sandwich"
+  ]
+ },
+ "odd-toed ungulate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "horse",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "horse",
+   "zebra"
+  ]
+ },
+ "organism": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "broccoli",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "person",
+     "sheep",
+     "zebra"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "person",
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "tie"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "broccoli",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "tie",
+   "zebra"
+  ]
+ },
+ "placental": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "cat",
+   "cow",
+   "dog",
+   "elephant",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "plant organ": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "carrot",
+   "orange"
+  ]
+ },
+ "plant part": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "carrot",
+     "orange"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "banana",
+     "apple"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "teddy bear",
+     "chair"
+    ]
+   }
+  ],
+  "members": [
+   "carrot",
+   "chair",
+   "orange",
+   "teddy bear"
+  ]
+ },
+ "plaything": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frisbee",
+     "kite",
+     "sports ball",
+     "teddy bear"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "teddy bear",
+     "frisbee"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "apple",
+     "car"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "car",
+   "kite",
+   "sports ball"
+  ]
+ },
+ "plumbing fixture": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "sink",
+   "toilet"
+  ]
+ },
+ "produce": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "public transport": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bus",
+     "train"
+    ]
+   }
+  ],
+  "members": [
+   "bus",
+   "train"
+  ]
+ },
+ "reproductive structure": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "orange"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "orange"
+  ]
+ },
+ "ruminant": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "sheep"
+    ]
+   }
+  ],
+  "members": [
+   "cow",
+   "giraffe",
+   "sheep"
+  ]
+ },
+ "seat": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bench",
+     "chair",
+     "couch"
+    ]
+   }
+  ],
+  "members": [
+   "bench",
+   "chair",
+   "couch"
+  ]
+ },
+ "self-propelled vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "car",
+     "motorcycle",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "car",
+   "motorcycle",
+   "truck"
+  ]
+ },
+ "sheet": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "frisbee",
+     "skateboard",
+     "snowboard",
+     "surfboard"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "snowboard",
+     "skateboard"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "motorcycle",
+     "stop sign"
+    ]
+   }
+  ],
+  "members": [
+   "frisbee",
+   "motorcycle",
+   "stop sign",
+   "surfboard"
+  ]
+ },
+ "sports equipment": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove"
+  ]
+ },
+ "tableware": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ]
+   }
+  ],
+  "members": [
+   "bowl",
+   "cup",
+   "fork",
+   "spoon"
+  ]
+ },
+ "timepiece": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "clock",
+     "parking meter"
+    ]
+   }
+  ],
+  "members": [
+   "clock",
+   "parking meter"
+  ]
+ },
+ "tool": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bus",
+     "scissors"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "tennis racket"
+    ]
+   }
+  ],
+  "members": [
+   "bus",
+   "scissors",
+   "tennis racket"
+  ]
+ },
+ "ungulate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cow",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   }
+  ],
+  "members": [
+   "cow",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "vertebrate": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "elephant"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "cow",
+   "dog",
+   "giraffe",
+   "horse",
+   "sheep",
+   "zebra"
+  ]
+ },
+ "vessel": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "vase"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "horse"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "horse",
+   "vase"
+  ]
+ },
+ "wheeled vehicle": {
+  "family": "WN",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bicycle",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "bicycle",
+   "car",
+   "motorcycle",
+   "skateboard",
+   "truck"
+  ]
+ },
+ "vehicle v1": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "car",
+     "motorcycle",
+     "skateboard",
+     "truck"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "motorcycle",
+     "truck"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hair drier"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "bicycle",
+   "boat",
+   "car",
+   "hair drier",
+   "skateboard"
+  ]
+ },
+ "ware v2": {
+  "family": "WNedit",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bowl",
+     "cup",
+     "fork",
+     "spoon"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "fork",
+     "cup"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "boat"
+    ]
+   }
+  ],
+  "members": [
+   "boat",
+   "bowl",
+   "spoon"
+  ]
+ }
+}

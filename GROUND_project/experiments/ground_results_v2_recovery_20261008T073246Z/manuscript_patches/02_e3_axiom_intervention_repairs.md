@@ -1,0 +1,9 @@
+# Patch 02 — E3 targeted axiom intervention: identities, accounting, log-odds definition — REPORT REPAIR + corrected rerun (pending)
+Anchor: §V "Targeted axiom intervention", Tables with "Δ log-odds (pre-fusion)" columns, the caption table labelled seed 1.
+Evidence: e3_run_alignment.csv, e3_restoration_audit.json, results/E3fix_suite, results/R2E3 (rerun).
+
+1. Identities. Claims s0 (315 images, 7,540 rows) and s1 (318 images, 7,536 rows) are config A (ground_gx23s: lens + claim fusion, S-CRD off); the caption run (315 images, 1,280 caption rows) is config B (ground_gx23c8, seed 0). The caption table currently labelled "seed 1" is this seed-0 config-B run (label repair).
+2. Row convention. rows = 4 conditions x 1,885 (s0) / 1,884 (s1) claim prompts; 1,860 / 1,875 are UNIQUE (image, kind, concept) keys; the remainder are images that belong to two concept groups and are asked again. Coexistence has 10 claims per seed: report as exploratory, no inference.
+3. "Δ log-odds = 0". The column was the pre-fusion LM margin m, which cannot depend on the ontology (p = σ(a·m + b·ê + c)); replace by the FUSED log-odds logit(p). Seed 0, T_rel − T0: ancestor claims 132/315 nonzero, mean −0.145 (−0.35 among nonzero, min −0.81); self +0.049; coexist +0.11 (n=10); unrelated 0/1,215; matched irrelevant removal 6/1,860 nonzero. Direction as predicted; magnitude below the label-flip threshold (|a·m| ≈ 7).
+4. Restoration. Config-A paths restore byte-exactly. The config-B caption run has a 13.7% unchanged-condition floor; its 61.6%/23.2% change rates must be read against that floor and are superseded by the rerun with (i) per-generation CRD state reset and (ii) a logic swap that also replaces the CRD's internal disjointness oracle (previously a hidden copy of every removed axiom).
+5. Claim wording. "selective control" is supported only at the probability level for ancestor claims on the binary path; no claim-level flips; caption-level selectivity: see rerun results.

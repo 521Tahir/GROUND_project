@@ -1,0 +1,6 @@
+{
+ "table": "14",
+ "generator": "scripts/table14_report.py",
+ "sources_glob": "E*/E*_{method}_muslr_*/metrics.json",
+ "n_sources": 102
+}

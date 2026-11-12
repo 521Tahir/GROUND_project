@@ -1,0 +1,50 @@
+{
+ "v1_note": "fixed-ontology v1 yielded 1 determinable negative over 450 images (federated labels); replaced by per-question definitions",
+ "n_leaves": 866,
+ "n_coco_mapped": 79,
+ "unmapped_coco": [
+  "hot dog"
+ ],
+ "n_wordnet_categories": 40,
+ "image_pool": 4750,
+ "dev": {
+  "n_q": 1780,
+  "yes": 880,
+  "conflict": 600,
+  "by_family": {
+   "L1": 792,
+   "L2": 264,
+   "LC": 600,
+   "W": 124
+  },
+  "by_family_yes": {
+   "LC": 300,
+   "L1": 342,
+   "L2": 114,
+   "W": 124
+  },
+  "images": 150,
+  "leaves_needed_per_image": 33.3,
+  "frac_members_non_coco": 0.411
+ },
+ "test": {
+  "n_q": 3593,
+  "yes": 1793,
+  "conflict": 1200,
+  "by_family": {
+   "L1": 1596,
+   "L2": 532,
+   "LC": 1200,
+   "W": 265
+  },
+  "by_family_yes": {
+   "L1": 696,
+   "L2": 232,
+   "LC": 600,
+   "W": 265
+  },
+  "images": 300,
+  "leaves_needed_per_image": 33.7,
+  "frac_members_non_coco": 0.41
+ }
+}

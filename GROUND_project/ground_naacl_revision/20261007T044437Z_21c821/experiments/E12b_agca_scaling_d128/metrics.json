@@ -1,0 +1,99 @@
+{
+ "source": "/ceph_data/tahirahmad/GROUND_v2/results/E12b/E12b_agca_scaling_s0/metrics.json",
+ "manifest": {
+  "run_id": "E12b_agca_scaling_s0",
+  "exp": "E12b",
+  "model": "agca_bench",
+  "benchmark": "scaling",
+  "n": 12,
+  "seed": 0,
+  "started": "2026-10-08T06:09:10.108674+00:00",
+  "gpu": "6"
+ },
+ "rows": [
+  {
+   "variant": "dense",
+   "n_concepts": 1000,
+   "ms_per_call": 177.92724049650133,
+   "peak_gb": 11.205753326416016,
+   "status": "ok"
+  },
+  {
+   "variant": "sparse",
+   "n_concepts": 1000,
+   "ms_per_call": 80.05481719737872,
+   "peak_gb": 5.875961780548096,
+   "status": "ok"
+  },
+  {
+   "variant": "rank",
+   "n_concepts": 1000,
+   "ms_per_call": 0.5548784974962473,
+   "peak_gb": 0.010452747344970703,
+   "status": "ok"
+  },
+  {
+   "variant": "dense",
+   "n_concepts": 10000,
+   "ms_per_call": null,
+   "peak_gb": null,
+   "status": "OOM"
+  },
+  {
+   "variant": "sparse",
+   "n_concepts": 10000,
+   "ms_per_call": 81.95923699531704,
+   "peak_gb": 5.901163578033447,
+   "status": "ok"
+  },
+  {
+   "variant": "rank",
+   "n_concepts": 10000,
+   "ms_per_call": 0.31867839861661196,
+   "peak_gb": 0.027719974517822266,
+   "status": "ok"
+  },
+  {
+   "variant": "dense",
+   "n_concepts": 30000,
+   "ms_per_call": null,
+   "peak_gb": null,
+   "status": "OOM"
+  },
+  {
+   "variant": "sparse",
+   "n_concepts": 30000,
+   "ms_per_call": 81.29036319442093,
+   "peak_gb": 5.939533710479736,
+   "status": "ok"
+  },
+  {
+   "variant": "rank",
+   "n_concepts": 30000,
+   "ms_per_call": 0.3201817977242172,
+   "peak_gb": 0.06609010696411133,
+   "status": "ok"
+  },
+  {
+   "variant": "dense",
+   "n_concepts": 100000,
+   "ms_per_call": null,
+   "peak_gb": null,
+   "status": "OOM"
+  },
+  {
+   "variant": "sparse",
+   "n_concepts": 100000,
+   "ms_per_call": 81.18913390208036,
+   "peak_gb": 6.073830604553223,
+   "status": "ok"
+  },
+  {
+   "variant": "rank",
+   "n_concepts": 100000,
+   "ms_per_call": 0.5484494962729514,
+   "peak_gb": 0.20038700103759766,
+   "status": "ok"
+  }
+ ]
+}

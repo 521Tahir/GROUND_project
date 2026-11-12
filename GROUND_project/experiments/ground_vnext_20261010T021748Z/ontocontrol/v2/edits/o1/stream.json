@@ -1,0 +1,228 @@
+[
+ {
+  "k": 1,
+  "type": "remove_member",
+  "concept": "animal",
+  "info": "dog"
+ },
+ {
+  "k": 2,
+  "type": "remove_member",
+  "concept": "toma",
+  "info": "cat"
+ },
+ {
+  "k": 3,
+  "type": "new_leaf",
+  "concept": "glorp",
+  "info": "mouse"
+ },
+ {
+  "k": 4,
+  "type": "remove_member",
+  "concept": "animal",
+  "info": "bus"
+ },
+ {
+  "k": 5,
+  "type": "reparent",
+  "concept": "kitchenware",
+  "info": [
+   "wine glass",
+   "food"
+  ]
+ },
+ {
+  "k": 6,
+  "type": "new_leaf",
+  "concept": "furniture",
+  "info": "suitcase"
+ },
+ {
+  "k": 7,
+  "type": "remove_member",
+  "concept": "electronic",
+  "info": "cell phone"
+ },
+ {
+  "k": 8,
+  "type": "add_member",
+  "concept": "fosh",
+  "info": "cow"
+ },
+ {
+  "k": 9,
+  "type": "add_member",
+  "concept": "mork",
+  "info": "sink"
+ },
+ {
+  "k": 10,
+  "type": "reparent",
+  "concept": "hux",
+  "info": [
+   "potted plant",
+   "kitchenware"
+  ]
+ },
+ {
+  "k": 11,
+  "type": "new_leaf",
+  "concept": "electronic",
+  "info": "parking meter"
+ },
+ {
+  "k": 12,
+  "type": "new_concept",
+  "concept": "trelk",
+  "info": [
+   "o1_new1",
+   [
+    "stop sign",
+    "boat"
+   ]
+  ]
+ },
+ {
+  "k": 13,
+  "type": "new_leaf",
+  "concept": "wug",
+  "info": "bowl"
+ },
+ {
+  "k": 14,
+  "type": "add_member",
+  "concept": "toma",
+  "info": "couch"
+ },
+ {
+  "k": 15,
+  "type": "remove_member",
+  "concept": "fosh",
+  "info": "bird"
+ },
+ {
+  "k": 16,
+  "type": "reparent",
+  "concept": "trelk",
+  "info": [
+   "o1_new1",
+   "norf"
+  ]
+ },
+ {
+  "k": 17,
+  "type": "reparent",
+  "concept": "vehicle",
+  "info": [
+   "train",
+   "sports ball"
+  ]
+ },
+ {
+  "k": 18,
+  "type": "new_leaf",
+  "concept": "trelk",
+  "info": "broccoli"
+ },
+ {
+  "k": 19,
+  "type": "new_leaf",
+  "concept": "food",
+  "info": "cell phone"
+ },
+ {
+  "k": 20,
+  "type": "new_leaf",
+  "concept": "yerk",
+  "info": "zebra"
+ },
+ {
+  "k": 21,
+  "type": "add_member",
+  "concept": "kiki",
+  "info": "train"
+ },
+ {
+  "k": 22,
+  "type": "reparent",
+  "concept": "gleep",
+  "info": [
+   "glorp",
+   "fire hydrant"
+  ]
+ },
+ {
+  "k": 23,
+  "type": "new_concept",
+  "concept": "kitchenware",
+  "info": [
+   "o1_new2",
+   [
+    "baseball glove",
+    "skateboard"
+   ]
+  ]
+ },
+ {
+  "k": 24,
+  "type": "add_member",
+  "concept": "yerk",
+  "info": "tv"
+ },
+ {
+  "k": 25,
+  "type": "rename",
+  "concept": "quiv",
+  "info": [
+   "quiv",
+   "renamed3"
+  ]
+ },
+ {
+  "k": 26,
+  "type": "remove_member",
+  "concept": "animal",
+  "info": "elephant"
+ },
+ {
+  "k": 27,
+  "type": "delete_concept",
+  "concept": "blicket",
+  "info": [
+   "blicket",
+   [
+    "wug",
+    "yerk",
+    "norf"
+   ]
+  ]
+ },
+ {
+  "k": 28,
+  "type": "add_member",
+  "concept": "toma",
+  "info": "apple"
+ },
+ {
+  "k": 29,
+  "type": "new_concept",
+  "concept": "kiki",
+  "info": [
+   "o1_new4",
+   [
+    "hux",
+    "spoon"
+   ]
+  ]
+ },
+ {
+  "k": 30,
+  "type": "rename",
+  "concept": "toma",
+  "info": [
+   "toma",
+   "renamed6"
+  ]
+ }
+]

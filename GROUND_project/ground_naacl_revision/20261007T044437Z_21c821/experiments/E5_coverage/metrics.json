@@ -1,0 +1,1301 @@
+{
+ "rows": [
+  {
+   "method": "Qwen2.5-VL-7B (frozen)",
+   "key": "qwen2_5_vl_7b",
+   "n": 5,
+   "chair_s": [
+    33.36,
+    2.1137644144984558,
+    5
+   ],
+   "chair_i": [
+    16.7539872887885,
+    0.669337616561649,
+    5
+   ],
+   "words": [
+    152.6912,
+    1.772637921291309,
+    5
+   ],
+   "mentions": [
+    2.6188,
+    0.12210323501037959,
+    5
+   ],
+   "correct_per_cap": [
+    2.18,
+    0.10128178513434678,
+    5
+   ],
+   "precision": [
+    83.2460127112115,
+    0.6693376165616471,
+    5
+   ],
+   "recall": [
+    68.47794157765927,
+    0.592698327910971,
+    5
+   ],
+   "f1": [
+    75.1408582134395,
+    0.41300850479119144,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_qwen2_5_vl_7b_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_qwen2_5_vl_7b_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_qwen2_5_vl_7b_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_qwen2_5_vl_7b_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_qwen2_5_vl_7b_tradeoff_n500_s0/metrics.json"
+   ]
+  },
+  {
+   "method": "VCD",
+   "key": "vcd",
+   "n": 5,
+   "chair_s": [
+    37.64,
+    2.1232051243344334,
+    5
+   ],
+   "chair_i": [
+    18.496745929296356,
+    0.7123178676676762,
+    5
+   ],
+   "words": [
+    152.22560000000001,
+    2.1839205113739824,
+    5
+   ],
+   "mentions": [
+    2.6788,
+    0.11657272408243707,
+    5
+   ],
+   "correct_per_cap": [
+    2.1835999999999998,
+    0.10405191012182335,
+    5
+   ],
+   "precision": [
+    81.50325407070365,
+    0.712317867667669,
+    5
+   ],
+   "recall": [
+    68.58855522534445,
+    0.7763778789003668,
+    5
+   ],
+   "f1": [
+    74.4899778362595,
+    0.7430405539054191,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vcd_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vcd_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vcd_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vcd_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vcd_tradeoff_n500_s4/metrics.json"
+   ]
+  },
+  {
+   "method": "OPERA",
+   "key": "opera",
+   "n": 5,
+   "chair_s": [
+    17.6,
+    1.6309506430300096,
+    5
+   ],
+   "chair_i": [
+    12.305364094001348,
+    1.0326523371826128,
+    5
+   ],
+   "words": [
+    80.8668,
+    2.3109931198512883,
+    5
+   ],
+   "mentions": [
+    1.71,
+    0.07509993342207441,
+    5
+   ],
+   "correct_per_cap": [
+    1.4996,
+    0.06896955850228424,
+    5
+   ],
+   "precision": [
+    87.69463590599865,
+    1.0326523371826115,
+    5
+   ],
+   "recall": [
+    47.116959643281895,
+    1.1439460218670088,
+    5
+   ],
+   "f1": [
+    61.2870731542605,
+    0.8566753192417983,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_opera_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_opera_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_opera_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_opera_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_opera_tradeoff_n500_s3/metrics.json"
+   ]
+  },
+  {
+   "method": "SPIN",
+   "key": "spin",
+   "n": 5,
+   "chair_s": [
+    23.64,
+    1.6577092628081675,
+    5
+   ],
+   "chair_i": [
+    14.738762094240235,
+    0.3422741738386445,
+    5
+   ],
+   "words": [
+    115.1708,
+    2.7922208365385415,
+    5
+   ],
+   "mentions": [
+    2.0616,
+    0.13194999052671436,
+    5
+   ],
+   "correct_per_cap": [
+    1.758,
+    0.11736268572250723,
+    5
+   ],
+   "precision": [
+    85.26123790575977,
+    0.3422741738386408,
+    5
+   ],
+   "recall": [
+    55.190835755555,
+    1.8421386096516894,
+    5
+   ],
+   "f1": [
+    66.99440635707687,
+    1.4439042496633665,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_spin_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_spin_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_spin_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_spin_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_spin_tradeoff_n500_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "MR-MKG",
+   "key": "mrmkg",
+   "n": 5,
+   "chair_s": [
+    33.0,
+    1.9748417658131492,
+    5
+   ],
+   "chair_i": [
+    16.51392838890162,
+    0.9747633889771837,
+    5
+   ],
+   "words": [
+    129.3236,
+    4.940043603046435,
+    5
+   ],
+   "mentions": [
+    2.6024,
+    0.11907476642849227,
+    5
+   ],
+   "correct_per_cap": [
+    2.1728,
+    0.10574119348673912,
+    5
+   ],
+   "precision": [
+    83.48607161109838,
+    0.9747633889771797,
+    5
+   ],
+   "recall": [
+    68.24792094137167,
+    0.9211625199827799,
+    5
+   ],
+   "f1": [
+    75.10013948193118,
+    0.866625920609325,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_mrmkg_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_mrmkg_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_mrmkg_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_mrmkg_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_mrmkg_tradeoff_n500_s3/metrics.json"
+   ]
+  },
+  {
+   "method": "KG/Ontology-RAG",
+   "key": "kg_rag",
+   "n": 5,
+   "chair_s": [
+    29.32,
+    2.282980508020163,
+    5
+   ],
+   "chair_i": [
+    14.855427929431837,
+    1.077159465193882,
+    5
+   ],
+   "words": [
+    134.96439999999998,
+    1.852890390713924,
+    5
+   ],
+   "mentions": [
+    2.4752,
+    0.10794072447412971,
+    5
+   ],
+   "correct_per_cap": [
+    2.1072,
+    0.08603022724600935,
+    5
+   ],
+   "precision": [
+    85.14457207056816,
+    1.077159465193882,
+    5
+   ],
+   "recall": [
+    66.20656811248391,
+    0.9364103783848782,
+    5
+   ],
+   "f1": [
+    74.48806291053322,
+    0.8732111030157156,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_kg_rag_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_kg_rag_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_kg_rag_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_kg_rag_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_kg_rag_tradeoff_n500_s3/metrics.json"
+   ]
+  },
+  {
+   "method": "Post-hoc DL verifier",
+   "key": "posthoc_verifier",
+   "n": 5,
+   "chair_s": [
+    28.32,
+    2.4355697485393426,
+    5
+   ],
+   "chair_i": [
+    15.171550119525609,
+    0.9037555957032464,
+    5
+   ],
+   "words": [
+    127.16,
+    1.1893763071458898,
+    5
+   ],
+   "mentions": [
+    2.3276,
+    0.114047358584055,
+    5
+   ],
+   "correct_per_cap": [
+    1.9744,
+    0.09663746685421751,
+    5
+   ],
+   "precision": [
+    84.82844988047438,
+    0.9037555957032419,
+    5
+   ],
+   "recall": [
+    62.01583801039596,
+    0.8379452499718832,
+    5
+   ],
+   "f1": [
+    71.64578143540828,
+    0.629488859810859,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_posthoc_verifier_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_posthoc_verifier_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_posthoc_verifier_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_posthoc_verifier_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_posthoc_verifier_tradeoff_n500_s1/metrics.json"
+   ]
+  },
+  {
+   "method": "ASD/AOD",
+   "key": "aod",
+   "n": 5,
+   "chair_s": [
+    33.76,
+    1.7343586710943013,
+    5
+   ],
+   "chair_i": [
+    16.907125743676207,
+    0.9801389880545517,
+    5
+   ],
+   "words": [
+    152.048,
+    2.603546811563026,
+    5
+   ],
+   "mentions": [
+    2.602,
+    0.11267652816802616,
+    5
+   ],
+   "correct_per_cap": [
+    2.162,
+    0.09379765455489822,
+    5
+   ],
+   "precision": [
+    83.0928742563238,
+    0.9801389880545547,
+    5
+   ],
+   "recall": [
+    67.91941244220291,
+    0.5738298287770249,
+    5
+   ],
+   "f1": [
+    74.7419488219575,
+    0.6253186316330309,
+    5
+   ],
+   "refusal": [
+    0.04,
+    0.08944271909999159,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_aod_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_aod_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_aod_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_aod_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_aod_tradeoff_n500_s3/metrics.json"
+   ]
+  },
+  {
+   "method": "VTI",
+   "key": "vti",
+   "n": 5,
+   "chair_s": [
+    35.0,
+    2.461706725018233,
+    5
+   ],
+   "chair_i": [
+    17.752209421351136,
+    0.7768197396299588,
+    5
+   ],
+   "words": [
+    156.6396,
+    1.2316341989405808,
+    5
+   ],
+   "mentions": [
+    2.6184,
+    0.09541907566100179,
+    5
+   ],
+   "correct_per_cap": [
+    2.1536,
+    0.08130682628168444,
+    5
+   ],
+   "precision": [
+    82.24779057864887,
+    0.7768197396299581,
+    5
+   ],
+   "recall": [
+    67.67356002501069,
+    1.1495279412391188,
+    5
+   ],
+   "f1": [
+    74.24737085867798,
+    0.7934350108715807,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vti_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vti_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vti_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vti_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_vti_tradeoff_n500_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "GROUND deployed v4.2.7 config B (gx23c8)",
+   "key": "ground_gx23c8",
+   "n": 5,
+   "chair_s": [
+    32.76,
+    1.7111399708965938,
+    5
+   ],
+   "chair_i": [
+    17.84228111624801,
+    0.9163779971434332,
+    5
+   ],
+   "words": [
+    153.8904,
+    1.0920745395805085,
+    5
+   ],
+   "mentions": [
+    2.3564,
+    0.07995498733662593,
+    5
+   ],
+   "correct_per_cap": [
+    1.9364,
+    0.08274539262097913,
+    5
+   ],
+   "precision": [
+    82.157718883752,
+    0.9163779971434397,
+    5
+   ],
+   "recall": [
+    60.83333061004208,
+    0.42107854155544794,
+    5
+   ],
+   "f1": [
+    69.9047440388598,
+    0.5755223963857997,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_tradeoff_n500_s4/metrics.json"
+   ]
+  },
+  {
+   "method": "  oracle concept support (E6, captions)",
+   "key": "ground_gx23c8_oracle_concepts",
+   "n": 3,
+   "chair_s": [
+    32.666666666666664,
+    0.3055050463303898,
+    3
+   ],
+   "chair_i": [
+    18.627867975889558,
+    0.42150445873887615,
+    3
+   ],
+   "words": [
+    153.78466666666668,
+    0.9969159108637616,
+    3
+   ],
+   "mentions": [
+    2.3306666666666667,
+    0.09375144443331687,
+    3
+   ],
+   "correct_per_cap": [
+    1.8966666666666667,
+    0.08220300075625782,
+    3
+   ],
+   "precision": [
+    81.37213202411044,
+    0.42150445873887366,
+    3
+   ],
+   "recall": [
+    60.5512032052162,
+    1.1075938675688954,
+    3
+   ],
+   "f1": [
+    69.42994808997933,
+    0.7136664946203166,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_concepts_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_concepts_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_concepts_tradeoff_n500_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "  oracle ABox (E6, captions)",
+   "key": "ground_gx23c8_oracle_abox",
+   "n": 3,
+   "chair_s": [
+    30.8,
+    2.9051678092667883,
+    3
+   ],
+   "chair_i": [
+    17.120715078643215,
+    2.185735821325672,
+    3
+   ],
+   "words": [
+    158.56066666666666,
+    1.105626217730621,
+    3
+   ],
+   "mentions": [
+    2.314,
+    0.09258509599282151,
+    3
+   ],
+   "correct_per_cap": [
+    1.9173333333333333,
+    0.07400900846068216,
+    3
+   ],
+   "precision": [
+    82.87928492135678,
+    2.185735821325674,
+    3
+   ],
+   "recall": [
+    61.21493791165881,
+    0.6942229663941871,
+    3
+   ],
+   "f1": [
+    70.40419730467583,
+    0.5506493514663978,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_abox_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_abox_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_abox_tradeoff_n500_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "  oracle concepts + ABox (E6)",
+   "key": "ground_gx23c8_oracle_both",
+   "n": 3,
+   "chair_s": [
+    31.999999999999996,
+    2.821347195933176,
+    3
+   ],
+   "chair_i": [
+    17.268618152278904,
+    2.22874827186444,
+    3
+   ],
+   "words": [
+    158.274,
+    1.2683643009798105,
+    3
+   ],
+   "mentions": [
+    2.324,
+    0.10768472500777443,
+    3
+   ],
+   "correct_per_cap": [
+    1.9226666666666667,
+    0.10186919717624816,
+    3
+   ],
+   "precision": [
+    82.7313818477211,
+    2.228748271864436,
+    3
+   ],
+   "recall": [
+    61.36362057953918,
+    1.259856918538012,
+    3
+   ],
+   "f1": [
+    70.45179660084325,
+    1.2310987623340044,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_both_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_both_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_gx23c8_oracle_both_tradeoff_n500_s0/metrics.json"
+   ]
+  },
+  {
+   "method": "LLaVA-1.5-7B frozen",
+   "key": "llava_1_5_7b",
+   "n": 5,
+   "chair_s": [
+    49.08,
+    1.2537942414925993,
+    5
+   ],
+   "chair_i": [
+    25.277382044923122,
+    0.6116024800153318,
+    5
+   ],
+   "words": [
+    82.612,
+    1.093315142125089,
+    5
+   ],
+   "mentions": [
+    3.3024,
+    0.11747680622148368,
+    5
+   ],
+   "correct_per_cap": [
+    2.468,
+    0.10098514742277699,
+    5
+   ],
+   "precision": [
+    74.72261795507687,
+    0.611602480015327,
+    5
+   ],
+   "recall": [
+    77.54017337904844,
+    0.8670921602212379,
+    5
+   ],
+   "f1": [
+    76.1043102160791,
+    0.6741696645890737,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_llava_1_5_7b_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_llava_1_5_7b_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_llava_1_5_7b_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_llava_1_5_7b_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_llava_1_5_7b_tradeoff_n500_s0/metrics.json"
+   ]
+  },
+  {
+   "method": "LLaVA-1.5 + GROUND legacy (E06)",
+   "key": "ground_llava_gx23",
+   "n": 5,
+   "chair_s": [
+    48.919999999999995,
+    0.8671793355471527,
+    5
+   ],
+   "chair_i": [
+    25.5556775458631,
+    0.3131385356974041,
+    5
+   ],
+   "words": [
+    83.0112,
+    1.1476049843042715,
+    5
+   ],
+   "mentions": [
+    3.3248,
+    0.1454207688055596,
+    5
+   ],
+   "correct_per_cap": [
+    2.4752,
+    0.11044093444008886,
+    5
+   ],
+   "precision": [
+    74.4443224541369,
+    0.31313853569740346,
+    5
+   ],
+   "recall": [
+    77.75980937950045,
+    1.2368062803336566,
+    5
+   ],
+   "f1": [
+    76.0631892204522,
+    0.7109879894542518,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_llava_gx23_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_llava_gx23_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_llava_gx23_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_llava_gx23_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_llava_gx23_tradeoff_n500_s3/metrics.json"
+   ]
+  },
+  {
+   "method": "LLaVA-1.5 + GROUND config B v4.2.7 (E9)",
+   "key": "ground_llava_gx23c8",
+   "n": 5,
+   "chair_s": [
+    48.919999999999995,
+    0.8671793355471527,
+    5
+   ],
+   "chair_i": [
+    25.5556775458631,
+    0.3131385356974041,
+    5
+   ],
+   "words": [
+    83.0112,
+    1.1476049843042715,
+    5
+   ],
+   "mentions": [
+    3.3248,
+    0.1454207688055596,
+    5
+   ],
+   "correct_per_cap": [
+    2.4752,
+    0.11044093444008886,
+    5
+   ],
+   "precision": [
+    74.4443224541369,
+    0.31313853569740346,
+    5
+   ],
+   "recall": [
+    77.75980937950045,
+    1.2368062803336566,
+    5
+   ],
+   "f1": [
+    76.0631892204522,
+    0.7109879894542518,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_llava_gx23c8_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_llava_gx23c8_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_llava_gx23c8_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_llava_gx23c8_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42b/E42b_ground_llava_gx23c8_tradeoff_n500_s3/metrics.json"
+   ]
+  },
+  {
+   "method": "GROUND-X v2.3 legacy (gx23)",
+   "key": "ground_gx23",
+   "n": 5,
+   "chair_s": [
+    32.36,
+    2.6168683574073803,
+    5
+   ],
+   "chair_i": [
+    16.5695662154151,
+    1.0959549528891692,
+    5
+   ],
+   "words": [
+    152.1044,
+    1.4600858878846796,
+    5
+   ],
+   "mentions": [
+    2.4432,
+    0.09799591828234477,
+    5
+   ],
+   "correct_per_cap": [
+    2.0383999999999998,
+    0.08659561189806327,
+    5
+   ],
+   "precision": [
+    83.43043378458489,
+    1.095954952889168,
+    5
+   ],
+   "recall": [
+    64.03861467219474,
+    0.5569944133963326,
+    5
+   ],
+   "f1": [
+    72.4574089615384,
+    0.6523186732952494,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_tradeoff_n500_s4/metrics.json"
+   ]
+  },
+  {
+   "method": "  w/o S-CRD (v4.2.5)",
+   "key": "ground_gx23_noscrd",
+   "n": 3,
+   "chair_s": [
+    33.93333333333334,
+    0.4163331998932245,
+    3
+   ],
+   "chair_i": [
+    16.7420080361894,
+    0.7173840112365949,
+    3
+   ],
+   "words": [
+    151.72,
+    2.158025023024524,
+    3
+   ],
+   "mentions": [
+    2.5633333333333335,
+    0.11121750461745376,
+    3
+   ],
+   "correct_per_cap": [
+    2.134666666666667,
+    0.10956885202160947,
+    3
+   ],
+   "precision": [
+    83.25799196381061,
+    0.7173840112365895,
+    3
+   ],
+   "recall": [
+    68.13069306322524,
+    1.1026066873684455,
+    3
+   ],
+   "f1": [
+    74.93762935150781,
+    0.9457595641012179,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_noscrd_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_noscrd_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_noscrd_tradeoff_n500_s0/metrics.json"
+   ]
+  },
+  {
+   "method": "  shuffled ontology",
+   "key": "ground_gx23_shuffled",
+   "n": 5,
+   "chair_s": [
+    33.28,
+    2.25211012164148,
+    5
+   ],
+   "chair_i": [
+    16.693994970078993,
+    0.8139878133764238,
+    5
+   ],
+   "words": [
+    152.0848,
+    1.9984972354246537,
+    5
+   ],
+   "mentions": [
+    2.6031999999999997,
+    0.13195908456790684,
+    5
+   ],
+   "correct_per_cap": [
+    2.1688,
+    0.11543483009906502,
+    5
+   ],
+   "precision": [
+    83.30600502992101,
+    0.8139878133764287,
+    5
+   ],
+   "recall": [
+    68.1117628519428,
+    1.007572885947967,
+    5
+   ],
+   "f1": [
+    74.9434744673914,
+    0.7899009087527361,
+    5
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_shuffled_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_shuffled_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_shuffled_tradeoff_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_shuffled_tradeoff_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_shuffled_tradeoff_n500_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "  no T-Box (E29)",
+   "key": "ground_gx23_notbox",
+   "n": 3,
+   "chair_s": [
+    33.266666666666666,
+    0.8326663997864541,
+    3
+   ],
+   "chair_i": [
+    16.94615881744199,
+    0.7661254862722051,
+    3
+   ],
+   "words": [
+    150.96866666666668,
+    2.1255665911312462,
+    3
+   ],
+   "mentions": [
+    2.57,
+    0.1004788534966436,
+    3
+   ],
+   "correct_per_cap": [
+    2.1346666666666665,
+    0.09222436409828676,
+    3
+   ],
+   "precision": [
+    83.053841182558,
+    0.7661254862722051,
+    3
+   ],
+   "recall": [
+    68.14463144929411,
+    0.7065976170424101,
+    3
+   ],
+   "f1": [
+    74.86171769559266,
+    0.5199532507886551,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_notbox_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_notbox_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_notbox_tradeoff_n500_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "  LoRA-only (E35)",
+   "key": "ground_e35_lora_only",
+   "n": 3,
+   "chair_s": [
+    34.666666666666664,
+    1.1372481406154669,
+    3
+   ],
+   "chair_i": [
+    17.570127215295653,
+    1.4737835360749858,
+    3
+   ],
+   "words": [
+    155.45866666666666,
+    4.358616906007377,
+    3
+   ],
+   "mentions": [
+    2.594,
+    0.05546169849544837,
+    3
+   ],
+   "correct_per_cap": [
+    2.138666666666667,
+    0.0794313120459013,
+    3
+   ],
+   "precision": [
+    82.42987278470434,
+    1.4737835360749778,
+    3
+   ],
+   "recall": [
+    68.28142141915137,
+    0.13331057233178306,
+    3
+   ],
+   "f1": [
+    74.68822587340073,
+    0.667747738700403,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_e35_lora_only_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_e35_lora_only_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_e35_lora_only_tradeoff_n500_s1/metrics.json"
+   ]
+  },
+  {
+   "method": "  write-back (E35)",
+   "key": "ground_e35_writeback",
+   "n": 3,
+   "chair_s": [
+    33.8,
+    3.666060555964673,
+    3
+   ],
+   "chair_i": [
+    17.962368402695425,
+    1.1324197318080285,
+    3
+   ],
+   "words": [
+    164.63733333333334,
+    3.1672450699832706,
+    3
+   ],
+   "mentions": [
+    2.4313333333333333,
+    0.12241459607960697,
+    3
+   ],
+   "correct_per_cap": [
+    1.9939999999999998,
+    0.08551023330572775,
+    3
+   ],
+   "precision": [
+    82.03763159730457,
+    1.132419731808032,
+    3
+   ],
+   "recall": [
+    63.6542284573354,
+    0.5701477261347273,
+    3
+   ],
+   "f1": [
+    71.6805733898558,
+    0.25966830796834495,
+    3
+   ],
+   "refusal": [
+    0.06666666666666667,
+    0.11547005383792516,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_e35_writeback_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_e35_writeback_tradeoff_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_e35_writeback_tradeoff_n500_s0/metrics.json"
+   ]
+  },
+  {
+   "method": "  oracle ABox (E37)",
+   "key": "ground_gx23_oracle_abox",
+   "n": 3,
+   "chair_s": [
+    31.133333333333333,
+    2.052640575778754,
+    3
+   ],
+   "chair_i": [
+    16.370137224922143,
+    0.5274923652008937,
+    3
+   ],
+   "words": [
+    155.55533333333335,
+    2.574133122690688,
+    3
+   ],
+   "mentions": [
+    2.4293333333333336,
+    0.10856027511633057,
+    3
+   ],
+   "correct_per_cap": [
+    2.032,
+    0.10243046421841503,
+    3
+   ],
+   "precision": [
+    83.62986277507785,
+    0.5274923652008952,
+    3
+   ],
+   "recall": [
+    64.85806757428243,
+    1.267205840063609,
+    3
+   ],
+   "f1": [
+    73.05424823748395,
+    0.9450193485235703,
+    3
+   ],
+   "refusal": [
+    0.0,
+    0.0,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_oracle_abox_tradeoff_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_oracle_abox_tradeoff_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E42/E42_ground_gx23_oracle_abox_tradeoff_n500_s1/metrics.json"
+   ]
+  }
+ ],
+ "note": "E5 \u2014 hallucination vs information coverage from the SAVED captions (E42 + E42b records; COCO val2014 n=500;\nmean \u00b1 SD over runs). CHAIR from the caption runs' own metrics. Automated COCO-gold metrics only; COCO annotations\nare incomplete, so 'unsupported' means 'not in the 80-class gold set', not 'false'.",
+ "generated_utc": "2026-10-08T07:13:56Z"
+}

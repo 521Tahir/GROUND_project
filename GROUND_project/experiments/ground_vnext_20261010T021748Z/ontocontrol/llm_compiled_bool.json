@@ -1,0 +1,191 @@
+{
+ "user:ritoquo": {
+  "raw": "(person & (dog | frisbee)) & vehicle",
+  "full": "ANSWER: (person & (dog | frisbee)) & vehicle",
+  "gen_s": 1.8858988285064697,
+  "gen_tokens": 16,
+  "family": "SC"
+ },
+ "user:wextraka": {
+  "raw": "(animal & quiv)",
+  "full": "ANSWER: (animal & quiv)",
+  "gen_s": 0.6596872806549072,
+  "gen_tokens": 10,
+  "family": "SC"
+ },
+ "user:salo": {
+  "raw": "(person & (kiki | blicket))",
+  "full": "ANSWER: (person & (kiki | blicket))",
+  "gen_s": 0.9248661994934082,
+  "gen_tokens": 15,
+  "family": "SC"
+ },
+ "user:quowexyol": {
+  "raw": "(animal & mork)",
+  "full": "ANSWER: (animal & mork)",
+  "gen_s": 0.641357421875,
+  "gen_tokens": 10,
+  "family": "SC"
+ },
+ "user:ploto": {
+  "raw": "(person & (tv | vase | remote | teddy bear | cup | tie | potted plant | scissors))",
+  "full": "ANSWER: (person & (tv | vase | remote | teddy bear | cup | tie | potted plant | scissors))",
+  "gen_s": 1.5614769458770752,
+  "gen_tokens": 28,
+  "family": "SC"
+ },
+ "user:yolsape": {
+  "raw": "(kitchenware & dax)",
+  "full": "ANSWER: (kitchenware & dax)",
+  "gen_s": 0.7084500789642334,
+  "gen_tokens": 12,
+  "family": "SC"
+ },
+ "user:trakagru": {
+  "raw": "(dax & animal)",
+  "full": "ANSWER: (dax & animal)",
+  "gen_s": 0.64249587059021,
+  "gen_tokens": 10,
+  "family": "SC"
+ },
+ "user:bridrowex": {
+  "raw": "(bridrowex) = ((dax & vehicle) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove)) & (dog | frisbee)",
+  "full": "ANSWER: (bridrowex) = ((dax & vehicle) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove)) & (dog | frisbee)",
+  "gen_s": 2.4419331550598145,
+  "gen_tokens": 44,
+  "family": "SC"
+ },
+ "user:fleplo": {
+  "raw": "(kitchenware & mork)",
+  "full": "ANSWER: (kitchenware & mork)",
+  "gen_s": 0.7502322196960449,
+  "gen_tokens": 12,
+  "family": "SC"
+ },
+ "user:sakape": {
+  "raw": "(bottle & (vimble | dax))",
+  "full": "ANSWER: (bottle & (vimble | dax))",
+  "gen_s": 0.9315998554229736,
+  "gen_tokens": 15,
+  "family": "SC"
+ },
+ "user:briquo": {
+  "raw": "(!bench & !toothbrush & !laptop & !keyboard & !vase & (fep | !plonk))",
+  "full": "ANSWER: (!bench & !toothbrush & !laptop & !keyboard & !vase & (fep | !plonk))",
+  "gen_s": 1.8711228370666504,
+  "gen_tokens": 32,
+  "family": "SN"
+ },
+ "user:vubrisa": {
+  "raw": "(fep & !(vimble))",
+  "full": "ANSWER: (fep & !(vimble))",
+  "gen_s": 0.7914793491363525,
+  "gen_tokens": 12,
+  "family": "SN"
+ },
+ "user:kafle": {
+  "raw": "(kiki & !wug)",
+  "full": "ANSWER: (kiki & !wug)",
+  "gen_s": 0.7389724254608154,
+  "gen_tokens": 12,
+  "family": "SN"
+ },
+ "user:flewex": {
+  "raw": "(airplane & (hot dog | plonk | fosh)) & !(blicket)",
+  "full": "ANSWER: (airplane & (hot dog | plonk | fosh)) & !(blicket)",
+  "gen_s": 1.3424656391143799,
+  "gen_tokens": 24,
+  "family": "SN"
+ },
+ "user:flequo": {
+  "raw": "!(handbag) & (kiki | blicket)",
+  "full": "ANSWER: !(handbag) & (kiki | blicket)",
+  "gen_s": 1.0312740802764893,
+  "gen_tokens": 17,
+  "family": "SN"
+ },
+ "user:drovu": {
+  "raw": "(vehicle & !handbag)",
+  "full": "ANSWER: (vehicle & !handbag)",
+  "gen_s": 0.7090244293212891,
+  "gen_tokens": 11,
+  "family": "SN"
+ },
+ "user:kanu": {
+  "raw": "(boat & (backpack | surfboard)) & !(apple | banana | broccoli | cake | carrot | donut | hot dog | orange | pizza | sandwich)",
+  "full": "ANSWER: (boat & (backpack | surfboard)) & !(apple | banana | broccoli | cake | carrot | donut | hot dog | orange | pizza | sandwich)",
+  "gen_s": 2.142512321472168,
+  "gen_tokens": 38,
+  "family": "SN"
+ },
+ "user:wexkaplo": {
+  "raw": "!(airplane | apple | backpack | banana | baseball bat | baseball glove | bear | bed | bicycle | bird | boat | book | bottle | bowl | broccoli | bus | cake | car | carrot | cat | cell phone | chair | clock | couch | cow | cup | dining table | dog | donut | elephant | fire hydrant | fork | frisbee | giraffe | hair drier | handbag | horse | hot dog | keyboard | kite | knife | laptop | microwave | motorcycle | mouse | orange | oven | parking meter | person | pizza | potted plant | refrigerator | remote | sandwich | scissors | sheep | sink | skateboard | skis | snowboard | spoon | sports ball | stop sign | suitcase | surfboard | teddy bear | tennis racket | tie | toaster | toilet | toothbrush | traffic light | train | truck | tv | umbrella | vase | wine glass | zebra) & (bench | toothbrush | laptop | keyboard | vase | hair drier | cat | banana | tennis racket | bird | refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet | kiki | blicket)",
+  "full": "ANSWER: !(airplane | apple | backpack | banana | baseball bat | baseball glove | bear | bed | bicycle | bird | boat | book | bottle | bowl | broccoli | bus | cake | car | carrot | cat | cell phone | chair | clock | couch | cow | cup | dining table | dog | donut | elephant | fire hydrant | fork | frisbee | giraffe | hair drier | handbag | horse | hot dog | keyboard | kite | knife | laptop | microwave | motorcycle | mouse | orange | oven | parking meter | person | pizza | potted plant | refrigerator | remote | sandwich | scissors | sheep | sink | skateboard | skis | snowboard | spoon | sports ball | stop sign | suitcase | surfboard | teddy bear | tennis racket | tie | toaster | toilet | toothbrush | traffic light | train | truck | tv | umbrella | vase | wine glass | zebra) & (bench | toothbrush | laptop | keyboard | vase | hair drier | cat | banana | tennis racket | bird | refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet | kiki | blicket)",
+  "gen_s": 13.708345651626587,
+  "gen_tokens": 245,
+  "family": "SN"
+ },
+ "user:quogru": {
+  "raw": "(electronic & !(toma))",
+  "full": "ANSWER: (electronic & !(toma))",
+  "gen_s": 0.7552545070648193,
+  "gen_tokens": 12,
+  "family": "SN"
+ },
+ "user:zekari": {
+  "raw": "(toma & !kitchenware)",
+  "full": "ANSWER: (toma & !kitchenware)",
+  "gen_s": 0.8024346828460693,
+  "gen_tokens": 13,
+  "family": "SN"
+ },
+ "user:loyolsni": {
+  "raw": "!(airplane | apple | backpack | banana | baseball bat | baseball glove | bear | bed | bicycle | bird | boat | book | bottle | bowl | broccoli | bus | cake | car | carrot | cat | cell phone | chair | clock | couch | cow | cup | dining table | dog | donut | elephant | fire hydrant | fork | frisbee | giraffe | hair drier | handbag | horse | hot dog | keyboard | kite | knife | laptop | microwave | motorcycle | mouse | orange | oven | parking meter | person | pizza | potted plant | refrigerator | remote | sandwich | scissors | sheep | sink | skateboard | skis | snowboard | spoon | sports ball | stop sign | suitcase | surfboard | teddy bear | tennis racket | tie | toaster | toilet | toothbrush | traffic light | train | truck | tv | umbrella | vase | wine glass | zebra) & (bench | toothbrush | laptop | keyboard | vase | hair drier | cat | banana | tennis racket | bird | refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet | kiki | plonk | fosh | blicket) & !(trelk | blicket | tennis racket)",
+  "full": "ANSWER: !(airplane | apple | backpack | banana | baseball bat | baseball glove | bear | bed | bicycle | bird | boat | book | bottle | bowl | broccoli | bus | cake | car | carrot | cat | cell phone | chair | clock | couch | cow | cup | dining table | dog | donut | elephant | fire hydrant | fork | frisbee | giraffe | hair drier | handbag | horse | hot dog | keyboard | kite | knife | laptop | microwave | motorcycle | mouse | orange | oven | parking meter | person | pizza | potted plant | refrigerator | remote | sandwich | scissors | sheep | sink | skateboard | skis | snowboard | spoon | sports ball | stop sign | suitcase | surfboard | teddy bear | tennis racket | tie | toaster | toilet | toothbrush | traffic light | train | truck | tv | umbrella | vase | wine glass | zebra) & (bench | toothbrush | laptop | keyboard | vase | hair drier | cat | banana | tennis racket | bird | refrigerator | carrot | toaster | sandwich | sports ball | traffic light | giraffe | toilet | kiki | plonk | fosh | blicket) & !(trelk | blicket | tennis racket)",
+  "gen_s": 15.088874340057373,
+  "gen_tokens": 265,
+  "family": "SX"
+ },
+ "user:snigru": {
+  "raw": "(!((item_name(\"bottle\") | item_name(\"boat\") | item_name(\"bed\")) & (item_name(\"animal\") & item_name(\"quiv\")))) | ((item_name(\"animal\") & item_name(\"quiv\")) & !(item_name(\"bottle\") | item_name(\"boat\") | item_name(\"bed\")))",
+  "full": "ANSWER: (!((item_name(\"bottle\") | item_name(\"boat\") | item_name(\"bed\")) & (item_name(\"animal\") & item_name(\"quiv\")))) | ((item_name(\"animal\") & item_name(\"quiv\")) & !(item_name(\"bottle\") | item_name(\"boat\") | item_name(\"bed\")))",
+  "gen_s": 3.878865957260132,
+  "gen_tokens": 71,
+  "family": "SX"
+ },
+ "user:kasniwex": {
+  "raw": "(kasniwex & (flewex & !(sports equipment)))",
+  "full": "ANSWER: (kasniwex & (flewex & !(sports equipment)))",
+  "gen_s": 1.1711478233337402,
+  "gen_tokens": 19,
+  "family": "SX"
+ },
+ "user:trafle": {
+  "raw": "!(airplane | apple | backpack | banana | ... | zebra) & (bear | bird | cat | cow | dog | elephant | giraffe | horse | sheep | zebra) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove) & !(bird | giraffe | kite | pizza | horse)",
+  "full": "ANSWER: !(airplane | apple | backpack | banana | ... | zebra) & (bear | bird | cat | cow | dog | elephant | giraffe | horse | sheep | zebra) & (bed | skateboard | person | cake | pizza | toothbrush | toaster | baseball glove) & !(bird | giraffe | kite | pizza | horse)",
+  "gen_s": 4.110961675643921,
+  "gen_tokens": 76,
+  "family": "SX"
+ },
+ "user:mikagru": {
+  "raw": "!(bench | apple | backpack | banana | baseball bat | baseball glove | bear | bed | bicycle | bird | boat | book | bottle | bowl | broccoli | bus | cake | car | carrot | cat | cell phone | chair | clock | couch | cow | cup | dining table | dog | donut | elephant | fire hydrant | fork | frisbee | giraffe | hair drier | handbag | horse | hot dog | keyboard | kite | knife | laptop | microwave | motorcycle | mouse | orange | oven | parking meter | pizza | potted plant | refrigerator | remote | sandwich | scissors | sheep | sink | skateboard | skis | snowboard | spoon | sports ball | stop sign | suitcase | surfboard | teddy bear | tennis racket | tie | toaster | toilet | toothbrush | traffic light | train | truck | tv | umbrella | vase | wine glass | zebra) & (person | norf)",
+  "full": "ANSWER: !(bench | apple | backpack | banana | baseball bat | baseball glove | bear | bed | bicycle | bird | boat | book | bottle | bowl | broccoli | bus | cake | car | carrot | cat | cell phone | chair | clock | couch | cow | cup | dining table | dog | donut | elephant | fire hydrant | fork | frisbee | giraffe | hair drier | handbag | horse | hot dog | keyboard | kite | knife | laptop | microwave | motorcycle | mouse | orange | oven | parking meter | pizza | potted plant | refrigerator | remote | sandwich | scissors | sheep | sink | skateboard | skis | snowboard | spoon | sports ball | stop sign | suitcase | surfboard | teddy bear | tennis racket | tie | toaster | toilet | toothbrush | traffic light | train | truck | tv | umbrella | vase | wine glass | zebra) & (person | norf)",
+  "gen_s": 10.562212705612183,
+  "gen_tokens": 197,
+  "family": "SX"
+ },
+ "user:quosnika": {
+  "raw": "(quiv & (bottle | fosh)) & !(furniture)",
+  "full": "ANSWER: (quiv & (bottle | fosh)) & !(furniture)",
+  "gen_s": 1.1371352672576904,
+  "gen_tokens": 19,
+  "family": "SX"
+ },
+ "user:vuquofle": {
+  "raw": "(quiv & ((hux | furniture) & !bottle))",
+  "full": "ANSWER: (quiv & ((hux | furniture) & !bottle))",
+  "gen_s": 1.038825511932373,
+  "gen_tokens": 18,
+  "family": "SX"
+ }
+}

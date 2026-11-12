@@ -1,0 +1,179 @@
+{
+ "sub": {
+  "proposed_unique": 35648,
+  "accepted": 31130,
+  "rejected_semantic": 4518,
+  "rejected_coherence": 0,
+  "unresolved": 0,
+  "identity_holds": true,
+  "accepted_not_in_proposed(check=0)": 0,
+  "by_generator_unique": {
+   "proposed_wordnet_hypernym": 35648
+  },
+  "rejection_reason_counts(non-exclusive)": {
+   "rej_sense_mismatch": 4522
+  },
+  "coherence_dropped_axioms": []
+ },
+ "disj": {
+  "proposed_unique": 165842,
+  "accepted": 4147,
+  "rejected_semantic": 161675,
+  "rejected_coherence": 20,
+  "unresolved": 0,
+  "identity_holds": true,
+  "accepted_not_in_proposed(check=0)": 0,
+  "by_generator_unique": {
+   "proposed_conceptnet_distinct_w<2": 1733,
+   "proposed_sortal_root_pair": 37,
+   "proposed_sibling_pair": 164220,
+   "proposed_conceptnet_distinct_w>=2": 67
+  },
+  "rejection_reason_counts(non-exclusive)": {
+   "rej_conceptnet_weight<2": 1733,
+   "rej_curated_non_disjoint_roots": 10,
+   "rej_vg_min_count<5": 105618,
+   "rej_vg_cooccurrence>theta": 1063,
+   "rej_person_role_sibling": 53399,
+   "rej_wordnet_related": 65
+  },
+  "coherence_dropped_axioms": [
+   [
+    "part",
+    "whole"
+   ],
+   [
+    "food",
+    "food"
+   ],
+   [
+    "food",
+    "artifact"
+   ],
+   [
+    "container",
+    "implement"
+   ],
+   [
+    "land",
+    "location"
+   ],
+   [
+    "weed",
+    "herb"
+   ],
+   [
+    "equipment",
+    "furniture"
+   ],
+   [
+    "equipment",
+    "device"
+   ],
+   [
+    "equipment",
+    "implement"
+   ],
+   [
+    "male",
+    "young"
+   ],
+   [
+    "female",
+    "young"
+   ],
+   [
+    "device",
+    "connection"
+   ],
+   [
+    "device",
+    "implement"
+   ],
+   [
+    "tool",
+    "lever"
+   ],
+   [
+    "vine",
+    "herb"
+   ],
+   [
+    "garment",
+    "apparel"
+   ],
+   [
+    "substance",
+    "artifact"
+   ],
+   [
+    "toiletry",
+    "implement"
+   ],
+   [
+    "whole",
+    "location"
+   ],
+   [
+    "conduit",
+    "passageway"
+   ]
+  ]
+ },
+ "role": {
+  "proposed_unique": 18594,
+  "accepted": 12639,
+  "rejected_semantic": 5955,
+  "rejected_coherence": 0,
+  "unresolved": 0,
+  "identity_holds": true,
+  "accepted_not_in_proposed(check=0)": 0,
+  "by_generator_unique": {
+   "proposed_wordnet_meronym": 4826,
+   "proposed_conceptnet_w>=2": 7978,
+   "proposed_conceptnet_w<2": 6236
+  },
+  "rejection_reason_counts(non-exclusive)": {
+   "rej_conceptnet_weight<2": 6236
+  },
+  "coherence_dropped_axioms": []
+ },
+ "total": {
+  "proposed_unique": 220084,
+  "accepted": 47916,
+  "rejected_semantic": 172148,
+  "rejected_coherence": 20,
+  "unresolved": 0
+ },
+ "validate_counts": {
+  "dropped_disj": 1,
+  "dropped_unsat_disj": 19,
+  "sub": 31130,
+  "disj": 4147,
+  "role": 12639
+ },
+ "extra": {
+  "n_parents_skipped_gt60_children": 54,
+  "n_sibling_pairs_not_proposed_gt60": 726800
+ },
+ "split": {
+  "train": {
+   "sub": 30221,
+   "disj": 3318,
+   "role_ax": 10113
+  },
+  "held": {
+   "sub": 909,
+   "disj": 829,
+   "role_ax": 2526
+  }
+ },
+ "reference_match": {
+  "concepts": true,
+  "sub": true,
+  "disj": false,
+  "role_ax": true,
+  "subtree_of": false
+ }
+}
+[W1007 04:56:06.050731269 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

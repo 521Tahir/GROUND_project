@@ -1,0 +1,9275 @@
+{
+ "0": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": false
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": false
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": false
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": false
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": false
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": false
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": false
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": false
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": false
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": false
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": false
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": false
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": false
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": false
+  },
+  "Home & Garden": {
+   "members": [
+    "bowl",
+    "clock",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "vase"
+   ],
+   "raw": " clock, vase, microwave, oven, refrigerator, toaster, bowl, fork, spoon**",
+   "gen_s": 14.444000244140625,
+   "gen_tokens": 294,
+   "reused": false
+  },
+  "Decor": {
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "raw": " clock, vase",
+   "gen_s": 5.745734214782715,
+   "gen_tokens": 111,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, bowl, fork, spoon.",
+   "gen_s": 8.588253021240234,
+   "gen_tokens": 170,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": false
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "fork",
+    "spoon"
+   ],
+   "raw": " bowl, fork, spoon",
+   "gen_s": 5.081498146057129,
+   "gen_tokens": 97,
+   "reused": false
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": false
+  },
+  "Luggage & Bags": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 4.3404998779296875,
+   "gen_tokens": 81,
+   "reused": false
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, skis, snowboard",
+   "gen_s": 14.95121169090271,
+   "gen_tokens": 305,
+   "reused": false
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, skis, snowboard",
+   "gen_s": 10.864490985870361,
+   "gen_tokens": 220,
+   "reused": false
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": false
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": false
+  }
+ },
+ "1": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "clock",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "vase",
+    "zebra"
+   ],
+   "raw": " clock, vase, microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear",
+   "gen_s": 15.046786546707153,
+   "gen_tokens": 306,
+   "reused": false
+  },
+  "Decor": {
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "raw": " clock, vase",
+   "gen_s": 5.745734214782715,
+   "gen_tokens": 111,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear.",
+   "gen_s": 10.198384046554565,
+   "gen_tokens": 204,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "fork",
+    "spoon"
+   ],
+   "raw": " bowl, fork, spoon",
+   "gen_s": 5.081498146057129,
+   "gen_tokens": 97,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Luggage & Bags": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 4.3404998779296875,
+   "gen_tokens": 81,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, skis, snowboard",
+   "gen_s": 14.95121169090271,
+   "gen_tokens": 305,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, skis, snowboard",
+   "gen_s": 10.864490985870361,
+   "gen_tokens": 220,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": false
+  }
+ },
+ "2": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "clock",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "vase",
+    "zebra"
+   ],
+   "raw": " clock, vase, microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear",
+   "gen_s": 15.648631811141968,
+   "gen_tokens": 319,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear.",
+   "gen_s": 10.198384046554565,
+   "gen_tokens": 204,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "fork",
+    "spoon"
+   ],
+   "raw": " bowl, fork, spoon",
+   "gen_s": 5.081498146057129,
+   "gen_tokens": 97,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Luggage & Bags": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 4.3404998779296875,
+   "gen_tokens": 81,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, skis, snowboard",
+   "gen_s": 14.95121169090271,
+   "gen_tokens": 305,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, skis, snowboard",
+   "gen_s": 10.864490985870361,
+   "gen_tokens": 220,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Decor v2": {
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "raw": " clock, vase",
+   "gen_s": 6.542126893997192,
+   "gen_tokens": 128,
+   "reused": false
+  }
+ },
+ "3": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "clock",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "vase",
+    "zebra"
+   ],
+   "raw": " clock, vase, microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear",
+   "gen_s": 15.648631811141968,
+   "gen_tokens": 319,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear.",
+   "gen_s": 10.198384046554565,
+   "gen_tokens": 204,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "fork",
+    "spoon"
+   ],
+   "raw": " bowl, fork, spoon",
+   "gen_s": 5.081498146057129,
+   "gen_tokens": 97,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Luggage & Bags": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 4.3404998779296875,
+   "gen_tokens": 81,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 18.67471694946289,
+   "gen_tokens": 383,
+   "reused": false
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": false
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Decor v2": {
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "raw": " clock, vase",
+   "gen_s": 6.542126893997192,
+   "gen_tokens": 128,
+   "reused": true
+  }
+ },
+ "4": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "clock",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "vase",
+    "zebra"
+   ],
+   "raw": " clock, vase, microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear",
+   "gen_s": 15.648631811141968,
+   "gen_tokens": 319,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, fork, spoon, bowl, zebra, bear.",
+   "gen_s": 10.198384046554565,
+   "gen_tokens": 204,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "fork",
+    "spoon"
+   ],
+   "raw": " bowl, fork, spoon",
+   "gen_s": 5.081498146057129,
+   "gen_tokens": 97,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 18.67471694946289,
+   "gen_tokens": 383,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Decor v2": {
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "raw": " clock, vase",
+   "gen_s": 6.542126893997192,
+   "gen_tokens": 128,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": false
+  }
+ },
+ "5": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "clock",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "vase",
+    "zebra"
+   ],
+   "raw": " clock, vase, microwave, oven, refrigerator, toaster, bowl, spoon, zebra, bear",
+   "gen_s": 14.805428981781006,
+   "gen_tokens": 301,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, bowl, spoon, bear, zebra",
+   "gen_s": 10.299071073532104,
+   "gen_tokens": 206,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 7.398245334625244,
+   "gen_tokens": 146,
+   "reused": false
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 18.67471694946289,
+   "gen_tokens": 383,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Decor v2": {
+   "members": [
+    "clock",
+    "vase"
+   ],
+   "raw": " clock, vase",
+   "gen_s": 6.542126893997192,
+   "gen_tokens": 128,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  }
+ },
+ "6": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, bowl, zebra, bear",
+   "gen_s": 15.468132019042969,
+   "gen_tokens": 315,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, bowl, spoon, bear, zebra",
+   "gen_s": 10.299071073532104,
+   "gen_tokens": 206,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 7.398245334625244,
+   "gen_tokens": 146,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 18.67471694946289,
+   "gen_tokens": 383,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  }
+ },
+ "7": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, bowl, zebra, bear",
+   "gen_s": 15.468132019042969,
+   "gen_tokens": 315,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, bowl, spoon, bear, zebra",
+   "gen_s": 10.299071073532104,
+   "gen_tokens": 206,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster",
+   "gen_s": 18.04933476448059,
+   "gen_tokens": 372,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 7.398245334625244,
+   "gen_tokens": 146,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": false
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  }
+ },
+ "8": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 12.095351696014404,
+   "gen_tokens": 244,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot, donut",
+   "gen_s": 16.602041482925415,
+   "gen_tokens": 340,
+   "reused": true
+  },
+  "Fruits & Vegetables": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, orange, broccoli, carrot",
+   "gen_s": 9.620379209518433,
+   "gen_tokens": 192,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowls, spoons, zebra, bear.",
+   "gen_s": 16.25079870223999,
+   "gen_tokens": 332,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.273319005966187,
+   "gen_tokens": 205,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": false
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 7.398245334625244,
+   "gen_tokens": 146,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  }
+ },
+ "9": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": false
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": false
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowls, spoons, zebra, bear.",
+   "gen_s": 16.25079870223999,
+   "gen_tokens": 332,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.273319005966187,
+   "gen_tokens": 205,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 7.398245334625244,
+   "gen_tokens": 146,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  }
+ },
+ "10": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "tie"
+   ],
+   "raw": " handbag, tie",
+   "gen_s": 4.751336336135864,
+   "gen_tokens": 88,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skis",
+    "spoon",
+    "toaster",
+    "toothbrush",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, bear, zebra, hair drier, toothbrush, remote",
+   "gen_s": 20.231647968292236,
+   "gen_tokens": 414,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skis",
+    "spoon",
+    "toaster",
+    "toothbrush",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, remote, hair drier, toothbrush, zebra, bear",
+   "gen_s": 13.162943363189697,
+   "gen_tokens": 266,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "hair drier",
+    "remote",
+    "spoon",
+    "toothbrush"
+   ],
+   "raw": " spoon, bowl, hair drier, toothbrush, remote",
+   "gen_s": 13.650634527206421,
+   "gen_tokens": 277,
+   "reused": false
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  },
+  "retail_new4": {
+   "members": [
+    "hair drier",
+    "remote",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush, remote",
+   "gen_s": 8.186626434326172,
+   "gen_tokens": 163,
+   "reused": false
+  }
+ },
+ "11": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, toaster, surfboard",
+   "gen_s": 10.331351518630981,
+   "gen_tokens": 209,
+   "reused": false
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skis",
+    "spoon",
+    "toaster",
+    "toothbrush",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, bear, zebra, hair drier, toothbrush, remote",
+   "gen_s": 20.231647968292236,
+   "gen_tokens": 414,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skis",
+    "spoon",
+    "toaster",
+    "toothbrush",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, remote, hair drier, toothbrush, zebra, bear",
+   "gen_s": 13.162943363189697,
+   "gen_tokens": 266,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "hair drier",
+    "remote",
+    "spoon",
+    "toothbrush"
+   ],
+   "raw": " spoon, bowl, hair drier, toothbrush, remote",
+   "gen_s": 13.650634527206421,
+   "gen_tokens": 277,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "Luggage & Bags v3": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 6.729146480560303,
+   "gen_tokens": 132,
+   "reused": true
+  },
+  "retail_new4": {
+   "members": [
+    "hair drier",
+    "remote",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush, remote",
+   "gen_s": 8.186626434326172,
+   "gen_tokens": 163,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": false
+  }
+ },
+ "12": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, toaster, surfboard",
+   "gen_s": 10.331351518630981,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skis",
+    "spoon",
+    "toaster",
+    "toothbrush",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, bear, zebra, hair drier, toothbrush, remote",
+   "gen_s": 20.231647968292236,
+   "gen_tokens": 414,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "hair drier",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "remote",
+    "skis",
+    "spoon",
+    "toaster",
+    "toothbrush",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, remote, hair drier, toothbrush, zebra, bear",
+   "gen_s": 13.162943363189697,
+   "gen_tokens": 266,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "hair drier",
+    "remote",
+    "spoon",
+    "toothbrush"
+   ],
+   "raw": " spoon, bowl, hair drier, toothbrush, remote",
+   "gen_s": 13.650634527206421,
+   "gen_tokens": 277,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new4": {
+   "members": [
+    "hair drier",
+    "remote",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush, remote",
+   "gen_s": 8.186626434326172,
+   "gen_tokens": 163,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": false
+  }
+ },
+ "13": {
+  "Apparel & Accessories": {
+   "members": [
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, toaster, surfboard",
+   "gen_s": 10.331351518630981,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.",
+   "gen_s": 17.064280033111572,
+   "gen_tokens": 349,
+   "reused": false
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.373019218444824,
+   "gen_tokens": 207,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": false
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  }
+ },
+ "14": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": false
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.",
+   "gen_s": 17.064280033111572,
+   "gen_tokens": 349,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.373019218444824,
+   "gen_tokens": 207,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " baseball bat, bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 16.331644535064697,
+   "gen_tokens": 334,
+   "reused": true
+  },
+  "Outdoor Recreation": {
+   "members": [
+    "bicycle",
+    "hair drier",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard"
+   ],
+   "raw": " bicycle, skateboard, surfboard, hair drier, skis, snowboard",
+   "gen_s": 12.259485483169556,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  }
+ },
+ "15": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "cell phone",
+    "keyboard",
+    "laptop",
+    "remote"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote",
+   "gen_s": 5.6570165157318115,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "keyboard",
+    "remote"
+   ],
+   "raw": " keyboard, remote",
+   "gen_s": 8.110852003097534,
+   "gen_tokens": 161,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.",
+   "gen_s": 17.064280033111572,
+   "gen_tokens": 349,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.373019218444824,
+   "gen_tokens": 207,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": false
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  }
+ },
+ "16": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": false
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": false
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.",
+   "gen_s": 17.064280033111572,
+   "gen_tokens": 349,
+   "reused": true
+  },
+  "Kitchen & Dining": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.373019218444824,
+   "gen_tokens": 207,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": false
+  }
+ },
+ "17": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.577324151992798,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 3.632143259048462,
+   "gen_tokens": 66,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.**",
+   "gen_s": 15.790791988372803,
+   "gen_tokens": 322,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.485133647918701,
+   "gen_tokens": 210,
+   "reused": false
+  }
+ },
+ "18": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": false
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": false
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.**",
+   "gen_s": 15.790791988372803,
+   "gen_tokens": 322,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 4.144029378890991,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard",
+   "gen_s": 5.8343658447265625,
+   "gen_tokens": 113,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.485133647918701,
+   "gen_tokens": 210,
+   "reused": true
+  }
+ },
+ "19": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, zebra, bear.**",
+   "gen_s": 15.790791988372803,
+   "gen_tokens": 322,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": false
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": false
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.485133647918701,
+   "gen_tokens": 210,
+   "reused": true
+  }
+ },
+ "20": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, spoon, bear, zebra",
+   "gen_s": 21.41466236114502,
+   "gen_tokens": 441,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl"
+   ],
+   "raw": " bowl",
+   "gen_s": 10.828841924667358,
+   "gen_tokens": 219,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 10.485133647918701,
+   "gen_tokens": 210,
+   "reused": true
+  }
+ },
+ "21": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, spoon, zebra, bear",
+   "gen_s": 22.535659313201904,
+   "gen_tokens": 462,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "hair drier",
+    "spoon",
+    "toothbrush"
+   ],
+   "raw": " spoon, bowl, hair drier, toothbrush",
+   "gen_s": 15.490512371063232,
+   "gen_tokens": 316,
+   "reused": false
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 13.040224313735962,
+   "gen_tokens": 262,
+   "reused": false
+  },
+  "retail_new9": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 13.385850191116333,
+   "gen_tokens": 274,
+   "reused": false
+  }
+ },
+ "22": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 23.89485502243042,
+   "gen_tokens": 494,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, scissors, baseball bat, couch",
+   "gen_s": 12.786806106567383,
+   "gen_tokens": 259,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": false
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": false
+  }
+ },
+ "23": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": false
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": false
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 5.025925636291504,
+   "gen_tokens": 96,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  }
+ },
+ "24": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot",
+   "gen_s": 2.0003905296325684,
+   "gen_tokens": 31,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": false
+  }
+ },
+ "25": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut",
+   "gen_s": 6.356625318527222,
+   "gen_tokens": 124,
+   "reused": true
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "carrot",
+    "donut",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, donut, orange",
+   "gen_s": 5.648545265197754,
+   "gen_tokens": 109,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "bottle",
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot, bottle",
+   "gen_s": 6.669335842132568,
+   "gen_tokens": 131,
+   "reused": false
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": true
+  }
+ },
+ "26": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "car",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, orange, car",
+   "gen_s": 6.283515691757202,
+   "gen_tokens": 123,
+   "reused": false
+  },
+  "Food Items": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "car",
+    "carrot",
+    "orange"
+   ],
+   "raw": " apple, banana, broccoli, carrot, orange, car",
+   "gen_s": 6.436302661895752,
+   "gen_tokens": 126,
+   "reused": false
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "bottle",
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot, bottle",
+   "gen_s": 6.669335842132568,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": true
+  }
+ },
+ "27": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ],
+   "raw": " apple, banana, broccoli, cake, carrot, hot dog, orange, pizza, sandwich",
+   "gen_s": 7.098637819290161,
+   "gen_tokens": 140,
+   "reused": false
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "bottle",
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot, bottle",
+   "gen_s": 6.669335842132568,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch"
+   ],
+   "raw": " bench, chair, couch",
+   "gen_s": 5.137446165084839,
+   "gen_tokens": 98,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": true
+  }
+ },
+ "28": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ],
+   "raw": " apple, banana, broccoli, cake, carrot, hot dog, orange, pizza, sandwich",
+   "gen_s": 7.098637819290161,
+   "gen_tokens": 140,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "bottle",
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot, bottle",
+   "gen_s": 6.669335842132568,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch",
+    "hot dog"
+   ],
+   "raw": " bench, chair, couch, hot dog",
+   "gen_s": 6.851853609085083,
+   "gen_tokens": 135,
+   "reused": false
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.0620276927948,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 6.690692901611328,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": true
+  }
+ },
+ "29": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ],
+   "raw": " apple, banana, broccoli, cake, carrot, hot dog, orange, pizza, sandwich",
+   "gen_s": 7.098637819290161,
+   "gen_tokens": 140,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "bottle",
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot, bottle",
+   "gen_s": 6.669335842132568,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch",
+    "hot dog"
+   ],
+   "raw": " bench, chair, couch, hot dog",
+   "gen_s": 6.851853609085083,
+   "gen_tokens": 135,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.04515814781189,
+   "gen_tokens": 139,
+   "reused": false
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "fork",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, fork, spoon, zebra, bear",
+   "gen_s": 19.413490295410156,
+   "gen_tokens": 399,
+   "reused": true
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "zebra"
+   ],
+   "raw": " zebra, bear",
+   "gen_s": 3.9180257320404053,
+   "gen_tokens": 72,
+   "reused": true
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 12.282305479049683,
+   "gen_tokens": 248,
+   "reused": true
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": true
+  },
+  "Plumbing v11": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 4.231392860412598,
+   "gen_tokens": 78,
+   "reused": false
+  }
+ },
+ "30": {
+  "Apparel & Accessories": {
+   "members": [
+    "frisbee",
+    "handbag",
+    "surfboard",
+    "tie",
+    "toaster"
+   ],
+   "raw": " handbag, tie, frisbee, toaster, surfboard",
+   "gen_s": 11.47163462638855,
+   "gen_tokens": 233,
+   "reused": true
+  },
+  "Electronics": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "cell phone",
+    "couch",
+    "keyboard",
+    "laptop",
+    "remote",
+    "scissors"
+   ],
+   "raw": " cell phone, laptop, keyboard, remote, scissors, baseball bat, couch, cake",
+   "gen_s": 17.448139667510986,
+   "gen_tokens": 358,
+   "reused": true
+  },
+  "Electronics Accessories": {
+   "members": [
+    "baseball bat",
+    "cake",
+    "couch",
+    "keyboard",
+    "remote",
+    "scissors"
+   ],
+   "raw": " keyboard, remote, baseball bat, couch, scissors, cake",
+   "gen_s": 12.479359149932861,
+   "gen_tokens": 253,
+   "reused": true
+  },
+  "Food, Beverages & Tobacco": {
+   "members": [
+    "apple",
+    "banana",
+    "broccoli",
+    "cake",
+    "carrot",
+    "hot dog",
+    "orange",
+    "pizza",
+    "sandwich"
+   ],
+   "raw": " apple, banana, broccoli, cake, carrot, hot dog, orange, pizza, sandwich",
+   "gen_s": 7.098637819290161,
+   "gen_tokens": 140,
+   "reused": true
+  },
+  "Fresh & Frozen Fruits": {
+   "members": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "raw": " apple, banana, orange",
+   "gen_s": 4.55842137336731,
+   "gen_tokens": 86,
+   "reused": true
+  },
+  "Fresh & Frozen Vegetables": {
+   "members": [
+    "bottle",
+    "broccoli",
+    "carrot"
+   ],
+   "raw": " broccoli, carrot, bottle",
+   "gen_s": 6.669335842132568,
+   "gen_tokens": 131,
+   "reused": true
+  },
+  "Furniture": {
+   "members": [
+    "bench",
+    "chair",
+    "couch",
+    "hot dog"
+   ],
+   "raw": " bench, chair, couch, hot dog",
+   "gen_s": 6.851853609085083,
+   "gen_tokens": 135,
+   "reused": true
+  },
+  "Hardware": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 7.04515814781189,
+   "gen_tokens": 139,
+   "reused": true
+  },
+  "Plumbing Fixtures": {
+   "members": [
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet",
+   "gen_s": 4.158085823059082,
+   "gen_tokens": 77,
+   "reused": true
+  },
+  "Health & Beauty": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 6.015630722045898,
+   "gen_tokens": 117,
+   "reused": true
+  },
+  "Personal Care": {
+   "members": [
+    "hair drier",
+    "toothbrush"
+   ],
+   "raw": " hair drier, toothbrush",
+   "gen_s": 4.900304555892944,
+   "gen_tokens": 93,
+   "reused": true
+  },
+  "Home & Garden": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " bowl, microwave, oven, refrigerator, toaster, skis, spoon, zebra, bear",
+   "gen_s": 21.951349020004272,
+   "gen_tokens": 452,
+   "reused": false
+  },
+  "Kitchen Appliances": {
+   "members": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "toaster"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis",
+   "gen_s": 5.4252214431762695,
+   "gen_tokens": 104,
+   "reused": true
+  },
+  "Tableware": {
+   "members": [
+    "bowl",
+    "spoon"
+   ],
+   "raw": " bowl, spoon",
+   "gen_s": 10.344112396240234,
+   "gen_tokens": 209,
+   "reused": true
+  },
+  "Flatware": {
+   "members": [
+    "fork",
+    "spoon"
+   ],
+   "raw": " fork, spoon",
+   "gen_s": 6.305846452713013,
+   "gen_tokens": 123,
+   "reused": true
+  },
+  "Sporting Goods": {
+   "members": [
+    "baseball bat",
+    "bicycle",
+    "boat",
+    "couch",
+    "frisbee",
+    "kite",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "surfboard",
+    "tennis racket"
+   ],
+   "raw": " bicycle, boat, frisbee, kite, skateboard, skis, snowboard, surfboard, tennis racket, baseball bat, couch",
+   "gen_s": 13.899043321609497,
+   "gen_tokens": 285,
+   "reused": true
+  },
+  "Winter Sports & Activities": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 6.262978792190552,
+   "gen_tokens": 122,
+   "reused": true
+  },
+  "Skiing & Snowboarding": {
+   "members": [
+    "bicycle",
+    "skis",
+    "snowboard"
+   ],
+   "raw": " skis, snowboard, bicycle",
+   "gen_s": 4.373798370361328,
+   "gen_tokens": 82,
+   "reused": true
+  },
+  "retail_new1": {
+   "members": [
+    "bear",
+    "bowl",
+    "zebra"
+   ],
+   "raw": " zebra, bear, bowl",
+   "gen_s": 6.7970359325408936,
+   "gen_tokens": 134,
+   "reused": false
+  },
+  "retail_new5": {
+   "members": [
+    "surfboard",
+    "toaster"
+   ],
+   "raw": " toaster, surfboard",
+   "gen_s": 6.770932674407959,
+   "gen_tokens": 133,
+   "reused": true
+  },
+  "retail_new7": {
+   "members": [
+    "baseball bat",
+    "couch",
+    "scissors"
+   ],
+   "raw": " scissors, baseball bat, couch",
+   "gen_s": 11.275786399841309,
+   "gen_tokens": 229,
+   "reused": true
+  },
+  "Kitchen & Dining v8": {
+   "members": [
+    "bear",
+    "bowl",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "skis",
+    "spoon",
+    "toaster",
+    "zebra"
+   ],
+   "raw": " microwave, oven, refrigerator, toaster, skis, bowl, spoon, zebra, bear",
+   "gen_s": 14.24496340751648,
+   "gen_tokens": 290,
+   "reused": false
+  },
+  "Luggage & Bags v3 v6 v10": {
+   "members": [
+    "backpack",
+    "suitcase"
+   ],
+   "raw": " backpack, suitcase",
+   "gen_s": 8.359336853027344,
+   "gen_tokens": 166,
+   "reused": true
+  },
+  "Plumbing v11": {
+   "members": [
+    "clock",
+    "sink",
+    "toilet"
+   ],
+   "raw": " sink, toilet, clock",
+   "gen_s": 4.231392860412598,
+   "gen_tokens": 78,
+   "reused": true
+  }
+ },
+ "DETERMINISM_CHECK": {
+  "Apparel & Accessories": true,
+  "Electronics": true,
+  "Electronics Accessories": true,
+  "Food, Beverages & Tobacco": true,
+  "Fresh & Frozen Fruits": true
+ }
+}

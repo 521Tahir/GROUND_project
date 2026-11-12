@@ -1,0 +1,4 @@
+exp: R2T
+method: ground_r2sh
+seed: 3
+cmd: python -m ground.train.stage2_mllm --geometry $GROUND_CKPT/geometry_s3 --tbox $GROUND_CKPT/geometry_s3/tbox_train_pruned.json --out $GROUND_CKPT/r2sh_s3 --seed 3 --epochs 1 --no-lora --align --ontology-mode shuffled

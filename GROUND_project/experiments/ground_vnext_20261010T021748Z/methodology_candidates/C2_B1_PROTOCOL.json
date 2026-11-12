@@ -1,0 +1,31 @@
+{
+ "registered_utc": "2026-10-10T03:56:52Z",
+ "experiment": "VNB1",
+ "selection_set": "CHAIRDEV3_ground_gx23c8_dev_captions_n300_s3 (DEV COCO-train images; not used in A1/A2 analysis)",
+ "rule": {
+  "detect": "mention C deleted/repaired iff verifier margin m(C) < cutoff",
+  "cutoffs": [
+   -4.0,
+   0.0
+  ],
+  "why_two": "-4 = the Cursor campaign's frozen cutoff (comparability); 0 = the A1 matched-budget region where CHAIR falls below OPERA's level",
+  "repair": "if some T-Box sibling D (shares a parent with C, COCO-mappable, different COCO object, not already mentioned) has m(D) > r, replace C's surface form by D's name (article a/an adjusted); else delete C's surface form",
+  "r": 0.0
+ },
+ "arms": [
+  "base (no edit)",
+  "delete-only",
+  "delete+repair (real T-Box)",
+  "delete+repair (shuffled T-Box, seed 0)"
+ ],
+ "metrics": "official ground.eval.chair.chair_scores on edited captions; object precision/recall/F1; objects per caption; words; image-clustered paired bootstrap (2000)",
+ "criteria": {
+  "C2_accepted_if": [
+   "CHAIR_i(repair) - CHAIR_i(delete) <= +0.5 pp",
+   "recall(repair) - recall(delete) >= +0.5 pp with CI lower bound > 0",
+   "recall(repair, real) > recall(repair, shuffled)"
+  ],
+  "else": "REJECT C2; report"
+ },
+ "no_test_access": "val2014/POPE/AMBER/MMHal untouched by this selection"
+}

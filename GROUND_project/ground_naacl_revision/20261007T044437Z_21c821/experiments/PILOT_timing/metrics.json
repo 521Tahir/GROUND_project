@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "run": "PILOT_qwen2_5_vl_7b_dev_presence_dev_n200_s0",
+   "n": 200,
+   "wall_s": 215.0,
+   "gpu": "5",
+   "benchmark": "presence_dev",
+   "metrics": {
+    "accuracy": 0.95,
+    "n": 200,
+    "parse_fail_rate": 0.0,
+    "f1_dev": 0.9425,
+    "acc_dev": 0.95
+   }
+  },
+  {
+   "run": "PILOT_ground_gx23s_dev_presence_dev_n200_s0",
+   "n": 200,
+   "wall_s": 226.7,
+   "gpu": "9",
+   "benchmark": "presence_dev",
+   "metrics": {
+    "accuracy": 0.945,
+    "n": 200,
+    "parse_fail_rate": 0.0,
+    "f1_dev": 0.9399,
+    "acc_dev": 0.945
+   }
+  },
+  {
+   "run": "PILOT_ground_gx23c8_dev_captions_n50_s0",
+   "n": 50,
+   "wall_s": 605.7,
+   "gpu": "6",
+   "benchmark": "captions",
+   "metrics": {
+    "chair_s": 0.3,
+    "chair_i": 0.2018,
+    "objects_per_caption": 2.28,
+    "n": 50,
+    "ocr_in": 0.6,
+    "ovc_in": 0.52,
+    "assertions_per_gen_in": 10.28,
+    "n_in": 50,
+    "ocr_held": 1.0,
+    "ovc_held": 0.0,
+    "assertions_per_gen_held": 10.28,
+    "n_held": 50
+   }
+  }
+ ],
+ "derived": {
+  "yesno_s_per_q_excl_load": 0.7,
+  "caption_s_per_img_configB": 10.5,
+  "model_load_s": "60-90"
+ },
+ "note": "DEV-only timing pilot; not an accuracy result"
+}

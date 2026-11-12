@@ -1,0 +1,190 @@
+{
+ "llava_1_5_7b": {
+  "o1": {
+   "methods": {
+    "B0 no definitions": {
+     "t": 1.4,
+     "dev_acc": 59.2,
+     "acc": 59.7,
+     "acc_conflict": 25.0,
+     "acc_F3": 38.2
+    },
+    "B1 compiled member list in context": {
+     "t": 0.4,
+     "dev_acc": 71.8,
+     "acc": 72.9,
+     "acc_conflict": 60.6,
+     "acc_F3": 65.0
+    },
+    "B2 LLM-compiled members + leaf evidence": {
+     "t": 1.2,
+     "dev_acc": 84.2,
+     "acc": 85.4,
+     "acc_conflict": 56.1,
+     "acc_F3": 72.2
+    },
+    "GROUND-ONTO compile-then-verify": {
+     "t": 1.0,
+     "dev_acc": 91.2,
+     "acc": 92.1,
+     "acc_conflict": 85.6,
+     "acc_F3": 92.6
+    },
+    "GROUND-ONTO SHUFFLED ontology": {
+     "t": -0.4,
+     "dev_acc": 59.0,
+     "acc": 55.6,
+     "acc_conflict": 48.5,
+     "acc_F3": 52.7
+    }
+   },
+   "best_baseline_dev_selected": "B2 LLM-compiled members + leaf evidence",
+   "diff_vs_best": 6.66,
+   "ci95": [
+    5.33,
+    7.93
+   ],
+   "n_test": 3271
+  },
+  "o2": {
+   "methods": {
+    "B0 no definitions": {
+     "t": 0.1,
+     "dev_acc": 60.3,
+     "acc": 61.0,
+     "acc_conflict": 12.0,
+     "acc_F3": 50.5
+    },
+    "B1 compiled member list in context": {
+     "t": 0.1,
+     "dev_acc": 74.4,
+     "acc": 74.8,
+     "acc_conflict": 33.6,
+     "acc_F3": 77.6
+    },
+    "B2 LLM-compiled members + leaf evidence": {
+     "t": 1.0,
+     "dev_acc": 82.3,
+     "acc": 83.2,
+     "acc_conflict": 28.1,
+     "acc_F3": 83.2
+    },
+    "GROUND-ONTO compile-then-verify": {
+     "t": 1.0,
+     "dev_acc": 88.3,
+     "acc": 89.9,
+     "acc_conflict": 73.7,
+     "acc_F3": 88.4
+    },
+    "GROUND-ONTO SHUFFLED ontology": {
+     "t": -1.0,
+     "dev_acc": 58.7,
+     "acc": 58.7,
+     "acc_conflict": 60.8,
+     "acc_F3": 60.6
+    }
+   },
+   "best_baseline_dev_selected": "B2 LLM-compiled members + leaf evidence",
+   "diff_vs_best": 6.73,
+   "ci95": [
+    5.76,
+    7.69
+   ],
+   "n_test": 3106
+  }
+ },
+ "internvl2_5_8b": {
+  "o1": {
+   "methods": {
+    "B0 no definitions": {
+     "t": -0.1,
+     "dev_acc": 59.8,
+     "acc": 60.5,
+     "acc_conflict": 22.0,
+     "acc_F3": 38.4
+    },
+    "B1 compiled member list in context": {
+     "t": -1.9,
+     "dev_acc": 86.7,
+     "acc": 87.2,
+     "acc_conflict": 40.2,
+     "acc_F3": 90.3
+    },
+    "B2 LLM-compiled members + leaf evidence": {
+     "t": -0.1,
+     "dev_acc": 85.2,
+     "acc": 87.1,
+     "acc_conflict": 53.0,
+     "acc_F3": 73.6
+    },
+    "GROUND-ONTO compile-then-verify": {
+     "t": 0.1,
+     "dev_acc": 94.0,
+     "acc": 94.6,
+     "acc_conflict": 84.1,
+     "acc_F3": 95.1
+    },
+    "GROUND-ONTO SHUFFLED ontology": {
+     "t": 2.2,
+     "dev_acc": 58.4,
+     "acc": 56.0,
+     "acc_conflict": 43.2,
+     "acc_F3": 50.6
+    }
+   },
+   "best_baseline_dev_selected": "B1 compiled member list in context",
+   "diff_vs_best": 7.43,
+   "ci95": [
+    6.11,
+    8.81
+   ],
+   "n_test": 3271
+  },
+  "o2": {
+   "methods": {
+    "B0 no definitions": {
+     "t": -0.4,
+     "dev_acc": 60.1,
+     "acc": 61.8,
+     "acc_conflict": 13.4,
+     "acc_F3": 49.0
+    },
+    "B1 compiled member list in context": {
+     "t": -2.0,
+     "dev_acc": 84.7,
+     "acc": 85.0,
+     "acc_conflict": 23.5,
+     "acc_F3": 89.4
+    },
+    "B2 LLM-compiled members + leaf evidence": {
+     "t": 0.6,
+     "dev_acc": 85.5,
+     "acc": 85.3,
+     "acc_conflict": 30.0,
+     "acc_F3": 84.8
+    },
+    "GROUND-ONTO compile-then-verify": {
+     "t": 0.6,
+     "dev_acc": 92.8,
+     "acc": 92.7,
+     "acc_conflict": 80.2,
+     "acc_F3": 89.9
+    },
+    "GROUND-ONTO SHUFFLED ontology": {
+     "t": -0.6,
+     "dev_acc": 60.3,
+     "acc": 59.6,
+     "acc_conflict": 51.2,
+     "acc_F3": 57.5
+    }
+   },
+   "best_baseline_dev_selected": "B2 LLM-compiled members + leaf evidence",
+   "diff_vs_best": 7.47,
+   "ci95": [
+    6.44,
+    8.45
+   ],
+   "n_test": 3106
+  }
+ }
+}

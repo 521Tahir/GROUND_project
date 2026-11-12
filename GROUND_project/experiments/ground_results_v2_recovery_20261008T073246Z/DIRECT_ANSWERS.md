@@ -1,0 +1,22 @@
+# Direct answers (FINAL — confirmation on the untouched pool, val2014 and LLaVA complete; runtime blocked)
+
+**Which previous weaknesses were fixed by a demonstrated bug correction?**
+1. Cross-image CRD mention-state carry-over (caption path order-dependent; repeat 21/24, reversed order 10/24 identical) → per-generation reset: 24/24 identical. Explains the 13.7% E3 caption "restoration" floor.
+2. E3 logic swap left the CRD's own disjointness oracle/closure in place (hidden copy of removed axioms) → swapped; restoration byte-exact.
+3. LLaVA port: SentencePiece tokenisation made every concept's first token '▁', collapsing the evidence index to 1–2 keys → S-CRD/certificate/assertions inert on LLaVA; fixed (3,930 keys). Historical LLaVA caption rows measure the backbone.
+4. P4 geometry job OOM on a shared card (engineering; split).
+
+**Which improved through an actual method change?**
+The gated, bounded, conflict-only span penalty (SpanCRDv2) removes the deployed constraint's recall damage (+6.7 pp recall, +4.1 F1 vs deployed penalties, 3 seeds × 200 DEV images) with 20 instead of ~1,700 interventions per caption. It does NOT lower CHAIR_i relative to the deployed model (tie) and is statistically indistinguishable from no decoder constraint and from the backbone. Declared criterion: not met.
+
+**Does the new method preserve useful visual content?** Yes. Confirmation on 200 untouched images × 3 seeds: recall +7.2 pp [+3.1, +11.4] and F1 +3.9 [+0.8, +7.3] vs the released penalties; ties with the backbone and with no decoder constraint on every metric. The released model loses 5.7 pp recall vs the backbone on the same images.
+
+**Does ontology structure add value beyond matched evidence and adaptation?**
+Binary path (confirmation pool, 3 seeds): config A beats the backbone on accuracy +2.0 [+0.3, +3.8] / recall +8.2 / F1 +3.0 with precision −3.1, but ties the evidence-only control on every metric (accuracy +0.1 [−0.5, +0.8]); on the adversarial subset accuracy and F1 tie with the backbone (yes-rate +6.3). Relevant-axiom removal shifts fused log-odds of ancestor claims selectively (seed 0: −0.145 [−0.173, −0.118]; seed 1: −0.177 [−0.207, −0.147]; irrelevant removal 0; unrelated 0) — a real, correctly signed, but label-inert effect (≤1 flip / 315); E2 (2026-10-07): evidence-only fusion matches the deployed binary scores. Caption path: relevant removal perturbs 27% of captions vs 7% irrelevant, with no differential content effect (treatment-specific 0.0 pp [−1.9, +1.9]). Geometry: the hyperbolic factor has zero effect on deployed outputs. Net: no demonstrated downstream value of ontology structure beyond calibrated evidence; a selective probability-level mechanism exists on binary claims.
+
+**Which metrics improved, tied, regressed, or remain uncertain?** (confirmed on the untouched pool and on val2014, 3 seeds, paired)
+val2014 vs the released GROUND: object recall +7.5 pp [+4.9, +10.3], F1 +5.4 [+3.3, +7.6] improved; CHAIR_s +0.5 and CHAIR_i −1.6 [−3.8, +0.8] tied. vs the backbone and vs VCD, MR-MKG, AOD, VTI: every metric ties. Losses: CHAIR_s vs OPERA (+15.5), SPIN (+9.7), post-hoc verifier (+5.1); CHAIR_i vs OPERA (+3.8) and KG-RAG (+1.8). Wins: recall/F1 vs OPERA, SPIN, post-hoc, KG-RAG (recall). Binary rows (POPE, AMBER-d) are byte-identical to the released ones. LLaVA: byte-identical to released rows (constraint inert). Runtime: not measured (no idle card). Improved vs deployed: object recall, F1, intervention count/latency. Tied: CHAIR_i, precision, AMBER/POPE (binary path unchanged). Regressed vs deployed: CHAIR_s (+6.0 pp point estimate, CI includes 0) because the deployed penalties suppress objects wholesale. Uncertain: confirmation-pool and val2014 numbers, LLaVA with the fixed port, idle-card runtime of config B.
+
+**Which old positive results were reused and why are they still valid?** All val2014 baseline rows, deployed config-A binary rows, E1 ledger, HermiT/closure results, E4 POES factorial, E11b runtimes (config A), Qwen LLaVA backbone rows — identical evaluator, images, checkpoints; nothing in this run changes them. The E3 binary-path numbers reproduce exactly under the fixes.
+
+**Which findings remain exploratory or depend on missing validation?** All val2014 numbers used in the redesign are historical/exploratory; human semantic validation (ontology audit, caption factuality, extraction completeness) is absent; unseen-role evaluation is not possible with the current extractor; CHAIR itself is an automatic proxy.

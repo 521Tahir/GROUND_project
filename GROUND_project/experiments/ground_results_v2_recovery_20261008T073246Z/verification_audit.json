@@ -1,0 +1,87 @@
+{
+ "source_runs": [
+  "E57_ground_gx23s_certify_n200_s0",
+  "E57_ground_gx23s_certify_n200_s1",
+  "E57_ground_gx23s_certify_n200_s2",
+  "E57_ground_gx23s_certify_n200_s3",
+  "E57_ground_gx23s_certify_n200_s4"
+ ],
+ "code": "ground/eval/certify.py (E57 block, lines 116-129); extractor = model-internal AssertConfirm cert_pairs (ground_vlm.py:55-83), NOT an independent text extractor",
+ "findings": {
+  "P_local_equals_CCR_assert": {
+   "verdict": "LEGITIMATE IDENTITY, not an independent quantity",
+   "detail": "e57_p_local = n_local_pass/n_assert is computed from the same per-assertion certificate flags as ccr_assertion (certificate.py ccr_assertion). Reporting both as separate columns double-counts one measurement.",
+   "values_per_run": [
+    0.01918819188191882,
+    0.021148036253776436,
+    0.010739565535757872,
+    0.026617826617826617,
+    0.015918270373010215
+   ],
+   "mean_sd": [
+    0.01872237813245799,
+    0.0059166549636691665
+   ]
+  },
+  "C_link_100": {
+   "verdict": "FORCED BY CONSTRUCTION (mapping artefact)",
+   "detail": "linked := assertion tuple has a non-None 4th element = gm.crd.mention_id, an int counter initialised to 0 and only incremented (crd.py:103,165); it can never be None, so every assertion is 'linked' regardless of whether an entity was resolved. C_link is not evidence of linking accuracy."
+  },
+  "C_ext_100": {
+   "verdict": "TAUTOLOGICAL for this extractor",
+   "detail": "'extracted' counts completed routed concept names captured by the model itself during generation; a 150-word caption always completes >=1 routed name (mean ~20 per caption: n_assert/n_resp = 20.4). No independent extractor was run; extraction completeness is unmeasured."
+  },
+  "C_elig_100": {
+   "verdict": "FOLLOWS from the two above (nonempty AND all linked)."
+  },
+  "P_joint_0": {
+   "verdict": "REAL OUTCOME of the local margin gate (executed; not rounding, not NOT_RUN)",
+   "detail": "joint := eligible AND every assertion passes the box-margin certificate AND per-entity assertion sets are jointly satisfiable. With a per-assertion pass rate of ~1.9% and ~20 assertions per caption, zero captions have all assertions certified (responses_all_local_pass = 0/1000 pooled); the symbolic check is therefore never the binding constraint. Symbolic (T-Box satisfiability of accumulated same-entity assertions) alone passes 829/1000 responses = 0.829 (per-run mean 0.829 \u00b1 0.039). Exact joint numerators: [0, 0, 0, 0, 0]."
+  },
+  "open_world_semantics": "The symbolic check tests only same-entity declared/closed disjointness (Disj*(a,b) via DisjointOracle on accumulated per-entity assertions); missing superclass mentions and absent existential witnesses are NOT treated as contradictions (correct under open-world semantics); role assertions are never extracted (unsupported construct -> N/A, not pass)."
+ },
+ "pooled_counts": {
+  "n_resp": 1000,
+  "n_ext_nonempty": 1000,
+  "n_assert": 20438,
+  "n_assert_linked": 20438,
+  "n_elig": 1000,
+  "n_local_pass": 382,
+  "n_joint": 0,
+  "n_symbolic_fail": 171,
+  "n_all_local_pass_resp": 0,
+  "n_zero_assert_resp": 0
+ },
+ "per_run_rates": {
+  "P_local": [
+   0.01918819188191882,
+   0.021148036253776436,
+   0.010739565535757872,
+   0.026617826617826617,
+   0.015918270373010215
+  ],
+  "C_sym": [
+   0.825,
+   0.85,
+   0.775,
+   0.88,
+   0.815
+  ],
+  "P_allLocal": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "P_joint": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "per_run_csv": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/verification_counts_per_run.csv",
+ "recommended_table6_columns": "N, assertions/caption, P_local (= CCR_assert), responses with all-local-pass, C_symbolic (same-entity satisfiability), P_joint (numerator shown), with the extractor/linker disclosure; drop C_ext/C_link/C_elig or label them 'by construction'."
+}

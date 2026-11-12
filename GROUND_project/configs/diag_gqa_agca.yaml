@@ -1,0 +1,3 @@
+exp: DIAG
+variant: agca
+cmd: env GROUND_EVAL_DISABLE=agca python -m ground.eval.harness --model ground:$GROUND_CKPT/ground_qwen_s0 --method-name diag_agca --benchmark gqa --n 300 --seed 0 --exp DIAG

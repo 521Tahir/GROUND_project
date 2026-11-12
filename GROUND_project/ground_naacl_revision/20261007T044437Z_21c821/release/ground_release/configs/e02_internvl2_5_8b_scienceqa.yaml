@@ -1,0 +1,7 @@
+exp: E02
+model: internvl2_5_8b
+benchmark: scienceqa
+n: 1000
+seed: 0
+max_new_tokens: 32
+cmd: /ceph_data/<USER>/GROUND_v2/envs/tf449/bin/python -m ground.eval.harness --model internvl2_5_8b --benchmark scienceqa --n 1000 --seed 0 --exp E02

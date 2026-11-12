@@ -1,0 +1,5 @@
+exp: eval_wave1
+method: ground
+benchmark: aokvqa
+seed: 1
+cmd: python -m ground.eval.harness --model 'ground:/ceph_data/tahirahmad/GROUND_v2/checkpoints/ground_qwen_s1' --method-name ground --benchmark aokvqa --n 1000 --seed 1 --exp E04

@@ -1,0 +1,270 @@
+[
+ {
+  "k": 1,
+  "type": "reparent",
+  "concept": "quiv",
+  "info": [
+   "glorp",
+   "vimble"
+  ]
+ },
+ {
+  "k": 2,
+  "type": "rename",
+  "concept": "zorp",
+  "info": [
+   "zorp",
+   "renamed1"
+  ]
+ },
+ {
+  "k": 3,
+  "type": "reparent",
+  "concept": "fosh",
+  "info": [
+   "boat",
+   "airplane"
+  ]
+ },
+ {
+  "k": 4,
+  "type": "new_concept",
+  "concept": "plonk",
+  "info": [
+   "o2_new2",
+   [
+    "snowboard",
+    "truck"
+   ]
+  ]
+ },
+ {
+  "k": 5,
+  "type": "rename",
+  "concept": "glorp",
+  "info": [
+   "glorp",
+   "renamed3"
+  ]
+ },
+ {
+  "k": 6,
+  "type": "rename",
+  "concept": "fosh",
+  "info": [
+   "fosh",
+   "renamed4"
+  ]
+ },
+ {
+  "k": 7,
+  "type": "reparent",
+  "concept": "food",
+  "info": [
+   "hot dog",
+   "norf"
+  ]
+ },
+ {
+  "k": 8,
+  "type": "rename",
+  "concept": "gleep",
+  "info": [
+   "gleep",
+   "renamed5"
+  ]
+ },
+ {
+  "k": 9,
+  "type": "new_concept",
+  "concept": "trelk",
+  "info": [
+   "o2_new6",
+   [
+    "sports ball",
+    "fork"
+   ]
+  ]
+ },
+ {
+  "k": 10,
+  "type": "new_leaf",
+  "concept": "o2_new6",
+  "info": "hot dog"
+ },
+ {
+  "k": 11,
+  "type": "rename",
+  "concept": "bouba",
+  "info": [
+   "bouba",
+   "renamed7"
+  ]
+ },
+ {
+  "k": 12,
+  "type": "add_member",
+  "concept": "kitchenware",
+  "info": "mouse"
+ },
+ {
+  "k": 13,
+  "type": "delete_concept",
+  "concept": "toma",
+  "info": [
+   "toma",
+   [
+    "wug"
+   ]
+  ]
+ },
+ {
+  "k": 14,
+  "type": "add_member",
+  "concept": "renamed3",
+  "info": "donut"
+ },
+ {
+  "k": 15,
+  "type": "new_concept",
+  "concept": "norf",
+  "info": [
+   "o2_new8",
+   [
+    "cell phone",
+    "parking meter"
+   ]
+  ]
+ },
+ {
+  "k": 16,
+  "type": "remove_member",
+  "concept": "trelk",
+  "info": "car"
+ },
+ {
+  "k": 17,
+  "type": "remove_member",
+  "concept": "norf",
+  "info": "parking meter"
+ },
+ {
+  "k": 18,
+  "type": "remove_member",
+  "concept": "renamed4",
+  "info": "traffic light"
+ },
+ {
+  "k": 19,
+  "type": "new_concept",
+  "concept": "prell",
+  "info": [
+   "o2_new9",
+   [
+    "bear",
+    "umbrella"
+   ]
+  ]
+ },
+ {
+  "k": 20,
+  "type": "new_concept",
+  "concept": "renamed5",
+  "info": [
+   "o2_new10",
+   [
+    "mouse",
+    "tv"
+   ]
+  ]
+ },
+ {
+  "k": 21,
+  "type": "remove_member",
+  "concept": "hux",
+  "info": "truck"
+ },
+ {
+  "k": 22,
+  "type": "delete_concept",
+  "concept": "prell",
+  "info": [
+   "prell",
+   [
+    "snib"
+   ]
+  ]
+ },
+ {
+  "k": 23,
+  "type": "rename",
+  "concept": "kiki",
+  "info": [
+   "kiki",
+   "renamed11"
+  ]
+ },
+ {
+  "k": 24,
+  "type": "remove_member",
+  "concept": "blicket",
+  "info": "sheep"
+ },
+ {
+  "k": 25,
+  "type": "rename",
+  "concept": "yerk",
+  "info": [
+   "yerk",
+   "renamed12"
+  ]
+ },
+ {
+  "k": 26,
+  "type": "rename",
+  "concept": "animal",
+  "info": [
+   "animal",
+   "animal v13"
+  ]
+ },
+ {
+  "k": 27,
+  "type": "add_member",
+  "concept": "blicket",
+  "info": "dog"
+ },
+ {
+  "k": 28,
+  "type": "new_concept",
+  "concept": "snib",
+  "info": [
+   "o2_new14",
+   [
+    "drane",
+    "bed"
+   ]
+  ]
+ },
+ {
+  "k": 29,
+  "type": "new_concept",
+  "concept": "vehicle",
+  "info": [
+   "o2_new15",
+   [
+    "snowboard",
+    "skateboard"
+   ]
+  ]
+ },
+ {
+  "k": 30,
+  "type": "rename",
+  "concept": "trelk",
+  "info": [
+   "trelk",
+   "renamed16"
+  ]
+ }
+]

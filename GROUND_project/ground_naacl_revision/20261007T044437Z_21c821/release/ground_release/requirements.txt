@@ -1,0 +1,21 @@
+# Tested target stack: Python 3.10/3.11, CUDA 12.x, PyTorch 2.4+
+torch>=2.4.0
+transformers>=4.53.0
+accelerate>=1.8.0
+deepspeed>=0.14.5
+peft>=0.12.0
+datasets>=3.0.0
+pillow>=10.0.0
+pyyaml>=6.0.1
+numpy>=1.26.0
+scikit-learn>=1.4.0
+tqdm>=4.66.0
+nltk>=3.8.1
+owlready2>=0.45
+networkx>=3.2.0
+qwen-vl-utils>=0.0.14
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+einops>=0.7.0
+safetensors>=0.4.3
+jsonlines>=4.0.0

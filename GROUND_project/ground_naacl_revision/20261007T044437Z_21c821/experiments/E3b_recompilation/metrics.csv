@@ -1,0 +1,9 @@
+experiment,arm,kind,n,flip_rate,mean_abs_dP,acc_orig,acc_arm
+E3b,REL (recompiled on edited T-Box),dep,315,0.0031746031746031746,0.0011973446205494895,0.9682539682539683,0.9650793650793651
+E3b,REL (recompiled on edited T-Box),self,320,0.0,0.00034451112151145935,0.9625,0.9625
+E3b,REL (recompiled on edited T-Box),coexist,10,0.0,0.008623309433460236,0.9,0.9
+E3b,REL (recompiled on edited T-Box),unrel,1215,0.0,0.0006197482288801667,0.9818930041152263,0.9818930041152263
+E3b,"CTRL (recompiled, same T-Box, seed 7)",dep,315,0.0,0.0003269313701561519,0.9682539682539683,0.9682539682539683
+E3b,"CTRL (recompiled, same T-Box, seed 7)",self,320,0.0,0.0003253455157391727,0.9625,0.9625
+E3b,"CTRL (recompiled, same T-Box, seed 7)",coexist,10,0.0,0.002401357889175415,0.9,0.9
+E3b,"CTRL (recompiled, same T-Box, seed 7)",unrel,1215,0.0,0.0006240037387982394,0.9818930041152263,0.9818930041152263

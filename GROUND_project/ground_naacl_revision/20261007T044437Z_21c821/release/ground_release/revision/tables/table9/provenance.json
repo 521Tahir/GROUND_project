@@ -1,0 +1,98 @@
+{
+ "learned router (deployed checkpoints, seeds 0-2, v4.2.5 runtime)": {
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_pope_n1000_s2"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_gx23",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_gqa_n1000_s2"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "ground_gx23",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E19/E19_ground_gx23_captions_n500_s2"
+   ]
+  }
+ },
+ "oracle concepts (gold concepts fed to the router)": {
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23_router_oracle",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_pope_n1000_s2"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_gx23_router_oracle",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_gqa_n1000_s2"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "ground_gx23_router_oracle",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_oracle_captions_n500_s2"
+   ]
+  }
+ },
+ "random concepts": {
+  "POPE-A F1\u2191": {
+   "method": "ground_gx23_router_random",
+   "bench": "pope",
+   "key": "f1_adversarial",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_pope_n1000_s2"
+   ]
+  },
+  "GQA\u2191": {
+   "method": "ground_gx23_router_random",
+   "bench": "gqa",
+   "key": "accuracy",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_gqa_n1000_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_gqa_n1000_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_gqa_n1000_s2"
+   ]
+  },
+  "CHAIR_s\u2193": {
+   "method": "ground_gx23_router_random",
+   "bench": "captions",
+   "key": "chair_s",
+   "sources": [
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_captions_n500_s0",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_captions_n500_s1",
+    "/ceph_data/<USER>/GROUND_v2/results/E15/E15_ground_gx23_router_random_captions_n500_s2"
+   ]
+  }
+ }
+}

@@ -1,0 +1,521 @@
+{
+ "existing_runs": {
+  "E3_ground_gx23s_axiom_intervention_n315_s0 (config A, claims+captions-without-S-CRD)": {
+   "restoration": "EXACT: T_rest == T0 for all 1,885 claim rows (answers and fused probabilities) and all 320 captions",
+   "interpretation": "deterministic path (greedy, no S-CRD state); restoration reproduces the unchanged run byte-for-byte"
+  },
+  "E3_ground_gx23s_axiom_intervention_claims_n318_s1 (config A)": {
+   "restoration": "EXACT for all 1,884 rows"
+  },
+  "E3_ground_gx23c8_axiom_intervention_captions_n315_s0 (config B, S-CRD on)": {
+   "restoration": "NOT identical: 13.7% of captions differ between T0 and T_rest (median first divergence at word 3); T_rel 61.6%, T_irr 23.2%",
+   "interpretation": "an unchanged-condition floor of 13.7% means this run's caption-change rates are NOT interpretable as intervention effects without subtracting the floor; candidate causes isolated by P1: (i) kernel nondeterminism (A vs B repeat), (ii) cross-image CRD mention-state carry-over (A vs C reversed order; fixed by GROUND_CRD_RESET=1), (iii) deterministic-algorithm settings (A vs D)"
+  }
+ },
+ "accounting": {
+  "rows_per_condition_s0": 1885,
+  "unique_(image,kind,concept)_keys_s0": 1860,
+  "duplicates_s0": "25 keys repeated because an image belongs to two concept groups (its dep/self/unrel claims are asked once per group); 4 x 1885 = 7,540 rows",
+  "rows_per_condition_s1": 1884,
+  "unique_keys_s1": 1875,
+  "captions_s0_configA": "3 conditions x 320 = 960 rows (T0, T_rel, T_irr; identical statistics because S-CRD is off in config A)",
+  "caption_table_labelled_seed_1": "belongs to the separate config-B caption run (gx23c8, seed 0, n=315); the seed-1 claim run has no caption rows -> report label repair, not a contradiction"
+ },
+ "log_odds_zero": {
+  "finding": "the field printed as '\u0394 log-odds' was the PRE-FUSION LM margin m = logsumexp(l_yes) - logsumexp(l_no), which is ontology-independent by construction (the ontology enters only through \u00ea in p = \u03c3(a\u00b7m + b\u00b7\u00ea + c)); hence exactly 0 while \u0394P(yes) \u2260 0. Not a numerical bug.",
+  "fused_logodds_T_rel_minus_T0_seed0": {
+   "dep (ancestor claims)": "132/315 nonzero, mean \u22120.145 (\u22120.346 among nonzero), range [\u22120.81, 0]",
+   "self": "77/320 nonzero, mean +0.049",
+   "coexist": "4/10 nonzero, mean +0.111",
+   "unrel": "0/1215 nonzero",
+   "T_irr": "6/1860 nonzero (max |\u0394P| 0.05)",
+   "T_rest": "0 nonzero"
+  },
+  "direction": "removing C's parents LOWERS P(yes) for 'is there a <ancestor D>' (expected: D no longer entailed from the C entity) and RAISES it for C itself/coexisting partners (conflict via inherited disjointness disappears) \u2014 a selective, correctly-signed probability effect too small to flip labels (|a\u00b7m| \u2248 7 \u226b b\u00b7\u0394\u00ea \u2264 0.8)"
+ },
+ "hidden_constraint_copy": {
+  "finding": "scripts/diag/ais.swap_logic re-derived axiom index, closures, DisjointOracle, ABox lift and AGCA disjointness, but NOT the bucketed CRD's own _oracle / sub_closure / _ref_cache (ground/modules/crd.py:84-86) -> the token-level CRD penalty kept using the ORIGINAL ontology under every edited condition.",
+  "fix": "ais.swap_logic now swaps gm.crd._oracle, gm.crd.sub_closure and clears _ref_cache (commit 004d90c); E3-fix suite re-tests restoration and effects with the fix"
+ },
+ "state_contamination": {
+  "finding": "BucketedCRD._in_mention/_cur_concept/mention_id are initialised once and never reset between generate() calls (crd.py:101-103; ground_vlm.py generate resets only prefix_concepts) -> the S-CRD entity lookup at the start of caption i+1 can use the last mention of image i (order-dependent output).",
+  "fix": "GROUND_CRD_RESET=1 resets them per generation (ground_vlm.py); P1 quantifies the effect"
+ },
+ "status": "E3 rerun COMPLETE (claims s0,s1; captions s0)",
+ "E3fix_suite_result": {
+  "run": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/results/E3fix_suite/suite_gx23_s0",
+  "n_claims": 169,
+  "conditions": "T0,T0rep,T0reload,T_rel,T_irr,T_rest (no redundant parent edge exists for zebra/giraffe/dog -> T_noop not available; no 'conf' concept matched the whitelist)",
+  "repeat_identical": true,
+  "reload_identical": true,
+  "restoration_identical": true,
+  "effects": {
+   "T_rel|dep": {
+    "n": 42,
+    "identical_answer": 42,
+    "identical_p": 17,
+    "flips": 0,
+    "mean_d_fused_logodds": -0.2802557401772134,
+    "n_nonzero_d_fused": 25,
+    "max_abs_d_fused": 0.7761125172591905,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 2,
+    "conflict_active_cond": 3,
+    "acc_T0": 1.0,
+    "acc_cond": 1.0
+   },
+   "T_rel|self": {
+    "n": 42,
+    "identical_answer": 42,
+    "identical_p": 32,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.057878936015182646,
+    "n_nonzero_d_fused": 10,
+    "max_abs_d_fused": 0.6060240243507504,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 2,
+    "conflict_active_cond": 0,
+    "acc_T0": 1.0,
+    "acc_cond": 1.0
+   },
+   "T_rel|coexist": {
+    "n": 3,
+    "identical_answer": 3,
+    "identical_p": 3,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.0,
+    "n_nonzero_d_fused": 0,
+    "max_abs_d_fused": 0.0,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 2,
+    "conflict_active_cond": 2,
+    "acc_T0": 1.0,
+    "acc_cond": 1.0
+   },
+   "T_rel|unrel": {
+    "n": 82,
+    "identical_answer": 82,
+    "identical_p": 82,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.0,
+    "n_nonzero_d_fused": 0,
+    "max_abs_d_fused": 0.0,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 0,
+    "conflict_active_cond": 0,
+    "acc_T0": 0.9878048780487805,
+    "acc_cond": 0.9878048780487805
+   },
+   "T_irr|dep": {
+    "n": 42,
+    "identical_answer": 42,
+    "identical_p": 42,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.0,
+    "n_nonzero_d_fused": 0,
+    "max_abs_d_fused": 0.0,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 2,
+    "conflict_active_cond": 2,
+    "acc_T0": 1.0,
+    "acc_cond": 1.0
+   },
+   "T_irr|self": {
+    "n": 42,
+    "identical_answer": 42,
+    "identical_p": 42,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.0,
+    "n_nonzero_d_fused": 0,
+    "max_abs_d_fused": 0.0,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 2,
+    "conflict_active_cond": 2,
+    "acc_T0": 1.0,
+    "acc_cond": 1.0
+   },
+   "T_irr|coexist": {
+    "n": 3,
+    "identical_answer": 3,
+    "identical_p": 2,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.09684911854337634,
+    "n_nonzero_d_fused": 1,
+    "max_abs_d_fused": 0.290547355630129,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 2,
+    "conflict_active_cond": 1,
+    "acc_T0": 1.0,
+    "acc_cond": 1.0
+   },
+   "T_irr|unrel": {
+    "n": 82,
+    "identical_answer": 82,
+    "identical_p": 82,
+    "flips": 0,
+    "mean_d_fused_logodds": 0.0,
+    "n_nonzero_d_fused": 0,
+    "max_abs_d_fused": 0.0,
+    "mean_d_prefusion_margin": 0.0,
+    "n_nonzero_d_prefusion": 0,
+    "conflict_active_T0": 0,
+    "conflict_active_cond": 0,
+    "acc_T0": 0.9878048780487805,
+    "acc_cond": 0.9878048780487805
+   }
+  },
+  "crd_oracle_current_under_all_conditions": true,
+  "reading": "binary path: deterministic and exactly restorable; relevant removal moves fused log-odds of ancestor claims in the predicted direction (25/42 nonzero, mean -0.28, max -0.78) and of self claims upward (10/42, +0.06); irrelevant removal changes 1/169 (a coexist claim); unrelated 0/82; no label flips. Conflict term active on only 2/42 ancestor claims at T0 -> the ontology acts mostly through the entity-lifted evidence q(D|e_k) (ancestor lift), not through conflicts."
+ },
+ "P1_result": {
+  "reset0": {
+   "repeat_identical": "21/24",
+   "reversed_order_identical": "10/24",
+   "deterministic_algos_identical": "21/24",
+   "median_first_divergence_word": 4
+  },
+  "reset1": {
+   "repeat": "24/24",
+   "reversed": "24/24",
+   "deterministic_algos": "24/24"
+  },
+  "conclusion": "the config-B caption path is order-dependent because BucketedCRD mention state carries across images; with the per-generation reset it is byte-deterministic. The 13.7% E3 caption floor is this defect, not GPU nondeterminism. Deployed caption numbers are reproducible only in the original image order."
+ },
+ "E3_rerun_claims_s0": {
+  "run": "/ceph_data/tahirahmad/GROUND_v2/results/R2E3/R2E3_ground_gx23s_v2fix_axiom_intervention_claims_n315_s0",
+  "restoration_identical": true,
+  "effects": {
+   "T_rel|dep": {
+    "n": 315,
+    "flips": 1,
+    "nonzero": 132,
+    "mean_d_fused_logodds": -0.145,
+    "ci95": [
+     -0.173,
+     -0.1182
+    ],
+    "min": -0.809,
+    "max": 0.0,
+    "conflict_active_T0": 20,
+    "conflict_active_cond": 12,
+    "acc_T0": 0.9683,
+    "acc_cond": 0.9651
+   },
+   "T_rel|self": {
+    "n": 320,
+    "flips": 0,
+    "nonzero": 77,
+    "mean_d_fused_logodds": 0.049,
+    "ci95": [
+     0.0371,
+     0.0621
+    ],
+    "min": 0.0,
+    "max": 0.777,
+    "conflict_active_T0": 22,
+    "conflict_active_cond": 3,
+    "acc_T0": 0.9625,
+    "acc_cond": 0.9625
+   },
+   "T_rel|coexist": {
+    "n": 10,
+    "flips": 0,
+    "nonzero": 4,
+    "mean_d_fused_logodds": 0.1109,
+    "ci95": [
+     0.0209,
+     0.2292
+    ],
+    "min": 0.0,
+    "max": 0.54,
+    "conflict_active_T0": 7,
+    "conflict_active_cond": 5,
+    "acc_T0": 0.9,
+    "acc_cond": 0.9
+   },
+   "T_rel|unrel": {
+    "n": 1215,
+    "flips": 0,
+    "nonzero": 0,
+    "mean_d_fused_logodds": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "conflict_active_T0": 3,
+    "conflict_active_cond": 3,
+    "acc_T0": 0.9819,
+    "acc_cond": 0.9819
+   },
+   "T_irr|dep": {
+    "n": 315,
+    "flips": 0,
+    "nonzero": 0,
+    "mean_d_fused_logodds": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "conflict_active_T0": 20,
+    "conflict_active_cond": 20,
+    "acc_T0": 0.9683,
+    "acc_cond": 0.9683
+   },
+   "T_irr|self": {
+    "n": 320,
+    "flips": 0,
+    "nonzero": 1,
+    "mean_d_fused_logodds": 0.0005,
+    "ci95": [
+     0.0,
+     0.0017
+    ],
+    "min": 0.0,
+    "max": 0.175,
+    "conflict_active_T0": 22,
+    "conflict_active_cond": 23,
+    "acc_T0": 0.9625,
+    "acc_cond": 0.9625
+   },
+   "T_irr|coexist": {
+    "n": 10,
+    "flips": 0,
+    "nonzero": 2,
+    "mean_d_fused_logodds": 0.0774,
+    "ci95": [
+     0.0,
+     0.1932
+    ],
+    "min": 0.0,
+    "max": 0.483,
+    "conflict_active_T0": 7,
+    "conflict_active_cond": 5,
+    "acc_T0": 0.9,
+    "acc_cond": 0.9
+   },
+   "T_irr|unrel": {
+    "n": 1215,
+    "flips": 0,
+    "nonzero": 3,
+    "mean_d_fused_logodds": 0.0002,
+    "ci95": [
+     0.0,
+     0.0007
+    ],
+    "min": 0.0,
+    "max": 0.213,
+    "conflict_active_T0": 3,
+    "conflict_active_cond": 2,
+    "acc_T0": 0.9819,
+    "acc_cond": 0.9819
+   },
+   "T_rest|dep": {
+    "n": 315,
+    "flips": 0,
+    "nonzero": 0,
+    "mean_d_fused_logodds": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "conflict_active_T0": 20,
+    "conflict_active_cond": 20,
+    "acc_T0": 0.9683,
+    "acc_cond": 0.9683
+   },
+   "T_rest|self": {
+    "n": 320,
+    "flips": 0,
+    "nonzero": 0,
+    "mean_d_fused_logodds": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "conflict_active_T0": 22,
+    "conflict_active_cond": 22,
+    "acc_T0": 0.9625,
+    "acc_cond": 0.9625
+   },
+   "T_rest|coexist": {
+    "n": 10,
+    "flips": 0,
+    "nonzero": 0,
+    "mean_d_fused_logodds": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "conflict_active_T0": 7,
+    "conflict_active_cond": 7,
+    "acc_T0": 0.9,
+    "acc_cond": 0.9
+   },
+   "T_rest|unrel": {
+    "n": 1215,
+    "flips": 0,
+    "nonzero": 0,
+    "mean_d_fused_logodds": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "min": 0.0,
+    "max": 0.0,
+    "conflict_active_T0": 3,
+    "conflict_active_cond": 3,
+    "acc_T0": 0.9819,
+    "acc_cond": 0.9819
+   }
+  },
+  "reading": "identical to the original seed-0 run -> the CRD-oracle swap and the state reset do not change the binary claim path; the T_rel ancestor effect (-0.145, CI [-0.173,-0.118]) is selective (T_irr 0/315, unrel 0/1215) and correctly signed; no label flips beyond 1/315."
+ },
+ "E3_rerun_captions_s0": {
+  "run": "/ceph_data/tahirahmad/GROUND_v2/results/R2E3/R2E3_ground_gx23c8_v2fix_axiom_intervention_captions_n315_s0",
+  "restoration_identical": true,
+  "changed_T_rel": {
+   "n": 320,
+   "point": 0.2687,
+   "ci95": [
+    0.2185,
+    0.3168
+   ]
+  },
+  "changed_T_irr": {
+   "n": 320,
+   "point": 0.0688,
+   "ci95": [
+    0.0433,
+    0.0978
+   ]
+  },
+  "d_dep_mention_T_rel": {
+   "n": 320,
+   "point": -0.0125,
+   "ci95": [
+    -0.0311,
+    0.0031
+   ]
+  },
+  "d_dep_mention_T_irr": {
+   "n": 320,
+   "point": -0.0125,
+   "ci95": [
+    -0.0252,
+    -0.0031
+   ]
+  },
+  "treatment_specific": {
+   "point": 0.0,
+   "ci95": [
+    -0.0189,
+    0.0189
+   ]
+  },
+  "reading": "VALID NULL for caption-level selectivity: with the floor removed, relevant removal perturbs 27% of captions (vs 7% irrelevant) but the targeted content (ancestor mentions, C mentions, coexistence mentions, gold retention) does not move differentially (treatment-specific \u0394 = 0.0 pp, CI \u00b11.9). The earlier 61.6%/\u22124.1 pp claim was a state-contamination artefact."
+ },
+ "E3_rerun_claims_s1": {
+  "run": "/ceph_data/tahirahmad/GROUND_v2/results/R2E3/R2E3_ground_gx23s_v2fix_axiom_intervention_claims_n318_s1",
+  "restoration_identical": true,
+  "effects": {
+   "T_rel|dep": {
+    "n": 318,
+    "flips": 0,
+    "nonzero": 146,
+    "mean": -0.1774,
+    "ci95": [
+     -0.2067,
+     -0.147
+    ]
+   },
+   "T_rel|self": {
+    "n": 320,
+    "flips": 0,
+    "nonzero": 93,
+    "mean": 0.0575,
+    "ci95": [
+     0.0451,
+     0.0701
+    ]
+   },
+   "T_rel|coexist": {
+    "n": 10,
+    "flips": 0,
+    "nonzero": 3,
+    "mean": 0.0295,
+    "ci95": [
+     0.0,
+     0.0603
+    ]
+   },
+   "T_rel|unrel": {
+    "n": 1227,
+    "flips": 0,
+    "nonzero": 0,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "T_irr|dep": {
+    "n": 318,
+    "flips": 0,
+    "nonzero": 0,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "T_irr|self": {
+    "n": 320,
+    "flips": 0,
+    "nonzero": 0,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "T_irr|coexist": {
+    "n": 10,
+    "flips": 0,
+    "nonzero": 0,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "T_irr|unrel": {
+    "n": 1227,
+    "flips": 0,
+    "nonzero": 0,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "reading": "seed 1 replicates seed 0: T_rel ancestor -0.177 [-0.207,-0.147] (146/318 nonzero), self +0.058, unrelated 0; T_irr exactly 0 everywhere; no flips."
+ }
+}

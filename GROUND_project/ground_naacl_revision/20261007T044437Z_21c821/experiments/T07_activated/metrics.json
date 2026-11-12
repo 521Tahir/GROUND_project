@@ -1,0 +1,1138 @@
+{
+ "convention_note": "Table 7 \u2014 activated-constraint diagnostics recomputed from the saved E36 per-run metrics JSON\n(one record per method \u00d7 seed; captions n=500; strict extractor; T_held v23c minus axioms entailed\nby T_train). Reports BOTH conventions explicitly:\n  R_perp(mean-of-ratios)  = mean over runs of (V_perp_run / Opp_run)        [what Table XX printed]\n  R_perp(ratio-of-means)  = 100 * mean(V_perp) / mean(Opp)                   [what the PDF caption claims]\nAlso: opportunity eligibility (disj_eligible_frac) is NOT the Table-6 full-link eligibility.\n",
+ "rows": [
+  {
+   "method": "Qwen2.5-VL-7B (frozen backbone)",
+   "key": "qwen2_5_vl_7b",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    2982.2,
+    96.33119951500656,
+    5
+   ],
+   "viol": [
+    42,
+    4.847679857416329,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.409739283368768,
+    0.1725900238494801,
+    5
+   ],
+   "R_ratio_of_means": 1.4083562470659245,
+   "cons_given_elig_pct": [
+    92.6,
+    0.86023252670426,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    4.8,
+    1.4832396974191326,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.4,
+    0.5477225575051661,
+    5
+   ],
+   "opp_per_output": [
+    5.9644,
+    0.1926623990300132,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_qwen2_5_vl_7b_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_qwen2_5_vl_7b_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_qwen2_5_vl_7b_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_qwen2_5_vl_7b_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_qwen2_5_vl_7b_heldact_n500_s0/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_qwen2_5_vl_7b_captions_n500_s3",
+    "E03_qwen2_5_vl_7b_captions_n500_s4",
+    "E03_qwen2_5_vl_7b_captions_n500_s2",
+    "E03_qwen2_5_vl_7b_captions_n500_s1",
+    "E03_qwen2_5_vl_7b_captions_n500_s0"
+   ]
+  },
+  {
+   "method": "VCD",
+   "key": "vcd",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    3297.2,
+    112.55531973212106,
+    5
+   ],
+   "viol": [
+    41.4,
+    5.683308895353129,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.2530130787697675,
+    0.14417964618716442,
+    5
+   ],
+   "R_ratio_of_means": 1.2556108213029238,
+   "cons_given_elig_pct": [
+    92.16,
+    0.7797435475847134,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    6.6,
+    1.816590212458495,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.6,
+    0.8944271909999159,
+    5
+   ],
+   "opp_per_output": [
+    6.5944,
+    0.22511063946424217,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vcd_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vcd_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vcd_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vcd_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vcd_heldact_n500_s1/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_vcd_captions_n500_s2",
+    "E03_vcd_captions_n500_s3",
+    "E03_vcd_captions_n500_s0",
+    "E03_vcd_captions_n500_s4",
+    "E03_vcd_captions_n500_s1"
+   ]
+  },
+  {
+   "method": "OPERA",
+   "key": "opera",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    97.67999999999999,
+    0.5019960159204462,
+    5
+   ],
+   "opp": [
+    1662.8,
+    88.49124250455522,
+    5
+   ],
+   "viol": [
+    24.4,
+    5.770615218501403,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.4768286552799692,
+    0.3889602194038169,
+    5
+   ],
+   "R_ratio_of_means": 1.467404378157325,
+   "cons_given_elig_pct": [
+    95.82428298602308,
+    1.0512667104037847,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    4.8,
+    1.0954451150103321,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    3.3256,
+    0.17698248500911046,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_opera_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_opera_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_opera_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_opera_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_opera_heldact_n500_s4/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_opera_captions_n500_s0",
+    "E03_opera_captions_n500_s1",
+    "E03_opera_captions_n500_s2",
+    "E03_opera_captions_n500_s3",
+    "E03_opera_captions_n500_s4"
+   ]
+  },
+  {
+   "method": "SPIN",
+   "key": "spin",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    99.4,
+    0.31622776601683567,
+    5
+   ],
+   "opp": [
+    2167.6,
+    140.07605077242863,
+    5
+   ],
+   "viol": [
+    30,
+    5.477225575051661,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.3781948723098987,
+    0.18536253621717944,
+    5
+   ],
+   "R_ratio_of_means": 1.384019191732792,
+   "cons_given_elig_pct": [
+    94.40574623427392,
+    1.1097533681117726,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    3.8,
+    1.4832396974191326,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0,
+    0.0,
+    5
+   ],
+   "opp_per_output": [
+    4.3351999999999995,
+    0.2801521015448571,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_spin_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_spin_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_spin_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_spin_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_spin_heldact_n500_s2/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_spin_captions_n500_s3",
+    "E03_spin_captions_n500_s0",
+    "E03_spin_captions_n500_s1",
+    "E03_spin_captions_n500_s4",
+    "E03_spin_captions_n500_s2"
+   ]
+  },
+  {
+   "method": "MR-MKG",
+   "key": "mrmkg",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    2654.8,
+    159.2331623751786,
+    5
+   ],
+   "viol": [
+    37,
+    4.183300132670378,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.3981775676500732,
+    0.17924429683937765,
+    5
+   ],
+   "R_ratio_of_means": 1.3937019737833358,
+   "cons_given_elig_pct": [
+    93.36,
+    0.853229160308059,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    5.4,
+    1.140175425099138,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    5.3096000000000005,
+    0.31846632475035747,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_mrmkg_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_mrmkg_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_mrmkg_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_mrmkg_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_mrmkg_heldact_n500_s2/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_mrmkg_captions_n500_s4",
+    "E03_mrmkg_captions_n500_s1",
+    "E03_mrmkg_captions_n500_s0",
+    "E03_mrmkg_captions_n500_s3",
+    "E03_mrmkg_captions_n500_s2"
+   ]
+  },
+  {
+   "method": "KG/Ontology-RAG",
+   "key": "kg_rag",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    2488,
+    86.5678924313166,
+    5
+   ],
+   "viol": [
+    30.6,
+    4.722287581247038,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.2276071341528243,
+    0.1701901896271317,
+    5
+   ],
+   "R_ratio_of_means": 1.229903536977492,
+   "cons_given_elig_pct": [
+    94.36,
+    0.8414273587185048,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    4.6,
+    1.140175425099138,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0,
+    0.0,
+    5
+   ],
+   "opp_per_output": [
+    4.976,
+    0.17313578486263306,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_kg_rag_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_kg_rag_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_kg_rag_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_kg_rag_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_kg_rag_heldact_n500_s1/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_kg_rag_captions_n500_s4",
+    "E03_kg_rag_captions_n500_s0",
+    "E03_kg_rag_captions_n500_s2",
+    "E03_kg_rag_captions_n500_s3",
+    "E03_kg_rag_captions_n500_s1"
+   ]
+  },
+  {
+   "method": "Post-hoc DL verifier",
+   "key": "posthoc_verifier",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    2123.4,
+    22.512218904408336,
+    5
+   ],
+   "viol": [
+    24.8,
+    5.310367218940701,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.1690800850271286,
+    0.25647809446346453,
+    5
+   ],
+   "R_ratio_of_means": 1.1679382123010267,
+   "cons_given_elig_pct": [
+    95.67999999999999,
+    0.7014271166700081,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    4,
+    1.5811388300841898,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    4.2467999999999995,
+    0.045024437808816514,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_posthoc_verifier_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_posthoc_verifier_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_posthoc_verifier_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_posthoc_verifier_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_posthoc_verifier_heldact_n500_s4/metrics.json"
+   ],
+   "caption_runs": [
+    "E03_posthoc_verifier_captions_n500_s0",
+    "E03_posthoc_verifier_captions_n500_s3",
+    "E03_posthoc_verifier_captions_n500_s2",
+    "E03_posthoc_verifier_captions_n500_s1",
+    "E03_posthoc_verifier_captions_n500_s4"
+   ]
+  },
+  {
+   "method": "ASD/AOD (DEV direction)",
+   "key": "aod",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    99.96,
+    0.08944271909999287,
+    5
+   ],
+   "opp": [
+    2945,
+    103.45047124107265,
+    5
+   ],
+   "viol": [
+    38.2,
+    7.328028384224504,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.2926446367040354,
+    0.21516446710673184,
+    5
+   ],
+   "R_ratio_of_means": 1.2971137521222413,
+   "cons_given_elig_pct": [
+    93.11647294589179,
+    1.3224946352529512,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    5,
+    1.8708286933869707,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.8,
+    0.8366600265340756,
+    5
+   ],
+   "opp_per_output": [
+    5.89,
+    0.2069009424821452,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_aod_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_aod_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_aod_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_aod_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_aod_heldact_n500_s4/metrics.json"
+   ],
+   "caption_runs": [
+    "E38_aod_captions_n500_s1",
+    "E38_aod_captions_n500_s3",
+    "E38_aod_captions_n500_s0",
+    "E38_aod_captions_n500_s2",
+    "E38_aod_captions_n500_s4"
+   ]
+  },
+  {
+   "method": "VTI (port)",
+   "key": "vti",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    99.96,
+    0.08944271909999287,
+    5
+   ],
+   "opp": [
+    3671.8,
+    122.72204365964576,
+    5
+   ],
+   "viol": [
+    50,
+    4.743416490252569,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.360194314649128,
+    0.09753965469405787,
+    5
+   ],
+   "R_ratio_of_means": 1.3617299417179585,
+   "cons_given_elig_pct": [
+    90.91639278557115,
+    0.8668007943546789,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    5.6,
+    1.51657508881031,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    7.3435999999999995,
+    0.24544408731929163,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vti_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vti_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vti_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vti_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_vti_heldact_n500_s0/metrics.json"
+   ],
+   "caption_runs": [
+    "E38_vti_captions_n500_s3",
+    "E38_vti_captions_n500_s4",
+    "E38_vti_captions_n500_s1",
+    "E38_vti_captions_n500_s2",
+    "E38_vti_captions_n500_s0"
+   ]
+  },
+  {
+   "method": "GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23)",
+   "key": "ground_gx23",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    1858.2,
+    43.76871028485989,
+    5
+   ],
+   "viol": [
+    27,
+    6.164414002968976,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.4506880301223586,
+    0.3152120948423651,
+    5
+   ],
+   "R_ratio_of_means": 1.4530190506942202,
+   "cons_given_elig_pct": [
+    95.08,
+    0.985900603509297,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    6.4,
+    1.6733200530681511,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    3.7164,
+    0.08753742056971982,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_heldact_n500_s2/metrics.json"
+   ],
+   "caption_runs": [
+    "E19_ground_gx23_captions_n500_s0",
+    "E19_ground_gx23_captions_n500_s3",
+    "E19_ground_gx23_captions_n500_s4",
+    "E19_ground_gx23_captions_n500_s1",
+    "E19_ground_gx23_captions_n500_s2"
+   ]
+  },
+  {
+   "method": "GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8)",
+   "key": "ground_gx23c8",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    99.88,
+    0.10954451150103478,
+    5
+   ],
+   "opp": [
+    1712.2,
+    53.8302888716009,
+    5
+   ],
+   "viol": [
+    19.6,
+    4.61519230368573,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.140572883338048,
+    0.24197773577633352,
+    5
+   ],
+   "R_ratio_of_means": 1.1447260834014719,
+   "cons_given_elig_pct": [
+    96.4759118236473,
+    0.9127070793600779,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    5,
+    1.7320508075688772,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    3.4244,
+    0.10766057774320185,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36b/E36b_ground_gx23c8_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36b/E36b_ground_gx23c8_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36b/E36b_ground_gx23c8_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36b/E36b_ground_gx23c8_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36b/E36b_ground_gx23c8_heldact_n500_s2/metrics.json"
+   ],
+   "caption_runs": [
+    "E54_ground_gx23c8_captions_n500_s0",
+    "E54_ground_gx23c8_captions_n500_s3",
+    "E54_ground_gx23c8_captions_n500_s1",
+    "E54_ground_gx23c8_captions_n500_s4",
+    "E54_ground_gx23c8_captions_n500_s2"
+   ]
+  },
+  {
+   "method": "  shuffled ontology (control)",
+   "key": "ground_gx23_shuffled",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    2782.4,
+    113.95964197907959,
+    5
+   ],
+   "viol": [
+    38,
+    4.123105625617661,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.366799685317266,
+    0.14944711383762344,
+    5
+   ],
+   "R_ratio_of_means": 1.3657274295572168,
+   "cons_given_elig_pct": [
+    93.2,
+    0.8717797887081292,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    5.2,
+    0.4472135954999579,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    5.5648,
+    0.2279192839581592,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_shuffled_heldact_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_shuffled_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_shuffled_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_shuffled_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_shuffled_heldact_n500_s1/metrics.json"
+   ],
+   "caption_runs": [
+    "E07_ground_gx23_shuffled_captions_n500_s3",
+    "E07_ground_gx23_shuffled_captions_n500_s0",
+    "E07_ground_gx23_shuffled_captions_n500_s2",
+    "E07_ground_gx23_shuffled_captions_n500_s4",
+    "E07_ground_gx23_shuffled_captions_n500_s1"
+   ]
+  },
+  {
+   "method": "  random geometry (control)",
+   "key": "ground_gx23_random",
+   "n_runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    5
+   ],
+   "opp": [
+    1858.2,
+    43.76871028485989,
+    5
+   ],
+   "viol": [
+    27,
+    6.164414002968976,
+    5
+   ],
+   "R_mean_of_ratios": [
+    1.4506880301223586,
+    0.3152120948423651,
+    5
+   ],
+   "R_ratio_of_means": 1.4530190506942202,
+   "cons_given_elig_pct": [
+    95.08,
+    0.985900603509297,
+    5
+   ],
+   "A_disj_axioms_activated": [
+    6.4,
+    1.6733200530681511,
+    5
+   ],
+   "A_sub_isa_activated": [
+    0.2,
+    0.4472135954999579,
+    5
+   ],
+   "opp_per_output": [
+    3.7164,
+    0.08753742056971982,
+    5
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_random_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_random_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_random_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_random_heldact_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_random_heldact_n500_s3/metrics.json"
+   ],
+   "caption_runs": [
+    "E07_ground_gx23_random_captions_n500_s0",
+    "E07_ground_gx23_random_captions_n500_s2",
+    "E07_ground_gx23_random_captions_n500_s1",
+    "E07_ground_gx23_random_captions_n500_s4",
+    "E07_ground_gx23_random_captions_n500_s3"
+   ]
+  },
+  {
+   "method": "  w/o S-CRD",
+   "key": "ground_gx23_noscrd",
+   "n_runs": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    3
+   ],
+   "opp": [
+    2854,
+    72.3325652801005,
+    3
+   ],
+   "viol": [
+    42.333333333333336,
+    3.511884584284246,
+    3
+   ],
+   "R_mean_of_ratios": [
+    1.4818592471765193,
+    0.08521882501305626,
+    3
+   ],
+   "R_ratio_of_means": 1.483298294790937,
+   "cons_given_elig_pct": [
+    92.26666666666668,
+    0.5773502691896257,
+    3
+   ],
+   "A_disj_axioms_activated": [
+    6.333333333333333,
+    1.1547005383792515,
+    3
+   ],
+   "A_sub_isa_activated": [
+    0.3333333333333333,
+    0.5773502691896257,
+    3
+   ],
+   "opp_per_output": [
+    5.708,
+    0.1446651305602011,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_noscrd_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_noscrd_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_noscrd_heldact_n500_s2/metrics.json"
+   ],
+   "caption_runs": [
+    "E21_ground_gx23_noscrd_captions_n500_s1",
+    "E21_ground_gx23_noscrd_captions_n500_s0",
+    "E21_ground_gx23_noscrd_captions_n500_s2"
+   ]
+  },
+  {
+   "method": "  no T-Box reasoning (E29)",
+   "key": "ground_gx23_notbox",
+   "n_runs": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    3
+   ],
+   "opp": [
+    2649,
+    35.0,
+    3
+   ],
+   "viol": [
+    33,
+    3.4641016151377544,
+    3
+   ],
+   "R_mean_of_ratios": [
+    1.2454758875883354,
+    0.12616517524281734,
+    3
+   ],
+   "R_ratio_of_means": 1.245753114382786,
+   "cons_given_elig_pct": [
+    93.93333333333332,
+    0.5033222956847172,
+    3
+   ],
+   "A_disj_axioms_activated": [
+    5.666666666666667,
+    2.0816659994661326,
+    3
+   ],
+   "A_sub_isa_activated": [
+    0.6666666666666666,
+    1.1547005383792515,
+    3
+   ],
+   "opp_per_output": [
+    5.298,
+    0.07000000000000003,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_notbox_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_notbox_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_gx23_notbox_heldact_n500_s1/metrics.json"
+   ],
+   "caption_runs": [
+    "E29_ground_gx23_notbox_captions_n500_s0",
+    "E29_ground_gx23_notbox_captions_n500_s2",
+    "E29_ground_gx23_notbox_captions_n500_s1"
+   ]
+  },
+  {
+   "method": "  LoRA-only (E35)",
+   "key": "ground_e35_lora_only",
+   "n_runs": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    100.0,
+    0.0,
+    3
+   ],
+   "opp": [
+    2984.6666666666665,
+    131.30625778436203,
+    3
+   ],
+   "viol": [
+    36.333333333333336,
+    9.018499505645789,
+    3
+   ],
+   "R_mean_of_ratios": [
+    1.2106431559316648,
+    0.2529379625023946,
+    3
+   ],
+   "R_ratio_of_means": 1.2173330355148537,
+   "cons_given_elig_pct": [
+    93.13333333333333,
+    1.9425069712444603,
+    3
+   ],
+   "A_disj_axioms_activated": [
+    5.333333333333333,
+    0.5773502691896257,
+    3
+   ],
+   "A_sub_isa_activated": [
+    0,
+    0.0,
+    3
+   ],
+   "opp_per_output": [
+    5.969333333333333,
+    0.2626125155687242,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_e35_lora_only_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_e35_lora_only_heldact_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_e35_lora_only_heldact_n500_s2/metrics.json"
+   ],
+   "caption_runs": [
+    "E35_ground_e35_lora_only_captions_n500_s1",
+    "E35_ground_e35_lora_only_captions_n500_s0",
+    "E35_ground_e35_lora_only_captions_n500_s2"
+   ]
+  },
+  {
+   "method": "  write-back (E35)",
+   "key": "ground_e35_writeback",
+   "n_runs": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_captions": 500,
+   "elig_pct": [
+    99.93333333333334,
+    0.1154700538379268,
+    3
+   ],
+   "opp": [
+    2237.3333333333335,
+    138.0301899344246,
+    3
+   ],
+   "viol": [
+    29.333333333333332,
+    7.637626158259733,
+    3
+   ],
+   "R_mean_of_ratios": [
+    1.3122960933546022,
+    0.3327305081601741,
+    3
+   ],
+   "R_ratio_of_means": 1.3110846245530392,
+   "cons_given_elig_pct": [
+    94.59639278557114,
+    1.4000139413548078,
+    3
+   ],
+   "A_disj_axioms_activated": [
+    4.333333333333333,
+    3.2145502536643185,
+    3
+   ],
+   "A_sub_isa_activated": [
+    0.3333333333333333,
+    0.5773502691896257,
+    3
+   ],
+   "opp_per_output": [
+    4.474666666666667,
+    0.27606037986884935,
+    3
+   ],
+   "sources": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_e35_writeback_heldact_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_e35_writeback_heldact_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E36/E36_ground_e35_writeback_heldact_n500_s0/metrics.json"
+   ],
+   "caption_runs": [
+    "E35_ground_e35_writeback_captions_n500_s2",
+    "E35_ground_e35_writeback_captions_n500_s1",
+    "E35_ground_e35_writeback_captions_n500_s0"
+   ]
+  }
+ ],
+ "generated_utc": "2026-10-08T07:13:50Z"
+}

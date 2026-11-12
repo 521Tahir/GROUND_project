@@ -1,0 +1,3 @@
+exp: DIAG
+variant: crdompagca
+cmd: env GROUND_EVAL_DISABLE=crd,omp,agca python -m ground.eval.harness --model ground:$GROUND_CKPT/ground_qwen_s0 --method-name diag_crdompagca --benchmark gqa --n 300 --seed 0 --exp DIAG

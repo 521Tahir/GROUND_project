@@ -1,0 +1,197 @@
+{
+ "finding": "Per seed, the full product geometry, the single-space (no cone loss) and the fixed-curvature fits have IDENTICAL box fidelity, identical pruning counts and identical final loss; tests/naacl/test_geometry_coupling.py shows why: the cone term touches only (u, gamma) and the Euclidean parameters receive identical gradients, and the same seed draws the same batches. The hyperbolic factor therefore cannot change box fidelity; it enters generation only through the hierarchical term of the AGCA compatibility target (ang) and the POES cone energy (lambda_h = 0.1, inactive at the deployed eta = 0). Downstream differences between these variants (Table 10) are Stage-II retraining noise on an identical Euclidean geometry.",
+ "cone_only": "box predicates undefined for a representation without boxes -> fidelity 0.310 reported in Table 10 is the fraction of axioms whose UNTRAINED boxes happen to satisfy the predicate; mark as not applicable rather than as a measured fidelity",
+ "rows": [
+  {
+   "seed": 0,
+   "full": {
+    "sub": 0.9549193978309631,
+    "disj": 1.0,
+    "role": 0.9352622628211975,
+    "overall": 0.9539901523597176
+   },
+   "single_space": {
+    "sub": 0.9549194574356079,
+    "disj": 0.9999999403953552,
+    "role": 0.9352622628211975,
+    "overall": 0.9539901523597176
+   },
+   "fixed_curvature": {
+    "sub": 0.9549194574356079,
+    "disj": 0.9999999403953552,
+    "role": 0.9352622628211975,
+    "overall": 0.9539901523597176
+   },
+   "identical_full_vs_single": true,
+   "identical_full_vs_fixed": true,
+   "pruned": {
+    "sub_kept_protected": 90,
+    "sub": 75,
+    "disj": 17,
+    "role": 505
+   },
+   "final_loss": 0.03239041566848755
+  },
+  {
+   "seed": 1,
+   "full": {
+    "sub": 0.956895112991333,
+    "disj": 1.0,
+    "role": 0.9539966583251953,
+    "overall": 0.9595504574374216
+   },
+   "single_space": {
+    "sub": 0.956895112991333,
+    "disj": 1.0,
+    "role": 0.9539966583251953,
+    "overall": 0.9595504574374216
+   },
+   "fixed_curvature": {
+    "sub": 0.956895112991333,
+    "disj": 1.0,
+    "role": 0.9539966583251953,
+    "overall": 0.9595504574374216
+   },
+   "identical_full_vs_single": true,
+   "identical_full_vs_fixed": true,
+   "pruned": {
+    "sub_kept_protected": 88,
+    "sub": 62,
+    "disj": 20,
+    "role": 505
+   },
+   "final_loss": 0.03445202112197876
+  },
+  {
+   "seed": 2,
+   "full": {
+    "sub": 0.9550941586494446,
+    "disj": 1.0,
+    "role": 0.9441090822219849,
+    "overall": 0.9560814733957312
+   },
+   "single_space": {
+    "sub": 0.9550941586494446,
+    "disj": 1.0,
+    "role": 0.9441090822219849,
+    "overall": 0.9560814733957312
+   },
+   "fixed_curvature": {
+    "sub": 0.9550941586494446,
+    "disj": 1.0,
+    "role": 0.9441090822219849,
+    "overall": 0.9560814733957312
+   },
+   "identical_full_vs_single": true,
+   "identical_full_vs_fixed": true,
+   "pruned": {
+    "sub_kept_protected": 98,
+    "sub": 69,
+    "disj": 22,
+    "role": 505
+   },
+   "final_loss": 0.03147898614406586
+  },
+  {
+   "seed": 0,
+   "variant": "box_only",
+   "fid_detail": {
+    "sub": 0.9988417625427246,
+    "disj": 1.0,
+    "role": 0.034970857203006744,
+    "overall": 0.7842855487310233
+   },
+   "gate": false
+  },
+  {
+   "seed": 1,
+   "variant": "box_only",
+   "fid_detail": {
+    "sub": 0.9989079833030701,
+    "disj": 1.0,
+    "role": 0.03486677631735802,
+    "overall": 0.7843137254901961
+   },
+   "gate": false
+  },
+  {
+   "seed": 2,
+   "variant": "box_only",
+   "fid_detail": {
+    "sub": 0.9989411234855652,
+    "disj": 1.0,
+    "role": 0.03486677631735802,
+    "overall": 0.7843369026097436
+   },
+   "gate": false
+  },
+  {
+   "seed": 0,
+   "variant": "cone_only",
+   "fid_detail": {
+    "sub": 0.013254689052700996,
+    "disj": 0.9999999403953552,
+    "role": 0.978871762752533,
+    "overall": 0.30419142220571854
+   },
+   "gate": false
+  },
+  {
+   "seed": 1,
+   "variant": "cone_only",
+   "fid_detail": {
+    "sub": 0.025347070768475533,
+    "disj": 1.0,
+    "role": 0.9835553765296936,
+    "overall": 0.3137168449632191
+   },
+   "gate": false
+  },
+  {
+   "seed": 2,
+   "variant": "cone_only",
+   "fid_detail": {
+    "sub": 0.02495029754936695,
+    "disj": 1.0,
+    "role": 0.9807451963424683,
+    "overall": 0.3128350312115657
+   },
+   "gate": false
+  },
+  {
+   "seed": 0,
+   "variant": "v1_product_disj",
+   "fid_detail": {
+    "sub": 0.0,
+    "disj": 0.0,
+    "role": 0.0,
+    "overall": 0.0
+   },
+   "gate": false
+  },
+  {
+   "seed": 1,
+   "variant": "v1_product_disj",
+   "fid_detail": {
+    "sub": 0.0,
+    "disj": 0.0,
+    "role": 0.0,
+    "overall": 0.0
+   },
+   "gate": false
+  },
+  {
+   "seed": 2,
+   "variant": "v1_product_disj",
+   "fid_detail": {
+    "sub": 0.0,
+    "disj": 0.0,
+    "role": 0.0,
+    "overall": 0.0
+   },
+   "gate": false
+  }
+ ],
+ "tests": "tests/naacl/test_geometry_coupling.py: 3 passed",
+ "generated_utc": "2026-10-07T05:30:53Z"
+}

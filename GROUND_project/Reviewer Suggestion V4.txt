@@ -1,0 +1,1172 @@
+# Claude Code: Complete Scientific, Implementation, and Manuscript Revision of GROUND_V5 for ACL
+
+## Your role and primary objective
+
+Act as a senior research scientist, expert in multimodal reasoning, formal logic, ontology systems, SAT solving, trustworthy AI, and top-tier ACL research publication. Also act as an independent experimental auditor and professional academic manuscript editor.
+
+I will provide the complete LaTeX source for my current manuscript:
+
+**GROUND-ONTO: Verifiable Visual Reasoning under User-Defined Ontologies**
+
+The current manuscript is GROUND_V5, which received an independent simulated ACL reviewer assessment of approximately 3.0/5, categorized as Borderline / Weak Reject.
+
+Our goal is to strengthen the research toward an ACL score of 4.0/5 or higher by resolving the identified weaknesses through rigorous scientific investigation, verified implementation improvements, fair experiments, stronger methodological justification, and excellent academic presentation.
+
+A score of 4/5 is an aspiration, not a result that can be guaranteed. Your responsibility is to maximize the paper's genuine scientific quality and report honestly whether its evidence supports that level.
+
+This task is not merely proofreading. It covers the full research workflow, including implementation audits, experimental verification, potentially meaningful methodological extensions, statistical validation, and final manuscript preparation.
+
+**Do not begin by rewriting the manuscript. First establish the scientific and numerical correctness of everything that will be reported. Rewrite the complete LaTeX manuscript only after the required audits, implementation work, experiments, and results have been finalized.**
+
+---
+
+# 1. Mandatory preservation and research integrity rules
+
+Before making changes, understand the existing project thoroughly.
+
+Preserve the following unless a scientifically justified change is separately approved and documented:
+
+1. Existing source code, model checkpoints, configurations, datasets, dataset versions, and data splits.
+2. Previously frozen DEV and TEST sets.
+3. All historical experimental outputs and logs.
+4. Existing random seeds, evaluation protocols, and statistical procedures.
+5. Existing model architectures and baseline implementations.
+6. The original GROUND-ONTO V1, V2, and V3 evaluation stages.
+7. The distinction between the training-free GROUND-ONTO framework and the separately trained GROUND multimodal generator.
+8. All previously reported positive, negative, neutral, and inconclusive results.
+9. Existing figures, tables, experimental evidence, and important technical explanations.
+10. The original GROUND_V5 manuscript as a recoverable, unchanged reference.
+
+Create a separate versioned working directory or Git branch. Never silently overwrite the original project or frozen artifacts.
+
+Never fabricate, manipulate, selectively delete, or conceal experimental outcomes. Never change a TEST result to improve the apparent performance of GROUND-ONTO.
+
+Never tune a method on TEST data and subsequently present its result as an independent confirmatory evaluation.
+
+Do not invent experiments, human evaluations, baselines, statistical significance, formal proofs, or claims of novelty.
+
+If any existing result is incorrect, determine the authoritative result from the original predictions and scoring scripts. Preserve a record of the correction.
+
+If a proposed method performs worse than a baseline, preserve that finding and explain it. A stronger paper must report the actual limitations of its method.
+
+Do not claim that GROUND-ONTO is universally best in accuracy or latency unless fair experiments independently establish that claim.
+
+---
+
+# 2. Phase 1: Full repository, manuscript, and experimental audit
+
+Your first task is to inspect the complete research project.
+
+Read:
+
+- The complete GROUND_V5 LaTeX manuscript.
+- Its compiled PDF, if available.
+- Bibliography files.
+- All experiment scripts and configuration files.
+- Model loading and inference code.
+- Ontology compilation code.
+- Evidence acquisition and calibration code.
+- SAT evaluation code.
+- Certificate generation and verification code.
+- Baseline implementations.
+- Statistical analysis scripts.
+- Table-generation and figure-generation scripts.
+- Existing prediction files, checkpoints, logs, manifests, and cached outputs.
+- Historical research decisions and experiment protocols recorded in the repository.
+
+Do not assume a result is verified merely because it appears in the manuscript.
+
+### Required audit report
+
+Produce an initial technical report containing:
+
+1. Complete project structure and relevant file locations.
+2. Architecture of the current training-free GROUND-ONTO V3 pipeline.
+3. Separate architecture of the trained GROUND generator.
+4. Inventory of all experimental datasets and splits.
+5. Inventory of available prediction and scoring artifacts.
+6. Implemented baselines and their configurations.
+7. Current GPU resources and relevant dependencies.
+8. Every manuscript table and figure linked to its generating script and source artifact, where available.
+9. Confirmed numerical inconsistencies.
+10. Missing records or results that cannot currently be verified.
+11. A prioritized implementation and experiment plan.
+
+For each weakness W1–W9, classify its status as:
+
+- Verified and already resolved.
+- Requires only manuscript correction.
+- Requires implementation correction.
+- Requires new controlled experiments.
+- Requires data or resources not currently available.
+- Cannot be fully resolved within the present methodological scope.
+
+Do not label a weakness resolved until there is evidence supporting that conclusion.
+
+**Checkpoint 1:** Present the audit findings and proposed experimental plan before launching substantial new GPU experiments.
+
+---
+
+# 3. Phase 2: Verify and correct all experimental inconsistencies
+
+This is the highest-priority technical task.
+
+## 3.1 Resolve the Bool-V3 weighted model counting contradiction
+
+The current manuscript reports, in Table 5:
+
+- GROUND-ONTO V3 accuracy: 90.3%.
+- Weighted model counting accuracy: 89.6%.
+- Reported GROUND-ONTO-minus-WMC difference: −1.25 percentage points.
+
+These values are mathematically inconsistent if they refer to the same predictions and paired evaluation set.
+
+Investigate the complete evaluation pipeline.
+
+Examine:
+
+- Frozen prediction files.
+- Test question identifiers.
+- Model configuration.
+- Weighted model counting implementation.
+- Operating points and decision policies.
+- Accuracy calculations.
+- Bootstrap samples.
+- Difference sign conventions.
+- Table-generation scripts.
+- Historical versions of the experimental report.
+
+Identify exactly which quantity is incorrect.
+
+Recompute the authoritative accuracy difference, confidence interval, and any applicable statistical test from the original evaluation records.
+
+Do not choose a correction because it favors GROUND-ONTO.
+
+Verify whether any other reports contain conflicting Bool-V3 or WMC values, including historical values such as 90.3%, 90.5%, 89.6%, or 91.6%, where present in the repository.
+
+Explain whether these numbers correspond to different configurations, versions, or genuine reporting errors.
+
+## 3.2 Resolve the Retail-CLOSED translator contradiction
+
+The current Table 6 reports:
+
+- Reference controlled accuracy: 93.5%.
+- B2-32B controlled accuracy: 92.5%.
+- Difference: 0.00 percentage points.
+
+Audit the original predictions and controlled evaluation procedure.
+
+Recompute the difference and its uncertainty interval.
+
+Establish whether the accuracy values, comparison pairing, confidence interval, or row labels are incorrect.
+
+Retain the corrected numbers consistently throughout the manuscript.
+
+## 3.3 Perform a complete result consistency audit
+
+Examine every numerical table, figure, abstract claim, experimental summary, and conclusion.
+
+Verify:
+
+- Sample sizes and denominators.
+- Dataset and split identities.
+- Accuracy, precision, recall, FPR, FNR, and UNKNOWN metrics.
+- Unjustified negative rates.
+- Formula-equivalence counts.
+- Confidence intervals.
+- Statistical significance values.
+- Certificate verification counts.
+- Ontology revision counts.
+- Latency measurements.
+- Acquisition-cost reductions.
+- Baseline comparison directions.
+- Results reproduced across different manuscript sections.
+
+Recompute values from source artifacts wherever possible.
+
+Create a machine-readable results registry with:
+
+- Experiment identifier.
+- Dataset and split.
+- Model and method configuration.
+- Source prediction artifact.
+- Scoring script.
+- Evaluation timestamp.
+- Reported metric.
+- Verified metric.
+- Confidence interval.
+- Provenance status.
+
+Ensure that manuscript tables are generated from verified results rather than manually copied numbers wherever feasible.
+
+**Acceptance criterion:** No unresolved contradiction may remain in the final manuscript. If a number cannot be verified, explicitly mark it unavailable and remove unsupported quantitative claims rather than inventing a replacement.
+
+---
+
+# 4. Phase 3: Strengthen the scientific novelty (W1)
+
+This is the most important conceptual issue for ACL acceptance.
+
+The existing GROUND-ONTO framework combines:
+
+- Structured ontology compilation.
+- Three-valued reasoning.
+- SAT-based supervaluation.
+- Selective evidence acquisition.
+- Independent certificates.
+- Dependency-aware ontology updates.
+
+These are individually established techniques.
+
+We must demonstrate a genuinely valuable scientific contribution beyond assembling known components.
+
+## 4.1 Conduct a focused originality audit
+
+Investigate relevant original research papers published through October 2026, especially in:
+
+- ACL, EMNLP, NAACL.
+- NeurIPS, ICML, ICLR.
+- CVPR, ICCV, ECCV.
+- Relevant formal methods and knowledge representation venues.
+
+Investigate related research on:
+
+- CLEVR-POC and partially observable visual reasoning.
+- VISREAS and unanswerable visual questions.
+- Neuro-symbolic visual reasoning.
+- Logic-LM, LINC, and SatLM.
+- Open-world ontology reasoning.
+- Supervaluation and incomplete definitions.
+- Sequential Boolean-function evaluation.
+- Proof-guided acquisition.
+- Certifying algorithms.
+- Incremental ontology reasoning.
+- Verifiable multimodal inference.
+- Natural-language-to-logic translation.
+
+For every closely related approach, identify:
+
+1. Its main scientific contribution.
+2. Its supported input language.
+3. Its treatment of missing definitions and observations.
+4. Its reasoning guarantees.
+5. Whether it provides independently checkable evidence.
+6. Whether it supports ontology revisions.
+7. Its differences from GROUND-ONTO.
+
+Build a novelty matrix showing which capabilities are genuinely new, which are established, and which are innovative only in combination.
+
+Do not claim that a technique is novel merely because a different name is used.
+
+## 4.2 Investigate meaningful methodological extensions
+
+If the existing integration alone does not provide sufficient ACL novelty, investigate technically meaningful additions.
+
+Potential research directions include:
+
+**Direction A: Proof-critical, cost-aware evidence acquisition**
+
+Investigate whether minimal or near-minimal proof obligations, SAT witnesses, unsatisfiable cores, and measured observation costs can guide leaf acquisition more efficiently.
+
+The objective would be to reduce expected visual inference cost while preserving exact answer equivalence.
+
+Compare against:
+
+- Prevalence ordering.
+- Random ordering.
+- Existing proof-guided acquisition.
+- Information-gain acquisition.
+- Any relevant established optimal or approximate sequential-testing approach.
+
+A new heuristic is not enough by itself. Identify a specific technical distinction, prove whatever guarantee genuinely holds, and evaluate the practical improvement.
+
+**Direction B: Semantically robust reasoning under translation ambiguity**
+
+Investigate whether the framework can preserve uncertainty across multiple plausible formal interpretations of a natural-language definition rather than trusting one generated formula.
+
+One possible approach is to reason over a validated set of candidate formulas and report a determinate answer only when it is supported under every admitted interpretation and compatible visual completion.
+
+Any guarantee would be relative to the admitted candidate set, not to all possible user intentions.
+
+Investigate prior work carefully before considering this a novel contribution.
+
+Evaluate formula fidelity, answer coverage, error rates, and computational cost on independent annotated definitions if suitable data are available.
+
+**Direction C: Proof-preserving ontology revision**
+
+Investigate whether certificates can be reused or safely repaired across certain meaningful ontology changes, beyond the existing strategy of retaining certificates whose dependency closure is unchanged.
+
+A possible direction is checking semantic equivalence or continued sufficiency of a previously recorded witness following a definition change.
+
+Compare against whole-ontology invalidation and the existing dependency-hash method.
+
+Any proposed extension must include a precise correctness condition, appropriate proof or counterexample analysis, and measured benefits.
+
+These are candidate directions for investigation, not claims that the ideas are unprecedented.
+
+## 4.3 Select a genuinely defensible contribution
+
+Compare candidate extensions using:
+
+- Literature novelty.
+- Formal significance.
+- Implementation feasibility.
+- Experimental testability.
+- Computational cost.
+- Expected usefulness.
+- Ability to address a current weakness without weakening existing guarantees.
+
+Recommend the strongest technically justified direction.
+
+Present its motivation, formal objective, novelty argument, required implementation, experiments, and risks before substantial implementation.
+
+Do not implement multiple loosely related additions merely to increase the apparent number of contributions.
+
+**Checkpoint 2:** Obtain approval for a substantial new methodological extension and its evaluation plan. Preserve the frozen V3 implementation as the reference.
+
+---
+
+# 5. Phase 4: Strengthen the evidence for exact reasoning (W2)
+
+The current manuscript reports only limited predictive differences between exact SAT and Kleene evaluation.
+
+Do not artificially increase this difference.
+
+Instead, separate the mathematical necessity of exactness from its observed accuracy contribution.
+
+## 5.1 Audit the existing implementation
+
+Check:
+
+- Strong Kleene evaluation.
+- Unate-formula detection.
+- Tseitin encoding.
+- SAT solver assumptions.
+- External unknown variables.
+- Consistent reuse of repeated variables.
+- Conflict-budget handling.
+- Formula satisfiability checks.
+- Evidence-refinement behavior.
+- ERROR and REJECTED handling.
+
+Confirm that exact evaluation implements the stated supervaluation semantics.
+
+## 5.2 Build a comprehensive semantic stress suite
+
+Include cases involving:
+
+- Tautologies such as x OR NOT x.
+- Contradictions such as x AND NOT x.
+- Repeated variables.
+- Non-unate formulas.
+- Nested negations.
+- Incomplete category definitions.
+- Shared unresolved external members.
+- Formulas with more than 16 unresolved variables.
+- Deep Boolean compositions.
+- Conflicting and invalid definitions.
+- SAT budget exhaustion.
+- Consistent and inconsistent evidence assignments.
+
+Compare against independent brute-force evaluation where tractable and Z3 references otherwise.
+
+Verify both correctness and computational behavior.
+
+## 5.3 Establish the actual contribution of exactness
+
+Measure:
+
+- Exact versus Kleene decision agreement.
+- Number of examples on which exactness changes the semantic result.
+- Formula classes responsible for differences.
+- Computational overhead.
+- Certificate behavior.
+- Evidence acquisition decisions.
+- Full-evidence equivalence.
+
+Report stress-test findings separately from natural benchmark results.
+
+Never imply that constructed stress cases demonstrate gains on the original held-out benchmark.
+
+The final manuscript should explain that exactness is essential to the stated semantic and certification guarantees even when observed predictive gains are small.
+
+---
+
+# 6. Phase 5: Improve natural-language ontology interpretation (W5)
+
+The primary system currently receives structured, validated definitions.
+
+This must remain explicit.
+
+Investigate the natural-language interpretation boundary through controlled experiments.
+
+At minimum:
+
+1. Reproduce the existing B2-7B and B2-32B translator results.
+2. Verify exact formula-equivalence scoring.
+3. Identify errors involving nested Boolean expressions, negations, exclusions, additions, and references.
+4. Separate syntactic invalidity from valid but semantically incorrect formulas.
+5. Evaluate the strongest legitimate translator using identical visual evidence.
+6. Measure downstream effects of formula errors.
+7. Document whether the reference formal definitions are manually authored, programmatically constructed, or otherwise obtained.
+
+If a new translation-validation mechanism is implemented, measure whether it improves actual formula fidelity.
+
+Do not claim to certify unrestricted natural-language interpretation.
+
+If the end-to-end translation problem remains unsolved, frame the supported contribution as verified reasoning over accepted structured definitions and report automatic translation as a separate, empirically characterized entry point.
+
+---
+
+# 7. Phase 6: Strengthen generalization evidence (W4)
+
+Preserve the original benchmark definitions and results.
+
+The main confirmatory evaluations remain:
+
+- PartialMix.
+- Bool-V3.
+- Previously inspected Retail and Bool-V2.
+- Historical ontology benchmarks.
+
+Maintain their distinct development and evaluation status.
+
+For the new benchmarks, preserve the existing splits and identifiers. The manuscript reports:
+
+- PartialMix TEST: 2,273 questions.
+- Bool-V3 TEST: 3,196 questions.
+- The principal 80-class COCO vocabulary.
+- Fixed DEV/TEST allocation and previously established selection procedures.
+
+Do not modify existing test examples or gold labels to improve performance.
+
+## Additional evaluation opportunities
+
+If suitable data and resources exist, investigate:
+
+1. Naturally authored ontology definitions.
+2. Ontologies from independent domains.
+3. Categories not represented by the original 80-class vocabulary.
+4. More complex Boolean structures.
+5. Realistic ontology revision sequences.
+6. Ambiguous natural-language definitions.
+7. Visual objects that are difficult to recognize.
+8. Explicitly partial or incomplete evidence.
+
+For an additional confirmatory experiment, create a genuinely new held-out evaluation set and freeze the protocol before inspecting model outputs.
+
+Do not call a new experiment independently confirmatory if its cases, thresholds, or hypotheses were chosen after inspecting the corresponding results.
+
+If new datasets cannot be obtained reliably, do not simulate real-user annotation or invent human validation.
+
+A rigorous analysis of the existing scope is preferable to an unsupported claim of unrestricted generalization.
+
+---
+
+# 8. Phase 7: Strengthen certificate reliability (W6)
+
+Perform a complete audit of certificate generation and independent verification.
+
+Check that the verifier independently reconstructs the relevant logical representation and validates the recorded evidence and decision.
+
+Test:
+
+- YES entailment certificates.
+- NO entailment certificates.
+- UNKNOWN certificates with opposing compatible completions.
+- Recorded score mismatches.
+- Threshold changes.
+- Incorrect leaf decisions.
+- Invalid ontology definitions.
+- Changed ontology dependency closures.
+- Unrelated ontology updates.
+- Solver errors.
+- Tampered certificates.
+
+Verify whether certificates are sound relative to the stated formal definitions and recorded evidence.
+
+## Separate logical validity from perception correctness
+
+Produce distinct measurements for:
+
+1. Certificate validity.
+2. Leaf prediction accuracy.
+3. Determinate answer correctness.
+4. UNKNOWN behavior.
+5. Formula translation fidelity.
+6. Overall task accuracy.
+
+Investigate the existing perceptual errors, particularly false negatives for small or occluded objects.
+
+If improved calibration or evidence fusion is explored, keep it separate from the frozen V3 primary results.
+
+Never claim that independent logical verification establishes factual visual correctness.
+
+---
+
+# 9. Phase 8: Improve predictive performance without compromising experimental integrity
+
+Our research objective includes achieving highly competitive accuracy.
+
+However, performance improvement must come from an actual methodological improvement.
+
+Do not manipulate results to make GROUND-ONTO appear best.
+
+## 9.1 Investigate legitimate improvement opportunities
+
+Potential directions include:
+
+- Better calibrated visual evidence.
+- More robust object-existence scoring.
+- Adaptive uncertainty decisions.
+- Improved cost-aware evidence acquisition.
+- Formally justified combinations of exact logic and probabilistic evidence.
+- Better handling of uncertain object detections.
+- Improved validated formula translation.
+
+Evaluate these possibilities on DEV data.
+
+Use independent TEST data for unbiased final assessment.
+
+## 9.2 Preserve the distinction between two objectives
+
+Evaluate:
+
+**Objective A: Predictive performance**
+
+- Accuracy.
+- Per-class recall.
+- Unjustified negatives.
+- Coverage.
+- Error rates.
+- Latency.
+
+**Objective B: Formal reliability**
+
+- Exact logical determinacy.
+- Certificate validity.
+- Faithful formula interpretation.
+- Answer-preserving acquisition.
+- Version-aware proof validity.
+
+A probabilistic method may achieve better accuracy while lacking a logical entailment guarantee.
+
+This does not automatically make it inferior overall. It means the approaches optimize different objectives.
+
+Report the Pareto tradeoffs honestly.
+
+## 9.3 Use fair baseline comparisons
+
+Retain all strong baselines, including methods that outperform GROUND-ONTO on individual metrics.
+
+For every comparison, document whether models share:
+
+- Visual evidence.
+- The same evaluation questions.
+- The same formula or compiler.
+- The same decoding policy.
+- The same precision and quantization.
+- Equivalent caching.
+- Equivalent threshold-selection access.
+- Comparable compute.
+
+Do not remove strong baselines simply because they narrow the performance gap.
+
+If a newly developed method achieves an improvement, label the corresponding experimental stage accurately and include uncertainty estimates.
+
+If the improvement does not generalize, report it as an exploratory or negative result.
+
+---
+
+# 10. Phase 9: Reassess efficiency and latency (W7)
+
+The existing equal-cache experiment shows that B1-c is faster than GROUND-ONTO V3 in the measured workloads.
+
+Preserve these results unless a verified implementation error is discovered.
+
+The current manuscript reports approximately:
+
+| Workload | GROUND-ONTO V3 | B1-c cached |
+|---|---:|---:|
+| One question | 1.03 s | 0.26 s |
+| Ten questions | 2.01 s | 0.54 s |
+| Five ontologies | 3.18 s | 1.78 s |
+| Thirty-one versions | 3.44 s | 2.85 s |
+
+Investigate legitimate optimizations such as:
+
+- Reusing image encodings.
+- Batching leaf queries.
+- Avoiding unnecessary detector calls.
+- Caching calibrated leaf scores.
+- Reducing repeated SAT work.
+- Incremental reasoning.
+- Better evidence acquisition ordering.
+- Efficient certificate generation.
+- Avoiding redundant ontology recompilation.
+
+Measure end-to-end latency, not only solver time or leaf-query counts.
+
+For every timing experiment, report:
+
+- Hardware.
+- Model precision.
+- Workload.
+- Cache state.
+- Whether image prefill is included.
+- Median and p95 latency.
+- Number of repetitions.
+- GPU memory consumption.
+- Relevant concurrency conditions.
+
+Use the same caching opportunities for competing systems whenever technically applicable.
+
+If GROUND-ONTO remains slower, report that transparently and emphasize its formal reliability benefits.
+
+---
+
+# 11. Preserve the existing computational environment
+
+Use the same hardware and software protocols as the prior research whenever possible.
+
+The existing manuscript describes:
+
+- Two shared NVIDIA A6000 GPUs with 48 GB memory each for the principal experiments.
+- Historical exclusive-GPU measurements on an A6000 where specifically stated.
+- Frozen Qwen2.5-VL-7B-Instruct using bf16.
+- OWLv2 visual evidence.
+- Qwen2.5-32B-Instruct and Qwen2.5-VL-32B-Instruct controls with 4-bit NF4 quantization where originally used.
+- CaDiCaL through PySAT for exact SAT evaluation.
+- Z3 for independent verification.
+- Greedy decoding.
+- Historical development-set calibration.
+- Fixed evaluation splits.
+- Paired bootstrap analysis with 10,000 resamples.
+- Holm correction for the preregistered hypothesis family.
+
+Verify the repository configuration before treating any of these as authoritative for an individual experiment.
+
+Before GPU execution:
+
+1. Inspect current GPUs and utilization using the existing system tools.
+2. Identify the previous experiment environment and device allocation.
+3. Reuse pinned package versions and model revisions.
+4. Preserve established CUDA and precision settings.
+5. Avoid interfering with other running jobs.
+6. Estimate GPU-hours and storage requirements.
+7. Record exact commands, seeds, configurations, and outputs.
+
+Do not silently switch GPUs, model checkpoints, decoding parameters, quantization settings, or dataset versions.
+
+If a change is necessary, document it and distinguish the resulting experiment from the original.
+
+Do not assume that GPU indices used in earlier jobs are available now.
+
+---
+
+# 12. Statistical rigor and independent confirmation
+
+Preserve the original five preregistered V3 hypothesis tests and their recorded outcomes.
+
+Use the original statistical methods for historical replication.
+
+New exploratory experiments must remain explicitly exploratory.
+
+For a new confirmatory method:
+
+1. Define the research hypothesis in advance.
+2. Specify the primary evaluation metric.
+3. Specify the comparison baseline.
+4. Freeze model configuration and operating points using development data.
+5. Establish a new genuinely held-out evaluation set.
+6. Freeze the statistical procedure.
+7. Run the final evaluation without additional test-time tuning.
+8. Report every tested condition and outcome.
+
+Where appropriate, account for shared images and shared ontology concepts in uncertainty estimation.
+
+Report confidence intervals and multiple-comparison adjustments.
+
+Do not declare equivalence merely because a superiority test is nonsignificant.
+
+If equivalence is claimed, specify and justify its margin independently of the observed test result.
+
+---
+
+# 13. Phase 10: Repair manuscript organization and presentation (W8)
+
+Only begin the final LaTeX rewriting stage after the required scientific work is complete and the results are frozen.
+
+## 13.1 Fix all structural problems
+
+The current manuscript contains two Limitations sections.
+
+Consolidate these into one coherent section.
+
+Review the complete structure and use a logical academic progression such as:
+
+1. Abstract.
+2. Introduction.
+3. Related Work.
+4. Methodology.
+5. Experimental Setup and Results.
+6. Discussion.
+7. Ethical Statement.
+8. Limitations.
+9. Conclusion.
+10. References and appendices, where applicable.
+
+Preserve the required content, but eliminate unnecessary repetition.
+
+## 13.2 Correct all citations and cross-references
+
+The current manuscript contains unresolved citation and reference placeholders.
+
+Find and repair every instance of:
+
+- `?` caused by unresolved citations.
+- `??` caused by unresolved references.
+- Missing figure references.
+- Incorrect table references.
+- Incorrect equation references.
+- Dangling appendix references.
+- Inconsistent numbering.
+
+In particular, Section 3 refers to an architecture illustration as Figure 1, but the currently numbered Figure 1 is a PartialMix result.
+
+Correct this mismatch.
+
+If an actual architecture diagram exists, integrate and reference it correctly.
+
+If no architecture diagram is available, correct the prose without inventing a figure.
+
+Check all figure and table labels after restructuring.
+
+## 13.3 Separate research stages clearly
+
+Present training-free GROUND-ONTO V3 as the primary contribution.
+
+Distinguish:
+
+- New confirmatory V3 experiments.
+- Previously inspected V2 experiments.
+- Historical V1 experiments.
+- Exploratory post-run analyses.
+- Separately trained GROUND generator results.
+
+Do not mix performance results from these architectures or evaluation stages.
+
+Consider whether the trained GROUND results should remain in a clearly labeled secondary section or appendix.
+
+Retain their scientific context without implying that they validate the V3 SAT reasoning pipeline.
+
+## 13.4 Strengthen the scientific narrative
+
+The paper should clearly answer:
+
+1. What fundamental problem is being solved?
+2. Why do existing methods not completely solve it?
+3. What is the precise supported formal setting?
+4. What is genuinely new?
+5. Why are the proposed mechanisms necessary?
+6. What guarantees are established?
+7. What do the experiments verify?
+8. Where do competing approaches perform better?
+9. What is the practical scope of the contribution?
+
+Do not repeatedly restate the same contribution in every section.
+
+Use precise, connected academic sentences.
+
+Avoid artificial promotional language and unsupported superlatives.
+
+Preserve important technical details, mathematical assumptions, experiments, results, and explanatory context.
+
+Do not shorten the manuscript at the cost of scientific completeness. Page limits are not the immediate priority.
+
+---
+
+# 14. Section-specific rewriting requirements
+
+## Abstract
+
+Write a concise, technically precise abstract.
+
+Include:
+
+- Research problem.
+- Distinctive contribution.
+- Supported reasoning setting.
+- Primary mechanism.
+- Most relevant verified results.
+- Correctly bounded formal guarantees.
+
+Do not overstate novelty or claim unrestricted visual correctness.
+
+Use only final verified numbers.
+
+## Introduction
+
+Develop a strong, connected motivation.
+
+Clearly explain why recognizing an object and interpreting it under an unfamiliar ontology are separate tasks.
+
+Explain why incomplete definitions require more than binary classification.
+
+Identify the gap in previous visual, neuro-symbolic, and formal reasoning methods.
+
+End with concrete contributions that are supported by evidence.
+
+Avoid excessive experimental numerical detail.
+
+## Related Work
+
+Give a technically precise comparison with the closest relevant methods.
+
+Organize around:
+
+- Ontology-conditioned multimodal reasoning.
+- Neuro-symbolic visual reasoning.
+- Partial information and uncertainty.
+- Formal verification.
+- Selective evidence acquisition.
+- Incremental ontology reasoning.
+
+State similarities fairly.
+
+Explain the distinctive contribution without dismissing established prior techniques.
+
+## Methodology
+
+Preserve and rigorously check:
+
+- Supported ontology grammar.
+- Assumption A0 and other assumptions.
+- Compiler semantics.
+- Treatment of unresolved external members.
+- Visual evidence calibration.
+- Three-valued decisions.
+- Exact supervaluation.
+- SAT solver design.
+- Answer-preserving acquisition.
+- Certificate construction.
+- Independent verification.
+- Dependency-aware ontology updates.
+- Computational guarantees and limits.
+
+For every claimed theorem or guarantee, provide a correct statement with explicit assumptions.
+
+Add rigorous proof arguments where necessary.
+
+Do not claim stronger guarantees than the implementation provides.
+
+Integrate an approved new method only after implementation and verification.
+
+## Experimental Setup and Results
+
+Retain all important experiments and legitimate comparisons.
+
+Present new confirmatory results prominently.
+
+Use verified numbers from the results registry.
+
+Each subsection should explain:
+
+1. The research question.
+2. Experimental protocol.
+3. Compared methods.
+4. Observed result.
+5. Statistical evidence.
+6. Interpretation.
+7. Limitation.
+
+Avoid repeating tables verbatim in the prose.
+
+Distinguish mathematical guarantees from empirical findings.
+
+## Discussion
+
+Explain the scientific significance of the results, including why semantic verifiability is useful even when predictive accuracy or runtime is not universally superior.
+
+Discuss the interaction between logical determinacy, perception errors, translation ambiguity, and computational cost.
+
+## Ethical Statement
+
+Maintain a realistic discussion of:
+
+- Visual recognition errors.
+- Potential bias in user ontologies.
+- Limitations of logical verification.
+- Consequential deployment.
+- Human oversight.
+
+Do not claim human evaluation if none was performed.
+
+## Limitations
+
+Write one complete, nonduplicated Limitations section.
+
+Explicitly acknowledge:
+
+- Restricted ontology expressivity.
+- Limited visual vocabulary.
+- Perceptual uncertainty.
+- Natural-language translation limitations.
+- Synthetic benchmark limitations.
+- SAT complexity.
+- Nonoptimal acquisition.
+- Matched-cache latency disadvantages.
+- Remaining generalization uncertainty.
+
+Do not retain resolved reporting inconsistencies as permanent limitations after correcting them.
+
+## Conclusion
+
+Clearly summarize the actual contribution and verified achievements.
+
+Do not introduce new results.
+
+Use the consistent name GROUND-ONTO.
+
+Explain the value of auditable formal reasoning without claiming universal superiority.
+
+---
+
+# 15. Phase 11: Reproducibility and release preparation (W9)
+
+Prepare a complete, independently usable research artifact.
+
+Include:
+
+- Environment specifications.
+- Pinned dependencies.
+- Model checkpoint identifiers.
+- Dataset provenance.
+- Dataset split manifests.
+- Ontology definition files.
+- Experimental configurations.
+- Random seeds.
+- Evaluation commands.
+- Baseline commands.
+- Statistical analysis scripts.
+- Certificate verification scripts.
+- Table and figure generation scripts.
+- Reproduction instructions.
+- Experiment logs and result provenance.
+
+Where redistribution of source data is restricted, provide instructions and manifests rather than unauthorized copies.
+
+Verify that reproduced metrics agree with the manuscript.
+
+Ensure the release is appropriately anonymized for the intended review process.
+
+Do not publish the repository or upload datasets to an external service without my explicit authorization.
+
+If an experiment cannot be reproduced, record why.
+
+---
+
+# 16. Phase 12: Final technical and manuscript quality assurance
+
+After all experiments and analyses are finalized, conduct an independent audit of the updated project and manuscript.
+
+## Technical verification
+
+Check that:
+
+- Compiler behavior matches the formal definitions.
+- Exact reasoning passes the semantic stress suite.
+- Certificate verification passes independent tests.
+- Evidence acquisition preserves full-evidence answers.
+- Ontology revision handling is correct.
+- All updated numerical results are reproducible.
+- New methods are compared fairly.
+- All unfavorable findings remain documented.
+- No unsupported claim remains.
+
+## Manuscript verification
+
+Check that:
+
+- The full LaTeX manuscript compiles successfully.
+- No unresolved citation or reference placeholder remains.
+- Every figure and table has an accurate caption.
+- Every figure and table is cited correctly.
+- All equations use consistent notation.
+- All reported numbers match the verified registry.
+- Mathematical claims include necessary assumptions.
+- Terminology is consistent throughout.
+- There are no duplicate sections.
+- There are no contradictory explanations.
+- There are no invented references.
+- There are no unsupported novelty claims.
+- The writing is natural, professional, and technically strong.
+- The manuscript does not accidentally disclose identities required to remain anonymous.
+
+Check the compiled PDF visually for broken layouts, clipped text, overlapping figures, or unreadable tables.
+
+Do not mark the final manuscript complete until the corresponding checks pass.
+
+---
+
+# 17. Final independent ACL-style evaluation
+
+After the final manuscript is compiled, perform a separate adversarial review.
+
+Review it as a skeptical ACL main-conference reviewer who has not participated in the implementation work.
+
+Assess:
+
+1. Novelty.
+2. Technical soundness.
+3. Mathematical rigor.
+4. Experimental validity.
+5. Strength of baselines.
+6. Scientific significance.
+7. Generalization.
+8. Clarity.
+9. Reproducibility.
+10. Overall acceptance recommendation.
+
+Provide scores out of five with concrete justifications.
+
+Explicitly ask whether a reasonable reviewer could still reject the paper for incremental novelty, unsupported generalization, weak experimental controls, or inaccurate reporting.
+
+Do not assign 4/5 merely because it is our target.
+
+If a major weakness remains, report it honestly and propose the smallest scientifically defensible next step.
+
+An internal favorable review is not proof of eventual ACL acceptance.
+
+---
+
+# 18. Required final deliverables
+
+Preserve the original GROUND_V5 manuscript.
+
+Create a separate versioned output directory named:
+
+**GROUND_V5_ACL_Revision**
+
+Inside it, provide:
+
+1. `GROUND_V5_ACL_Revised.tex`  
+   Complete updated LaTeX manuscript.
+
+2. `GROUND_V5_ACL_Revised.pdf`  
+   Successfully compiled final PDF.
+
+3. `GROUND_V5_Weakness_Resolution_Report.md`  
+   Detailed W1–W9 resolution report.
+
+4. `GROUND_V5_Experiment_Verification_Report.md`  
+   Source-to-result verification with corrected numerical inconsistencies.
+
+5. `GROUND_V5_Novelty_Assessment.md`  
+   Literature comparison and defensible novelty claims.
+
+6. `GROUND_V5_Methodology_Verification.md`  
+   Formal assumptions, proofs, tests, and implementation findings.
+
+7. `GROUND_V5_Experimental_Protocol.md`  
+   Complete benchmark, model, GPU, statistical, and reproduction protocols.
+
+8. `GROUND_V5_Reproducibility_Report.md`  
+   Commands, environment, provenance, and remaining reproduction limitations.
+
+9. `GROUND_V5_Final_ACL_Review.md`  
+   Independent critical review of the revised paper.
+
+10. Supporting updated figures, result registries, configuration files, and verified scripts as needed.
+
+Keep all original artifacts intact.
+
+Use Git commits or another auditable change log to distinguish source corrections, implementation changes, experimental additions, and editorial revisions.
+
+---
+
+# 19. Required final reporting format
+
+When all approved work has been completed, provide a concise but complete final report.
+
+Include:
+
+### A. Weakness resolution summary
+
+For every weakness W1–W9, report:
+
+- Original issue.
+- Actual change.
+- Supporting evidence.
+- Files changed.
+- Verification performed.
+- Final status.
+- Remaining limitations.
+
+### B. Experimental comparison
+
+Provide a table comparing:
+
+- Original GROUND-ONTO V3.
+- Any genuinely new method.
+- Strongest relevant baseline.
+- Test data and evaluation setting.
+- Accuracy.
+- Logical validity.
+- Evidence acquisition cost.
+- End-to-end latency.
+- Statistical uncertainty.
+
+### C. Novelty evaluation
+
+Explain precisely what is new and what remains established prior work.
+
+### D. Manuscript changes
+
+Summarize structural, methodological, numerical, and presentation changes.
+
+### E. Final readiness assessment
+
+State whether the manuscript is ready for ACL submission and identify any remaining blockers.
+
+Provide an independently reasoned predicted reviewer assessment without guaranteeing a specific score.
+
+---
+
+# 20. Strict execution order
+
+Follow this sequence:
+
+**Stage 1:** Read the complete project and audit all existing artifacts.
+
+**Stage 2:** Identify numerical contradictions and establish authoritative source records.
+
+**Stage 3:** Verify implementation correctness, formal guarantees, and existing experiments.
+
+**Stage 4:** Conduct the novelty audit and propose technically meaningful extensions, if needed.
+
+**Stage 5:** Obtain approval for major new experiments, establish the resource plan, and freeze the evaluation design.
+
+**Stage 6:** Implement approved improvements in an isolated version and run required tests.
+
+**Stage 7:** Conduct fair evaluation and statistical analysis, preserving all outcomes.
+
+**Stage 8:** Freeze the verified results registry.
+
+**Stage 9:** Rewrite the complete manuscript in LaTeX using only verified claims and results.
+
+**Stage 10:** Compile, visually inspect, and independently audit the final paper.
+
+**Stage 11:** Deliver the versioned manuscript, reproducibility artifacts, and final reports.
+
+Do not skip the verification stages merely to finish the LaTeX manuscript sooner.
+
+## Final instruction
+
+The ultimate objective is to produce a genuinely stronger ACL research paper, with a clear and defensible contribution, mathematically correct methodology, reproducible experiments, competitive empirical evidence, and professional academic writing.
+
+Our ambition is a reviewer assessment of at least 4/5.
+
+Achieve this through improved research quality, not by hiding weaknesses, inflating results, or claiming novelty without evidence.
+
+**Begin with Stage 1 only. First provide the complete project audit, weakness-by-weakness resolution plan, and proposed experiment schedule. Do not immediately rewrite the manuscript or launch expensive GPU experiments.**

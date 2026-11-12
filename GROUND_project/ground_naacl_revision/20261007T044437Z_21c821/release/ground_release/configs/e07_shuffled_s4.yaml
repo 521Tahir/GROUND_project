@@ -1,0 +1,4 @@
+exp: E07T
+method: ground_shuffled_ontology
+seed: 4
+cmd: python -m ground.train.stage2_mllm --geometry $GROUND_CKPT/geometry_s4 --tbox $GROUND_CKPT/geometry_s4/tbox_train_pruned.json --out $GROUND_CKPT/e07_shuffled_s4 --seed 4 --epochs 1 --ontology-mode shuffled --no-lora

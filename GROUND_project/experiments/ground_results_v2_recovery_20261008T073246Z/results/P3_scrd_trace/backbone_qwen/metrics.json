@@ -1,0 +1,43 @@
+{
+ "manifest": {
+  "exp": "P3_scrd_trace",
+  "variant": "backbone_qwen",
+  "code_sha": "e34378c178999bd462d3bf8afab3ad9904d5438c",
+  "code_root": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/code/GROUND_project",
+  "env": {
+   "GROUND_CKPT": "/ceph_data/tahirahmad/GROUND_v2/checkpoints",
+   "GROUND_LOGS": "/ceph_data/tahirahmad/GROUND_v2/logs",
+   "CUDA_VISIBLE_DEVICES": "8",
+   "GROUND_QUEUE": "/ceph_data/tahirahmad/GROUND_v2/queue",
+   "GROUND_GPUS": "9,6,5,7,8",
+   "GROUND_DATA": "/ceph_data/tahirahmad/GROUND_v2/data",
+   "GROUND_ROOT": "/home/tahirahmad/GROUND_project/experiments/ground_results_v2_recovery_20261008T073246Z/code/GROUND_project",
+   "GROUND_RUN_ID": "R2P3bb_b83203f4b5_s0",
+   "GROUND_CEPH": "/ceph_data/tahirahmad/GROUND_v2",
+   "GROUND_RESULTS": "/ceph_data/tahirahmad/GROUND_v2/results"
+  },
+  "finished_utc": "2026-10-08T08:16:51Z",
+  "ckpt": "qwen2_5_vl_7b",
+  "max_new_tokens": 256,
+  "prompt": "Please describe this image in detail."
+ },
+ "metrics": {
+  "chair_s": 0.43333333333333335,
+  "chair_i": 0.18457300275482094,
+  "objects_per_caption": 3.025,
+  "n": 120,
+  "object_precision": 0.8154269972451791,
+  "object_recall": 0.7030878859857482,
+  "object_f1": 0.7551020408163266,
+  "tp": 296,
+  "fp": 67,
+  "fn": 125,
+  "words_per_caption": 153.06666666666666,
+  "penalty_events": 0,
+  "events_per_caption": 0.0,
+  "mode": "backbone",
+  "wall_s": 1428.3316402435303,
+  "split": "pilot_captions_120",
+  "DEV_ONLY": true
+ }
+}

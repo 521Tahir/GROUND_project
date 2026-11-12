@@ -1,0 +1,461 @@
+{
+ "design": {
+  "synset": "design.n.04",
+  "members": [
+   "banner",
+   "crucifix",
+   "flag"
+  ]
+ },
+ "machine": {
+  "synset": "machine.n.01",
+  "members": [
+   "calculator",
+   "laptop computer",
+   "motor",
+   "pepper mill",
+   "power shovel",
+   "printer",
+   "record player",
+   "sewing machine",
+   "stapler (stapling machine)",
+   "typewriter",
+   "vending machine",
+   "windmill"
+  ]
+ },
+ "flavorer": {
+  "synset": "flavorer.n.01",
+  "members": [
+   "cayenne (spice)",
+   "condiment",
+   "garlic",
+   "ginger",
+   "honey",
+   "hot sauce",
+   "peanut butter",
+   "pepper",
+   "pickle",
+   "salsa",
+   "tea bag"
+  ]
+ },
+ "board": {
+  "synset": "board.n.03",
+  "members": [
+   "bulletin board",
+   "chopping board",
+   "ironing board",
+   "palette",
+   "scoreboard",
+   "skateboard",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "domestic animal": {
+  "synset": "domestic_animal.n.01",
+  "members": [
+   "bulldog",
+   "dog",
+   "puppy"
+  ]
+ },
+ "young": {
+  "synset": "young.n.01",
+  "members": [
+   "calf",
+   "cub (animal)",
+   "foal",
+   "kitten",
+   "lamb (animal)",
+   "puppy"
+  ]
+ },
+ "gallinaceous bird": {
+  "synset": "gallinaceous_bird.n.01",
+  "members": [
+   "chicken (animal)",
+   "cock",
+   "pigeon"
+  ]
+ },
+ "crockery": {
+  "synset": "crockery.n.01",
+  "members": [
+   "Dixie cup",
+   "bowl",
+   "cup",
+   "dish",
+   "teacup"
+  ]
+ },
+ "opener": {
+  "synset": "opener.n.03",
+  "members": [
+   "bottle opener",
+   "can opener",
+   "corkscrew"
+  ]
+ },
+ "car": {
+  "synset": "car.n.01",
+  "members": [
+   "ambulance",
+   "cab (taxi)",
+   "jeep",
+   "minivan",
+   "police cruiser"
+  ]
+ },
+ "strip": {
+  "synset": "strip.n.02",
+  "members": [
+   "armband",
+   "cincture",
+   "dog collar",
+   "duct tape",
+   "headband",
+   "headstall (for horses)",
+   "rubber band",
+   "sweatband",
+   "tape (sticky cloth or paper)",
+   "wristband",
+   "wristlet"
+  ]
+ },
+ "craft": {
+  "synset": "craft.n.02",
+  "members": [
+   "airplane",
+   "balloon",
+   "boat",
+   "canoe",
+   "cruise ship",
+   "ferry",
+   "fighter jet",
+   "helicopter",
+   "jet plane",
+   "kayak",
+   "water scooter",
+   "yacht"
+  ]
+ },
+ "citrus": {
+  "synset": "citrus.n.01",
+  "members": [
+   "lemon",
+   "lime",
+   "mandarin orange",
+   "orange (fruit)"
+  ]
+ },
+ "plumbing fixture": {
+  "synset": "plumbing_fixture.n.01",
+  "members": [
+   "kitchen sink",
+   "shower head",
+   "sink",
+   "toilet",
+   "urinal",
+   "water faucet"
+  ]
+ },
+ "bedclothes": {
+  "synset": "bedclothes.n.01",
+  "members": [
+   "bedspread",
+   "blanket",
+   "quilt"
+  ]
+ },
+ "measuring instrument": {
+  "synset": "measuring_instrument.n.01",
+  "members": [
+   "alarm clock",
+   "clock",
+   "measuring stick",
+   "parking meter",
+   "scale (measuring instrument)",
+   "tape measure",
+   "thermometer",
+   "timer",
+   "wall clock",
+   "watch"
+  ]
+ },
+ "emblem": {
+  "synset": "emblem.n.01",
+  "members": [
+   "banner",
+   "crucifix",
+   "flag"
+  ]
+ },
+ "dainty": {
+  "synset": "dainty.n.01",
+  "members": [
+   "candy cane",
+   "gelatin",
+   "jam",
+   "lollipop"
+  ]
+ },
+ "young mammal": {
+  "synset": "young_mammal.n.01",
+  "members": [
+   "calf",
+   "cub (animal)",
+   "foal",
+   "kitten",
+   "lamb (animal)",
+   "puppy"
+  ]
+ },
+ "support": {
+  "synset": "support.n.10",
+  "members": [
+   "coat hanger",
+   "easel",
+   "lamppost",
+   "saddle (on an animal)",
+   "spice rack",
+   "stirrup",
+   "telephone pole",
+   "tripod"
+  ]
+ },
+ "tank": {
+  "synset": "tank.n.02",
+  "members": [
+   "aquarium",
+   "cistern",
+   "water tower"
+  ]
+ },
+ "ruminant": {
+  "synset": "ruminant.n.01",
+  "members": [
+   "black sheep",
+   "cow",
+   "deer",
+   "elk",
+   "gazelle",
+   "giraffe",
+   "goat",
+   "ram (animal)",
+   "sheep"
+  ]
+ },
+ "area": {
+  "synset": "area.n.05",
+  "members": [
+   "aquarium",
+   "birdcage",
+   "cupboard",
+   "drawer",
+   "fireplace",
+   "telephone booth"
+  ]
+ },
+ "headdress": {
+  "synset": "headdress.n.01",
+  "members": [
+   "baseball cap",
+   "beanie",
+   "beret",
+   "bowler hat",
+   "cap (headwear)",
+   "cowboy hat",
+   "crown",
+   "dress hat",
+   "hat",
+   "helmet",
+   "sunhat",
+   "tiara",
+   "turban"
+  ]
+ },
+ "cutlery": {
+  "synset": "cutlery.n.02",
+  "members": [
+   "fork",
+   "soupspoon",
+   "spoon",
+   "wooden spoon"
+  ]
+ },
+ "herb": {
+  "synset": "herb.n.01",
+  "members": [
+   "bamboo",
+   "broccoli",
+   "celery",
+   "green bean",
+   "lettuce"
+  ]
+ },
+ "way": {
+  "synset": "way.n.06",
+  "members": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "ladder",
+   "pipe",
+   "slide",
+   "straw (for drinking)"
+  ]
+ },
+ "root vegetable": {
+  "synset": "root_vegetable.n.01",
+  "members": [
+   "mashed potato",
+   "potato",
+   "sweet potato"
+  ]
+ },
+ "cooking utensil": {
+  "synset": "cooking_utensil.n.01",
+  "members": [
+   "coffeepot",
+   "frying pan",
+   "kettle",
+   "pan (for cooking)",
+   "pot",
+   "teakettle",
+   "teapot",
+   "wok"
+  ]
+ },
+ "rescue equipment": {
+  "synset": "rescue_equipment.n.01",
+  "members": [
+   "life buoy",
+   "life jacket",
+   "parachute",
+   "parasail (sports)"
+  ]
+ },
+ "electronic equipment": {
+  "synset": "electronic_equipment.n.01",
+  "members": [
+   "CD player",
+   "amplifier",
+   "camcorder",
+   "cellular telephone",
+   "computer keyboard",
+   "iPod",
+   "radio receiver",
+   "stereo (sound system)",
+   "telephone",
+   "television camera",
+   "television set"
+  ]
+ },
+ "reptile": {
+  "synset": "reptile.n.01",
+  "members": [
+   "alligator",
+   "lizard",
+   "turtle"
+  ]
+ },
+ "waterfowl": {
+  "synset": "waterfowl.n.01",
+  "members": [
+   "duck",
+   "duckling",
+   "goose"
+  ]
+ },
+ "paper": {
+  "synset": "paper.n.01",
+  "members": [
+   "gift wrap",
+   "notepad",
+   "tissue paper",
+   "toilet tissue"
+  ]
+ },
+ "passage": {
+  "synset": "passage.n.03",
+  "members": [
+   "fire hose",
+   "fireplug",
+   "garden hose",
+   "hose",
+   "pipe",
+   "slide",
+   "straw (for drinking)"
+  ]
+ },
+ "sports equipment": {
+  "synset": "sports_equipment.n.01",
+  "members": [
+   "baseball",
+   "baseball base",
+   "baseball bat",
+   "baseball glove",
+   "basketball",
+   "golf club",
+   "golfcart",
+   "home plate (baseball)",
+   "mat (gym equipment)",
+   "mound (baseball)"
+  ]
+ },
+ "protective covering": {
+  "synset": "protective_covering.n.01",
+  "members": [
+   "awning",
+   "binder",
+   "birdhouse",
+   "blinder (for horses)",
+   "coaster",
+   "curtain",
+   "lampshade",
+   "mask",
+   "parasol",
+   "shield",
+   "shower curtain",
+   "umbrella"
+  ]
+ },
+ "cord": {
+  "synset": "cord.n.01",
+  "members": [
+   "dental floss",
+   "lanyard",
+   "thread"
+  ]
+ },
+ "liquid": {
+  "synset": "liquid.n.01",
+  "members": [
+   "alcohol",
+   "cappuccino",
+   "fruit juice",
+   "milk",
+   "orange juice",
+   "pop (soda)"
+  ]
+ },
+ "even-toed ungulate": {
+  "synset": "even-toed_ungulate.n.01",
+  "members": [
+   "black sheep",
+   "camel",
+   "cow",
+   "deer",
+   "elk",
+   "gazelle",
+   "giraffe",
+   "goat",
+   "hog",
+   "ram (animal)",
+   "sheep"
+  ]
+ }
+}

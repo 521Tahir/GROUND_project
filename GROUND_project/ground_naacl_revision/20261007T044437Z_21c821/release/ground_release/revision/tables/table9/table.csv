@@ -1,0 +1,4 @@
+row,POPE-A F1↑,GQA↑,CHAIR_s↓,POPE-A F1↑_n,GQA↑_n,CHAIR_s↓_n
+"learned router (deployed checkpoints, seeds 0-2, v4.2.5 runtime)",86.88±2.80,59.83±1.52,32.73±2.53,3,3,3
+oracle concepts (gold concepts fed to the router),86.88±2.80,59.77±1.59,32.73±2.53,3,3,3
+random concepts,87.08±2.69,59.70±1.68,32.53±1.29,3,3,3

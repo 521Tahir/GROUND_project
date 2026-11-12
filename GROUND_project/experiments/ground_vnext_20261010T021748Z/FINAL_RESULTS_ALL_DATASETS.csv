@@ -1,0 +1,1448 @@
+table,row,column,value,bold_best
+ablation,"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",POPE acc↑,90.0±0.7 (5),True
+ablation,"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",POPE-A F1↑,88.3±2.2 (5),True
+ablation,"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",AMBER-d F1↑,87.1±0.6 (5),False
+ablation,"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",CHAIR_s↓,32.8±1.7 (5),False
+ablation,"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",GQA↑,60.1±1.1 (5),False
+ablation,"GROUND deployed v4.2.7 (A=gx23s, B=gx23c8) [5 Stage-II seeds]",MMMU↑,53.0±0.3 (5),False
+ablation,"w/o claim fusion, v4.2.7 (inference-only; captions identical)",POPE acc↑,87.5±1.2 (3),False
+ablation,"w/o claim fusion, v4.2.7 (inference-only; captions identical)",POPE-A F1↑,85.7±3.5 (3),False
+ablation,"w/o claim fusion, v4.2.7 (inference-only; captions identical)",AMBER-d F1↑,87.2±0.5 (3),False
+ablation,"w/o claim fusion, v4.2.7 (inference-only; captions identical)",CHAIR_s↓,32.8±1.7 (5),False
+ablation,"w/o claim fusion, v4.2.7 (inference-only; captions identical)",GQA↑,59.8±1.5 (3),False
+ablation,"w/o claim fusion, v4.2.7 (inference-only; captions identical)",MMMU↑,52.9±0.4 (3),False
+ablation,"evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",POPE acc↑,89.8±0.9 (5),False
+ablation,"evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",POPE-A F1↑,88.2±2.2 (5),False
+ablation,"evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",AMBER-d F1↑,87.2±0.7 (5),False
+ablation,"evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",CHAIR_s↓,n/a,False
+ablation,"evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",GQA↑,n/a,False
+ablation,"evidence-only fusion, no T-Box closure/conflict, v4.2.7 (E2; DEV-refit fusion) [5]",MMMU↑,n/a,False
+ablation,"generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",POPE acc↑,89.9±0.6 (3),False
+ablation,"generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",POPE-A F1↑,88.0±3.4 (3),False
+ablation,"generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",AMBER-d F1↑,87.2±1.2 (3),False
+ablation,"generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",CHAIR_s↓,n/a,False
+ablation,"generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",GQA↑,n/a,False
+ablation,"generic write-back correction, v4.2.7 claim path (E2; DEV-refit fusion) [3]",MMMU↑,n/a,False
+ablation,GROUND-X v2.3 legacy runtime (v4.2.5) [5],POPE acc↑,89.1±0.6 (5),False
+ablation,GROUND-X v2.3 legacy runtime (v4.2.5) [5],POPE-A F1↑,87.7±2.3 (5),False
+ablation,GROUND-X v2.3 legacy runtime (v4.2.5) [5],AMBER-d F1↑,87.4±0.7 (5),False
+ablation,GROUND-X v2.3 legacy runtime (v4.2.5) [5],CHAIR_s↓,32.4±2.6 (5),False
+ablation,GROUND-X v2.3 legacy runtime (v4.2.5) [5],GQA↑,60.1±1.1 (5),False
+ablation,GROUND-X v2.3 legacy runtime (v4.2.5) [5],MMMU↑,53.0±0.3 (5),False
+ablation,"POES steering on (eta×1), v4.2.5 inference-only [3]",POPE acc↑,89.3±0.7 (3),False
+ablation,"POES steering on (eta×1), v4.2.5 inference-only [3]",POPE-A F1↑,88.0±2.3 (3),False
+ablation,"POES steering on (eta×1), v4.2.5 inference-only [3]",AMBER-d F1↑,87.7±0.4 (3),True
+ablation,"POES steering on (eta×1), v4.2.5 inference-only [3]",CHAIR_s↓,34.3±2.0 (3),False
+ablation,"POES steering on (eta×1), v4.2.5 inference-only [3]",GQA↑,60.0±1.2 (3),False
+ablation,"POES steering on (eta×1), v4.2.5 inference-only [3]",MMMU↑,51.6±0.7 (3),False
+ablation,"AGCA off (lambda=0), v4.2.5 inference-only [3]",POPE acc↑,89.1±0.7 (3),False
+ablation,"AGCA off (lambda=0), v4.2.5 inference-only [3]",POPE-A F1↑,87.0±2.7 (3),False
+ablation,"AGCA off (lambda=0), v4.2.5 inference-only [3]",AMBER-d F1↑,87.3±0.7 (3),False
+ablation,"AGCA off (lambda=0), v4.2.5 inference-only [3]",CHAIR_s↓,31.3±0.6 (3),False
+ablation,"AGCA off (lambda=0), v4.2.5 inference-only [3]",GQA↑,59.7±1.6 (3),False
+ablation,"AGCA off (lambda=0), v4.2.5 inference-only [3]",MMMU↑,52.8±0.1 (3),False
+ablation,"w/o S-CRD, v4.2.5 inference-only [3]",POPE acc↑,n/a,False
+ablation,"w/o S-CRD, v4.2.5 inference-only [3]",POPE-A F1↑,n/a,False
+ablation,"w/o S-CRD, v4.2.5 inference-only [3]",AMBER-d F1↑,n/a,False
+ablation,"w/o S-CRD, v4.2.5 inference-only [3]",CHAIR_s↓,33.9±0.4 (3),False
+ablation,"w/o S-CRD, v4.2.5 inference-only [3]",GQA↑,n/a,False
+ablation,"w/o S-CRD, v4.2.5 inference-only [3]",MMMU↑,n/a,False
+ablation,"shuffled ontology (consistent), RETRAINED [5]",POPE acc↑,87.5±1.1 (5),False
+ablation,"shuffled ontology (consistent), RETRAINED [5]",POPE-A F1↑,86.1±3.3 (5),False
+ablation,"shuffled ontology (consistent), RETRAINED [5]",AMBER-d F1↑,87.2±0.8 (5),False
+ablation,"shuffled ontology (consistent), RETRAINED [5]",CHAIR_s↓,33.3±2.3 (5),False
+ablation,"shuffled ontology (consistent), RETRAINED [5]",GQA↑,60.2±1.2 (5),False
+ablation,"shuffled ontology (consistent), RETRAINED [5]",MMMU↑,52.7±0.2 (5),False
+ablation,"random geometry (logic kept), RETRAINED [5]",POPE acc↑,89.1±0.6 (5),False
+ablation,"random geometry (logic kept), RETRAINED [5]",POPE-A F1↑,87.7±2.3 (5),False
+ablation,"random geometry (logic kept), RETRAINED [5]",AMBER-d F1↑,87.7±0.5 (5),True
+ablation,"random geometry (logic kept), RETRAINED [5]",CHAIR_s↓,32.4±2.6 (5),False
+ablation,"random geometry (logic kept), RETRAINED [5]",GQA↑,60.1±1.1 (5),False
+ablation,"random geometry (logic kept), RETRAINED [5]",MMMU↑,53.0±0.3 (5),False
+ablation,"no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",POPE acc↑,89.2±0.6 (5),False
+ablation,"no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",POPE-A F1↑,88.0±2.1 (5),False
+ablation,"no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",AMBER-d F1↑,87.4±0.6 (3),False
+ablation,"no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",CHAIR_s↓,33.3±0.8 (3),False
+ablation,"no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",GQA↑,60.1±1.1 (5),False
+ablation,"no T-Box reasoning: lens + fusion only, v4.2.5 [5/3]",MMMU↑,53.0±0.3 (5),False
+ablation,"LoRA-only, same data/budget, RETRAINED [3]",POPE acc↑,87.9±0.8 (3),False
+ablation,"LoRA-only, same data/budget, RETRAINED [3]",POPE-A F1↑,84.4±2.6 (3),False
+ablation,"LoRA-only, same data/budget, RETRAINED [3]",AMBER-d F1↑,85.8±0.9 (3),False
+ablation,"LoRA-only, same data/budget, RETRAINED [3]",CHAIR_s↓,34.7±1.1 (3),False
+ablation,"LoRA-only, same data/budget, RETRAINED [3]",GQA↑,63.8±1.1 (3),True
+ablation,"LoRA-only, same data/budget, RETRAINED [3]",MMMU↑,53.9±0.4 (3),True
+ablation,"generic write-back correction, RETRAINED, v4.2.5 claim path [3]",POPE acc↑,89.4±1.2 (3),False
+ablation,"generic write-back correction, RETRAINED, v4.2.5 claim path [3]",POPE-A F1↑,87.6±3.5 (3),False
+ablation,"generic write-back correction, RETRAINED, v4.2.5 claim path [3]",AMBER-d F1↑,87.2±0.9 (3),False
+ablation,"generic write-back correction, RETRAINED, v4.2.5 claim path [3]",CHAIR_s↓,33.8±3.7 (3),False
+ablation,"generic write-back correction, RETRAINED, v4.2.5 claim path [3]",GQA↑,60.8±1.2 (3),False
+ablation,"generic write-back correction, RETRAINED, v4.2.5 claim path [3]",MMMU↑,52.5±0.3 (3),False
+ablation,"oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",POPE acc↑,89.0±0.9 (3),False
+ablation,"oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",POPE-A F1↑,87.7±2.6 (3),False
+ablation,"oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",AMBER-d F1↑,n/a,False
+ablation,"oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",CHAIR_s↓,31.1±2.1 (3),True
+ablation,"oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",GQA↑,n/a,False
+ablation,"oracle ABox (gold COCO boxes), v4.2.5 inference-only [3]",MMMU↑,n/a,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),Opp.,2982.2,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),$V_\bot$,42.0,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.41±0.17,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),"$R_\bot$ (\%, ratio of means)",1.41,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),"$C_\bot\,|\,$elig (\%)",92.6,False
+activated_constraints,Qwen2.5-VL-7B (frozen backbone) ($n$=5),$A_\bot$ / $A_\sqsubseteq$,4.8 / 0.4,False
+activated_constraints,VCD ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,VCD ($n$=5),Opp.,3297.2,False
+activated_constraints,VCD ($n$=5),$V_\bot$,41.4,False
+activated_constraints,VCD ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.25±0.14,False
+activated_constraints,VCD ($n$=5),"$R_\bot$ (\%, ratio of means)",1.26,False
+activated_constraints,VCD ($n$=5),"$C_\bot\,|\,$elig (\%)",92.2,False
+activated_constraints,VCD ($n$=5),$A_\bot$ / $A_\sqsubseteq$,6.6 / 0.6,False
+activated_constraints,OPERA ($n$=5),"Elig.\,(\%)",97.7,False
+activated_constraints,OPERA ($n$=5),Opp.,1662.8,False
+activated_constraints,OPERA ($n$=5),$V_\bot$,24.4,False
+activated_constraints,OPERA ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.48±0.39,False
+activated_constraints,OPERA ($n$=5),"$R_\bot$ (\%, ratio of means)",1.47,False
+activated_constraints,OPERA ($n$=5),"$C_\bot\,|\,$elig (\%)",95.8,False
+activated_constraints,OPERA ($n$=5),$A_\bot$ / $A_\sqsubseteq$,4.8 / 0.2,False
+activated_constraints,SPIN ($n$=5),"Elig.\,(\%)",99.4,False
+activated_constraints,SPIN ($n$=5),Opp.,2167.6,False
+activated_constraints,SPIN ($n$=5),$V_\bot$,30.0,False
+activated_constraints,SPIN ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.38±0.19,False
+activated_constraints,SPIN ($n$=5),"$R_\bot$ (\%, ratio of means)",1.38,False
+activated_constraints,SPIN ($n$=5),"$C_\bot\,|\,$elig (\%)",94.4,False
+activated_constraints,SPIN ($n$=5),$A_\bot$ / $A_\sqsubseteq$,3.8 / 0.0,False
+activated_constraints,MR-MKG ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,MR-MKG ($n$=5),Opp.,2654.8,False
+activated_constraints,MR-MKG ($n$=5),$V_\bot$,37.0,False
+activated_constraints,MR-MKG ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.40±0.18,False
+activated_constraints,MR-MKG ($n$=5),"$R_\bot$ (\%, ratio of means)",1.39,False
+activated_constraints,MR-MKG ($n$=5),"$C_\bot\,|\,$elig (\%)",93.4,False
+activated_constraints,MR-MKG ($n$=5),$A_\bot$ / $A_\sqsubseteq$,5.4 / 0.2,False
+activated_constraints,KG/Ontology-RAG ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,KG/Ontology-RAG ($n$=5),Opp.,2488.0,False
+activated_constraints,KG/Ontology-RAG ($n$=5),$V_\bot$,30.6,False
+activated_constraints,KG/Ontology-RAG ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.23±0.17,False
+activated_constraints,KG/Ontology-RAG ($n$=5),"$R_\bot$ (\%, ratio of means)",1.23,False
+activated_constraints,KG/Ontology-RAG ($n$=5),"$C_\bot\,|\,$elig (\%)",94.4,False
+activated_constraints,KG/Ontology-RAG ($n$=5),$A_\bot$ / $A_\sqsubseteq$,4.6 / 0.0,False
+activated_constraints,Post-hoc DL verifier ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,Post-hoc DL verifier ($n$=5),Opp.,2123.4,False
+activated_constraints,Post-hoc DL verifier ($n$=5),$V_\bot$,24.8,False
+activated_constraints,Post-hoc DL verifier ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.17±0.26,False
+activated_constraints,Post-hoc DL verifier ($n$=5),"$R_\bot$ (\%, ratio of means)",1.17,False
+activated_constraints,Post-hoc DL verifier ($n$=5),"$C_\bot\,|\,$elig (\%)",95.7,False
+activated_constraints,Post-hoc DL verifier ($n$=5),$A_\bot$ / $A_\sqsubseteq$,4.0 / 0.2,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),Opp.,2945.0,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),$V_\bot$,38.2,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.29±0.22,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),"$R_\bot$ (\%, ratio of means)",1.30,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),"$C_\bot\,|\,$elig (\%)",93.1,False
+activated_constraints,ASD/AOD (DEV direction) ($n$=5),$A_\bot$ / $A_\sqsubseteq$,5.0 / 0.8,False
+activated_constraints,VTI (port) ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,VTI (port) ($n$=5),Opp.,3671.8,False
+activated_constraints,VTI (port) ($n$=5),$V_\bot$,50.0,False
+activated_constraints,VTI (port) ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.36±0.10,False
+activated_constraints,VTI (port) ($n$=5),"$R_\bot$ (\%, ratio of means)",1.36,False
+activated_constraints,VTI (port) ($n$=5),"$C_\bot\,|\,$elig (\%)",90.9,False
+activated_constraints,VTI (port) ($n$=5),$A_\bot$ / $A_\sqsubseteq$,5.6 / 0.2,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)","Elig.\,(\%)",100.0,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)",Opp.,1858.2,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)",$V_\bot$,27.0,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)","$R_\bot$ (\%, mean of per-run)",1.45±0.32,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)","$R_\bot$ (\%, ratio of means)",1.45,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)","$C_\bot\,|\,$elig (\%)",95.1,False
+activated_constraints,"GROUND-X v2.3 legacy conflict (v4.2.5, ground_gx23) ($n$=5)",$A_\bot$ / $A_\sqsubseteq$,6.4 / 0.2,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),"Elig.\,(\%)",99.9,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),Opp.,1712.2,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),$V_\bot$,19.6,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.14±0.24,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),"$R_\bot$ (\%, ratio of means)",1.14,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),"$C_\bot\,|\,$elig (\%)",96.5,False
+activated_constraints,GROUND-X v2.3 deployed v4.2.7 config B (ground_gx23c8) ($n$=5),$A_\bot$ / $A_\sqsubseteq$,5.0 / 0.2,False
+activated_constraints,shuffled ontology (control) ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,shuffled ontology (control) ($n$=5),Opp.,2782.4,False
+activated_constraints,shuffled ontology (control) ($n$=5),$V_\bot$,38.0,False
+activated_constraints,shuffled ontology (control) ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.37±0.15,False
+activated_constraints,shuffled ontology (control) ($n$=5),"$R_\bot$ (\%, ratio of means)",1.37,False
+activated_constraints,shuffled ontology (control) ($n$=5),"$C_\bot\,|\,$elig (\%)",93.2,False
+activated_constraints,shuffled ontology (control) ($n$=5),$A_\bot$ / $A_\sqsubseteq$,5.2 / 0.2,False
+activated_constraints,random geometry (control) ($n$=5),"Elig.\,(\%)",100.0,False
+activated_constraints,random geometry (control) ($n$=5),Opp.,1858.2,False
+activated_constraints,random geometry (control) ($n$=5),$V_\bot$,27.0,False
+activated_constraints,random geometry (control) ($n$=5),"$R_\bot$ (\%, mean of per-run)",1.45±0.32,False
+activated_constraints,random geometry (control) ($n$=5),"$R_\bot$ (\%, ratio of means)",1.45,False
+activated_constraints,random geometry (control) ($n$=5),"$C_\bot\,|\,$elig (\%)",95.1,False
+activated_constraints,random geometry (control) ($n$=5),$A_\bot$ / $A_\sqsubseteq$,6.4 / 0.2,False
+activated_constraints,w/o S-CRD ($n$=3),"Elig.\,(\%)",100.0,False
+activated_constraints,w/o S-CRD ($n$=3),Opp.,2854.0,False
+activated_constraints,w/o S-CRD ($n$=3),$V_\bot$,42.3,False
+activated_constraints,w/o S-CRD ($n$=3),"$R_\bot$ (\%, mean of per-run)",1.48±0.09,False
+activated_constraints,w/o S-CRD ($n$=3),"$R_\bot$ (\%, ratio of means)",1.48,False
+activated_constraints,w/o S-CRD ($n$=3),"$C_\bot\,|\,$elig (\%)",92.3,False
+activated_constraints,w/o S-CRD ($n$=3),$A_\bot$ / $A_\sqsubseteq$,6.3 / 0.3,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),"Elig.\,(\%)",100.0,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),Opp.,2649.0,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),$V_\bot$,33.0,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),"$R_\bot$ (\%, mean of per-run)",1.25±0.13,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),"$R_\bot$ (\%, ratio of means)",1.25,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),"$C_\bot\,|\,$elig (\%)",93.9,False
+activated_constraints,no T-Box reasoning (E29) ($n$=3),$A_\bot$ / $A_\sqsubseteq$,5.7 / 0.7,False
+activated_constraints,LoRA-only (E35) ($n$=3),"Elig.\,(\%)",100.0,False
+activated_constraints,LoRA-only (E35) ($n$=3),Opp.,2984.7,False
+activated_constraints,LoRA-only (E35) ($n$=3),$V_\bot$,36.3,False
+activated_constraints,LoRA-only (E35) ($n$=3),"$R_\bot$ (\%, mean of per-run)",1.21±0.25,False
+activated_constraints,LoRA-only (E35) ($n$=3),"$R_\bot$ (\%, ratio of means)",1.22,False
+activated_constraints,LoRA-only (E35) ($n$=3),"$C_\bot\,|\,$elig (\%)",93.1,False
+activated_constraints,LoRA-only (E35) ($n$=3),$A_\bot$ / $A_\sqsubseteq$,5.3 / 0.0,False
+activated_constraints,write-back (E35) ($n$=3),"Elig.\,(\%)",99.9,False
+activated_constraints,write-back (E35) ($n$=3),Opp.,2237.3,False
+activated_constraints,write-back (E35) ($n$=3),$V_\bot$,29.3,False
+activated_constraints,write-back (E35) ($n$=3),"$R_\bot$ (\%, mean of per-run)",1.31±0.33,False
+activated_constraints,write-back (E35) ($n$=3),"$R_\bot$ (\%, ratio of means)",1.31,False
+activated_constraints,write-back (E35) ($n$=3),"$C_\bot\,|\,$elig (\%)",94.6,False
+activated_constraints,write-back (E35) ($n$=3),$A_\bot$ / $A_\sqsubseteq$,4.3 / 0.3,False
+compiler_detector,"GROUND-ONTO, plain Qwen2.5-VL (verify)",o1,95.1 / 93.2,True
+compiler_detector,"GROUND-ONTO, plain Qwen2.5-VL (verify)",o2,92.4 / 75.6,False
+compiler_detector,"GROUND-ONTO, plain Qwen2.5-VL (verify)",WordNet,93.9 / 88.6,False
+compiler_detector,LLM-compiled 7B + leaf evidence (B2),o1,87.2 / 63.6,False
+compiler_detector,LLM-compiled 7B + leaf evidence (B2),o2,84.8 / 28.6,False
+compiler_detector,LLM-compiled 7B + leaf evidence (B2),WordNet,88.3 / 72.9,False
+compiler_detector,LLM-compiled 32B + leaf evidence (B2-32B),o1,86.4 / 92.4,False
+compiler_detector,LLM-compiled 32B + leaf evidence (B2-32B),o2,92.0 / 80.2,True
+compiler_detector,LLM-compiled 32B + leaf evidence (B2-32B),WordNet,92.7 / 88.8,False
+compiler_detector,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",o1,94.6 / 93.9,True
+compiler_detector,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",o2,92.4 / 80.2,True
+compiler_detector,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",WordNet,93.7 / 89.3,True
+compiler_detector,Detector: category name (Det-B0),o1,59.2 / 25.8,False
+compiler_detector,Detector: category name (Det-B0),o2,57.9 / 19.4,False
+compiler_detector,Detector: category name (Det-B0),WordNet,65.9 / 26.6,False
+compiler_detector,Detector: LLM-compiled 7B (Det-LLM),o1,82.0 / 52.3,False
+compiler_detector,Detector: LLM-compiled 7B (Det-LLM),o2,80.0 / 32.3,False
+compiler_detector,Detector: LLM-compiled 7B (Det-LLM),WordNet,86.8 / 72.0,False
+compiler_detector,Detector: LLM-compiled 32B (Det-LLM-32B),o1,80.3 / 78.8,False
+compiler_detector,Detector: LLM-compiled 32B (Det-LLM-32B),o2,85.3 / 78.8,False
+compiler_detector,Detector: LLM-compiled 32B (Det-LLM-32B),WordNet,90.9 / 86.8,False
+compiler_detector,Detector: reasoner-compiled (Det-ONTO),o1,86.2 / 78.8,False
+compiler_detector,Detector: reasoner-compiled (Det-ONTO),o2,85.6 / 78.8,False
+compiler_detector,Detector: reasoner-compiled (Det-ONTO),WordNet,91.9 / 84.1,False
+compiler_detector,GROUND-ONTO (fused),o1,95.0 / 93.2,False
+compiler_detector,GROUND-ONTO (fused),o2,92.6 / 79.6,True
+compiler_detector,GROUND-ONTO (fused),WordNet,94.2 / 89.2,True
+domain,Qwen2.5-VL-7B backbone,VQA-RAD acc↑,56.3 (1),True
+domain,Qwen2.5-VL-7B backbone,SLAKE acc↑,53.0 (1),False
+domain,VCD,VQA-RAD acc↑,54.1 (1),False
+domain,VCD,SLAKE acc↑,53.4 (1),False
+domain,OPERA,VQA-RAD acc↑,55.2 (1),False
+domain,OPERA,SLAKE acc↑,54.4 (1),False
+domain,SPIN,VQA-RAD acc↑,55.2 (1),False
+domain,SPIN,SLAKE acc↑,51.9 (1),False
+domain,MR-MKG,VQA-RAD acc↑,56.0±0.6 (5),False
+domain,MR-MKG,SLAKE acc↑,49.3±1.3 (5),False
+domain,KG/Ontology-RAG,VQA-RAD acc↑,49.9 (1),False
+domain,KG/Ontology-RAG,SLAKE acc↑,50.8 (1),False
+domain,Post-hoc DL verifier,VQA-RAD acc↑,56.3 (1),True
+domain,Post-hoc DL verifier,SLAKE acc↑,53.0 (1),False
+domain,ASD/AOD,VQA-RAD acc↑,55.7 (1),False
+domain,ASD/AOD,SLAKE acc↑,52.0 (1),False
+domain,VTI,VQA-RAD acc↑,51.0 (1),False
+domain,VTI,SLAKE acc↑,48.0 (1),False
+domain,"GROUND (medical T-Box, locked ground_med_x)",VQA-RAD acc↑,56.1±0.0 (5),False
+domain,"GROUND (medical T-Box, locked ground_med_x)",SLAKE acc↑,54.5±0.0 (5),True
+domain,"GROUND (general T-Box, zero-shot)",VQA-RAD acc↑,56.3±0.5 (5),False
+domain,"GROUND (general T-Box, zero-shot)",SLAKE acc↑,52.6±0.2 (5),False
+efficiency,Qwen2.5-VL-7B backbone,ms/token↓,25.3±0.2 (6),True
+efficiency,Qwen2.5-VL-7B backbone,tokens/s↑,38.0±0.2 (6),True
+efficiency,Qwen2.5-VL-7B backbone,prefill ms↓,200.6±4.6 (6),False
+efficiency,Qwen2.5-VL-7B backbone,peak alloc GB↓,15.6±0.0 (6),True
+efficiency,Qwen2.5-VL-7B backbone,peak reserved GB↓,15.6±0.0 (3),False
+efficiency,Qwen2.5-VL-7B backbone,added params (M),--,False
+efficiency,VCD,ms/token↓,50.3±0.3 (6),False
+efficiency,VCD,tokens/s↑,19.0±0.1 (6),False
+efficiency,VCD,prefill ms↓,469.7±5.4 (6),False
+efficiency,VCD,peak alloc GB↓,15.8±0.0 (6),False
+efficiency,VCD,peak reserved GB↓,15.9±0.0 (3),False
+efficiency,VCD,added params (M),--,False
+efficiency,OPERA,ms/token↓,66.4±0.4 (6),False
+efficiency,OPERA,tokens/s↑,13.3±0.1 (6),False
+efficiency,OPERA,prefill ms↓,858.5±7.6 (6),False
+efficiency,OPERA,peak alloc GB↓,16.4±0.0 (6),False
+efficiency,OPERA,peak reserved GB↓,16.5±0.0 (3),False
+efficiency,OPERA,added params (M),--,False
+efficiency,SPIN,ms/token↓,29.2±0.4 (6),False
+efficiency,SPIN,tokens/s↑,32.8±0.4 (6),False
+efficiency,SPIN,prefill ms↓,203.0±2.2 (6),False
+efficiency,SPIN,peak alloc GB↓,15.6±0.0 (6),False
+efficiency,SPIN,peak reserved GB↓,15.6±0.0 (3),True
+efficiency,SPIN,added params (M),--,False
+efficiency,MR-MKG,ms/token↓,36.4±10.0 (6),False
+efficiency,MR-MKG,tokens/s↑,27.4±6.4 (6),False
+efficiency,MR-MKG,prefill ms↓,344.1±106.5 (6),False
+efficiency,MR-MKG,peak alloc GB↓,16.3±0.0 (6),False
+efficiency,MR-MKG,peak reserved GB↓,16.9±0.0 (3),False
+efficiency,MR-MKG,added params (M),--,False
+efficiency,KG/Ontology-RAG,ms/token↓,43.6±15.9 (3),False
+efficiency,KG/Ontology-RAG,tokens/s↑,24.6±11.3 (3),False
+efficiency,KG/Ontology-RAG,prefill ms↓,345.3±120.8 (3),False
+efficiency,KG/Ontology-RAG,peak alloc GB↓,15.6±0.0 (3),False
+efficiency,KG/Ontology-RAG,peak reserved GB↓,15.6±0.0 (3),False
+efficiency,KG/Ontology-RAG,added params (M),--,False
+efficiency,Post-hoc DL verifier,ms/token↓,36.5±0.1 (6),False
+efficiency,Post-hoc DL verifier,tokens/s↑,26.3±0.1 (6),False
+efficiency,Post-hoc DL verifier,prefill ms↓,198.1±5.9 (6),True
+efficiency,Post-hoc DL verifier,peak alloc GB↓,15.6±0.0 (6),True
+efficiency,Post-hoc DL verifier,peak reserved GB↓,15.6±0.0 (3),False
+efficiency,Post-hoc DL verifier,added params (M),--,False
+efficiency,ASD/AOD,ms/token↓,25.6±0.1 (6),False
+efficiency,ASD/AOD,tokens/s↑,36.2±0.1 (6),False
+efficiency,ASD/AOD,prefill ms↓,375.6±3.8 (6),False
+efficiency,ASD/AOD,peak alloc GB↓,15.7±0.0 (6),False
+efficiency,ASD/AOD,peak reserved GB↓,15.7±0.0 (3),False
+efficiency,ASD/AOD,added params (M),--,False
+efficiency,VTI,ms/token↓,29.0±6.5 (6),False
+efficiency,VTI,tokens/s↑,34.1±5.6 (6),False
+efficiency,VTI,prefill ms↓,234.1±53.6 (6),False
+efficiency,VTI,peak alloc GB↓,15.6±0.0 (6),False
+efficiency,VTI,peak reserved GB↓,15.6±0.0 (3),False
+efficiency,VTI,added params (M),--,False
+efficiency,GROUND v4.2.7 config A (binary path),ms/token↓,31.4±3.2 (6),False
+efficiency,GROUND v4.2.7 config A (binary path),tokens/s↑,29.7±3.6 (6),False
+efficiency,GROUND v4.2.7 config A (binary path),prefill ms↓,500.9±253.7 (6),False
+efficiency,GROUND v4.2.7 config A (binary path),peak alloc GB↓,17.0±0.0 (6),False
+efficiency,GROUND v4.2.7 config A (binary path),peak reserved GB↓,17.1±0.0 (3),False
+efficiency,GROUND v4.2.7 config A (binary path),added params (M),30.6±0.0 (6),False
+efficiency,"GROUND v4.2.7 config B (captions, S-CRD)",ms/token↓,40.3±11.4 (6),False
+efficiency,"GROUND v4.2.7 config B (captions, S-CRD)",tokens/s↑,24.8±4.8 (6),False
+efficiency,"GROUND v4.2.7 config B (captions, S-CRD)",prefill ms↓,388.6±102.3 (6),False
+efficiency,"GROUND v4.2.7 config B (captions, S-CRD)",peak alloc GB↓,17.0±0.0 (6),False
+efficiency,"GROUND v4.2.7 config B (captions, S-CRD)",peak reserved GB↓,17.1±0.0 (3),False
+efficiency,"GROUND v4.2.7 config B (captions, S-CRD)",added params (M),30.6±0.0 (6),False
+factorial,language model,single in-context question,81.9 (26.5) / 83.0 (32.3),False
+factorial,language model,per-leaf decomposition,87.2 (63.6) / 84.8 (28.7),False
+factorial,DL reasoner,single in-context question,87.3 (34.8) / 85.5 (19.4),False
+factorial,DL reasoner,per-leaf decomposition,95.0 (93.2) / 92.6 (79.6),True
+fidelity,Subsumption $C \sqsubseteq D$,Checked $N_j$,"30,146",False
+fidelity,Subsumption $C \sqsubseteq D$,Passed $P_j$,"28,787",False
+fidelity,Subsumption $C \sqsubseteq D$,Fidelity $F_j$,0.955,False
+fidelity,Disjointness $C \sqcap D \sqsubseteq \bot$,Checked $N_j$,"3,302",False
+fidelity,Disjointness $C \sqcap D \sqsubseteq \bot$,Passed $P_j$,"3,302",False
+fidelity,Disjointness $C \sqcap D \sqsubseteq \bot$,Fidelity $F_j$,1.000,False
+fidelity,Role translation $C \sqsubseteq \exists r.D$ (surrogate),Checked $N_j$,"9,608",False
+fidelity,Role translation $C \sqsubseteq \exists r.D$ (surrogate),Passed $P_j$,"8,986",False
+fidelity,Role translation $C \sqsubseteq \exists r.D$ (surrogate),Fidelity $F_j$,0.935,False
+fidelity,Overall $\sum_j P_j / \sum_j N_j$,Checked $N_j$,"43,056",False
+fidelity,Overall $\sum_j P_j / \sum_j N_j$,Passed $P_j$,"41,075",False
+fidelity,Overall $\sum_j P_j / \sum_j N_j$,Fidelity $F_j$,0.954,False
+geometry,"full product geometry, seed 0 (v4.2.5 runtime)",POPE-A F1↑,85.6 (1),False
+geometry,"full product geometry, seed 0 (v4.2.5 runtime)",GQA↑,58.2 (1),False
+geometry,"full product geometry, seed 0 (v4.2.5 runtime)",MuSLR↑,59.0 (1),False
+geometry,"full product geometry, seed 0 (v4.2.5 runtime)",OCR-held↑,100.0 (1),True
+geometry,"full product geometry, 5-seed (v4.2.5 runtime)",POPE-A F1↑,87.7±2.3 (5),True
+geometry,"full product geometry, 5-seed (v4.2.5 runtime)",GQA↑,60.1±1.1 (5),True
+geometry,"full product geometry, 5-seed (v4.2.5 runtime)",MuSLR↑,58.8±0.3 (5),False
+geometry,"full product geometry, 5-seed (v4.2.5 runtime)",OCR-held↑,99.1±0.8 (5),False
+geometry,"single space (no cones), seed 0",POPE-A F1↑,85.6 (1),False
+geometry,"single space (no cones), seed 0",GQA↑,58.0 (1),False
+geometry,"single space (no cones), seed 0",MuSLR↑,59.2 (1),True
+geometry,"single space (no cones), seed 0",OCR-held↑,99.4 (1),False
+geometry,"fixed curvature, seed 0",POPE-A F1↑,85.9 (1),False
+geometry,"fixed curvature, seed 0",GQA↑,57.8 (1),False
+geometry,"fixed curvature, seed 0",MuSLR↑,59.2 (1),True
+geometry,"fixed curvature, seed 0",OCR-held↑,99.6 (1),False
+main_hallucination,Qwen2.5-VL-7B (backbone),POPE-R F1↑,87.0±1.4 (5),False
+main_hallucination,Qwen2.5-VL-7B (backbone),POPE-P F1↑,85.8±1.5 (5),False
+main_hallucination,Qwen2.5-VL-7B (backbone),POPE-A F1↑,86.3±2.8 (5),False
+main_hallucination,Qwen2.5-VL-7B (backbone),CHAIR$_s$↓,33.4±2.1 (5),False
+main_hallucination,Qwen2.5-VL-7B (backbone),CHAIR$_i$↓,16.8±0.7 (5),False
+main_hallucination,Qwen2.5-VL-7B (backbone),AMBER-d F1↑,87.4±0.5 (5),False
+main_hallucination,Qwen2.5-VL-7B (backbone),MMHal↑,3.8±0.0 (5),False
+main_hallucination,VCD,POPE-R F1↑,87.9±2.3 (5),False
+main_hallucination,VCD,POPE-P F1↑,86.7±3.0 (5),False
+main_hallucination,VCD,POPE-A F1↑,87.6±2.7 (5),False
+main_hallucination,VCD,CHAIR$_s$↓,37.6±2.1 (5),False
+main_hallucination,VCD,CHAIR$_i$↓,18.5±0.7 (5),False
+main_hallucination,VCD,AMBER-d F1↑,87.3±0.4 (5),False
+main_hallucination,VCD,MMHal↑,3.8±0.1 (5),False
+main_hallucination,OPERA,POPE-R F1↑,87.7±1.4 (5),False
+main_hallucination,OPERA,POPE-P F1↑,86.0±1.7 (5),False
+main_hallucination,OPERA,POPE-A F1↑,86.9±2.4 (5),False
+main_hallucination,OPERA,CHAIR$_s$↓,17.6±1.6 (5),True
+main_hallucination,OPERA,CHAIR$_i$↓,12.3±1.0 (5),True
+main_hallucination,OPERA,AMBER-d F1↑,85.2±0.8 (5),False
+main_hallucination,OPERA,MMHal↑,3.2±0.0 (5),False
+main_hallucination,SPIN,POPE-R F1↑,86.9±1.5 (5),False
+main_hallucination,SPIN,POPE-P F1↑,85.7±1.5 (5),False
+main_hallucination,SPIN,POPE-A F1↑,86.4±2.7 (5),False
+main_hallucination,SPIN,CHAIR$_s$↓,23.6±1.7 (5),False
+main_hallucination,SPIN,CHAIR$_i$↓,14.7±0.3 (5),False
+main_hallucination,SPIN,AMBER-d F1↑,86.7±0.6 (5),False
+main_hallucination,SPIN,MMHal↑,3.2±0.0 (5),False
+main_hallucination,MR-MKG,POPE-R F1↑,88.8±0.8 (5),False
+main_hallucination,MR-MKG,POPE-P F1↑,87.1±1.3 (5),False
+main_hallucination,MR-MKG,POPE-A F1↑,86.8±2.5 (5),False
+main_hallucination,MR-MKG,CHAIR$_s$↓,33.0±2.0 (5),False
+main_hallucination,MR-MKG,CHAIR$_i$↓,16.5±1.0 (5),False
+main_hallucination,MR-MKG,AMBER-d F1↑,88.2±0.3 (5),False
+main_hallucination,MR-MKG,MMHal↑,2.8±0.5 (5),False
+main_hallucination,KG/Ontology-RAG,POPE-R F1↑,90.0±2.0 (5),False
+main_hallucination,KG/Ontology-RAG,POPE-P F1↑,85.4±1.3 (5),False
+main_hallucination,KG/Ontology-RAG,POPE-A F1↑,85.6±1.3 (5),False
+main_hallucination,KG/Ontology-RAG,CHAIR$_s$↓,29.3±2.3 (5),False
+main_hallucination,KG/Ontology-RAG,CHAIR$_i$↓,14.9±1.1 (5),False
+main_hallucination,KG/Ontology-RAG,AMBER-d F1↑,84.2±0.5 (5),False
+main_hallucination,KG/Ontology-RAG,MMHal↑,3.9±0.0 (5),False
+main_hallucination,Post-hoc DL verifier,POPE-R F1↑,87.0±1.4 (5),False
+main_hallucination,Post-hoc DL verifier,POPE-P F1↑,85.8±1.5 (5),False
+main_hallucination,Post-hoc DL verifier,POPE-A F1↑,86.3±2.8 (5),False
+main_hallucination,Post-hoc DL verifier,CHAIR$_s$↓,28.3±2.4 (5),False
+main_hallucination,Post-hoc DL verifier,CHAIR$_i$↓,15.2±0.9 (5),False
+main_hallucination,Post-hoc DL verifier,AMBER-d F1↑,87.4±0.5 (5),False
+main_hallucination,Post-hoc DL verifier,MMHal↑,3.8±0.1 (5),False
+main_hallucination,ASD/AOD,POPE-R F1↑,85.2±2.0 (5),False
+main_hallucination,ASD/AOD,POPE-P F1↑,83.9±1.9 (5),False
+main_hallucination,ASD/AOD,POPE-A F1↑,85.3±3.3 (5),False
+main_hallucination,ASD/AOD,CHAIR$_s$↓,33.8±1.7 (5),False
+main_hallucination,ASD/AOD,CHAIR$_i$↓,16.9±1.0 (5),False
+main_hallucination,ASD/AOD,AMBER-d F1↑,87.2±0.6 (5),False
+main_hallucination,ASD/AOD,MMHal↑,4.1±0.0 (5),True
+main_hallucination,VTI,POPE-R F1↑,87.3±1.6 (5),False
+main_hallucination,VTI,POPE-P F1↑,86.4±1.4 (5),False
+main_hallucination,VTI,POPE-A F1↑,86.5±2.4 (5),False
+main_hallucination,VTI,CHAIR$_s$↓,35.0±2.5 (5),False
+main_hallucination,VTI,CHAIR$_i$↓,17.8±0.8 (5),False
+main_hallucination,VTI,AMBER-d F1↑,88.5±0.6 (5),True
+main_hallucination,VTI,MMHal↑,3.9±0.0 (5),False
+main_hallucination,GROUND released v4.2.7,POPE-R F1↑,91.1±1.5 (5),True
+main_hallucination,GROUND released v4.2.7,POPE-P F1↑,89.5±1.3 (5),True
+main_hallucination,GROUND released v4.2.7,POPE-A F1↑,88.3±2.2 (5),True
+main_hallucination,GROUND released v4.2.7,CHAIR$_s$↓,32.8±1.7 (5),False
+main_hallucination,GROUND released v4.2.7,CHAIR$_i$↓,17.8±0.9 (5),False
+main_hallucination,GROUND released v4.2.7,AMBER-d F1↑,87.1±0.6 (5),False
+main_hallucination,GROUND released v4.2.7,MMHal↑,3.9±0.1 (5),False
+main_hallucination,LLaVA-1.5-7B,POPE-R F1↑,86.1±2.6 (5),False
+main_hallucination,LLaVA-1.5-7B,POPE-P F1↑,85.0±1.1 (5),False
+main_hallucination,LLaVA-1.5-7B,POPE-A F1↑,81.9±4.2 (5),False
+main_hallucination,LLaVA-1.5-7B,CHAIR$_s$↓,49.1±1.3 (5),False
+main_hallucination,LLaVA-1.5-7B,CHAIR$_i$↓,25.3±0.6 (5),False
+main_hallucination,LLaVA-1.5-7B,AMBER-d F1↑,76.3±1.0 (5),False
+main_hallucination,LLaVA-1.5-7B,MMHal↑,2.5±0.0 (5),False
+main_hallucination,LLaVA-NeXT-7B,POPE-R F1↑,88.2±1.9 (5),False
+main_hallucination,LLaVA-NeXT-7B,POPE-P F1↑,86.9±1.0 (5),False
+main_hallucination,LLaVA-NeXT-7B,POPE-A F1↑,86.9±1.9 (5),False
+main_hallucination,LLaVA-NeXT-7B,CHAIR$_s$↓,30.8±1.0 (5),False
+main_hallucination,LLaVA-NeXT-7B,CHAIR$_i$↓,16.0±0.9 (5),False
+main_hallucination,LLaVA-NeXT-7B,AMBER-d F1↑,73.8±0.7 (5),False
+main_hallucination,LLaVA-NeXT-7B,MMHal↑,3.4±0.0 (5),False
+main_hallucination,InternVL2.5-8B,POPE-R F1↑,93.6±1.3 (5),False
+main_hallucination,InternVL2.5-8B,POPE-P F1↑,90.1±0.7 (5),False
+main_hallucination,InternVL2.5-8B,POPE-A F1↑,87.2±2.0 (5),False
+main_hallucination,InternVL2.5-8B,CHAIR$_s$↓,31.1±2.9 (5),False
+main_hallucination,InternVL2.5-8B,CHAIR$_i$↓,15.4±0.5 (5),False
+main_hallucination,InternVL2.5-8B,AMBER-d F1↑,82.8±0.8 (5),False
+main_hallucination,InternVL2.5-8B,MMHal↑,3.5±0.0 (5),False
+main_hallucination,mPLUG-Owl3-7B,POPE-R F1↑,86.9±1.9 (5),False
+main_hallucination,mPLUG-Owl3-7B,POPE-P F1↑,86.6±1.2 (5),False
+main_hallucination,mPLUG-Owl3-7B,POPE-A F1↑,86.8±3.2 (5),False
+main_hallucination,mPLUG-Owl3-7B,CHAIR$_s$↓,24.1±1.3 (5),False
+main_hallucination,mPLUG-Owl3-7B,CHAIR$_i$↓,12.9±0.6 (5),False
+main_hallucination,mPLUG-Owl3-7B,AMBER-d F1↑,90.0±0.4 (5),False
+main_hallucination,mPLUG-Owl3-7B,MMHal↑,1.6±0.0 (5),False
+main_reasoning,Qwen2.5-VL-7B (backbone),A-OKVQA↑,88.5±0.3 (5),True
+main_reasoning,Qwen2.5-VL-7B (backbone),OK-VQA↑,71.7±2.7 (5),False
+main_reasoning,Qwen2.5-VL-7B (backbone),GQA↑,60.2±1.4 (5),False
+main_reasoning,Qwen2.5-VL-7B (backbone),ScienceQA-IMG↑,88.2±1.4 (5),False
+main_reasoning,Qwen2.5-VL-7B (backbone),MMMU↑,52.7±0.0 (5),False
+main_reasoning,Qwen2.5-VL-7B (backbone),MuSLR↑,58.9±0.4 (5),False
+main_reasoning,VCD,A-OKVQA↑,86.6±0.4 (5),False
+main_reasoning,VCD,OK-VQA↑,64.7±2.6 (5),False
+main_reasoning,VCD,GQA↑,58.4±0.8 (5),False
+main_reasoning,VCD,ScienceQA-IMG↑,86.6±1.2 (5),False
+main_reasoning,VCD,MMMU↑,49.8±1.7 (5),False
+main_reasoning,VCD,MuSLR↑,53.9±3.0 (5),False
+main_reasoning,OPERA,A-OKVQA↑,83.6±0.5 (5),False
+main_reasoning,OPERA,OK-VQA↑,61.5±2.3 (5),False
+main_reasoning,OPERA,GQA↑,59.7±1.5 (5),False
+main_reasoning,OPERA,ScienceQA-IMG↑,84.3±1.7 (5),False
+main_reasoning,OPERA,MMMU↑,49.9±0.0 (5),False
+main_reasoning,OPERA,MuSLR↑,55.5±0.5 (5),False
+main_reasoning,SPIN,A-OKVQA↑,88.5±0.3 (5),True
+main_reasoning,SPIN,OK-VQA↑,61.8±3.1 (5),False
+main_reasoning,SPIN,GQA↑,58.8±1.0 (5),False
+main_reasoning,SPIN,ScienceQA-IMG↑,88.1±1.4 (5),False
+main_reasoning,SPIN,MMMU↑,52.7±0.0 (5),False
+main_reasoning,SPIN,MuSLR↑,59.0±0.4 (5),False
+main_reasoning,MR-MKG,A-OKVQA↑,88.3±0.4 (5),False
+main_reasoning,MR-MKG,OK-VQA↑,75.3±2.0 (5),True
+main_reasoning,MR-MKG,GQA↑,63.5±0.6 (5),True
+main_reasoning,MR-MKG,ScienceQA-IMG↑,93.7±0.7 (5),True
+main_reasoning,MR-MKG,MMMU↑,54.2±0.2 (5),False
+main_reasoning,MR-MKG,MuSLR↑,65.9±3.0 (5),False
+main_reasoning,KG/Ontology-RAG,A-OKVQA↑,82.8±0.4 (5),False
+main_reasoning,KG/Ontology-RAG,OK-VQA↑,48.5±1.7 (5),False
+main_reasoning,KG/Ontology-RAG,GQA↑,50.8±1.1 (5),False
+main_reasoning,KG/Ontology-RAG,ScienceQA-IMG↑,85.9±1.6 (5),False
+main_reasoning,KG/Ontology-RAG,MMMU↑,46.3±0.0 (5),False
+main_reasoning,KG/Ontology-RAG,MuSLR↑,62.7±0.3 (5),False
+main_reasoning,Post-hoc DL verifier,A-OKVQA↑,88.5±0.3 (5),True
+main_reasoning,Post-hoc DL verifier,OK-VQA↑,71.7±2.7 (5),False
+main_reasoning,Post-hoc DL verifier,GQA↑,60.2±1.4 (5),False
+main_reasoning,Post-hoc DL verifier,ScienceQA-IMG↑,88.2±1.4 (5),False
+main_reasoning,Post-hoc DL verifier,MMMU↑,52.7±0.0 (5),False
+main_reasoning,Post-hoc DL verifier,MuSLR↑,58.9±0.4 (5),False
+main_reasoning,ASD/AOD,A-OKVQA↑,88.1±1.8 (5),False
+main_reasoning,ASD/AOD,OK-VQA↑,71.3±2.5 (5),False
+main_reasoning,ASD/AOD,GQA↑,59.9±1.1 (5),False
+main_reasoning,ASD/AOD,ScienceQA-IMG↑,86.9±1.7 (5),False
+main_reasoning,ASD/AOD,MMMU↑,53.1±0.0 (5),False
+main_reasoning,ASD/AOD,MuSLR↑,58.1±1.0 (5),False
+main_reasoning,VTI,A-OKVQA↑,87.4±0.4 (5),False
+main_reasoning,VTI,OK-VQA↑,64.8±2.7 (5),False
+main_reasoning,VTI,GQA↑,58.3±1.2 (5),False
+main_reasoning,VTI,ScienceQA-IMG↑,87.5±0.8 (5),False
+main_reasoning,VTI,MMMU↑,52.4±0.0 (5),False
+main_reasoning,VTI,MuSLR↑,58.2±0.3 (5),False
+main_reasoning,GROUND released v4.2.7,A-OKVQA↑,88.4±0.3 (5),False
+main_reasoning,GROUND released v4.2.7,OK-VQA↑,71.6±2.9 (5),False
+main_reasoning,GROUND released v4.2.7,GQA↑,60.1±1.1 (5),False
+main_reasoning,GROUND released v4.2.7,ScienceQA-IMG↑,88.2±1.4 (5),False
+main_reasoning,GROUND released v4.2.7,MMMU↑,53.0±0.3 (5),False
+main_reasoning,GROUND released v4.2.7,MuSLR↑,58.8±0.3 (5),False
+main_reasoning,"GROUND-TL (task-LoRA, RTCONFIRM)",A-OKVQA↑,87.5±0.5 (5),False
+main_reasoning,"GROUND-TL (task-LoRA, RTCONFIRM)",OK-VQA↑,75.1±1.3 (5),False
+main_reasoning,"GROUND-TL (task-LoRA, RTCONFIRM)",GQA↑,63.5±0.8 (5),True
+main_reasoning,"GROUND-TL (task-LoRA, RTCONFIRM)",ScienceQA-IMG↑,93.6±0.9 (5),False
+main_reasoning,"GROUND-TL (task-LoRA, RTCONFIRM)",MMMU↑,54.3±0.7 (5),True
+main_reasoning,"GROUND-TL (task-LoRA, RTCONFIRM)",MuSLR↑,67.0±2.3 (5),True
+main_reasoning,LLaVA-1.5-7B,A-OKVQA↑,79.8±0.5 (5),False
+main_reasoning,LLaVA-1.5-7B,OK-VQA↑,64.1±0.8 (5),False
+main_reasoning,LLaVA-1.5-7B,GQA↑,59.0±0.9 (5),False
+main_reasoning,LLaVA-1.5-7B,ScienceQA-IMG↑,65.1±1.5 (5),False
+main_reasoning,LLaVA-1.5-7B,MMMU↑,36.1±0.0 (5),False
+main_reasoning,LLaVA-1.5-7B,MuSLR↑,59.4±0.3 (5),False
+main_reasoning,LLaVA-NeXT-7B,A-OKVQA↑,82.8±0.3 (5),False
+main_reasoning,LLaVA-NeXT-7B,OK-VQA↑,68.0±0.6 (5),False
+main_reasoning,LLaVA-NeXT-7B,GQA↑,63.3±0.9 (5),False
+main_reasoning,LLaVA-NeXT-7B,ScienceQA-IMG↑,72.0±1.0 (5),False
+main_reasoning,LLaVA-NeXT-7B,MMMU↑,37.9±0.0 (5),False
+main_reasoning,LLaVA-NeXT-7B,MuSLR↑,58.1±0.4 (5),False
+main_reasoning,InternVL2.5-8B,A-OKVQA↑,87.2±0.4 (5),False
+main_reasoning,InternVL2.5-8B,OK-VQA↑,77.1±0.7 (5),False
+main_reasoning,InternVL2.5-8B,GQA↑,62.0±0.5 (5),False
+main_reasoning,InternVL2.5-8B,ScienceQA-IMG↑,98.2±0.3 (5),False
+main_reasoning,InternVL2.5-8B,MMMU↑,56.4±0.0 (5),False
+main_reasoning,InternVL2.5-8B,MuSLR↑,58.8±0.2 (5),False
+main_reasoning,mPLUG-Owl3-7B,A-OKVQA↑,88.7±0.3 (5),False
+main_reasoning,mPLUG-Owl3-7B,OK-VQA↑,78.5±1.7 (5),False
+main_reasoning,mPLUG-Owl3-7B,GQA↑,63.6±0.7 (5),False
+main_reasoning,mPLUG-Owl3-7B,ScienceQA-IMG↑,95.5±0.4 (5),False
+main_reasoning,mPLUG-Owl3-7B,MMMU↑,50.1±0.0 (5),False
+main_reasoning,mPLUG-Owl3-7B,MuSLR↑,62.4±0.4 (5),False
+muslr_depth,2,Qwen2.5-VL-7B,64.2,False
+muslr_depth,2,VCD,59.6,False
+muslr_depth,2,OPERA,57.5,False
+muslr_depth,2,SPIN,64.1,False
+muslr_depth,2,MR-MKG,65.3,False
+muslr_depth,2,Post-hoc DL verifier,64.2,False
+muslr_depth,2,ASD/AOD,62.7,False
+muslr_depth,2,VTI,62.9,False
+muslr_depth,2,GROUND v4.2.7,63.4,False
+muslr_depth,2,GROUND-TL,66.8,True
+muslr_depth,3,Qwen2.5-VL-7B,58.3,False
+muslr_depth,3,VCD,54.9,False
+muslr_depth,3,OPERA,55.3,False
+muslr_depth,3,SPIN,59.3,False
+muslr_depth,3,MR-MKG,70.6,False
+muslr_depth,3,Post-hoc DL verifier,58.3,False
+muslr_depth,3,ASD/AOD,58.5,False
+muslr_depth,3,VTI,59.8,False
+muslr_depth,3,GROUND v4.2.7,58.6,False
+muslr_depth,3,GROUND-TL,70.8,True
+muslr_depth,4,Qwen2.5-VL-7B,54.5,False
+muslr_depth,4,VCD,48.1,False
+muslr_depth,4,OPERA,54.5,False
+muslr_depth,4,SPIN,54.0,False
+muslr_depth,4,MR-MKG,61.4,False
+muslr_depth,4,Post-hoc DL verifier,54.5,False
+muslr_depth,4,ASD/AOD,54.5,False
+muslr_depth,4,VTI,54.0,False
+muslr_depth,4,GROUND v4.2.7,54.4,False
+muslr_depth,4,GROUND-TL,62.8,True
+muslr_depth,5,Qwen2.5-VL-7B,63.3,False
+muslr_depth,5,VCD,55.1,False
+muslr_depth,5,OPERA,58.2,False
+muslr_depth,5,SPIN,63.3,False
+muslr_depth,5,MR-MKG,63.9,False
+muslr_depth,5,Post-hoc DL verifier,63.3,False
+muslr_depth,5,ASD/AOD,58.9,False
+muslr_depth,5,VTI,60.0,False
+muslr_depth,5,GROUND v4.2.7,63.1,False
+muslr_depth,5,GROUND-TL,69.8,True
+muslr_depth,6,Qwen2.5-VL-7B,59.6,False
+muslr_depth,6,VCD,55.9,False
+muslr_depth,6,OPERA,57.8,False
+muslr_depth,6,SPIN,58.8,False
+muslr_depth,6,MR-MKG,64.5,False
+muslr_depth,6,Post-hoc DL verifier,59.6,False
+muslr_depth,6,ASD/AOD,59.1,False
+muslr_depth,6,VTI,54.8,False
+muslr_depth,6,GROUND v4.2.7,59.3,False
+muslr_depth,6,GROUND-TL,67.0,True
+muslr_depth,7,Qwen2.5-VL-7B,59.8,False
+muslr_depth,7,VCD,55.5,False
+muslr_depth,7,OPERA,59.2,False
+muslr_depth,7,SPIN,59.8,False
+muslr_depth,7,MR-MKG,67.4,False
+muslr_depth,7,Post-hoc DL verifier,59.8,False
+muslr_depth,7,ASD/AOD,59.6,False
+muslr_depth,7,VTI,61.1,False
+muslr_depth,7,GROUND v4.2.7,59.8,False
+muslr_depth,7,GROUND-TL,68.0,True
+muslr_depth,8,Qwen2.5-VL-7B,49.0,False
+muslr_depth,8,VCD,43.4,False
+muslr_depth,8,OPERA,49.0,False
+muslr_depth,8,SPIN,50.1,False
+muslr_depth,8,MR-MKG,64.4,True
+muslr_depth,8,Post-hoc DL verifier,49.0,False
+muslr_depth,8,ASD/AOD,48.5,False
+muslr_depth,8,VTI,51.3,False
+muslr_depth,8,GROUND v4.2.7,49.0,False
+muslr_depth,8,GROUND-TL,57.0,False
+muslr_depth,9,Qwen2.5-VL-7B,57.5,False
+muslr_depth,9,VCD,53.8,False
+muslr_depth,9,OPERA,46.7,False
+muslr_depth,9,SPIN,58.5,False
+muslr_depth,9,MR-MKG,71.4,False
+muslr_depth,9,Post-hoc DL verifier,57.5,False
+muslr_depth,9,ASD/AOD,59.3,False
+muslr_depth,9,VTI,58.5,False
+muslr_depth,9,GROUND v4.2.7,58.8,False
+muslr_depth,9,GROUND-TL,72.2,True
+muslr_depth,All,Qwen2.5-VL-7B,58.9,False
+muslr_depth,All,VCD,53.9,False
+muslr_depth,All,OPERA,55.5,False
+muslr_depth,All,SPIN,59.0,False
+muslr_depth,All,MR-MKG,65.9,False
+muslr_depth,All,Post-hoc DL verifier,58.9,False
+muslr_depth,All,ASD/AOD,58.1,False
+muslr_depth,All,VTI,58.2,False
+muslr_depth,All,GROUND v4.2.7,58.8,False
+muslr_depth,All,GROUND-TL,67.0,True
+noise_robustness,o1,$\sigma$,0,False
+noise_robustness,o1,B0,60.4,False
+noise_robustness,o1,B1-compiled,87.3,False
+noise_robustness,o1,B2,87.2,False
+noise_robustness,o1,GROUND-ONTO,95.0,True
+noise_robustness,o1,$\sigma$,0.5,False
+noise_robustness,o1,B0,60.0,False
+noise_robustness,o1,B1-compiled,85.9,False
+noise_robustness,o1,B2,87.3,False
+noise_robustness,o1,GROUND-ONTO,94.9,True
+noise_robustness,o1,$\sigma$,1,False
+noise_robustness,o1,B0,59.9,False
+noise_robustness,o1,B1-compiled,83.5,False
+noise_robustness,o1,B2,86.7,False
+noise_robustness,o1,GROUND-ONTO,94.2,True
+noise_robustness,o1,$\sigma$,2,False
+noise_robustness,o1,B0,59.6,False
+noise_robustness,o1,B1-compiled,78.7,False
+noise_robustness,o1,B2,85.0,False
+noise_robustness,o1,GROUND-ONTO,91.8,True
+noise_robustness,o1,$\sigma$,4,False
+noise_robustness,o1,B0,58.2,False
+noise_robustness,o1,B1-compiled,70.4,False
+noise_robustness,o1,B2,76.9,False
+noise_robustness,o1,GROUND-ONTO,79.3,True
+noise_robustness,o2,$\sigma$,0,False
+noise_robustness,o2,B0,61.8,False
+noise_robustness,o2,B1-compiled,85.5,False
+noise_robustness,o2,B2,84.8,False
+noise_robustness,o2,GROUND-ONTO,92.6,True
+noise_robustness,o2,$\sigma$,0.5,False
+noise_robustness,o2,B0,61.7,False
+noise_robustness,o2,B1-compiled,84.8,False
+noise_robustness,o2,B2,84.7,False
+noise_robustness,o2,GROUND-ONTO,92.3,True
+noise_robustness,o2,$\sigma$,1,False
+noise_robustness,o2,B0,61.5,False
+noise_robustness,o2,B1-compiled,83.0,False
+noise_robustness,o2,B2,84.2,False
+noise_robustness,o2,GROUND-ONTO,91.6,True
+noise_robustness,o2,$\sigma$,2,False
+noise_robustness,o2,B0,61.0,False
+noise_robustness,o2,B1-compiled,78.7,False
+noise_robustness,o2,B2,82.4,False
+noise_robustness,o2,GROUND-ONTO,89.1,True
+noise_robustness,o2,$\sigma$,4,False
+noise_robustness,o2,B0,58.8,False
+noise_robustness,o2,B1-compiled,71.2,False
+noise_robustness,o2,B2,72.7,False
+noise_robustness,o2,GROUND-ONTO,77.2,True
+ontocontrol,No definitions (B0),Acc,60.4,False
+ontocontrol,No definitions (B0),F1,44.6,False
+ontocontrol,No definitions (B0),Depth 1,58.2,False
+ontocontrol,No definitions (B0),Depth 2,52.4,False
+ontocontrol,No definitions (B0),Depth 3,43.7,False
+ontocontrol,No definitions (B0),Redefined,80.9,False
+ontocontrol,No definitions (B0),Prior conflict,23.5,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",Acc,81.9,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",F1,79.2,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",Depth 1,82.9,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",Depth 2,77.9,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",Depth 3,90.7,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",Redefined,79.3,False
+ontocontrol,"KG/Ontology-RAG, oracle rules (B1)",Prior conflict,26.5,False
+ontocontrol,Member list in context (B1-c),Acc,87.3,False
+ontocontrol,Member list in context (B1-c),F1,86.2,False
+ontocontrol,Member list in context (B1-c),Depth 1,89.1,False
+ontocontrol,Member list in context (B1-c),Depth 2,88.5,False
+ontocontrol,Member list in context (B1-c),Depth 3,94.5,False
+ontocontrol,Member list in context (B1-c),Redefined,79.4,False
+ontocontrol,Member list in context (B1-c),Prior conflict,34.8,False
+ontocontrol,LLM-compiled + leaf evidence (B2),Acc,87.2±0.0,False
+ontocontrol,LLM-compiled + leaf evidence (B2),F1,85.8±0.0,False
+ontocontrol,LLM-compiled + leaf evidence (B2),Depth 1,95.0±0.1,False
+ontocontrol,LLM-compiled + leaf evidence (B2),Depth 2,82.6±0.0,False
+ontocontrol,LLM-compiled + leaf evidence (B2),Depth 3,74.5±0.0,False
+ontocontrol,LLM-compiled + leaf evidence (B2),Redefined,87.8±0.0,False
+ontocontrol,LLM-compiled + leaf evidence (B2),Prior conflict,63.6±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",Acc,87.3±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",F1,86.4±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",Depth 1,90.0±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",Depth 2,85.4±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",Depth 3,85.9±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",Redefined,86.2±0.0,False
+ontocontrol,"GROUND-ONTO, lens only",Prior conflict,84.1±0.0,False
+ontocontrol,"GROUND-ONTO, verify only",Acc,95.0±0.1,True
+ontocontrol,"GROUND-ONTO, verify only",F1,94.4±0.1,True
+ontocontrol,"GROUND-ONTO, verify only",Depth 1,95.3±0.2,True
+ontocontrol,"GROUND-ONTO, verify only",Depth 2,95.3±0.1,True
+ontocontrol,"GROUND-ONTO, verify only",Depth 3,96.1±0.1,False
+ontocontrol,"GROUND-ONTO, verify only",Redefined,93.7±0.1,True
+ontocontrol,"GROUND-ONTO, verify only",Prior conflict,93.2±0.0,True
+ontocontrol,GROUND-ONTO (fused),Acc,95.0±0.0,True
+ontocontrol,GROUND-ONTO (fused),F1,94.4±0.0,True
+ontocontrol,GROUND-ONTO (fused),Depth 1,95.2±0.1,False
+ontocontrol,GROUND-ONTO (fused),Depth 2,95.3±0.0,True
+ontocontrol,GROUND-ONTO (fused),Depth 3,96.3±0.2,True
+ontocontrol,GROUND-ONTO (fused),Redefined,93.5±0.1,False
+ontocontrol,GROUND-ONTO (fused),Prior conflict,93.2±0.0,True
+ontocontrol,"GROUND-ONTO, shuffled ontology",Acc,53.6±0.2,False
+ontocontrol,"GROUND-ONTO, shuffled ontology",F1,52.8±0.1,False
+ontocontrol,"GROUND-ONTO, shuffled ontology",Depth 1,57.9±0.3,False
+ontocontrol,"GROUND-ONTO, shuffled ontology",Depth 2,53.6±0.2,False
+ontocontrol,"GROUND-ONTO, shuffled ontology",Depth 3,53.4±0.2,False
+ontocontrol,"GROUND-ONTO, shuffled ontology",Redefined,47.8±0.3,False
+ontocontrol,"GROUND-ONTO, shuffled ontology",Prior conflict,47.0±0.0,False
+ontocontrol_generality,llava-1-5-7b,Method,B0 no definitions,False
+ontocontrol_generality,llava-1-5-7b,o1 Acc,59.7,False
+ontocontrol_generality,llava-1-5-7b,o1 Conflict,25.0,False
+ontocontrol_generality,llava-1-5-7b,o2 Acc,61.0,False
+ontocontrol_generality,llava-1-5-7b,o2 Conflict,12.0,False
+ontocontrol_generality,llava-1-5-7b,Method,B1 compiled member list in context,False
+ontocontrol_generality,llava-1-5-7b,o1 Acc,72.9,False
+ontocontrol_generality,llava-1-5-7b,o1 Conflict,60.6,False
+ontocontrol_generality,llava-1-5-7b,o2 Acc,74.8,False
+ontocontrol_generality,llava-1-5-7b,o2 Conflict,33.6,False
+ontocontrol_generality,llava-1-5-7b,Method,B2 LLM-compiled members + leaf evidence,False
+ontocontrol_generality,llava-1-5-7b,o1 Acc,85.1,False
+ontocontrol_generality,llava-1-5-7b,o1 Conflict,56.1,False
+ontocontrol_generality,llava-1-5-7b,o2 Acc,83.1,False
+ontocontrol_generality,llava-1-5-7b,o2 Conflict,28.1,False
+ontocontrol_generality,llava-1-5-7b,Method,GROUND-ONTO compile-then-verify,False
+ontocontrol_generality,llava-1-5-7b,o1 Acc,92.1,True
+ontocontrol_generality,llava-1-5-7b,o1 Conflict,85.6,False
+ontocontrol_generality,llava-1-5-7b,o2 Acc,89.9,True
+ontocontrol_generality,llava-1-5-7b,o2 Conflict,73.7,False
+ontocontrol_generality,llava-1-5-7b,Method,GROUND-ONTO SHUFFLED ontology,False
+ontocontrol_generality,llava-1-5-7b,o1 Acc,55.6,False
+ontocontrol_generality,llava-1-5-7b,o1 Conflict,48.5,False
+ontocontrol_generality,llava-1-5-7b,o2 Acc,58.7,False
+ontocontrol_generality,llava-1-5-7b,o2 Conflict,60.8,False
+ontocontrol_generality,internvl2-5-8b,Method,B0 no definitions,False
+ontocontrol_generality,internvl2-5-8b,o1 Acc,60.5,False
+ontocontrol_generality,internvl2-5-8b,o1 Conflict,22.0,False
+ontocontrol_generality,internvl2-5-8b,o2 Acc,61.8,False
+ontocontrol_generality,internvl2-5-8b,o2 Conflict,13.4,False
+ontocontrol_generality,internvl2-5-8b,Method,B1 compiled member list in context,False
+ontocontrol_generality,internvl2-5-8b,o1 Acc,87.2,False
+ontocontrol_generality,internvl2-5-8b,o1 Conflict,40.2,False
+ontocontrol_generality,internvl2-5-8b,o2 Acc,85.0,False
+ontocontrol_generality,internvl2-5-8b,o2 Conflict,23.5,False
+ontocontrol_generality,internvl2-5-8b,Method,B2 LLM-compiled members + leaf evidence,False
+ontocontrol_generality,internvl2-5-8b,o1 Acc,86.9,False
+ontocontrol_generality,internvl2-5-8b,o1 Conflict,53.0,False
+ontocontrol_generality,internvl2-5-8b,o2 Acc,85.2,False
+ontocontrol_generality,internvl2-5-8b,o2 Conflict,30.0,False
+ontocontrol_generality,internvl2-5-8b,Method,GROUND-ONTO compile-then-verify,False
+ontocontrol_generality,internvl2-5-8b,o1 Acc,94.6,True
+ontocontrol_generality,internvl2-5-8b,o1 Conflict,84.1,False
+ontocontrol_generality,internvl2-5-8b,o2 Acc,92.7,True
+ontocontrol_generality,internvl2-5-8b,o2 Conflict,80.2,False
+ontocontrol_generality,internvl2-5-8b,Method,GROUND-ONTO SHUFFLED ontology,False
+ontocontrol_generality,internvl2-5-8b,o1 Acc,56.0,False
+ontocontrol_generality,internvl2-5-8b,o1 Conflict,43.2,False
+ontocontrol_generality,internvl2-5-8b,o2 Acc,59.6,False
+ontocontrol_generality,internvl2-5-8b,o2 Conflict,51.2,False
+ontocontrol_lexical,o1,Names,original names,False
+ontocontrol_lexical,o1,B0,53.5,False
+ontocontrol_lexical,o1,B1-compiled,90.0,False
+ontocontrol_lexical,o1,B2,87.0,False
+ontocontrol_lexical,o1,GROUND-ONTO,95.5±0.1,True
+ontocontrol_lexical,o1,Names,misleading names,False
+ontocontrol_lexical,o1,B0,54.7,False
+ontocontrol_lexical,o1,B1-compiled,61.9,False
+ontocontrol_lexical,o1,B2,80.7,False
+ontocontrol_lexical,o1,GROUND-ONTO,95.5±0.1,True
+ontocontrol_lexical,o2,Names,original names,False
+ontocontrol_lexical,o2,B0,57.5,False
+ontocontrol_lexical,o2,B1-compiled,90.7,False
+ontocontrol_lexical,o2,B2,88.1,False
+ontocontrol_lexical,o2,GROUND-ONTO,93.2±0.1,True
+ontocontrol_lexical,o2,Names,misleading names,False
+ontocontrol_lexical,o2,B0,58.3,False
+ontocontrol_lexical,o2,B1-compiled,65.8,False
+ontocontrol_lexical,o2,B2,77.5,False
+ontocontrol_lexical,o2,GROUND-ONTO,93.2±0.1,True
+ontocontrol_lvis,B0 no definitions,Acc,49.9,False
+ontocontrol_lvis,B0 no definitions,Custom,56.4,False
+ontocontrol_lvis,B0 no definitions,Depth 2,56.4,False
+ontocontrol_lvis,B0 no definitions,Name conflict,49.3,False
+ontocontrol_lvis,B0 no definitions,Conflict-no,98.7,True
+ontocontrol_lvis,B0 no definitions,WordNet (recall),0.0,False
+ontocontrol_lvis,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",Acc,71.7,False
+ontocontrol_lvis,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",Custom,92.9,False
+ontocontrol_lvis,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",Depth 2,83.1,False
+ontocontrol_lvis,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",Name conflict,32.6,False
+ontocontrol_lvis,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",Conflict-no,4.3,False
+ontocontrol_lvis,"B1 rules in context (KG/Ontology-RAG, oracle retrieval)",WordNet (recall),98.9,True
+ontocontrol_lvis,B1 compiled member list in context,Acc,64.2,False
+ontocontrol_lvis,B1 compiled member list in context,Custom,91.3,False
+ontocontrol_lvis,B1 compiled member list in context,Depth 2,90.4,False
+ontocontrol_lvis,B1 compiled member list in context,Name conflict,9.1,False
+ontocontrol_lvis,B1 compiled member list in context,Conflict-no,0.8,False
+ontocontrol_lvis,B1 compiled member list in context,WordNet (recall),97.7,False
+ontocontrol_lvis,B2 LLM-compiled members + same grounded evidence,Acc,94.2,False
+ontocontrol_lvis,B2 LLM-compiled members + same grounded evidence,Custom,94.0,False
+ontocontrol_lvis,B2 LLM-compiled members + same grounded evidence,Depth 2,91.5,False
+ontocontrol_lvis,B2 LLM-compiled members + same grounded evidence,Name conflict,95.3,False
+ontocontrol_lvis,B2 LLM-compiled members + same grounded evidence,Conflict-no,95.3,False
+ontocontrol_lvis,B2 LLM-compiled members + same grounded evidence,WordNet (recall),95.5,False
+ontocontrol_lvis,GROUND-ONTO (verify),Acc,94.4±0.4,False
+ontocontrol_lvis,GROUND-ONTO (verify),Custom,94.2,False
+ontocontrol_lvis,GROUND-ONTO (verify),Depth 2,93.0,True
+ontocontrol_lvis,GROUND-ONTO (verify),Name conflict,95.4,False
+ontocontrol_lvis,GROUND-ONTO (verify),Conflict-no,97.4,False
+ontocontrol_lvis,GROUND-ONTO (verify),WordNet (recall),93.7,False
+ontocontrol_lvis,GROUND-ONTO (fused),Acc,94.5±0.0,True
+ontocontrol_lvis,GROUND-ONTO (fused),Custom,94.4,True
+ontocontrol_lvis,GROUND-ONTO (fused),Depth 2,91.7,False
+ontocontrol_lvis,GROUND-ONTO (fused),Name conflict,95.6,True
+ontocontrol_lvis,GROUND-ONTO (fused),Conflict-no,95.3,False
+ontocontrol_lvis,GROUND-ONTO (fused),WordNet (recall),95.8,False
+ontocontrol_lvis,GROUND-ONTO SHUFFLED ontology,Acc,51.9,False
+ontocontrol_lvis,GROUND-ONTO SHUFFLED ontology,Custom,51.8,False
+ontocontrol_lvis,GROUND-ONTO SHUFFLED ontology,Depth 2,54.4,False
+ontocontrol_lvis,GROUND-ONTO SHUFFLED ontology,Name conflict,48.2,False
+ontocontrol_lvis,GROUND-ONTO SHUFFLED ontology,Conflict-no,69.1,False
+ontocontrol_lvis,GROUND-ONTO SHUFFLED ontology,WordNet (recall),63.8,False
+ontocontrol_o2,No definitions (B0),Acc,61.8,False
+ontocontrol_o2,No definitions (B0),F1,24.7,False
+ontocontrol_o2,No definitions (B0),Depth 1,67.2,False
+ontocontrol_o2,No definitions (B0),Depth 2,45.2,False
+ontocontrol_o2,No definitions (B0),Depth 3,49.5,False
+ontocontrol_o2,No definitions (B0),Redefined,72.6,False
+ontocontrol_o2,No definitions (B0),Prior conflict,13.8,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",Acc,83.0,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",F1,80.0,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",Depth 1,90.5,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",Depth 2,83.8,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",Depth 3,81.4,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",Redefined,73.2,False
+ontocontrol_o2,"KG/Ontology-RAG, oracle rules (B1)",Prior conflict,32.3,False
+ontocontrol_o2,Member list in context (B1-c),Acc,85.5,False
+ontocontrol_o2,Member list in context (B1-c),F1,82.5,False
+ontocontrol_o2,Member list in context (B1-c),Depth 1,92.0,False
+ontocontrol_o2,Member list in context (B1-c),Depth 2,89.6,False
+ontocontrol_o2,Member list in context (B1-c),Depth 3,88.7,False
+ontocontrol_o2,Member list in context (B1-c),Redefined,72.4,False
+ontocontrol_o2,Member list in context (B1-c),Prior conflict,19.4,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),Acc,84.8±0.0,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),F1,81.8±0.1,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),Depth 1,88.1±0.1,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),Depth 2,89.4±0.1,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),Depth 3,85.8±0.0,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),Redefined,76.6±0.0,False
+ontocontrol_o2,LLM-compiled + leaf evidence (B2),Prior conflict,28.7±0.2,False
+ontocontrol_o2,"GROUND-ONTO, lens only",Acc,80.3±0.0,False
+ontocontrol_o2,"GROUND-ONTO, lens only",F1,79.3±0.0,False
+ontocontrol_o2,"GROUND-ONTO, lens only",Depth 1,85.5±0.0,False
+ontocontrol_o2,"GROUND-ONTO, lens only",Depth 2,76.3±0.0,False
+ontocontrol_o2,"GROUND-ONTO, lens only",Depth 3,69.8±0.0,False
+ontocontrol_o2,"GROUND-ONTO, lens only",Redefined,81.0±0.0,False
+ontocontrol_o2,"GROUND-ONTO, lens only",Prior conflict,77.0±0.0,False
+ontocontrol_o2,"GROUND-ONTO, verify only",Acc,92.7±0.0,True
+ontocontrol_o2,"GROUND-ONTO, verify only",F1,91.2±0.1,True
+ontocontrol_o2,"GROUND-ONTO, verify only",Depth 1,95.1±0.1,True
+ontocontrol_o2,"GROUND-ONTO, verify only",Depth 2,92.0±0.0,True
+ontocontrol_o2,"GROUND-ONTO, verify only",Depth 3,90.3±0.1,True
+ontocontrol_o2,"GROUND-ONTO, verify only",Redefined,91.0±0.2,True
+ontocontrol_o2,"GROUND-ONTO, verify only",Prior conflict,78.6±0.6,False
+ontocontrol_o2,GROUND-ONTO (fused),Acc,92.6±0.2,False
+ontocontrol_o2,GROUND-ONTO (fused),F1,91.1±0.1,False
+ontocontrol_o2,GROUND-ONTO (fused),Depth 1,95.1±0.2,True
+ontocontrol_o2,GROUND-ONTO (fused),Depth 2,91.6±0.0,False
+ontocontrol_o2,GROUND-ONTO (fused),Depth 3,90.3±0.2,True
+ontocontrol_o2,GROUND-ONTO (fused),Redefined,91.0±0.3,True
+ontocontrol_o2,GROUND-ONTO (fused),Prior conflict,79.6±0.6,True
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",Acc,59.0±0.0,False
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",F1,53.8±0.1,False
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",Depth 1,62.9±0.1,False
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",Depth 2,63.1±0.2,False
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",Depth 3,56.0±0.1,False
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",Redefined,52.0±0.1,False
+ontocontrol_o2,"GROUND-ONTO, shuffled ontology",Prior conflict,54.7±0.2,False
+ontocontrol_wn,No definitions (B0),Acc,73.8,False
+ontocontrol_wn,No definitions (B0),WordNet categories,83.1,False
+ontocontrol_wn,No definitions (B0),Edited categories,51.9,False
+ontocontrol_wn,No definitions (B0),Prior conflict,26.2,False
+ontocontrol_wn,"KG/Ontology-RAG, oracle rules (B1)",Acc,82.3,False
+ontocontrol_wn,"KG/Ontology-RAG, oracle rules (B1)",WordNet categories,89.9,False
+ontocontrol_wn,"KG/Ontology-RAG, oracle rules (B1)",Edited categories,64.6,False
+ontocontrol_wn,"KG/Ontology-RAG, oracle rules (B1)",Prior conflict,42.3,False
+ontocontrol_wn,Member list in context (B1-c),Acc,84.7,False
+ontocontrol_wn,Member list in context (B1-c),WordNet categories,92.5,False
+ontocontrol_wn,Member list in context (B1-c),Edited categories,66.3,False
+ontocontrol_wn,Member list in context (B1-c),Prior conflict,43.6,False
+ontocontrol_wn,LLM-compiled 7B + leaf evidence (B2),Acc,88.3,False
+ontocontrol_wn,LLM-compiled 7B + leaf evidence (B2),WordNet categories,93.1,False
+ontocontrol_wn,LLM-compiled 7B + leaf evidence (B2),Edited categories,77.1,False
+ontocontrol_wn,LLM-compiled 7B + leaf evidence (B2),Prior conflict,72.9,False
+ontocontrol_wn,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",Acc,93.7,False
+ontocontrol_wn,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",WordNet categories,95.1,True
+ontocontrol_wn,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",Edited categories,90.5,False
+ontocontrol_wn,"LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",Prior conflict,89.3,True
+ontocontrol_wn,LLM-compiled 32B + leaf evidence (B2-32B),Acc,92.7,False
+ontocontrol_wn,LLM-compiled 32B + leaf evidence (B2-32B),WordNet categories,95.1,True
+ontocontrol_wn,LLM-compiled 32B + leaf evidence (B2-32B),Edited categories,87.1,False
+ontocontrol_wn,LLM-compiled 32B + leaf evidence (B2-32B),Prior conflict,88.8,False
+ontocontrol_wn,GROUND-ONTO (fused),Acc,94.2±0.0,True
+ontocontrol_wn,GROUND-ONTO (fused),WordNet categories,95.1,True
+ontocontrol_wn,GROUND-ONTO (fused),Edited categories,92.1,True
+ontocontrol_wn,GROUND-ONTO (fused),Prior conflict,89.2±0.5,False
+ontocontrol_wn,"GROUND-ONTO, plain Qwen2.5-VL (verify)",Acc,93.9,False
+ontocontrol_wn,"GROUND-ONTO, plain Qwen2.5-VL (verify)",WordNet categories,95.0,False
+ontocontrol_wn,"GROUND-ONTO, plain Qwen2.5-VL (verify)",Edited categories,91.4,False
+ontocontrol_wn,"GROUND-ONTO, plain Qwen2.5-VL (verify)",Prior conflict,88.6,False
+ontocontrol_wn,Detector: category name (Det-B0),Acc,65.9,False
+ontocontrol_wn,Detector: category name (Det-B0),WordNet categories,74.2,False
+ontocontrol_wn,Detector: category name (Det-B0),Edited categories,46.4,False
+ontocontrol_wn,Detector: category name (Det-B0),Prior conflict,26.6,False
+ontocontrol_wn,Detector: LLM-compiled 7B (Det-LLM),Acc,86.8,False
+ontocontrol_wn,Detector: LLM-compiled 7B (Det-LLM),WordNet categories,90.8,False
+ontocontrol_wn,Detector: LLM-compiled 7B (Det-LLM),Edited categories,77.5,False
+ontocontrol_wn,Detector: LLM-compiled 7B (Det-LLM),Prior conflict,72.0,False
+ontocontrol_wn,Detector: LLM-compiled 32B (Det-LLM-32B),Acc,90.9,False
+ontocontrol_wn,Detector: LLM-compiled 32B (Det-LLM-32B),WordNet categories,93.3,False
+ontocontrol_wn,Detector: LLM-compiled 32B (Det-LLM-32B),Edited categories,85.2,False
+ontocontrol_wn,Detector: LLM-compiled 32B (Det-LLM-32B),Prior conflict,86.8,False
+ontocontrol_wn,Detector: reasoner-compiled (Det-ONTO),Acc,91.9,False
+ontocontrol_wn,Detector: reasoner-compiled (Det-ONTO),WordNet categories,93.3,False
+ontocontrol_wn,Detector: reasoner-compiled (Det-ONTO),Edited categories,88.5,False
+ontocontrol_wn,Detector: reasoner-compiled (Det-ONTO),Prior conflict,84.1,False
+ontocontrol_wn,LLaVA-1.5-7B: No definitions (B0),Acc,72.0,False
+ontocontrol_wn,LLaVA-1.5-7B: No definitions (B0),WordNet categories,79.3,False
+ontocontrol_wn,LLaVA-1.5-7B: No definitions (B0),Edited categories,54.9,False
+ontocontrol_wn,LLaVA-1.5-7B: No definitions (B0),Prior conflict,38.0,False
+ontocontrol_wn,LLaVA-1.5-7B: Member list in context (B1-c),Acc,85.2,False
+ontocontrol_wn,LLaVA-1.5-7B: Member list in context (B1-c),WordNet categories,89.3,False
+ontocontrol_wn,LLaVA-1.5-7B: Member list in context (B1-c),Edited categories,75.7,False
+ontocontrol_wn,LLaVA-1.5-7B: Member list in context (B1-c),Prior conflict,64.9,False
+ontocontrol_wn,LLaVA-1.5-7B: LLM-compiled 7B + leaf evidence (B2),Acc,86.8,False
+ontocontrol_wn,LLaVA-1.5-7B: LLM-compiled 7B + leaf evidence (B2),WordNet categories,91.2,False
+ontocontrol_wn,LLaVA-1.5-7B: LLM-compiled 7B + leaf evidence (B2),Edited categories,76.5,False
+ontocontrol_wn,LLaVA-1.5-7B: LLM-compiled 7B + leaf evidence (B2),Prior conflict,71.8,False
+ontocontrol_wn,LLaVA-1.5-7B: GROUND-ONTO (verify),Acc,91.1,False
+ontocontrol_wn,LLaVA-1.5-7B: GROUND-ONTO (verify),WordNet categories,91.7,False
+ontocontrol_wn,LLaVA-1.5-7B: GROUND-ONTO (verify),Edited categories,89.6,False
+ontocontrol_wn,LLaVA-1.5-7B: GROUND-ONTO (verify),Prior conflict,85.5,False
+ontocontrol_wn,InternVL2.5-8B: No definitions (B0),Acc,74.1,False
+ontocontrol_wn,InternVL2.5-8B: No definitions (B0),WordNet categories,84.5,False
+ontocontrol_wn,InternVL2.5-8B: No definitions (B0),Edited categories,49.9,False
+ontocontrol_wn,InternVL2.5-8B: No definitions (B0),Prior conflict,22.6,False
+ontocontrol_wn,InternVL2.5-8B: Member list in context (B1-c),Acc,83.5,False
+ontocontrol_wn,InternVL2.5-8B: Member list in context (B1-c),WordNet categories,92.9,False
+ontocontrol_wn,InternVL2.5-8B: Member list in context (B1-c),Edited categories,61.5,False
+ontocontrol_wn,InternVL2.5-8B: Member list in context (B1-c),Prior conflict,29.8,False
+ontocontrol_wn,InternVL2.5-8B: LLM-compiled 7B + leaf evidence (B2),Acc,89.7,False
+ontocontrol_wn,InternVL2.5-8B: LLM-compiled 7B + leaf evidence (B2),WordNet categories,94.7,False
+ontocontrol_wn,InternVL2.5-8B: LLM-compiled 7B + leaf evidence (B2),Edited categories,77.9,False
+ontocontrol_wn,InternVL2.5-8B: LLM-compiled 7B + leaf evidence (B2),Prior conflict,72.9,False
+ontocontrol_wn,InternVL2.5-8B: GROUND-ONTO (verify),Acc,95.0,False
+ontocontrol_wn,InternVL2.5-8B: GROUND-ONTO (verify),WordNet categories,96.5,False
+ontocontrol_wn,InternVL2.5-8B: GROUND-ONTO (verify),Edited categories,91.3,False
+ontocontrol_wn,InternVL2.5-8B: GROUND-ONTO (verify),Prior conflict,86.8,False
+ontology,Qwen2.5-VL-7B (frozen backbone),OCR-in strict↑,44.2±1.3 (5),False
+ontology,Qwen2.5-VL-7B (frozen backbone),OVC strict↓,0.9±0.0 (5),False
+ontology,Qwen2.5-VL-7B (frozen backbone),OCR-held strict↑,100.0±0.0 (5),True
+ontology,Qwen2.5-VL-7B (frozen backbone),OCR-in legacy↑,30.9±1.7 (5),False
+ontology,Qwen2.5-VL-7B (frozen backbone),OVC legacy↓,1.6±0.1 (5),False
+ontology,VCD,OCR-in strict↑,36.4±3.0 (5),False
+ontology,VCD,OVC strict↓,1.2±0.1 (5),False
+ontology,VCD,OCR-held strict↑,100.0±0.0 (5),True
+ontology,VCD,OCR-in legacy↑,29.7±3.6 (5),False
+ontology,VCD,OVC legacy↓,1.5±0.1 (5),False
+ontology,OPERA,OCR-in strict↑,66.0±1.2 (5),False
+ontology,OPERA,OVC strict↓,0.5±0.0 (5),False
+ontology,OPERA,OCR-held strict↑,100.0±0.0 (5),True
+ontology,OPERA,OCR-in legacy↑,56.2±1.8 (5),False
+ontology,OPERA,OVC legacy↓,1.0±0.1 (5),False
+ontology,SPIN,OCR-in strict↑,57.0±2.8 (5),False
+ontology,SPIN,OVC strict↓,0.7±0.1 (5),False
+ontology,SPIN,OCR-held strict↑,100.0±0.0 (5),True
+ontology,SPIN,OCR-in legacy↑,47.2±1.6 (5),False
+ontology,SPIN,OVC legacy↓,1.1±0.1 (5),False
+ontology,MR-MKG,OCR-in strict↑,47.0±3.8 (5),False
+ontology,MR-MKG,OVC strict↓,0.8±0.1 (5),False
+ontology,MR-MKG,OCR-held strict↑,100.0±0.0 (5),True
+ontology,MR-MKG,OCR-in legacy↑,35.0±2.6 (5),False
+ontology,MR-MKG,OVC legacy↓,1.3±0.1 (5),False
+ontology,KG/Ontology-RAG,OCR-in strict↑,49.8±1.1 (5),False
+ontology,KG/Ontology-RAG,OVC strict↓,0.7±0.0 (5),False
+ontology,KG/Ontology-RAG,OCR-held strict↑,100.0±0.0 (5),True
+ontology,KG/Ontology-RAG,OCR-in legacy↑,35.5±1.9 (5),False
+ontology,KG/Ontology-RAG,OVC legacy↓,1.4±0.1 (5),False
+ontology,Post-hoc DL verifier,OCR-in strict↑,53.4±1.3 (5),False
+ontology,Post-hoc DL verifier,OVC strict↓,0.7±0.0 (5),False
+ontology,Post-hoc DL verifier,OCR-held strict↑,100.0±0.0 (5),True
+ontology,Post-hoc DL verifier,OCR-in legacy↑,92.6±0.5 (5),True
+ontology,Post-hoc DL verifier,OVC legacy↓,0.1±0.0 (5),True
+ontology,ASD/AOD (DEV direction),OCR-in strict↑,45.4±2.6 (5),False
+ontology,ASD/AOD (DEV direction),OVC strict↓,0.9±0.1 (5),False
+ontology,ASD/AOD (DEV direction),OCR-held strict↑,100.0±0.0 (5),True
+ontology,ASD/AOD (DEV direction),OCR-in legacy↑,31.4±1.9 (5),False
+ontology,ASD/AOD (DEV direction),OVC legacy↓,1.6±0.1 (5),False
+ontology,"VTI (port, DEV directions)",OCR-in strict↑,36.2±1.4 (5),False
+ontology,"VTI (port, DEV directions)",OVC strict↓,1.1±0.0 (5),False
+ontology,"VTI (port, DEV directions)",OCR-held strict↑,100.0±0.0 (5),True
+ontology,"VTI (port, DEV directions)",OCR-in legacy↑,24.6±2.1 (5),False
+ontology,"VTI (port, DEV directions)",OVC legacy↓,1.8±0.1 (5),False
+ontology,"GROUND (deployed v4.2.7 config B, ground_gx23c8)",OCR-in strict↑,70.2±2.2 (5),True
+ontology,"GROUND (deployed v4.2.7 config B, ground_gx23c8)",OVC strict↓,0.4±0.1 (5),True
+ontology,"GROUND (deployed v4.2.7 config B, ground_gx23c8)",OCR-held strict↑,100.0±0.0 (5),True
+ontology,"GROUND (deployed v4.2.7 config B, ground_gx23c8)",OCR-in legacy↑,46.4±2.1 (5),False
+ontology,"GROUND (deployed v4.2.7 config B, ground_gx23c8)",OVC legacy↓,1.0±0.0 (5),False
+ontology,GROUND-X v2.3 legacy runtime (ground_gx23),OCR-in strict↑,68.4±1.8 (5),False
+ontology,GROUND-X v2.3 legacy runtime (ground_gx23),OVC strict↓,0.4±0.0 (5),True
+ontology,GROUND-X v2.3 legacy runtime (ground_gx23),OCR-held strict↑,100.0±0.0 (5),True
+ontology,GROUND-X v2.3 legacy runtime (ground_gx23),OCR-in legacy↑,43.7±1.9 (5),False
+ontology,GROUND-X v2.3 legacy runtime (ground_gx23),OVC legacy↓,1.1±0.0 (5),False
+ontology_validation,Subsumption C $\sqsubseteq$ D,Proposed,"35,648",False
+ontology_validation,Subsumption C $\sqsubseteq$ D,Accepted,"31,130",False
+ontology_validation,Subsumption C $\sqsubseteq$ D,Rejected: semantic (automated),"4,518",False
+ontology_validation,Subsumption C $\sqsubseteq$ D,Rejected: coherence,0,False
+ontology_validation,Subsumption C $\sqsubseteq$ D,Unresolved,0,False
+ontology_validation,Disjointness C $\sqcap$ D $\sqsubseteq$ $\bot$,Proposed,"165,842",False
+ontology_validation,Disjointness C $\sqcap$ D $\sqsubseteq$ $\bot$,Accepted,"4,147",False
+ontology_validation,Disjointness C $\sqcap$ D $\sqsubseteq$ $\bot$,Rejected: semantic (automated),"161,675",False
+ontology_validation,Disjointness C $\sqcap$ D $\sqsubseteq$ $\bot$,Rejected: coherence,20,False
+ontology_validation,Disjointness C $\sqcap$ D $\sqsubseteq$ $\bot$,Unresolved,0,False
+ontology_validation,Existential C $\sqsubseteq$ $\exists$r.D,Proposed,"18,594",False
+ontology_validation,Existential C $\sqsubseteq$ $\exists$r.D,Accepted,"12,639",False
+ontology_validation,Existential C $\sqsubseteq$ $\exists$r.D,Rejected: semantic (automated),"5,955",False
+ontology_validation,Existential C $\sqsubseteq$ $\exists$r.D,Rejected: coherence,0,False
+ontology_validation,Existential C $\sqsubseteq$ $\exists$r.D,Unresolved,0,False
+ontology_validation,Total,Proposed,"220,084",False
+ontology_validation,Total,Accepted,"47,916",False
+ontology_validation,Total,Rejected: semantic (automated),"172,148",False
+ontology_validation,Total,Rejected: coherence,20,False
+ontology_validation,Total,Unresolved,0,False
+paired_stats,POPE accuracy vs qwen2_5_vl_7b,$\Delta$ (pp),+2.38,False
+paired_stats,POPE accuracy vs qwen2_5_vl_7b,95\% CI,"[+1.42, +3.33]",False
+paired_stats,POPE accuracy vs qwen2_5_vl_7b,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs qwen2_5_vl_7b,$\Delta$ (pp),+4.18,False
+paired_stats,POPE f1_random vs qwen2_5_vl_7b,95\% CI,"[+2.78, +5.74]",False
+paired_stats,POPE f1_random vs qwen2_5_vl_7b,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs qwen2_5_vl_7b,$\Delta$ (pp),+3.71,False
+paired_stats,POPE f1_popular vs qwen2_5_vl_7b,95\% CI,"[+2.32, +5.19]",False
+paired_stats,POPE f1_popular vs qwen2_5_vl_7b,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs qwen2_5_vl_7b,$\Delta$ (pp),+1.91,False
+paired_stats,POPE f1_adversarial vs qwen2_5_vl_7b,95\% CI,"[+0.44, +3.42]",False
+paired_stats,POPE f1_adversarial vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.014,False
+paired_stats,POPE f1_adversarial vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,0.409,False
+paired_stats,POPE accuracy vs vcd,$\Delta$ (pp),+1.50,False
+paired_stats,POPE accuracy vs vcd,95\% CI,"[+0.66, +2.38]",False
+paired_stats,POPE accuracy vs vcd,$p_\mathrm{raw}$,0.0002,False
+paired_stats,POPE accuracy vs vcd,$p_\mathrm{Holm}$,0.0084,False
+paired_stats,POPE f1_random vs vcd,$\Delta$ (pp),+3.22,False
+paired_stats,POPE f1_random vs vcd,95\% CI,"[+2.02, +4.54]",False
+paired_stats,POPE f1_random vs vcd,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs vcd,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs vcd,$\Delta$ (pp),+2.76,False
+paired_stats,POPE f1_popular vs vcd,95\% CI,"[+1.42, +4.15]",False
+paired_stats,POPE f1_popular vs vcd,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs vcd,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs vcd,$\Delta$ (pp),+0.52,False
+paired_stats,POPE f1_adversarial vs vcd,95\% CI,"[-0.81, +1.85]",False
+paired_stats,POPE f1_adversarial vs vcd,$p_\mathrm{raw}$,0.428,False
+paired_stats,POPE f1_adversarial vs vcd,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs opera,$\Delta$ (pp),+2.00,False
+paired_stats,POPE accuracy vs opera,95\% CI,"[+1.11, +2.93]",False
+paired_stats,POPE accuracy vs opera,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs opera,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs opera,$\Delta$ (pp),+3.46,False
+paired_stats,POPE f1_random vs opera,95\% CI,"[+2.18, +4.86]",False
+paired_stats,POPE f1_random vs opera,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs opera,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs opera,$\Delta$ (pp),+3.51,False
+paired_stats,POPE f1_popular vs opera,95\% CI,"[+2.14, +4.95]",False
+paired_stats,POPE f1_popular vs opera,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs opera,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs opera,$\Delta$ (pp),+1.37,False
+paired_stats,POPE f1_adversarial vs opera,95\% CI,"[-0.15, +2.91]",False
+paired_stats,POPE f1_adversarial vs opera,$p_\mathrm{raw}$,0.078,False
+paired_stats,POPE f1_adversarial vs opera,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs spin,$\Delta$ (pp),+2.42,False
+paired_stats,POPE accuracy vs spin,95\% CI,"[+1.48, +3.41]",False
+paired_stats,POPE accuracy vs spin,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs spin,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs spin,$\Delta$ (pp),+4.24,False
+paired_stats,POPE f1_random vs spin,95\% CI,"[+2.80, +5.82]",False
+paired_stats,POPE f1_random vs spin,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs spin,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs spin,$\Delta$ (pp),+3.83,False
+paired_stats,POPE f1_popular vs spin,95\% CI,"[+2.42, +5.37]",False
+paired_stats,POPE f1_popular vs spin,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs spin,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs spin,$\Delta$ (pp),+1.82,False
+paired_stats,POPE f1_adversarial vs spin,95\% CI,"[+0.34, +3.34]",False
+paired_stats,POPE f1_adversarial vs spin,$p_\mathrm{raw}$,0.0162,False
+paired_stats,POPE f1_adversarial vs spin,$p_\mathrm{Holm}$,0.454,False
+paired_stats,POPE accuracy vs mrmkg,$\Delta$ (pp),+1.56,False
+paired_stats,POPE accuracy vs mrmkg,95\% CI,"[+0.67, +2.49]",False
+paired_stats,POPE accuracy vs mrmkg,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs mrmkg,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs mrmkg,$\Delta$ (pp),+2.32,False
+paired_stats,POPE f1_random vs mrmkg,95\% CI,"[+1.01, +3.66]",False
+paired_stats,POPE f1_random vs mrmkg,$p_\mathrm{raw}$,0.0006,False
+paired_stats,POPE f1_random vs mrmkg,$p_\mathrm{Holm}$,0.0234,False
+paired_stats,POPE f1_popular vs mrmkg,$\Delta$ (pp),+2.42,False
+paired_stats,POPE f1_popular vs mrmkg,95\% CI,"[+1.19, +3.73]",False
+paired_stats,POPE f1_popular vs mrmkg,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs mrmkg,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs mrmkg,$\Delta$ (pp),+1.42,False
+paired_stats,POPE f1_adversarial vs mrmkg,95\% CI,"[+0.12, +2.74]",False
+paired_stats,POPE f1_adversarial vs mrmkg,$p_\mathrm{raw}$,0.0306,False
+paired_stats,POPE f1_adversarial vs mrmkg,$p_\mathrm{Holm}$,0.796,False
+paired_stats,POPE accuracy vs kg_rag,$\Delta$ (pp),+2.54,False
+paired_stats,POPE accuracy vs kg_rag,95\% CI,"[+1.40, +3.70]",False
+paired_stats,POPE accuracy vs kg_rag,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs kg_rag,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs kg_rag,$\Delta$ (pp),+1.13,False
+paired_stats,POPE f1_random vs kg_rag,95\% CI,"[-0.42, +2.70]",False
+paired_stats,POPE f1_random vs kg_rag,$p_\mathrm{raw}$,0.154,False
+paired_stats,POPE f1_random vs kg_rag,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_popular vs kg_rag,$\Delta$ (pp),+4.05,False
+paired_stats,POPE f1_popular vs kg_rag,95\% CI,"[+2.34, +5.83]",False
+paired_stats,POPE f1_popular vs kg_rag,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs kg_rag,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs kg_rag,$\Delta$ (pp),+2.69,False
+paired_stats,POPE f1_adversarial vs kg_rag,95\% CI,"[+0.96, +4.43]",False
+paired_stats,POPE f1_adversarial vs kg_rag,$p_\mathrm{raw}$,0.003,False
+paired_stats,POPE f1_adversarial vs kg_rag,$p_\mathrm{Holm}$,0.102,False
+paired_stats,POPE accuracy vs posthoc_verifier,$\Delta$ (pp),+2.38,False
+paired_stats,POPE accuracy vs posthoc_verifier,95\% CI,"[+1.45, +3.34]",False
+paired_stats,POPE accuracy vs posthoc_verifier,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs posthoc_verifier,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs posthoc_verifier,$\Delta$ (pp),+4.18,False
+paired_stats,POPE f1_random vs posthoc_verifier,95\% CI,"[+2.76, +5.73]",False
+paired_stats,POPE f1_random vs posthoc_verifier,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs posthoc_verifier,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs posthoc_verifier,$\Delta$ (pp),+3.71,False
+paired_stats,POPE f1_popular vs posthoc_verifier,95\% CI,"[+2.31, +5.18]",False
+paired_stats,POPE f1_popular vs posthoc_verifier,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs posthoc_verifier,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs posthoc_verifier,$\Delta$ (pp),+1.91,False
+paired_stats,POPE f1_adversarial vs posthoc_verifier,95\% CI,"[+0.43, +3.44]",False
+paired_stats,POPE f1_adversarial vs posthoc_verifier,$p_\mathrm{raw}$,0.008,False
+paired_stats,POPE f1_adversarial vs posthoc_verifier,$p_\mathrm{Holm}$,0.256,False
+paired_stats,POPE accuracy vs aod,$\Delta$ (pp),+4.60,False
+paired_stats,POPE accuracy vs aod,95\% CI,"[+3.52, +5.71]",False
+paired_stats,POPE accuracy vs aod,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs aod,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs aod,$\Delta$ (pp),+6.02,False
+paired_stats,POPE f1_random vs aod,95\% CI,"[+4.39, +7.81]",False
+paired_stats,POPE f1_random vs aod,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs aod,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs aod,$\Delta$ (pp),+5.56,False
+paired_stats,POPE f1_popular vs aod,95\% CI,"[+3.95, +7.24]",False
+paired_stats,POPE f1_popular vs aod,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs aod,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs aod,$\Delta$ (pp),+2.88,False
+paired_stats,POPE f1_adversarial vs aod,95\% CI,"[+1.25, +4.55]",False
+paired_stats,POPE f1_adversarial vs aod,$p_\mathrm{raw}$,0.0006,False
+paired_stats,POPE f1_adversarial vs aod,$p_\mathrm{Holm}$,0.0234,False
+paired_stats,POPE accuracy vs vti,$\Delta$ (pp),+2.12,False
+paired_stats,POPE accuracy vs vti,95\% CI,"[+1.20, +3.06]",False
+paired_stats,POPE accuracy vs vti,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE accuracy vs vti,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs vti,$\Delta$ (pp),+3.84,False
+paired_stats,POPE f1_random vs vti,95\% CI,"[+2.44, +5.39]",False
+paired_stats,POPE f1_random vs vti,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs vti,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs vti,$\Delta$ (pp),+3.07,False
+paired_stats,POPE f1_popular vs vti,95\% CI,"[+1.75, +4.45]",False
+paired_stats,POPE f1_popular vs vti,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs vti,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs vti,$\Delta$ (pp),+1.71,False
+paired_stats,POPE f1_adversarial vs vti,95\% CI,"[+0.18, +3.26]",False
+paired_stats,POPE f1_adversarial vs vti,$p_\mathrm{raw}$,0.0282,False
+paired_stats,POPE f1_adversarial vs vti,$p_\mathrm{Holm}$,0.761,False
+paired_stats,POPE accuracy vs ground_gx23,$\Delta$ (pp),+0.84,False
+paired_stats,POPE accuracy vs ground_gx23,95\% CI,"[+0.18, +1.54]",False
+paired_stats,POPE accuracy vs ground_gx23,$p_\mathrm{raw}$,0.0132,False
+paired_stats,POPE accuracy vs ground_gx23,$p_\mathrm{Holm}$,0.409,False
+paired_stats,POPE f1_random vs ground_gx23,$\Delta$ (pp),+1.72,False
+paired_stats,POPE f1_random vs ground_gx23,95\% CI,"[+0.75, +2.85]",False
+paired_stats,POPE f1_random vs ground_gx23,$p_\mathrm{raw}$,0.0004,False
+paired_stats,POPE f1_random vs ground_gx23,$p_\mathrm{Holm}$,0.016,False
+paired_stats,POPE f1_popular vs ground_gx23,$\Delta$ (pp),+1.32,False
+paired_stats,POPE f1_popular vs ground_gx23,95\% CI,"[+0.41, +2.25]",False
+paired_stats,POPE f1_popular vs ground_gx23,$p_\mathrm{raw}$,0.0044,False
+paired_stats,POPE f1_popular vs ground_gx23,$p_\mathrm{Holm}$,0.145,False
+paired_stats,POPE f1_adversarial vs ground_gx23,$\Delta$ (pp),+0.54,False
+paired_stats,POPE f1_adversarial vs ground_gx23,95\% CI,"[-0.52, +1.62]",False
+paired_stats,POPE f1_adversarial vs ground_gx23,$p_\mathrm{raw}$,0.315,False
+paired_stats,POPE f1_adversarial vs ground_gx23,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs ground_gx23s_nofusion,$\Delta$ (pp),+2.37,False
+paired_stats,POPE accuracy vs ground_gx23s_nofusion,95\% CI,"[+1.28, +3.45]",False
+paired_stats,POPE accuracy vs ground_gx23s_nofusion,$p_\mathrm{raw}$,0.0002,False
+paired_stats,POPE accuracy vs ground_gx23s_nofusion,$p_\mathrm{Holm}$,0.0084,False
+paired_stats,POPE f1_random vs ground_gx23s_nofusion,$\Delta$ (pp),+4.37,False
+paired_stats,POPE f1_random vs ground_gx23s_nofusion,95\% CI,"[+2.80, +6.02]",False
+paired_stats,POPE f1_random vs ground_gx23s_nofusion,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs ground_gx23s_nofusion,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs ground_gx23s_nofusion,$\Delta$ (pp),+3.72,False
+paired_stats,POPE f1_popular vs ground_gx23s_nofusion,95\% CI,"[+1.94, +5.61]",False
+paired_stats,POPE f1_popular vs ground_gx23s_nofusion,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs ground_gx23s_nofusion,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_adversarial vs ground_gx23s_nofusion,$\Delta$ (pp),+1.95,False
+paired_stats,POPE f1_adversarial vs ground_gx23s_nofusion,95\% CI,"[+0.05, +3.89]",False
+paired_stats,POPE f1_adversarial vs ground_gx23s_nofusion,$p_\mathrm{raw}$,0.046,False
+paired_stats,POPE f1_adversarial vs ground_gx23s_nofusion,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs ground_gx23s_notbox,$\Delta$ (pp),+0.14,False
+paired_stats,POPE accuracy vs ground_gx23s_notbox,95\% CI,"[-0.26, +0.56]",False
+paired_stats,POPE accuracy vs ground_gx23s_notbox,$p_\mathrm{raw}$,0.504,False
+paired_stats,POPE accuracy vs ground_gx23s_notbox,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_random vs ground_gx23s_notbox,$\Delta$ (pp),+0.43,False
+paired_stats,POPE f1_random vs ground_gx23s_notbox,95\% CI,"[-0.07, +1.18]",False
+paired_stats,POPE f1_random vs ground_gx23s_notbox,$p_\mathrm{raw}$,0.208,False
+paired_stats,POPE f1_random vs ground_gx23s_notbox,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_popular vs ground_gx23s_notbox,$\Delta$ (pp),+0.13,False
+paired_stats,POPE f1_popular vs ground_gx23s_notbox,95\% CI,"[-0.42, +0.67]",False
+paired_stats,POPE f1_popular vs ground_gx23s_notbox,$p_\mathrm{raw}$,0.622,False
+paired_stats,POPE f1_popular vs ground_gx23s_notbox,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_adversarial vs ground_gx23s_notbox,$\Delta$ (pp),+0.07,False
+paired_stats,POPE f1_adversarial vs ground_gx23s_notbox,95\% CI,"[-0.50, +0.62]",False
+paired_stats,POPE f1_adversarial vs ground_gx23s_notbox,$p_\mathrm{raw}$,0.807,False
+paired_stats,POPE f1_adversarial vs ground_gx23s_notbox,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs ground_e35_writeback_v427,$\Delta$ (pp),+0.00,False
+paired_stats,POPE accuracy vs ground_e35_writeback_v427,95\% CI,"[-0.66, +0.68]",False
+paired_stats,POPE accuracy vs ground_e35_writeback_v427,$p_\mathrm{raw}$,1,False
+paired_stats,POPE accuracy vs ground_e35_writeback_v427,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_random vs ground_e35_writeback_v427,$\Delta$ (pp),+0.02,False
+paired_stats,POPE f1_random vs ground_e35_writeback_v427,95\% CI,"[-1.10, +1.11]",False
+paired_stats,POPE f1_random vs ground_e35_writeback_v427,$p_\mathrm{raw}$,0.978,False
+paired_stats,POPE f1_random vs ground_e35_writeback_v427,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_popular vs ground_e35_writeback_v427,$\Delta$ (pp),+0.62,False
+paired_stats,POPE f1_popular vs ground_e35_writeback_v427,95\% CI,"[-0.29, +1.55]",False
+paired_stats,POPE f1_popular vs ground_e35_writeback_v427,$p_\mathrm{raw}$,0.187,False
+paired_stats,POPE f1_popular vs ground_e35_writeback_v427,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback_v427,$\Delta$ (pp),-0.35,False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback_v427,95\% CI,"[-1.39, +0.70]",False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback_v427,$p_\mathrm{raw}$,0.52,False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback_v427,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs ground_gx23_notbox,$\Delta$ (pp),+0.80,False
+paired_stats,POPE accuracy vs ground_gx23_notbox,95\% CI,"[+0.16, +1.47]",False
+paired_stats,POPE accuracy vs ground_gx23_notbox,$p_\mathrm{raw}$,0.0132,False
+paired_stats,POPE accuracy vs ground_gx23_notbox,$p_\mathrm{Holm}$,0.409,False
+paired_stats,POPE f1_random vs ground_gx23_notbox,$\Delta$ (pp),+1.70,False
+paired_stats,POPE f1_random vs ground_gx23_notbox,95\% CI,"[+0.73, +2.81]",False
+paired_stats,POPE f1_random vs ground_gx23_notbox,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs ground_gx23_notbox,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs ground_gx23_notbox,$\Delta$ (pp),+1.46,False
+paired_stats,POPE f1_popular vs ground_gx23_notbox,95\% CI,"[+0.56, +2.43]",False
+paired_stats,POPE f1_popular vs ground_gx23_notbox,$p_\mathrm{raw}$,0.0008,False
+paired_stats,POPE f1_popular vs ground_gx23_notbox,$p_\mathrm{Holm}$,0.028,False
+paired_stats,POPE f1_adversarial vs ground_gx23_notbox,$\Delta$ (pp),+0.30,False
+paired_stats,POPE f1_adversarial vs ground_gx23_notbox,95\% CI,"[-0.73, +1.40]",False
+paired_stats,POPE f1_adversarial vs ground_gx23_notbox,$p_\mathrm{raw}$,0.58,False
+paired_stats,POPE f1_adversarial vs ground_gx23_notbox,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE accuracy vs ground_e35_lora_only,$\Delta$ (pp),+1.97,False
+paired_stats,POPE accuracy vs ground_e35_lora_only,95\% CI,"[+0.89, +3.08]",False
+paired_stats,POPE accuracy vs ground_e35_lora_only,$p_\mathrm{raw}$,0.0006,False
+paired_stats,POPE accuracy vs ground_e35_lora_only,$p_\mathrm{Holm}$,0.0234,False
+paired_stats,POPE f1_random vs ground_e35_lora_only,$\Delta$ (pp),+3.17,False
+paired_stats,POPE f1_random vs ground_e35_lora_only,95\% CI,"[+1.76, +4.70]",False
+paired_stats,POPE f1_random vs ground_e35_lora_only,$p_\mathrm{raw}$,$<10^{-4}$,False
+paired_stats,POPE f1_random vs ground_e35_lora_only,$p_\mathrm{Holm}$,$<10^{-4}$,False
+paired_stats,POPE f1_popular vs ground_e35_lora_only,$\Delta$ (pp),+1.51,False
+paired_stats,POPE f1_popular vs ground_e35_lora_only,95\% CI,"[-0.10, +3.17]",False
+paired_stats,POPE f1_popular vs ground_e35_lora_only,$p_\mathrm{raw}$,0.0678,False
+paired_stats,POPE f1_popular vs ground_e35_lora_only,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_adversarial vs ground_e35_lora_only,$\Delta$ (pp),+3.33,False
+paired_stats,POPE f1_adversarial vs ground_e35_lora_only,95\% CI,"[+1.40, +5.34]",False
+paired_stats,POPE f1_adversarial vs ground_e35_lora_only,$p_\mathrm{raw}$,0.0006,False
+paired_stats,POPE f1_adversarial vs ground_e35_lora_only,$p_\mathrm{Holm}$,0.0234,False
+paired_stats,POPE accuracy vs ground_e35_writeback,$\Delta$ (pp),+0.50,False
+paired_stats,POPE accuracy vs ground_e35_writeback,95\% CI,"[-0.23, +1.25]",False
+paired_stats,POPE accuracy vs ground_e35_writeback,$p_\mathrm{raw}$,0.216,False
+paired_stats,POPE accuracy vs ground_e35_writeback,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_random vs ground_e35_writeback,$\Delta$ (pp),+0.93,False
+paired_stats,POPE f1_random vs ground_e35_writeback,95\% CI,"[-0.26, +2.17]",False
+paired_stats,POPE f1_random vs ground_e35_writeback,$p_\mathrm{raw}$,0.127,False
+paired_stats,POPE f1_random vs ground_e35_writeback,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_popular vs ground_e35_writeback,$\Delta$ (pp),+1.13,False
+paired_stats,POPE f1_popular vs ground_e35_writeback,95\% CI,"[-0.03, +2.33]",False
+paired_stats,POPE f1_popular vs ground_e35_writeback,$p_\mathrm{raw}$,0.0594,False
+paired_stats,POPE f1_popular vs ground_e35_writeback,$p_\mathrm{Holm}$,1,False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback,$\Delta$ (pp),+0.05,False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback,95\% CI,"[-1.00, +1.15]",False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback,$p_\mathrm{raw}$,0.924,False
+paired_stats,POPE f1_adversarial vs ground_e35_writeback,$p_\mathrm{Holm}$,1,False
+paired_stats,gqa vs qwen2_5_vl_7b,$\Delta$ (pp),-0.14,False
+paired_stats,gqa vs qwen2_5_vl_7b,95\% CI,"[-0.34, +0.06]",False
+paired_stats,gqa vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.189,False
+paired_stats,gqa vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,1,False
+paired_stats,scienceqa vs qwen2_5_vl_7b,$\Delta$ (pp),+0.08,False
+paired_stats,scienceqa vs qwen2_5_vl_7b,95\% CI,"[-0.02, +0.20]",False
+paired_stats,scienceqa vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.208,False
+paired_stats,scienceqa vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,1,False
+paired_stats,mmmu vs qwen2_5_vl_7b,$\Delta$ (pp),+0.33,False
+paired_stats,mmmu vs qwen2_5_vl_7b,95\% CI,"[+0.00, +0.68]",False
+paired_stats,mmmu vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.0644,False
+paired_stats,mmmu vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,1,False
+paired_stats,aokvqa vs qwen2_5_vl_7b,$\Delta$ (pp),-0.06,False
+paired_stats,aokvqa vs qwen2_5_vl_7b,95\% CI,"[-0.14, +0.00]",False
+paired_stats,aokvqa vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.0942,False
+paired_stats,aokvqa vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,1,False
+paired_stats,okvqa vs qwen2_5_vl_7b,$\Delta$ (pp),-0.09,False
+paired_stats,okvqa vs qwen2_5_vl_7b,95\% CI,"[-0.31, +0.12]",False
+paired_stats,okvqa vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.377,False
+paired_stats,okvqa vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,1,False
+paired_stats,muslr vs qwen2_5_vl_7b,$\Delta$ (pp),-0.06,False
+paired_stats,muslr vs qwen2_5_vl_7b,95\% CI,"[-0.28, +0.14]",False
+paired_stats,muslr vs qwen2_5_vl_7b,$p_\mathrm{raw}$,0.626,False
+paired_stats,muslr vs qwen2_5_vl_7b,$p_\mathrm{Holm}$,1,False
+robustness,Member corruption $\rho$,Level,0,False
+robustness,Member corruption $\rho$,o1 Acc,95.0±0.0,False
+robustness,Member corruption $\rho$,o1 Conflict,93.2±0.0,False
+robustness,Member corruption $\rho$,o2 Acc,92.6±0.2,False
+robustness,Member corruption $\rho$,o2 Conflict,79.5±0.6,False
+robustness,Member corruption $\rho$,Level,0.1,False
+robustness,Member corruption $\rho$,o1 Acc,90.4±0.0,False
+robustness,Member corruption $\rho$,o1 Conflict,88.4±0.1,False
+robustness,Member corruption $\rho$,o2 Acc,88.8±0.0,False
+robustness,Member corruption $\rho$,o2 Conflict,74.3±0.5,False
+robustness,Member corruption $\rho$,Level,0.25,False
+robustness,Member corruption $\rho$,o1 Acc,83.5±0.0,False
+robustness,Member corruption $\rho$,o1 Conflict,77.0±0.2,False
+robustness,Member corruption $\rho$,o2 Acc,82.8±0.0,False
+robustness,Member corruption $\rho$,o2 Conflict,73.8±0.3,False
+robustness,Member corruption $\rho$,Level,0.5,False
+robustness,Member corruption $\rho$,o1 Acc,73.7±0.0,False
+robustness,Member corruption $\rho$,o1 Conflict,67.6±0.2,False
+robustness,Member corruption $\rho$,o2 Acc,73.4±0.0,False
+robustness,Member corruption $\rho$,o2 Conflict,59.5±0.3,False
+robustness,Member corruption $\rho$,Level,0.75,False
+robustness,Member corruption $\rho$,o1 Acc,63.1±0.0,False
+robustness,Member corruption $\rho$,o1 Conflict,56.4±0.1,False
+robustness,Member corruption $\rho$,o2 Acc,65.6±0.1,False
+robustness,Member corruption $\rho$,o2 Conflict,59.7±0.2,False
+robustness,Member corruption $\rho$,Level,1,False
+robustness,Member corruption $\rho$,o1 Acc,55.4±0.0,False
+robustness,Member corruption $\rho$,o1 Conflict,47.4±0.1,False
+robustness,Member corruption $\rho$,o2 Acc,59.2±0.0,False
+robustness,Member corruption $\rho$,o2 Conflict,48.6±0.7,False
+robustness,Member coverage $\kappa$,Level,1,False
+robustness,Member coverage $\kappa$,o1 Acc,95.0±0.0,False
+robustness,Member coverage $\kappa$,o1 Conflict,93.2±0.0,False
+robustness,Member coverage $\kappa$,o2 Acc,92.6±0.2,False
+robustness,Member coverage $\kappa$,o2 Conflict,79.5±0.6,False
+robustness,Member coverage $\kappa$,Level,0.9,False
+robustness,Member coverage $\kappa$,o1 Acc,91.8±0.0,False
+robustness,Member coverage $\kappa$,o1 Conflict,87.2±0.1,False
+robustness,Member coverage $\kappa$,o2 Acc,88.8±0.1,False
+robustness,Member coverage $\kappa$,o2 Conflict,77.4±0.3,False
+robustness,Member coverage $\kappa$,Level,0.75,False
+robustness,Member coverage $\kappa$,o1 Acc,85.9±0.0,False
+robustness,Member coverage $\kappa$,o1 Conflict,79.7±0.0,False
+robustness,Member coverage $\kappa$,o2 Acc,85.9±0.0,False
+robustness,Member coverage $\kappa$,o2 Conflict,65.2±0.2,False
+robustness,Member coverage $\kappa$,Level,0.5,False
+robustness,Member coverage $\kappa$,o1 Acc,75.5±0.0,False
+robustness,Member coverage $\kappa$,o1 Conflict,64.4±0.0,False
+robustness,Member coverage $\kappa$,o2 Acc,78.2±0.0,False
+robustness,Member coverage $\kappa$,o2 Conflict,56.5±0.1,False
+robustness,Member coverage $\kappa$,Level,0.25,False
+robustness,Member coverage $\kappa$,o1 Acc,67.9±0.0,False
+robustness,Member coverage $\kappa$,o1 Conflict,54.4±0.1,False
+robustness,Member coverage $\kappa$,o2 Acc,68.3±0.1,False
+robustness,Member coverage $\kappa$,o2 Conflict,46.0±0.1,False
+router,"learned router (deployed checkpoints, seeds 0-2, v4.2.5 runtime)",POPE-A F1↑,86.9±2.8 (3),False
+router,"learned router (deployed checkpoints, seeds 0-2, v4.2.5 runtime)",GQA↑,59.8±1.5 (3),True
+router,"learned router (deployed checkpoints, seeds 0-2, v4.2.5 runtime)",CHAIR_s↓,32.7±2.5 (3),False
+router,oracle concepts (gold concepts fed to the router),POPE-A F1↑,86.9±2.8 (3),False
+router,oracle concepts (gold concepts fed to the router),GQA↑,59.8±1.6 (3),True
+router,oracle concepts (gold concepts fed to the router),CHAIR_s↓,32.7±2.5 (3),False
+router,random concepts,POPE-A F1↑,87.1±2.7 (3),True
+router,random concepts,GQA↑,59.7±1.7 (3),False
+router,random concepts,CHAIR_s↓,32.5±1.3 (3),True
+sweep_dev_a,AGCA lambda=0.0,GQA-dev acc,76.1±1.2 (3),False
+sweep_dev_a,AGCA lambda=0.25,GQA-dev acc,76.1±1.0 (3),False
+sweep_dev_a,AGCA lambda=0.5 *,GQA-dev acc,76.1±1.4 (3),False
+sweep_dev_a,AGCA lambda=1.0,GQA-dev acc,76.1±1.3 (3),False
+sweep_dev_a,AGCA lambda=2.0,GQA-dev acc,76.1±1.1 (3),False
+sweep_dev_a,router k=1,GQA-dev acc,76.3±1.2 (3),False
+sweep_dev_a,router k=4,GQA-dev acc,76.1±1.4 (3),False
+sweep_dev_a,router k=8 *,GQA-dev acc,76.1±1.4 (3),False
+sweep_dev_a,router k=16,GQA-dev acc,76.0±1.4 (3),False
+sweep_dev_a,router k=32,GQA-dev acc,76.1±1.2 (3),False
+sweep_dev_b,CRD beta0=1.0,OCR-in dev↑,40.7±0.8 (3),False
+sweep_dev_b,CRD beta0=1.0,OVC dev↓,1.1±0.0 (3),True
+sweep_dev_b,CRD beta0=1.0,CHAIR_s dev↓,32.8±2.0 (3),True
+sweep_dev_b,CRD beta0=2.0,OCR-in dev↑,41.3±0.6 (3),True
+sweep_dev_b,CRD beta0=2.0,OVC dev↓,1.1±0.0 (3),True
+sweep_dev_b,CRD beta0=2.0,CHAIR_s dev↓,33.7±1.8 (3),False
+sweep_dev_b,CRD beta0=4.0 *,OCR-in dev↑,40.8±0.8 (3),False
+sweep_dev_b,CRD beta0=4.0 *,OVC dev↓,1.1±0.0 (3),True
+sweep_dev_b,CRD beta0=4.0 *,CHAIR_s dev↓,33.3±2.8 (3),False
+sweep_dev_b,CRD beta0=8.0,OCR-in dev↑,40.8±0.8 (3),False
+sweep_dev_b,CRD beta0=8.0,OVC dev↓,1.1±0.0 (3),True
+sweep_dev_b,CRD beta0=8.0,CHAIR_s dev↓,33.0±2.8 (3),False
+verification,Nonempty extraction C_ext,Rate (\%) mean ± SD,100.0 ± 0.0,False
+verification,Nonempty extraction C_ext,n runs,5,False
+verification,Nonempty extraction C_ext,n n/a,0,False
+verification,Nonempty extraction C_ext,numerator / denominator (per run),200/200 ; 200/200 ; 200/200 ; 200/200 ; 200/200,False
+verification,Assertion linking C_link,Rate (\%) mean ± SD,100.0 ± 0.0,False
+verification,Assertion linking C_link,n runs,5,False
+verification,Assertion linking C_link,n n/a,0,False
+verification,Assertion linking C_link,numerator / denominator (per run),4065/4065 ; 3972/3972 ; 4097/4097 ; 4095/4095 ; 4209/4209,False
+verification,Response eligibility C_elig,Rate (\%) mean ± SD,100.0 ± 0.0,False
+verification,Response eligibility C_elig,n runs,5,False
+verification,Response eligibility C_elig,n n/a,0,False
+verification,Response eligibility C_elig,numerator / denominator (per run),200/200 ; 200/200 ; 200/200 ; 200/200 ; 200/200,False
+verification,Local pass P_local,Rate (\%) mean ± SD,1.9 ± 0.6,False
+verification,Local pass P_local,n runs,5,False
+verification,Local pass P_local,n n/a,0,False
+verification,Local pass P_local,numerator / denominator (per run),78/4065 ; 84/3972 ; 44/4097 ; 109/4095 ; 67/4209,False
+verification,Eligible joint pass P_joint$|$elig,Rate (\%) mean ± SD,0.0 ± 0.0,False
+verification,Eligible joint pass P_joint$|$elig,n runs,5,False
+verification,Eligible joint pass P_joint$|$elig,n n/a,0,False
+verification,Eligible joint pass P_joint$|$elig,numerator / denominator (per run),0/200 ; 0/200 ; 0/200 ; 0/200 ; 0/200,False
+verification,"All-response joint pass P_joint,all",Rate (\%) mean ± SD,0.0 ± 0.0,False
+verification,"All-response joint pass P_joint,all",n runs,5,False
+verification,"All-response joint pass P_joint,all",n n/a,0,False
+verification,"All-response joint pass P_joint,all",numerator / denominator (per run),0/200 ; 0/200 ; 0/200 ; 0/200 ; 0/200,False

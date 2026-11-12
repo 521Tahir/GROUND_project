@@ -1,0 +1,721 @@
+{
+ "rows": [
+  {
+   "method": "LLaVA-1.5-7B frozen backbone",
+   "key": "llava_1_5_7b",
+   "params": "0 trainable",
+   "POPE acc": [
+    85.66,
+    1.4976648490233047,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-R F1": [
+    86.13482637365063,
+    2.6150987528032372,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-P F1": [
+    84.98897849987287,
+    1.0996160088598739,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-A F1": [
+    81.94721681859998,
+    4.223408689601079,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-A prec": [
+    87.76415739635134,
+    4.43162719263013,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-A rec": [
+    76.87293056659979,
+    4.23913868620254,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "yes-rate": [
+    41.7457636959029,
+    0.5192366950265733,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_pope_n1000_s0/metrics.json"
+   ],
+   "AMBER-d F1": [
+    76.34,
+    0.960728889958033,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_amber_d_n3000_s2/metrics.json"
+   ],
+   "CHAIR_s": [
+    49.08,
+    1.2537942414925993,
+    5
+   ],
+   "CHAIR_s_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s3/metrics.json"
+   ],
+   "CHAIR_i": [
+    25.277382044923122,
+    0.6116024800153318,
+    5
+   ],
+   "CHAIR_i_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_llava_1_5_7b_captions_n500_s3/metrics.json"
+   ],
+   "GQA": [
+    59.019999999999996,
+    0.8642916174532754,
+    5
+   ],
+   "GQA_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_gqa_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_gqa_n1000_s1/metrics.json"
+   ],
+   "MMMU": [
+    36.12750885478158,
+    0.0,
+    5
+   ],
+   "MMMU_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_llava_1_5_7b_mmmu_n847_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_llava_1_5_7b_mmmu_n847_s2/metrics.json"
+   ]
+  },
+  {
+   "method": "LLaVA-1.5 + GROUND, legacy runtime (v4.2.5, E06)",
+   "key": "ground_llava_gx23",
+   "params": "lens L28; fusion 0.713/1.516/0.004",
+   "POPE acc": [
+    86.08,
+    0.7981227975693999,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-R F1": [
+    90.72430006239465,
+    1.989554878246588,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-P F1": [
+    85.26570187748885,
+    1.1000820574671877,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-A F1": [
+    82.69721771381447,
+    3.675910937177135,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-A prec": [
+    78.77206047668867,
+    3.846256760504659,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "POPE-A rec": [
+    87.0617219495592,
+    3.79777555713761,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "yes-rate": [
+    50.51029018750891,
+    0.9144707874147221,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_pope_n1000_s0/metrics.json"
+   ],
+   "AMBER-d F1": null,
+   "AMBER-d F1_src": [],
+   "CHAIR_s": [
+    48.919999999999995,
+    0.8671793355471527,
+    5
+   ],
+   "CHAIR_s_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s0/metrics.json"
+   ],
+   "CHAIR_i": [
+    25.5556775458631,
+    0.3131385356974041,
+    5
+   ],
+   "CHAIR_i_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_captions_n500_s0/metrics.json"
+   ],
+   "GQA": [
+    59.04,
+    0.915423399307667,
+    5
+   ],
+   "GQA_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s4/metrics.json"
+   ],
+   "MMMU": [
+    35.846324261013784,
+    0.7167760382188241,
+    5
+   ],
+   "MMMU_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n794_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n798_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n796_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n797_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n796_s4/metrics.json"
+   ]
+  },
+  {
+   "method": "LLaVA-1.5 + GROUND, v4.2.7 claim rule (DEV-refit fusion)",
+   "key": "ground_llava_gx23s",
+   "params": "same checkpoints llava_gx23_s0-4; captions = config B (S-CRD gamma_O=8, not re-selected on LLaVA DEV); GQA/MMMU reused from E06 (claim rule does not touch reasoning)",
+   "POPE acc": [
+    86.11999999999999,
+    1.6452963258939095,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-R F1": [
+    87.44221740293821,
+    2.6752942502248156,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-P F1": [
+    85.21528220593666,
+    1.2911095222534748,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A F1": [
+    82.6161263473762,
+    4.290601779830224,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A prec": [
+    86.69212395202156,
+    3.8174842292159146,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "POPE-A rec": [
+    78.92124255342331,
+    4.767452112952833,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "yes-rate": [
+    43.19738154840454,
+    0.3300315474620661,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_pope_n1000_s1/metrics.json"
+   ],
+   "AMBER-d F1": [
+    76.36,
+    0.8961026726887957,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_amber_d_n3000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_amber_d_n3000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_amber_d_n3000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23s_amber_d_n3000_s4/metrics.json"
+   ],
+   "CHAIR_s": [
+    48.919999999999995,
+    0.8671793355471527,
+    5
+   ],
+   "CHAIR_s_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s4/metrics.json"
+   ],
+   "CHAIR_i": [
+    25.5556775458631,
+    0.3131385356974041,
+    5
+   ],
+   "CHAIR_i_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E9/E9_ground_llava_gx23c8_captions_n500_s4/metrics.json"
+   ],
+   "GQA": [
+    59.04,
+    0.915423399307667,
+    5
+   ],
+   "GQA_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_gqa_n1000_s4/metrics.json"
+   ],
+   "MMMU": [
+    35.846324261013784,
+    0.7167760382188241,
+    5
+   ],
+   "MMMU_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n794_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n798_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n796_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n797_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E06/E06_ground_llava_gx23_mmmu_n796_s4/metrics.json"
+   ]
+  },
+  {
+   "method": "Qwen2.5-VL-7B frozen backbone",
+   "key": "qwen2_5_vl_7b",
+   "params": "",
+   "POPE acc": [
+    87.58,
+    0.8167006795638156,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-R F1": [
+    86.98042165824486,
+    1.3643216034951668,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-P F1": [
+    85.78429875740862,
+    1.4690620749437382,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-A F1": [
+    86.31636640236238,
+    2.7756476103945245,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-A prec": [
+    93.10248323609936,
+    2.725581670014005,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "POPE-A rec": [
+    80.53991596088584,
+    3.971401995533758,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "yes-rate": [
+    40.9752359006788,
+    1.5653802653730604,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_pope_n1000_s4/metrics.json"
+   ],
+   "AMBER-d F1": [
+    87.42,
+    0.4549725266430964,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_amber_d_n3000_s3/metrics.json"
+   ],
+   "CHAIR_s": [
+    33.36,
+    2.1137644144984558,
+    5
+   ],
+   "CHAIR_s_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1/metrics.json"
+   ],
+   "CHAIR_i": [
+    16.7539872887885,
+    0.669337616561649,
+    5
+   ],
+   "CHAIR_i_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E03/E03_qwen2_5_vl_7b_captions_n500_s1/metrics.json"
+   ],
+   "GQA": [
+    60.22,
+    1.3845576911057205,
+    5
+   ],
+   "GQA_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_qwen2_5_vl_7b_gqa_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_gqa_n1000_s1/metrics.json"
+   ],
+   "MMMU": [
+    52.6564344746163,
+    0.0,
+    5
+   ],
+   "MMMU_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E02/E02_qwen2_5_vl_7b_mmmu_n847_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E04/E04_qwen2_5_vl_7b_mmmu_n847_s4/metrics.json"
+   ]
+  },
+  {
+   "method": "Qwen2.5-VL + GROUND deployed (v4.2.7)",
+   "key": "ground_gx23s",
+   "params": "",
+   "POPE acc": [
+    89.96000000000001,
+    0.6913754406977449,
+    5
+   ],
+   "POPE acc_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-R F1": [
+    91.1131097537827,
+    1.5061825871067285,
+    5
+   ],
+   "POPE-R F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-P F1": [
+    89.50875532010863,
+    1.3022431071488965,
+    5
+   ],
+   "POPE-P F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-A F1": [
+    88.25821772687166,
+    2.185773144160463,
+    5
+   ],
+   "POPE-A F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-A prec": [
+    88.07194892083598,
+    3.232704326145416,
+    5
+   ],
+   "POPE-A prec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "POPE-A rec": [
+    88.49803414089774,
+    2.1112478806008927,
+    5
+   ],
+   "POPE-A rec_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "yes-rate": [
+    46.58929801723015,
+    1.5048555880571846,
+    5
+   ],
+   "yes-rate_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_pope_n1000_s3/metrics.json"
+   ],
+   "AMBER-d F1": [
+    87.12,
+    0.6457553716385165,
+    5
+   ],
+   "AMBER-d F1_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s2/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_amber_d_n3000_s0/metrics.json"
+   ],
+   "CHAIR_s": null,
+   "CHAIR_s_src": [],
+   "CHAIR_i": null,
+   "CHAIR_i_src": [],
+   "GQA": [
+    60.08,
+    1.1300442469213325,
+    5
+   ],
+   "GQA_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_gqa_n1000_s2/metrics.json"
+   ],
+   "MMMU": [
+    52.98701298701299,
+    0.2818733503261692,
+    5
+   ],
+   "MMMU_src": [
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s4/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s3/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s0/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s1/metrics.json",
+    "/ceph_data/tahirahmad/GROUND_v2/results/E55/E55_ground_gx23s_mmmu_n847_s2/metrics.json"
+   ]
+  }
+ ],
+ "note": "E9 \u2014 LLaVA-1.5-7B replication under the v4.2.7 claim rule (retrained transfer: per-backbone Stage-II modules, lens layer L28, per-backbone DEV fusion). Reads POPE (n=1000/seed) and\nAMBER-d (n=3000) metrics for: frozen backbone; evidence-only fusion without ontology closure/conflict (no hierarchy lift,\nlambda_c = 0; `ground_gx23s_notbox`, DEV-refit fusion); generic write-back control (`ground_e35_writeback_v427`, DEV-refit\nfusion); LoRA-only (`ground_e35_lora_only`, no claim branch, unaffected by the claim-rule change); deployed GROUND\n(`ground_gx23s`); w/o claim fusion (`ground_gx23s_nofusion`). Trainable parameters/steps from E43 where recorded.",
+ "generated_utc": "2026-10-08T07:18:42Z"
+}

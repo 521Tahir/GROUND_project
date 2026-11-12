@@ -1,0 +1,5 @@
+exp: eval_wave1
+method: qwen2_5_vl_7b
+benchmark: mmmu
+seed: 0
+cmd: python -m ground.eval.harness --model 'qwen2_5_vl_7b' --method-name qwen2_5_vl_7b --benchmark mmmu --n 1000 --seed 0 --exp E04

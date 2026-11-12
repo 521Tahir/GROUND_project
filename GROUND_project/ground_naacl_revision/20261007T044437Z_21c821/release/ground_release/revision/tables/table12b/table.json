@@ -1,0 +1,216 @@
+{
+ "title": "DEV sweep of the CRD strength (captions dev n=200; seeds 0-2). The reviewed PDF's beta0=4 row (68.4/0.4/24.4) was the TEST main-result row pasted by mistake; the DEV values are below.",
+ "columns": [
+  "OCR-in dev\u2191",
+  "OVC dev\u2193",
+  "CHAIR_s dev\u2193"
+ ],
+ "rows": [
+  {
+   "row": "CRD beta0=1.0",
+   "OCR-in dev\u2191": {
+    "text": "40.7\u00b10.8 (3)",
+    "mean": 40.666666666666664,
+    "sd": 0.7637626158259734,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "OVC dev\u2193": {
+    "text": "1.1\u00b10.0 (3)",
+    "mean": 1.0816666666666668,
+    "sd": 0.01258305739211787,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s dev\u2193": {
+    "text": "32.8\u00b12.0 (3)",
+    "mean": 32.833333333333336,
+    "sd": 2.0207259421636903,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b01.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "CRD beta0=2.0",
+   "OCR-in dev\u2191": {
+    "text": "41.3\u00b10.6 (3)",
+    "mean": 41.333333333333336,
+    "sd": 0.5773502691896257,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "OVC dev\u2193": {
+    "text": "1.1\u00b10.0 (3)",
+    "mean": 1.0633333333333332,
+    "sd": 0.02020725942163691,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s dev\u2193": {
+    "text": "33.7\u00b11.8 (3)",
+    "mean": 33.666666666666664,
+    "sd": 1.755942292142123,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b02.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "CRD beta0=4.0 *",
+   "OCR-in dev\u2191": {
+    "text": "40.8\u00b10.8 (3)",
+    "mean": 40.833333333333336,
+    "sd": 0.7637626158259734,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "OVC dev\u2193": {
+    "text": "1.1\u00b10.0 (3)",
+    "mean": 1.0633333333333332,
+    "sd": 0.028431203515386614,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s dev\u2193": {
+    "text": "33.3\u00b12.8 (3)",
+    "mean": 33.333333333333336,
+    "sd": 2.8431203515386634,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b04.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "row": "CRD beta0=8.0",
+   "OCR-in dev\u2191": {
+    "text": "40.8\u00b10.8 (3)",
+    "mean": 40.833333333333336,
+    "sd": 0.7637626158259734,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "OVC dev\u2193": {
+    "text": "1.1\u00b10.0 (3)",
+    "mean": 1.0616666666666668,
+    "sd": 0.029297326385411538,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   },
+   "CHAIR_s dev\u2193": {
+    "text": "33.0\u00b12.8 (3)",
+    "mean": 33.0,
+    "sd": 2.7838821814150108,
+    "n": 3,
+    "sources": [
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s0",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s1",
+     "/ceph_data/<USER>/GROUND_v2/results/E10/E10_ground_gx23_b08.0_dev_captions_n200_s2"
+    ],
+    "seeds": [
+     0,
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "notes": [],
+ "generated_utc": "2026-10-08T07:15:09Z"
+}

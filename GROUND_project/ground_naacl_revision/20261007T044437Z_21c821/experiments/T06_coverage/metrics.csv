@@ -1,0 +1,6 @@
+run,seed,N,N_ext,A,R,N_elig,N_local,N_joint,N_symbolic_fail,C_ext,C_link,C_elig,P_local,P_joint_elig,P_joint_all,source,ccr_assertion
+E57_ground_gx23s_certify_n200_s0,0,200,200,4065,4065,200,78,0,35,100.0,100.0,100.0,1.918819188191882,0.0,0.0,/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s0/metrics.json,0.01918819188191882
+E57_ground_gx23s_certify_n200_s1,1,200,200,3972,3972,200,84,0,30,100.0,100.0,100.0,2.1148036253776437,0.0,0.0,/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s1/metrics.json,0.021148036253776436
+E57_ground_gx23s_certify_n200_s2,2,200,200,4097,4097,200,44,0,45,100.0,100.0,100.0,1.0739565535757871,0.0,0.0,/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s2/metrics.json,0.010739565535757872
+E57_ground_gx23s_certify_n200_s3,3,200,200,4095,4095,200,109,0,24,100.0,100.0,100.0,2.6617826617826617,0.0,0.0,/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s3/metrics.json,0.026617826617826617
+E57_ground_gx23s_certify_n200_s4,4,200,200,4209,4209,200,67,0,37,100.0,100.0,100.0,1.5918270373010217,0.0,0.0,/ceph_data/tahirahmad/GROUND_v2/results/E57/E57_ground_gx23s_certify_n200_s4/metrics.json,0.015918270373010215

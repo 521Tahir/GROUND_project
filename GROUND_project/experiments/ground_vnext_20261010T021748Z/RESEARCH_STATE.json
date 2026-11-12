@@ -1,0 +1,65 @@
+{
+ "updated_utc": "2026-10-10T21:28:18Z",
+ "workspace": "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z",
+ "code": "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/code/GROUND_project (git worktree, branch vnext from v2-recovery f5238e3; repo root /home/tahirahmad)",
+ "instruction_file": "/home/tahirahmad/GROUND_project/Goal-Command-Final.txt",
+ "paper": "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/paper_source/GROUND_latest_20261010.pdf (content identical to the 2026-10-07 audited version)",
+ "concurrent_campaign": {
+  "path": "/home/tahirahmad/GROUND_Code-Cursor/experiments/ground_recovery_vnext_20261009T0532Z",
+  "owner": "user's Cursor session",
+  "activity": "locked CHAIR mention-deletion test on GPUs 5-8, MMHal queued after; AMBER relation threshold study; GROUND-TL reasoning confirmation done",
+  "policy": "read-only; never touched; its results are consumed, not duplicated"
+ },
+ "gpus": {
+  "allowed": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "free_at_start": [
+   9
+  ],
+  "busy": "5-8: Cursor campaign + user's tahir_Ont-code scoring"
+ },
+ "phase": "All paper tables generated (KG/Ontology-RAG excluded by author); OntoControl confirmed on Qwen/LLaVA/InternVL; domain+efficiency complete; FINAL_REPORT written. Next: fix METHODOLOGY.md discrepancies, integrate tables into manuscript.",
+ "deliverables_done": [
+  "research_audit/FULL_METHOD_AUDIT.md",
+  "research_audit/BASELINE_FAIRNESS_AUDIT.md",
+  "research_audit/REPRODUCTION_REPORT.md",
+  "research_audit/ROOT_CAUSE_ANALYSIS.md",
+  "research_audit/RESULT_PROVENANCE_AUDIT.csv",
+  "results/result_registry.{json,csv}",
+  "results/gap_dashboard.csv",
+  "methodology_candidates/C1..C3 + C2_B1_PROTOCOL.json",
+  "NOVELTY_AUDIT.md",
+  "CURRENT_BEST_MODEL.md",
+  "paper_tables/main_hallucination.tex, main_reasoning.tex (auto)",
+  "results/length_matched_chair.csv",
+  "results/chair_sense_diagnostic.csv",
+  "EXPERIMENT_LEDGER.csv (VNA1, VNA2, VNB1)"
+ ],
+ "weakest_metric": {
+  "metric": "CHAIR_s",
+  "gap": -15.16,
+  "best_baseline": "OPERA 17.6",
+  "note": "OPERA captions are 81 words / recall 47; recall-matched comparison required in addition"
+ },
+ "running": [],
+ "budget": {
+  "stage_A_configs_max": 8,
+  "stage_B_candidates_max": 2,
+  "gpu_policy": "GPU 9 + any card that frees; never preempt"
+ },
+ "blocked_on_user": [
+  "campaign ownership vs the concurrent Cursor session (unchanged)"
+ ],
+ "ontocontrol": {
+  "benchmark": "/home/tahirahmad/GROUND_project/experiments/ground_vnext_20261010T021748Z/ontocontrol (user_ontology.json, control_ontology.json, dev/test question files)",
+  "leaf_scores": "leafscores_fast_gx23_s{0..4}.jsonl",
+  "baselines": "baselines_{dev,test}_{user,control}.jsonl, llm_compiled.json",
+  "analysis": "scripts/oc_analyse.py (seed 0), scripts/oc_five_seed.py (5 seeds, writes paper_tables/ontocontrol.tex)",
+  "paper": "paper_final/GROUND_ONTO_SECTION.tex, paper_final/ONTOCONTROL_RESULTS_PATCH.md"
+ }
+}

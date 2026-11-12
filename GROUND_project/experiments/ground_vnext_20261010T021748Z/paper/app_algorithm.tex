@@ -1,0 +1,188 @@
+% =====================================================================================================
+% FINAL_GROUND_VNEXT_ALGORITHM.tex -- standalone-insertable pseudocode for the DEPLOYED GROUND v4.2.7
+% (configs A = ground_gx23s, B = ground_gx23c8; GROUND_POES_ETA=0). Companion of FINAL_GROUND_VNEXT_METHODOLOGY.tex:
+% equation labels eq:m-* refer to that file. Required packages: algorithm, algpseudocode, amsmath, amssymb.
+% Each block cites the code it follows in a LaTeX comment (% code: file::function). No experimental numbers.
+% =====================================================================================================
+
+\subsection{Algorithms}
+\label{app-sec:m-algorithms}
+
+% ---------------------------------------------------------------------------------------------- 1
+\begin{algorithm}[t]
+\caption{Ontology compilation (offline, once per T-Box and seed)}
+\label{app-alg:ground-compile}
+\begin{algorithmic}[1]
+\Require training T-Box $\mathcal{T}=(\mathcal{S},\mathcal{D},\mathcal{R})$ over $\mathcal{N}_C$; dimensions $d_E=d_H=128$; $S=32$ curvature subtrees
+\Ensure pruned T-Box $\mathcal{T}'$, frozen geometry $\{B(C),u_C,c_s,b_r\}$, closure oracle, signatures $(\phi,\chi,\xi,\xi_0)$
+\State $\mathrm{anc}(C)\gets$ transitive closure of $\mathcal{S}$ for all $C$ \Comment{store.py::TBox.sub\_closure}
+\State build oracle for $\mathrm{Disj}^*$, $\mathrm{Ref}$, $\mathrm{sat}$ from $\mathcal{D}$ and ${\uparrow}C$ \Comment{Eqs.~\eqref{app-eq:m-disj}--\eqref{app-eq:m-sat}; disjoint.py::DisjointOracle}
+\State initialise boxes with offsets decreasing in closure depth; Poincar\'e points near $0$; $c_s\gets1$
+% code: ground/train/stage1_geometry.py::main (depth-aware init); ground/geometry/manifold.py::ProductManifoldOntology.__init__
+\For{step $=1,\dots,n_{\text{steps}}$}
+  \State sample 4096 axioms per family and 2048 random pairs $(a,b)$
+  \State $\mathcal{L}\gets \mathbb{E}\,\ell_{\sqsubseteq}+\mathbb{E}\,\ell_\bot+0.2\,\mathbb{E}\,\ell_{\mathrm{neg}}$ \Comment{Eqs.~\eqref{app-eq:m-lsub},\eqref{app-eq:m-ldisj},\eqref{app-eq:m-lneg}}
+  \If{step $\ge 0.6\,n_{\text{steps}}$}
+    \State $\mathcal{L}\gets\mathcal{L}+0.5\,\mathbb{E}\,\ell_{\mathrm{cone}}+0.5\,\mathbb{E}\,\ell_{\mathrm{role}}$ \Comment{Eqs.~\eqref{app-eq:m-lrole},\eqref{app-eq:m-lcone}}
+  \EndIf
+  \State AdamW step on boxes, role bumps, curvatures; Riemannian Adam step on $u$; cosine schedules
+\EndFor
+% code: ground/train/stage1_geometry.py::main
+\State prune $\le5\%$ worst-realised axioms per family, keeping last-parent and protected-chain edges $\Rightarrow\mathcal{T}'$
+% code: ground/train/stage1_geometry.py::prune_tbox, _prune_mask
+\If{$\mathrm{fidelity}(\mathcal{T}')<0.95$} \State \textbf{abort} (stage 2 blocked) \EndIf
+% code: ground/geometry/fidelity.py::geometric_fidelity ; stage1_geometry.py::main (HARD GATE)
+\State rebuild closures and oracle on $\mathcal{T}'$ (all downstream components read $\mathcal{T}'$ only)
+\State fit $(\phi,\chi,\xi,\xi_0)$ to $\kappa$ in pre-$\tanh$ space; \textbf{abort} if held-out RMSE $>0.15$ \Comment{Eqs.~\eqref{app-eq:m-kappa}--\eqref{app-eq:m-sig}}
+% code: ground/modules/agca.py::ConceptSignatures.fit ; ground/train/stage2_mllm.py::build
+\State $W_{\mathrm{anc}}[c]\gets$ mean LM-head row over $\mathrm{tok}(c)$ for all $c$ (recomputed at every load) \Comment{Eq.~\eqref{app-eq:m-anchor}}
+% code: ground/modules/router.py::lexical_anchor
+\end{algorithmic}
+\end{algorithm}
+
+% ---------------------------------------------------------------------------------------------- 2
+\begin{algorithm}[t]
+\caption{Visual prefill and image ABox (once per image, inside the prefill pass)}
+\label{app-alg:ground-abox}
+\begin{algorithmic}[1]
+\Require hidden states $\{h_i\}_{i=1}^{T_v}$ of the visual tokens at layer $L_r$; grid $g_h\times g_w$; calibration $(\alpha,z_0,\tau_e)$
+\Ensure ABox $\mathcal{A}_I$: entities $\{e_k\}$, local ontology $\mathcal{T}_I$, posteriors $q(\cdot\mid e_k)$, evidence $\hat e(\cdot)$
+\For{$i=1,\dots,T_v$}
+  \State $a_i\gets W_{\mathrm{anc}}\,\mathrm{N}(h_i)$;\ \ $z_i\gets(a_i-\mathrm{mean}\,a_i)/(\mathrm{std}\,a_i+10^{-6})$;\ \ $p_i\gets\sigma(\alpha(z_i-z_0))$ \Comment{Eqs.~\eqref{app-eq:m-lens},\eqref{app-eq:m-calib}}
+  \State $\pi_i\gets\max_c p_i(c)$;\ \ $\hat c_i\gets\arg\max_c p_i(c)$
+\EndFor
+% code: ground/models/ground_vlm.py::GroundQwen._abox_hook ; ground/train/region_router.py::RegionHead.forward
+\State $\mathcal{F}\gets\{i:\pi_i\ge\tau_e\wedge\pi_i>n_i\}$ \Comment{Eq.~\eqref{app-eq:m-fg}}
+\State $\mathcal{E}\gets\emptyset$
+\ForAll{concepts $c$ with $\{i\in\mathcal{F}:\hat c_i=c\}\neq\emptyset$}
+  \ForAll{4-connected components $e$ of $\{i\in\mathcal{F}:\hat c_i=c\}$ with $|e|\ge2$}
+     \State add $e$ to $\mathcal{E}$ with type $c$ and strength $\varrho=\mathrm{mean}_{i\in e}p_i(c)$
+  \EndFor
+\EndFor
+\State keep the $24$ entities of largest $\varrho\,|e|$; $\mathcal{T}_I\gets\bigcup_k{\uparrow}c_k$
+% code: ground/modules/abox.py::build_abox, _components
+\ForAll{entities $e_k$}
+  \State $q(C\mid e_k)\gets\mathrm{mean}_{i\in e_k}p_i(C)$ for $C\in\mathcal{T}_I$
+  \ForAll{$C\in\mathcal{T}_I$ in order of decreasing $|\mathrm{anc}(C)|$} \Comment{children before parents}
+    \State $q(D\mid e_k)\gets\max\big(q(D\mid e_k),q(C\mid e_k)\big)$ for all $D\in\mathrm{anc}(C)\cap\mathcal{T}_I$ \Comment{Eq.~\eqref{app-eq:m-lift}}
+  \EndFor
+\EndFor
+\State $\mathrm{pool}_8(C)\gets$ mean of the $\min(8,T_v)$ largest $p_i(C)$, for all $C$ (one batched top-$k$)
+\State $\hat e(C)\gets\max\big(\mathbb{1}[C\in\mathcal{T}_I]\max_k q(C\mid e_k),\ \mathrm{pool}_8(C)\big)$ \Comment{Eq.~\eqref{app-eq:m-ehat}}
+% code: ground/modules/abox.py::build_abox (lift), ImageABox.e_hat, ImageABox._pooled_all
+\State $S(e_k)\gets\emptyset$ for all $k$ \Comment{assertion history of Eq.~\eqref{app-eq:m-conflict}}
+\State \Return $\mathcal{A}_I$ (cached for the whole generation)
+\end{algorithmic}
+\end{algorithm}
+
+% ---------------------------------------------------------------------------------------------- 3
+\begin{algorithm}[t]
+\caption{Generation with ontology interventions (configuration A or B)}
+\label{app-alg:ground-infer}
+\begin{algorithmic}[1]
+\Require image $I$, prompt $x$, configuration $\in\{\mathrm{A},\mathrm{B}\}$, frozen backbone $f_\theta$, $\eta=0$
+\Ensure output tokens $y$, confirmed assertions $\mathcal{P}=\{(\tilde x_j,C_j,\varepsilon_j,\text{mention}_j)\}$
+\State parse $x$ (first sentence) into an existence claim $C_q$ or $\bot$ \Comment{Section~\ref{sec:m-claims}; scrd.py::ClaimParser}
+\State \textbf{Prefill} $f_\theta(I,x)$: at layers $25,26$ add $\mathrm{B}_{tj}$ (Eq.~\eqref{app-eq:m-agca}) to text-row$\times$visual-column scores;
+       at layer $L_r$ run Algorithm~\ref{alg:ground-abox}
+% code: ground/models/ground_vlm.py::GroundQwen._agca_pre_hook, _abox_hook, set_batch_context
+\State mention open $\gets$ false;\ \ $C_{\mathrm{cur}}\gets\bot$;\ \ pending $\gets\emptyset$;\ \ $\mathcal{P}\gets\emptyset$
+\For{$t=1,2,\dots$ until end-of-sequence or the token budget}
+  \State $h_t\gets$ last-layer state at the last position;\ \ $\ell_t\gets$ backbone logits \Comment{no hidden-state change ($\eta=0$)}
+  \State $(\mathcal{I}_t,w_t,p_t)\gets$ router$(h_t)$;\ \ $\tilde x_t\gets\mathrm{LN}(W_Eh_t+b_E)$ \Comment{Eqs.~\eqref{app-eq:m-router}--\eqref{app-eq:m-proj}}
+  % code: ground/modules/omp.py::OMP.forward_identity ; ground/models/ground_vlm.py::GroundQwen._omp_hook (fast path, is_last)
+  \Statex \hspace{\algorithmicindent}\textit{(a) claim fusion -- configuration A, first step only}
+  \If{$t=1$ \textbf{and} $C_q\neq\bot$ \textbf{and} an image is present}
+     \State $m\gets\mathrm{LSE}_{\mathcal{Y}^{+}}\ell_t-\mathrm{LSE}_{\mathcal{Y}^{-}}\ell_t$;\ \ $\zeta\gets a\,m+b\,s_\exists(C_q)+c$ \Comment{Eqs.~\eqref{app-eq:m-claim},\eqref{app-eq:m-fuse}}
+     \State $M\gets\max_{\mathcal{Y}^{+}\cup\mathcal{Y}^{-}}\ell_t$;\ \ $\ell_t[\mathcal{Y}^{+}]\gets M+\zeta/2$;\ \ $\ell_t[\mathcal{Y}^{-}]\gets M-\zeta/2$ \Comment{Eq.~\eqref{app-eq:m-fuse-set}}
+  \EndIf
+  % code: ground/models/ground_vlm.py::GroundQwen.generate (_LazyFused first) ; ground/modules/scrd.py::claim_score_detail, FusedYesNo
+  \Statex \hspace{\algorithmicindent}\textit{(b) assertion confirmation (reads $y_{t-1}$)}
+  \ForAll{$(c,\rho,\tilde x)\in$ pending}
+     \If{$\rho_1=y_{t-1}$}
+        \State $\rho\gets(\rho_2,\dots)$
+        \If{$\rho=()$} \Comment{full name emitted, Eq.~\eqref{app-eq:m-assert}}
+           \State $C_{\mathrm{cur}}\gets c$;\ \ mention open $\gets$ true
+           \State $k^*\gets\arg\max_kq(c\mid e_k)$;\ \ $\varepsilon\gets\max(\hat e(c),q(c\mid e_{k^*}))$;\ \ $S(e_{k^*})\gets S(e_{k^*})\cup\{c\}$
+           \State $\mathcal{P}\gets\mathcal{P}\cup\{(\tilde x,c,\varepsilon,\text{mention id})\}$;\ \ remove from pending
+        \EndIf
+     \Else \State remove from pending
+     \EndIf
+  \EndFor
+  \If{$p_t>0.5$ \textbf{and} name$(\mathcal{I}_t[1])\notin$ stoplist}
+     \State add $(\mathcal{I}_t[1],\mathrm{tok}(\mathcal{I}_t[1]),\tilde x_t)$ to pending
+  \EndIf
+  % code: ground/models/ground_vlm.py::AssertConfirm.__call__
+  % DISCREPANCY (see METHODOLOGY file): the k*, epsilon and S(e) updates execute only when certificate points are captured
+  %   (_ctx["capture_cert"], set by ground/eval/certify.py); in plain generation S(e) stays empty.
+  \Statex \hspace{\algorithmicindent}\textit{(c) entity-scoped consistency decoding (A and B)}
+  \If{$y_{t-1}\in$ boundary tokens} \State mention open $\gets$ false;\ \ mention id $\gets$ mention id $+1$ \EndIf
+  \If{mention open}
+     \State $\beta_t\gets 4\min(1,\mathcal{H}(\mathrm{softmax}\,\ell_t)/H_0)$;\ \ $\ell_t(w)\gets\ell_t(w)-\beta_t\,\mathbb{1}[\mathrm{cpt}(w)\in\mathrm{Ref}(C_{\mathrm{cur}})]$ \Comment{Eqs.~\eqref{app-eq:m-crd-v},\eqref{app-eq:m-crd}}
+  \EndIf
+  % code: ground/modules/crd.py::BucketedCRD.__call__, _violation_per_concept
+  \Statex \hspace{\algorithmicindent}\textit{(d) span-level consistency decoding -- configuration B only}
+  \If{configuration $=\mathrm{B}$}
+     \State $k_t\gets\arg\max_{k:\,q(C_{\mathrm{cur}}\mid e_k)>0}q(C_{\mathrm{cur}}\mid e_k)$ (undefined if none)
+     \ForAll{$w\in\mathrm{top}_{20}(\ell_t)$ with $\mathcal{C}(w)\neq\emptyset$ and $w\notin\mathcal{Y}^{+}\cup\mathcal{Y}^{-}$}
+        \State compute $(\hat e_w,\mathrm{cf}_w)$ by Eq.~\eqref{app-eq:m-scrd-sel}
+        \State $\ell_t(w)\gets\ell_t(w)-\big[\gamma_v\min((\tau-\hat e_w)_+,1)+\gamma_O\,\mathrm{cf}_w\big]$ \Comment{Eq.~\eqref{app-eq:m-scrd}, $(\tau,\gamma_v,\gamma_O)=(0.3,2,8)$}
+     \EndFor
+  \EndIf
+  % code: ground/modules/scrd.py::SpanCRD.__call__, _entity_in_scope
+  \State $y_t\gets\arg\max_w\ell_t(w)$ \Comment{greedy}
+\EndFor
+\State \Return $y$, $\mathcal{P}$
+\end{algorithmic}
+\end{algorithm}
+
+% ---------------------------------------------------------------------------------------------- 4
+\begin{algorithm}[t]
+\caption{Output verification (local certificate)}
+\label{app-alg:ground-verify}
+\begin{algorithmic}[1]
+\Require assertions $\mathcal{P}$ of one generation; frozen geometry; T-Box oracle; $\mu=0.05$, $\tau_{\mathrm{ev}}=0.5$
+\Ensure per-assertion flags, generation flag, joint flag
+\ForAll{$(\tilde x,C,\varepsilon,\cdot)\in\mathcal{P}$}
+  \State $\mathrm{ok}\gets [L_C+\mu\le\tilde x\le U_C-\mu]$ \Comment{(ii) margin}
+  \State $\mathrm{ok}\gets\mathrm{ok}\wedge\mathrm{sat}(C)$ \Comment{(i) symbolic, Eq.~\eqref{app-eq:m-sat}}
+  \State $\mathrm{ok}\gets\mathrm{ok}\wedge\forall D\in\mathrm{anc}(C):L_D\le\tilde x\le U_D$ \Comment{(iii) entailments realised}
+  \State $\mathrm{ok}\gets\mathrm{ok}\wedge\forall E\in\mathrm{Ref}(C):\neg(L_E\le\tilde x\le U_E)$ \Comment{(iv) refutations realised}
+  \State $\mathrm{ok}\gets\mathrm{ok}\wedge(\varepsilon\ge\tau_{\mathrm{ev}})$ \Comment{(v) visual evidence}
+\EndFor
+% code: ground/modules/certificate.py::Certificate.certify_point ; ground/eval/certify.py::main (tau_evidence)
+\State generation certified $\gets(|\mathcal{P}|\ge1)\wedge$ all flags true \Comment{Eq.~\eqref{app-eq:m-cert}}
+\State joint $\gets$ certified $\wedge$ every assertion linked to a mention $\wedge$ $\forall$ mention groups $G$, $\forall C,C'\in G$: $\neg\mathrm{Disj}^*(C,C')$
+% code: ground/eval/certify.py::main (entity_consistent, eligible, joint)
+\State \Return flags (aggregated into $\mathrm{CCR}$ and $\mathrm{CCR}_{\mathrm{assert}}$)
+% code: ground/modules/certificate.py::ccr, ccr_assertion
+\end{algorithmic}
+\end{algorithm}
+
+% ---------------------------------------------------------------------------------------------- 5
+\begin{algorithm}[t]
+\caption{GROUND-ONTO: query answering under a user ontology}
+\label{app-alg:ground-onto}
+\begin{algorithmic}[1]
+\Require image $I$; leaf vocabulary $\mathcal{V}$; user ontologies $\{\mathcal{T}_u\}$ with query concepts; $(a,b,c)=(0.7005,0.8221,1.1399)$; threshold $\vartheta$ fitted on development images
+\Ensure decisions $\mathrm{holds}(Q,I;\mathcal{T}_u)$
+\Statex \textit{Per image (once):}
+\State encode the image prefix (system turn and user turn up to the end-of-vision token) once, keep its KV cache;
+       the prefill builds $\mathcal{A}_I$ (Algorithm~\ref{alg:ground-abox})
+\ForAll{$C\in\mathcal{V}$}
+   \State run only the suffix ``Is there a $C$ in the image? Answer yes or no.'' on a copy of the cached prefix
+   \State $m(C\mid I)\gets\mathrm{LSE}_{\mathcal{Y}^{+}}\ell-\mathrm{LSE}_{\mathcal{Y}^{-}}\ell$ \Comment{Eq.~\eqref{app-eq:m-margin}}
+   \State $\hat e(C\mid I)\gets\hat e(C)$ if $C\in\mathcal{N}_C$ else $0$;\ \ $s(C\mid I)\gets a\,m+b\,\hat e+c$ \Comment{Eq.~\eqref{app-eq:m-leafscore}}
+\EndFor
+% code: scripts/vnext/oc_leafscores_fast.py::score_image ; workspace scripts/oc_analyse.py::leaf (how = "fused")
+\Statex \textit{Per user ontology (once, image-independent):}
+\ForAll{query concepts $Q$ of $\mathcal{T}_u$}
+   \State $\mathrm{leaves}(Q)\gets\{C\in\mathcal{V}:C\ \text{reaches}\ Q\ \text{in the inclusion graph of}\ \mathcal{T}_u\}$ \Comment{Eq.~\eqref{app-eq:m-leaves}}
+\EndFor
+% code: scripts/vnext/build_ontocontrol.py (compiled "members": union / remove / add closure over COCO leaves)
+\Statex \textit{Per query (no model call):}
+\If{$\mathrm{leaves}(Q)=\emptyset$} \State \Return false \EndIf
+\State \Return $\big[\max_{C\in\mathrm{leaves}(Q)}s(C\mid I)>\vartheta\big]$ \Comment{Eq.~\eqref{app-eq:m-decide}}
+% code: workspace scripts/oc_analyse.py::ground_score (-99 for an empty member list), fit_t, metr
+\end{algorithmic}
+\end{algorithm}

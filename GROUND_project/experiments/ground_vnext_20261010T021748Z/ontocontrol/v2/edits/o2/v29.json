@@ -1,0 +1,956 @@
+{
+ "mork": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "handbag",
+     "truck",
+     "giraffe"
+    ]
+   }
+  ],
+  "members": [
+   "giraffe",
+   "handbag",
+   "truck"
+  ]
+ },
+ "trelk": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "remote",
+     "tv",
+     "baseball bat",
+     "motorcycle",
+     "car",
+     "train",
+     "tennis racket",
+     "bicycle",
+     "o2_new6"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "car"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "bicycle",
+   "fork",
+   "hot dog",
+   "motorcycle",
+   "remote",
+   "sports ball",
+   "tennis racket",
+   "train",
+   "tv"
+  ]
+ },
+ "vimble": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sink",
+     "cell phone",
+     "apple",
+     "sheep",
+     "fork"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "sheep",
+   "sink"
+  ]
+ },
+ "dax": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "tie",
+     "pizza"
+    ]
+   }
+  ],
+  "members": [
+   "pizza",
+   "tie"
+  ]
+ },
+ "norf": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "toothbrush",
+     "kite",
+     "keyboard",
+     "o2_new8"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "parking meter"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "keyboard",
+   "kite",
+   "toothbrush"
+  ]
+ },
+ "jabe": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "truck",
+     "baseball bat",
+     "airplane",
+     "snowboard",
+     "tv",
+     "frisbee",
+     "giraffe",
+     "apple"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "frisbee",
+   "giraffe",
+   "snowboard",
+   "truck",
+   "tv"
+  ]
+ },
+ "snib": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "prell",
+     "mork",
+     "stop sign",
+     "o2_new14"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "donut",
+   "giraffe",
+   "handbag",
+   "stop sign",
+   "toaster",
+   "toilet",
+   "truck"
+  ]
+ },
+ "hux": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vimble",
+     "mork",
+     "stop sign"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "cell phone",
+   "fork",
+   "giraffe",
+   "handbag",
+   "sheep",
+   "sink",
+   "stop sign"
+  ]
+ },
+ "plonk": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "renamed4",
+     "renamed3",
+     "tv",
+     "o2_new2"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "bench",
+   "book",
+   "chair",
+   "dining table",
+   "donut",
+   "parking meter",
+   "person",
+   "snowboard",
+   "spoon",
+   "stop sign",
+   "toilet",
+   "truck",
+   "tv"
+  ]
+ },
+ "drane": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "renamed3",
+     "renamed12",
+     "toaster"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "donut",
+   "stop sign",
+   "toaster",
+   "toilet"
+  ]
+ },
+ "wug": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "toma",
+     "dax"
+    ]
+   }
+  ],
+  "members": [
+   "pizza",
+   "tie"
+  ]
+ },
+ "quiv": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "snib",
+     "vimble"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "bed",
+   "book",
+   "broccoli",
+   "cell phone",
+   "chair",
+   "couch",
+   "donut",
+   "fork",
+   "giraffe",
+   "handbag",
+   "sheep",
+   "sink",
+   "stop sign",
+   "toaster",
+   "toilet",
+   "truck"
+  ]
+ },
+ "blicket": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "renamed11",
+     "norf"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "sheep"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "dog"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "dog",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "keyboard",
+   "kite",
+   "potted plant",
+   "sink",
+   "snowboard",
+   "toothbrush",
+   "truck",
+   "tv"
+  ]
+ },
+ "vehicle": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "airplane",
+     "bicycle",
+     "boat",
+     "bus",
+     "car",
+     "motorcycle",
+     "train",
+     "truck",
+     "o2_new15"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "truck",
+     "motorcycle"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "sheep",
+     "backpack"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "backpack",
+   "bicycle",
+   "boat",
+   "bus",
+   "car",
+   "sheep",
+   "skateboard",
+   "snowboard",
+   "train"
+  ]
+ },
+ "food": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "apple",
+     "banana",
+     "broccoli",
+     "cake",
+     "carrot",
+     "donut",
+     "norf",
+     "orange",
+     "pizza",
+     "sandwich"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "carrot",
+     "orange"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "scissors",
+     "umbrella"
+    ]
+   }
+  ],
+  "members": [
+   "apple",
+   "banana",
+   "broccoli",
+   "cake",
+   "cell phone",
+   "donut",
+   "keyboard",
+   "kite",
+   "pizza",
+   "sandwich",
+   "scissors",
+   "toothbrush",
+   "umbrella"
+  ]
+ },
+ "furniture": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bed",
+     "chair",
+     "couch",
+     "dining table",
+     "potted plant",
+     "toilet"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "toilet",
+     "dining table"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "cell phone",
+     "car"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "car",
+   "cell phone",
+   "chair",
+   "couch",
+   "potted plant"
+  ]
+ },
+ "electronic": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "keyboard",
+     "laptop",
+     "mouse",
+     "remote",
+     "tv"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "laptop",
+     "cell phone"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "horse",
+     "hair drier"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "horse",
+   "keyboard",
+   "mouse",
+   "remote",
+   "tv"
+  ]
+ },
+ "kitchenware": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bottle",
+     "bowl",
+     "cup",
+     "fork",
+     "knife",
+     "spoon",
+     "wine glass"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "cup",
+     "fork"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "chair",
+     "vase"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "mouse"
+    ]
+   }
+  ],
+  "members": [
+   "bottle",
+   "bowl",
+   "chair",
+   "knife",
+   "mouse",
+   "spoon",
+   "vase",
+   "wine glass"
+  ]
+ },
+ "sports equipment": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "baseball bat",
+     "baseball glove",
+     "frisbee",
+     "kite",
+     "skateboard",
+     "skis",
+     "snowboard",
+     "sports ball",
+     "surfboard",
+     "tennis racket"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "tennis racket",
+     "sports ball"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "clock",
+     "bottle"
+    ]
+   }
+  ],
+  "members": [
+   "baseball bat",
+   "baseball glove",
+   "bottle",
+   "clock",
+   "frisbee",
+   "kite",
+   "skateboard",
+   "skis",
+   "snowboard",
+   "surfboard"
+  ]
+ },
+ "renamed1": {
+  "family": "F3",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "snib",
+     "norf"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "book",
+   "broccoli",
+   "cell phone",
+   "chair",
+   "couch",
+   "donut",
+   "giraffe",
+   "handbag",
+   "keyboard",
+   "kite",
+   "stop sign",
+   "toaster",
+   "toilet",
+   "toothbrush",
+   "truck"
+  ]
+ },
+ "o2_new2": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "snowboard",
+     "truck"
+    ]
+   }
+  ],
+  "members": [
+   "snowboard",
+   "truck"
+  ]
+ },
+ "renamed3": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "stop sign",
+     "book",
+     "toilet"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "donut"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "donut",
+   "stop sign",
+   "toilet"
+  ]
+ },
+ "renamed4": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "dining table",
+     "traffic light",
+     "person",
+     "airplane",
+     "parking meter",
+     "chair",
+     "spoon",
+     "bench"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "traffic light"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "bench",
+   "chair",
+   "dining table",
+   "parking meter",
+   "person",
+   "spoon"
+  ]
+ },
+ "renamed5": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "toaster",
+     "hair drier",
+     "o2_new10"
+    ]
+   }
+  ],
+  "members": [
+   "hair drier",
+   "mouse",
+   "toaster",
+   "tv"
+  ]
+ },
+ "o2_new6": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "sports ball",
+     "fork"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "hot dog"
+    ]
+   }
+  ],
+  "members": [
+   "fork",
+   "hot dog",
+   "sports ball"
+  ]
+ },
+ "renamed7": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "train",
+     "microwave"
+    ]
+   }
+  ],
+  "members": [
+   "microwave",
+   "train"
+  ]
+ },
+ "o2_new8": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "cell phone",
+     "parking meter"
+    ]
+   }
+  ],
+  "members": [
+   "cell phone",
+   "parking meter"
+  ]
+ },
+ "o2_new9": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "umbrella"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "umbrella"
+  ]
+ },
+ "o2_new10": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "mouse",
+     "tv"
+    ]
+   }
+  ],
+  "members": [
+   "mouse",
+   "tv"
+  ]
+ },
+ "renamed11": {
+  "family": "F2",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "vimble",
+     "jabe",
+     "potted plant"
+    ]
+   }
+  ],
+  "members": [
+   "airplane",
+   "apple",
+   "baseball bat",
+   "cell phone",
+   "fork",
+   "frisbee",
+   "giraffe",
+   "potted plant",
+   "sheep",
+   "sink",
+   "snowboard",
+   "truck",
+   "tv"
+  ]
+ },
+ "renamed12": {
+  "family": "F1",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "couch",
+     "book",
+     "chair",
+     "broccoli",
+     "toilet"
+    ]
+   }
+  ],
+  "members": [
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "toilet"
+  ]
+ },
+ "animal v13": {
+  "family": "F4",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "bear",
+     "bird",
+     "cat",
+     "cow",
+     "dog",
+     "elephant",
+     "giraffe",
+     "horse",
+     "sheep",
+     "zebra"
+    ]
+   },
+   {
+    "type": "remove",
+    "of": [
+     "sheep",
+     "giraffe"
+    ]
+   },
+   {
+    "type": "add",
+    "of": [
+     "chair",
+     "motorcycle"
+    ]
+   }
+  ],
+  "members": [
+   "bear",
+   "bird",
+   "cat",
+   "chair",
+   "cow",
+   "dog",
+   "elephant",
+   "horse",
+   "motorcycle",
+   "zebra"
+  ]
+ },
+ "o2_new14": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "drane",
+     "bed"
+    ]
+   }
+  ],
+  "members": [
+   "bed",
+   "book",
+   "broccoli",
+   "chair",
+   "couch",
+   "donut",
+   "stop sign",
+   "toaster",
+   "toilet"
+  ]
+ },
+ "o2_new15": {
+  "family": "NEW",
+  "rules": [
+   {
+    "type": "union",
+    "of": [
+     "snowboard",
+     "skateboard"
+    ]
+   }
+  ],
+  "members": [
+   "skateboard",
+   "snowboard"
+  ]
+ }
+}

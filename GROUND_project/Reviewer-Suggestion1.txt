@@ -1,0 +1,1704 @@
+# MASTER CLAUDE CODE PROMPT
+# GROUND Research — NAACL Main-Conference Revision V1
+## Autonomous Multi-Agent Research, Methodology Development, Experimentation, and LaTeX Manuscript Reconstruction
+
+### 1. YOUR ROLE AND MISSION
+
+Act as a coordinated team of senior researchers, principal ML engineers, multimodal learning specialists, formal-methods researchers, experimental statisticians, and highly critical NAACL/ACL reviewers.
+
+You are working on the research paper:
+
+**Grounding Under User Ontologies: Definition-Induced Hallucination in Multimodal Language Models**
+
+The existing manuscript is `FINAL_PAPER_ACL.pdf`.
+
+Our target venue is the NAACL main conference. The current independent critical-review assessment is approximately **3.0/5**. Our research goal is to produce a substantially stronger **V1 manuscript**, with scientific quality that could credibly receive an assessment of **4.0/5 or higher**.
+
+This requires addressing every identified weakness through genuine research improvements, reproducible experiments, sound mathematical definitions, competitive baselines and improved exposition.
+
+**Your responsibility is to execute the research revision, not merely suggest changes.**
+
+You must inspect the repository, understand the original methodology and existing results, implement justified enhancements, conduct the required experiments, regenerate affected results, revise the manuscript, and save the complete V1 LaTeX project.
+
+### 2. NON-NEGOTIABLE RESEARCH REQUIREMENTS
+
+1. Preserve the genuine scientific strengths of the existing work.
+2. Prioritize **real methodological novelty and scientific significance**, not superficial novelty claims.
+3. Maintain a defensible conceptual distinction between GROUND, the trained MLLM, and GROUND-ONTO, the ontology-conditioned compile-then-verify interface.
+4. Seek stronger performance than existing methods, but never manufacture, estimate, alter, selectively omit or misrepresent results to obtain a win.
+5. Never change any baseline's predictions, thresholds, prompts, data splits or evaluation procedures merely to make GROUND look better.
+6. Reuse existing baseline results only when their provenance, implementation, dataset split and metric definitions are verified.
+7. Never use TEST data for model selection, prompt selection, threshold tuning, method selection or hyperparameter optimization.
+8. Report statistically supported wins, genuine ties and losses transparently.
+9. Preserve reproducible original experiments and raw outputs. Create new V1 artifacts separately.
+10. Implement methodological changes only when mathematically justified and supported by appropriate experimental evidence.
+11. Do not claim that a weakness is fully resolved unless concrete evidence demonstrates resolution.
+12. Keep both successful and negative experiments in the research record.
+13. Never write fabricated numerical results, citations, statistical significance, human-evaluation outcomes or experimental conclusions.
+14. Never describe synthetic or model-generated annotations as independent human annotations.
+15. Do not silently change the benchmark's task, label space or protocol to improve reported accuracy.
+
+**Important:** A 4/5 reviewer score and state-of-the-art performance are targets for research development, not outcomes you may assume. If the evidence does not support them, identify the remaining blockers and continue improving scientifically defensible aspects.
+
+### 3. MANUSCRIPT V1 REQUIREMENTS
+
+The final revised manuscript must be designated **V1**.
+
+For this revision:
+
+- **Do not enforce a conference page limit.**
+- **Do not create or use an appendix in the V1 manuscript.**
+- All important methodological details, equations, experimental setups, ablations, results, statistical analyses, discussions and limitations must appear in the main paper.
+- Move the existing appendix material into appropriately organized main-paper sections.
+- Do not remove valid negative results solely because they weaken the paper's apparent performance.
+- Explain every retained experiment and results table thoroughly.
+- Use professional, natural academic language appropriate for NAACL/ACL.
+- Avoid repetitive descriptions, exaggerated claims, unsupported generalizations and generic AI-generated writing patterns.
+- Ensure all figures, equations, citations, algorithms, tables and cross-references are correct.
+- Maintain complete, editable LaTeX source files.
+- Produce a successfully compiled V1 PDF.
+
+The final deliverable must be a **complete scientific manuscript**, not a list of patches or a partially revised draft.
+
+---
+
+# PART I — INITIAL REPOSITORY AND EVIDENCE AUDIT
+
+## 4. DISCOVER AND UNDERSTAND THE PROJECT
+
+Before modifying any code, execute a thorough repository inspection.
+
+Locate and inspect:
+
+- `FINAL_PAPER_ACL.pdf`
+- Original `.tex`, `.bib`, figures and supplementary files
+- GROUND and GROUND-ONTO implementations
+- Model configuration and training scripts
+- Description-logic ontology construction and reasoning code
+- Ontology compilation, leaf verification and detector code
+- Benchmark construction scripts
+- COCO, WordNet and LVIS evaluation data
+- Baseline implementations
+- Trained checkpoints
+- Cached leaf evidence
+- Raw model predictions
+- Training, validation and test split manifests
+- Existing experiment logs
+- `RESULTS.md` and any other previous results reports
+- Statistical analysis scripts
+- Table and figure generation scripts
+- Previous experimental manifests and archived runs
+
+Do not assume a repository path. Discover the actual project structure.
+
+Read the original paper completely, including all 19 tables, seven figures and the supplementary experimental sections.
+
+Map every manuscript claim to its actual experiment, output file and implementation.
+
+Create an initial evidence register:
+
+`GROUND_V1/analysis/EXPERIMENT_PROVENANCE_AUDIT.md`
+
+For every result, record:
+
+- Original table and row
+- Dataset and exact evaluation split
+- Model and checkpoint
+- Method variant
+- Configuration and random seed
+- Metric definition
+- Supporting prediction file
+- Supporting training/evaluation log
+- Source script and commit
+- Whether the number can be reproduced
+- Whether comparison with other methods is fair
+- Evidence status: verified, reproducible-but-pending, unsupported, inconsistent or unavailable
+
+Treat the PDF as a description of reported experiments, not independent proof that the experiments were executed.
+
+### 4.1 Historical consistency checks
+
+Pay special attention to possible inconsistencies across older GROUND artifacts.
+
+Investigate any historical differences involving CHAIR_s values such as 24.4 versus 32.8, GQA values such as 61.4 versus 60.1, mixed runtime versions, different model variants, and conflicting ablation reports. These are **audit leads**, not presumed errors in the current manuscript.
+
+Also inspect:
+
+- Potential overlap between training and evaluation image IDs
+- Any unexplained changes in object recall
+- Whether ontology reasoning genuinely contributes beyond evidence-only fusion
+- Whether geometric or semantic ontology information is actually used
+- Whether optional steering components are active during deployed inference
+- Whether different GROUND checkpoints are mixed in the same comparison
+- Whether reported five-checkpoint variation is being incorrectly interpreted as independent training variation
+- Whether question construction depends on test labels in a way that creates selection bias
+
+If a result is unsupported, never preserve it as verified merely because it appears in the manuscript.
+
+### 4.2 Reproducibility checkpoint
+
+Before changing the methodology:
+
+1. Reconstruct the frozen original configurations.
+2. Verify available raw prediction files.
+3. Recompute the original metrics when possible.
+4. Identify any result that cannot be recovered.
+5. Save a read-only record of the original paper's experimental state.
+6. Establish immutable training, DEV and TEST partitions for V1.
+7. Create a versioned baseline registry.
+
+**Do not start expensive training until the initial provenance audit is complete.**
+
+---
+
+# PART II — BUILD THE RESEARCH AGENT TEAM
+
+## 5. CREATE CLAUDE CODE SUBAGENTS
+
+Create persistent, project-specific Claude Code subagent definitions using the installed Claude Code version's supported agent configuration format.
+
+Place them under `.claude/agents/`, or the equivalent supported location.
+
+The lead agent must coordinate the following specialized agents.
+
+### Agent A — Research Director
+
+Responsibilities:
+
+- Own the full V1 research plan
+- Manage scientific priorities
+- Resolve architectural dependencies
+- Ensure W1–W10 are addressed
+- Coordinate other agents
+- Prevent accidental reopening of resolved issues
+- Decide which experiments are necessary
+- Maintain the project status and evidence register
+
+### Agent B — Novelty and Formal Methodology Researcher
+
+Responsibilities:
+
+- Examine original methodological novelty
+- Analyze prior symbolic perception and neuro-symbolic systems
+- Repair formal definitions
+- Develop testable new methodological contributions
+- Derive equations, assumptions and propositions
+- Check mathematical soundness
+- Distinguish novel contributions from established procedures
+
+### Agent C — Experimental Design and Baseline Auditor
+
+Responsibilities:
+
+- Verify benchmark construction
+- Audit existing baselines
+- Detect leakage and unfair comparisons
+- Design compute-matched baselines
+- Design independent generalization tests
+- Prevent TEST-set optimization
+- Maintain the experiment protocol registry
+
+### Agent D — GROUND Model and Optimization Engineer
+
+Responsibilities:
+
+- Inspect the trained GROUND architecture
+- Improve model components only when supported by ablations
+- Implement any justified loss functions, evidence calibration or training improvements
+- Optimize DEV performance
+- Execute controlled model comparisons
+- Record computational resource use
+
+### Agent E — GROUND-ONTO and Symbolic Systems Engineer
+
+Responsibilities:
+
+- Inspect the description-logic implementation
+- Improve compilation correctness
+- Implement ontology normalization and evidence handling
+- Evaluate incremental verification and caching
+- Study logical coverage, uncertainty and selective refusal
+- Prove or test invariance properties
+
+### Agent F — Statistics and Reproducibility Auditor
+
+Responsibilities:
+
+- Recompute every reported metric
+- Perform paired analyses
+- Check confidence intervals and multiple-testing corrections
+- Verify macro/micro averages
+- Audit exact wins, losses and ties
+- Validate results and regenerate tables independently
+
+### Agent G — Academic Writing and LaTeX Specialist
+
+Responsibilities:
+
+- Rebuild the V1 manuscript
+- Write rigorous and readable methodological sections
+- Explain all experiments in detail
+- Generate clear tables and mathematical notation
+- Maintain bibliography and cross-references
+- Compile and inspect the PDF
+
+### Agent H — Independent NAACL Reviewer
+
+Responsibilities:
+
+- Review the manuscript as a first-time reviewer
+- Score novelty, soundness, experimental rigor, significance and clarity
+- Identify unresolved acceptance blockers
+- Challenge unproven claims
+- Assess whether the evidence would credibly support a 4/5-level review
+- Report weaknesses without coordinating favorable scoring
+
+Agents may work in parallel on non-overlapping tasks, but must not independently overwrite shared source files.
+
+Maintain:
+
+`GROUND_V1/analysis/AGENT_TASK_BOARD.md`
+
+Every task must have an owner, status, dependencies and concrete acceptance criteria.
+
+---
+
+# PART III — HARDWARE AND EXPERIMENT EXECUTION
+
+## 6. USE COMPUTATIONAL RESOURCES 8 AND 9
+
+Use the user's designated compute resources **8 and 9** when experiments require GPUs.
+
+The user has previously described numbered GPU resources, but the current instruction also refers to servers 8 and 9. Determine from the actual environment whether these identify GPU devices, compute nodes or both.
+
+Before GPU execution:
+
+1. Inspect hostname, GPU inventory and available devices.
+2. Determine whether the authorized resources correspond to local GPU IDs 8 and 9 or remote compute servers.
+3. Check available GPU memory and active processes.
+4. Confirm the proper CUDA device mapping.
+5. Do not assume that CUDA logical IDs equal physical GPU IDs.
+6. Use only the designated resources.
+7. Do not terminate unrelated processes.
+8. Do not use unauthorized servers, devices, credentials or external services.
+9. If the resource identity cannot be established, ask the user one concise clarification before launching GPU workloads.
+
+If these are local GPU IDs, configure jobs using the corresponding visible-device assignments.
+
+If they are remote servers, use existing authorized access mechanisms and run jobs remotely.
+
+### 6.1 Experiment scheduler
+
+Create a resource-aware, resumable V1 experiment scheduler.
+
+Separate concurrent workloads where possible:
+
+**Resource 8:** baseline validation, direct-definition models, independent verification and lower-cost evaluation.
+
+**Resource 9:** new GROUND/ONTO development, ablations, calibrated evidence experiments and controlled retraining.
+
+This is a preferred assignment, not an excuse to violate memory constraints or resource availability.
+
+Every experiment must have:
+
+- Unique experiment ID
+- Descriptive process name
+- Model, checkpoint and seed
+- Dataset and split
+- Configuration snapshot
+- GPU/server assignment
+- Start and finish timestamps
+- Git commit identifier
+- Standard output and error logs
+- Checkpoint/resume support
+- Result and metric files
+- Failure status when applicable
+
+Avoid competing jobs on one device when memory pressure would compromise results.
+
+Create:
+
+`GROUND_V1/experiments/experiment_registry.csv`
+
+`GROUND_V1/experiments/run_manifest.yaml`
+
+`GROUND_V1/experiments/logs/`
+
+`GROUND_V1/experiments/checkpoints/`
+
+Do not repeat verified baseline runs unnecessarily.
+
+---
+
+# PART IV — FULL RESOLUTION OF CRITICAL SCIENTIFIC WEAKNESSES
+
+## 7. W1 — REPAIR DEFINITION-INDUCED HALLUCINATION FORMALLY
+
+**Priority: CRITICAL**
+
+The existing paper defines DIH through disagreement with ontology-conditioned ground truth and agreement with an empty-ontology label.
+
+The central problem is that the empty-ontology truth condition does not necessarily represent what a pretrained model believes about a category.
+
+Repair this fundamentally.
+
+### 7.1 Construct a rigorous conceptual taxonomy
+
+At minimum, distinguish:
+
+**Ontology-conditioned grounding error**
+
+The model predicts a different answer from the ontology-conditioned visual ground truth.
+
+**Prior-consistent ontology error**
+
+The model makes an ontology-conditioned error that agrees with a separately specified conventional-category reference or measured no-definition model response.
+
+**Name-attributable definition-following error**
+
+A controlled lexical intervention changes the model's prediction or error while preserving the image and ontology semantics.
+
+Do not automatically interpret the second condition as proof of the third.
+
+### 7.2 New mathematical formulation
+
+Let:
+
+- `I` denote the image.
+- `T_u` denote the user ontology.
+- `Q` denote the queried category.
+- `V` denote the set of groundable leaf concepts.
+- `z(c,I)` denote the actual presence of groundable concept `c`.
+- `L_T(Q)` denote the set of leaves entailed as members of `Q`.
+
+For the supported existential category-query fragment, define:
+
+`L_T(Q) = {c in V : T_u entails c ⊑ Q}`
+
+and
+
+`y_T(Q,I) = 1[there exists c in L_T(Q) such that z(c,I)=1]`.
+
+Explicitly state the assumptions required for this definition to be valid.
+
+Define a descriptive ontology error:
+
+`E_ont = 1[f(I,Q,T_u) != y_T(Q,I)]`.
+
+A no-definition model probe, such as `f(I,Q,empty-context)`, is an empirical behavior, not automatically an ontology-ground-truth label.
+
+Create a separately named prior-consistency metric using that probe or an explicitly documented conventional-category interpretation.
+
+### 7.3 Counterfactual lexical intervention
+
+Construct paired queries that preserve ontology meaning while modifying only category names.
+
+Let `pi` be a semantics-preserving renaming operation applied consistently to the ontology and query.
+
+Compare:
+
+`f(I,Q,T_u)`
+
+against
+
+`f(I,pi(Q),pi(T_u))`.
+
+Measure:
+
+- Name-invariance rate
+- Error change under renaming
+- Prior-consistent error rate
+- Positive-to-negative and negative-to-positive transitions
+- Per-family effects
+- Paired confidence intervals
+
+Distinguish interventions that actually support causal attribution to the name from observational measurements.
+
+### 7.4 Required experiments
+
+Evaluate:
+
+- Ordinary category names
+- Nonce category names
+- Misleading familiar names
+- Semantically equivalent neutral names
+- Conflicting definitions
+- Original and renamed rule text
+- False-positive and false-negative conflicts
+
+Use fixed images, fixed label semantics and paired evaluation.
+
+### 7.5 Acceptance gate
+
+W1 is fully resolved only when:
+
+- The formal definition is no longer logically ambiguous.
+- The manuscript does not equate every ontology error with prior-caused hallucination.
+- Controlled name interventions provide direct evidence about prior effects.
+- The corrected analysis appears in the main paper.
+- Every revised mathematical claim is validated against the implemented protocol.
+
+Preserve the original lexical findings as historical results, but reinterpret them where the corrected definitions require it.
+
+---
+
+## 8. W2 — STRENGTHEN THE ACTUAL TECHNICAL NOVELTY
+
+**Priority: CRITICAL FOR MAIN-CONFERENCE ACCEPTANCE**
+
+The existing GROUND-ONTO pipeline performs exact ontology compilation followed by visual verification.
+
+This is useful, but a strict reviewer may see it as a straightforward combination of existing symbolic reasoning and visual classification.
+
+We need stronger novelty supported by actual implementation and experiments.
+
+### 8.1 Perform a targeted novelty audit
+
+Study the closest relevant work, including:
+
+- NS-VQA
+- VisProg
+- ViperGPT
+- Logic-LM
+- Ontology and graph-RAG
+- Ontology-aware multimodal reasoning
+- User-defined categories and semantic redefinition
+- Description-based visual classification
+- Knowledge-conflict evaluation
+- Neuro-symbolic verification
+- Selective prediction and calibrated multimodal grounding
+
+Identify exactly what the literature has and has not established.
+
+Use verified references. Never invent citations or claim a method is the first of its kind without sufficient evidence.
+
+### 8.2 Develop a substantive GROUND-ONTO V1 extension
+
+Investigate the following promising research direction:
+
+**Ontology-consistent, risk-aware and compute-adaptive visual grounding under user-defined semantics.**
+
+This is a research hypothesis, not an already proven novelty claim.
+
+The candidate extension should combine:
+
+1. Exact ontology compilation into a semantically stable visual verification plan.
+2. Per-leaf evidence with explicit uncertainty or calibration.
+3. Query-level reasoning that accounts for concept-set size.
+4. Selective additional verification when evidence is insufficient.
+5. Reusable evidence for repeated and overlapping ontology queries.
+6. Explicit unknown or abstention outputs when full membership cannot be reliably determined.
+
+Explore whether these features yield a genuinely new scientific contribution beyond ordinary closure plus maximum-score aggregation.
+
+### 8.3 Study disjunctive aggregation errors
+
+The current rule is essentially:
+
+`prediction(Q,I) = 1[max over c in L_T(Q) of s(c,I) > threshold]`.
+
+This creates a potential multiple-comparison effect: as the number of candidate leaves increases, a category may become more vulnerable to spurious positive evidence.
+
+Analyze this formally.
+
+Under clearly stated simplifying independence assumptions, a fixed per-leaf false-positive probability `p` yields an approximate query-level false-positive probability:
+
+`1 - (1-p)^k`
+
+for `k` truly absent leaves.
+
+Do not assume independence in actual experiments. Investigate dependence using empirical data.
+
+Test:
+
+- Fixed global threshold
+- Per-concept calibrated thresholds
+- Concept-set-size-aware thresholds
+- Query-level risk-aware aggregation
+- Selective additional verification
+- Abstention when necessary
+
+Calibrate only on DEV.
+
+If proposing any statistical guarantee, formally state its assumptions and provide a valid proof. An empirical calibration result is not a distribution-free guarantee.
+
+### 8.4 Investigate adaptive verification
+
+Consider a verification policy that evaluates only the required, not-yet-cached leaves and selects further checks according to estimated informativeness, cost or uncertainty.
+
+Logical stopping must remain sound relative to the observed leaf decisions.
+
+For existential queries:
+
+- A confidently established positive leaf may allow an early positive result.
+- A definitive negative answer requires sufficient evidence that every relevant leaf is absent under the adopted semantics.
+- Incomplete or unreliable evidence should not silently be treated as negative.
+
+Analyze worst-case cost, accuracy, empirical risk and coverage.
+
+### 8.5 Formal theoretical contribution
+
+Develop any new propositions that are actually supported, potentially concerning:
+
+- Correct compilation in the supported ontology fragment
+- Invariance under semantics-preserving renaming
+- Conditional conformance given accurate leaf predicates
+- Monotonicity with respect to certified positive evidence
+- Safe stopping conditions
+- Conditions under which abstention is necessary
+- Evidence reuse invariance across equivalent ontology queries
+
+Clearly separate unconditional mathematical statements from claims that require complete ontology coverage, calibration assumptions or accurate visual grounding.
+
+### 8.6 New methodology must earn its place
+
+Implement promising variants and run ablations.
+
+Compare against the original GROUND-ONTO.
+
+Keep a new component only if it supplies at least one of:
+
+- A genuinely new and useful guarantee
+- A measurable generalization improvement
+- A meaningful accuracy or risk improvement
+- Lower inference cost at comparable quality
+- More reliable response behavior under realistic ontology changes
+- A clearly established diagnostic insight
+
+Do not add complexity just to make the architecture diagram look more novel.
+
+If no extended component provides convincing value, retain the simpler method and strengthen the scientific contribution through the benchmark, causal analysis and empirical characterization instead.
+
+The revised paper must not claim unsupported algorithmic novelty.
+
+---
+
+## 9. W3 — EVALUATE REALISTIC USER ONTOLOGIES
+
+**Priority: CRITICAL**
+
+The current COCO ontologies are generated, and the WordNet edits are synthetic.
+
+Develop a stronger real-world generalization evaluation.
+
+### 9.1 Preserve the current benchmarks
+
+Retain:
+
+- COCO ontology o1
+- COCO ontology o2
+- WordNet with user edits
+- Misleading-name variant
+- ONTOCONTROL-LVIS
+
+These remain important controlled tests.
+
+### 9.2 Independent ontology evaluation
+
+Find suitable externally developed public ontologies, taxonomies or annotation specifications that contain concepts compatible with visual grounding.
+
+Potential application domains include:
+
+- Retail and inventory categories
+- Transportation classifications
+- Household object organization
+- Safety-equipment categorization
+- Industrial object taxonomies
+- Domain-specific annotation guidelines
+
+Use only ontology sources whose provenance and licensing can be established.
+
+Do not claim external human authorship if the ontology was actually generated by an LLM.
+
+Where independently authored, newly collected human ontologies are necessary, prepare the annotation interface, sampling protocol and audit instructions. Request human participation rather than fabricate it.
+
+### 9.3 Independent validity audit
+
+Investigate:
+
+- Semantic clarity
+- Category ambiguity
+- Equivalence between natural-language definitions and symbolic rules
+- Correctness of membership assignments
+- Annotation coverage
+- Unsupported leaf vocabulary
+- Disagreement between annotators, where actual annotations exist
+- Realistic ontology complexity
+
+Report results separately for synthetic, public external and genuinely human-authored ontologies.
+
+### 9.4 Acceptance gate
+
+W3 is fully resolved only if there is credible, independently grounded evidence beyond the original ontology generator.
+
+If access to external annotations is unavailable, mark the issue partially resolved and report the limitation.
+
+---
+
+## 10. W4 — STRONG COMPUTE-MATCHED BASELINES
+
+**Priority: CRITICAL**
+
+The original comparison between one-shot in-context answering and per-leaf verification is informative but not sufficient to establish superiority under a comparable inference budget.
+
+Implement stronger direct-definition baselines.
+
+### Required controls
+
+1. Original no-definition model.
+2. Oracle-retrieved rules in context.
+3. Flattened member list in context.
+4. Original 7B LLM compiler with per-leaf evidence.
+5. Original 32B compiler.
+6. Original 32B chain-of-thought compiler.
+7. Direct multimodal ontology-aware reasoning.
+8. Direct multimodal step-by-step definition reasoning.
+9. Structured multi-call prompting with comparable visual verification budget.
+10. Exact reasoner and shared leaf evidence.
+11. Any additional strong, feasible and relevant open-source baseline justified by the literature review.
+
+For a large multimodal baseline, choose an actually available capable model and disclose its size, architecture, quantization and deployment conditions.
+
+Use the same data and ontology information wherever comparison requires it.
+
+Report both:
+
+- Accuracy under each method's natural deployment procedure
+- Accuracy versus wall-clock latency, image-processing calls, token usage or a consistent measured cost proxy
+
+Avoid calling a text-only 32B compiler equivalent to a 32B multimodal definition-following model.
+
+### Required output
+
+Create a comprehensive accuracy–cost–robustness comparison.
+
+Determine whether GROUND-ONTO remains attractive when the strongest alternatives are allowed additional reasoning or verification.
+
+If it does not dominate on accuracy, report its precise advantage in determinism, cost, reliability or semantics.
+
+---
+
+## 11. W5 — COMPLETE EFFICIENCY AND AMORTIZATION ANALYSIS
+
+**Priority: HIGH**
+
+The original manuscript reports:
+
+- 8.91 seconds for per-image evidence over 45 leaves
+- 0.818 seconds per question for one ontology
+- 0.082 seconds per question for ten ontologies
+- 0.388 seconds for one in-context question
+
+These are historical reported figures, not automatically validated V1 measurements.
+
+Reproduce them if the original environment can be reconstructed.
+
+### 11.1 Formal cost model
+
+Define total cost in terms of:
+
+- Ontology compilation
+- Number of unique required leaves
+- Shared leaves between ontologies
+- Visual evidence computation
+- Cache reuse
+- Number of images
+- Number of questions per image
+- Incremental ontology edits
+- Query-level verification
+- Optional compiler model invocation
+
+A starting decomposition is:
+
+`C_total = C_compile + C_new_leaf_evidence + C_query_decisions + C_cache_management`.
+
+Refine this model based on actual implementation.
+
+### 11.2 Required measurements
+
+Vary:
+
+- Ontologies per image
+- Queries per image
+- Distinct leaves per ontology
+- Leaf overlap between ontologies
+- Ontology depth
+- Vocabulary size
+- Cold-cache versus warm-cache operation
+- Newly introduced leaf concepts
+- Batch size and memory consumption
+- Detector versus MLLM verifier
+- Original versus enhanced GROUND-ONTO
+
+Report actual elapsed time and GPU memory, not only theoretical projections.
+
+### 11.3 Strong compiler comparison
+
+Compare the full B2-32B-CoT pipeline against GROUND-ONTO, including compilation amortization.
+
+If both methods reuse the same leaf evidence, charge the shared evidence fairly.
+
+The final paper must explain exactly which overhead GROUND-ONTO eliminates and under which workload conditions.
+
+---
+
+## 12. W6 — CLARIFY AND TEST THE SUPPORTED ONTOLOGY SEMANTICS
+
+**Priority: HIGH**
+
+Define precisely which ontology expressions are supported.
+
+The existing method handles a restricted fragment involving named concepts, class inclusion, unions and membership edits.
+
+Do not imply support for arbitrary description logic unless implemented.
+
+### 12.1 Formal specification
+
+Clearly distinguish:
+
+- Ontology TBox
+- Visual evidence or image ABox
+- Groundable leaf vocabulary
+- Supported class expressions
+- Entailment procedure
+- Closed-world assumptions
+- Open-world cases
+- Missing evidence
+- Unsupported concepts
+- Positive and negative query semantics
+
+### 12.2 Test difficult cases
+
+Evaluate:
+
+- Large unions
+- Deeply nested definitions
+- Overlapping memberships
+- Repeated concepts
+- Renamed classes
+- Additions and removals
+- Contradictory input rules
+- Missing leaf coverage
+- Unknown concepts
+- Incorrect visual evidence
+- Incomplete visual evidence
+
+If attributes, relations, counts, conjunctions or negation are newly supported, implement their semantics and evaluation correctly before claiming them.
+
+Do not merely add these operators to the paper.
+
+### 12.3 Formal verification
+
+Provide proofs or precise propositions for the actual supported fragment.
+
+When a definition cannot be evaluated using available visual predicates, return or discuss an appropriately qualified unknown result rather than silently producing an unjustified negative.
+
+---
+
+## 13. W7 — ESTABLISH PRACTICAL VALUE OVER THE STRONGEST COMPILER
+
+**Priority: HIGH**
+
+The current reported results show:
+
+- COCO o1: GROUND-ONTO 95.0%, 32B-CoT 94.6%
+- COCO o2: GROUND-ONTO 92.6%, 32B-CoT 92.4%
+- WordNet: GROUND-ONTO 94.2%, 32B-CoT 93.7%
+
+These differences are small.
+
+Do not exaggerate them.
+
+### Required analysis
+
+Perform:
+
+1. Exact paired prediction comparison.
+2. Both-correct, both-wrong and one-correct/other-wrong decomposition.
+3. Category compilation exact-match analysis.
+4. Logical error versus visual grounding error attribution.
+5. Results by ontology depth.
+6. Results by edited membership type.
+7. Results by misleading names.
+8. Results under ontology-size and vocabulary changes.
+9. Compiler latency versus reasoner latency.
+10. Confidence intervals and appropriately corrected tests.
+11. Practical effect-size interpretation.
+
+Investigate whether the newly developed method offers an additional measurable advantage.
+
+If the strongest compiler still nearly ties in accuracy, frame the main difference precisely rather than manufacturing a larger margin.
+
+---
+
+## 14. W8 — SEPARATE AND STRENGTHEN GROUND AND GROUND-ONTO
+
+**Priority: HIGH**
+
+The manuscript currently combines two systems:
+
+**GROUND:** A trained multimodal model with ontology-related modules and visual evidence components.
+
+**GROUND-ONTO:** A training-free ontology-conditioned interface using exact compilation and per-concept verification.
+
+These should not be conflated.
+
+### 14.1 Primary research identity
+
+Treat ontology-conditional grounding and definition-following as the central research question.
+
+Explain how the two systems relate, but make it obvious which model produces each reported result.
+
+### 14.2 Trained GROUND improvement track
+
+Audit the trained GROUND architecture independently.
+
+Evaluate the actual contribution of:
+
+- Region lens
+- Image ABox
+- Ontology reasoning
+- Claim fusion
+- Caption-consistency decoding
+- Optional steering
+- Task LoRA
+- Visual grounding calibration
+
+Study whether any component contributes substantially beyond the frozen backbone.
+
+If justified, explore training improvements such as better grounding supervision, calibrated visual evidence or ontology-conditioned consistency objectives.
+
+Any new loss must be mathematically specified, implemented and ablated.
+
+For example, if you introduce a semantics-preserving lexical consistency objective, establish whether it applies to the trained model, whether the model actually consumes the relevant inputs, and whether it is nontrivial. Do not apply a redundant invariance loss to an interface already structurally invariant.
+
+### 14.3 Performance objective
+
+Seek genuine improvements on standard benchmarks, but do not compromise the main ontology task to obtain isolated benchmark wins.
+
+Maintain separate tables for:
+
+- Original trained GROUND
+- Improved trained GROUND variants
+- Original GROUND-ONTO
+- Enhanced GROUND-ONTO variants
+- External baseline methods
+
+Ensure no checkpoint identity or training regime is hidden.
+
+---
+
+## 15. W9 — STATISTICS, LEAKAGE, LABEL VALIDITY AND REPRODUCIBILITY
+
+**Priority: HIGH**
+
+Conduct an independent statistical and data-provenance audit.
+
+### Required checks
+
+- Exact image IDs in train, DEV and TEST
+- Near-duplicate and repeated image content
+- Repeated questions within images
+- Cross-ontology correlations
+- Benchmark generator dependence
+- LVIS federated-label limitations
+- Selection of verified negatives
+- Per-class sample sizes
+- Class prevalence and imbalance
+- Threshold selection
+- Checkpoint selection
+- Metric consistency
+- Baseline provenance
+- Original versus regenerated results
+
+### Statistical analysis
+
+Use appropriate paired methods, including image-clustered bootstrap where relevant.
+
+Consider ontology-level clustering or hierarchical uncertainty when the scientific claim concerns new ontologies.
+
+Report:
+
+- Confidence intervals
+- Raw paired outcomes
+- Effect sizes
+- Multiple-comparison procedures
+- Number of evaluated images
+- Number of evaluated ontologies
+- Number of questions
+- Number of random seeds
+- F1 and balanced accuracy where class imbalance warrants them
+- Risk–coverage curves for selective prediction
+
+Do not characterize a result as significant merely because two separately reported confidence intervals appear different.
+
+### Reproducibility
+
+Every final V1 numerical claim must be traceable to saved predictions and an executable computation.
+
+Automatically validate all generated manuscript tables against the results registry.
+
+---
+
+## 16. W10 — MAKE THE NLP CONTRIBUTION MORE COMPELLING
+
+**Priority: HIGH**
+
+The paper must make a substantive contribution to language understanding, not just binary object detection.
+
+Design a language-focused stress-test suite.
+
+### Evaluate
+
+- Semantically equivalent paraphrased ontology definitions
+- Reworded membership exclusions
+- Negation
+- Length and verbosity of rules
+- Nested definitions
+- Ambiguous versus explicitly disambiguated descriptions
+- Familiar versus novel category names
+- Linguistic distractors
+- Conflicting name semantics
+- Different orderings of equivalent rules
+- Natural-language-to-symbolic compilation failures
+
+Separate language interpretation failures from visual grounding failures.
+
+Test whether direct language-model reasoning follows definitions consistently across paraphrases.
+
+Do not fabricate human paraphrases; label automatic paraphrases accurately and validate their semantic equivalence before using them as controlled perturbations.
+
+The resulting manuscript should provide useful scientific insight into why multimodal language models sometimes privilege pretrained category meanings over explicit task definitions.
+
+---
+
+# PART V — EXPERIMENTAL DEVELOPMENT STRATEGY
+
+## 17. RUN EXPERIMENTS IN A SCIENTIFICALLY CONTROLLED SEQUENCE
+
+Execute the research in the following order.
+
+### Stage 1 — Reproduce the original paper
+
+- Verify original results
+- Audit baselines
+- Audit dataset lineage
+- Recreate table-generation pipeline
+- Preserve original configurations
+
+### Stage 2 — Repair formal DIH evaluation
+
+- Implement corrected measures
+- Run prior-probe and lexical intervention evaluations
+- Regenerate affected analyses
+- Validate the new formal claims
+
+### Stage 3 — Establish independent generalization
+
+- Realistic ontology sources
+- Human-audit protocol if available
+- Natural-language perturbations
+- Ontology complexity and coverage analysis
+
+### Stage 4 — Evaluate strong baselines
+
+- Direct multimodal definition reasoning
+- Explicit chain-of-thought
+- Compute-matched strategies
+- Existing 32B compiler comparisons
+- Per-leaf verification controls
+
+### Stage 5 — Develop the improved method
+
+Implement promising methodological extensions separately.
+
+For each candidate:
+
+1. State the hypothesis.
+2. Define the mathematical method.
+3. Specify the implementation.
+4. Identify the appropriate baseline.
+5. Select parameters using DEV.
+6. Evaluate controlled ablations.
+7. Record accuracy, reliability and cost.
+8. Decide whether the component genuinely improves the contribution.
+
+### Stage 6 — Improve the trained GROUND model where justified
+
+Only conduct additional training if the ablation evidence identifies a clear weakness with a plausible remedy.
+
+Do not perform blind hyperparameter searches or expensive retraining without a scientific hypothesis.
+
+### Stage 7 — Freeze the final approach
+
+After development:
+
+- Freeze architecture
+- Freeze prompts
+- Freeze hyperparameters
+- Freeze evaluation code
+- Freeze checkpoint selection
+
+Then perform the held-out TEST evaluation.
+
+Do not iterate against held-out TEST outcomes. If the historical TEST has already been inspected repeatedly, explicitly distinguish historical results from a newly reserved confirmatory evaluation.
+
+### Stage 8 — Regenerate all V1 tables
+
+Generate complete revised results using one consistent artifact pipeline.
+
+Preserve a mapping between original Tables 1–19 and the new V1 tables, even if their numbering changes.
+
+Do not silently drop any experiment with valid results.
+
+---
+
+## 18. COMPLETE EXPERIMENT MATRIX
+
+Build an experiment matrix covering the following dimensions.
+
+| Dimension | Required evaluations |
+|---|---|
+| Ontology source | COCO o1, COCO o2, WordNet edits, LVIS, credible external ontology sources |
+| Ontology semantics | Original definitions, additions, removals, nesting, lexical conflict, missing coverage |
+| Linguistic variation | Original, neutral renaming, misleading renaming, equivalent paraphrases, negation |
+| Model family | Qwen2.5-VL, LLaVA, InternVL, detector, feasible stronger multimodal baseline |
+| Interpretation | Direct language model, 7B compiler, 32B compiler, CoT compiler, exact reasoner |
+| Verification | Single question, per-leaf, fused evidence, calibrated evidence, adaptive evidence |
+| Cost | Cold-start, warm-cache, vocabulary growth, ontology growth, multiple questions |
+| Reliability | Accuracy, F1, conflict accuracy, calibration, risk–coverage, robustness |
+| Statistical validity | Paired outcomes, clustered confidence intervals, significance corrections |
+| Ablations | Each meaningful proposed component independently removed or replaced |
+
+Do not launch the full Cartesian product blindly.
+
+Prioritize experiments by their ability to answer an important scientific question.
+
+Use existing cached evidence when this does not compromise methodological correctness or comparison fairness.
+
+---
+
+# PART VI — PERFORMANCE OPTIMIZATION WITHOUT RESULT MANIPULATION
+
+## 19. DEVELOP A STRONGER METHOD ON DEVELOPMENT DATA
+
+We want GROUND to be genuinely competitive with, and preferably outperform, existing methods on the central research task.
+
+Treat this as an optimization and scientific investigation objective.
+
+Potential development directions:
+
+- Better calibrated concept-level evidence
+- Reduced false positives for large concept unions
+- More reliable negative decisions
+- Selective verification under uncertainty
+- More effective visual grounding of small objects
+- Improved fusion when region-level evidence adds information
+- Evidence reuse and lower inference costs
+- Stronger lexical robustness
+- Better handling of ontology membership edits
+- Improved transfer to held-out ontology structures
+
+Evaluate all modifications under controlled settings.
+
+Use proper ablations to establish which components matter.
+
+Keep accuracy, F1, prior-conflict performance, calibration, computational cost and generalization as separate metrics.
+
+Do not optimize the paper's average rank by suppressing metrics on which the proposed model performs poorly.
+
+If performance improvements are modest but semantic guarantees are meaningful, present that as the contribution.
+
+**Never fabricate a state-of-the-art result. Never change baseline numbers to ensure GROUND wins.**
+
+---
+
+# PART VII — COMPLETE V1 MANUSCRIPT RECONSTRUCTION
+
+## 20. REBUILD THE PAPER IN LATEX
+
+After the empirical and theoretical work reaches a stable, evidence-supported state, reconstruct the manuscript in a new V1 LaTeX project.
+
+Retain the paper's central terminology where supported:
+
+- Definition-induced hallucination
+- Ontology-conditional grounding
+- GROUND
+- GROUND-ONTO
+- ONTOCONTROL
+- Ontology compilation
+- Per-concept evidence
+- Prior conflict
+- Semantic invariance
+
+Change names or claims only when warranted by an actual change in the underlying scientific contribution.
+
+### Required manuscript structure
+
+Use a complete, detailed main-paper structure. Adapt this outline if the research evidence supports a better organization.
+
+**1. Abstract**
+
+Explain the problem, gap, central scientific finding, method, major quantitative evidence and practical significance.
+
+Avoid exaggerated superiority claims.
+
+**2. Introduction**
+
+Provide a rigorous motivation for user-defined semantic interpretation in MLLMs.
+
+Explain why existing world-referenced hallucination benchmarks do not capture the entire problem.
+
+Introduce the corrected DIH concepts.
+
+Explain the core methodological insight and the problem being solved.
+
+State precise and defensible contributions.
+
+**3. Related Work**
+
+Provide a critical comparison with:
+
+- Multimodal hallucination mitigation
+- Language-model knowledge conflicts
+- Definition-following and semantic redefinition
+- Ontology reasoning
+- Neuro-symbolic visual reasoning
+- Programmatic visual inference
+- Multimodal knowledge grounding
+- Calibration and selective verification, if part of V1
+
+Clearly identify differences and overlaps.
+
+**4. Problem Formulation**
+
+Provide a rigorous mathematical treatment of:
+
+- User-defined ontology
+- Groundable vocabulary
+- Ontology-conditioned truth
+- Supported semantics
+- Prior-consistent behavior
+- Definition-following errors
+- Counterfactual naming interventions
+- Evaluation assumptions
+
+Define every symbol before using it.
+
+**5. Proposed Methodology**
+
+This must be one of the strongest and most detailed sections in the paper.
+
+Include relevant subsections for:
+
+- Overall architecture
+- Ontology normalization and compilation
+- Entailment and semantic interpretation
+- Ontology-to-leaf mapping
+- Per-concept visual evidence
+- Evidence score formulation
+- Calibration and risk-aware inference, if validated
+- Adaptive verification, if validated
+- Logical query decision
+- Unknown and abstention semantics, if supported
+- Evidence caching
+- Complexity analysis
+- Training objectives, only for trainable components
+- Inference algorithm
+- Mathematical propositions and proofs
+- Practical implementation details
+
+Explain how information flows from a user ontology and image to the final answer.
+
+Provide detailed equations for all actual operations.
+
+If a new formal result is proposed, include its proof and assumptions.
+
+Include clear pseudocode.
+
+Do not invent sophisticated mathematics merely to increase perceived novelty.
+
+**6. ONTOCONTROL Benchmark and Dataset Construction**
+
+Describe:
+
+- Original COCO ontology generation
+- Redefined categories
+- Nested categories
+- WordNet-derived evaluation
+- Lexical conflict construction
+- LVIS long-tail construction
+- Label verification
+- New external ontology evaluation, if obtained
+- Train/DEV/TEST partitions
+- Annotation validity
+- Benchmark limitations
+
+Provide examples and complete construction statistics.
+
+**7. Experimental Setup**
+
+Explain:
+
+- Research questions
+- Backbone models
+- Baseline implementations
+- Model checkpoints
+- Training configuration
+- Data splits
+- Prompt templates
+- Threshold calibration
+- Evaluation metrics
+- Hardware
+- Statistical procedures
+- Cost and latency measurement
+- Reproducibility
+
+**8. Main Experimental Results and Analysis**
+
+Explain each results table in substantial scientific detail.
+
+Cover:
+
+- Factorial interpretation versus decision analysis
+- COCO results
+- Exact versus LLM compilation
+- Strong 32B reasoning comparisons
+- WordNet edited categories
+- LVIS evaluation
+- Lexical conflict
+- Cross-backbone generalization
+- External ontology generalization
+- Compute-matched direct-definition baselines
+- New method versus original GROUND-ONTO
+- Trained GROUND results where relevant
+
+For each table, explain:
+
+1. The question being tested.
+2. The evaluation protocol.
+3. The primary results.
+4. The strongest comparator.
+5. The size and uncertainty of the differences.
+6. What the findings establish.
+7. What they do not establish.
+
+Do not simply repeat the table values in prose.
+
+**9. Ablation Studies**
+
+Include all meaningful method and architecture ablations.
+
+Explain why each component was removed and what the observed change implies.
+
+**10. Robustness and Generalization**
+
+Cover ontology corruption, semantic perturbations, evidence noise, concept-set size, ontology depth, vocabulary changes and other validated stress tests.
+
+**11. Efficiency and Computational Analysis**
+
+Provide detailed actual measurements, amortization equations, cold/warm-start behavior, resource use and comparison with strong compiler approaches.
+
+**12. Failure Analysis**
+
+Analyze ontology interpretation errors, visual evidence errors, lexical interference, unknown categories, small-object errors and cases where the strongest baseline outperforms GROUND.
+
+Use real examples traceable to predictions.
+
+**13. Discussion**
+
+State what has been learned about definition-following in multimodal language models.
+
+Explain the conditions under which exact compilation is useful and where direct reasoning is competitive.
+
+Discuss scientific and practical significance.
+
+**14. Limitations**
+
+Report genuine method, benchmark, annotation, computation and generalization limitations.
+
+**15. Ethics Statement**
+
+Discuss risks related to user-defined classification policies and potentially harmful ontologies.
+
+**16. Conclusion**
+
+Provide a concise, evidence-supported summary of the contributions.
+
+**References**
+
+Use complete, verified BibTeX entries.
+
+### Mandatory formatting rules
+
+- No appendix.
+- No active `\appendix` command.
+- No references to nonexistent appendix sections.
+- No arbitrary page limit during V1 development.
+- Detailed main-paper equations.
+- Complete method explanation.
+- Detailed experimental interpretation.
+- No unsupported novelty or superiority claims.
+- All tables and figures generated from traceable sources.
+- No unresolved LaTeX warnings affecting correctness.
+- No missing references or citations.
+- No broken mathematical notation.
+- No unreadable figures.
+
+---
+
+# PART VIII — VISUAL PRESENTATION
+
+## 21. IMPROVE THE METHODOLOGY AND EXPERIMENT FIGURES
+
+The main architecture figure must represent the actual V1 method.
+
+Make it:
+
+- Scientifically accurate
+- Informative
+- Visually clean
+- Publication-quality
+- Consistent with the equations
+- Readable at paper scale
+- Vector-based where possible
+
+Clearly distinguish:
+
+- User ontology
+- Semantic compilation
+- Groundable leaf concepts
+- Image evidence computation
+- Optional evidence calibration
+- Logical verification
+- Query decision
+- Cache reuse
+- Any trained components
+
+If GROUND and GROUND-ONTO remain distinct, separate their workflows visually.
+
+Use correct arrows and logical dependencies.
+
+Do not represent an unimplemented component as part of the method.
+
+Retain all important robustness and analysis figures, regenerate affected plots from verified results, and explain them in the main paper.
+
+---
+
+# PART IX — EVIDENCE-GROUNDED WEAKNESS TRACKER
+
+## 22. RESOLVE EVERY REVIEWER WEAKNESS
+
+Create:
+
+`GROUND_V1/analysis/REVIEWER_WEAKNESS_RESOLUTION.md`
+
+Use the following table.
+
+| ID | Issue | Required outcome |
+|---|---|---|
+| W1 | DIH definition and causal attribution | Correct formalism and controlled lexical evidence |
+| W2 | Limited algorithmic novelty | Clear, validated scientific or methodological contribution |
+| W3 | Synthetic benchmark dependence | Credible independent ontology evaluation or explicitly documented blocker |
+| W4 | Unmatched inference budgets | Strong direct-definition and compute-matched comparisons |
+| W5 | Favorable amortization assumptions | Complete workload-sensitive measured cost analysis |
+| W6 | Restricted ontology semantics | Explicit supported fragment, assumptions and boundary tests |
+| W7 | Marginal improvement over 32B-CoT | Paired error analysis, practical effects and cost–quality comparisons |
+| W8 | Two competing system narratives | Clear GROUND versus GROUND-ONTO identity and evidence |
+| W9 | Statistical and data-validity concerns | Verified results, leakage audit and uncertainty analysis |
+| W10 | Insufficient linguistic analysis | Dedicated language-definition and lexical robustness evaluations |
+
+For each issue record:
+
+- Original criticism
+- Root cause
+- Proposed solution
+- Exact code changes
+- New experiment IDs
+- Results and statistical evidence
+- Revised manuscript section
+- Final verification evidence
+- Status: resolved, partially resolved or blocked
+
+Do not mark issues resolved because the wording has been changed.
+
+A resolution must address the actual scientific objection.
+
+---
+
+# PART X — FINAL INDEPENDENT NAACL REVIEW
+
+## 23. RUN AN ADVERSARIAL REVIEW OF V1
+
+After V1 is compiled, Agent H must review the new PDF from scratch.
+
+Use the standards of a strict NAACL main-conference reviewer.
+
+Evaluate:
+
+- Originality
+- Technical soundness
+- Methodological rigor
+- Experimental design
+- Statistical reliability
+- Reproducibility
+- Significance
+- Clarity
+- Reviewer excitement
+- Overall recommendation
+
+The reviewer should not assume that all W1–W10 issues have been resolved.
+
+It must independently inspect the actual revised manuscript and challenge all claims.
+
+Provide:
+
+`GROUND_V1/reviews/V1_NAACL_REVIEW.md`
+
+Include scores on a 1–5 scale and critical acceptance concerns.
+
+### Internal quality target
+
+Our target is an overall review assessment of at least 4/5.
+
+However:
+
+- Never instruct the reviewer to award 4/5 automatically.
+- Never fabricate experiments to achieve the target.
+- Never equate resolving a checklist with guaranteed acceptance.
+- If the reviewer still finds a significant issue, repair it using legitimate research changes.
+- If an issue requires unavailable resources or independent human data, report the blocker instead of silently declaring success.
+
+The final review must be credible enough to expose real remaining weaknesses.
+
+---
+
+# PART XI — V1 DIRECTORY AND DELIVERABLES
+
+## 24. REQUIRED OUTPUT STRUCTURE
+
+Create a separate V1 workspace without destructively modifying the original manuscript or experiment artifacts.
+
+Use the following layout, adjusted only when the actual repository requires it:
+
+```text
+GROUND_V1/
+│
+├── paper/
+│   ├── main.tex
+│   ├── sections/
+│   │   ├── 01_introduction.tex
+│   │   ├── 02_related_work.tex
+│   │   ├── 03_problem_formulation.tex
+│   │   ├── 04_methodology.tex
+│   │   ├── 05_benchmark.tex
+│   │   ├── 06_experimental_setup.tex
+│   │   ├── 07_main_results.tex
+│   │   ├── 08_ablations.tex
+│   │   ├── 09_robustness.tex
+│   │   ├── 10_efficiency.tex
+│   │   ├── 11_failure_analysis.tex
+│   │   ├── 12_discussion.tex
+│   │   ├── 13_limitations.tex
+│   │   ├── 14_ethics.tex
+│   │   └── 15_conclusion.tex
+│   ├── figures/
+│   ├── tables/
+│   ├── references.bib
+│   └── FINAL_GROUND_V1.pdf
+│
+├── methodology/
+│   ├── METHODOLOGY_V1.md
+│   ├── FORMAL_DEFINITIONS.md
+│   ├── THEORETICAL_RESULTS.md
+│   ├── NOVELTY_COMPARISON.md
+│   └── ALGORITHM_SPECIFICATION.md
+│
+├── code/
+│   └── [new and modified experimental code]
+│
+├── experiments/
+│   ├── experiment_registry.csv
+│   ├── run_manifest.yaml
+│   ├── configs/
+│   ├── scripts/
+│   ├── logs/
+│   ├── checkpoints/
+│   ├── predictions/
+│   └── metrics/
+│
+├── results/
+│   ├── ORIGINAL_TO_V1_TABLES.md
+│   ├── MASTER_RESULTS_V1.md
+│   ├── MASTER_RESULTS_V1.csv
+│   ├── STATISTICAL_ANALYSIS_V1.md
+│   ├── COST_ANALYSIS_V1.md
+│   ├── FIGURE_DATA/
+│   └── TABLE_DATA/
+│
+├── analysis/
+│   ├── AGENT_TASK_BOARD.md
+│   ├── EXPERIMENT_PROVENANCE_AUDIT.md
+│   ├── REVIEWER_WEAKNESS_RESOLUTION.md
+│   ├── DATA_LEAKAGE_AUDIT.md
+│   ├── BASELINE_FAIRNESS_AUDIT.md
+│   └── REPRODUCIBILITY_REPORT.md
+│
+├── reviews/
+│   └── V1_NAACL_REVIEW.md
+│
+├── CHANGELOG_V1.md
+├── README_V1.md
+└── V1_FINAL_SUMMARY.md
+```
+
+Do not duplicate large datasets or checkpoints unnecessarily. Reference immutable original resources using documented paths and identifiers.
+
+Keep raw data, derived predictions and manuscript files distinguishable.
+
+---
+
+# PART XII — QUALITY GATES AND FINAL ACCEPTANCE CRITERIA
+
+## 25. REQUIRED VALIDATION BEFORE COMPLETION
+
+The revision is complete only when the following checks have been performed.
+
+### Scientific validation
+
+- All W1–W10 issues have explicit evidence-backed status.
+- No unsupported methodological claims.
+- No logically invalid propositions.
+- No misleading DIH attribution.
+- No unverified baseline comparisons.
+- No hidden TEST-set selection.
+- Every new component has a clear scientific motivation.
+- All claimed improvements are supported by measured results.
+
+### Experimental validation
+
+- Original results checked against available artifacts.
+- New experiments recorded and reproducible.
+- Exact checkpoints and seeds recorded.
+- Baseline comparability verified.
+- Appropriate uncertainty estimates generated.
+- All final manuscript numbers match the results registry.
+- Negative findings remain visible where scientifically relevant.
+
+### Manuscript validation
+
+- Complete V1 LaTeX source exists.
+- V1 PDF compiles successfully.
+- No active appendix.
+- Methodology is mathematically detailed.
+- All important original and new results are explained in the main paper.
+- No broken references or missing figures.
+- All tables are internally consistent.
+- All scientific claims have clear supporting evidence.
+- Figures faithfully represent the implementation.
+- References are verified.
+
+### Reviewer validation
+
+- Independent critical review completed.
+- Scores and remaining weaknesses reported candidly.
+- No acceptance guarantee asserted.
+- Unresolved scientific blockers documented.
+
+---
+
+# PART XIII — EXECUTION BEHAVIOR
+
+## 26. START WORK AUTONOMOUSLY
+
+Begin now by inspecting the actual repository.
+
+Do not stop after writing a research plan.
+
+Execute the work in meaningful, testable phases:
+
+1. Repository and results provenance audit.
+2. Formal DIH correction and benchmark design.
+3. Novel methodology research and prototype implementation.
+4. Strong baseline and generalization experiments.
+5. Controlled performance improvements and ablations.
+6. Complete V1 results regeneration.
+7. Main-paper LaTeX reconstruction.
+8. Independent statistical and reviewer verification.
+
+At the completion of each phase, write its artifacts and update the task board.
+
+Continue with available tasks while long-running experiments execute, but respect dependencies and GPU resource limits.
+
+If a task is blocked, explicitly record why, what has been tried and what evidence or resource is missing. Continue on independent tasks.
+
+Avoid unnecessary user interruptions. Ask only when an external decision, permission, inaccessible resource or genuinely required input prevents safe progress.
+
+Do not report unexecuted work as completed.
+
+Do not promise experiments are running unless their processes have actually launched.
+
+---
+
+# PART XIV — FINAL REPORT TO ME
+
+## 27. WHEN V1 IS FINISHED
+
+Provide a final research-development report containing:
+
+**A. Novelty**
+
+Explain the original novelty, the substantive V1 contribution, the closest related work and the new evidence supporting uniqueness.
+
+**B. Methodology**
+
+Summarize the revised architecture, equations, algorithms, supported assumptions and theoretical results.
+
+**C. Weakness resolution**
+
+Provide W1–W10 statuses with evidence paths. Clearly distinguish fully resolved, partially resolved and blocked items.
+
+**D. Experimental performance**
+
+Compare original GROUND, original GROUND-ONTO, final V1 variants and the strongest relevant baselines on all applicable datasets and metrics.
+
+Report improvements and regressions.
+
+**E. Reliability**
+
+Summarize leakage checks, statistics, dataset validity and reproducibility.
+
+**F. Computational cost**
+
+Report GPU/server use, actual experiment durations, inference latency, memory, cold-start and amortized costs.
+
+**G. Final paper**
+
+Provide paths to:
+
+- Complete V1 LaTeX source
+- Compiled V1 PDF
+- Detailed standalone methodology document
+- Complete verified results tables
+- Statistical analysis
+- Novelty comparison
+- Weakness-resolution report
+- Independent NAACL reviewer report
+
+**H. Remaining work**
+
+Explain any unresolved issue and the exact evidence or action needed before submission.
+
+### FINAL INSTRUCTION
+
+Our objective is to transform GROUND from a borderline research submission into a technically rigorous, empirically compelling, methodologically distinctive and reproducible paper suitable for serious consideration at the NAACL main conference.
+
+Prioritize:
+
+**Scientific novelty > technical soundness > credible experimental evidence > fair competitive performance > reproducibility > clear presentation.**
+
+Aim for outstanding results, but only report what the experiments genuinely establish.
+
+Produce **GROUND V1**, with all substantive material in the main paper, complete editable LaTeX sources, defensible mathematical methodology and the strongest experimentally validated version of the approach that the available resources can support.
+
+**Begin with the repository audit and agent setup, then continue through execution.**

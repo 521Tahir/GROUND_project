@@ -1,0 +1,724 @@
+% =====================================================================================================
+% FINAL_GROUND_VNEXT_METHODOLOGY.tex -- standalone-insertable methodology section (no \documentclass).
+% Describes the DEPLOYED release GROUND v4.2.7 exactly as implemented in
+%   code/GROUND_project  (code worktree of experiments/ground_vnext_20261010T021748Z)
+% Deployed configurations (frozen env files $GROUND_CKPT/gx23s_frozen_config_{A,B}.env, all with GROUND_POES_ETA=0):
+%   config A  `ground_gx23s`  : GROUND_ABOX=region_router_v23  GROUND_FUSION=0.7005,0.8221,1.1399  GROUND_CLAIM=0,1,0.5
+%                               GROUND_CLAIM_MODE=entity_strict                     (yes/no and short-answer path)
+%   config B  `ground_gx23c8` : GROUND_ABOX=region_router_v23  GROUND_FUSION=0.535,0.875,0.077    GROUND_CLAIM=0,1,0.5
+%                               GROUND_SCRD=0.3,2,8                                  (caption path)
+%   checkpoints gx23_s{0..4} (trained cfg: anchor_router, align, mention_stoplist, mention_member, steer=pullback,
+%   agca_layers=25,26, no_lora=True, epochs=1, freeze_geo_epochs=1), geometry geometry_v23_s{seed}, T-Box v2.3 (v23c).
+% Every equation carries a comment  `% code: <file>::<function>`  naming the code it matches.
+% Where docs/METHODOLOGY.md and the code disagree, the CODE is followed and a  `% DISCREPANCY:`  comment is given.
+% No experimental numbers appear in this file.
+% Required packages: amsmath, amssymb, booktabs (algorithm/algpseudocode only in the companion ALGORITHM file).
+% Module/class names in comments are code identifiers (e.g. the router lives in ground/modules/omp.py); the paper
+% text uses the current terminology only.
+% =====================================================================================================
+
+\section{Full Method Specification}\label{app:method}
+\label{app-sec:method}
+
+GROUND attaches a compiled Description-Logic T-Box to a frozen multimodal language model at four points:
+(i) an image-specific ABox built from the backbone's own visual states during prefill,
+(ii) a lexically anchored concept router that turns generated concept names into ontological assertions,
+(iii) ontology-conditioned interventions at decoding time (claim fusion for existence questions; entity-scoped
+consistency decoding for open generation), and (iv) a local certificate that verifies each emitted assertion
+against the compiled geometry. On top of the cached ABox evidence, GROUND-ONTO answers queries under a
+\emph{user-supplied} ontology by symbolic compilation to grounded leaf concepts
+(Section~\ref{app-sec:m-onto}). Two inference configurations of one trained model are deployed: configuration A
+(existence / yes--no questions) and configuration B (captions); they share checkpoints, geometry, router and ABox
+and differ only in which decoding interventions are switched on (Section~\ref{app-sec:m-inference}).
+
+% code: ground/models/ground_vlm.py::GroundEval.__init__ (train_cfg no_lora=True; region head requires_grad False)
+% DISCREPANCY: the task brief and CLAUDE.md sec.3 describe "LoRA + GROUND modules trained"; the deployed gx23_s* checkpoints
+%   were trained with no_lora=True (METHODOLOGY 2.0.8 modules-only decision), i.e. NO LoRA adapter exists in the deployed model.
+\paragraph{Frozen and trained components.} The backbone is Qwen2.5-VL-7B-Instruct. Its vision encoder, vision--language
+merger, every decoder layer, the final norm and the LM head are frozen; no LoRA adapter is attached in the deployed model.
+Trained parameters are confined to the concept router, the visual concept router, the manifold projection and the
+attention-bias scale (Section~\ref{app-sec:m-train}). The ontology geometry is fitted once in stage~1 and kept frozen during
+stage~2; the concept signatures are fitted once from the frozen geometry; the region lens used for the ABox has no
+trained per-concept parameters (it is the backbone's own LM head with a two-parameter calibration).
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Problem Formulation}
+\label{app-sec:m-problem}
+
+Let $f_\theta$ be an autoregressive vision--language model with frozen weights $\theta$. Given an image $I$ and a text prompt
+$x$, it produces a token sequence $y=(y_1,\dots,y_T)$ by greedy decoding over vocabulary $\mathcal{W}$ with step logits
+$\ell_t\in\mathbb{R}^{|\mathcal{W}|}$. Let $\mathcal{O}=(\mathcal{T},\mathcal{A})$ be an ontology with T-Box $\mathcal{T}$
+over a concept vocabulary $\mathcal{N}_C$ ($N=|\mathcal{N}_C|$) and role names $\mathcal{N}_R$. GROUND constructs
+\begin{enumerate}
+\item an image ABox $\mathcal{A}_I$ of entities $e_1,\dots,e_K$ with concept posteriors $q(\cdot\mid e_k)$ (Section~\ref{app-sec:m-abox});
+\item for every generated concept mention, an assertion $C(e)$ together with a projected point $\tilde x\in\mathbb{R}^{d_E}$
+      (Section~\ref{app-sec:m-routing});
+\item a modified decision rule for $y$ that is conditioned on $\mathcal{T}$ and $\mathcal{A}_I$
+      (Sections~\ref{app-sec:m-decoding}--\ref{app-sec:m-claims});
+\item a per-assertion certificate $\mathrm{cert}(\tilde x, C)\in\{0,1\}$ (Section~\ref{app-sec:m-verify}); and
+\item for a user ontology $\mathcal{T}_u$ and a query concept $Q$, a decision whether $I$ contains an instance of $Q$
+      \emph{under} $\mathcal{T}_u$ (Section~\ref{app-sec:m-onto}).
+\end{enumerate}
+The objective is that GROUND's outputs conform to $\mathcal{T}$ (or $\mathcal{T}_u$) where the image provides evidence, while
+leaving the backbone's behaviour unchanged where no ontological claim is made. Symbolic quantities (entailment, closures,
+disjointness, satisfiability) are always computed exactly from the T-Box; geometric quantities are differentiable surrogates
+used for training and for the certificate's geometric conditions. Table~\ref{app-tab:m-semantics} lists which is which.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Formal Ontology}
+\label{app-sec:m-ontology}
+
+\paragraph{Language.} $\mathcal{T}$ is an $\mathcal{EL}^{\bot}$ T-Box whose axioms take three forms:
+atomic subsumptions $C\sqsubseteq D$, declared disjointness $C\sqcap D\sqsubseteq\bot$, and existential role axioms
+$C\sqsubseteq\exists r.D$, with $C,D\in\mathcal{N}_C$, $r\in\mathcal{N}_R$.
+% code: ground/ontology/store.py::TBox (fields sub, disj, role_ax); ground/ontology/build.py::build
+The deployed vocabulary has $N$ concepts derived from WordNet noun synsets under \emph{physical entity}, filtered by
+Visual Genome frequency, with benchmark category names mapped to fixed WordNet senses; subsumption edges follow
+WordNet hypernym paths to the nearest in-vocabulary ancestor; disjointness is declared between incompatible sortal roots
+and between sibling concepts whose within-instance Visual Genome co-occurrence rate is at most $\theta_{dj}$, plus
+ConceptNet \textsc{DistinctFrom} pairs; role axioms come from ConceptNet edges.
+% code: ground/ontology/build.py::build (theta_dj default 0.02)
+Concepts made unsatisfiable by inherited sortal disjointness are resolved by dropping the offending declared pair.
+A stratified axiom holdout is withheld from every training stage; the deployed model loads only the training T-Box
+after stage-1 pruning (Section~\ref{app-sec:m-geometry}).
+
+\paragraph{Closures.} Let $\mathrm{anc}(C)=\{D\neq C:\mathcal{T}\models C\sqsubseteq D\}$ be the transitive closure of the
+atomic subsumptions, ${\uparrow}C=\{C\}\cup\mathrm{anc}(C)$ and ${\downarrow}C=\{D:C\in{\uparrow}D\}$. With
+$\mathcal{D}$ the set of declared disjoint pairs, the closed disjointness relation, the refuted set and satisfiability are
+\begin{align}
+  % code: ground/ontology/disjoint.py::DisjointOracle.is_disjoint
+  \mathrm{Disj}^*(C,D) &\iff C\neq D\ \wedge\ \exists A\in{\uparrow}C,\ B\in{\uparrow}D:\ (A,B)\in\mathcal{D},
+  \label{app-eq:m-disj}\\
+  % code: ground/ontology/disjoint.py::DisjointOracle.refuted
+  \mathrm{Ref}(C) &= \Big(\textstyle\bigcup_{A\in{\uparrow}C}\ \bigcup_{B:(A,B)\in\mathcal{D}} {\downarrow}B\Big)\setminus\{C\},
+  \label{app-eq:m-ref}\\
+  % code: ground/ontology/disjoint.py::DisjointOracle.satisfiable
+  \mathrm{sat}(C) &\iff \neg\,\exists A,B\in{\uparrow}C:\ (A,B)\in\mathcal{D}.
+  \label{app-eq:m-sat}
+\end{align}
+These are the $\mathcal{EL}^{\bot}$ entailments for the atomic fragment: $\mathcal{T}\models C\sqcap D\sqsubseteq\bot$ iff
+$\mathrm{Disj}^*(C,D)$, and $C$ is unsatisfiable iff two of its reflexive ancestors are declared disjoint. Neither
+$\mathrm{Disj}^*$ nor $\mathrm{Ref}$ is materialised; both are answered on demand from $\mathcal{D}$ and the ancestor sets.
+Role axioms do not enter Eqs.~\eqref{app-eq:m-disj}--\eqref{app-eq:m-sat}.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Geometric Representation}
+\label{app-sec:m-geometry}
+
+\paragraph{Product manifold.} Each concept $C$ is compiled into a point of
+$\mathcal{M}=\mathbb{R}^{d_E}\times\mathbb{D}^{d_H}_{c}$ ($d_E=d_H=128$): an axis-aligned box
+$B(C)=[L_C,U_C]$ with $L_C=\mathrm{cen}_C-\mathrm{off}_C$, $U_C=\mathrm{cen}_C+\mathrm{off}_C$,
+$\mathrm{off}_C=\mathrm{softplus}(o_C)\ge 0$, and a point $u_C$ in the Poincar\'e ball of curvature $-c_{s(C)}$, where
+$s(C)\in\{1,\dots,S\}$, $S=32$, is $C$'s curvature subtree and $c_s=\mathrm{softplus}(\gamma_s)$ is learned.
+% code: ground/geometry/manifold.py::ProductManifoldOntology.__init__, .off, .curvature
+Each role $r$ has a translation $b_r\in\mathbb{R}^{d_E}$.
+
+\paragraph{Differentiable surrogates (stage 1).} With $\mathrm{sp}_\tau(v)=\tau\,\mathrm{softplus}(v/\tau)$, $\tau=0.1$,
+$\omega_i(C,D)=\min(U_{C,i},U_{D,i})-\max(L_{C,i},L_{D,i})$ and $V_{\min}=10^{-6}$:
+\begin{align}
+  % code: ground/geometry/boxes.py::box_energy
+  E_{\mathrm{box}}(x,C) &= \textstyle\sum_{i=1}^{d_E}\mathrm{sp}_\tau\big(|x_i-\mathrm{cen}_{C,i}|-\mathrm{off}_{C,i}\big),
+  \label{app-eq:m-ebox}\\
+  % code: ground/geometry/boxes.py::subsumption_loss
+  \ell_{\sqsubseteq}(C,D) &= \textstyle\sum_i\big[(L_{D,i}-L_{C,i})_+ + (U_{C,i}-U_{D,i})_+\big],
+  \label{app-eq:m-lsub}\\
+  % code: ground/geometry/boxes.py::disjointness_loss  (sep_weight = 1)
+  \ell_{\bot}(C,D) &= \mathrm{softplus}\Big(\textstyle\sum_i\log\mathrm{sp}_\tau\big(\omega_i(C,D)\big)-\log V_{\min}\Big)
+     + \mathrm{sp}_\tau\big(\min_i\omega_i(C,D)\big),
+  \label{app-eq:m-ldisj}\\
+  % code: ground/geometry/boxes.py::role_loss
+  \ell_{\mathrm{role}}(C,r,D) &= \ell_{\sqsubseteq}\big(B(C)\oplus b_r,\,B(D)\big),\qquad B(C)\oplus b_r=(\mathrm{cen}_C+b_r,\ \mathrm{off}_C).
+  \label{app-eq:m-lrole}
+\end{align}
+The second term of Eq.~\eqref{app-eq:m-ldisj} forces strict separation on at least one axis; the log-volume term alone bounds
+intersection volume but cannot produce an empty intersection. On the hyperbolic factor, with $\bar u_C$ the projection of
+$u_C$ onto the open ball of radius $(1-10^{-5})/\sqrt{c}$, the entailment-cone half-aperture and exterior angle are
+\begin{align}
+  % code: ground/geometry/hyperbolic.py::half_aperture  (K = cone_k = 0.1)
+  \psi_c(u) &= \arcsin\!\Big(K\,\frac{1-c\|u\|^2}{\sqrt{c}\,\|u\|}\Big),
+  \label{app-eq:m-psi}\\
+  % code: ground/geometry/hyperbolic.py::cone_angle
+  \Xi_c(u,v) &= \arccos\!\frac{\langle u,v\rangle(1+c\|u\|^2)-\|u\|^2(1+c\|v\|^2)}
+     {\|u\|\,\|u-v\|\sqrt{1-2c\langle u,v\rangle+c^2\|u\|^2\|v\|^2}},
+  \label{app-eq:m-xi}\\
+  % code: ground/geometry/manifold.py::cone ; hyperbolic.py::cone_loss, transfer_curvature
+  \ell_{\mathrm{cone}}(C,D) &= \big[\Xi_{c_D}(\bar u_D,\hat u_C)-\psi_{c_D}(\bar u_D)\big]_+,\qquad
+  \hat u_C=\begin{cases}\bar u_C & s(C)=s(D)\\ \exp_0^{c_D}\!\big(\log_0^{c_C}\bar u_C\big)&\text{otherwise,}\end{cases}
+  \label{app-eq:m-lcone}
+\end{align}
+% DISCREPANCY: docs/METHODOLOGY.md sec.3.5 writes psi(C) = arcsin(K(1-||u||^2)/||u||); the code uses the curvature-aware form
+%   of Eq. (m-psi) (reduces to the documented form at c = 1).
+with $\exp_0^{c}(w)=\tanh(\sqrt c\|w\|)\,w/(\sqrt c\|w\|)$ and $\log_0^c$ its inverse
+% code: ground/geometry/hyperbolic.py::expmap0, logmap0
+and $K=0.1$. Box inflation is prevented by a negative term on random concept pairs $(a,b)$,
+\begin{equation}
+  % code: ground/geometry/manifold.py::negative  (margin = 1.0)
+  \ell_{\mathrm{neg}}(a,b)=\ell_{\bot}(a,b)+0.1\big[(\textstyle\sum_i\mathrm{off}_{a,i}-d_E)_+ + (\sum_i\mathrm{off}_{b,i}-d_E)_+\big].
+  \label{app-eq:m-lneg}
+\end{equation}
+
+\paragraph{Symbolic realisation and fidelity.} The geometry \emph{realises} an axiom exactly when
+$B(C)\subseteq B(D)$ (for $C\sqsubseteq D$), $\exists i:\omega_i(C,D)\le 0$ (for $C\sqcap D\sqsubseteq\bot$), and
+$B(C)\oplus b_r\subseteq B(D)$ (for $C\sqsubseteq\exists r.D$), with containment tolerance $10^{-4}$. Geometric fidelity is
+the fraction of training axioms realised exactly; stage~2 is gated on fidelity $\ge 0.95$.
+% code: ground/geometry/fidelity.py::geometric_fidelity ; boxes.py::box_contains, boxes_strictly_disjoint
+% code: ground/train/stage1_geometry.py::main (HARD GATE fidelity >= 0.95)
+
+\paragraph{Concept compatibility signatures.} For attention biasing (Section~\ref{app-sec:m-decoding}) a pairwise compatibility
+is defined from the frozen geometry and the closed disjointness,
+\begin{equation}
+  % code: ground/modules/agca.py::exact_kappa_pairs  (rho = 1, sig = 1, zeta = 0.5)
+  \kappa(a,b)=\tanh\big(\rho\,\mathrm{ov}(a,b)-\sigma\,\mathbb{1}[\mathrm{Disj}^*(a,b)]-\zeta\,\mathrm{ang}(a,b)\big),
+  \label{app-eq:m-kappa}
+\end{equation}
+where $\mathrm{ov}(a,b)=\min\{1,\prod_i[\omega_i(a,b)]_+/\sqrt{\prod_i 2\mathrm{off}_{a,i}\prod_i 2\mathrm{off}_{b,i}}\}$
+(computed in the log domain), $\mathrm{ang}(a,b)=\tfrac{1}{2\pi}\big(\Xi_{c_b}(\bar u_b,\bar u_a)+\Xi_{c_b}(\bar u_a,\bar u_b)\big)$
+and $(\rho,\sigma,\zeta)=(1,1,0.5)$. It is approximated by a signed rank-$r$ factorisation ($r=64$),
+\begin{equation}
+  % code: ground/modules/agca.py::ConceptSignatures.fit (inference form), AGCA.forward (mode "rank")
+  \hat\kappa(a,b)=\tanh\big(\langle\phi_a,\phi_b\rangle-\langle\chi_a,\chi_b\rangle+\xi_a+\xi_b+\xi_0\big),
+  \label{app-eq:m-sig}
+\end{equation}
+% DISCREPANCY: docs/METHODOLOGY.md sec.5 Eq. (15) still shows kappa ~ tanh(<phi_a,phi_b>); the code uses the signed form with a
+%   second Gram term and per-concept biases (documented only in Changelog 2.0.1 / 4.1.2 as Eq. 15').
+fitted by least squares in pre-$\tanh$ space against $\operatorname{atanh}(\mathrm{clip}(\kappa,\pm0.999))$ on batches of
+50\% random, 25\% subsumption/disjointness-adjacent and 25\% closed-disjoint pairs; the fit is refused above a held-out
+RMSE of $0.15$.
+% code: ground/train/stage2_mllm.py::build (sig_iters from cfg = 1500, pairs_per_iter 8192, guard err > 0.15)
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Image-Specific ABox}
+\label{app-sec:m-abox}
+
+\paragraph{Region lens.} During prefill, let $h_i\in\mathbb{R}^{H}$ be the output of decoder layer $L_r$ at the $i$-th visual
+token, $i=1,\dots,T_v$, on the merged $g_h\times g_w$ visual grid ($2\times2$ spatial merge of 14-pixel patches).
+With $\mathrm{N}(\cdot)$ the backbone's final RMS norm and $W_{\mathrm{anc}}\in\mathbb{R}^{N\times H}$ the lexical anchor
+(Eq.~\eqref{app-eq:m-anchor}),
+\begin{align}
+  % code: ground/train/region_router.py::RegionHead.forward ; ground/models/ground_vlm.py::GroundQwen._abox_hook
+  z_i(c) &= \frac{a_i(c)-\mathrm{mean}_{c'}a_i(c')}{\mathrm{std}_{c'}a_i(c')+10^{-6}},\qquad
+     a_i(c)=\big\langle \mathrm{N}(h_i),\,W_{\mathrm{anc}}[c]\big\rangle,
+  \label{app-eq:m-lens}\\
+  % code: scripts/diag/lens_calibrate.py (head.scale = alpha, head.bias = -alpha*z0, B = 0); region_router.py::RegionHead.forward
+  p_i(c) &= \sigma\big(\alpha\,(z_i(c)-z_0)\big).
+  \label{app-eq:m-calib}
+\end{align}
+$L_r$, $\alpha$, $z_0$ and the entity threshold $\tau_e$ are read from the region-router checkpoint, where they were selected
+and fitted on a held-out COCO-train development split (Table~\ref{app-tab:m-hparams}); the low-rank correction of the head is
+zero, so the lens has no per-concept parameters. Visual states are never modified by GROUND (no hidden-state intervention is
+active at inference, Section~\ref{app-sec:m-train}), so Eq.~\eqref{app-eq:m-lens} is a logit lens on the frozen backbone.
+% DISCREPANCY: docs/METHODOLOGY.md 4.0.2 states (alpha, z0, tau_e) = (1.452, 4.311, 0.67) (v2.2 calibration); the deployed
+%   region_router_v23/region_router.pt carries alpha = 1.4212, z0 = 4.3675, tau_e = 0.71, which GroundQwen._load_region_router
+%   loads (tau_e from blob["calibration"]). The lens_calibrate docstring defines null(v) = 1 - max_c p(c|v), but the saved head
+%   has w_null = 0, b_null = -10, i.e. a constant null probability sigma(-10); the null condition in Eq. (m-fg) is therefore inactive.
+
+\paragraph{Entities.} With $\pi_i=\max_c p_i(c)$, $\hat c_i=\arg\max_c p_i(c)$ and null probability $n_i$,
+the foreground cells are
+\begin{equation}
+  % code: ground/modules/abox.py::build_abox
+  \mathcal{F}=\{\,i:\ \pi_i\ge\tau_e\ \wedge\ \pi_i>n_i\,\}.
+  \label{app-eq:m-fg}
+\end{equation}
+For each concept $c$, the 4-connected components of $\{i\in\mathcal{F}:\hat c_i=c\}$ with at least two cells are entities
+$e_k$ with type $c_k=c$ and strength $\varrho_k=\mathrm{mean}_{i\in e_k}p_i(c_k)$; at most $24$ entities with the largest
+$\varrho_k|e_k|$ are kept. The ABox is
+$\mathcal{A}_I=\{c_k(e_k)\}_{k=1}^{K}$; pairwise spatial relations (\emph{left\_of}, \emph{above}, \emph{near}) are recorded
+but are not consumed by any deployed decision. The local ontology is the subsumption closure
+$\mathcal{T}_I=\bigcup_k{\uparrow}c_k$.
+% code: ground/modules/abox.py::build_abox (min_cells = 2, max_entities = 24; with the implicit DisjointOracle T_I is the
+%   up-closure only -- disjoint concepts are tested on demand, not added)
+
+\paragraph{Hierarchy-lifted posteriors and evidence.} For $C\in\mathcal{T}_I$ let
+$\bar q(C\mid e_k)=\mathrm{mean}_{i\in e_k}p_i(C)$. The entity posterior and the image-level evidence are
+\begin{align}
+  % code: ground/modules/abox.py::build_abox (lift loop, children before parents) and ImageABox.entity_evidence
+  q(D\mid e_k) &= \begin{cases}\max\{\bar q(C\mid e_k):\ C\in\mathcal{T}_I,\ D\in{\uparrow}C\} & D\in\mathcal{T}_I\\[2pt]
+     \mathrm{mean}_{i\in e_k}p_i(D) & D\notin\mathcal{T}_I,\end{cases}
+  \label{app-eq:m-lift}\\
+  % code: ground/modules/abox.py::ImageABox.e_hat, _pooled_all (pool_k = 8)
+  \hat e(D) &= \max\Big(\mathbb{1}[D\in\mathcal{T}_I]\max_k q(D\mid e_k),\ \ \mathrm{pool}_8(D)\Big),\qquad
+     \mathrm{pool}_8(D)=\mathrm{mean}\,\mathrm{top}_{\min(8,T_v)}\{p_i(D)\}_{i}.
+  \label{app-eq:m-ehat}
+\end{align}
+The lift encodes the symbolic rule $C(e)\wedge C\sqsubseteq D\Rightarrow D(e)$ as $q(D\mid e)\ge q(C\mid e)$; the pooled term
+ensures the lift can only raise, never lower, the calibrated cell evidence. Both are computed once per image.
+% DISCREPANCY: docs/METHODOLOGY.md sec.1' body defines e_hat(C) = max_k q(C|e_k) only; the code (and Changelog 4.0.3 / 4.1.6)
+%   uses Eq. (m-ehat): the max with the pooled top-8 cell posterior, and the pooled value alone for C outside T_I.
+
+\paragraph{Entity-scoped conflict.} For a candidate assertion $C(e_k)$, with $\tau_{dj}=0.2$ and $S_t(e_k)$ the set of
+completed, entity-linked positive assertions on $e_k$ so far,
+\begin{equation}
+  % code: ground/modules/abox.py::entity_conflict_detail, entity_conflicts (reduce = "max", min_q = 0.2)
+  \mathrm{conf}_t(C,e_k)=\max\Big(\{0\}\cup\{q(D\mid e_k): D\in\mathcal{T}_I\setminus\{C\},\ \mathrm{Disj}^*(C,D),\
+     q(D\mid e_k)\ge\tau_{dj}\}\cup\{1: D\in S_t(e_k),\ \mathrm{Disj}^*(C,D)\}\Big)\in[0,1].
+  \label{app-eq:m-conflict}
+\end{equation}
+% DISCREPANCY: S_t(e_k) is written only inside AssertConfirm when a certificate point is captured (ground_vlm.py::AssertConfirm,
+%   branch `if x is not None`, which requires _ctx["capture_cert"]; set only by ground/eval/certify.py). In deployed caption and
+%   QA generation S_t is therefore empty and Eq. (m-conflict) reduces to its evidence term. METHODOLOGY 4.2.6 presents S_t as
+%   always tracked.
+Disjointness is read from the T-Box (Eq.~\eqref{app-eq:m-disj}); evidence for the competing concept and assertion history both
+refer to the same entity.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Concept Routing and Assertions}
+\label{app-sec:m-routing}
+
+\paragraph{Lexically anchored router.} For concept $c$ with name tokenisation $\mathrm{tok}(c)$ (of ``\textvisiblespace\,name''),
+\begin{equation}
+  % code: ground/modules/router.py::lexical_anchor
+  W_{\mathrm{anc}}[c]=\frac{1}{|\mathrm{tok}(c)|}\sum_{j\in\mathrm{tok}(c)}W_{\mathrm{LM}}[j],
+  \label{app-eq:m-anchor}
+\end{equation}
+where $W_{\mathrm{LM}}$ is the frozen LM head; $W_{\mathrm{anc}}$ is recomputed from the backbone at load time. For a decoder
+state $h_t$,
+\begin{align}
+  % code: ground/modules/router.py::ConceptRouter.logits (tau = 1)
+  \lambda_t &= (W_{\mathrm{anc}}+AB)\,h_t+b,\qquad A\in\mathbb{R}^{N\times r_\rho},\ B\in\mathbb{R}^{r_\rho\times H},\ r_\rho=64,
+  \label{app-eq:m-router}\\
+  % code: ground/modules/router.py::ConceptRouter.forward_p (top_k = 8)
+  \mathcal{I}_t &= \mathrm{top}_k(\lambda_t),\qquad w_t=\mathrm{softmax}\big(\lambda_t[\mathcal{I}_t]\big),
+  \label{app-eq:m-topk}\\
+  % code: ground/modules/router.py::ConceptRouter.route_p (tau_a = 0.5)
+  p_t &= \sigma\!\Big(\frac{1}{\tau_a}\Big(\frac{\max_c\lambda_t[c]-\mathrm{mean}_c\lambda_t[c]}{\mathrm{std}_c\lambda_t[c]+10^{-6}}-b_\varnothing\Big)\Big),
+  \label{app-eq:m-abstain}
+\end{align}
+with $k=8$, $\tau_a=0.5$ and learned null threshold $b_\varnothing$. Position $t$ is \emph{routed} to
+$c_t=\mathcal{I}_t[1]$ iff $p_t>0.5$.
+% code: ground/models/ground_vlm.py::GroundQwen._omp_hook (routed = route_p > 0.5, is_last only)
+At inference the router reads the output of the last decoder layer at the last position of each forward pass.
+% code: ground/models/ground_vlm.py::GroundEval.__init__ (GROUND_OMP_FASTPATH default 2 at eta = 0: only the final hooked layer
+%   routes and projects; the seven upstream hooks are skipped)
+
+\paragraph{Manifold projection.} The decoder state is mapped to the product manifold by
+\begin{equation}
+  % code: ground/modules/omp.py::OMP.project (x_norm affine initialised from the box-centre statistics)
+  x_t=\mathrm{LN}_{\gamma,\beta}\big(W_E h_t+b_E\big)\in\mathbb{R}^{d_E},\qquad
+  z_t=\exp_0^{c_{s(c_t)}}\big(W_H h_t+b_H\big)\in\mathbb{D}^{d_H}.
+  \label{app-eq:m-proj}
+\end{equation}
+At inference no correction is applied to $h_t$ (Section~\ref{app-sec:m-train}); the certificate point is $\tilde x_t=x_t$.
+The hyperbolic coordinate $z_t$ is computed but not consumed by any deployed inference decision.
+
+\paragraph{Assertion confirmation.} A routed concept becomes an \emph{assertion} only if the model actually emits its full
+name. Let the state that predicts $y_t$ be routed to $c$ with $p_t>0.5$, $c$'s name not in a fixed stoplist of function and
+prompt words, and $\mathrm{tok}(c)=(\nu_1,\dots,\nu_n)$. Then
+\begin{equation}
+  % code: ground/models/ground_vlm.py::AssertConfirm.__call__
+  c(e)\ \text{is asserted at step}\ t+n-1\iff (y_t,\dots,y_{t+n-1})=(\nu_1,\dots,\nu_n),
+  \label{app-eq:m-assert}
+\end{equation}
+and on assertion: the decoding mention state is opened with current concept $C_{\mathrm{cur}}\leftarrow c$; the pair
+$(\tilde x_t,c)$ and its evidence (Section~\ref{app-sec:m-verify}) are recorded for the certificate. A mention is closed when the
+last emitted token belongs to a fixed boundary set (punctuation, determiners, conjunctions, prepositions, copulas, numerals);
+each closure increments a mention identifier.
+% code: ground/models/ground_vlm.py::GroundQwen.build_crd (boundary words); ground/modules/crd.py::BucketedCRD.__call__, note_routed
+% DISCREPANCY (minor): name tokenisation in the code worktree falls back to the no-space tokenisation when the first token of
+%   " "+name decodes to whitespace (METHODOLOGY 4.2.8-rc1 item 2, default ON unless GROUND_LEGACY_FIRSTTOK=1); the v4.2.7 release
+%   did not have this fallback. The code comment states it changes 1 of 3,000 sampled Qwen concepts and matters for LLaVA only.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{GROUND-ONTO: Ontology-Controllable Grounding}
+\label{app-sec:m-onto}
+
+\paragraph{Problem.} A user supplies an ontology $\mathcal{T}_u$ that the backbone could not have learned: new category
+names, categories defined in terms of other categories, or redefinitions of standard categories that remove members or add
+foreign ones. Given $I$ and a query concept $Q$, the system must decide whether $I$ contains an instance of $Q$ \emph{under}
+$\mathcal{T}_u$, including when $\mathcal{T}_u$ contradicts world knowledge.
+
+\paragraph{Symbolic compilation.} Let $\mathcal{V}\subseteq\mathcal{N}_C\cup\mathcal{N}_u$ be the visually groundable
+leaf vocabulary (the object categories for which leaf evidence is cached). $\mathcal{T}_u$ consists of atomic inclusions
+$X\sqsubseteq Q$ between user categories and leaves or other user categories; a redefinition is expressed by editing this
+inclusion set (removing $C\sqsubseteq Q$, adding $C'\sqsubseteq Q$). The grounded extension of $Q$ is
+\begin{equation}
+  % code: scripts/vnext/build_ontocontrol.py (field "members": closure of union/remove/add rules over COCO leaves);
+  %       workspace scripts/oc_analyse.py::ground_score (reads onto[q]["members"])
+  \mathrm{leaves}_{\mathcal{T}_u}(Q)=\{\,C\in\mathcal{V}:\ \mathcal{T}_u\models C\sqsubseteq Q\,\},
+  \label{app-eq:m-leaves}
+\end{equation}
+which for an inclusion-only T-Box is reachability in the inclusion graph. Composition across definitional depth and every
+removal or addition in $\mathcal{T}_u$ is resolved by entailment, not by the language model. Compilation is independent of
+the image and is computed once per query concept.
+% DISCREPANCY: the compiled member lists are produced by the benchmark generator's set closure (union / remove / add over COCO
+%   leaves) in scripts/vnext/build_ontocontrol.py, not by the EL reasoner in ground/ontology/; for the union/remove/add fragment
+%   the two coincide with Eq. (m-leaves).
+
+\paragraph{Grounded leaf evidence.} For each $C\in\mathcal{V}$ two quantities are cached once per image from a single
+prefill: (i) the backbone's own verification margin for the question
+$x_C=$ ``Is there a $C$ in the image? Answer yes or no.'',
+\begin{equation}
+  % code: scripts/vnext/oc_leafscores_fast.py::score_image
+  m(C\mid I)=\log\!\sum_{w\in\mathcal{Y}^{+}}e^{\ell_w}-\log\!\sum_{w\in\mathcal{Y}^{-}}e^{\ell_w},
+  \label{app-eq:m-margin}
+\end{equation}
+where $\ell$ are the first-answer-token logits and $\mathcal{Y}^{+}$, $\mathcal{Y}^{-}$ the single-token encodings of
+\{Yes, \textvisiblespace Yes, yes, \textvisiblespace yes, YES\} and \{No, \textvisiblespace No, no, \textvisiblespace no, NO\};
+% code: ground/models/ground_vlm.py::GroundQwen._yesno_ids
+the image prefix (system turn and user turn up to the end-of-vision token) is encoded once and its key--value cache is reused
+for every question suffix; and (ii) the image evidence $\hat e(C\mid I)=\hat e(C)$ of Eq.~\eqref{app-eq:m-ehat} from the same
+prefill ($\hat e(C\mid I)=0$ for a leaf outside $\mathcal{N}_C$). The fused leaf score reuses the claim-fusion coefficients of
+configuration A,
+\begin{equation}
+  % code: workspace scripts/oc_analyse.py::leaf (how = "fused"; A, B, Cc = 0.7005, 0.8221, 1.1399)
+  s(C\mid I)=a\,m(C\mid I)+b\,\hat e(C\mid I)+c,\qquad (a,b,c)=(0.7005,\,0.8221,\,1.1399).
+  \label{app-eq:m-leafscore}
+\end{equation}
+% DISCREPANCY: in configuration A the coefficient b multiplies the entity-strict claim score s_E(C) of Eq. (m-claim) (with the
+%   conflict term); GROUND-ONTO reuses (a, b, c) unchanged but feeds the image-level evidence e_hat(C) (Eq. m-ehat, no conflict),
+%   exactly as oc_leafscores_fast.py caches it (ab.e_hat(idx[c], 0.0)).
+% DISCREPANCY: in the fast path the question suffix is encoded in a separate pass with vis_mask all-false, so the attention bias of
+%   Eq. (m-agca) is not applied to the question tokens; in the single-prefill path (oc_leafscores.py, and every deployed harness
+%   call) the question tokens follow the image in one pass and do receive it at layers 25-26. oc_leafscores_fast.py --validate
+%   measures the margin difference between the two paths on the slow-path images.
+
+\paragraph{Decision.} $Q$ holds in $I$ under $\mathcal{T}_u$ iff
+\begin{equation}
+  % code: workspace scripts/oc_analyse.py::ground_score (max over members; -99 for an empty member list), fit_t, metr (score > t)
+  \max_{C\in\mathrm{leaves}_{\mathcal{T}_u}(Q)} s(C\mid I)>\vartheta,
+  \label{app-eq:m-decide}
+\end{equation}
+with a single threshold $\vartheta$ chosen to maximise accuracy on development images (candidates rounded to $10^{-3}$); an
+empty extension never fires. Two degenerate variants use $s=m$ (verification only) or $s=\operatorname{logit}\hat e$ (evidence
+only, no per-question forward pass).
+% DISCREPANCY: GROUND_ONTO_SECTION.tex calls the evidence-only variant "a = 0"; oc_analyse.py::leaf (how = "lens") uses
+%   logit(clip(e_hat, 1e-4, 1-1e-4)) and -9 for a leaf without evidence. Both are monotone in e_hat, so after the DEV threshold refit
+%   the decisions coincide except for leaves without evidence.
+Because leaf evidence does not depend on $\mathcal{T}_u$, any number of user ontologies can be queried on a cached image without
+further model calls.
+
+\paragraph{What is and is not guaranteed.} Eq.~\eqref{app-eq:m-decide} is exact with respect to $\mathcal{T}_u$ given the leaf
+decisions: a redefinition can never be overridden by the backbone's prior. Errors arise only from leaf grounding
+(Eq.~\eqref{app-eq:m-leafscore}). The guarantee is logical conformance to the supplied ontology, not visual truth, and it covers the
+inclusion fragment used here (removals and additions are expressed by editing inclusions).
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Attention and Decoding Interventions}
+\label{app-sec:m-decoding}
+
+\paragraph{Axiom-gated cross-modal attention bias (prefill only).} At decoder layers $\mathcal{L}_A=\{25,26\}$, for each
+text query position $t$ and visual key $j$, with the routed text concepts $(\mathcal{I}_t,w_t)$ of Eq.~\eqref{app-eq:m-topk}
+computed on that layer's input and scaled by the abstain gate $p_t$, and the top-$m$ concepts $(\mathcal{J}_j,v_j)$ ($m=4$) of a
+second anchored router (the visual concept router, same form as Eqs.~\eqref{app-eq:m-router}--\eqref{app-eq:m-topk}) applied to the
+visual state,
+\begin{align}
+  % code: ground/modules/agca.py::AGCA.forward (mode "rank"); ground/models/ground_vlm.py::GroundQwen._agca_pre_hook (w_t * route_p)
+  \tilde{\mathrm{B}}_{tj} &= \lambda_A\tanh\Big(\big\langle\bar\phi_t,\bar\phi_j\big\rangle-\big\langle\bar\chi_t,\bar\chi_j\big\rangle
+     +\bar\xi_t+\bar\xi_j+\xi_0\Big),\quad
+     \bar\phi_t=\textstyle\sum_{i\le k}p_t w_{t,i}\,\phi_{\mathcal{I}_t[i]},\ \bar\phi_j=\sum_{i\le m}v_{j,i}\,\phi_{\mathcal{J}_j[i]},
+  \label{app-eq:m-agca-raw}\\
+  % code: ground/models/ground_vlm.py::GroundQwen._agca_pre_hook (standardisation, cfg.lam = 0.5)
+  \mathrm{B}_{tj} &= \lambda\,\frac{\tilde{\mathrm{B}}_{tj}-\mathrm{mean}_{j'}\tilde{\mathrm{B}}_{tj'}}{\max\big(\mathrm{std}_{j'}\tilde{\mathrm{B}}_{tj'},\,10^{-6}\big)},\qquad \lambda=0.5,
+  \label{app-eq:m-agca}
+\end{align}
+($\bar\chi$, $\bar\xi$ analogously), and $\mathrm{B}_{tj}$ is added to the pre-softmax attention scores of every head
+(text-query rows $\times$ visual-key columns only; the causal mask is preserved). The learned scale $\lambda_A>0$ cancels under
+the row standardisation, so the bias magnitude is set by $\lambda$ alone. Because the bias needs visual keys inside the current
+pass, it acts only during prefill; generated tokens inherit it only through the prefill key--value cache. This component is
+retained because the deployed checkpoints contain and execute it, but it was found inert in our module ablations; no claim in
+this paper depends on it.
+% DISCREPANCY: docs/METHODOLOGY.md sec.5 Eq. (13) is the unstandardised bias; the code standardises per text row (Changelog 2.0.14).
+% DISCREPANCY: METHODOLOGY sec.5 "v4.0 entity-aware AGCA" (visual keys carry their ABox entity's lifted posterior) never executes in
+%   the deployed model: the ABox is built at layer L_r = 27, AFTER the AGCA layers 25 and 26, and set_batch_context clears the
+%   previous ABox before every generation, so at layers 25/26 ctx["abox"] is None and the visual concepts come from the visual
+%   concept router (top-m = 4). During decoding vis_mask has the prompt length, so the hook returns without bias.
+
+\paragraph{Entity-scoped consistency decoding (configurations A and B).} Let $\mathrm{cpt}:\mathcal{W}\to\mathcal{N}_C\cup\{\varnothing\}$
+map every token that is by itself a complete concept name (at least three characters, with space/case variants) to that
+concept. While a mention with current concept $C_{\mathrm{cur}}$ is open,
+\begin{align}
+  % code: ground/modules/crd.py::BucketedCRD._violation_per_concept (scope "entity", oracle path)
+  V_t(w) &= \mathbb{1}\big[\text{mention open}\ \wedge\ \mathrm{cpt}(w)\neq\varnothing\ \wedge\ \mathrm{cpt}(w)\in\mathrm{Ref}(C_{\mathrm{cur}})\big],
+  \label{app-eq:m-crd-v}\\
+  % code: ground/modules/crd.py::BucketedCRD.__call__ (entropy_gated, beta0 = 4.0, h0 = None -> 1.0)
+  \ell_t'(w) &= \ell_t(w)-\beta_t V_t(w),\qquad \beta_t=\beta_0\min\!\big(1,\ \mathcal{H}(\mathrm{softmax}\,\ell_t)/H_0\big),
+  \label{app-eq:m-crd}
+\end{align}
+with $\beta_0=4$ and $H_0=1$ nat. The constraint is symbolic: it forbids re-typing the entity currently being described as a
+concept the T-Box declares disjoint from it, and it is relaxed when the decoder is confident.
+% DISCREPANCY: METHODOLOGY sec.6 Eq. (16) defines V via fuzzy truth values mu_C = exp(-E_box); the deployed code uses the crisp
+%   symbolic indicator of Eq. (m-crd-v) (with the oracle, hit counts clamp at 3, and entity scope has one source concept, so V in
+%   {0,1}); no geometry enters. METHODOLOGY sets H0 = median DEV entropy; BucketedCRD.h0 is never set, so H0 = 1.0.
+
+\paragraph{Span-level consistency decoding (configuration B).} At every step, for each of the $K_c=20$ highest-scoring tokens
+$w$ (after the processors above) that begins the name of at least one physical concept, let $\mathcal{C}(w)$ be those concepts
+(non-stoplisted descendants of a fixed set of physical roots, names of at least three characters) and exclude the yes/no
+answer tokens. The entity in scope is $k_t=\arg\max_{k:\,q(C_{\mathrm{cur}}\mid e_k)>0}q(C_{\mathrm{cur}}\mid e_k)$, undefined if
+no assertion has been made or no entity supports $C_{\mathrm{cur}}$. Then
+\begin{align}
+  % code: ground/modules/scrd.py::SpanCRD._entity_in_scope, SpanCRD.__call__
+  (\hat e_w,\ \mathrm{cf}_w) &= \begin{cases}\big(\max_{C\in\mathcal{C}(w)}\hat e(C),\ 0\big) & k_t\ \text{undefined}\\[2pt]
+     \big(q(C_w\mid e_{k_t}),\ \mathrm{conf}_t(C_w,e_{k_t})\big),\ \ C_w=\arg\max_{C\in\mathcal{C}(w)}q(C\mid e_{k_t}) & \text{otherwise,}\end{cases}
+  \label{app-eq:m-scrd-sel}\\
+  % code: ground/modules/scrd.py::SpanCRD.__call__ (vis_pen = gv * min(max(tau - e_hat, 0), 1); conf_pen = go * conflict)
+  \ell_t(w) &\leftarrow \ell_t(w)-\Big[\gamma_v\min\big((\tau-\hat e_w)_+,\,1\big)+\gamma_O\,\mathrm{cf}_w\Big],\qquad
+     (\tau,\gamma_v,\gamma_O)=(0.3,\,2,\,8).
+  \label{app-eq:m-scrd}
+\end{align}
+The first term suppresses object names the image does not evidence, in proportion to the (bounded) evidence deficit; the second
+suppresses an ontologically impossible re-typing of the entity in scope.
+% DISCREPANCY: METHODOLOGY sec.6' Eq. (24) has gamma_v (tau - e)^+ without the clip at 1 that the code applies.
+% DISCREPANCY: METHODOLOGY sec.6' takes e_t from "the last concept asserted in the open mention span; none if the span is empty".
+%   SpanCRD reads crd._cur_concept, which is NOT cleared when a boundary token closes the mention and (GROUND_CRD_RESET unset in
+%   the v4.2.7 env) is not reset between generate() calls either (METHODOLOGY 4.2.8-rc1 item 1). Eq. (m-scrd-sel) describes the
+%   within-generation behaviour; the cross-generation carry-over is a defect of the deployed release, not part of the method.
+Configuration A does not apply Eq.~\eqref{app-eq:m-scrd} ($\gamma_v=\gamma_O=0$ when \texttt{GROUND\_SCRD} is unset).
+% code: ground/models/ground_vlm.py::_abox_cfg, GroundQwen.generate (SpanCRD only if scrd_gamma_v > 0 or scrd_gamma_o > 0)
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Claim Reasoning}
+\label{app-sec:m-claims}
+
+\paragraph{Claim parsing.} A prompt is treated as an existence claim $q=\exists e.\,C(e)$ only if its first sentence (up to the
+first question mark) has an existence template (``Is/Are there \dots'', ``Does the image contain/show/include/have \dots'',
+``Is/Are \dots\ present/visible/in the image'', ``Does \dots\ appear/exist'') and, after removing the template lead, a trailing
+locative or verb and leading determiners, the remainder is \emph{exactly one} physical concept name (singular or plural;
+non-adjectival noun modifiers allowed only after a noun-phrase lead). Numerals, negations, attributes and relations are
+different claims and are answered by the backbone alone. The claimable concepts are the physical concepts plus the category
+roots \emph{animal, food, plant, person, vehicle, furniture, container, structure}.
+% code: ground/modules/scrd.py::ClaimParser.is_yesno, ClaimParser.concepts ; ground/modules/evidence.py::physical_mask (claimable_roots=True)
+
+\paragraph{Entity-strict existence score.} For a parsed claim about $C$,
+\begin{equation}
+  % code: ground/modules/scrd.py::claim_score_detail (mode = "entity_strict"; lam = claim_lambda = 1 from GROUND_CLAIM=0,1,0.5)
+  s_\exists(C)=\begin{cases}\max_{k}\big[q(C\mid e_k)-\lambda_c\,\mathrm{conf}_t(C,e_k)\big] & K\ge1\\ 0 & K=0,\end{cases}\qquad\lambda_c=1,
+  \label{app-eq:m-claim}
+\end{equation}
+so that the supporting evidence and the subtracted conflict always refer to the same entity; without an image no score exists
+and the backbone answers alone. The conflict term is the only channel through which a disjointness axiom can lower the score.
+
+\paragraph{Claim fusion.} At the first generated position, before any other logit processor, with $m$ the raw margin of
+Eq.~\eqref{app-eq:m-margin} computed on the current logits,
+\begin{align}
+  % code: ground/modules/scrd.py::FusedYesNo.__call__
+  \zeta &= a\,m+b\,s_\exists(C)+c,\qquad P(\text{yes})=\sigma(\zeta),
+  \label{app-eq:m-fuse}\\
+  % code: ground/modules/scrd.py::FusedYesNo.__call__ (scores[yes] = M + z/2, scores[no] = M - z/2)
+  \ell_w &\leftarrow M+\tfrac12\zeta\ \ (w\in\mathcal{Y}^{+}),\qquad \ell_w\leftarrow M-\tfrac12\zeta\ \ (w\in\mathcal{Y}^{-}),\qquad
+     M=\max_{w\in\mathcal{Y}^{+}\cup\mathcal{Y}^{-}}\ell_w,
+  \label{app-eq:m-fuse-set}
+\end{align}
+with $(a,b,c)=(0.7005,0.8221,1.1399)$ in configuration A (fitted on development presence queries only); all other logits are
+untouched, so the choice between the two answers follows $P(\text{yes})$. The additive shift of earlier versions is disabled
+($\alpha=0$, first field of \texttt{GROUND\_CLAIM}).
+% code: ground/models/ground_vlm.py::GroundQwen.generate (_LazyFused inserted first; claim_alpha = 0 disables YesNoShift)
+Configuration B carries its own fusion triple $(0.535,0.875,0.077)$, but caption prompts never match the existence template,
+so claim fusion does not fire on the caption path.
+% code: ground/models/ground_vlm.py::GroundQwen.generate (fusion attached only if ClaimParser.is_yesno(prompt) and a concept parses)
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Verification}
+\label{app-sec:m-verify}
+
+For every confirmed assertion $C(e)$ with certificate point $\tilde x$ (Eq.~\eqref{app-eq:m-proj}) and visual evidence
+$\varepsilon=\max\big(\hat e(C),\,q(C\mid e_{k^*})\big)$, $k^*=\arg\max_k q(C\mid e_k)$,
+% code: ground/models/ground_vlm.py::AssertConfirm.__call__ (ev = max(e_hat(cid), entity_evidence(cid, k)), k = argmax over the
+%   current concept, which equals cid after note_routed)
+the local certificate is
+\begin{equation}
+  % code: ground/modules/certificate.py::Certificate.certify_point ; ground/geometry/boxes.py::margin_membership
+  %       ground/eval/certify.py::main (margin default 0.05; tau_evidence default 0.5)
+  \mathrm{cert}(\tilde x,C)=
+  \underbrace{\mathrm{sat}(C)}_{\text{(i) symbolic}}\wedge
+  \underbrace{L_C+\mu\mathbf 1\le\tilde x\le U_C-\mu\mathbf 1}_{\text{(ii) margin}}\wedge
+  \underbrace{\forall D\in\mathrm{anc}(C):\tilde x\in B(D)}_{\text{(iii) entailments realised}}\wedge
+  \underbrace{\forall E\in\mathrm{Ref}(C):\tilde x\notin B(E)}_{\text{(iv) refutations realised}}\wedge
+  \underbrace{\varepsilon\ge\tau_{\mathrm{ev}}}_{\text{(v) evidence}},
+  \label{app-eq:m-cert}
+\end{equation}
+with margin $\mu=0.05$, closed boxes in (iii)--(iv), and $\tau_{\mathrm{ev}}=0.5$.
+% DISCREPANCY (placement): condition (v) is applied by the evaluation script ground/eval/certify.py, not inside
+%   ground/modules/certificate.py; the definition above is the one every reported certificate uses.
+Condition (i) is decided symbolically from the T-Box; (ii)--(iv) are geometric. Conditions (iii) and (iv) check, at the
+asserted point itself, the precondition that a global geometric-fidelity argument would otherwise assume: if they hold, the point
+lies in every box the T-Box entails for $C$ and in no box the T-Box refutes, so the assertion and its closure are realised
+consistently by the geometry at $\tilde x$. The certificate is sufficient, not necessary, and it certifies consistency with
+$\mathcal{T}$ plus a visual-evidence floor; it does not certify that the object is present.
+
+\paragraph{Generation level.} A generation with assertion set $\{(\tilde x_j,C_j)\}_{j=1}^{J}$ is certified iff $J\ge1$ and
+every assertion is certified;
+% code: ground/eval/certify.py::main (certified = bool(per_step) and all(per_step)); ground/modules/certificate.py::ccr, ccr_assertion
+the certified-consistency rate $\mathrm{CCR}$ is the fraction of certified generations and $\mathrm{CCR}_{\mathrm{assert}}$ the
+fraction of certified assertions. Because two individually certified assertions may still describe one individual inconsistently,
+the evaluation additionally groups assertions by mention scope and requires $\neg\mathrm{Disj}^*(C_j,C_{j'})$ for every pair in a
+group (joint check).
+% code: ground/eval/certify.py::main (entity_consistent, grouped by CRD mention id carried with each certificate pair)
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Training Objective}
+\label{app-sec:m-train}
+
+\paragraph{Stage 1: geometry.} On the training T-Box with axiom sets $\mathcal{S}$ (subsumption), $\mathcal{D}$ (disjointness)
+and $\mathcal{R}$ (roles),
+\begin{equation}
+  % code: ground/train/stage1_geometry.py::main (W = sub 1.0, disj 1.0, role 0.5, cone 0.5, neg 0.2)
+  \mathcal{L}_{\mathrm{geo}}=\alpha_1\!\!\mathop{\mathbb{E}}_{\mathcal{S}}\ell_{\sqsubseteq}+\alpha_2\mathop{\mathbb{E}}_{\mathcal{D}}\ell_{\bot}
+  +\alpha_3\mathop{\mathbb{E}}_{\mathcal{R}}\ell_{\mathrm{role}}+\delta\mathop{\mathbb{E}}_{\mathcal{S}}\ell_{\mathrm{cone}}
+  +\nu\mathop{\mathbb{E}}_{(a,b)\sim\mathcal{U}}\ell_{\mathrm{neg}},
+  \qquad(\alpha_1,\alpha_2,\alpha_3,\delta,\nu)=(1,1,0.5,0.5,0.2),
+  \label{app-eq:m-lgeo}
+\end{equation}
+with the cone and role terms enabled only after the first 60\% of steps, depth-aware offset initialisation (shallower concepts
+start larger), AdamW on the Euclidean parameters and curvatures and Riemannian Adam on the Poincar\'e points, cosine schedules,
+batches of 4096 axioms per family and 2048 random negative pairs. After convergence, up to 5\% of the worst-realised axioms per
+family are pruned (never a concept's last parent edge, never an edge on the ancestor chain of a protected benchmark name), the
+pruned T-Box is saved and used everywhere downstream, and stage~2 is blocked unless fidelity $\ge0.95$.
+% code: ground/train/stage1_geometry.py::main, prune_tbox, _prune_mask (lr_e default 1e-2, lr_h default 5e-3, batch 4096,
+%   prune_cap 0.05). The deployed geometry_v23_s0/stage1_metrics.json records 100000 steps and riemannian = true.
+% DISCREPANCY: CLAUDE.md sec.3 lists stage-1 LR 1e-3 (Euclidean) / 5e-4 (hyperbolic); the code defaults are 1e-2 / 5e-3
+%   (METHODOLOGY Changelog 2.0.2 records lr_E 1e-2).
+
+\paragraph{Signature fit.} Before stage 2 the signatures of Eq.~\eqref{app-eq:m-sig} are fitted once to the frozen geometry and
+stored as fixed buffers.
+
+\paragraph{Stage 2: module adaptation on the frozen backbone.} The backbone is frozen in its entirety; the geometry is frozen for the
+whole of stage~2 (one epoch with a one-epoch geometry freeze). The objective is
+\begin{equation}
+  % code: ground/train/stage2_mllm.py::main (LOSS_W route = 0.5, member = 3.0; anchor_router + align + mention_member)
+  \mathcal{L}=\mathcal{L}_{\mathrm{task}}+\rho\,\mathcal{L}_{\mathrm{route}}+\mu_{\mathrm{m}}\,\mathcal{L}_{\mathrm{mem}},
+  \qquad\rho=0.5,\ \mu_{\mathrm{m}}=3.0,
+  \label{app-eq:m-l2}
+\end{equation}
+% DISCREPANCY: docs/METHODOLOGY.md sec.8 gives L = L_task + beta_g L_ground + gamma L_cons + eps (L_sub + L_disj + L_role + L_cone).
+%   In the deployed recipe: L_ground is disabled under the anchored router (stage2_mllm.py, `not args.anchor_router`); L_cons has no
+%   implementation (LOSS_W["cons"] is never used); the eps geometry term only runs for ep >= freeze_geo_epochs, which never occurs
+%   with epochs = freeze_geo_epochs = 1. The trained objective is Eq. (m-l2).
+where $\mathcal{L}_{\mathrm{task}}$ is the next-token cross-entropy on the answer tokens of the instruction mixture. The router
+loss is a cross-entropy over $N{+}1$ classes,
+\begin{equation}
+  % code: ground/train/stage2_mllm.py::main (null_col = null_logit * std + mean), router_targets, build_mention_trie
+  \mathcal{L}_{\mathrm{route}}=\mathop{\mathbb{E}}_{t\in\mathcal{P}}\Big[-\log\mathrm{softmax}\big([\lambda_t;\ b_\varnothing\,\mathrm{std}_c\lambda_t+\mathrm{mean}_c\lambda_t]\big)_{g_t}\Big],
+  \label{app-eq:m-lroute}
+\end{equation}
+where the null logit lives on the same standardised scale as the abstain gate of Eq.~\eqref{app-eq:m-abstain}. Targets $g_t$ are
+obtained by longest-match of concept-name token sequences (non-stoplisted names of at least three characters) in prompt and
+answer: for a mention of $c$ occupying tokens $i,\dots,i+n-1$, positions $i-1,\dots,i+n-2$ (the states that emit those tokens)
+receive $g_t=c$; a random 25\% of the remaining non-visual positions receive the null class. The membership hinge drives the
+projection of every mention position into its concept's box with the certification margin's head-room,
+\begin{equation}
+  % code: ground/train/stage2_mllm.py::main (--mention-member: relu(0.10 - slack_m))
+  \mathcal{L}_{\mathrm{mem}}=\mathop{\mathbb{E}}_{t:\,g_t\in\mathcal{N}_C}\Big[0.10-\min_i\big(\mathrm{off}_{g_t,i}-|x'_{t,i}-\mathrm{cen}_{g_t,i}|\big)\Big]_+,
+  \label{app-eq:m-lmem}
+\end{equation}
+with $x'_t$ the projection (Eq.~\eqref{app-eq:m-proj}) at the last decoder layer of the training-time state $h'_t$ defined next.
+
+\paragraph{Training-time energy steering (disabled at inference).} During stage~2 only, at each of the last eight decoder layers
+and non-visual positions, the state is moved along the pullback of an ontology energy,
+\begin{align}
+  % code: ground/modules/omp.py::OMP._forward_pullback, OMP._energy
+  E_O(h) &= \textstyle\sum_{i\le k}w_{t,i}\,E_{\mathrm{box}}(x,C_i)+\sum_{i\le k}w_{t,i}\sum_{\alpha\in\mathrm{Ax}(C_i)}e_\alpha(x)
+     +0.1\,\ell_{\mathrm{cone}}(z,u_{C_1}),\qquad (x,z)=P(h),
+  \label{app-eq:m-energy}\\
+  h'_t &= h_t-\eta\,p_t\,\|h_t\|\,\frac{\nabla_h E_O(h_t)}{\|\nabla_h E_O(h_t)\|+10^{-6}},\qquad \eta=\exp(\log\eta)\ \text{learned},
+  \label{app-eq:m-poes}
+\end{align}
+where $C_i=\mathcal{I}_t[i]$, $\mathrm{Ax}(C)$ are at most 32 axioms incident to $C$, $e_\alpha=E_{\mathrm{box}}(x,D)$ for
+$C\sqsubseteq D$ and for $C\sqsubseteq\exists r.D$, $e_\alpha=[0.5-E_{\mathrm{box}}(x,E)]_+$ for $C\sqcap E\sqsubseteq\bot$, and
+$e_\alpha=0$ when $C$ is the parent. At inference the deployed configurations set $\eta=0$
+(\texttt{GROUND\_POES\_ETA=0}), so Eq.~\eqref{app-eq:m-poes} is the identity, no hidden state of the backbone is modified, and only
+the router and the projection of the final layer are evaluated. The steering step therefore shapes the trained router and
+projection but is not part of the deployed inference computation.
+% code: ground/models/ground_vlm.py::GroundEval.__init__ (log_eta += log(0) -> eta = 0; fast path); omp.py::OMP.forward_identity
+% DISCREPANCY (training only): for role axioms (AxiomIndex kind 3) OMP._energy uses E_box against the role's TARGET box without the
+%   role translation b_r, i.e. it does not implement the role semantics of Eq. (m-lrole).
+
+\paragraph{Trained parameters and optimisation.} Trainable: the concept router ($A$, $B$, $b$, $b_\varnothing$), the visual
+concept router (same parameterisation, trained through $\mathcal{L}_{\mathrm{task}}$ via the attention bias), the projection
+($W_E$, $b_E$, $\gamma$, $\beta$, $W_H$, $b_H$), $\log\eta$ and $\lambda_A$. AdamW (weight decay $0.01$; none for router biases
+and $b_\varnothing$) with learning rates $2\times10^{-5}$ (default), $2\times10^{-4}$ (router low-rank factors) and $10^{-2}$
+(router biases and $b_\varnothing$), linear warm-up over $\max(10,\,3\%)$ of the steps then cosine decay, gradient accumulation 16,
+gradient clipping at 1.0, one epoch over 3000 samples per source dataset, bf16 with gradient checkpointing; training images are
+resized to between $256\cdot28^2$ and $1024\cdot28^2$ pixels (evaluation uses native resolution). The ABox and region lens are
+not used in training.
+% code: ground/train/stage2_mllm.py::main (param groups, LambdaLR schedule, clip_grad_norm_ 1.0, per_ds 3000, grad_accum 16,
+%   min/max_pixels); checkpoint gx23_s0 cfg: lr 2e-5, router_delta_lr 2e-4, router_scalar_lr 1e-2, route_null_frac 0.25,
+%   region_router "" (no ABox in training).
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Inference Algorithm}
+\label{app-sec:m-inference}
+
+Inference is a single greedy decoding pass with no additional forward pass of the backbone
+(Algorithm~\ref{app-alg:ground-infer}). (1)~\emph{Prefill}: the backbone encodes image and prompt; at layers 25--26 the attention bias
+of Eq.~\eqref{app-eq:m-agca} is added for text rows; at layer $L_r$ the region lens and ABox (Eqs.~\eqref{app-eq:m-lens}--\eqref{app-eq:m-ehat})
+are built once and cached. (2)~\emph{Per step}: the final-layer router and projection produce a candidate assertion
+(Eqs.~\eqref{app-eq:m-router}--\eqref{app-eq:m-proj}); the logit processors run in the fixed order
+\emph{claim fusion} (Eq.~\eqref{app-eq:m-fuse-set}, first step, configuration A and existence prompts only) $\to$ \emph{assertion
+confirmation} (Eq.~\eqref{app-eq:m-assert}) $\to$ \emph{entity-scoped consistency decoding} (Eq.~\eqref{app-eq:m-crd}) $\to$
+\emph{span-level consistency decoding} (Eq.~\eqref{app-eq:m-scrd}, configuration B only); the argmax token is emitted.
+(3)~\emph{Verification}: each confirmed assertion is certified by Eq.~\eqref{app-eq:m-cert}. (4)~\emph{GROUND-ONTO}: per image the
+leaf evidence of Eqs.~\eqref{app-eq:m-margin}--\eqref{app-eq:m-leafscore} is cached; per user ontology and query the extension
+Eq.~\eqref{app-eq:m-leaves} is compiled and Eq.~\eqref{app-eq:m-decide} is evaluated without model calls.
+% code: ground/models/ground_vlm.py::GroundQwen.generate (lp = fused + [AssertConfirm, BucketedCRD] + [SpanCRD]; do_sample=False)
+
+\begin{table}[t]
+\centering
+\caption{Deployed hyperparameters of GROUND v4.2.7 and their source in code or configuration.}
+\label{app-tab:m-hparams}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Value & Source \\
+\midrule
+$d_E,\ d_H,\ S,\ \tau,\ K,\ V_{\min}$ & $128,\,128,\,32,\,0.1,\,0.1,\,10^{-6}$ & \texttt{manifold.py}, \texttt{geometry.pt} \\
+$(\alpha_1,\alpha_2,\alpha_3,\delta,\nu)$ & $(1,1,0.5,0.5,0.2)$ & \texttt{stage1\_geometry.py} \\
+router $k$, $r_\rho$, $\tau_a$, routed if & $8,\ 64,\ 0.5,\ p_t>0.5$ & \texttt{router.py}, \texttt{ground\_vlm.py} \\
+lens layer $L_r$, $\alpha$, $z_0$, $\tau_e$ & $27,\ 1.4212,\ 4.3675,\ 0.71$ & \texttt{region\_router\_v23} (DEV-fitted) \\
+ABox min cells / max entities / pool & $2\ /\ 24\ /\ 8$ & \texttt{abox.py} \\
+$\tau_{dj}$ & $0.2$ & \texttt{abox.py} \\
+attention-bias layers, $m$, $r$, $\lambda$ & $\{25,26\},\ 4,\ 64,\ 0.5$ & checkpoint cfg, \texttt{GroundConfig} \\
+$\beta_0,\ H_0$ & $4.0,\ 1.0$ & \texttt{GroundConfig}, \texttt{crd.py} \\
+$(\tau,\gamma_v,\gamma_O)$, $K_c$ (config B) & $(0.3,2,8)$, $20$ & \texttt{GROUND\_SCRD}, \texttt{evidence\_topk} \\
+$\lambda_c$, claim mode (config A) & $1$, entity-strict & \texttt{GROUND\_CLAIM}, \texttt{GROUND\_CLAIM\_MODE} \\
+$(a,b,c)$ config A / config B & $(0.7005,0.8221,1.1399)$ / $(0.535,0.875,0.077)$ & \texttt{GROUND\_FUSION} \\
+$\eta$ at inference & $0$ & \texttt{GROUND\_POES\_ETA} \\
+$\mu,\ \tau_{\mathrm{ev}}$ & $0.05,\ 0.5$ & \texttt{certify.py} \\
+$\rho,\ \mu_{\mathrm m}$, hinge target & $0.5,\ 3.0,\ 0.10$ & \texttt{stage2\_mllm.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Symbolic semantics versus differentiable surrogates in GROUND.}
+\label{app-tab:m-semantics}
+\small
+\begin{tabular}{@{}p{0.34\linewidth}p{0.30\linewidth}p{0.28\linewidth}@{}}
+\toprule
+Quantity & Computed from & Role \\
+\midrule
+$\mathrm{anc}$, $\mathrm{Disj}^*$, $\mathrm{Ref}$, $\mathrm{sat}$ (Eqs.~\ref{app-eq:m-disj}--\ref{app-eq:m-sat}) & T-Box, exact & symbolic semantics \\
+$\mathrm{leaves}_{\mathcal{T}_u}(Q)$ (Eq.~\ref{app-eq:m-leaves}) & user T-Box, exact & symbolic semantics \\
+hierarchy lift, conflict (Eqs.~\ref{app-eq:m-lift}, \ref{app-eq:m-conflict}) & T-Box rules over lens posteriors & symbolic rules on graded evidence \\
+$V_t$ (Eq.~\ref{app-eq:m-crd-v}), certificate (i) & T-Box, exact & symbolic constraint \\
+$\ell_{\sqsubseteq},\ell_\bot,\ell_{\mathrm{role}},\ell_{\mathrm{cone}},\ell_{\mathrm{neg}}$ (Eqs.~\ref{app-eq:m-lsub}--\ref{app-eq:m-lneg}) & geometry & surrogate (stage 1) \\
+$\kappa$, $\hat\kappa$ (Eqs.~\ref{app-eq:m-kappa}--\ref{app-eq:m-sig}) & geometry + $\mathrm{Disj}^*$ & surrogate (attention bias) \\
+$\mathcal{L}_{\mathrm{mem}}$, $E_O$ (Eqs.~\ref{app-eq:m-lmem}--\ref{app-eq:m-energy}) & geometry & surrogate (stage 2) \\
+certificate (ii)--(iv) & geometry, exact box tests & geometric verification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Computational Complexity}
+\label{app-sec:m-complexity}
+
+Let $T$ be the prompt length, $T_v$ the number of visual tokens, $H$ the hidden size, $N$ the concept count, $r=64$, $k=8$,
+$m=4$, $K\le24$ the entity count, $|\mathcal{T}_I|$ the local-ontology size and $\bar a$ the closure size per concept.
+\begin{itemize}
+\item \textbf{Prefill (once per image).} Region lens: one $T_v\times N$ product, $O(T_vNH)$, plus a top-8 per concept,
+$O(T_vN)$. Entities and lift: $O(T_v)$ for components and $O(K|\mathcal{T}_I|\bar a)$ for the lift. Attention bias at two layers:
+router logits $O(TNH)$ for text and visual positions and $O(T_tT_vr)$ for the bias; no $N\times N$ object is formed
+(Eq.~\eqref{app-eq:m-sig}). Final-layer routing of the prompt: $O(TNH)$.
+\item \textbf{Per decoding step.} Router and projection at one position: $O(NH+(N+H)r_\rho+H(d_E+d_H))$. Assertion confirmation:
+$O(\#\text{open candidates})$. Consistency decoding (Eq.~\eqref{app-eq:m-crd}): $O(|\mathcal{W}|)$ for the entropy and the bucket
+broadcast; $\mathrm{Ref}(C_{\mathrm{cur}})$ is cached per concept. Span-level decoding (Eq.~\eqref{app-eq:m-scrd}): $O(K_c\,|\mathcal{C}(w)|\,|\mathcal{T}_I|)$
+oracle queries, independent of $N$. Claim fusion: $O(K|\mathcal{T}_I|)$ once. No step requires an additional backbone forward pass.
+\item \textbf{Verification.} $O\big((|\mathrm{anc}(C)|+|\mathrm{Ref}(C)|)\,d_E\big)$ per assertion; the joint check is quadratic in
+the number of assertions per mention scope.
+\item \textbf{GROUND-ONTO.} Per image: one prefix encoding plus $|\mathcal{V}|$ suffix passes of a few tokens each over the cached
+prefix, plus the ABox above. Per user ontology: compilation is linear in the size of the inclusion graph. Per query:
+$O(|\mathrm{leaves}_{\mathcal{T}_u}(Q)|)$ arithmetic with no model call, for any number of ontologies on a cached image.
+\item \textbf{Training.} Stage~1 is linear in the sampled axioms per step. Stage~2 adds to the frozen backbone's forward/backward
+the router logits $O(TNH)$ per hooked layer and the energy-gradient pass of Eq.~\eqref{app-eq:m-poes} over $O(k\,\bar a)$ gathered
+axioms per position.
+\end{itemize}

@@ -1,0 +1,35 @@
+% Methodology subsection for GROUND-ONTO. Equations match scripts/vnext/oc_leafscores_fast.py + workspace scripts/oc_analyse.py exactly.
+\subsection{Ontology-Controllable Grounding}
+\label{sec:ground-onto}
+\paragraph{Problem.} A user supplies an ontology $\mathcal{T}_u$ that the backbone could not have learned: new category names, categories defined in
+terms of other categories, or redefinitions of standard categories that remove members or add foreign ones. Given an image $I$ and a query concept
+$Q$, the system must decide whether $I$ contains an instance of $Q$ \emph{under} $\mathcal{T}_u$, including when $\mathcal{T}_u$ contradicts world knowledge.
+
+\paragraph{Symbolic compilation.} Let $\mathcal{V}$ be the visually groundable vocabulary. The reasoner computes the grounded extension
+\begin{equation}
+  \mathrm{leaves}_{\mathcal{T}_u}(Q) \;=\; \{\, C \in \mathcal{V} \;:\; \mathcal{T}_u \models C \sqsubseteq Q \,\},
+  \label{eq:leaves}
+\end{equation}
+so that composition across definitional depth and every removal or addition stated in $\mathcal{T}_u$ is resolved by entailment, not by the language model.
+Compilation is independent of the image and is computed once per query concept.
+
+\paragraph{Grounded leaf evidence.} For each $C\in\mathcal{V}$ GROUND caches, once per image, (i) the backbone's own verification margin
+$m(C\mid I)=\log\sum_{w\in\mathcal{W}_{\mathrm{yes}}} e^{\ell_w}-\log\sum_{w\in\mathcal{W}_{\mathrm{no}}} e^{\ell_w}$ for the query
+``Is there a $C$ in the image?'', computed from a single encoding of the image prefix whose key--value cache is reused for every leaf, and
+(ii) the image-ABox evidence $\hat e(C\mid I)$ of Eq.~(6) from the same prefill. The fused leaf score reuses the claim-fusion coefficients of the deployed model,
+\begin{equation}
+  s(C\mid I) \;=\; a\, m(C\mid I) + b\, \hat e(C\mid I) + c .
+  \label{eq:leafscore}
+\end{equation}
+
+\paragraph{Decision.} $Q$ holds in $I$ iff
+\begin{equation}
+  \max_{C\,\in\,\mathrm{leaves}_{\mathcal{T}_u}(Q)} s(C\mid I) \;>\; \tau ,
+  \label{eq:decide}
+\end{equation}
+with a single threshold $\tau$ fitted on development images. Because leaf evidence does not depend on $\mathcal{T}_u$, any number of user ontologies can be
+queried on a cached image without further model calls; the lens-only variant ($a=0$) requires no per-question forward pass at all.
+
+\paragraph{What is and is not guaranteed.} Eq.~\eqref{eq:decide} is exact with respect to $\mathcal{T}_u$ given the leaf decisions: a redefinition can never
+be overridden by the backbone's prior. Errors arise only from leaf grounding (Eq.~\ref{eq:leafscore}). The guarantee is logical conformance to the supplied
+ontology, not visual truth, and it covers the EL fragment used here (inclusions; removals and additions are expressed by editing inclusions).

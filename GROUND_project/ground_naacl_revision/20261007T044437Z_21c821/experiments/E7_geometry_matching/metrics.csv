@@ -1,0 +1,73 @@
+experiment,variant,seed,type,fidelity,status
+E7,full,0,sub,0.9549193978309631,COMPLETE
+E7,full,0,disj,1.0,COMPLETE
+E7,full,0,role,0.9352622628211975,COMPLETE
+E7,full,0,overall,0.9539901523597176,COMPLETE
+E7,single_space,0,sub,0.9549194574356079,COMPLETE
+E7,single_space,0,disj,0.9999999403953552,COMPLETE
+E7,single_space,0,role,0.9352622628211975,COMPLETE
+E7,single_space,0,overall,0.9539901523597176,COMPLETE
+E7,fixed_curvature,0,sub,0.9549194574356079,COMPLETE
+E7,fixed_curvature,0,disj,0.9999999403953552,COMPLETE
+E7,fixed_curvature,0,role,0.9352622628211975,COMPLETE
+E7,fixed_curvature,0,overall,0.9539901523597176,COMPLETE
+E7,full,1,sub,0.956895112991333,COMPLETE
+E7,full,1,disj,1.0,COMPLETE
+E7,full,1,role,0.9539966583251953,COMPLETE
+E7,full,1,overall,0.9595504574374216,COMPLETE
+E7,single_space,1,sub,0.956895112991333,COMPLETE
+E7,single_space,1,disj,1.0,COMPLETE
+E7,single_space,1,role,0.9539966583251953,COMPLETE
+E7,single_space,1,overall,0.9595504574374216,COMPLETE
+E7,fixed_curvature,1,sub,0.956895112991333,COMPLETE
+E7,fixed_curvature,1,disj,1.0,COMPLETE
+E7,fixed_curvature,1,role,0.9539966583251953,COMPLETE
+E7,fixed_curvature,1,overall,0.9595504574374216,COMPLETE
+E7,full,2,sub,0.9550941586494446,COMPLETE
+E7,full,2,disj,1.0,COMPLETE
+E7,full,2,role,0.9441090822219849,COMPLETE
+E7,full,2,overall,0.9560814733957312,COMPLETE
+E7,single_space,2,sub,0.9550941586494446,COMPLETE
+E7,single_space,2,disj,1.0,COMPLETE
+E7,single_space,2,role,0.9441090822219849,COMPLETE
+E7,single_space,2,overall,0.9560814733957312,COMPLETE
+E7,fixed_curvature,2,sub,0.9550941586494446,COMPLETE
+E7,fixed_curvature,2,disj,1.0,COMPLETE
+E7,fixed_curvature,2,role,0.9441090822219849,COMPLETE
+E7,fixed_curvature,2,overall,0.9560814733957312,COMPLETE
+E7,box_only,0,sub,0.9988417625427246,COMPLETE (gate False)
+E7,box_only,0,disj,1.0,COMPLETE (gate False)
+E7,box_only,0,role,0.034970857203006744,COMPLETE (gate False)
+E7,box_only,0,overall,0.7842855487310233,COMPLETE (gate False)
+E7,box_only,1,sub,0.9989079833030701,COMPLETE (gate False)
+E7,box_only,1,disj,1.0,COMPLETE (gate False)
+E7,box_only,1,role,0.03486677631735802,COMPLETE (gate False)
+E7,box_only,1,overall,0.7843137254901961,COMPLETE (gate False)
+E7,box_only,2,sub,0.9989411234855652,COMPLETE (gate False)
+E7,box_only,2,disj,1.0,COMPLETE (gate False)
+E7,box_only,2,role,0.03486677631735802,COMPLETE (gate False)
+E7,box_only,2,overall,0.7843369026097436,COMPLETE (gate False)
+E7,cone_only,0,sub,0.013254689052700996,COMPLETE (gate False)
+E7,cone_only,0,disj,0.9999999403953552,COMPLETE (gate False)
+E7,cone_only,0,role,0.978871762752533,COMPLETE (gate False)
+E7,cone_only,0,overall,0.30419142220571854,COMPLETE (gate False)
+E7,cone_only,1,sub,0.025347070768475533,COMPLETE (gate False)
+E7,cone_only,1,disj,1.0,COMPLETE (gate False)
+E7,cone_only,1,role,0.9835553765296936,COMPLETE (gate False)
+E7,cone_only,1,overall,0.3137168449632191,COMPLETE (gate False)
+E7,cone_only,2,sub,0.02495029754936695,COMPLETE (gate False)
+E7,cone_only,2,disj,1.0,COMPLETE (gate False)
+E7,cone_only,2,role,0.9807451963424683,COMPLETE (gate False)
+E7,cone_only,2,overall,0.3128350312115657,COMPLETE (gate False)
+E7,v1_product_disj,0,sub,0.0,COMPLETE (gate False)
+E7,v1_product_disj,0,disj,0.0,COMPLETE (gate False)
+E7,v1_product_disj,0,role,0.0,COMPLETE (gate False)
+E7,v1_product_disj,0,overall,0.0,COMPLETE (gate False)
+E7,v1_product_disj,1,sub,0.0,COMPLETE (gate False)
+E7,v1_product_disj,1,disj,0.0,COMPLETE (gate False)
+E7,v1_product_disj,1,role,0.0,COMPLETE (gate False)
+E7,v1_product_disj,1,overall,0.0,COMPLETE (gate False)
+E7,v1_product_disj,2,sub,0.0,COMPLETE (gate False)
+E7,v1_product_disj,2,disj,0.0,COMPLETE (gate False)
+E7,v1_product_disj,2,role,0.0,COMPLETE (gate False)
+E7,v1_product_disj,2,overall,0.0,COMPLETE (gate False)

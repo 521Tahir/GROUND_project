@@ -1,0 +1,333 @@
+{
+ "results": {
+  "o1": {
+   "methods": {
+    "No definitions (B0)": {
+     "acc": 60.44023234484867,
+     "conflict": 23.484848484848484,
+     "edit": 80.89480048367594
+    },
+    "KG/Ontology-RAG, oracle rules (B1)": {
+     "acc": 81.93213084683583,
+     "conflict": 26.515151515151516,
+     "edit": 79.32285368802901
+    },
+    "Member list in context (B1-c)": {
+     "acc": 87.31274839498624,
+     "conflict": 34.84848484848485,
+     "edit": 79.44377267230955
+    },
+    "LLM-compiled 7B + leaf evidence (B2)": {
+     "acc": 87.34332008560074,
+     "conflict": 63.63636363636363,
+     "edit": 87.78718258766627
+    },
+    "LLM-compiled 32B, chain-of-thought (B2-32B-CoT)": {
+     "acc": 94.80281259553654,
+     "conflict": 93.93939393939394,
+     "edit": 92.62394195888754
+    },
+    "LLM-compiled 32B + leaf evidence (B2-32B)": {
+     "acc": 86.51788443900948,
+     "conflict": 92.42424242424242,
+     "edit": 91.53567110036276
+    },
+    "GROUND-ONTO (fused)": {
+     "acc": 94.98,
+     "conflict": 93.2,
+     "edit": 93.46,
+     "acc_sd": 0.03986060779702374,
+     "conflict_sd": 0.0,
+     "n_seeds": 5
+    },
+    "GROUND-ONTO, plain Qwen2.5-VL (verify)": {
+     "acc": 95.07795781106695,
+     "conflict": 93.18181818181819,
+     "edit": 93.5912938331318
+    },
+    "Detector: category name (Det-B0)": {
+     "acc": 59.24793641088352,
+     "conflict": 25.757575757575758,
+     "edit": 71.10036275695285
+    },
+    "Detector: LLM-compiled 7B (Det-LLM)": {
+     "acc": 82.26841944359523,
+     "conflict": 52.27272727272727,
+     "edit": 83.79685610640871
+    },
+    "Detector: LLM-compiled 32B (Det-LLM-32B)": {
+     "acc": 80.58697645979822,
+     "conflict": 78.78787878787878,
+     "edit": 86.21523579201934
+    },
+    "Detector: reasoner-compiled (Det-ONTO)": {
+     "acc": 86.18159584225008,
+     "conflict": 78.78787878787878,
+     "edit": 87.42442563482467
+    }
+   },
+   "best_baseline": "LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",
+   "boot": [
+    0.18343014368694588,
+    0.0,
+    0.37163784240338965
+   ],
+   "boot_conflict": [
+    -0.7575757575757576,
+    -2.34375,
+    0.0
+   ],
+   "n_test": 3271
+  },
+  "o2": {
+   "methods": {
+    "No definitions (B0)": {
+     "acc": 61.783644558918226,
+     "conflict": 13.824884792626728,
+     "edit": 72.59343148357871
+    },
+    "KG/Ontology-RAG, oracle rules (B1)": {
+     "acc": 83.00064391500322,
+     "conflict": 32.25806451612903,
+     "edit": 73.15968289920725
+    },
+    "Member list in context (B1-c)": {
+     "acc": 85.51191242755957,
+     "conflict": 19.35483870967742,
+     "edit": 72.3669309173273
+    },
+    "LLM-compiled 7B + leaf evidence (B2)": {
+     "acc": 84.90019317450097,
+     "conflict": 28.571428571428573,
+     "edit": 76.7836919592299
+    },
+    "LLM-compiled 32B, chain-of-thought (B2-32B-CoT)": {
+     "acc": 92.46619446233098,
+     "conflict": 80.18433179723502,
+     "edit": 91.05322763306908
+    },
+    "LLM-compiled 32B + leaf evidence (B2-32B)": {
+     "acc": 92.01545396007727,
+     "conflict": 80.18433179723502,
+     "edit": 91.05322763306908
+    },
+    "GROUND-ONTO (fused)": {
+     "acc": 92.56,
+     "conflict": 79.56,
+     "edit": 90.98,
+     "acc_sd": 0.15838214908240714,
+     "conflict_sd": 0.618267643548323,
+     "n_seeds": 5
+    },
+    "GROUND-ONTO, plain Qwen2.5-VL (verify)": {
+     "acc": 92.40180296200901,
+     "conflict": 75.57603686635944,
+     "edit": 90.37372593431483
+    },
+    "Detector: category name (Det-B0)": {
+     "acc": 57.92015453960077,
+     "conflict": 19.35483870967742,
+     "edit": 61.381653454133634
+    },
+    "Detector: LLM-compiled 7B (Det-LLM)": {
+     "acc": 80.19961365099807,
+     "conflict": 32.25806451612903,
+     "edit": 75.65118912797281
+    },
+    "Detector: LLM-compiled 32B (Det-LLM-32B)": {
+     "acc": 85.51191242755957,
+     "conflict": 78.80184331797236,
+     "edit": 88.3352208380521
+    },
+    "Detector: reasoner-compiled (Det-ONTO)": {
+     "acc": 85.57630392788153,
+     "conflict": 78.80184331797236,
+     "edit": 88.3352208380521
+    }
+   },
+   "best_baseline": "LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",
+   "boot": [
+    0.128783000643915,
+    0.0,
+    0.2897617514488088
+   ],
+   "boot_conflict": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_test": 3106
+  },
+  "WordNet": {
+   "methods": {
+    "No definitions (B0)": {
+     "acc": 73.79045177827619,
+     "conflict": 26.174496644295303,
+     "std": 83.13528336380256,
+     "edit": 51.87566988210075
+    },
+    "KG/Ontology-RAG, oracle rules (B1)": {
+     "acc": 82.34540211470683,
+     "conflict": 42.281879194630875,
+     "std": 89.89945155393053,
+     "edit": 64.63022508038586
+    },
+    "Member list in context (B1-c)": {
+     "acc": 84.65235501441846,
+     "conflict": 43.624161073825505,
+     "std": 92.45886654478976,
+     "edit": 66.34512325830654
+    },
+    "LLM-compiled 7B + leaf evidence (B2)": {
+     "acc": 88.36911246395385,
+     "conflict": 72.93064876957494,
+     "std": 93.14442413162706,
+     "edit": 77.17041800643086
+    },
+    "LLM-compiled 32B, chain-of-thought (B2-32B-CoT)": {
+     "acc": 93.752002563281,
+     "conflict": 89.26174496644295,
+     "std": 95.10968921389397,
+     "edit": 90.56806002143622
+    },
+    "LLM-compiled 32B + leaf evidence (B2-32B)": {
+     "acc": 92.72669016340916,
+     "conflict": 88.81431767337807,
+     "std": 95.10968921389397,
+     "edit": 87.13826366559485
+    },
+    "GROUND-ONTO (fused)": {
+     "acc": 94.2,
+     "conflict": 89.24,
+     "std": 95.08,
+     "edit": 92.06,
+     "acc_sd": 0.0,
+     "conflict_sd": 0.500238921140889,
+     "n_seeds": 5
+    },
+    "GROUND-ONTO, plain Qwen2.5-VL (verify)": {
+     "acc": 93.91220762576097,
+     "conflict": 88.59060402684564,
+     "std": 94.97257769652651,
+     "edit": 91.42550911039658
+    },
+    "Detector: category name (Det-B0)": {
+     "acc": 65.87632169176545,
+     "conflict": 26.62192393736018,
+     "std": 74.17733089579525,
+     "edit": 46.40943193997856
+    },
+    "Detector: LLM-compiled 7B (Det-LLM)": {
+     "acc": 86.9593079141301,
+     "conflict": 72.03579418344519,
+     "std": 90.95063985374772,
+     "edit": 77.59914255091104
+    },
+    "Detector: LLM-compiled 32B (Det-LLM-32B)": {
+     "acc": 90.90035245113745,
+     "conflict": 86.80089485458613,
+     "std": 93.28153564899452,
+     "edit": 85.31618435155413
+    },
+    "Detector: reasoner-compiled (Det-ONTO)": {
+     "acc": 91.8615828260173,
+     "conflict": 84.11633109619687,
+     "std": 93.28153564899452,
+     "edit": 88.53161843515541
+    }
+   },
+   "best_baseline": "LLM-compiled 32B, chain-of-thought (B2-32B-CoT)",
+   "boot": [
+    0.41653316244793337,
+    0.18541409147095178,
+    0.6769863127056502
+   ],
+   "boot_conflict": [
+    -0.22371364653243847,
+    -0.7058823529411765,
+    0.0
+   ],
+   "n_test": 3121
+  },
+  "WordNet|LLaVA-1.5-7B": {
+   "methods": {
+    "No definitions (B0)": {
+     "acc": 71.99615507850048,
+     "conflict": 38.03131991051454,
+     "std": 79.29616087751371,
+     "edit": 54.87674169346195
+    },
+    "Member list in context (B1-c)": {
+     "acc": 85.22909323934637,
+     "conflict": 64.87695749440716,
+     "std": 89.3053016453382,
+     "edit": 75.66988210075027
+    },
+    "LLM-compiled 7B + leaf evidence (B2)": {
+     "acc": 86.9272669016341,
+     "conflict": 71.81208053691275,
+     "std": 91.27056672760511,
+     "edit": 76.7416934619507
+    },
+    "GROUND-ONTO (verify)": {
+     "acc": 91.06055751361743,
+     "conflict": 85.4586129753915,
+     "std": 91.68190127970749,
+     "edit": 89.60342979635584
+    }
+   },
+   "best_baseline": "LLM-compiled 7B + leaf evidence (B2)",
+   "boot": [
+    4.133290611983338,
+    3.118104865829738,
+    5.130656469088591
+   ]
+  },
+  "WordNet|InternVL2.5-8B": {
+   "methods": {
+    "No definitions (B0)": {
+     "acc": 74.14290291573214,
+     "conflict": 22.595078299776286,
+     "std": 84.46069469835466,
+     "edit": 49.946409431939976
+    },
+    "Member list in context (B1-c)": {
+     "acc": 83.53091957705864,
+     "conflict": 29.75391498881432,
+     "std": 92.91590493601463,
+     "edit": 61.52197213290461
+    },
+    "LLM-compiled 7B + leaf evidence (B2)": {
+     "acc": 89.71483498878564,
+     "conflict": 72.93064876957494,
+     "std": 94.69835466179158,
+     "edit": 78.02786709539122
+    },
+    "GROUND-ONTO (verify)": {
+     "acc": 94.9695610381288,
+     "conflict": 86.80089485458613,
+     "std": 96.52650822669104,
+     "edit": 91.31832797427653
+    }
+   },
+   "best_baseline": "LLM-compiled 7B + leaf evidence (B2)",
+   "boot": [
+    5.25472604934316,
+    4.327149894600016,
+    6.21198050983276
+   ]
+  },
+  "o1-lexical": {
+   "B2-32B renamed acc": 81.91489361702128,
+   "B2-32B-CoT renamed acc": 95.04909983633388
+  },
+  "o2-lexical": {
+   "B2-32B renamed acc": 85.4251012145749,
+   "B2-32B-CoT renamed acc": 93.11740890688259
+  }
+ },
+ "missing": [
+  "llm_compiled_lex_32b_cot_opaque.json",
+  "llm_compiled_o2_lex_32b_cot_opaque.json"
+ ]
+}
